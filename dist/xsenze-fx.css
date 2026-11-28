@@ -227,3 +227,72 @@
   .xz-fineprint { grid-template-columns: 1fr; justify-items: center; gap: var(--xz-space-2); }
   .xz-fineprint > :is(:first-child, :nth-child(2), :last-child) { justify-self: center; text-align: center; }
 }
+
+/* ---- fx/motion ---- */
+/* ---- These parts need xsenze-fx.js as well. ---- */
+
+/* Dot-matrix picture: the photo redrawn as dots or squares, which tilt in depth with the pointer.
+   Until the script draws, and for pictures from other sites, the plain photo shows. */
+.xz-dotimage { --xz-dotimage-bg: #050505; position: relative; overflow: hidden; background: var(--xz-dotimage-bg); color: var(--xz-text); perspective: 60rem; }
+.xz-dotimage > img { display: block; width: 100%; height: 100%; object-fit: cover; transition: opacity var(--xz-duration-slow) var(--xz-ease-out); }
+.xz-dotimage.is-drawn > img { opacity: 0; }
+.xz-dotimage__canvas { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotateX(var(--xz-tilt-x, 0deg)) rotateY(var(--xz-tilt-y, 0deg)) scale(1.04); transform-style: preserve-3d; pointer-events: none; }
+/* Mono: one colour, the text colour, on the page background. */
+.xz-dotimage[data-xz-mono] { --xz-dotimage-bg: transparent; }
+
+/* Glitch band: copies of the content, cut into thin bands, slide sideways for a moment. */
+.xz-glitch { position: relative; }
+.xz-glitch__band { position: absolute; inset: 0; z-index: 3; display: inherit; flex-direction: inherit; flex-wrap: inherit; align-items: inherit; justify-content: inherit; gap: inherit; padding: inherit; pointer-events: none; animation: xz-glitch-band 0.36s steps(4) both; }
+.xz-glitch__band > img, .xz-glitch__band > picture > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.xz-glitch__band--split { filter: drop-shadow(-3px 0 rgb(255 30 90 / 0.8)) drop-shadow(3px 0 rgb(0 200 255 / 0.8)); }
+.xz-glitch.is-glitching { animation: xz-glitch-jolt 0.36s steps(3) both; }
+@keyframes xz-glitch-band { 0% { transform: translateX(var(--_x)); } 50% { transform: translateX(calc(var(--_x) * -0.6)); } 100% { transform: translateX(0); opacity: 0; } }
+@keyframes xz-glitch-jolt { 0%, 100% { transform: none; } 33% { transform: translate(-2px, 1px); } 66% { transform: translate(2px, -1px); } }
+@media (prefers-reduced-motion: reduce) { .xz-glitch__band { display: none; } .xz-glitch.is-glitching { animation: none; } }
+
+/* Water reflection: the canvas covers the bottom share of the photo. */
+.xz-ripple { --xz-ripple-share: 30%; position: relative; overflow: hidden; }
+.xz-ripple > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.xz-ripple__water { position: absolute; inset-inline: 0; bottom: 0; z-index: 1; width: 100%; height: var(--xz-ripple-share); pointer-events: none; }
+/* A faint line where the water starts. */
+.xz-ripple::after { content: ""; position: absolute; inset-inline: 0; bottom: var(--xz-ripple-share); z-index: 1; height: 1px; background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.25), transparent); pointer-events: none; }
+
+/* Pixel preloader: a full-screen cover with a grid, a pixel picture, a word and a thin bar.
+   It fades out when done. Without the script it hides itself after 6 seconds, so it never blocks a page. */
+.xz-preloader {
+  --xz-preloader-progress: 0%;
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--xz-space-4);
+  background: var(--xz-bg);
+  color: var(--xz-text);
+  transition: opacity var(--xz-duration-slow) var(--xz-ease-out), visibility 0s linear var(--xz-duration-slow);
+  animation: xz-preloader-giveup 0.3s ease 6s forwards;
+}
+.xz-preloader.is-running { animation: none; }
+.xz-preloader.is-done { opacity: 0; visibility: hidden; pointer-events: none; }
+/* The grid behind, fading out towards the edges. */
+.xz-preloader::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(color-mix(in srgb, currentColor 12%, transparent) 1px, transparent 1px) center / 3rem 3rem,
+    linear-gradient(90deg, color-mix(in srgb, currentColor 12%, transparent) 1px, transparent 1px) center / 3rem 3rem;
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
+  mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
+}
+.xz-preloader__art { --xz-preloader-pixel: 10px; display: block; image-rendering: pixelated; }
+.xz-preloader__label { margin: 0; font-family: var(--xz-font-mono); font-size: var(--xz-font-size-sm); letter-spacing: 0.2em; text-transform: uppercase; }
+.xz-preloader__bar { position: relative; width: min(12rem, 60%); height: 3px; overflow: hidden; border-radius: 999px; background: color-mix(in srgb, currentColor 18%, transparent); }
+.xz-preloader__bar::after { content: ""; position: absolute; inset-block: 0; inset-inline-start: 0; width: var(--xz-preloader-progress); background: currentColor; }
+/* Inline: fills its nearest positioned box instead of the screen, for a panel or a preview. */
+.xz-preloader--inline { position: absolute; z-index: 5; }
+@keyframes xz-preloader-giveup { to { opacity: 0; visibility: hidden; } }
+@media (forced-colors: active) { .xz-preloader::before { display: none; } }

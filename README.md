@@ -36,7 +36,7 @@ Add two tags to any HTML or PHP page. They load the kit from jsDelivr, straight 
 </html>
 ```
 
-On pages with charts, add `xsenze-charts.min.js` from the same address after the main script. On pages with a chat or a quiz, add `xsenze-apps.min.js` the same way. On pages with tools (panels, split views, colour and maths), add `xsenze-tools.min.css` after the main stylesheet and `xsenze-tools.min.js` after the main script. For effects (old-TV screen, index list and menu, prompt links, side notes, corner marks, live dot, small print), add `xsenze-fx.min.css` after the main stylesheet.
+On pages with charts, add `xsenze-charts.min.js` from the same address after the main script. On pages with a chat or a quiz, add `xsenze-apps.min.js` the same way. On pages with tools (panels, split views, colour and maths), add `xsenze-tools.min.css` after the main stylesheet and `xsenze-tools.min.js` after the main script. For effects (old-TV screen, index list and menu, prompt links, side notes, corner marks, live dot, small print), add `xsenze-fx.min.css` after the main stylesheet; the moving effects (dot-matrix picture, glitch, water reflection, pixel preloader) also need `xsenze-fx.min.js` after the main script.
 
 With npm, install the release from GitHub; the import name is `xsenze-ui`:
 
@@ -53,9 +53,11 @@ import apps from 'xsenze-ui/apps';
 import tools from 'xsenze-ui/tools';
 import 'xsenze-ui/tools.css';
 import 'xsenze-ui/fx.css'; // optional effects
+import fx from 'xsenze-ui/fx';
 Xsenze.use(charts);
 Xsenze.use(apps);
 Xsenze.use(tools);
+Xsenze.use(fx);
 ```
 
 To host the files yourself, run `npm install` and `npm run build`, then copy `dist/` into your project. Keep `dist/` together: the stylesheet loads its fonts from the `fonts/` folder beside it.
@@ -93,7 +95,7 @@ Then open <http://localhost:4173/docs/>. The docs cover installation, foundation
 | `dist/xsenze-charts.min.js` | Charts, optional. `dist/xsenze-charts.esm.js` for bundlers (`import charts from 'xsenze-ui/charts'`) |
 | `dist/xsenze-apps.min.js` | Chat and quiz, optional. `dist/xsenze-apps.esm.js` for bundlers (`import apps from 'xsenze-ui/apps'`) |
 | `dist/xsenze-tools.min.css`, `dist/xsenze-tools.min.js` | The tools pack, optional. `dist/xsenze-tools.css` and `dist/xsenze-tools.esm.js` for bundlers (`xsenze-ui/tools.css`, `import tools from 'xsenze-ui/tools'`) |
-| `dist/xsenze-fx.min.css` | The effects pack, optional, styles only. `dist/xsenze-fx.css` for bundlers (`xsenze-ui/fx.css`) |
+| `dist/xsenze-fx.min.css`, `dist/xsenze-fx.min.js` | The effects pack, optional. `dist/xsenze-fx.css` and `dist/xsenze-fx.esm.js` for bundlers (`xsenze-ui/fx.css`, `import fx from 'xsenze-ui/fx'`) |
 | `dist/xsenze-satoshi.css` | Optional: switches headings to Satoshi, for projects with their own copy of the font |
 | `dist/tokens/tokens.css` | CSS variables only |
 | `dist/tokens/tokens.json` | Flat values for each theme |

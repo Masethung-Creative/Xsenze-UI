@@ -12,6 +12,7 @@
 <script src="site.generated.js" defer></script>
 <script src="docs.js" defer></script>
 <script src="../dist/xsenze.js" defer></script>
+<script src="../dist/xsenze-fx.js" defer></script>
 </head>
 <body class="doc" data-page="effects">
 <a class="xz-skip-link" href="#main">Skip to content</a>
@@ -23,7 +24,7 @@
 <header class="doc-hero">
   <p class="xz-overline">Effects</p>
   <h1 class="xz-h1">Screens, marks and small print</h1>
-  <p class="xz-lead">An old-TV screen for pictures and sections, numbered lists and menus, links that read like a terminal, side notes, corner marks, a live dot and a line of small print. They live in one optional stylesheet, so pages that do not use them stay light.</p>
+  <p class="xz-lead">An old-TV screen, photos drawn as dots that tilt in depth, glitches, water that ripples, a pixel preloader, numbered lists and menus, links that read like a terminal, side notes, corner marks, a live dot and a line of small print. They live in an optional pair of files, so pages that do not use them stay light.</p>
 </header>
 
 <!-- ================= FAMILY: START HERE ================= -->
@@ -31,11 +32,11 @@
 <!-- ================= INVENTORY ================= -->
 <section class="doc-section" id="inventory">
   <h2>Inventory</h2>
-  <p>Every effect planned for this pack, and where each one is. <strong>New</strong> parts are on this page now. <strong>Next</strong> parts come in the following batches. Parts that are <strong>left out</strong> say why, and what to use instead.</p>
+  <p>Every effect planned for this pack, and where each one is. <strong>New</strong> parts are on this page now. <strong>Next</strong> parts come in the next batch. Parts that are <strong>left out</strong> say why, and what to use instead.</p>
   <dl class="xz-readings" style="margin-block: var(--xz-space-4) var(--xz-space-6)">
-    <div class="xz-readings__item" style="--xz-level: 100%"><dt>Parts listed</dt><dd>17</dd></div>
-    <div class="xz-readings__item xz-readings__item--success" style="--xz-level: 53%"><dt>New on this page</dt><dd>9</dd></div>
-    <div class="xz-readings__item" style="--xz-level: 41%"><dt>Next</dt><dd>7</dd></div>
+    <div class="xz-readings__item" style="--xz-level: 100%"><dt>Parts listed</dt><dd>18</dd></div>
+    <div class="xz-readings__item xz-readings__item--success" style="--xz-level: 78%"><dt>New on this page</dt><dd>14</dd></div>
+    <div class="xz-readings__item" style="--xz-level: 17%"><dt>Next</dt><dd>3</dd></div>
     <div class="xz-readings__item xz-readings__item--warning" style="--xz-level: 6%"><dt>Left out</dt><dd>1</dd></div>
   </dl>
 
@@ -45,10 +46,11 @@
     <tbody>
       <tr><td>Old-TV screen</td><td>Scan lines, dark corners, grain, colour fringing and flicker over a picture, video or section</td><td><a class="xz-link" href="#crt"><code>xz-crt</code></a></td><td>New</td></tr>
       <tr><td>Curved glass</td><td>Rounded, shaded edges, like the front of a picture tube</td><td><a class="xz-link" href="#crt--styles"><code>xz-crt--curve</code></a></td><td>New</td></tr>
-      <tr><td>Dot-matrix picture</td><td>A photo drawn as dots or squares, raised by brightness so it tilts in depth with the pointer</td><td>A style of the <a class="xz-link" href="blocks.html#dotfield">dot field</a></td><td>Next</td></tr>
-      <tr><td>Glitch band</td><td>Bands of the picture slide sideways for a moment</td><td>Effects script</td><td>Next</td></tr>
-      <tr><td>Water reflection</td><td>The bottom of a picture ripples like water</td><td>Effects script</td><td>Next</td></tr>
-      <tr><td>Real 3D scenes</td><td>A camera flying through modelled rooms and streets</td><td>Left out: it needs a 3D engine and heavy models. Use the 2.5D scene, next</td><td>Left out</td></tr>
+      <tr><td>Dot-matrix picture</td><td>A photo drawn as dots or squares, raised by brightness so it tilts in depth with the pointer</td><td><a class="xz-link" href="#dot-picture"><code>data-xz-dotimage</code></a>, in the <a class="xz-link" href="blocks.html#dotfield">dot field</a> family</td><td>New</td></tr>
+      <tr><td>Glitch band</td><td>Bands of a picture or title slide sideways for a moment</td><td><a class="xz-link" href="#glitch"><code>data-xz-glitch</code></a></td><td>New</td></tr>
+      <tr><td>Water reflection</td><td>The bottom of a photo mirrors the part above it and ripples</td><td><a class="xz-link" href="#water"><code>data-xz-ripple</code></a></td><td>New</td></tr>
+      <tr><td>2.5D scene</td><td>Flat photos and cut-outs on layers that move apart with the pointer and scroll</td><td>Effects script</td><td>Next</td></tr>
+      <tr><td>Real 3D scenes</td><td>A camera flying through modelled rooms and streets</td><td>Left out: it needs a 3D engine and heavy models. Use the 2.5D scene</td><td>Left out</td></tr>
     </tbody>
   </table></div>
 
@@ -72,7 +74,7 @@
       <tr><td>Corner marks</td><td>A thin "+" on each corner of a box</td><td><a class="xz-link" href="#corner-marks"><code>xz-corners</code></a></td><td>New</td></tr>
       <tr><td>Live dot</td><td>A small blinking light beside a word</td><td><a class="xz-link" href="#live-dot"><code>xz-livedot</code></a></td><td>New</td></tr>
       <tr><td>Small print</td><td>Three short lines along the bottom: start, centre, end</td><td><a class="xz-link" href="#small-print"><code>xz-fineprint</code></a></td><td>New</td></tr>
-      <tr><td>Pixel preloader</td><td>A pixel picture on a grid, the word "Loading" and a thin bar</td><td>Effects script, in the <a class="xz-link" href="components.html#loading--family">loaders family</a></td><td>Next</td></tr>
+      <tr><td>Pixel preloader</td><td>A pixel picture on a grid, the word "Loading" and a thin bar</td><td><a class="xz-link" href="#preloader"><code>data-xz-preloader</code></a>, in the <a class="xz-link" href="components.html#loading--family">loaders family</a></td><td>New</td></tr>
       <tr><td>Pixel display text</td><td>Dot-matrix lettering for big titles</td><td>Style for display text</td><td>Next</td></tr>
     </tbody>
   </table></div>
@@ -81,29 +83,35 @@
 <!-- ================= ADD THE FILE ================= -->
 <section class="doc-section" id="add-effects">
   <h2>Add the effects file</h2>
-  <p>Everything on this page is one stylesheet. Load it after the kit's own stylesheet, on the pages that use it.</p>
+  <p>The pack is one stylesheet and one script. Load them after the kit's own files, on the pages that use them. The stylesheet alone covers the still parts: the old-TV screen, lists, links, the menu, notes, marks and small print. The dot-matrix picture, glitch band, water reflection and preloader also need the script.</p>
   <h3 id="add-effects--cdn">From the CDN</h3>
   <textarea class="doc-snippet" data-lang="html" hidden>
     <link rel="stylesheet" href="__XZ_CDN__/xsenze.min.css">
     <link rel="stylesheet" href="__XZ_CDN__/xsenze-fx.min.css">
     <script src="__XZ_CDN__/xsenze.min.js" defer></script>
+    <script src="__XZ_CDN__/xsenze-fx.min.js" defer></script>
   </textarea>
   <h3 id="add-effects--npm">With npm</h3>
   <textarea class="doc-snippet" hidden>
     import 'xsenze-ui/css';
     import 'xsenze-ui/fx.css';
+    import Xsenze from 'xsenze-ui';
+    import fx from 'xsenze-ui/fx';
+    Xsenze.use(fx);
   </textarea>
   <h3 id="add-effects--steps">Integration steps</h3>
   <ol>
-    <li>Add the stylesheet above. The parts on this page need no script of their own; the menu opens with the kit's drawer.</li>
+    <li>Add the files above. The script finds its parts by their <code class="xz-code">data-xz-*</code> attributes and starts them on page load; markup added later starts with <code class="xz-code">Xsenze.init(element)</code>. The menu opens with the kit's own drawer.</li>
     <li>Copy a part's markup from this page and change the words, pictures and links. Keep the classes.</li>
     <li>Use your own pictures, or free ones you may share. The photos on this page are in the public domain.</li>
-    <li>Check the page with less motion switched on: grain, flicker and the live dot stand still, and nothing is lost.</li>
+    <li>The dot-matrix picture reads the photo's pixels, so the photo must come from your own site, or from a server that allows it (CORS, with <code class="xz-code">crossorigin</code> on the image). Otherwise the plain photo shows.</li>
+    <li>Check the page with less motion switched on: grain, flicker, glitches, ripples and the live dot stand still, and nothing is lost.</li>
   </ol>
   <div class="doc-table-wrap"><table class="doc-table">
     <thead><tr><th>File</th><th>Size, gzipped</th><th>Holds</th></tr></thead>
     <tbody>
-      <tr><td><code>xsenze-fx.min.css</code></td><td data-doc-size="fxCss">3 KB</td><td>Every style on this page</td></tr>
+      <tr><td><code>xsenze-fx.min.css</code></td><td data-doc-size="fxCss">4 KB</td><td>Every style on this page</td></tr>
+      <tr><td><code>xsenze-fx.min.js</code></td><td data-doc-size="fx">4 KB</td><td>Dot-matrix picture, glitch band, water reflection and pixel preloader</td></tr>
     </tbody>
   </table></div>
   <h3 id="add-effects--tokens">Design tokens</h3>
@@ -115,6 +123,8 @@
       <tr><td><code>--xz-crt-gap</code></td><td>Distance between scan lines</td><td>3px</td></tr>
       <tr><td><code>--xz-crt-grain</code></td><td>Strength of the grain, 0 to 1</td><td>0.1</td></tr>
       <tr><td><code>--xz-crt-vignette</code></td><td>Darkness of the corners, 0 to 1</td><td>0.55</td></tr>
+      <tr><td><code>--xz-dotimage-bg</code></td><td>Background behind the dots</td><td>#050505; none with <code>data-xz-mono</code></td></tr>
+      <tr><td><code>--xz-preloader-pixel</code></td><td>Size of one square of the preloader picture, on <code>xz-preloader__art</code></td><td>10px</td></tr>
       <tr><td><code>--xz-corners-size</code>, <code>--xz-corners-color</code></td><td>Size and colour of the corner marks</td><td>0.875rem, <code>--xz-text-subtle</code></td></tr>
     </tbody>
   </table></div>
@@ -169,6 +179,73 @@
       <tr><td><code>xz-crt--flicker</code></td><td>The brightness dips now and then. Stops with less motion.</td></tr>
     </tbody>
   </table></div>
+</section>
+
+<!-- ================= DOT-MATRIX PICTURE ================= -->
+<section class="doc-section" id="dot-picture">
+  <h2>Dot-matrix picture</h2>
+  <p class="doc-family-note"><i data-xz-icon="layers" data-size="sm"></i><span>A picture style of the <a class="xz-link" href="blocks.html#dotfield">dot field</a>: the plain dot field drifts behind a section; this one draws a photo.</span></p>
+  <p>Redraws a photo as dots, or squares, in the photo's own colours. Brighter dots stand higher, so as the pointer moves over the picture it tilts and the bright dots shift further than the dark ones: a 2.5D look from a flat photo. The dots grow outwards from the middle the first time it comes into view. The photo stays in the page for its alt text, and shows as it is without the script.</p>
+  <div class="doc-example" data-layout="block">
+    <div data-xz-dotimage style="aspect-ratio: 16 / 9; max-width: 44rem">
+      <img src="assets/photos/night-street.jpg" alt="A city street at night under neon signs, drawn in coloured dots">
+    </div>
+  </div>
+  <h3 id="dot-picture--styles">Squares, size and one colour</h3>
+  <p><code class="xz-code">data-xz-dotimage="square"</code> draws squares. <code class="xz-code">data-xz-cell</code> sets the distance between dots in pixels; <code class="xz-code">data-xz-lift</code> how far the bright dots move (0 keeps them still). <code class="xz-code">data-xz-mono</code> draws every dot in the text colour on the page background, so it follows the theme.</p>
+  <div class="doc-example" data-layout="block">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: var(--xz-space-4); width: 100%">
+      <figure style="margin: 0"><div data-xz-dotimage="square" data-xz-cell="10" style="aspect-ratio: 4 / 3"><img src="assets/photos/alley.jpg" alt="A night alley drawn in coloured squares"></div><figcaption class="xz-caption">square, cell 10</figcaption></figure>
+      <figure style="margin: 0"><div data-xz-dotimage data-xz-cell="6" data-xz-lift="2" style="aspect-ratio: 4 / 3"><img src="assets/photos/alley.jpg" alt="A night alley drawn in fine dots"></div><figcaption class="xz-caption">cell 6, lift 2</figcaption></figure>
+      <figure style="margin: 0"><div data-xz-dotimage data-xz-mono data-xz-cell="7" style="aspect-ratio: 4 / 3"><img src="assets/photos/alley.jpg" alt="A night alley drawn in dots of one colour"></div><figcaption class="xz-caption">mono</figcaption></figure>
+    </div>
+  </div>
+  <div class="doc-table-wrap"><table class="doc-table">
+    <thead><tr><th>Attribute</th><th>Use</th><th>Default</th></tr></thead>
+    <tbody>
+      <tr><td><code>data-xz-dotimage</code></td><td>On a box holding one <code>img</code>. <code>="square"</code> for squares.</td><td>Round dots</td></tr>
+      <tr><td><code>data-xz-cell</code></td><td>Distance between dots, in pixels (3 or more)</td><td>8</td></tr>
+      <tr><td><code>data-xz-lift</code></td><td>How far bright dots move with the pointer; 0 for none</td><td>1</td></tr>
+      <tr><td><code>data-xz-floor</code></td><td>Brightness below which no dot is drawn, 0 to 1</td><td>0.06</td></tr>
+      <tr><td><code>data-xz-mono</code></td><td>One colour: the text colour, on the page background</td><td>Off</td></tr>
+      <tr><td><code>el.xzDotImage.redraw()</code></td><td>Draw again, for example after changing the photo</td><td></td></tr>
+    </tbody>
+  </table></div>
+  <p>The tilt follows a mouse or pen, never touch, and stays still with less motion.</p>
+</section>
+
+<!-- ================= GLITCH BAND ================= -->
+<section class="doc-section" id="glitch">
+  <h2>Glitch band</h2>
+  <p>For a moment, a few thin bands of a picture or a title slide sideways with a red and blue split, like a bad signal. It plays when the pointer arrives or the part gets focus, now and then while it is on screen with <code class="xz-code">data-xz-glitch="auto"</code>, or only when your script calls <code class="xz-code">el.xzGlitch.run()</code> with <code class="xz-code">data-xz-glitch="manual"</code>. It never plays with less motion.</p>
+  <div class="doc-example" data-layout="block">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: var(--xz-space-4); width: 100%; align-items: center">
+      <div class="xz-crt xz-crt--soft" data-xz-glitch style="aspect-ratio: 4 / 3"><img src="assets/photos/night-street.jpg" alt="A city street at night under neon signs"></div>
+      <div style="display: grid; place-items: center; gap: var(--xz-space-4)">
+        <p class="xz-h2" data-xz-glitch="auto" style="margin: 0; text-transform: uppercase">Signal lost</p>
+        <button class="xz-btn" type="button" id="gl-run">Run the glitch</button>
+      </div>
+    </div>
+  </div>
+  <div class="doc-table-wrap"><table class="doc-table">
+    <thead><tr><th>Attribute</th><th>Use</th></tr></thead>
+    <tbody>
+      <tr><td><code>data-xz-glitch</code></td><td>On a picture box or a title. Plays on hover and focus.</td></tr>
+      <tr><td><code>data-xz-glitch="auto"</code></td><td>Plays every few seconds while on screen. Use one per screen at most.</td></tr>
+      <tr><td><code>data-xz-glitch="manual"</code>, <code>el.xzGlitch.run()</code></td><td>Plays only when your script asks, for example when a slide changes.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- ================= WATER REFLECTION ================= -->
+<section class="doc-section" id="water">
+  <h2>Water reflection</h2>
+  <p>The bottom of a photo becomes water: it mirrors the part above it, a little darker, and ripples. It runs only while the photo is on screen, and with less motion the water is still. <code class="xz-code">data-xz-ripple="0.3"</code> sets the share of the height under water, from 0.1 to 0.6.</p>
+  <div class="doc-example" data-layout="block">
+    <div class="xz-crt xz-crt--soft" data-xz-ripple="0.35" style="aspect-ratio: 16 / 9; max-width: 44rem">
+      <img src="assets/photos/night-street.jpg" alt="A city street at night under neon signs, reflected in water at the bottom">
+    </div>
+  </div>
 </section>
 
 <!-- ================= FAMILY: LISTS, LINKS AND MENUS ================= -->
@@ -344,6 +421,53 @@
   </table></div>
 </section>
 
+<!-- ================= FAMILY: LOADERS ================= -->
+<p class="doc-family-label" id="family-loaders">Loaders</p>
+<!-- ================= PIXEL PRELOADER ================= -->
+<section class="doc-section" id="preloader">
+  <h2>Pixel preloader</h2>
+  <p class="doc-family-note"><i data-xz-icon="layers" data-size="sm"></i><span>Part of the <a class="xz-link" href="components.html#loading--family">loaders family</a>: every loader side by side.</span></p>
+  <p>A cover for a page that needs a moment, such as one full of large photos: a pixel picture lights up square by square, with the word "Loading" and a thin bar, over a faint grid. With <code class="xz-code">data-xz-preloader="page"</code> it follows the page's pictures and fades out when the page has loaded. It tells screen readers it is loading, and "Ready" when done. Without the script it hides itself after six seconds, so it never blocks a page.</p>
+  <p>Here it sits inside a box with <code class="xz-code">xz-preloader--inline</code>, and waits for the buttons.</p>
+  <div class="doc-example" data-layout="block">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: var(--xz-space-4); width: 100%">
+      <div style="position: relative; height: 16rem; overflow: hidden; border-radius: var(--xz-radius-surface)">
+        <div class="xz-preloader xz-preloader--inline" data-xz-preloader="manual" id="pl-ring">
+          <p class="xz-preloader__label">Loading</p>
+        </div>
+      </div>
+      <div class="xz-crt xz-crt--curve xz-crt--strong" data-theme="dark" style="position: relative; height: 16rem">
+        <div class="xz-preloader xz-preloader--inline" data-xz-preloader="manual" id="pl-book" data-xz-pixels="000000000000000 011111101111110 010000101000010 010110101011010 010000101000010 010110101011010 010000101000010 010110101011010 011111101111110 000000111000000">
+          <p class="xz-preloader__label">Loading lessons</p>
+        </div>
+      </div>
+    </div>
+    <div style="display: flex; justify-content: center; gap: var(--xz-space-3); margin-top: var(--xz-space-4)">
+      <button class="xz-btn xz-btn--primary" type="button" id="pl-play">Play</button>
+      <button class="xz-btn" type="button" id="pl-reset">Reset</button>
+    </div>
+  </div>
+  <h3 id="preloader--page">For a whole page</h3>
+  <p>Put it first in the body. It covers the screen and fades out by itself.</p>
+  <textarea class="doc-snippet" data-lang="html" hidden>
+    <div class="xz-preloader" data-xz-preloader="page" data-theme="dark">
+      <p class="xz-preloader__label">Loading</p>
+    </div>
+  </textarea>
+  <div class="doc-table-wrap"><table class="doc-table">
+    <thead><tr><th>Attribute or method</th><th>Use</th><th>Default</th></tr></thead>
+    <tbody>
+      <tr><td><code>data-xz-preloader="page"</code></td><td>Follows the page's pictures; fades out when the page has loaded</td><td>page</td></tr>
+      <tr><td><code>data-xz-preloader="manual"</code></td><td>Waits for <code>el.xzPreloader.set(0.4)</code> and <code>el.xzPreloader.done()</code>. <code>reset()</code> starts again.</td><td></td></tr>
+      <tr><td><code>data-xz-pixels</code></td><td>The picture: rows of 0 and 1, split by spaces</td><td>A ring with a dot</td></tr>
+      <tr><td><code>data-xz-min</code></td><td>Shortest time on screen for a page, in milliseconds, so it never just flashes</td><td>600</td></tr>
+      <tr><td><code>data-xz-done-label</code></td><td>Words said when loading ends</td><td>Ready</td></tr>
+      <tr><td><code>xz-preloader--inline</code></td><td>Fills its nearest positioned box instead of the screen</td><td></td></tr>
+      <tr><td><code>xz:loaded</code></td><td>Fired when it is done</td><td></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
 <!-- ================= FAMILY: FOOTERS ================= -->
 <p class="doc-family-label" id="family-footers">Footers</p>
 <!-- ================= SMALL PRINT ================= -->
@@ -358,15 +482,15 @@
     </footer>
   </div>
   <h3 id="small-print--together">All together</h3>
-  <p>A closing screen made from the parts on this page: an old-TV photo, a title in corner marks, prompt links and small print. The full closing section, with the ripple, comes with the next batch.</p>
+  <p>A closing screen made from the parts on this page: an old-TV photo with water at the bottom, a title in corner marks that glitches now and then, prompt links and small print. The closing section block, ready to drop into a page, comes with the next batch.</p>
   <div class="doc-example" data-layout="block">
-    <div class="xz-crt xz-crt--curve xz-crt--cover" style="min-height: 30rem; max-width: 52rem">
+    <div class="xz-crt xz-crt--curve xz-crt--cover" data-xz-ripple="0.3" style="min-height: 30rem; max-width: 52rem">
       <img src="assets/photos/alley.jpg" alt="" loading="lazy">
       <div class="xz-crt__over" style="justify-content: space-between">
         <span></span>
         <div style="display: flex; flex-direction: column; align-items: center; gap: var(--xz-space-5)">
           <div class="xz-corners" style="--xz-corners-color: #fff; padding: var(--xz-space-4) var(--xz-space-6)">
-            <p class="xz-h2" style="margin: 0; text-transform: uppercase">Let's talk about<br>your next project</p>
+            <p class="xz-h2" data-xz-glitch="auto" style="margin: 0; text-transform: uppercase">Let's talk about<br>your next project</p>
           </div>
           <ul class="xz-prompts" aria-label="Contact">
             <li><a class="xz-link--prompt" href="#small-print--together">Mail</a></li>
@@ -403,6 +527,25 @@
     if (!btn) return;
     for (const b of ix.querySelectorAll('.xz-index__item')) b.setAttribute('aria-pressed', String(b === btn));
     shows.textContent = btn.dataset.shows;
+  });
+  // Glitch demo: the button runs the glitch on the photo beside it.
+  document.getElementById('gl-run').addEventListener('click', () => document.querySelector('#glitch [data-xz-glitch]').xzGlitch?.run());
+  // Preloader demo: Play fills both preloaders over about two seconds; Reset empties them.
+  const loaders = ['pl-ring', 'pl-book'].map((id) => document.getElementById(id));
+  let playing = 0;
+  document.getElementById('pl-play').addEventListener('click', () => {
+    clearInterval(playing);
+    loaders.forEach((l) => l.xzPreloader?.reset());
+    let share = 0;
+    playing = setInterval(() => {
+      share += 0.08 + Math.random() * 0.08;
+      loaders.forEach((l) => (share >= 1 ? l.xzPreloader?.done() : l.xzPreloader?.set(share)));
+      if (share >= 1) clearInterval(playing);
+    }, 180);
+  });
+  document.getElementById('pl-reset').addEventListener('click', () => {
+    clearInterval(playing);
+    loaders.forEach((l) => l.xzPreloader?.reset());
   });
   // File sizes from the last build.
   addEventListener('DOMContentLoaded', () => {
