@@ -1,4 +1,5 @@
-// Optional effects: dot-matrix picture, glitch band, water reflection, pixel preloader, showcase and 2.5D scene.
+// Optional effects: dot-matrix picture, glitch band, water reflection, pixel preloader, showcase, 2.5D scene,
+// bead trail, sway and text scramble.
 // Browser: load dist/xsenze-fx.min.css after the kit's stylesheet and dist/xsenze-fx.min.js after its script.
 // Bundlers: import Xsenze from 'xsenze-ui'; import 'xsenze-ui/fx.css'; import fx from 'xsenze-ui/fx'; Xsenze.use(fx);
 import { initDotImages } from './dotimage.js';
@@ -7,6 +8,9 @@ import { initRipples } from './ripple.js';
 import { initPreloaders } from './preloader.js';
 import { initShowcases } from './showcase.js';
 import { initScenes } from './scene.js';
+import { initBeads } from './beads.js';
+import { initSways } from './sway.js';
+import { initScrambles } from './scramble.js';
 
 const plugin = {
   name: 'fx',
@@ -18,6 +22,9 @@ const plugin = {
     // The showcase runs after the glitch, so its screen can glitch on change.
     initShowcases(root, helpers);
     initScenes(root, helpers);
+    initBeads(root, helpers);
+    initSways(root, helpers);
+    initScrambles(root, helpers);
   },
 };
 

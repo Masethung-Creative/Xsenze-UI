@@ -572,6 +572,345 @@ var XsenzeFx = (() => {
     }
   }
 
+  // src/js/fx/beads.js
+  var TAU2 = Math.PI * 2;
+  var sprite = null;
+  function shade() {
+    if (sprite) return sprite;
+    sprite = document.createElement("canvas");
+    sprite.width = sprite.height = 64;
+    const g = sprite.getContext("2d");
+    const r = g.createRadialGradient(22, 20, 2, 32, 32, 32);
+    r.addColorStop(0, "rgba(255,255,255,0.75)");
+    r.addColorStop(0.25, "rgba(255,255,255,0.18)");
+    r.addColorStop(0.7, "rgba(0,0,0,0)");
+    r.addColorStop(1, "rgba(0,0,0,0.45)");
+    g.fillStyle = r;
+    g.beginPath();
+    g.arc(32, 32, 32, 0, TAU2);
+    g.fill();
+    return sprite;
+  }
+  function initBeads(root, H) {
+    for (const box of $$("[data-xz-beads]", root)) {
+      let step = function(now) {
+        frame = 0;
+        const dt = Math.min(0.05, last ? (now - last) / 1e3 : 1 / 60);
+        last = now;
+        const R = num("data-xz-radius", 110);
+        const push = num("data-xz-push", 1);
+        const limit = R * 1.4;
+        if (inside) {
+          const k = 1 - Math.exp(-60 * dt);
+          px += (tx - px) * k;
+          py += (ty - py) * k;
+          const dx = px - lx;
+          const dy = py - ly;
+          if (dx * dx + dy * dy > 1e-4) {
+            vx = dx / dt;
+            vy = dy / dt;
+          } else {
+            vx *= Math.exp(-15 * dt);
+            vy *= Math.exp(-15 * dt);
+          }
+          lx = px;
+          ly = py;
+          const speed = Math.hypot(vx, vy);
+          if (speed > 1) {
+            const gain = smooth(0, 60, speed) * Math.min(speed, 2400) * 1.6 * push;
+            const ux = vx / speed;
+            const uy = vy / speed;
+            near(px, py, R, (c) => {
+              const f = smooth(R, 0, Math.hypot(c.hx + c.ox - px, c.hy + c.oy - py));
+              if (f <= 0) return;
+              c.vx += ux * f * gain * dt * 6;
+              c.vy += uy * f * gain * dt * 6;
+              active.add(c);
+            });
+          }
+          near(px, py, R, (c) => active.add(c));
+        }
+        if (wave) {
+          wave.t += dt / 1.5;
+          if (wave.t >= 1) wave = null;
+          else {
+            const e = 1 - (1 - wave.t) * (1 - wave.t);
+            const front = e * Math.max(W, Hh) * 0.9;
+            near(wave.x, wave.y, front + cell * 2, (c) => {
+              const dx = c.hx - wave.x;
+              const dy = c.hy - wave.y;
+              const d = Math.hypot(dx, dy) || 1;
+              const f = smooth(cell * 2, 0, Math.abs(d - front)) * (1 - wave.t);
+              if (f <= 0) return;
+              c.vx += dx / d * f * 70 * dt * 6;
+              c.vy += dy / d * f * 70 * dt * 6;
+              active.add(c);
+            });
+          }
+        }
+        const damp = Math.exp(-7 * dt);
+        const spring = 30 * dt;
+        for (const c of active) {
+          c.vx = (c.vx - c.ox * spring) * damp;
+          c.vy = (c.vy - c.oy * spring) * damp;
+          c.ox += c.vx * dt;
+          c.oy += c.vy * dt;
+          if (Math.hypot(c.ox, c.oy) > limit) {
+            c.ox = c.oy = c.vx = c.vy = 0;
+            c.a = 0;
+          }
+          if (c.a < 1) c.a = Math.min(1, c.a + dt * 1.6);
+          const still = Math.abs(c.ox) + Math.abs(c.oy) < 0.15 && Math.abs(c.vx) + Math.abs(c.vy) < 2 && c.a >= 1;
+          const under = inside && Math.hypot(c.hx - px, c.hy - py) < R;
+          if (still && !under) {
+            c.ox = c.oy = c.vx = c.vy = 0;
+            active.delete(c);
+          }
+        }
+        draw();
+        if (active.size || wave || inside && Math.hypot(vx, vy) > 1) request();
+      }, draw = function() {
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, W, Hh);
+        if (!active.size) return;
+        const R = num("data-xz-radius", 110);
+        const ball = shade();
+        ctx.fillStyle = "rgba(0,0,0,0.38)";
+        for (const c of active) {
+          if (Math.abs(c.ox) + Math.abs(c.oy) > cell * 0.5) ctx.fillRect(c.hx - cell / 2, c.hy - cell / 2, cell, cell);
+        }
+        for (const c of active) {
+          const swell = inside ? Math.max(0, 1 - Math.hypot(c.hx - px, c.hy - py) / (R * 0.6)) : 0;
+          const moved = Math.hypot(c.ox, c.oy);
+          if (moved < cell * 0.2 && swell <= 0 && c.a >= 1) continue;
+          const show = Math.max(swell > 0 ? 1 : 0, Math.min(1, moved / (cell * 1.5)));
+          const speed = Math.hypot(c.vx, c.vy);
+          const r = cell * (0.55 + 1.1 * swell * swell + Math.min(0.5, moved / (cell * 6))) * (0.55 + 0.45 * c.a);
+          const stretch = 1 + Math.min(1.4, speed / 260);
+          const x = c.hx + c.ox;
+          const y = c.hy + c.oy;
+          ctx.save();
+          ctx.globalAlpha = 0.95 * c.a * show;
+          ctx.translate(x, y);
+          ctx.rotate(Math.atan2(c.vy, c.vx));
+          ctx.scale(stretch, 1);
+          ctx.fillStyle = c.c;
+          ctx.beginPath();
+          ctx.arc(0, 0, r, 0, TAU2);
+          ctx.fill();
+          ctx.drawImage(ball, -r, -r, r * 2, r * 2);
+          ctx.restore();
+        }
+      };
+      if (ready(box, "Beads")) continue;
+      const img = box.querySelector("img");
+      if (!img) continue;
+      box.classList.add("xz-beads");
+      const canvas = document.createElement("canvas");
+      canvas.className = "xz-beads__canvas";
+      canvas.setAttribute("aria-hidden", "true");
+      img.after(canvas);
+      const ctx = canvas.getContext("2d");
+      const num = (name, fallback) => {
+        const v = parseFloat(box.getAttribute(name));
+        return Number.isFinite(v) ? v : fallback;
+      };
+      let W = 0;
+      let Hh = 0;
+      let dpr = 1;
+      let cell = 9;
+      let cols = 0;
+      let rows = 0;
+      let cells = [];
+      const active = /* @__PURE__ */ new Set();
+      let tx = 0;
+      let ty = 0;
+      let px = 0;
+      let py = 0;
+      let lx = 0;
+      let ly = 0;
+      let vx = 0;
+      let vy = 0;
+      let inside = false;
+      let seeded = false;
+      let wave = null;
+      let frame = 0;
+      let last = 0;
+      const sample = () => {
+        W = box.clientWidth;
+        Hh = box.clientHeight;
+        if (!W || !Hh || !img.naturalWidth) return false;
+        dpr = Math.min(2, window.devicePixelRatio || 1);
+        canvas.width = Math.round(W * dpr);
+        canvas.height = Math.round(Hh * dpr);
+        cell = Math.max(4, num("data-xz-cell", 9));
+        cols = Math.ceil(W / cell);
+        rows = Math.ceil(Hh / cell);
+        const off = document.createElement("canvas");
+        off.width = cols;
+        off.height = rows;
+        const o = off.getContext("2d", { willReadFrequently: true });
+        const s = Math.max(cols / img.naturalWidth, rows / img.naturalHeight);
+        const sw = cols / s;
+        const sh = rows / s;
+        o.drawImage(img, (img.naturalWidth - sw) / 2, (img.naturalHeight - sh) / 2, sw, sh, 0, 0, cols, rows);
+        let data;
+        try {
+          data = o.getImageData(0, 0, cols, rows).data;
+        } catch {
+          return false;
+        }
+        cells = new Array(cols * rows);
+        for (let y = 0; y < rows; y++) {
+          for (let x = 0; x < cols; x++) {
+            const i = (y * cols + x) * 4;
+            const l = (0.2126 * data[i] + 0.7152 * data[i + 1] + 0.0722 * data[i + 2]) / 255;
+            cells[y * cols + x] = { hx: (x + 0.5) * cell, hy: (y + 0.5) * cell, c: `rgb(${data[i]},${data[i + 1]},${data[i + 2]})`, l, ox: 0, oy: 0, vx: 0, vy: 0, a: 1 };
+          }
+        }
+        active.clear();
+        return true;
+      };
+      const request = () => {
+        if (!frame) frame = requestAnimationFrame(step);
+      };
+      const near = (x, y, r, fn) => {
+        const x0 = Math.max(0, Math.floor((x - r) / cell));
+        const x1 = Math.min(cols - 1, Math.floor((x + r) / cell));
+        const y0 = Math.max(0, Math.floor((y - r) / cell));
+        const y1 = Math.min(rows - 1, Math.floor((y + r) / cell));
+        for (let j = y0; j <= y1; j++) for (let i = x0; i <= x1; i++) fn(cells[j * cols + i]);
+      };
+      const smooth = (e0, e1, v) => {
+        const t = Math.max(0, Math.min(1, (v - e0) / (e1 - e0)));
+        return t * t * (3 - 2 * t);
+      };
+      const build = () => {
+        if (sample()) box.classList.add("is-ready");
+      };
+      const begin = () => {
+        build();
+        if (typeof ResizeObserver === "function") {
+          let size = "";
+          new ResizeObserver(() => {
+            const s = `${box.clientWidth}x${box.clientHeight}`;
+            if (s !== size) {
+              size = s;
+              build();
+            }
+          }).observe(box);
+        }
+      };
+      if (img.complete && img.naturalWidth) begin();
+      else img.addEventListener("load", begin, { once: true });
+      const where = (e) => {
+        const r = box.getBoundingClientRect();
+        return [e.clientX - r.left, e.clientY - r.top];
+      };
+      box.addEventListener("pointerenter", (e) => {
+        if (e.pointerType === "touch" || !finePointer() || !H.motionOn() || !cells.length) return;
+        [tx, ty] = where(e);
+        if (!seeded) {
+          px = lx = tx;
+          py = ly = ty;
+          seeded = true;
+        }
+        inside = true;
+        if (!box.hasAttribute("data-xz-no-wave")) wave = { x: tx, y: ty, t: 0 };
+        request();
+      });
+      box.addEventListener("pointermove", (e) => {
+        if (e.pointerType === "touch" || !finePointer() || !H.motionOn() || !cells.length) return;
+        [tx, ty] = where(e);
+        if (!inside) {
+          inside = true;
+          px = lx = tx;
+          py = ly = ty;
+        }
+        request();
+      });
+      box.addEventListener("pointerleave", () => {
+        inside = false;
+        seeded = false;
+        vx = vy = 0;
+        request();
+      });
+      H.onMotion((on) => {
+        if (on) return;
+        inside = false;
+        wave = null;
+        for (const c of active) c.ox = c.oy = c.vx = c.vy = 0;
+        active.clear();
+        draw();
+      });
+    }
+  }
+
+  // src/js/fx/sway.js
+  function initSways(root, H) {
+    for (const box of $$("[data-xz-sway]", root)) {
+      if (ready(box, "Sway")) continue;
+      const media = box.querySelector(":scope > img, :scope > video, :scope > picture");
+      if (!media) continue;
+      box.classList.add("xz-sway");
+      let tx = 0;
+      let ty = 0;
+      let x = 0;
+      let y = 0;
+      let frame = 0;
+      const tick = () => {
+        frame = 0;
+        x += (tx - x) * 0.08;
+        y += (ty - y) * 0.08;
+        media.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) scale(1.06)`;
+        if (Math.abs(tx - x) > 0.05 || Math.abs(ty - y) > 0.05) frame = requestAnimationFrame(tick);
+      };
+      const go = () => frame || (frame = requestAnimationFrame(tick));
+      box.addEventListener("pointermove", (e) => {
+        if (e.pointerType === "touch" || !finePointer() || !H.motionOn()) return;
+        const r = box.getBoundingClientRect();
+        const far = parseFloat(box.getAttribute("data-xz-sway")) || 12;
+        tx = -((e.clientX - r.left) / r.width * 2 - 1) * far;
+        ty = -((e.clientY - r.top) / r.height * 2 - 1) * far;
+        go();
+      });
+      box.addEventListener("pointerleave", () => (tx = ty = 0, go()));
+      H.onMotion((on) => on || (tx = ty = x = y = 0, media.style.transform = ""));
+    }
+  }
+
+  // src/js/fx/scramble.js
+  var GLYPHS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_%#/<>";
+  function initScrambles(root, H) {
+    for (const el of $$("[data-xz-scramble]", root)) {
+      if (ready(el, "Scramble")) continue;
+      const target = [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()) ? el : el.querySelector(":scope > :not(i):not(svg):not(.xz-sr-only)") || el;
+      const textNode = [...target.childNodes].find((n) => n.nodeType === 3 && n.textContent.trim());
+      if (!textNode) continue;
+      const word = textNode.textContent;
+      if (!el.hasAttribute("aria-label") && el.matches("a, button")) el.setAttribute("aria-label", el.textContent.trim().replace(/\s+/g, " "));
+      let timer = 0;
+      const run = () => {
+        if (!H.motionOn()) return;
+        clearInterval(timer);
+        const set = parseFloat(el.getAttribute("data-xz-scramble"));
+        const frames = set > 0 ? Math.round(set) : word.length + 4;
+        let n = 0;
+        timer = setInterval(() => {
+          n += 1;
+          const settled = Math.floor(n / frames * word.length);
+          textNode.textContent = [...word].map((ch, i) => i < settled || ch === " " ? ch : GLYPHS[Math.floor(Math.random() * GLYPHS.length)]).join("");
+          if (n >= frames) {
+            clearInterval(timer);
+            textNode.textContent = word;
+          }
+        }, 32);
+      };
+      el.addEventListener("pointerenter", run);
+      el.addEventListener("focus", run);
+    }
+  }
+
   // src/js/fx/index.js
   var plugin = {
     name: "fx",
@@ -582,6 +921,9 @@ var XsenzeFx = (() => {
       initRipples(root, helpers);
       initShowcases(root, helpers);
       initScenes(root, helpers);
+      initBeads(root, helpers);
+      initSways(root, helpers);
+      initScrambles(root, helpers);
     }
   };
   var index_default = plugin;

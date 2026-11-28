@@ -34,8 +34,8 @@
   <h2>Inventory</h2>
   <p>Every effect planned for this pack, and where each one is. <strong>New</strong> parts are on this page now. One part is <strong>waiting</strong> for a choice of font. Parts that are <strong>left out</strong> say why, and what to use instead.</p>
   <dl class="xz-readings" style="margin-block: var(--xz-space-4) var(--xz-space-6)">
-    <div class="xz-readings__item" style="--xz-level: 100%"><dt>Parts listed</dt><dd>20</dd></div>
-    <div class="xz-readings__item xz-readings__item--success" style="--xz-level: 90%"><dt>New on this page</dt><dd>18</dd></div>
+    <div class="xz-readings__item" style="--xz-level: 100%"><dt>Parts listed</dt><dd>23</dd></div>
+    <div class="xz-readings__item xz-readings__item--success" style="--xz-level: 91%"><dt>New on this page</dt><dd>21</dd></div>
     <div class="xz-readings__item" style="--xz-level: 5%"><dt>Waiting for a choice</dt><dd>1</dd></div>
     <div class="xz-readings__item xz-readings__item--warning" style="--xz-level: 6%"><dt>Left out</dt><dd>1</dd></div>
   </dl>
@@ -48,6 +48,8 @@
       <tr><td>Curved glass</td><td>Rounded, shaded edges, like the front of a picture tube</td><td><a class="xz-link" href="#crt--styles"><code>xz-crt--curve</code></a></td><td>New</td></tr>
       <tr><td>Dot-matrix picture</td><td>A photo drawn as dots or squares, raised by brightness so it tilts in depth with the pointer</td><td><a class="xz-link" href="#dot-picture"><code>data-xz-dotimage</code></a>, in the <a class="xz-link" href="blocks.html#dotfield">dot field</a> family</td><td>New</td></tr>
       <tr><td>Glitch band</td><td>Bands of a picture or title slide sideways for a moment</td><td><a class="xz-link" href="#glitch"><code>data-xz-glitch</code></a></td><td>New</td></tr>
+      <tr><td>Bead trail</td><td>The photo boils into glossy beads along the pointer's path, then settles</td><td><a class="xz-link" href="#beads"><code>data-xz-beads</code></a></td><td>New</td></tr>
+      <tr><td>Sway</td><td>The photo drifts a little towards the pointer</td><td><a class="xz-link" href="#beads--sway-and-scramble"><code>data-xz-sway</code></a></td><td>New</td></tr>
       <tr><td>Water reflection</td><td>The bottom of a photo mirrors the part above it and ripples</td><td><a class="xz-link" href="#water"><code>data-xz-ripple</code></a></td><td>New</td></tr>
       <tr><td>2.5D scene</td><td>Flat photos and cut-outs on layers that move apart with the pointer and scroll</td><td><a class="xz-link" href="#scene"><code>data-xz-scene</code></a></td><td>New</td></tr>
       <tr><td>Real 3D scenes</td><td>A camera flying through modelled rooms and streets</td><td>Left out: it needs a 3D engine and heavy models. Use the 2.5D scene</td><td>Left out</td></tr>
@@ -60,6 +62,7 @@
     <tbody>
       <tr><td>Index list</td><td>Rows numbered [01], [02]… with a dot on the current one</td><td><a class="xz-link" href="#index-list"><code>xz-index</code></a></td><td>New</td></tr>
       <tr><td>Prompt link</td><td>A link with a "&gt;" that steps forward on hover</td><td><a class="xz-link" href="#prompt-link"><code>xz-link--prompt</code></a></td><td>New</td></tr>
+      <tr><td>Text scramble</td><td>A link's letters shuffle and settle on hover and focus</td><td><a class="xz-link" href="#beads--sway-and-scramble"><code>data-xz-scramble</code></a></td><td>New</td></tr>
       <tr><td>Prompt links row</td><td>Several prompt links in a line, such as social links</td><td><a class="xz-link" href="#prompt-link--row"><code>xz-prompts</code></a></td><td>New</td></tr>
       <tr><td>Index menu</td><td>Big numbered rows; the current row in reverse colours</td><td><a class="xz-link" href="#index-menu"><code>xz-indexmenu</code></a>, <code>xz-drawer--index</code></td><td>New</td></tr>
       <tr><td>Curved-screen showcase</td><td>An index list that switches the picture on a curved screen</td><td><a class="xz-link" href="#showcase"><code>data-xz-showcase</code></a></td><td>New</td></tr>
@@ -85,7 +88,7 @@
 <!-- ================= ADD THE FILE ================= -->
 <section class="doc-section" id="add-effects">
   <h2>Add the effects file</h2>
-  <p>The pack is one stylesheet and one script. Load them after the kit's own files, on the pages that use them. The stylesheet alone covers the still parts: the old-TV screen, lists, links, the menu, notes, marks and small print. The dot-matrix picture, glitch band, water reflection, preloader, showcase and 2.5D scene also need the script.</p>
+  <p>The pack is one stylesheet and one script. Load them after the kit's own files, on the pages that use them. The stylesheet alone covers the still parts: the old-TV screen, lists, links, the menu, notes, marks and small print. The dot-matrix picture, bead trail, sway, text scramble, glitch band, water reflection, preloader, showcase and 2.5D scene also need the script.</p>
   <h3 id="add-effects--cdn">From the CDN</h3>
   <textarea class="doc-snippet" data-lang="html" hidden>
     <link rel="stylesheet" href="__XZ_CDN__/xsenze.min.css">
@@ -113,7 +116,7 @@
     <thead><tr><th>File</th><th>Size, gzipped</th><th>Holds</th></tr></thead>
     <tbody>
       <tr><td><code>xsenze-fx.min.css</code></td><td data-doc-size="fxCss">4 KB</td><td>Every style on this page</td></tr>
-      <tr><td><code>xsenze-fx.min.js</code></td><td data-doc-size="fx">5 KB</td><td>Dot-matrix picture, glitch band, water reflection, pixel preloader, showcase and 2.5D scene</td></tr>
+      <tr><td><code>xsenze-fx.min.js</code></td><td data-doc-size="fx">7 KB</td><td>Dot-matrix picture, bead trail, sway, text scramble, glitch band, water reflection, pixel preloader, showcase and 2.5D scene</td></tr>
     </tbody>
   </table></div>
   <h3 id="add-effects--tokens">Design tokens</h3>
@@ -250,6 +253,40 @@
   </div>
 </section>
 
+
+<!-- ================= BEAD TRAIL ================= -->
+<section class="doc-section" id="beads">
+  <h2>Bead trail</h2>
+  <p>Move the pointer across the photo. Where it passes, the picture boils up into glossy beads in its own colours, as if dust were stirred out of it: the beads follow the pointer's path, stretch with its speed, drift, slow down and settle back into the photo. A pointer that rests keeps a swell of beads under it, and coming into the photo sends one ring outwards. Away from the pointer the photo stays as it is.</p>
+  <p>How it works: the photo is split into a grid of cells, each with the colour under it. The pointer is smoothed, and its speed pushes the cells within <code class="xz-code">data-xz-radius</code> along its path. Each cell then moves, slows down and is pulled home; one pushed too far starts again at home and fades back in, so the picture never tears. Only stirred cells are drawn, so a still photo costs nothing.</p>
+  <div class="doc-example" data-layout="block">
+    <div class="xz-crt xz-crt--soft" data-xz-beads data-xz-sway style="aspect-ratio: 16 / 9; max-width: 48rem">
+      <img src="assets/photos/lantern-alley.jpg" alt="Red and white paper lanterns over a narrow restaurant alley at night">
+    </div>
+  </div>
+  <h3 id="beads--sway-and-scramble">Sway and text scramble</h3>
+  <p>Two smaller pointer effects that go with it. <code class="xz-code">data-xz-sway</code> lets the photo drift a few pixels towards the pointer, like looking through a window. <code class="xz-code">data-xz-scramble</code> on a link or a short word shuffles its letters for a moment when the pointer or focus arrives, then settles back from the start; screen readers always hear the real word.</p>
+  <div class="doc-example">
+    <ul class="xz-prompts" aria-label="Contact">
+      <li><a class="xz-link--prompt" href="#beads--sway-and-scramble" data-xz-scramble>LinkedIn</a></li>
+      <li><a class="xz-link--prompt" href="#beads--sway-and-scramble" data-xz-scramble>Mail</a></li>
+      <li><a class="xz-link--prompt" href="#beads--sway-and-scramble" data-xz-scramble>Instagram</a></li>
+    </ul>
+  </div>
+  <div class="doc-table-wrap"><table class="doc-table">
+    <thead><tr><th>Attribute</th><th>Use</th><th>Default</th></tr></thead>
+    <tbody>
+      <tr><td><code>data-xz-beads</code></td><td>On a box holding one <code>img</code>, such as a closing section or an old-TV screen.</td><td></td></tr>
+      <tr><td><code>data-xz-cell</code></td><td>Size of one bead, in pixels (4 or more). Smaller is finer and costs more.</td><td>9</td></tr>
+      <tr><td><code>data-xz-radius</code></td><td>How far around the pointer the photo is stirred, in pixels.</td><td>110</td></tr>
+      <tr><td><code>data-xz-push</code></td><td>How hard the pointer pushes; 0.5 is gentler, 2 throws beads further.</td><td>1</td></tr>
+      <tr><td><code>data-xz-no-wave</code></td><td>No ring when the pointer comes in.</td><td>Ring on</td></tr>
+      <tr><td><code>data-xz-sway="12"</code></td><td>The photo drifts towards the pointer, up to this many pixels.</td><td>12</td></tr>
+      <tr><td><code>data-xz-scramble</code></td><td>Letters shuffle on hover and focus. A number sets how many steps it takes.</td><td>Length + 4</td></tr>
+    </tbody>
+  </table></div>
+  <p>All three follow a mouse or pen, never touch, and stand still with less motion. The bead trail reads the photo's pixels, so the photo must come from your own site or allow it (CORS); otherwise it stays plain.</p>
+</section>
 
 <!-- ================= 2.5D SCENE ================= -->
 <section class="doc-section" id="scene">
@@ -573,18 +610,18 @@
 <section class="doc-section" id="closing">
   <h2>Closing section</h2>
   <p class="doc-family-note"><i data-xz-icon="layers" data-size="sm"></i><span>Part of the footers: see also the <a class="xz-link" href="components.html#navigation--footer">footer</a> and the <a class="xz-link" href="blocks.html#footer-block">footer block</a>.</span></p>
-  <p>The last screen of a page: a full-height photo with water at the bottom, a big title in corner marks that glitches now and then, a short line, links and small print. It is built from the parts above with one class, <code class="xz-code">xz-closing</code>, which sets the height and lays out the middle and the bottom.</p>
+  <p>The last screen of a page: a full-height photo that boils into beads under the pointer and drifts with it, water at the bottom, a big title in corner marks that glitches now and then, a short line, links whose letters scramble on hover, and small print. It is built from the parts above with one class, <code class="xz-code">xz-closing</code>, which sets the height and lays out the middle and the bottom.</p>
   <div class="doc-example" data-layout="block">
-    <section class="xz-closing xz-crt xz-crt--cover" data-xz-ripple="0.3" style="--xz-closing-height: 34rem; width: 100%" aria-labelledby="cl-title">
-      <img src="assets/photos/alley.jpg" alt="">
+    <section class="xz-closing xz-crt xz-crt--cover" data-xz-ripple="0.3" data-xz-beads data-xz-sway style="--xz-closing-height: 34rem; width: 100%" aria-labelledby="cl-title">
+      <img src="assets/photos/lantern-alley.jpg" alt="">
       <div class="xz-crt__over">
         <div class="xz-closing__body">
           <div class="xz-corners"><h3 class="xz-closing__title" id="cl-title" data-xz-glitch="auto">Let's talk about<br>your next project</h3></div>
           <p class="xz-closing__lead">Fill in a short form and hear back within a day</p>
           <ul class="xz-prompts" aria-label="Contact">
-            <li><a class="xz-link--prompt" href="#closing">Mail</a></li>
-            <li><a class="xz-link--prompt" href="#closing">LinkedIn</a></li>
-            <li><a class="xz-link--prompt" href="#closing">Instagram</a></li>
+            <li><a class="xz-link--prompt" href="#closing" data-xz-scramble>Mail</a></li>
+            <li><a class="xz-link--prompt" href="#closing" data-xz-scramble>LinkedIn</a></li>
+            <li><a class="xz-link--prompt" href="#closing" data-xz-scramble>Instagram</a></li>
           </ul>
         </div>
         <div class="xz-fineprint">

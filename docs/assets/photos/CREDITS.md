@@ -7,4 +7,5 @@ The docs and the portfolio template use these photos. Each one is in the public 
 | night-street.jpg | https://commons.wikimedia.org/wiki/File:Hong_Kong_night_street_2.jpg | CC0 1.0 |
 | alley.jpg | https://commons.wikimedia.org/wiki/File:Alley_in_Scicli_by_night.jpg | CC0 1.0 |
 | lane.jpg | https://commons.wikimedia.org/wiki/File:Kamran_Alley_-_Night_-_Tehran.jpg | CC0 1.0 |
+| lantern-alley.jpg | https://commons.wikimedia.org/wiki/File:Yakitori_alley,_Shinjuku-ku,_Japan_(Unsplash).jpg (cropped) | CC0 1.0 |
 | circuit.jpg | https://commons.wikimedia.org/wiki/File:Circuit_board_after_manual_etching.jpg | CC0 1.0 |
