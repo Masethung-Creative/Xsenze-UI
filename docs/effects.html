@@ -24,7 +24,7 @@
 <header class="doc-hero">
   <p class="xz-overline">Effects</p>
   <h1 class="xz-h1">Screens, marks and small print</h1>
-  <p class="xz-lead">An old-TV screen, photos drawn as dots that tilt in depth, glitches, water that ripples, a pixel preloader, numbered lists and menus, links that read like a terminal, side notes, corner marks, a live dot and a line of small print. They live in an optional pair of files, so pages that do not use them stay light.</p>
+  <p class="xz-lead">An old-TV screen, photos drawn as dots that tilt in depth, glitches, water that ripples, a pixel preloader, a 2.5D scene, a showcase on a curved screen, a closing section, numbered lists and menus, links that read like a terminal, side notes, corner marks, a live dot and a line of small print. They live in an optional pair of files, so pages that do not use them stay light.</p>
 </header>
 
 <!-- ================= FAMILY: START HERE ================= -->
@@ -32,11 +32,11 @@
 <!-- ================= INVENTORY ================= -->
 <section class="doc-section" id="inventory">
   <h2>Inventory</h2>
-  <p>Every effect planned for this pack, and where each one is. <strong>New</strong> parts are on this page now. <strong>Next</strong> parts come in the next batch. Parts that are <strong>left out</strong> say why, and what to use instead.</p>
+  <p>Every effect planned for this pack, and where each one is. <strong>New</strong> parts are on this page now. One part is <strong>waiting</strong> for a choice of font. Parts that are <strong>left out</strong> say why, and what to use instead.</p>
   <dl class="xz-readings" style="margin-block: var(--xz-space-4) var(--xz-space-6)">
-    <div class="xz-readings__item" style="--xz-level: 100%"><dt>Parts listed</dt><dd>18</dd></div>
-    <div class="xz-readings__item xz-readings__item--success" style="--xz-level: 78%"><dt>New on this page</dt><dd>14</dd></div>
-    <div class="xz-readings__item" style="--xz-level: 17%"><dt>Next</dt><dd>3</dd></div>
+    <div class="xz-readings__item" style="--xz-level: 100%"><dt>Parts listed</dt><dd>20</dd></div>
+    <div class="xz-readings__item xz-readings__item--success" style="--xz-level: 90%"><dt>New on this page</dt><dd>18</dd></div>
+    <div class="xz-readings__item" style="--xz-level: 5%"><dt>Waiting for a choice</dt><dd>1</dd></div>
     <div class="xz-readings__item xz-readings__item--warning" style="--xz-level: 6%"><dt>Left out</dt><dd>1</dd></div>
   </dl>
 
@@ -49,7 +49,7 @@
       <tr><td>Dot-matrix picture</td><td>A photo drawn as dots or squares, raised by brightness so it tilts in depth with the pointer</td><td><a class="xz-link" href="#dot-picture"><code>data-xz-dotimage</code></a>, in the <a class="xz-link" href="blocks.html#dotfield">dot field</a> family</td><td>New</td></tr>
       <tr><td>Glitch band</td><td>Bands of a picture or title slide sideways for a moment</td><td><a class="xz-link" href="#glitch"><code>data-xz-glitch</code></a></td><td>New</td></tr>
       <tr><td>Water reflection</td><td>The bottom of a photo mirrors the part above it and ripples</td><td><a class="xz-link" href="#water"><code>data-xz-ripple</code></a></td><td>New</td></tr>
-      <tr><td>2.5D scene</td><td>Flat photos and cut-outs on layers that move apart with the pointer and scroll</td><td>Effects script</td><td>Next</td></tr>
+      <tr><td>2.5D scene</td><td>Flat photos and cut-outs on layers that move apart with the pointer and scroll</td><td><a class="xz-link" href="#scene"><code>data-xz-scene</code></a></td><td>New</td></tr>
       <tr><td>Real 3D scenes</td><td>A camera flying through modelled rooms and streets</td><td>Left out: it needs a 3D engine and heavy models. Use the 2.5D scene</td><td>Left out</td></tr>
     </tbody>
   </table></div>
@@ -62,7 +62,7 @@
       <tr><td>Prompt link</td><td>A link with a "&gt;" that steps forward on hover</td><td><a class="xz-link" href="#prompt-link"><code>xz-link--prompt</code></a></td><td>New</td></tr>
       <tr><td>Prompt links row</td><td>Several prompt links in a line, such as social links</td><td><a class="xz-link" href="#prompt-link--row"><code>xz-prompts</code></a></td><td>New</td></tr>
       <tr><td>Index menu</td><td>Big numbered rows; the current row in reverse colours</td><td><a class="xz-link" href="#index-menu"><code>xz-indexmenu</code></a>, <code>xz-drawer--index</code></td><td>New</td></tr>
-      <tr><td>Curved-screen showcase</td><td>An index list that switches the picture on a curved screen</td><td>Effects script</td><td>Next</td></tr>
+      <tr><td>Curved-screen showcase</td><td>An index list that switches the picture on a curved screen</td><td><a class="xz-link" href="#showcase"><code>data-xz-showcase</code></a></td><td>New</td></tr>
     </tbody>
   </table></div>
 
@@ -75,7 +75,9 @@
       <tr><td>Live dot</td><td>A small blinking light beside a word</td><td><a class="xz-link" href="#live-dot"><code>xz-livedot</code></a></td><td>New</td></tr>
       <tr><td>Small print</td><td>Three short lines along the bottom: start, centre, end</td><td><a class="xz-link" href="#small-print"><code>xz-fineprint</code></a></td><td>New</td></tr>
       <tr><td>Pixel preloader</td><td>A pixel picture on a grid, the word "Loading" and a thin bar</td><td><a class="xz-link" href="#preloader"><code>data-xz-preloader</code></a>, in the <a class="xz-link" href="components.html#loading--family">loaders family</a></td><td>New</td></tr>
-      <tr><td>Pixel display text</td><td>Dot-matrix lettering for big titles</td><td>Style for display text</td><td>Next</td></tr>
+      <tr><td>Pixel display text</td><td>Dot-matrix lettering for big titles</td><td>Waiting for a choice: a free pixel font for titles, or the kit's own font</td><td>Waiting</td></tr>
+      <tr><td>Closing section</td><td>A full-height photo with a big title, links and small print</td><td><a class="xz-link" href="#closing"><code>xz-closing</code></a></td><td>New</td></tr>
+      <tr><td>Portfolio page</td><td>A whole page built from these parts</td><td><a class="xz-link" href="templates.html#portfolio">Portfolio template</a></td><td>New</td></tr>
     </tbody>
   </table></div>
 </section>
@@ -83,7 +85,7 @@
 <!-- ================= ADD THE FILE ================= -->
 <section class="doc-section" id="add-effects">
   <h2>Add the effects file</h2>
-  <p>The pack is one stylesheet and one script. Load them after the kit's own files, on the pages that use them. The stylesheet alone covers the still parts: the old-TV screen, lists, links, the menu, notes, marks and small print. The dot-matrix picture, glitch band, water reflection and preloader also need the script.</p>
+  <p>The pack is one stylesheet and one script. Load them after the kit's own files, on the pages that use them. The stylesheet alone covers the still parts: the old-TV screen, lists, links, the menu, notes, marks and small print. The dot-matrix picture, glitch band, water reflection, preloader, showcase and 2.5D scene also need the script.</p>
   <h3 id="add-effects--cdn">From the CDN</h3>
   <textarea class="doc-snippet" data-lang="html" hidden>
     <link rel="stylesheet" href="__XZ_CDN__/xsenze.min.css">
@@ -111,7 +113,7 @@
     <thead><tr><th>File</th><th>Size, gzipped</th><th>Holds</th></tr></thead>
     <tbody>
       <tr><td><code>xsenze-fx.min.css</code></td><td data-doc-size="fxCss">4 KB</td><td>Every style on this page</td></tr>
-      <tr><td><code>xsenze-fx.min.js</code></td><td data-doc-size="fx">4 KB</td><td>Dot-matrix picture, glitch band, water reflection and pixel preloader</td></tr>
+      <tr><td><code>xsenze-fx.min.js</code></td><td data-doc-size="fx">5 KB</td><td>Dot-matrix picture, glitch band, water reflection, pixel preloader, showcase and 2.5D scene</td></tr>
     </tbody>
   </table></div>
   <h3 id="add-effects--tokens">Design tokens</h3>
@@ -248,6 +250,47 @@
   </div>
 </section>
 
+
+<!-- ================= 2.5D SCENE ================= -->
+<section class="doc-section" id="scene">
+  <h2>2.5D scene</h2>
+  <p>Flat photos and words on layers at different depths, seen through one camera. The scene turns a little towards the pointer, so near layers move more than far ones. With <code class="xz-code">data-xz-scene="scroll"</code> the section grows tall, the view stays on screen, and the camera moves forward through the layers as the page scrolls: near layers pass by and fade, far ones come closer. It is the light, no-model stand-in for a 3D scene.</p>
+  <p>Each layer gets a depth in <code class="xz-code">data-xz-z</code>: 0 is the screen, negative numbers are further back. A far layer is scaled up so that, at rest, it fills the same space as a near one.</p>
+  <div class="doc-example" data-layout="block">
+    <div data-xz-scene style="--xz-scene-height: 30rem; width: 100%">
+      <div class="xz-scene__view">
+        <div class="xz-scene__stage">
+          <div class="xz-scene__layer" data-xz-z="-900"><img src="assets/photos/lane.jpg" alt=""></div>
+          <div class="xz-scene__layer xz-scene__shade" data-xz-z="-500"></div>
+          <div class="xz-scene__layer" data-xz-z="-300">
+            <figure class="xz-scene__card xz-crt xz-crt--soft" style="--x: 6%; --y: 12%; --w: 26%"><img src="assets/photos/alley.jpg" alt="A night alley lit by one lamp"></figure>
+            <figure class="xz-scene__card xz-crt xz-crt--soft" style="--x: 68%; --y: 50%; --w: 26%"><img src="assets/photos/night-street.jpg" alt="A street under neon signs"></figure>
+          </div>
+          <div class="xz-scene__layer" data-xz-z="-80">
+            <div class="xz-corners" style="--xz-corners-color: #fff; padding: var(--xz-space-5) var(--xz-space-8); text-align: center">
+              <p class="xz-overline" style="margin: 0 0 var(--xz-space-2)">Night school</p>
+              <p class="xz-h1" style="margin: 0; text-transform: uppercase">Learn after dark</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="doc-table-wrap"><table class="doc-table">
+    <thead><tr><th>Class or attribute</th><th>Use</th><th>Default</th></tr></thead>
+    <tbody>
+      <tr><td><code>data-xz-scene</code></td><td>On the outer box. <code>="scroll"</code> makes it tall, with a view that stays on screen while the camera moves.</td><td>Pointer only</td></tr>
+      <tr><td><code>xz-scene__view</code>, <code>xz-scene__stage</code></td><td>The window onto the scene, and the stage that turns and moves.</td><td></td></tr>
+      <tr><td><code>xz-scene__layer</code>, <code>data-xz-z</code></td><td>A layer and its depth in pixels; negative is further back.</td><td>0</td></tr>
+      <tr><td><code>xz-scene__card</code></td><td>A picture on a layer, placed with <code>--x</code>, <code>--y</code> and <code>--w</code>.</td><td>10%, 10%, 30%</td></tr>
+      <tr><td><code>xz-scene__shade</code></td><td>A layer that darkens the edges, between photos and words.</td><td></td></tr>
+      <tr><td><code>--xz-scene-height</code>, <code>--xz-scene-run</code></td><td>Height of the view; how tall the scroll version is, which sets how slow the camera moves.</td><td>32rem, 220svh</td></tr>
+      <tr><td><code>data-xz-travel</code></td><td>How far the camera moves in the scroll version, in pixels.</td><td>600</td></tr>
+    </tbody>
+  </table></div>
+  <p>The turn follows a mouse or pen, never touch. With less motion the scene is flat and still, and every layer stays readable.</p>
+</section>
+
 <!-- ================= FAMILY: LISTS, LINKS AND MENUS ================= -->
 <p class="doc-family-label" id="family-lists-links-and-menus">Lists, links and menus</p>
 <!-- ================= INDEX LIST ================= -->
@@ -274,6 +317,43 @@
       <tr><td><code>ol.xz-index</code></td><td>The list. Numbers come from the stylesheet, two digits each.</td></tr>
       <tr><td><code>xz-index__item</code></td><td>On each link or button. <code>aria-current="page"</code> or <code>aria-pressed="true"</code> marks the current row.</td></tr>
       <tr><td><code>xz-index__title</code></td><td>A heading above the list.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+
+<!-- ================= SHOWCASE ================= -->
+<section class="doc-section" id="showcase">
+  <h2>Showcase</h2>
+  <p>An index list beside a curved screen. Choosing a row shows its slide on the screen, with a short glitch when the screen has <code class="xz-code">data-xz-glitch="manual"</code>. Up and Down move between the rows. <code class="xz-code">data-xz-autoplay="6000"</code> moves on every six seconds, and pauses while the pointer or focus is inside, while it is off screen, and with less motion. Without the script every slide shows, one under the other.</p>
+  <div class="doc-example" data-layout="block">
+    <section class="xz-showcase" data-xz-showcase data-xz-autoplay="6000" aria-labelledby="sc-title" style="width: 100%">
+      <nav aria-labelledby="sc-title">
+        <h3 class="xz-index__title" id="sc-title">Selected work</h3>
+        <ol class="xz-index">
+          <li><button class="xz-index__item" type="button" aria-pressed="true" aria-controls="sc-1">Night school</button></li>
+          <li><button class="xz-index__item" type="button" aria-pressed="false" aria-controls="sc-2">Old town walks</button></li>
+          <li><button class="xz-index__item" type="button" aria-pressed="false" aria-controls="sc-3">Electronics lab</button></li>
+          <li><button class="xz-index__item" type="button" aria-pressed="false" aria-controls="sc-4">Garden quarter</button></li>
+        </ol>
+      </nav>
+      <div class="xz-showcase__screen xz-crt xz-crt--curve" data-xz-glitch="manual">
+        <figure class="xz-showcase__slide is-current" id="sc-1"><img src="assets/photos/night-street.jpg" alt="A street under neon signs"><figcaption>Night school · Website and timetable</figcaption></figure>
+        <figure class="xz-showcase__slide" id="sc-2"><img src="assets/photos/alley.jpg" alt="A stone alley at night"><figcaption>Old town walks · Booking site</figcaption></figure>
+        <figure class="xz-showcase__slide" id="sc-3"><img src="assets/photos/circuit.jpg" alt="A hand-etched circuit board beside a glass tray"><figcaption>Electronics lab · Course pages</figcaption></figure>
+        <figure class="xz-showcase__slide" id="sc-4"><img src="assets/photos/lane.jpg" alt="A tree-lined lane at night seen from above"><figcaption>Garden quarter · Residents' app</figcaption></figure>
+      </div>
+    </section>
+  </div>
+  <div class="doc-table-wrap"><table class="doc-table">
+    <thead><tr><th>Class or attribute</th><th>Use</th></tr></thead>
+    <tbody>
+      <tr><td><code>data-xz-showcase</code></td><td>On the outer box, <code>xz-showcase</code>.</td></tr>
+      <tr><td><code>xz-index__item</code> with <code>aria-controls</code></td><td>Each row names the <code>id</code> of its slide. <code>aria-pressed="true"</code> marks the first one shown.</td></tr>
+      <tr><td><code>xz-showcase__screen</code>, <code>xz-showcase__slide</code></td><td>The screen, usually also <code>xz-crt xz-crt--curve</code>, and a <code>figure</code> per slide with an optional caption.</td></tr>
+      <tr><td><code>xz-showcase--flat</code></td><td>No turn on the screen. Phones always show it flat, under the list.</td></tr>
+      <tr><td><code>data-xz-autoplay</code></td><td>Milliseconds between slides.</td></tr>
+      <tr><td><code>xz:change</code>, <code>el.xzShowcase.show(2)</code></td><td>Fired on each change with <code>{ index, user }</code>; show a slide from script.</td></tr>
     </tbody>
   </table></div>
 </section>
@@ -481,39 +561,51 @@
       <span>© 2026</span>
     </footer>
   </div>
-  <h3 id="small-print--together">All together</h3>
-  <p>A closing screen made from the parts on this page: an old-TV photo with water at the bottom, a title in corner marks that glitches now and then, prompt links and small print. The closing section block, ready to drop into a page, comes with the next batch.</p>
-  <div class="doc-example" data-layout="block">
-    <div class="xz-crt xz-crt--curve xz-crt--cover" data-xz-ripple="0.3" style="min-height: 30rem; max-width: 52rem">
-      <img src="assets/photos/alley.jpg" alt="" loading="lazy">
-      <div class="xz-crt__over" style="justify-content: space-between">
-        <span></span>
-        <div style="display: flex; flex-direction: column; align-items: center; gap: var(--xz-space-5)">
-          <div class="xz-corners" style="--xz-corners-color: #fff; padding: var(--xz-space-4) var(--xz-space-6)">
-            <p class="xz-h2" data-xz-glitch="auto" style="margin: 0; text-transform: uppercase">Let's talk about<br>your next project</p>
-          </div>
-          <ul class="xz-prompts" aria-label="Contact">
-            <li><a class="xz-link--prompt" href="#small-print--together">Mail</a></li>
-            <li><a class="xz-link--prompt" href="#small-print--together">LinkedIn</a></li>
-            <li><a class="xz-link--prompt" href="#small-print--together">Instagram</a></li>
-          </ul>
-        </div>
-        <div class="xz-fineprint" style="width: 100%; color: rgb(255 255 255 / 0.75)">
-          <a href="#small-print--together">Privacy</a>
-          <span>Xsenze Studio</span>
-          <span>© 2026</span>
-        </div>
-      </div>
-    </div>
-  </div>
   <div class="doc-table-wrap"><table class="doc-table">
     <thead><tr><th>Class</th><th>Use</th></tr></thead>
     <tbody>
       <tr><td><code>xz-fineprint</code></td><td>Holds exactly three items: start, centre and end. Links inside take the same quiet colour.</td></tr>
     </tbody>
   </table></div>
+</section>
+
+<!-- ================= CLOSING SECTION ================= -->
+<section class="doc-section" id="closing">
+  <h2>Closing section</h2>
+  <p class="doc-family-note"><i data-xz-icon="layers" data-size="sm"></i><span>Part of the footers: see also the <a class="xz-link" href="components.html#navigation--footer">footer</a> and the <a class="xz-link" href="blocks.html#footer-block">footer block</a>.</span></p>
+  <p>The last screen of a page: a full-height photo with water at the bottom, a big title in corner marks that glitches now and then, a short line, links and small print. It is built from the parts above with one class, <code class="xz-code">xz-closing</code>, which sets the height and lays out the middle and the bottom.</p>
+  <div class="doc-example" data-layout="block">
+    <section class="xz-closing xz-crt xz-crt--cover" data-xz-ripple="0.3" style="--xz-closing-height: 34rem; width: 100%" aria-labelledby="cl-title">
+      <img src="assets/photos/alley.jpg" alt="">
+      <div class="xz-crt__over">
+        <div class="xz-closing__body">
+          <div class="xz-corners"><h3 class="xz-closing__title" id="cl-title" data-xz-glitch="auto">Let's talk about<br>your next project</h3></div>
+          <p class="xz-closing__lead">Fill in a short form and hear back within a day</p>
+          <ul class="xz-prompts" aria-label="Contact">
+            <li><a class="xz-link--prompt" href="#closing">Mail</a></li>
+            <li><a class="xz-link--prompt" href="#closing">LinkedIn</a></li>
+            <li><a class="xz-link--prompt" href="#closing">Instagram</a></li>
+          </ul>
+        </div>
+        <div class="xz-fineprint">
+          <a href="#closing">Privacy</a>
+          <span>Xsenze Studio</span>
+          <span>© 2026</span>
+        </div>
+      </div>
+    </section>
+  </div>
+  <div class="doc-table-wrap"><table class="doc-table">
+    <thead><tr><th>Class</th><th>Use</th></tr></thead>
+    <tbody>
+      <tr><td><code>xz-closing</code></td><td>With <code>xz-crt xz-crt--cover</code> on a <code>section</code>. Full screen height; <code>--xz-closing-height</code> changes it.</td></tr>
+      <tr><td><code>xz-closing__body</code>, <code>__title</code>, <code>__lead</code></td><td>The middle: title, a short line, then prompt links.</td></tr>
+      <tr><td><code>xz-fineprint</code> inside <code>xz-crt__over</code></td><td>Sits at the bottom.</td></tr>
+    </tbody>
+  </table></div>
   <p class="xz-caption">Photos on this page: public domain (CC0), from Wikimedia Commons. Sources are listed in <code>docs/assets/photos/CREDITS.md</code>.</p>
 </section>
+
 
 </main>
 </div>

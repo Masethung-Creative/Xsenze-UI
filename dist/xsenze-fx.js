@@ -448,6 +448,130 @@ var XsenzeFx = (() => {
     }
   }
 
+  // src/js/fx/showcase.js
+  function initShowcases(root, H) {
+    for (const box of $$("[data-xz-showcase]", root)) {
+      if (ready(box, "Showcase")) continue;
+      const items = $$(".xz-index__item[aria-controls]", box);
+      const slides = items.map((b) => document.getElementById(b.getAttribute("aria-controls")));
+      if (!items.length || slides.some((s) => !s)) continue;
+      const screen = box.querySelector(".xz-showcase__screen");
+      box.classList.add("is-ready");
+      let current = Math.max(0, items.findIndex((b) => b.getAttribute("aria-pressed") === "true"));
+      const show = (i, user) => {
+        i = (i + items.length) % items.length;
+        const changed = i !== current;
+        current = i;
+        items.forEach((b, k) => b.setAttribute("aria-pressed", String(k === i)));
+        slides.forEach((s, k) => {
+          s.classList.toggle("is-current", k === i);
+          s.toggleAttribute("inert", k !== i);
+          s.setAttribute("aria-hidden", String(k !== i));
+        });
+        if (changed) {
+          if (screen && screen.xzGlitch) screen.xzGlitch.run();
+          fire(box, "xz:change", { index: i, user: Boolean(user) });
+        }
+      };
+      show(current);
+      items.forEach((b, i) => {
+        b.addEventListener("click", () => show(i, true));
+        b.addEventListener("keydown", (e) => {
+          const step = e.key === "ArrowDown" ? 1 : e.key === "ArrowUp" ? -1 : 0;
+          if (!step) return;
+          e.preventDefault();
+          const next = (i + step + items.length) % items.length;
+          items[next].focus();
+          show(next, true);
+        });
+      });
+      const every = parseFloat(box.getAttribute("data-xz-autoplay"));
+      if (every > 0) {
+        let timer = 0;
+        let paused = false;
+        let visible = false;
+        const tick = () => {
+          clearTimeout(timer);
+          if (visible && !paused && H.motionOn()) timer = setTimeout(() => (show(current + 1), tick()), every);
+        };
+        box.addEventListener("pointerenter", () => (paused = true, tick()));
+        box.addEventListener("pointerleave", () => (paused = false, tick()));
+        box.addEventListener("focusin", () => (paused = true, tick()));
+        box.addEventListener("focusout", () => (paused = box.matches(":hover"), tick()));
+        H.watch(box, (v) => (visible = v, tick()));
+        H.onMotion(tick);
+      }
+      box.xzShowcase = { show: (i) => show(i, false), get index() {
+        return current;
+      } };
+    }
+  }
+
+  // src/js/fx/scene.js
+  function initScenes(root, H) {
+    for (const box of $$("[data-xz-scene]", root)) {
+      if (ready(box, "Scene")) continue;
+      box.classList.add("xz-scene");
+      const stage = box.querySelector(".xz-scene__stage");
+      if (!stage) continue;
+      const layers = $$(".xz-scene__layer", stage);
+      const scroll = box.getAttribute("data-xz-scene") === "scroll";
+      const travel = parseFloat(box.getAttribute("data-xz-travel")) || 600;
+      let rx = 0;
+      let ry = 0;
+      let tx = 0;
+      let ty = 0;
+      let cam = 0;
+      let frame = 0;
+      const persp = () => parseFloat(getComputedStyle(box).getPropertyValue("--xz-scene-perspective")) || 1e3;
+      const place = () => {
+        const P = persp();
+        for (const l of layers) {
+          const z = parseFloat(l.getAttribute("data-xz-z")) || 0;
+          const near = z + cam;
+          l.style.transform = `translateZ(${z}px) scale(${((P - z) / P).toFixed(4)})`;
+          l.style.opacity = near > P * 0.6 ? String(Math.max(0, 1 - (near - P * 0.6) / (P * 0.25))) : "";
+        }
+      };
+      const draw = () => {
+        frame = 0;
+        rx += (tx - rx) * 0.1;
+        ry += (ty - ry) * 0.1;
+        if (scroll && H.motionOn()) {
+          const r = box.getBoundingClientRect();
+          const run = Math.max(1, r.height - innerHeight);
+          cam = Math.max(0, Math.min(1, -r.top / run)) * travel;
+        } else cam = 0;
+        stage.style.transform = `translateZ(${cam.toFixed(1)}px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+        place();
+        if (Math.abs(tx - rx) > 0.01 || Math.abs(ty - ry) > 0.01) request();
+      };
+      const request = () => {
+        if (!frame) frame = requestAnimationFrame(draw);
+      };
+      box.addEventListener("pointermove", (e) => {
+        if (e.pointerType === "touch" || !finePointer() || !H.motionOn()) return;
+        const r = box.getBoundingClientRect();
+        const vy = Math.min(r.bottom, innerHeight) - Math.max(r.top, 0);
+        ty = ((e.clientX - r.left) / r.width * 2 - 1) * 6;
+        tx = -((e.clientY - Math.max(r.top, 0)) / Math.max(1, vy) * 2 - 1) * 4;
+        request();
+      });
+      box.addEventListener("pointerleave", () => (tx = 0, ty = 0, request()));
+      if (scroll) {
+        let on = false;
+        H.watch(box, (v) => on = v);
+        addEventListener("scroll", () => on && request(), { passive: true });
+      }
+      H.onMotion((m) => {
+        if (!m) tx = ty = rx = ry = 0;
+        request();
+      });
+      addEventListener("resize", request);
+      draw();
+    }
+  }
+
   // src/js/fx/index.js
   var plugin = {
     name: "fx",
@@ -456,6 +580,8 @@ var XsenzeFx = (() => {
       initDotImages(root, helpers);
       initGlitches(root, helpers);
       initRipples(root, helpers);
+      initShowcases(root, helpers);
+      initScenes(root, helpers);
     }
   };
   var index_default = plugin;

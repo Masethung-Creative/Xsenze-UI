@@ -22,9 +22,10 @@
 /* Water reflection: the canvas covers the bottom share of the photo. */
 .xz-ripple { --xz-ripple-share: 30%; position: relative; overflow: hidden; }
 .xz-ripple > img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.xz-ripple__water { position: absolute; inset-inline: 0; bottom: 0; z-index: 1; width: 100%; height: var(--xz-ripple-share); pointer-events: none; }
+.xz-ripple__water { position: absolute; inset-inline: 0; bottom: 0; width: 100%; height: var(--xz-ripple-share); pointer-events: none; }
+/* Words laid over the photo (xz-crt__over) stay above the water. */
 /* A faint line where the water starts. */
-.xz-ripple::after { content: ""; position: absolute; inset-inline: 0; bottom: var(--xz-ripple-share); z-index: 1; height: 1px; background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.25), transparent); pointer-events: none; }
+.xz-ripple::after { content: ""; position: absolute; inset-inline: 0; bottom: var(--xz-ripple-share); height: 1px; background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.25), transparent); pointer-events: none; }
 
 /* Pixel preloader: a full-screen cover with a grid, a pixel picture, a word and a thin bar.
    It fades out when done. Without the script it hides itself after 6 seconds, so it never blocks a page. */

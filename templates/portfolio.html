@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Xsenze Studio · Websites people remember</title>
+<meta name="description" content="An independent studio that designs and builds websites with motion and depth, smooth on every phone.">
+<link rel="stylesheet" href="../dist/xsenze.min.css">
+<link rel="stylesheet" href="../dist/xsenze-fx.min.css">
+<script src="../dist/xsenze.min.js" defer></script>
+<script src="../dist/xsenze-fx.min.js" defer></script>
+<style>
+  /* Layout glue for this page only; every look comes from the kit. */
+  /* The page is dark whatever theme a visitor saved, so the theme sits on the body. */
+  body { background: var(--xz-bg); }
+  .pf-bar { position: fixed; inset: 0 0 auto; z-index: 50; display: flex; align-items: center; justify-content: space-between; gap: var(--xz-space-4); padding: var(--xz-space-4) clamp(1rem, 3vw, 2.5rem); color: #fff; background: linear-gradient(rgb(0 0 0 / 0.55), transparent); text-shadow: 0 1px 8px rgb(0 0 0 / 0.6); }
+  .pf-bar a { color: inherit; text-decoration: none; }
+  .pf-name { font-family: var(--xz-font-display); font-weight: var(--xz-font-weight-bold); letter-spacing: 0.02em; text-transform: uppercase; }
+  .pf-actions { display: flex; align-items: center; gap: var(--xz-space-6); }
+  .pf-actions .xz-closeword { color: inherit; }
+  @media (max-width: 479.98px) { .pf-talk { display: none; } }
+  .pf-section { padding: clamp(4rem, 10vw, 8rem) clamp(1rem, 4vw, 3rem); }
+  .pf-about { display: grid; gap: var(--xz-space-8); align-items: center; }
+  @media (min-width: 900px) { .pf-about { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); } }
+  .pf-hero-title { margin: 0; font-family: var(--xz-font-display); font-size: clamp(2.5rem, 8vw, 6rem); font-weight: var(--xz-font-weight-bold); line-height: 0.95; letter-spacing: -0.03em; text-transform: uppercase; }
+</style>
+</head>
+<body data-theme="dark">
+<!-- Portfolio: a dark one-page site for a small studio, built from the effects pack. The photos are public domain. -->
+<div class="xz-preloader" data-xz-preloader="page" data-theme="dark">
+  <p class="xz-preloader__label">Loading</p>
+</div>
+<a class="xz-skip-link" href="#main">Skip to content</a>
+
+<header class="pf-bar">
+  <a class="pf-name" href="#main">Xsenze Studio</a>
+  <div class="pf-actions">
+    <a class="xz-closeword pf-talk" href="#contact">Let's talk<span class="xz-livedot" aria-hidden="true"></span><span class="xz-sr-only">, taking new work</span></a>
+    <button class="xz-closeword" type="button" data-xz-open="#pf-menu">Menu<i data-xz-icon="menu" data-size="sm"></i></button>
+  </div>
+</header>
+
+<dialog class="xz-drawer xz-drawer--index" id="pf-menu" aria-label="Menu">
+  <div class="xz-drawer__header">
+    <button class="xz-closeword" type="button" data-xz-close>Close<i data-xz-icon="x" data-size="sm"></i></button>
+  </div>
+  <div class="xz-drawer__body">
+    <ol class="xz-indexmenu">
+      <li><a class="xz-indexmenu__link" href="#main" aria-current="page" data-xz-close>Home<span class="xz-indexmenu__num">01</span></a></li>
+      <li><a class="xz-indexmenu__link" href="#work" data-xz-close>Work<span class="xz-indexmenu__num">02</span></a></li>
+      <li><a class="xz-indexmenu__link" href="#about" data-xz-close>About<span class="xz-indexmenu__num">03</span></a></li>
+      <li><a class="xz-indexmenu__link" href="#contact" data-xz-close>Contact<span class="xz-indexmenu__num">04</span></a></li>
+    </ol>
+    <ul class="xz-prompts" aria-label="Elsewhere">
+      <li><a class="xz-link--prompt" href="mailto:hello@example.com">Mail</a></li>
+      <li><a class="xz-link--prompt" href="#contact">LinkedIn</a></li>
+      <li><a class="xz-link--prompt" href="#contact">Instagram</a></li>
+    </ul>
+  </div>
+</dialog>
+
+<main id="main">
+  <!-- Hero: a 2.5D scene the camera moves through as you scroll. -->
+  <section data-xz-scene="scroll" data-xz-travel="700" aria-labelledby="pf-title">
+    <div class="xz-scene__view xz-crt">
+      <div class="xz-scene__stage">
+        <div class="xz-scene__layer" data-xz-z="-1000"><img src="../docs/assets/photos/lane.jpg" alt=""></div>
+        <div class="xz-scene__layer xz-scene__shade" data-xz-z="-600"></div>
+        <div class="xz-scene__layer" data-xz-z="-350">
+          <figure class="xz-scene__card xz-crt xz-crt--soft" style="--x: 5%; --y: 14%; --w: 24%"><img src="../docs/assets/photos/alley.jpg" alt=""></figure>
+          <figure class="xz-scene__card xz-crt xz-crt--soft" style="--x: 70%; --y: 56%; --w: 24%"><img src="../docs/assets/photos/night-street.jpg" alt=""></figure>
+        </div>
+        <div class="xz-scene__layer" data-xz-z="-120">
+          <figure class="xz-scene__card xz-crt xz-crt--soft" style="--x: 64%; --y: 8%; --w: 16%"><img src="../docs/assets/photos/circuit.jpg" alt=""></figure>
+        </div>
+        <div class="xz-scene__layer" data-xz-z="0">
+          <div class="xz-corners xz-corners--lg" style="--xz-corners-color: #fff; padding: var(--xz-space-6) var(--xz-space-8); text-align: center">
+            <p class="xz-overline" style="margin: 0 0 var(--xz-space-3)">Independent design and code</p>
+            <h1 class="pf-hero-title xz-crt--fringe" id="pf-title" data-xz-glitch="auto">Websites people<br>remember</h1>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Selected work on a curved screen. -->
+  <section class="pf-section" id="work" aria-labelledby="pf-work">
+    <div class="xz-showcase" data-xz-showcase data-xz-autoplay="6000">
+      <nav aria-labelledby="pf-work">
+        <h2 class="xz-index__title" id="pf-work">Selected work</h2>
+        <ol class="xz-index">
+          <li><button class="xz-index__item" type="button" aria-pressed="true" aria-controls="pf-s1">Night school</button></li>
+          <li><button class="xz-index__item" type="button" aria-pressed="false" aria-controls="pf-s2">Old town walks</button></li>
+          <li><button class="xz-index__item" type="button" aria-pressed="false" aria-controls="pf-s3">Electronics lab</button></li>
+          <li><button class="xz-index__item" type="button" aria-pressed="false" aria-controls="pf-s4">Garden quarter</button></li>
+        </ol>
+      </nav>
+      <div class="xz-showcase__screen xz-crt xz-crt--curve" data-xz-glitch="manual">
+        <figure class="xz-showcase__slide is-current" id="pf-s1"><img src="../docs/assets/photos/night-street.jpg" alt="A street under neon signs"><figcaption>Night school · Website and timetable</figcaption></figure>
+        <figure class="xz-showcase__slide" id="pf-s2"><img src="../docs/assets/photos/alley.jpg" alt="A stone alley at night"><figcaption>Old town walks · Booking site</figcaption></figure>
+        <figure class="xz-showcase__slide" id="pf-s3"><img src="../docs/assets/photos/circuit.jpg" alt="A hand-etched circuit board"><figcaption>Electronics lab · Course pages</figcaption></figure>
+        <figure class="xz-showcase__slide" id="pf-s4"><img src="../docs/assets/photos/lane.jpg" alt="A tree-lined lane at night"><figcaption>Garden quarter · Residents' app</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- About: a side note beside a photo drawn in dots. -->
+  <section class="pf-section" id="about" aria-labelledby="pf-about">
+    <div class="pf-about">
+      <aside class="xz-sidenote">
+        <h2 class="xz-sidenote__label" id="pf-about">About the studio</h2>
+        <p class="xz-sidenote__lead">We design and build websites people remember.</p>
+        <p>Most sites either look striking or work well. Ours do both: motion and depth where they help, plain fast pages where they do not, and every page smooth on a five-year-old phone.</p>
+        <p>We work with schools, colleges, studios and small companies, in English and in Indian languages.</p>
+        <a class="xz-link--prompt" href="#contact">Start a project</a>
+      </aside>
+      <div data-xz-dotimage data-xz-cell="7" style="aspect-ratio: 4 / 3">
+        <img src="../docs/assets/photos/night-street.jpg" alt="A city street at night under neon signs, drawn in coloured dots">
+      </div>
+    </div>
+  </section>
+
+  <!-- Closing: the last screen. -->
+  <section class="xz-closing xz-crt xz-crt--cover" id="contact" data-xz-ripple="0.3" aria-labelledby="pf-contact">
+    <img src="../docs/assets/photos/alley.jpg" alt="">
+    <div class="xz-crt__over">
+      <div class="xz-closing__body">
+        <div class="xz-corners"><h2 class="xz-closing__title" id="pf-contact" data-xz-glitch="auto">Let's talk about<br>your next project</h2></div>
+        <p class="xz-closing__lead">Write a few lines about it and hear back within a day</p>
+        <ul class="xz-prompts" aria-label="Contact">
+          <li><a class="xz-link--prompt" href="mailto:hello@example.com">Mail</a></li>
+          <li><a class="xz-link--prompt" href="#contact">LinkedIn</a></li>
+          <li><a class="xz-link--prompt" href="#contact">Instagram</a></li>
+        </ul>
+      </div>
+      <footer class="xz-fineprint">
+        <a href="#contact">Privacy</a>
+        <span>Xsenze Studio. All rights reserved</span>
+        <span>© 2026</span>
+      </footer>
+    </div>
+  </section>
+</main>
+</body>
+</html>
