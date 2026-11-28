@@ -1,0 +1,20 @@
+/* Prompt link: a ">" before the words, which steps forward on hover, like a line in a terminal.
+   xz-prompts lines several up in a row. */
+.xz-link--prompt {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.5em;
+  color: var(--xz-text);
+  font-family: var(--xz-font-mono);
+  font-size: var(--xz-font-size-sm);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+.xz-link--prompt::before { content: ">"; color: var(--xz-text-subtle); transition: transform var(--xz-duration-fast) var(--xz-ease-out), color var(--xz-duration-fast) var(--xz-ease-out); }
+.xz-link--prompt:hover::before, .xz-link--prompt:focus-visible::before { color: var(--xz-text); transform: translateX(0.25em); }
+.xz-link--prompt:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; }
+.xz-link--prompt:focus-visible { outline: 2px solid var(--xz-focus); outline-offset: 2px; border-radius: 2px; }
+.xz-link--prompt:dir(rtl)::before { content: "<"; }
+.xz-link--prompt:dir(rtl):hover::before, .xz-link--prompt:dir(rtl):focus-visible::before { transform: translateX(-0.25em); }
+.xz-prompts { display: flex; flex-wrap: wrap; gap: var(--xz-space-2) var(--xz-space-6); margin: 0; padding: 0; list-style: none; }

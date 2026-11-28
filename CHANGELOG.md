@@ -4,6 +4,9 @@ This project follows semantic versioning.
 
 ## Unreleased
 
+- Effects, a new optional stylesheet (`xsenze-fx.css`, about 3 KB gzipped) and a new Effects docs page: an old-TV screen for pictures and sections (`xz-crt`, with soft, strong, curved, fringed and flickering styles), an index list numbered [01], [02]… (`xz-index`), prompt links with a ">" that steps forward (`xz-link--prompt`, `xz-prompts`), an index menu with a drawer to open it in (`xz-indexmenu`, `xz-drawer--index`, `xz-closeword`), side notes (`xz-sidenote`), corner marks (`xz-corners`), a live dot (`xz-livedot`) and a line of small print (`xz-fineprint`). Grain, flicker and the live dot stand still with less motion. The docs photos are public domain
+- One font for text: headings, buttons, labels and numbers now use **Space Grotesk**, like body text. `--xz-font-display` and `--xz-font-sans` both start with Space Grotesk, and Plus Jakarta Sans is no longer in `dist/fonts`, so pages load one font file fewer. Code stays in JetBrains Mono. Old Create presets that name `jakarta` open with Space Grotesk
+
 ## 0.10.0 (18 Nov 2026)
 
 Every part a complete interface kit needs, checked off: a new All parts page lists the whole kit from A to Z, and 20 new parts and options fill the gaps it found.

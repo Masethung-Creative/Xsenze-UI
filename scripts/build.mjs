@@ -5,6 +5,7 @@
 //   dist/xsenze-charts.*, xsenze-apps.*  optional files: charts; chat and quiz
 //   dist/xsenze-tools.css, .min.css      optional: the tools pack styles (src/css/tools)
 //   dist/xsenze-tools.js, .min.js, .esm  optional: the tools pack behaviours (src/js/tools)
+//   dist/xsenze-fx.css, .min.css         optional: the effects pack styles (src/css/fx)
 //   dist/tokens/tokens.css               CSS variables only
 //   dist/tokens/tokens.json              flat, resolved values per theme
 //   dist/tokens/tokens.dtcg.json         source tokens (Design Tokens format, for Figma import)
@@ -77,10 +78,8 @@ write('dist/tokens/tokens.json', JSON.stringify(flat, null, 2) + '\n');
 write('dist/tokens/tokens.dtcg.json', JSON.stringify(tokens, null, 2) + '\n');
 
 // ---------- fonts ----------
-// All three are under the SIL Open Font License, so they ship in dist/fonts, on the CDN and in the npm package.
+// Both are under the SIL Open Font License, so they ship in dist/fonts, on the CDN and in the npm package.
 const fonts = [
-  ['plus-jakarta-sans', 'latin', 'Plus Jakarta Sans Variable', '200 800'],
-  ['plus-jakarta-sans', 'latin-ext', 'Plus Jakarta Sans Variable', '200 800'],
   ['space-grotesk', 'latin', 'Space Grotesk Variable', '300 700'],
   ['space-grotesk', 'latin-ext', 'Space Grotesk Variable', '300 700'],
   ['jetbrains-mono', 'latin', 'JetBrains Mono Variable', '100 800'],
@@ -97,7 +96,7 @@ for (const [pkgName, subset, family, weight] of fonts) {
   fontCss += `@font-face {\n  font-family: "${family}";\n  font-style: normal;\n  font-display: swap;\n  font-weight: ${weight};\n  src: url("fonts/${file}") format("woff2-variations");\n  unicode-range: ${ranges[subset]};\n}\n`;
 }
 
-// Satoshi is optional. Headings use Plus Jakarta Sans, which ships with the kit. A project that has its own copy
+// Satoshi is optional. Headings use Space Grotesk, which ships with the kit. A project that has its own copy
 // of Satoshi (ITF Free Font License, which does not allow passing the file on) links xsenze-satoshi.css after the
 // main stylesheet and puts Satoshi-Variable.woff2 in fonts/. The file is never in the repository or the npm package.
 const satoshiDir = 'src/fonts/Satoshi_Complete';
@@ -105,7 +104,7 @@ if (fs.existsSync(r(satoshiDir, 'Fonts/WEB/fonts/Satoshi-Variable.woff2'))) {
   fs.copyFileSync(r(satoshiDir, 'Fonts/WEB/fonts/Satoshi-Variable.woff2'), r('dist/fonts/Satoshi-Variable.woff2'));
   fs.copyFileSync(r(satoshiDir, 'License/FFL.txt'), r('dist/fonts/Satoshi-FFL.txt'));
 }
-const satoshiCss = `@font-face {\n  font-family: "Satoshi";\n  font-style: normal;\n  font-display: swap;\n  font-weight: 300 900;\n  src: url("fonts/Satoshi-Variable.woff2") format("woff2-variations");\n}\n:root {\n  --xz-font-display: "Satoshi", "Plus Jakarta Sans Variable", "Plus Jakarta Sans", "Space Grotesk Variable", "Space Grotesk", "Noto Sans", system-ui, sans-serif;\n}\n`;
+const satoshiCss = `@font-face {\n  font-family: "Satoshi";\n  font-style: normal;\n  font-display: swap;\n  font-weight: 300 900;\n  src: url("fonts/Satoshi-Variable.woff2") format("woff2-variations");\n}\n:root {\n  --xz-font-display: "Satoshi", "Space Grotesk Variable", "Space Grotesk", "Noto Sans", system-ui, sans-serif;\n}\n`;
 
 // ---------- css ----------
 const cssOrder = fs.readdirSync(r('src/css')).filter((f) => f.endsWith('.css')).sort();
@@ -124,7 +123,13 @@ const toolFiles = fs.readdirSync(r('src/css/tools')).filter((f) => f.endsWith('.
 const toolsCss = `/*! Xsenze UI Kit tools v${pkg.version} | MIT */\n/* Load after xsenze.css. */\n${toolFiles.map((f) => `/* ---- tools/${f.replace(/^\d+-|\.css$/g, '')} ---- */\n${read('src/css/tools/' + f).trim()}\n`).join('\n')}`;
 write('dist/xsenze-tools.css', toolsCss);
 write('dist/xsenze-tools.min.css', (await transform(toolsCss, { loader: 'css', minify: true })).code);
-write('dist/xsenze-satoshi.css',`${banner}\n/* Optional: switches headings to Satoshi. Load after xsenze.css, and put your own licensed copy of Satoshi-Variable.woff2 in fonts/. Without this file, headings use Plus Jakarta Sans. */\n${satoshiCss}`);
+// The effects pack: old-TV screen, index list and menu, prompt links, side notes, corner marks, live dot and small print.
+// CSS only for now; load xsenze-fx.css after xsenze.css on pages that use them.
+const fxFiles = fs.readdirSync(r('src/css/fx')).filter((f) => f.endsWith('.css')).sort();
+const fxCss = `/*! Xsenze UI Kit effects v${pkg.version} | MIT */\n/* Load after xsenze.css. */\n${fxFiles.map((f) => `/* ---- fx/${f.replace(/^\d+-|\.css$/g, '')} ---- */\n${read('src/css/fx/' + f).trim()}\n`).join('\n')}`;
+write('dist/xsenze-fx.css', fxCss);
+write('dist/xsenze-fx.min.css', (await transform(fxCss, { loader: 'css', minify: true })).code);
+write('dist/xsenze-satoshi.css',`${banner}\n/* Optional: switches headings to Satoshi. Load after xsenze.css, and put your own licensed copy of Satoshi-Variable.woff2 in fonts/. Without this file, headings use Space Grotesk. */\n${satoshiCss}`);
 
 // ---------- icons ----------
 const icons = {};
@@ -171,7 +176,7 @@ const size = (p) => ({ raw: fs.statSync(r(p)).size, gzip: gzipSync(fs.readFileSy
 const cssParts = Object.fromEntries(await Promise.all(cssOrder.map(async (f) => [f.replace(/^\d+-|\.css$/g, ''), gzipSync((await transform(read('src/css/' + f), { loader: 'css', minify: true })).code).length])));
 cssParts.sections = gzipSync((await transform(blocksCss, { loader: 'css', minify: true })).code).length;
 write('docs/data.generated.js', `// Generated by scripts/build.mjs. Do not edit.
-window.XZ_DOCS = ${JSON.stringify({ version: pkg.version, tokens: flat, icons: iconNames, sizes: { css: size('dist/xsenze.min.css'), js: size('dist/xsenze.min.js'), charts: size('dist/xsenze-charts.min.js'), apps: size('dist/xsenze-apps.min.js'), toolsCss: size('dist/xsenze-tools.min.css'), tools: size('dist/xsenze-tools.min.js'), tokens: size('dist/tokens/tokens.css'), parts: cssParts } })};
+window.XZ_DOCS = ${JSON.stringify({ version: pkg.version, tokens: flat, icons: iconNames, sizes: { css: size('dist/xsenze.min.css'), js: size('dist/xsenze.min.js'), charts: size('dist/xsenze-charts.min.js'), apps: size('dist/xsenze-apps.min.js'), toolsCss: size('dist/xsenze-tools.min.css'), tools: size('dist/xsenze-tools.min.js'), fxCss: size('dist/xsenze-fx.min.css'), tokens: size('dist/tokens/tokens.css'), parts: cssParts } })};
 `);
 
 // ---------- docs site data: page list and search index ----------
@@ -187,9 +192,9 @@ const docsInfo = await buildDocs();
 // 0.10.0: scroll areas, the sidebar that folds to a rail, the confirm dialog, toggle buttons and the inline calendar
 // join the core (limit 48 KB); radar and radial charts, step lines, 100% stacks and gradient areas (charts 12 KB);
 // chat notes, reactions, folding, earlier messages and jumping to a message (apps 7 KB).
-const budget = { 'dist/xsenze.min.css': 31, 'dist/xsenze.min.js': 48, 'dist/xsenze-charts.min.js': 12, 'dist/xsenze-apps.min.js': 7, 'dist/xsenze-tools.min.css': 10, 'dist/xsenze-tools.min.js': 20 };
+const budget = { 'dist/xsenze.min.css': 31, 'dist/xsenze.min.js': 48, 'dist/xsenze-charts.min.js': 12, 'dist/xsenze-apps.min.js': 7, 'dist/xsenze-tools.min.css': 10, 'dist/xsenze-tools.min.js': 20, 'dist/xsenze-fx.min.css': 4 };
 const kb = (p) => (fs.statSync(r(p)).size / 1024).toFixed(1).padStart(6) + ' KB  ' + p + (budget[p] ? `  (${(size(p).gzip / 1024).toFixed(1)} KB gzipped, limit ${budget[p]} KB)` : '');
-console.log(['dist/xsenze.min.css', 'dist/xsenze.min.js', 'dist/xsenze-charts.min.js', 'dist/xsenze-apps.min.js', 'dist/xsenze-tools.min.css', 'dist/xsenze-tools.min.js', 'dist/tokens/tokens.css', 'dist/tokens/tokens.json'].map(kb).join('\n'));
+console.log(['dist/xsenze.min.css', 'dist/xsenze.min.js', 'dist/xsenze-charts.min.js', 'dist/xsenze-apps.min.js', 'dist/xsenze-tools.min.css', 'dist/xsenze-tools.min.js', 'dist/xsenze-fx.min.css', 'dist/tokens/tokens.css', 'dist/tokens/tokens.json'].map(kb).join('\n'));
 console.log(`${core.length} core tokens, ${themeVars('light').length} theme tokens x 2 themes, ${iconNames.length} icons, ${docsInfo.items} docs search entries`);
 const over = Object.entries(budget).filter(([p, limit]) => size(p).gzip / 1024 > limit);
 for (const [p, limit] of over) console.warn(`Size budget: ${p} is over ${limit} KB gzipped.`);

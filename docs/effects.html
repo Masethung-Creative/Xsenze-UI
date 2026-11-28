@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Effects · Xsenze UI Kit</title>
+<link rel="stylesheet" href="../dist/xsenze.css">
+<link rel="stylesheet" href="../dist/xsenze-tools.css">
+<link rel="stylesheet" href="../dist/xsenze-fx.css">
+<link rel="stylesheet" href="docs.css">
+<script src="data.generated.js" defer></script>
+<script src="site.generated.js" defer></script>
+<script src="docs.js" defer></script>
+<script src="../dist/xsenze.js" defer></script>
+</head>
+<body class="doc" data-page="effects">
+<a class="xz-skip-link" href="#main">Skip to content</a>
+<header data-doc-header></header>
+<div class="doc-layout">
+<aside class="doc-toc" data-doc-toc></aside>
+<main id="main" class="doc-main">
+
+<header class="doc-hero">
+  <p class="xz-overline">Effects</p>
+  <h1 class="xz-h1">Screens, marks and small print</h1>
+  <p class="xz-lead">An old-TV screen for pictures and sections, numbered lists and menus, links that read like a terminal, side notes, corner marks, a live dot and a line of small print. They live in one optional stylesheet, so pages that do not use them stay light.</p>
+</header>
+
+<!-- ================= FAMILY: START HERE ================= -->
+<p class="doc-family-label" id="family-start-here">Start here</p>
+<!-- ================= INVENTORY ================= -->
+<section class="doc-section" id="inventory">
+  <h2>Inventory</h2>
+  <p>Every effect planned for this pack, and where each one is. <strong>New</strong> parts are on this page now. <strong>Next</strong> parts come in the following batches. Parts that are <strong>left out</strong> say why, and what to use instead.</p>
+  <dl class="xz-readings" style="margin-block: var(--xz-space-4) var(--xz-space-6)">
+    <div class="xz-readings__item" style="--xz-level: 100%"><dt>Parts listed</dt><dd>17</dd></div>
+    <div class="xz-readings__item xz-readings__item--success" style="--xz-level: 53%"><dt>New on this page</dt><dd>9</dd></div>
+    <div class="xz-readings__item" style="--xz-level: 41%"><dt>Next</dt><dd>7</dd></div>
+    <div class="xz-readings__item xz-readings__item--warning" style="--xz-level: 6%"><dt>Left out</dt><dd>1</dd></div>
+  </dl>
+
+  <h3 id="inventory--screens">Screens and surfaces</h3>
+  <div class="doc-table-wrap"><table class="doc-table">
+    <thead><tr><th>Part</th><th>What it does</th><th>In Xsenze</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td>Old-TV screen</td><td>Scan lines, dark corners, grain, colour fringing and flicker over a picture, video or section</td><td><a class="xz-link" href="#crt"><code>xz-crt</code></a></td><td>New</td></tr>
+      <tr><td>Curved glass</td><td>Rounded, shaded edges, like the front of a picture tube</td><td><a class="xz-link" href="#crt--styles"><code>xz-crt--curve</code></a></td><td>New</td></tr>
+      <tr><td>Dot-matrix picture</td><td>A photo drawn as dots or squares, raised by brightness so it tilts in depth with the pointer</td><td>A style of the <a class="xz-link" href="blocks.html#dotfield">dot field</a></td><td>Next</td></tr>
+      <tr><td>Glitch band</td><td>Bands of the picture slide sideways for a moment</td><td>Effects script</td><td>Next</td></tr>
+      <tr><td>Water reflection</td><td>The bottom of a picture ripples like water</td><td>Effects script</td><td>Next</td></tr>
+      <tr><td>Real 3D scenes</td><td>A camera flying through modelled rooms and streets</td><td>Left out: it needs a 3D engine and heavy models. Use the 2.5D scene, next</td><td>Left out</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 id="inventory--lists">Lists, links and menus</h3>
+  <div class="doc-table-wrap"><table class="doc-table">
+    <thead><tr><th>Part</th><th>What it does</th><th>In Xsenze</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td>Index list</td><td>Rows numbered [01], [02]… with a dot on the current one</td><td><a class="xz-link" href="#index-list"><code>xz-index</code></a></td><td>New</td></tr>
+      <tr><td>Prompt link</td><td>A link with a "&gt;" that steps forward on hover</td><td><a class="xz-link" href="#prompt-link"><code>xz-link--prompt</code></a></td><td>New</td></tr>
+      <tr><td>Prompt links row</td><td>Several prompt links in a line, such as social links</td><td><a class="xz-link" href="#prompt-link--row"><code>xz-prompts</code></a></td><td>New</td></tr>
+      <tr><td>Index menu</td><td>Big numbered rows; the current row in reverse colours</td><td><a class="xz-link" href="#index-menu"><code>xz-indexmenu</code></a>, <code>xz-drawer--index</code></td><td>New</td></tr>
+      <tr><td>Curved-screen showcase</td><td>An index list that switches the picture on a curved screen</td><td>Effects script</td><td>Next</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 id="inventory--marks">Notes, marks and status</h3>
+  <div class="doc-table-wrap"><table class="doc-table">
+    <thead><tr><th>Part</th><th>What it does</th><th>In Xsenze</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td>Side note</td><td>A short block with a dotted line and an arrow at each end</td><td><a class="xz-link" href="#side-note"><code>xz-sidenote</code></a></td><td>New</td></tr>
+      <tr><td>Corner marks</td><td>A thin "+" on each corner of a box</td><td><a class="xz-link" href="#corner-marks"><code>xz-corners</code></a></td><td>New</td></tr>
+      <tr><td>Live dot</td><td>A small blinking light beside a word</td><td><a class="xz-link" href="#live-dot"><code>xz-livedot</code></a></td><td>New</td></tr>
+      <tr><td>Small print</td><td>Three short lines along the bottom: start, centre, end</td><td><a class="xz-link" href="#small-print"><code>xz-fineprint</code></a></td><td>New</td></tr>
+      <tr><td>Pixel preloader</td><td>A pixel picture on a grid, the word "Loading" and a thin bar</td><td>Effects script, in the <a class="xz-link" href="components.html#loading--family">loaders family</a></td><td>Next</td></tr>
+      <tr><td>Pixel display text</td><td>Dot-matrix lettering for big titles</td><td>Style for display text</td><td>Next</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- ================= ADD THE FILE ================= -->
+<section class="doc-section" id="add-effects">
+  <h2>Add the effects file</h2>
+  <p>Everything on this page is one stylesheet. Load it after the kit's own stylesheet, on the pages that use it.</p>
+  <h3 id="add-effects--cdn">From the CDN</h3>
+  <textarea class="doc-snippet" data-lang="html" hidden>
+    <link rel="stylesheet" href="__XZ_CDN__/xsenze.min.css">
+    <link rel="stylesheet" href="__XZ_CDN__/xsenze-fx.min.css">
+    <script src="__XZ_CDN__/xsenze.min.js" defer></script>
+  </textarea>
+  <h3 id="add-effects--npm">With npm</h3>
+  <textarea class="doc-snippet" hidden>
+    import 'xsenze-ui/css';
+    import 'xsenze-ui/fx.css';
+  </textarea>
+  <h3 id="add-effects--steps">Integration steps</h3>
+  <ol>
+    <li>Add the stylesheet above. The parts on this page need no script of their own; the menu opens with the kit's drawer.</li>
+    <li>Copy a part's markup from this page and change the words, pictures and links. Keep the classes.</li>
+    <li>Use your own pictures, or free ones you may share. The photos on this page are in the public domain.</li>
+    <li>Check the page with less motion switched on: grain, flicker and the live dot stand still, and nothing is lost.</li>
+  </ol>
+  <div class="doc-table-wrap"><table class="doc-table">
+    <thead><tr><th>File</th><th>Size, gzipped</th><th>Holds</th></tr></thead>
+    <tbody>
+      <tr><td><code>xsenze-fx.min.css</code></td><td data-doc-size="fxCss">3 KB</td><td>Every style on this page</td></tr>
+    </tbody>
+  </table></div>
+  <h3 id="add-effects--tokens">Design tokens</h3>
+  <p>The pack adds no colours or fonts of its own. Words, lines and marks use <code class="xz-code">--xz-text</code>, <code class="xz-code">--xz-text-muted</code> and <code class="xz-code">--xz-text-subtle</code>; labels, numbers and links use <code class="xz-code">--xz-font-mono</code>; the live dot uses the state colours. Words laid over a photo are always white, in both themes, because the photo stays dark.</p>
+  <div class="doc-table-wrap"><table class="doc-table">
+    <thead><tr><th>Custom property</th><th>Part</th><th>Default</th></tr></thead>
+    <tbody>
+      <tr><td><code>--xz-crt-lines</code></td><td>Strength of the scan lines, 0 to 1</td><td>0.16</td></tr>
+      <tr><td><code>--xz-crt-gap</code></td><td>Distance between scan lines</td><td>3px</td></tr>
+      <tr><td><code>--xz-crt-grain</code></td><td>Strength of the grain, 0 to 1</td><td>0.1</td></tr>
+      <tr><td><code>--xz-crt-vignette</code></td><td>Darkness of the corners, 0 to 1</td><td>0.55</td></tr>
+      <tr><td><code>--xz-corners-size</code>, <code>--xz-corners-color</code></td><td>Size and colour of the corner marks</td><td>0.875rem, <code>--xz-text-subtle</code></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- ================= FAMILY: SCREENS ================= -->
+<p class="doc-family-label" id="family-screens">Screens and surfaces</p>
+<!-- ================= OLD-TV SCREEN ================= -->
+<section class="doc-section" id="crt">
+  <h2>Old-TV screen</h2>
+  <p>Lays scan lines, dark corners and moving grain over a picture, a video or a whole section, so it looks like it plays on an old television. The layers never catch the pointer, and the grain stands still when motion is off. Put words over the picture in <code class="xz-code">xz-crt__over</code>: they sit under the lines, as part of the screen.</p>
+  <div class="doc-example" data-layout="block">
+    <div class="xz-crt" style="aspect-ratio: 16 / 9; max-width: 44rem">
+      <img src="assets/photos/night-street.jpg" alt="A city street at night under red and blue neon signs" loading="lazy">
+      <div class="xz-crt__over">
+        <p class="xz-overline">Now showing</p>
+        <p class="xz-h2" style="margin: 0">Night shift</p>
+      </div>
+    </div>
+  </div>
+
+  <h3 id="crt--strength">Strength</h3>
+  <p>Soft for long reading next to the picture, the default for most uses, strong for a full-screen moment.</p>
+  <div class="doc-example" data-layout="block">
+    <div class="doc-crt-row" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: var(--xz-space-4); width: 100%">
+      <figure style="margin: 0"><div class="xz-crt xz-crt--soft" style="aspect-ratio: 4 / 3"><img src="assets/photos/alley.jpg" alt="" loading="lazy"></div><figcaption class="xz-caption">xz-crt--soft</figcaption></figure>
+      <figure style="margin: 0"><div class="xz-crt" style="aspect-ratio: 4 / 3"><img src="assets/photos/alley.jpg" alt="" loading="lazy"></div><figcaption class="xz-caption">xz-crt</figcaption></figure>
+      <figure style="margin: 0"><div class="xz-crt xz-crt--strong" style="aspect-ratio: 4 / 3"><img src="assets/photos/alley.jpg" alt="" loading="lazy"></div><figcaption class="xz-caption">xz-crt--strong</figcaption></figure>
+    </div>
+  </div>
+
+  <h3 id="crt--styles">Curved glass, fringing and flicker</h3>
+  <p>Add them one by one. Fringing gives words a red and a blue edge; keep it to big titles, where it does not hurt reading.</p>
+  <div class="doc-example" data-layout="block">
+    <div class="xz-crt xz-crt--curve xz-crt--flicker" style="aspect-ratio: 16 / 9; max-width: 44rem">
+      <img src="assets/photos/alley.jpg" alt="A narrow stone alley at night, lit by one street lamp" loading="lazy">
+      <div class="xz-crt__over xz-crt--fringe">
+        <p class="xz-h1" style="margin: 0; text-transform: uppercase">Channel 03</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="doc-table-wrap"><table class="doc-table">
+    <thead><tr><th>Class</th><th>Use</th></tr></thead>
+    <tbody>
+      <tr><td><code>xz-crt</code></td><td>On the box that holds the picture, video or section. A picture or video inside fills it.</td></tr>
+      <tr><td><code>xz-crt__over</code></td><td>Words over the picture, centred, on a shade that keeps them readable. <code>xz-crt__over--start</code> puts them at the bottom start corner, with the shade rising from there. <code>--xz-crt-shade</code> sets how dark the shade is (0.45).</td></tr>
+      <tr><td><code>xz-crt--soft</code>, <code>xz-crt--strong</code></td><td>Weaker or stronger lines, grain and corners.</td></tr>
+      <tr><td><code>xz-crt--curve</code></td><td>Rounded corners with a shadow inside the edge.</td></tr>
+      <tr><td><code>xz-crt--cover</code></td><td>The picture fills the box behind the words, and the words set the height, so a long title never spills out on a phone. Give the box a <code>min-height</code>.</td></tr>
+      <tr><td><code>xz-crt--fringe</code></td><td>Red and blue edges on the words inside.</td></tr>
+      <tr><td><code>xz-crt--flicker</code></td><td>The brightness dips now and then. Stops with less motion.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- ================= FAMILY: LISTS, LINKS AND MENUS ================= -->
+<p class="doc-family-label" id="family-lists-links-and-menus">Lists, links and menus</p>
+<!-- ================= INDEX LIST ================= -->
+<section class="doc-section" id="index-list">
+  <h2>Index list</h2>
+  <p>Rows numbered [01], [02] and on, counted by the stylesheet, so you never type the numbers. The current row gets a dot and full-strength words. Use links with <code class="xz-code">aria-current</code> to move between pages, or buttons with <code class="xz-code">aria-pressed</code> when the list switches what the page shows.</p>
+  <div class="doc-example" data-layout="block">
+    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--xz-space-8)">
+      <nav aria-labelledby="ix-title">
+        <h3 class="xz-index__title" id="ix-title">Selected work</h3>
+        <ol class="xz-index" id="ix-demo">
+          <li><button class="xz-index__item" type="button" aria-pressed="true" data-shows="A map of a city's trees">Tree map</button></li>
+          <li><button class="xz-index__item" type="button" aria-pressed="false" data-shows="A shop for a pottery studio">Pottery studio</button></li>
+          <li><button class="xz-index__item" type="button" aria-pressed="false" data-shows="A course catalogue for a college">Course catalogue</button></li>
+          <li><button class="xz-index__item" type="button" aria-pressed="false" data-shows="A gallery of scanned paintings">Painting scans</button></li>
+        </ol>
+      </nav>
+      <p class="xz-text-muted" id="ix-shows" aria-live="polite" style="margin: 0; max-width: 16rem">A map of a city's trees</p>
+    </div>
+  </div>
+  <div class="doc-table-wrap"><table class="doc-table">
+    <thead><tr><th>Class</th><th>Use</th></tr></thead>
+    <tbody>
+      <tr><td><code>ol.xz-index</code></td><td>The list. Numbers come from the stylesheet, two digits each.</td></tr>
+      <tr><td><code>xz-index__item</code></td><td>On each link or button. <code>aria-current="page"</code> or <code>aria-pressed="true"</code> marks the current row.</td></tr>
+      <tr><td><code>xz-index__title</code></td><td>A heading above the list.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- ================= PROMPT LINK ================= -->
+<section class="doc-section" id="prompt-link">
+  <h2>Prompt link</h2>
+  <p class="doc-family-note"><i data-xz-icon="layers" data-size="sm"></i><span>A style of the <a class="xz-link" href="components.html#links">link</a>: the other link styles are there.</span></p>
+  <p>A link with a "&gt;" before it, like a line in a terminal. The mark steps forward when the pointer is on the link or it has focus. In right-to-left pages it turns into "&lt;" and steps the other way.</p>
+  <div class="doc-example">
+    <a class="xz-link--prompt" href="#prompt-link">Learn more</a>
+    <a class="xz-link--prompt" href="#prompt-link">Read the case study</a>
+  </div>
+  <h3 id="prompt-link--row">A row of prompt links</h3>
+  <div class="doc-example">
+    <ul class="xz-prompts" aria-label="Elsewhere">
+      <li><a class="xz-link--prompt" href="#prompt-link--row">Mail</a></li>
+      <li><a class="xz-link--prompt" href="#prompt-link--row">GitHub</a></li>
+      <li><a class="xz-link--prompt" href="#prompt-link--row">LinkedIn</a></li>
+      <li><a class="xz-link--prompt" href="#prompt-link--row">Instagram</a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= INDEX MENU ================= -->
+<section class="doc-section" id="index-menu">
+  <h2>Index menu</h2>
+  <p class="doc-family-note"><i data-xz-icon="layers" data-size="sm"></i><span>Part of the <a class="xz-link" href="components.html#navigation--family">navigation family</a>: every way to move around.</span></p>
+  <p>Big numbered rows for a site's main pages, the name at the start and its number at the end. The current page, and the row under the pointer, turn to reverse colours. Prompt links for elsewhere go underneath. Open it in <code class="xz-code">xz-drawer--index</code>, a drawer without a box that dims the page behind it, with a "Close" button in words.</p>
+  <div class="doc-example" data-layout="block">
+    <div style="display: flex; justify-content: flex-end; width: 100%">
+      <button class="xz-closeword" type="button" data-xz-open="#ix-menu">Menu<i data-xz-icon="menu" data-size="sm"></i></button>
+    <dialog class="xz-drawer xz-drawer--index" id="ix-menu" aria-label="Menu">
+      <div class="xz-drawer__header">
+        <button class="xz-closeword" type="button" data-xz-close>Close<i data-xz-icon="x" data-size="sm"></i></button>
+      </div>
+      <div class="xz-drawer__body">
+        <ol class="xz-indexmenu">
+          <li><a class="xz-indexmenu__link" href="#index-menu" aria-current="page">Home<span class="xz-indexmenu__num">01</span></a></li>
+          <li><a class="xz-indexmenu__link" href="#index-menu">About<span class="xz-indexmenu__num">02</span></a></li>
+          <li><a class="xz-indexmenu__link" href="#index-menu">Work<span class="xz-indexmenu__num">03</span></a></li>
+          <li><a class="xz-indexmenu__link" href="#index-menu">Notes<span class="xz-indexmenu__num">04</span></a></li>
+          <li><a class="xz-indexmenu__link" href="#index-menu">Contact<span class="xz-indexmenu__num">05</span></a></li>
+        </ol>
+        <ul class="xz-prompts" aria-label="Elsewhere">
+          <li><a class="xz-link--prompt" href="#index-menu">Mail</a></li>
+          <li><a class="xz-link--prompt" href="#index-menu">LinkedIn</a></li>
+          <li><a class="xz-link--prompt" href="#index-menu">Instagram</a></li>
+        </ul>
+      </div>
+    </dialog>
+    </div>
+  </div>
+  <h3 id="index-menu--inline">On the page</h3>
+  <p>The same list works without the drawer, for a site map or a footer.</p>
+  <div class="doc-example" data-layout="block">
+    <nav aria-label="Pages" style="width: min(100%, 20rem); margin-inline: auto">
+      <ol class="xz-indexmenu">
+        <li><a class="xz-indexmenu__link" href="#index-menu--inline">Home<span class="xz-indexmenu__num">01</span></a></li>
+        <li><a class="xz-indexmenu__link" href="#index-menu--inline" aria-current="page">About<span class="xz-indexmenu__num">02</span></a></li>
+        <li><a class="xz-indexmenu__link" href="#index-menu--inline">Work<span class="xz-indexmenu__num">03</span></a></li>
+        <li><a class="xz-indexmenu__link" href="#index-menu--inline">Contact<span class="xz-indexmenu__num">04</span></a></li>
+      </ol>
+    </nav>
+  </div>
+  <div class="doc-table-wrap"><table class="doc-table">
+    <thead><tr><th>Class</th><th>Use</th></tr></thead>
+    <tbody>
+      <tr><td><code>ol.xz-indexmenu</code></td><td>The list of pages.</td></tr>
+      <tr><td><code>xz-indexmenu__link</code>, <code>xz-indexmenu__num</code></td><td>Each row and its number. <code>aria-current="page"</code> marks the page you are on.</td></tr>
+      <tr><td><code>xz-drawer--index</code></td><td>On a <code>dialog.xz-drawer</code>: no box, the page dimmed, the menu at the top end corner. Opens with <code>data-xz-open</code>, closes with Escape or <code>data-xz-close</code>.</td></tr>
+      <tr><td><code>xz-closeword</code></td><td>A button in words, such as "Menu" or "Close", with an icon after it.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- ================= FAMILY: NOTES, MARKS AND STATUS ================= -->
+<p class="doc-family-label" id="family-notes-marks-and-status">Notes, marks and status</p>
+<!-- ================= SIDE NOTE ================= -->
+<section class="doc-section" id="side-note">
+  <h2>Side note</h2>
+  <p>A short block of words with a dotted line down its start edge and a small arrow head at each end, for an "about" paragraph beside a picture. A label, a lead line, the text and a prompt link fit inside.</p>
+  <div class="doc-example" data-layout="block">
+    <aside class="xz-sidenote" aria-labelledby="sn-label" style="margin-inline: auto">
+      <p class="xz-sidenote__label" id="sn-label">About the studio</p>
+      <p class="xz-sidenote__lead">We design and build websites people remember.</p>
+      <p>Most sites either look striking or work well. Ours do both, with motion that stays smooth on every phone.</p>
+      <a class="xz-link--prompt" href="#side-note">Learn more</a>
+    </aside>
+  </div>
+  <h3 id="side-note--on-a-picture">On a picture</h3>
+  <div class="doc-example" data-layout="block">
+    <div class="xz-crt xz-crt--soft" style="aspect-ratio: 16 / 9; max-width: 44rem">
+      <img src="assets/photos/night-street.jpg" alt="" loading="lazy">
+      <div class="xz-crt__over xz-crt__over--start">
+        <aside class="xz-sidenote" aria-label="Who we work with">
+          <p class="xz-sidenote__label">Who we work with</p>
+          <p>Schools, colleges and the people who teach in them, in every Indian language.</p>
+          <a class="xz-link--prompt" href="#side-note--on-a-picture">Learn more</a>
+        </aside>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CORNER MARKS ================= -->
+<section class="doc-section" id="corner-marks">
+  <h2>Corner marks</h2>
+  <p>A thin "+" on each corner of a box, like crop marks, to frame a title or a picture without drawing a border. They sit outside the content and never catch the pointer.</p>
+  <div class="doc-example">
+    <div class="xz-corners" style="padding: var(--xz-space-6) var(--xz-space-8); text-align: center">
+      <p class="xz-h3" style="margin: 0; text-transform: uppercase">Let's talk about<br>your next project</p>
+    </div>
+    <div class="xz-corners xz-corners--strong xz-corners--lg" style="padding: var(--xz-space-8); margin-inline-start: var(--xz-space-8)">
+      <i data-xz-icon="image" data-size="lg"></i>
+    </div>
+  </div>
+  <div class="doc-table-wrap"><table class="doc-table">
+    <thead><tr><th>Class</th><th>Use</th></tr></thead>
+    <tbody>
+      <tr><td><code>xz-corners</code></td><td>On any box. Give it some padding so the marks clear the content.</td></tr>
+      <tr><td><code>xz-corners--strong</code>, <code>xz-corners--lg</code></td><td>Marks in the text colour; larger marks.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- ================= LIVE DOT ================= -->
+<section class="doc-section" id="live-dot">
+  <h2>Live dot</h2>
+  <p class="doc-family-note"><i data-xz-icon="layers" data-size="sm"></i><span>Part of the <a class="xz-link" href="components.html#badges--family">status family</a>: every status mark side by side.</span></p>
+  <p>A small blinking light next to a word, for "taking new work", "on air" or "class is live". Say the state in words as well, here for screen readers, so the blink is never the only signal. It stands still with less motion.</p>
+  <div class="doc-example">
+    <a class="xz-link" href="#live-dot">Let's talk<span class="xz-livedot" aria-hidden="true"></span><span class="xz-sr-only">, taking new work</span></a>
+    <span>On air<span class="xz-livedot xz-livedot--round xz-livedot--danger" aria-hidden="true"></span></span>
+    <span>Class starts soon<span class="xz-livedot xz-livedot--warning" aria-hidden="true"></span></span>
+    <span>New notes<span class="xz-livedot xz-livedot--round xz-livedot--accent" aria-hidden="true"></span></span>
+  </div>
+  <div class="doc-table-wrap"><table class="doc-table">
+    <thead><tr><th>Class</th><th>Use</th></tr></thead>
+    <tbody>
+      <tr><td><code>xz-livedot</code></td><td>A square dot, green. Add <code>aria-hidden="true"</code> and say the state in words.</td></tr>
+      <tr><td><code>xz-livedot--round</code></td><td>A round dot.</td></tr>
+      <tr><td><code>xz-livedot--warning</code>, <code>--danger</code>, <code>--accent</code></td><td>Other colours.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- ================= FAMILY: FOOTERS ================= -->
+<p class="doc-family-label" id="family-footers">Footers</p>
+<!-- ================= SMALL PRINT ================= -->
+<section class="doc-section" id="small-print">
+  <h2>Small print</h2>
+  <p>Three short lines along the bottom of a footer or a full-screen section: one at the start, one in the centre, one at the end. On phones they stack, centred.</p>
+  <div class="doc-example" data-layout="block">
+    <footer class="xz-fineprint" style="width: 100%">
+      <a href="#small-print">Privacy</a>
+      <span>Xsenze Studio. All rights reserved</span>
+      <span>© 2026</span>
+    </footer>
+  </div>
+  <h3 id="small-print--together">All together</h3>
+  <p>A closing screen made from the parts on this page: an old-TV photo, a title in corner marks, prompt links and small print. The full closing section, with the ripple, comes with the next batch.</p>
+  <div class="doc-example" data-layout="block">
+    <div class="xz-crt xz-crt--curve xz-crt--cover" style="min-height: 30rem; max-width: 52rem">
+      <img src="assets/photos/alley.jpg" alt="" loading="lazy">
+      <div class="xz-crt__over" style="justify-content: space-between">
+        <span></span>
+        <div style="display: flex; flex-direction: column; align-items: center; gap: var(--xz-space-5)">
+          <div class="xz-corners" style="--xz-corners-color: #fff; padding: var(--xz-space-4) var(--xz-space-6)">
+            <p class="xz-h2" style="margin: 0; text-transform: uppercase">Let's talk about<br>your next project</p>
+          </div>
+          <ul class="xz-prompts" aria-label="Contact">
+            <li><a class="xz-link--prompt" href="#small-print--together">Mail</a></li>
+            <li><a class="xz-link--prompt" href="#small-print--together">LinkedIn</a></li>
+            <li><a class="xz-link--prompt" href="#small-print--together">Instagram</a></li>
+          </ul>
+        </div>
+        <div class="xz-fineprint" style="width: 100%; color: rgb(255 255 255 / 0.75)">
+          <a href="#small-print--together">Privacy</a>
+          <span>Xsenze Studio</span>
+          <span>© 2026</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="doc-table-wrap"><table class="doc-table">
+    <thead><tr><th>Class</th><th>Use</th></tr></thead>
+    <tbody>
+      <tr><td><code>xz-fineprint</code></td><td>Holds exactly three items: start, centre and end. Links inside take the same quiet colour.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="xz-caption">Photos on this page: public domain (CC0), from Wikimedia Commons. Sources are listed in <code>docs/assets/photos/CREDITS.md</code>.</p>
+</section>
+
+</main>
+</div>
+<footer data-doc-footer></footer>
+<script>
+  // Index list demo: one row pressed at a time, and the words beside it follow.
+  const ix = document.getElementById('ix-demo');
+  const shows = document.getElementById('ix-shows');
+  ix.addEventListener('click', (e) => {
+    const btn = e.target.closest('.xz-index__item');
+    if (!btn) return;
+    for (const b of ix.querySelectorAll('.xz-index__item')) b.setAttribute('aria-pressed', String(b === btn));
+    shows.textContent = btn.dataset.shows;
+  });
+  // File sizes from the last build.
+  addEventListener('DOMContentLoaded', () => {
+    const sizes = window.XZ_DOCS?.sizes || {};
+    for (const td of document.querySelectorAll('[data-doc-size]')) {
+      const s = sizes[td.dataset.docSize];
+      if (s) td.textContent = (s.gzip / 1024).toFixed(1) + ' KB';
+    }
+  });
+</script>
+</body>
+</html>

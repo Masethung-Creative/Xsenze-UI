@@ -22,6 +22,7 @@
     ['components', 'Components', 'components.html'],
     ['forms', 'Forms', 'forms.html'],
     ['tools', 'Tools', 'tools.html'],
+    ['effects', 'Effects', 'effects.html'],
     ['patterns', 'Guidelines', 'patterns.html'],
   ];
   const inDocs = docsPages.some(([key]) => key === page);
@@ -140,10 +141,10 @@
   // Every preview has its own light and dark switch. Wide parts, whose layout changes with the screen,
   // also get desktop, tablet and phone: tablet and phone draw the example in a frame of that width,
   // so the kit's own small-screen layouts show. data-widths="on" or "off" overrides the guess.
-  const WIDE = '.xz-table-wrap, .xz-table, .xz-panel, .xz-split, .xz-duallist, .xz-calendar-view, .xz-chat, .xz-quiz, .xz-tabs, .xz-wizard, .xz-navbar, .xz-sidebar, .xz-hero, .xz-band, .xz-feature, .xz-footer, .xz-codeblock, .xz-readings, .xz-shades, .xz-colorpicker, .xz-contrast, .xz-beforeafter, .xz-pagestrip, .xz-carousel, .xz-player, .xz-editor, .xz-dropzone, .xz-chart, .xz-menubar, .xz-stage, .xz-card, .xz-pricing, .xz-profile, .xz-notifications, .xz-bottom-nav, .xz-megamenu, .xz-flow, .xz-ledger, .xz-compare, .xz-window, .xz-tiles, .xz-facts, .xz-grid, .xz-auth, .xz-gallery';
+  const WIDE = '.xz-table-wrap, .xz-table, .xz-panel, .xz-split, .xz-duallist, .xz-calendar-view, .xz-chat, .xz-quiz, .xz-tabs, .xz-wizard, .xz-navbar, .xz-sidebar, .xz-hero, .xz-band, .xz-feature, .xz-footer, .xz-codeblock, .xz-readings, .xz-shades, .xz-colorpicker, .xz-contrast, .xz-beforeafter, .xz-pagestrip, .xz-carousel, .xz-player, .xz-editor, .xz-dropzone, .xz-chart, .xz-menubar, .xz-stage, .xz-card, .xz-pricing, .xz-profile, .xz-notifications, .xz-bottom-nav, .xz-megamenu, .xz-flow, .xz-ledger, .xz-compare, .xz-window, .xz-tiles, .xz-facts, .xz-grid, .xz-auth, .xz-gallery, .xz-crt, .xz-fineprint';
   const WIDTHS = { desktop: ['Desktop', 'monitor', 0], tablet: ['Tablet', 'tablet', 768], phone: ['Phone', 'smartphone', 390] };
   const kitFiles = {
-    css: ['../dist/xsenze.css', '../dist/xsenze-tools.css'],
+    css: ['../dist/xsenze.css', '../dist/xsenze-tools.css', '../dist/xsenze-fx.css'],
     js: ['../dist/xsenze.js', '../dist/xsenze-charts.js', '../dist/xsenze-apps.js', '../dist/xsenze-tools.js'],
   };
   const pageTheme = () => document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';

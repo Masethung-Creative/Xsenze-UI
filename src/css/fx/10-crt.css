@@ -1,0 +1,61 @@
+/* Old-TV screen: scan lines, dark corners, grain and a soft flicker over any section, picture or video.
+   The layers sit above the content and never catch the pointer. Motion stops with less motion or the motion button off. */
+.xz-crt {
+  --xz-crt-lines: 0.16;
+  --xz-crt-grain: 0.1;
+  --xz-crt-vignette: 0.55;
+  --xz-crt-gap: 3px;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.xz-crt::before,
+.xz-crt::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+/* Scan lines and the dark corners. */
+.xz-crt::before {
+  background:
+    radial-gradient(ellipse at center, transparent 55%, rgb(0 0 0 / var(--xz-crt-vignette)) 100%),
+    repeating-linear-gradient(to bottom, rgb(0 0 0 / var(--xz-crt-lines)) 0 1px, transparent 1px var(--xz-crt-gap));
+}
+/* Grain: a small noise tile that jumps a few pixels each frame. */
+.xz-crt::after {
+  inset: -2rem;
+  opacity: var(--xz-crt-grain);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+  animation: xz-crt-grain 0.6s steps(6) infinite;
+}
+@keyframes xz-crt-grain {
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(-1rem, 0.5rem); }
+  40% { transform: translate(0.75rem, -1rem); }
+  60% { transform: translate(-0.5rem, 1rem); }
+  80% { transform: translate(1rem, 0.25rem); }
+}
+.xz-crt > img, .xz-crt > video, .xz-crt > picture > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* Words over the picture, under the lines, so they look part of the screen. */
+.xz-crt__over { --xz-crt-shade: 0.45; position: absolute; inset: 0; z-index: 1; background: rgb(0 0 0 / var(--xz-crt-shade)); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--xz-space-3); padding: var(--xz-space-6); color: #fff; text-align: center; text-shadow: 0 1px 12px rgb(0 0 0 / 0.6); }
+.xz-crt__over--start { align-items: flex-start; justify-content: flex-end; text-align: start; background: linear-gradient(to top, rgb(0 0 0 / calc(var(--xz-crt-shade) + 0.3)), transparent 75%); }
+.xz-crt__over :is(.xz-link--prompt, .xz-sidenote, .xz-sidenote__label, .xz-sidenote__lead) { color: #fff; }
+.xz-crt__over :is(.xz-sidenote, .xz-link--prompt) { --_c: rgb(255 255 255 / 0.7); }
+.xz-crt__over .xz-link--prompt::before { color: rgb(255 255 255 / 0.7); }
+/* Cover: the picture fills the box behind the words, and the words set the height, so long titles never spill out on phones. Give the box a min-height. */
+.xz-crt--cover > :is(img, video, picture) { position: absolute; inset: 0; width: 100%; height: 100%; }
+.xz-crt--cover > picture > img { width: 100%; height: 100%; object-fit: cover; }
+.xz-crt--cover > .xz-crt__over { position: relative; inset: auto; min-height: inherit; }
+/* Strong: thicker lines, more grain, darker corners. Soft: barely there. */
+.xz-crt--strong { --xz-crt-lines: 0.3; --xz-crt-grain: 0.18; --xz-crt-vignette: 0.75; --xz-crt-gap: 4px; }
+.xz-crt--soft { --xz-crt-lines: 0.08; --xz-crt-grain: 0.05; --xz-crt-vignette: 0.3; }
+/* Colour fringing on text: a red and a blue edge, like a misaligned picture tube. */
+.xz-crt--fringe { text-shadow: -1px 0 rgb(255 40 90 / 0.55), 1px 0 rgb(0 190 255 / 0.55); }
+/* Curved glass: rounded corners and a shadow inside the edge. */
+.xz-crt--curve { border-radius: 2.5% / 4%; }
+.xz-crt--curve::before { border-radius: inherit; box-shadow: inset 0 0 3rem rgb(0 0 0 / 0.55), inset 0 0 0 1px rgb(255 255 255 / 0.08); }
+.xz-crt--curve > img, .xz-crt--curve > video { border-radius: inherit; }
+/* Flicker: the brightness dips now and then. */
+.xz-crt--flicker { animation: xz-crt-flicker 4s steps(1) infinite; }
+@keyframes xz-crt-flicker { 0%, 100% { filter: none; } 47% { filter: brightness(1.08); } 48% { filter: brightness(0.92); } 49% { filter: none; } 83% { filter: brightness(1.05); } 84% { filter: none; } }
+[data-xz-motion="off"] .xz-crt::after, [data-xz-motion="off"] .xz-crt--flicker { animation: none; }
+@media (prefers-reduced-motion: reduce) { .xz-crt::after, .xz-crt--flicker { animation: none; } }
+/* Windows contrast themes draw no effects: the content alone is clearer. */
+@media (forced-colors: active) { .xz-crt::before, .xz-crt::after { display: none; } .xz-crt--fringe { text-shadow: none; } }

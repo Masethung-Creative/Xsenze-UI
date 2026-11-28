@@ -1,0 +1,54 @@
+/* Side note: a short block with a dotted line down its start edge and a small arrow head at each end. */
+.xz-sidenote { --_c: var(--xz-text-subtle); position: relative; max-width: 34rem; padding-inline-start: var(--xz-space-6); color: var(--xz-text-muted); font-size: var(--xz-font-size-sm); line-height: var(--xz-line-height-relaxed); }
+/* The dotted line, between the two heads. */
+.xz-sidenote::before { content: ""; position: absolute; inset-block: 0.5rem; inset-inline-start: calc(0.25rem - 0.5px); width: 1px; background: repeating-linear-gradient(to bottom, var(--_c) 0 2px, transparent 2px 5px); }
+/* The heads: down at the top, up at the bottom. */
+.xz-sidenote::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: 0.5rem;
+  background: var(--_c);
+  clip-path: polygon(0 0, 100% 0, 50% 0.4rem, 50% calc(100% - 0.4rem), 100% 100%, 0 100%, 50% calc(100% - 0.4rem), 50% 0.4rem);
+}
+.xz-sidenote > * { margin: 0; }
+.xz-sidenote > * + * { margin-top: var(--xz-space-3); }
+.xz-sidenote__label { color: var(--xz-text); font-family: var(--xz-font-mono); font-size: var(--xz-font-size-xs); letter-spacing: 0.08em; text-transform: uppercase; }
+.xz-sidenote__lead { color: var(--xz-text); }
+@media (forced-colors: active) { .xz-sidenote { --_c: CanvasText; } }
+
+/* Corner marks: a thin "+" on each corner of a box, centred on the corner. */
+.xz-corners { --xz-corners-size: 0.875rem; --xz-corners-color: var(--xz-text-subtle); position: relative; }
+.xz-corners::before {
+  --s: var(--xz-corners-size);
+  --h: calc(var(--s) / 2 - 0.5px);
+  --c: linear-gradient(var(--xz-corners-color) 0 0);
+  content: "";
+  position: absolute;
+  inset: calc(var(--s) / -2);
+  pointer-events: none;
+  background:
+    var(--c) left 0 top var(--h) / var(--s) 1px no-repeat,
+    var(--c) left var(--h) top 0 / 1px var(--s) no-repeat,
+    var(--c) right 0 top var(--h) / var(--s) 1px no-repeat,
+    var(--c) right var(--h) top 0 / 1px var(--s) no-repeat,
+    var(--c) left 0 bottom var(--h) / var(--s) 1px no-repeat,
+    var(--c) left var(--h) bottom 0 / 1px var(--s) no-repeat,
+    var(--c) right 0 bottom var(--h) / var(--s) 1px no-repeat,
+    var(--c) right var(--h) bottom 0 / 1px var(--s) no-repeat;
+}
+.xz-corners--strong { --xz-corners-color: var(--xz-text); }
+.xz-corners--lg { --xz-corners-size: 1.5rem; }
+@media (forced-colors: active) { .xz-corners { --xz-corners-color: CanvasText; } }
+
+/* Live dot: a small blinking light next to a word, for "available now" or "on air". Say the state in words too. */
+.xz-livedot { --_c: var(--xz-success); display: inline-block; flex: none; width: 0.4em; height: 0.4em; margin-inline: 0.4em; vertical-align: 0.15em; background: var(--_c); box-shadow: 0 0 0.5em var(--_c); animation: xz-livedot 1.6s steps(1) infinite; }
+.xz-livedot--round { border-radius: 50%; }
+.xz-livedot--warning { --_c: var(--xz-warning); }
+.xz-livedot--danger { --_c: var(--xz-danger); }
+.xz-livedot--accent { --_c: var(--xz-accent-2); }
+@keyframes xz-livedot { 0%, 60% { opacity: 1; } 61%, 100% { opacity: 0.25; } }
+[data-xz-motion="off"] .xz-livedot { animation: none; }
+@media (prefers-reduced-motion: reduce) { .xz-livedot { animation: none; } }
+@media (forced-colors: active) { .xz-livedot { background: CanvasText; box-shadow: none; } }

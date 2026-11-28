@@ -3,7 +3,7 @@
 Design tokens, CSS components and small behaviours for Xsenze products. It works in plain HTML, PHP and any framework, and has no run-time dependencies.
 
 - Black and white on pure grey neutrals, with one orange (`#ff6300`) for highlights and the logo; 4px corners, 1px borders
-- Plus Jakarta Sans for headings, buttons and numbers; Space Grotesk for body text; JetBrains Mono for code. All three are under the SIL Open Font License and ship with the kit
+- Space Grotesk for headings, buttons, numbers and body text; JetBrains Mono for code. Both are under the SIL Open Font License and ship with the kit
 - Satoshi is optional: its licence (ITF Free Font License) does not allow passing the file on, so it is never in this repository or the npm package. A project with its own copy links `dist/xsenze-satoshi.css` after the main stylesheet and puts `Satoshi-Variable.woff2` in `fonts/`
 - Light and dark themes
 - WCAG 2.2 AA contrast, tested by a script on every build
@@ -36,7 +36,7 @@ Add two tags to any HTML or PHP page. They load the kit from jsDelivr, straight 
 </html>
 ```
 
-On pages with charts, add `xsenze-charts.min.js` from the same address after the main script. On pages with a chat or a quiz, add `xsenze-apps.min.js` the same way. On pages with tools (panels, split views, colour and maths), add `xsenze-tools.min.css` after the main stylesheet and `xsenze-tools.min.js` after the main script.
+On pages with charts, add `xsenze-charts.min.js` from the same address after the main script. On pages with a chat or a quiz, add `xsenze-apps.min.js` the same way. On pages with tools (panels, split views, colour and maths), add `xsenze-tools.min.css` after the main stylesheet and `xsenze-tools.min.js` after the main script. For effects (old-TV screen, index list and menu, prompt links, side notes, corner marks, live dot, small print), add `xsenze-fx.min.css` after the main stylesheet.
 
 With npm, install the release from GitHub; the import name is `xsenze-ui`:
 
@@ -52,6 +52,7 @@ import charts from 'xsenze-ui/charts';
 import apps from 'xsenze-ui/apps';
 import tools from 'xsenze-ui/tools';
 import 'xsenze-ui/tools.css';
+import 'xsenze-ui/fx.css'; // optional effects
 Xsenze.use(charts);
 Xsenze.use(apps);
 Xsenze.use(tools);
@@ -92,6 +93,7 @@ Then open <http://localhost:4173/docs/>. The docs cover installation, foundation
 | `dist/xsenze-charts.min.js` | Charts, optional. `dist/xsenze-charts.esm.js` for bundlers (`import charts from 'xsenze-ui/charts'`) |
 | `dist/xsenze-apps.min.js` | Chat and quiz, optional. `dist/xsenze-apps.esm.js` for bundlers (`import apps from 'xsenze-ui/apps'`) |
 | `dist/xsenze-tools.min.css`, `dist/xsenze-tools.min.js` | The tools pack, optional. `dist/xsenze-tools.css` and `dist/xsenze-tools.esm.js` for bundlers (`xsenze-ui/tools.css`, `import tools from 'xsenze-ui/tools'`) |
+| `dist/xsenze-fx.min.css` | The effects pack, optional, styles only. `dist/xsenze-fx.css` for bundlers (`xsenze-ui/fx.css`) |
 | `dist/xsenze-satoshi.css` | Optional: switches headings to Satoshi, for projects with their own copy of the font |
 | `dist/tokens/tokens.css` | CSS variables only |
 | `dist/tokens/tokens.json` | Flat values for each theme |
@@ -103,7 +105,7 @@ Then open <http://localhost:4173/docs/>. The docs cover installation, foundation
 
 ```
 tokens/tokens.json      Source of truth for every value
-src/css/                Component styles, one file per group; src/css/tools/ for the tools pack
+src/css/                Component styles, one file per group; src/css/tools/ for the tools pack; src/css/fx/ for the effects pack
 src/js/                 Behaviours (index.js), formats (format.js), dates, table, calendar, tree, command palette, and the optional files charts/, apps/ (chat, quiz) and tools/
 src/blocks/             Blocks for landing pages, one folder per kind (navigation, hero, content, forms, data-display, footer, motion)
 src/brand/              Logo files

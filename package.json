@@ -30,6 +30,7 @@
     "./apps": "./dist/xsenze-apps.esm.js",
     "./tools": "./dist/xsenze-tools.esm.js",
     "./tools.css": "./dist/xsenze-tools.css",
+    "./fx.css": "./dist/xsenze-fx.css",
     "./dist/*": "./dist/*"
   },
   "scripts": {

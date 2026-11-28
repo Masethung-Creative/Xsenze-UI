@@ -1,0 +1,8 @@
+# Photo credits
+
+The docs use these photos in previews. Each one is in the public domain (CC0 1.0), from Wikimedia Commons, so no credit is needed; it is given anyway.
+
+| File | Source | Licence |
+| --- | --- | --- |
+| night-street.jpg | https://commons.wikimedia.org/wiki/File:Hong_Kong_night_street_2.jpg | CC0 1.0 |
+| alley.jpg | https://commons.wikimedia.org/wiki/File:Alley_in_Scicli_by_night.jpg | CC0 1.0 |

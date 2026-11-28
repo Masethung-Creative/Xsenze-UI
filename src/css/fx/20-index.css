@@ -1,0 +1,27 @@
+/* Index list: numbered rows like "[01] Name", counted by CSS. The current row gets a dot and full-strength text.
+   Use links with aria-current, or buttons with aria-pressed when the list switches what a showcase shows. */
+.xz-index { counter-reset: xz-index; display: flex; flex-direction: column; align-items: flex-start; gap: 0.125rem; margin: 0; padding: 0; list-style: none; font-family: var(--xz-font-mono); font-size: var(--xz-font-size-sm); letter-spacing: 0.02em; text-transform: uppercase; }
+.xz-index > li { counter-increment: xz-index; }
+.xz-index__item {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.6em;
+  padding: 0.125rem 0;
+  border: 0;
+  background: none;
+  color: var(--xz-text-muted);
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  text-decoration: none;
+  text-align: start;
+  cursor: pointer;
+  transition: color var(--xz-duration-fast) var(--xz-ease-out);
+}
+.xz-index__item::before { content: ""; order: -2; flex: none; align-self: center; width: 0.4em; height: 0.4em; border-radius: 50%; background: currentColor; opacity: 0; transform: scale(0); transition: opacity var(--xz-duration-fast) var(--xz-ease-out), transform var(--xz-duration-fast) var(--xz-ease-out); }
+.xz-index__item::after { content: "[" counter(xz-index, decimal-leading-zero) "]"; order: -1; flex: none; color: var(--xz-text-subtle); }
+.xz-index__item:hover, .xz-index__item:focus-visible, .xz-index__item[aria-current]:not([aria-current="false"]), .xz-index__item[aria-pressed="true"] { color: var(--xz-text); }
+.xz-index__item[aria-current]:not([aria-current="false"])::before, .xz-index__item[aria-pressed="true"]::before { opacity: 1; transform: none; }
+.xz-index__item:focus-visible { outline: 2px solid var(--xz-focus); outline-offset: 2px; border-radius: 2px; }
+/* A title above the list. */
+.xz-index__title { margin: 0 0 var(--xz-space-3); font-family: var(--xz-font-display); font-size: var(--xz-font-size-2xl); font-weight: var(--xz-font-weight-bold); line-height: 1.1; letter-spacing: -0.01em; text-transform: uppercase; }

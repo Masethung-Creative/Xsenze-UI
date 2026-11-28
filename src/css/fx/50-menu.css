@@ -1,0 +1,56 @@
+/* Index menu: numbered rows, the name at the start and its number at the end. The current row, and the row
+   under the pointer, turn to reverse colours. Put it in a drawer (xz-drawer--index) or anywhere on a page. */
+.xz-indexmenu { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
+.xz-indexmenu__link {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--xz-space-6);
+  padding: 0.15em 0.3em;
+  color: var(--xz-text);
+  font-family: var(--xz-font-mono);
+  font-size: var(--xz-font-size-lg);
+  letter-spacing: 0.02em;
+  line-height: 1.35;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background-color var(--xz-duration-fast) var(--xz-ease-out), color var(--xz-duration-fast) var(--xz-ease-out);
+}
+.xz-indexmenu__num { color: var(--xz-text-muted); font-size: 0.8em; font-variant-numeric: tabular-nums; }
+.xz-indexmenu__link:hover, .xz-indexmenu__link[aria-current="page"] { background: var(--xz-text); color: var(--xz-bg); }
+.xz-indexmenu__link:hover .xz-indexmenu__num, .xz-indexmenu__link[aria-current="page"] .xz-indexmenu__num { color: inherit; }
+.xz-indexmenu__link:focus-visible { outline: 2px solid var(--xz-focus); outline-offset: 2px; }
+.xz-indexmenu + .xz-prompts { flex-direction: column; gap: var(--xz-space-2); margin-top: var(--xz-space-8); }
+@media (forced-colors: active) { .xz-indexmenu__link:hover, .xz-indexmenu__link[aria-current="page"] { background: Highlight; color: HighlightText; } }
+
+/* The drawer for it: no box, the page dimmed behind, the menu at the top end corner. */
+.xz-drawer--index {
+  --xz-drawer-width: 20rem;
+  height: auto;
+  max-height: calc(100dvh - 2rem);
+  margin: 1rem 1rem auto auto;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.xz-drawer--index::backdrop { background: color-mix(in srgb, var(--xz-bg) 92%, transparent); }
+.xz-drawer--index .xz-drawer__header { justify-content: flex-end; padding: 0 0 var(--xz-space-4); border: 0; }
+.xz-drawer--index .xz-drawer__body { padding: 0; }
+.xz-drawer--index:dir(rtl) { margin: 1rem auto auto 1rem; }
+/* A close button that says "Close" instead of showing an icon. */
+.xz-closeword { display: inline-flex; align-items: center; gap: 0.5em; padding: 0.25rem 0; border: 0; background: none; color: var(--xz-text); font-family: var(--xz-font-mono); font-size: var(--xz-font-size-sm); letter-spacing: 0.04em; text-transform: uppercase; cursor: pointer; }
+.xz-closeword:hover { text-decoration: underline; text-underline-offset: 0.25em; }
+.xz-closeword:focus-visible { outline: 2px solid var(--xz-focus); outline-offset: 2px; }
+
+/* Small print: three short lines along the bottom of a footer or a full-screen section, at the start, centre and end.
+   On phones they stack, centred. */
+.xz-fineprint { display: grid; grid-template-columns: 1fr auto 1fr; align-items: baseline; gap: var(--xz-space-4); margin: 0; padding: var(--xz-space-4) 0; color: var(--xz-text-subtle); font-family: var(--xz-font-mono); font-size: var(--xz-font-size-xs); letter-spacing: 0.06em; text-transform: uppercase; }
+.xz-fineprint > :first-child { justify-self: start; }
+.xz-fineprint > :nth-child(2) { justify-self: center; text-align: center; }
+.xz-fineprint > :last-child { justify-self: end; }
+.xz-fineprint a { color: inherit; text-decoration: none; }
+.xz-fineprint a:hover { color: var(--xz-text); text-decoration: underline; text-underline-offset: 0.25em; }
+@media (max-width: 639.98px) {
+  .xz-fineprint { grid-template-columns: 1fr; justify-items: center; gap: var(--xz-space-2); }
+  .xz-fineprint > :is(:first-child, :nth-child(2), :last-child) { justify-self: center; text-align: center; }
+}
