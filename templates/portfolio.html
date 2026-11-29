@@ -22,6 +22,11 @@
   .pf-section { padding: clamp(4rem, 10vw, 8rem) clamp(1rem, 4vw, 3rem); }
   .pf-about { display: grid; gap: var(--xz-space-8); align-items: center; }
   @media (min-width: 900px) { .pf-about { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); } }
+  .pf-hero { min-height: 100svh; }
+  .pf-hero .xz-crt__over { --xz-crt-shade: 0; flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: var(--xz-space-6); padding: 6rem clamp(1rem, 3vw, 2.5rem) clamp(2rem, 5vw, 3rem); text-align: start; }
+  .pf-hero__lead { max-width: 22rem; margin: 0; font-size: var(--xz-text-sm); letter-spacing: 0.08em; text-transform: uppercase; }
+  @media (max-width: 899.98px) { .pf-hero .xz-crt__over { background: linear-gradient(to top, rgb(0 0 0 / 0.8), transparent 55%); } }
+  @media (min-width: 900px) { .pf-hero .xz-crt__over { flex-direction: row; align-items: center; justify-content: space-between; } .pf-hero__lead { text-align: end; } }
   .pf-hero-title { margin: 0; font-family: var(--xz-font-display); font-size: clamp(2.5rem, 8vw, 6rem); font-weight: var(--xz-font-weight-bold); line-height: 0.95; letter-spacing: -0.03em; text-transform: uppercase; }
 </style>
 </head>
@@ -60,26 +65,15 @@
 </dialog>
 
 <main id="main">
-  <!-- Hero: a 2.5D scene the camera moves through as you scroll. -->
-  <section data-xz-scene="scroll" data-xz-travel="700" aria-labelledby="pf-title">
-    <div class="xz-scene__view xz-crt">
-      <div class="xz-scene__stage">
-        <div class="xz-scene__layer" data-xz-z="-1000"><img src="../docs/assets/photos/lane.jpg" alt=""></div>
-        <div class="xz-scene__layer xz-scene__shade" data-xz-z="-600"></div>
-        <div class="xz-scene__layer" data-xz-z="-350">
-          <figure class="xz-scene__card xz-crt xz-crt--soft" style="--x: 5%; --y: 14%; --w: 24%"><img src="../docs/assets/photos/alley.jpg" alt=""></figure>
-          <figure class="xz-scene__card xz-crt xz-crt--soft" style="--x: 70%; --y: 56%; --w: 24%"><img src="../docs/assets/photos/night-street.jpg" alt=""></figure>
-        </div>
-        <div class="xz-scene__layer" data-xz-z="-120">
-          <figure class="xz-scene__card xz-crt xz-crt--soft" style="--x: 64%; --y: 8%; --w: 16%"><img src="../docs/assets/photos/circuit.jpg" alt=""></figure>
-        </div>
-        <div class="xz-scene__layer" data-xz-z="0">
-          <div class="xz-corners xz-corners--lg" style="--xz-corners-color: #fff; padding: var(--xz-space-6) var(--xz-space-8); text-align: center">
-            <p class="xz-overline" style="margin: 0 0 var(--xz-space-3)">Independent design and code</p>
-            <h1 class="pf-hero-title xz-crt--fringe" id="pf-title" data-xz-glitch="auto">Websites people<br>remember</h1>
-          </div>
-        </div>
+  <!-- Hero: a portrait built from cubes in front of a curved grid (voxel portrait variant). -->
+  <section class="pf-hero xz-crt xz-crt--cover" data-xz-voxels="portrait" aria-labelledby="pf-title">
+    <img src="../docs/assets/photos/bust.jpg" alt="">
+    <div class="xz-crt__over">
+      <div>
+        <p class="xz-overline" style="margin: 0 0 var(--xz-space-3)">Independent design and code</p>
+        <h1 class="pf-hero-title xz-crt--fringe" id="pf-title" data-xz-glitch="auto">Websites people<br>remember</h1>
       </div>
+      <p class="pf-hero__lead">A small studio building fast, memorable websites for founders and artists</p>
     </div>
   </section>
 
@@ -120,8 +114,8 @@
     </div>
   </section>
 
-  <!-- Closing: the last screen. -->
-  <section class="xz-closing xz-crt xz-crt--cover" id="contact" data-xz-ripple="0.3" data-xz-beads data-xz-sway aria-labelledby="pf-contact">
+  <!-- Closing: the last screen, the whole photo in depth (voxel relief variant). -->
+  <section class="xz-closing xz-crt xz-crt--cover" id="contact" data-xz-voxels aria-labelledby="pf-contact">
     <img src="../docs/assets/photos/lantern-alley.jpg" alt="">
     <div class="xz-crt__over">
       <div class="xz-closing__body">

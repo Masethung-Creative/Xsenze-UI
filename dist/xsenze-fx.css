@@ -303,6 +303,13 @@
 .xz-beads > img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .xz-beads__canvas { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; pointer-events: none; }
 /* Sway: the photo is drawn a little larger, so its edges never show as it drifts. */
+/* Voxel picture: the photo rebuilt in depth on a canvas; the photo itself stays for screen readers and as the fallback. */
+.xz-voxels { position: relative; overflow: hidden; background: #000; }
+.xz-voxels > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.xz-voxels.is-ready > img { opacity: 0; }
+.xz-voxels__canvas, .xz-voxels__grid { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; pointer-events: none; }
+.xz-voxels__grid { z-index: 0; inset: -3%; width: 106%; height: 106%; opacity: 0.5; }
+
 .xz-sway { overflow: hidden; }
 .xz-sway > :is(img, video, picture) { transform: scale(1.06); will-change: transform; }
 

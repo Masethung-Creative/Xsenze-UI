@@ -4,6 +4,8 @@ This project follows semantic versioning.
 
 ## Unreleased
 
+- Effects: the pointer photo gets two more variants beside the bead trail. The voxel relief (`data-xz-voxels`), rebuilds the whole photo in depth from glossy beads drawn with WebGL; the view turns with the pointer, and a moving pointer throws the beads along its path and towards the viewer, stretched and tinted, before they settle back. The voxel portrait (`data-xz-voxels="portrait"`), builds a subject cut from a dark background out of cubes, in front of a curved grid that splits into smaller squares around its outline. The portfolio template uses the portrait variant for its hero and the relief variant for its closing screen. The effects script grows to 11.3 KB gzipped, and its size limit to 12 KB
+
 ## 0.11.0 (29 Nov 2026)
 
 An optional effects pack for portfolio and showcase pages, a portfolio template that uses it, and one font for all text.
