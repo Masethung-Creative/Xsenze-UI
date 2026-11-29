@@ -199,8 +199,8 @@ const docsInfo = await buildDocs();
 // join the core (limit 48 KB); radar and radial charts, step lines, 100% stacks and gradient areas (charts 12 KB);
 // chat notes, reactions, folding, earlier messages and jumping to a message (apps 7 KB).
 // 0.11.0: the optional effects pack (fx CSS 5 KB; fx script 8 KB, with the bead trail's particle physics).
-// Unreleased: the voxel relief and portrait (WebGL points and their physics) take the fx script limit to 16 KB, with the tape layer and the dust's world-space physics and noise.
-const budget = { 'dist/xsenze.min.css': 31, 'dist/xsenze.min.js': 48, 'dist/xsenze-charts.min.js': 12, 'dist/xsenze-apps.min.js': 7, 'dist/xsenze-tools.min.css': 10, 'dist/xsenze-tools.min.js': 20, 'dist/xsenze-fx.min.css': 5, 'dist/xsenze-fx.min.js': 16 };
+// Unreleased: the voxel relief and portrait (WebGL points and their physics) take the fx script limit to 16 KB, with the tape layer and the dust's world-space physics and noise. The ink brush, film frame, odometer and goo reveal take it to 20 KB, and the fx stylesheet to 6 KB.
+const budget = { 'dist/xsenze.min.css': 31, 'dist/xsenze.min.js': 48, 'dist/xsenze-charts.min.js': 12, 'dist/xsenze-apps.min.js': 7, 'dist/xsenze-tools.min.css': 10, 'dist/xsenze-tools.min.js': 20, 'dist/xsenze-fx.min.css': 6, 'dist/xsenze-fx.min.js': 20 };
 const kb = (p) => (fs.statSync(r(p)).size / 1024).toFixed(1).padStart(6) + ' KB  ' + p + (budget[p] ? `  (${(size(p).gzip / 1024).toFixed(1)} KB gzipped, limit ${budget[p]} KB)` : '');
 console.log(['dist/xsenze.min.css', 'dist/xsenze.min.js', 'dist/xsenze-charts.min.js', 'dist/xsenze-apps.min.js', 'dist/xsenze-tools.min.css', 'dist/xsenze-tools.min.js', 'dist/xsenze-fx.min.css', 'dist/xsenze-fx.min.js', 'dist/tokens/tokens.css', 'dist/tokens/tokens.json'].map(kb).join('\n'));
 console.log(`${core.length} core tokens, ${themeVars('light').length} theme tokens x 2 themes, ${iconNames.length} icons, ${docsInfo.items} docs search entries`);

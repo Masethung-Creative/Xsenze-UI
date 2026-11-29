@@ -56,6 +56,12 @@
 .xz-crt__tape { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; pointer-events: none; }
 /* The picture on tape: chroma pushed up, zoomed 6% and swaying a few pixels like a hand-held camera. */
 .xz-crt--tape > :is(img, video, .xz-voxels__canvas, .xz-beads__canvas) { transform: translate3d(var(--xz-tape-x, 0px), var(--xz-tape-y, 0px), 0) scale(1.06); filter: saturate(1.6); }
+/* Film: no scan lines; a frame with rounded, bulging corners and soft dark edges drawn by the effects script, finer
+   grain, and a warmer picture. */
+.xz-crt--film { --xz-crt-grain: 0.12; }
+.xz-crt--film::before { background: none; }
+.xz-crt--film > :is(img, video, picture) { filter: sepia(0.12) saturate(1.06); }
+.xz-crt__film { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; pointer-events: none; }
 /* Flicker: the brightness dips now and then. */
 .xz-crt--flicker { animation: xz-crt-flicker 4s steps(1) infinite; }
 @keyframes xz-crt-flicker { 0%, 100% { filter: none; } 47% { filter: brightness(1.08); } 48% { filter: brightness(0.92); } 49% { filter: none; } 83% { filter: brightness(1.05); } 84% { filter: none; } }

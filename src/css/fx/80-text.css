@@ -1,0 +1,25 @@
+/* Glowing heading: letters with a thin bright edge and a wide soft glow in their own colour. The glow scales with
+   the font size, so it suits big titles. Pair it with data-xz-goo to let the title melt into view. */
+.xz-glow {
+  filter:
+    drop-shadow(0 0 calc(1em / 116) color-mix(in srgb, currentColor 50%, transparent))
+    drop-shadow(0 0 calc(2em / 116) color-mix(in srgb, currentColor 27.5%, transparent))
+    drop-shadow(0 0 calc(16em / 116) color-mix(in srgb, currentColor 35%, transparent));
+}
+.xz-goo:is(span, a, em, strong) { display: inline-block; }
+.xz-goo.is-waiting { opacity: 0; }
+
+/* Odometer: each digit is a reel of 0 to 9, three times over, that rolls to its place. The real number is the
+   element's accessible name; the reels are hidden from screen readers. */
+.xz-odometer { display: inline-block; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.xz-odometer__slot { position: relative; display: inline-block; vertical-align: top; margin: -0.15em 0; padding: 0.15em 0; overflow: hidden; overflow: clip; overflow-x: visible; }
+.xz-odometer__size { display: inline-block; visibility: hidden; }
+.xz-odometer__reel { position: absolute; inset: 0.15em 0 auto; display: flex; flex-direction: column; text-align: center; transition: transform 2.2s cubic-bezier(0.215, 0.61, 0.355, 1); will-change: transform; }
+.xz-odometer__mark { visibility: visible; transform: translateY(100%); transition: transform 1.1s cubic-bezier(0.215, 0.61, 0.355, 1); }
+.xz-odometer { opacity: 0; transition: opacity 0.25s ease-out; }
+.xz-odometer.is-in, .xz-odometer.is-instant.is-in { opacity: 1; }
+.xz-odometer.is-in .xz-odometer__mark { transform: none; }
+.xz-odometer.is-instant :is(.xz-odometer__reel, .xz-odometer__mark), .xz-odometer.is-instant { transition: none; }
+[data-xz-motion="off"] .xz-odometer, [data-xz-motion="off"] :is(.xz-odometer__reel, .xz-odometer__mark) { transition: none; }
+@media (prefers-reduced-motion: reduce) { .xz-odometer, .xz-odometer__reel, .xz-odometer__mark { transition: none; } }
+@media (forced-colors: active) { .xz-glow { filter: none; } }

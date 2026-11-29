@@ -34,8 +34,8 @@
   <h2>Inventory</h2>
   <p>Every effect planned for this pack, and where each one is. <strong>New</strong> parts are on this page now. One part is <strong>waiting</strong> for a choice of font. Parts that are <strong>left out</strong> say why, and what to use instead.</p>
   <dl class="xz-readings" style="margin-block: var(--xz-space-4) var(--xz-space-6)">
-    <div class="xz-readings__item" style="--xz-level: 100%"><dt>Parts listed</dt><dd>25</dd></div>
-    <div class="xz-readings__item xz-readings__item--success" style="--xz-level: 92%"><dt>New on this page</dt><dd>23</dd></div>
+    <div class="xz-readings__item" style="--xz-level: 100%"><dt>Parts listed</dt><dd>29</dd></div>
+    <div class="xz-readings__item xz-readings__item--success" style="--xz-level: 93%"><dt>New on this page</dt><dd>27</dd></div>
     <div class="xz-readings__item" style="--xz-level: 5%"><dt>Waiting for a choice</dt><dd>1</dd></div>
     <div class="xz-readings__item xz-readings__item--warning" style="--xz-level: 6%"><dt>Left out</dt><dd>1</dd></div>
   </dl>
@@ -51,7 +51,9 @@
       <tr><td>Bead trail</td><td>Pointer photo, bead variant: the photo boils into glossy beads along the pointer's path, then settles</td><td><a class="xz-link" href="#beads"><code>data-xz-beads</code></a></td><td>New</td></tr>
       <tr><td>Voxel relief</td><td>Pointer photo, relief variant: the whole photo in depth; the pointer lifts it into swirling dust</td><td><a class="xz-link" href="#voxels"><code>data-xz-voxels</code></a></td><td>New</td></tr>
       <tr><td>Voxel portrait</td><td>Pointer photo, portrait variant: rounded cubes in front of a curved grid that the pointer scatters</td><td><a class="xz-link" href="#voxels-portrait"><code>data-xz-voxels="portrait"</code></a></td><td>New</td></tr>
-      <tr><td>Sway</td><td>The photo drifts a little towards the pointer</td><td><a class="xz-link" href="#beads--sway-and-scramble"><code>data-xz-sway</code></a></td><td>New</td></tr>
+      <tr><td>Ink brush</td><td>Pointer photo, ink variant: the photo wears away in a rough ink stroke that fades back</td><td><a class="xz-link" href="#ink"><code>data-xz-ink</code></a></td><td>New</td></tr>
+      <tr><td>Film</td><td>A warm film frame with rounded, bulging corners, no scan lines</td><td><a class="xz-link" href="#crt--styles"><code>xz-crt--film</code></a></td><td>New</td></tr>
+      <tr><td>Sway</td><td>The photo drifts a little towards the pointer</td><td><a class="xz-link" href="#beads--sway"><code>data-xz-sway</code></a></td><td>New</td></tr>
       <tr><td>Water reflection</td><td>The bottom of a photo mirrors the part above it and ripples</td><td><a class="xz-link" href="#water"><code>data-xz-ripple</code></a></td><td>New</td></tr>
       <tr><td>2.5D scene</td><td>Flat photos and cut-outs on layers that move apart with the pointer and scroll</td><td><a class="xz-link" href="#scene"><code>data-xz-scene</code></a></td><td>New</td></tr>
       <tr><td>Real 3D scenes</td><td>A camera flying through modelled rooms and streets</td><td>Left out: it needs a 3D engine and heavy models. Use the 2.5D scene</td><td>Left out</td></tr>
@@ -64,10 +66,20 @@
     <tbody>
       <tr><td>Index list</td><td>Rows numbered [01], [02]… with a dot on the current one</td><td><a class="xz-link" href="#index-list"><code>xz-index</code></a></td><td>New</td></tr>
       <tr><td>Prompt link</td><td>A link with a "&gt;" that steps forward on hover</td><td><a class="xz-link" href="#prompt-link"><code>xz-link--prompt</code></a></td><td>New</td></tr>
-      <tr><td>Text scramble</td><td>A link's letters shuffle and settle on hover and focus</td><td><a class="xz-link" href="#beads--sway-and-scramble"><code>data-xz-scramble</code></a></td><td>New</td></tr>
       <tr><td>Prompt links row</td><td>Several prompt links in a line, such as social links</td><td><a class="xz-link" href="#prompt-link--row"><code>xz-prompts</code></a></td><td>New</td></tr>
       <tr><td>Index menu</td><td>Big numbered rows; the current row in reverse colours</td><td><a class="xz-link" href="#index-menu"><code>xz-indexmenu</code></a>, <code>xz-drawer--index</code></td><td>New</td></tr>
       <tr><td>Curved-screen showcase</td><td>An index list that switches the picture on a curved screen</td><td><a class="xz-link" href="#showcase"><code>data-xz-showcase</code></a></td><td>New</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 id="inventory--text">Text and numbers</h3>
+  <div class="doc-table-wrap"><table class="doc-table">
+    <thead><tr><th>Part</th><th>What it does</th><th>In Xsenze</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td>Glowing heading</td><td>A thin bright edge and a soft glow in the title's colour</td><td><a class="xz-link" href="#glow"><code>xz-glow</code></a></td><td>New</td></tr>
+      <tr><td>Goo reveal</td><td>A title melts into view from soft blobs</td><td><a class="xz-link" href="#glow"><code>data-xz-goo</code></a></td><td>New</td></tr>
+      <tr><td>Odometer</td><td>A number rolls into place digit by digit</td><td><a class="xz-link" href="#odometer"><code>data-xz-odometer</code></a></td><td>New</td></tr>
+      <tr><td>Text scramble</td><td>A link's letters shuffle and settle on hover and focus</td><td><a class="xz-link" href="#scramble"><code>data-xz-scramble</code></a></td><td>New</td></tr>
     </tbody>
   </table></div>
 
@@ -90,7 +102,7 @@
 <!-- ================= ADD THE FILE ================= -->
 <section class="doc-section" id="add-effects">
   <h2>Add the effects file</h2>
-  <p>The pack is one stylesheet and one script. Load them after the kit's own files, on the pages that use them. The stylesheet alone covers the still parts: the old-TV screen, lists, links, the menu, notes, marks and small print. The dot-matrix picture, bead trail, voxel pictures, sway, text scramble, glitch band, water reflection, preloader, showcase and 2.5D scene also need the script.</p>
+  <p>The pack is one stylesheet and one script. Load them after the kit's own files, on the pages that use them. The stylesheet alone covers the still parts: the old-TV screen, lists, links, the menu, notes, marks and small print. The dot-matrix picture, bead trail, voxel pictures, ink brush, film frame, tape, odometer, goo reveal, sway, text scramble, glitch band, water reflection, preloader, showcase and 2.5D scene also need the script.</p>
   <h3 id="add-effects--cdn">From the CDN</h3>
   <textarea class="doc-snippet" data-lang="html" hidden>
     <link rel="stylesheet" href="__XZ_CDN__/xsenze.min.css">
@@ -118,7 +130,7 @@
     <thead><tr><th>File</th><th>Size, gzipped</th><th>Holds</th></tr></thead>
     <tbody>
       <tr><td><code>xsenze-fx.min.css</code></td><td data-doc-size="fxCss">4 KB</td><td>Every style on this page</td></tr>
-      <tr><td><code>xsenze-fx.min.js</code></td><td data-doc-size="fx">7 KB</td><td>Dot-matrix picture, bead trail, voxel relief and portrait, sway, text scramble, glitch band, water reflection, pixel preloader, showcase and 2.5D scene</td></tr>
+      <tr><td><code>xsenze-fx.min.js</code></td><td data-doc-size="fx">7 KB</td><td>Dot-matrix picture, bead trail, voxel relief and portrait, ink brush, film and tape, sway, text scramble, odometer, goo reveal, glitch band, water reflection, pixel preloader, showcase and 2.5D scene</td></tr>
     </tbody>
   </table></div>
   <h3 id="add-effects--tokens">Design tokens</h3>
@@ -163,7 +175,7 @@
     </div>
   </div>
 
-  <h3 id="crt--styles">Curved glass, fringing, flicker and tape</h3>
+  <h3 id="crt--styles">Curved glass, fringing, flicker, tape and film</h3>
   <p>Add them one by one. Fringing gives words a red and a blue edge; keep it to big titles, where it does not hurt reading.</p>
   <div class="doc-example" data-layout="block">
     <div class="xz-crt xz-crt--curve xz-crt--flicker xz-crt--tape" style="aspect-ratio: 16 / 9; max-width: 44rem">
@@ -184,6 +196,7 @@
       <tr><td><code>xz-crt--cover</code></td><td>The picture fills the box behind the words, and the words set the height, so a long title never spills out on a phone. Give the box a <code>min-height</code>.</td></tr>
       <tr><td><code>xz-crt--fringe</code></td><td>Red and blue edges on the words inside.</td></tr>
       <tr><td><code>xz-crt--flicker</code></td><td>The brightness dips now and then. Stops with less motion.</td></tr>
+      <tr><td><code>xz-crt--film</code></td><td>Warm film instead of a tube: no scan lines, finer grain, a slightly warmer picture, and a black frame with rounded, bulging corners and soft dark edges, drawn by the effects script. Pairs with the <a class="xz-link" href="#ink">ink brush</a>.</td></tr>
       <tr><td><code>xz-crt--tape</code></td><td>Worn video tape: short white dropouts, a soft bar of light rolling down every twelve seconds and now and then a tracking slip, drawn by the effects script over the picture and under the words. Over a voxel picture the rows the bar crosses also shake. Stops with less motion.</td></tr>
     </tbody>
   </table></div>
@@ -260,7 +273,7 @@
 <!-- ================= BEAD TRAIL ================= -->
 <section class="doc-section" id="beads">
   <h2>Bead trail</h2>
-  <p class="doc-family-note"><i data-xz-icon="layers" data-size="sm"></i><span>Pointer photo, one of three variants, each closer to a full 3D picture: the <strong>bead trail</strong> keeps the photo and boils beads up only where the pointer passes, the <a class="xz-link" href="#voxels">voxel relief</a> rebuilds the whole photo in depth from beads, and the <a class="xz-link" href="#voxels-portrait">voxel portrait</a> builds a subject from cubes in front of a grid.</span></p>
+  <p class="doc-family-note"><i data-xz-icon="layers" data-size="sm"></i><span>Pointer photo, one of four variants: the <strong>bead trail</strong> keeps the photo and boils beads up only where the pointer passes, the <a class="xz-link" href="#voxels">voxel relief</a> rebuilds the whole photo in depth from beads, the <a class="xz-link" href="#voxels-portrait">voxel portrait</a> builds a subject from cubes in front of a grid, and the <a class="xz-link" href="#ink">ink brush</a> wears the photo away in a rough stroke.</span></p>
   <p>Move the pointer across the photo. Where it passes, the picture boils up into glossy beads in its own colours, as if dust were stirred out of it: the beads follow the pointer's path, stretch with its speed, drift, slow down and settle back into the photo. A pointer that rests keeps a swell of beads under it, and coming into the photo sends one ring outwards. Away from the pointer the photo stays as it is.</p>
   <p>How it works: the photo is split into a grid of cells, each with the colour under it. The pointer is smoothed, and its speed pushes the cells within <code class="xz-code">data-xz-radius</code> along its path. Each cell then moves, slows down and is pulled home; one pushed too far starts again at home and fades back in, so the picture never tears. Only stirred cells are drawn, so a still photo costs nothing.</p>
   <div class="doc-example" data-layout="block">
@@ -268,15 +281,8 @@
       <img src="assets/photos/lantern-alley.jpg" alt="Red and white paper lanterns over a narrow restaurant alley at night">
     </div>
   </div>
-  <h3 id="beads--sway-and-scramble">Sway and text scramble</h3>
-  <p>Two smaller pointer effects that go with it. <code class="xz-code">data-xz-sway</code> lets the photo drift a few pixels towards the pointer, like looking through a window. <code class="xz-code">data-xz-scramble</code> on a link or a short word shuffles its letters for a moment when the pointer or focus arrives, then settles back from the start; screen readers always hear the real word.</p>
-  <div class="doc-example">
-    <ul class="xz-prompts" aria-label="Contact">
-      <li><a class="xz-link--prompt" href="#beads--sway-and-scramble" data-xz-scramble>LinkedIn</a></li>
-      <li><a class="xz-link--prompt" href="#beads--sway-and-scramble" data-xz-scramble>Mail</a></li>
-      <li><a class="xz-link--prompt" href="#beads--sway-and-scramble" data-xz-scramble>Instagram</a></li>
-    </ul>
-  </div>
+  <h3 id="beads--sway">Sway</h3>
+  <p>A smaller pointer effect that goes with it: <code class="xz-code">data-xz-sway</code> lets the photo drift a few pixels towards the pointer, like looking through a window. The <a class="xz-link" href="#scramble">text scramble</a> for links is in Text and numbers.</p>
   <div class="doc-table-wrap"><table class="doc-table">
     <thead><tr><th>Attribute</th><th>Use</th><th>Default</th></tr></thead>
     <tbody>
@@ -286,16 +292,15 @@
       <tr><td><code>data-xz-push</code></td><td>How hard the pointer pushes; 0.5 is gentler, 2 throws beads further.</td><td>1</td></tr>
       <tr><td><code>data-xz-no-wave</code></td><td>No ring when the pointer comes in.</td><td>Ring on</td></tr>
       <tr><td><code>data-xz-sway="12"</code></td><td>The photo drifts towards the pointer, up to this many pixels.</td><td>12</td></tr>
-      <tr><td><code>data-xz-scramble</code></td><td>Letters shuffle on hover and focus. A number sets how many steps it takes.</td><td>Length + 4</td></tr>
     </tbody>
   </table></div>
-  <p>All three follow a mouse or pen, never touch, and stand still with less motion. The bead trail reads the photo's pixels, so the photo must come from your own site or allow it (CORS); otherwise it stays plain.</p>
+  <p>Both follow a mouse or pen, never touch, and stand still with less motion. The bead trail reads the photo's pixels, so the photo must come from your own site or allow it (CORS); otherwise it stays plain.</p>
 </section>
 
 <!-- ================= CHANNEL 2: VOXEL RELIEF ================= -->
 <section class="doc-section" id="voxels">
   <h2>Voxel relief</h2>
-  <p class="doc-family-note"><i data-xz-icon="layers" data-size="sm"></i><span>Pointer photo, relief variant. The other variants: <a class="xz-link" href="#beads">bead trail</a> and <a class="xz-link" href="#voxels-portrait">voxel portrait</a>.</span></p>
+  <p class="doc-family-note"><i data-xz-icon="layers" data-size="sm"></i><span>Pointer photo, relief variant. The other variants: <a class="xz-link" href="#beads">bead trail</a>, <a class="xz-link" href="#voxels-portrait">voxel portrait</a> and <a class="xz-link" href="#ink">ink brush</a>.</span></p>
   <p>The whole photo rebuilt in depth from a fine grid of cells drawn on the graphics card, so at rest it reads as the photo. The pointer casts a cone into the picture, and the cells inside it lift into dust: pulled towards the middle of the view, carried along with the pointer and curled by a slowly changing swirl. Dust turns from fine squares into soft round blobs as it speeds up, glows brighter the faster it goes, and grains brighter than white bloom into a soft glow, as a camera lens would show them. It grows as it comes towards you. A grain that slows down or travels too far fades out in 0.3 s and comes back home. A resting pointer keeps lifting dust, and the picture pans a little against the pointer, near things more than far ones. On a touch screen a finger stirs it while it is down.</p>
   <p>How it works: each cell sits at a distance from a camera, taken from the photo (the edges near, the middle far, a little nearer where it is bright), and is one point drawn by a small shader. The script moves only the lifted cells, in world units and steps of at most 1/120 s: a pull towards the camera's axis, the pointer's sweep, a swirl from 3D noise and drag. A still layer behind keeps the picture whole while the dust is up. Without WebGL, or with a photo from another site that does not allow it, the photo stays as it is.</p>
   <div class="doc-example" data-layout="block">
@@ -308,7 +313,7 @@
 <!-- ================= CHANNEL 3: VOXEL PORTRAIT ================= -->
 <section class="doc-section" id="voxels-portrait">
   <h2>Voxel portrait</h2>
-  <p class="doc-family-note"><i data-xz-icon="layers" data-size="sm"></i><span>Pointer photo, portrait variant. The other variants: <a class="xz-link" href="#beads">bead trail</a> and <a class="xz-link" href="#voxels">voxel relief</a>.</span></p>
+  <p class="doc-family-note"><i data-xz-icon="layers" data-size="sm"></i><span>Pointer photo, portrait variant. The other variants: <a class="xz-link" href="#beads">bead trail</a>, <a class="xz-link" href="#voxels">voxel relief</a> and <a class="xz-link" href="#ink">ink brush</a>.</span></p>
   <p>A head or an object, cut from a dark background and built from small rounded cubes in depth, in front of a curved grid. Where the outline crosses the grid, its squares break into smaller and smaller ones. The first time it shows, it builds itself from the nearest point back, with a teal edge running through it. The pointer does nothing until it is half built; coming in after that sends one gentle ring outwards (<code class="xz-code">data-xz-no-wave</code> turns it off). It drifts a little on its own and turns with the pointer. A moving pointer pushes the cubes near it along its path: a slow one carries a shimmering disc of cubes with rainbow edges, a fast one throws a burst of streaks, and the picture closes behind it.</p>
   <p>How it works: like the voxel relief, with cubes. Cells darker than <code class="xz-code">data-xz-threshold</code> are background and are left out; the rest are rounded like a head, so the middle comes forward, and lit from the top left. A pushed cube is pulled home; one pushed past its own limit starts again at home and fades in. Use a photo with a dark, plain background, and add <code class="xz-code">xz-crt--tape</code> for the worn tape over it.</p>
   <div class="doc-example" data-layout="block">
@@ -335,6 +340,31 @@
     </tbody>
   </table></div>
   <p>Both follow a mouse or pen; the relief also follows a finger while it is down, and the page still scrolls up and down over it. With less motion the picture stands still in depth, shows whole at once and nothing moves. The photo stays in the page, hidden under the canvas, so screen readers still read its <code class="xz-code">alt</code>.</p>
+</section>
+
+<!-- ================= INK BRUSH ================= -->
+<section class="doc-section" id="ink">
+  <h2>Ink brush</h2>
+  <p class="doc-family-note"><i data-xz-icon="layers" data-size="sm"></i><span>Pointer photo, ink variant. The other variants: <a class="xz-link" href="#beads">bead trail</a>, <a class="xz-link" href="#voxels">voxel relief</a> and <a class="xz-link" href="#voxels-portrait">voxel portrait</a>.</span></p>
+  <p>Move the pointer over the photo: it wears away in a rough ink stroke along the pointer's path, and the same picture shows underneath as grey dust on near black. The stroke has torn edges, not round ones, and fades back to the photo in two seconds. The photo carries a fine film grain that moves 24 times a second.</p>
+  <p>How it works: the pointer paints its path into a small grid, 192 cells across, as a line with a soft edge. Every cell fades a little each frame. On the graphics card the grid wears the photo through three layers of noise, which tear the edge of the stroke. Only a small grid is updated, so it stays light. Without WebGL, or with a photo from another site that does not allow it, the photo stays as it is.</p>
+  <div class="doc-example" data-layout="block">
+    <div class="xz-crt xz-crt--film" data-xz-ink style="aspect-ratio: 16 / 9; max-width: 48rem">
+      <img src="assets/photos/apartment.jpg" alt="A quiet living room with a brick wall, a grey sofa, a yellow armchair and a desk lamp">
+    </div>
+  </div>
+  <div class="doc-table-wrap"><table class="doc-table">
+    <thead><tr><th>Attribute</th><th>Use</th><th>Default</th></tr></thead>
+    <tbody>
+      <tr><td><code>data-xz-ink</code></td><td>On a box holding one <code>img</code>.</td><td></td></tr>
+      <tr><td><code>data-xz-radius</code></td><td>Half the stroke's width, in pixels.</td><td>0.15 of the height</td></tr>
+      <tr><td><code>data-xz-softness</code></td><td>How soft the stroke's edge is, 0.05 to 1 of its half width.</td><td>0.6</td></tr>
+      <tr><td><code>data-xz-trail</code></td><td>How long the stroke takes to fade, in seconds.</td><td>2</td></tr>
+      <tr><td><code>data-xz-rough</code></td><td>How torn the edge is, 0 (smooth) to 1.</td><td>0.7</td></tr>
+      <tr><td><code>data-xz-grain</code></td><td>How strong the film grain is; 0 turns it off.</td><td>0.3</td></tr>
+    </tbody>
+  </table></div>
+  <p>It follows a mouse or pen, and a finger while it is down; the page still scrolls up and down over it. With less motion the photo stands still and nothing wears away. The photo stays in the page under the canvas, so screen readers still read its <code class="xz-code">alt</code>.</p>
 </section>
 
 <!-- ================= 2.5D SCENE ================= -->
@@ -587,6 +617,73 @@
   </table></div>
 </section>
 
+<!-- ================= FAMILY: TEXT AND NUMBERS ================= -->
+<p class="doc-family-label" id="family-text-and-numbers">Text and numbers</p>
+<!-- ================= GLOWING HEADING ================= -->
+<section class="doc-section" id="glow">
+  <h2>Glowing heading</h2>
+  <p class="doc-family-note"><i data-xz-icon="layers" data-size="sm"></i><span>Text and numbers: see also the <a class="xz-link" href="#odometer">odometer</a> and the <a class="xz-link" href="#scramble">text scramble</a>, and the <a class="xz-link" href="blocks.html#rotator">rotator</a>, <a class="xz-link" href="blocks.html#typewriter">typewriter</a> and <a class="xz-link" href="blocks.html#reveal">reveal</a> blocks.</span></p>
+  <p>A big title with a thin bright edge and a wide soft glow in its own colour, like lettering on film. Add <code class="xz-code">data-xz-goo</code> and the title melts into view when it first comes on screen: it starts as a few soft blobs that run together into its letters over 1.2 s. Titles that come into view together follow each other a tenth of a second apart.</p>
+  <div class="doc-example" data-layout="block">
+    <div style="display: grid; gap: var(--xz-space-2); padding: var(--xz-space-8); background: #1c1714; border-radius: var(--xz-radius-lg)">
+      <p class="xz-glow" data-xz-goo style="margin: 0; color: #f1da75; font-family: var(--xz-font-display); font-size: clamp(2.5rem, 7vw, 4.5rem); font-weight: var(--xz-font-weight-bold); line-height: 1; letter-spacing: -0.03em">Web &amp; motion</p>
+      <p class="xz-glow" data-xz-goo style="margin: 0; color: #e0602f; font-family: var(--xz-font-display); font-size: clamp(1.75rem, 4vw, 2.5rem); font-weight: var(--xz-font-weight-bold); line-height: 1.1">Something complex? Let's make it clear.</p>
+    </div>
+  </div>
+  <div class="doc-table-wrap"><table class="doc-table">
+    <thead><tr><th>Class or attribute</th><th>Use</th></tr></thead>
+    <tbody>
+      <tr><td><code>xz-glow</code></td><td>The edge and glow, in the text's colour, scaled to its size. Best on titles of 2rem and up.</td></tr>
+      <tr><td><code>data-xz-goo</code></td><td>The title melts into view once, when it comes on screen. Needs the effects script; without it, or with less motion, the title simply shows.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- ================= ODOMETER ================= -->
+<section class="doc-section" id="odometer">
+  <h2>Odometer</h2>
+  <p class="doc-family-note"><i data-xz-icon="layers" data-size="sm"></i><span>Text and numbers. For a row of figures, put odometers in the <a class="xz-link" href="blocks.html#facts">facts</a> block.</span></p>
+  <p>A number that rolls into place like a meter when it comes into view: every digit is a wheel that spins past zero twice and stops, the last digit first, each a little after the one to its right. Signs and letters such as + or % rise into place. Screen readers hear the number itself, not the wheels.</p>
+  <div class="doc-example">
+    <dl style="display: flex; flex-wrap: wrap; gap: var(--xz-space-8); margin: 0">
+      <div><dt class="xz-overline">Real projects delivered</dt><dd style="margin: 0; font-family: var(--xz-font-display); font-size: 3.5rem; font-weight: var(--xz-font-weight-bold); line-height: 1.1; color: var(--xz-primary)"><span data-xz-odometer>47+</span></dd></div>
+      <div><dt class="xz-overline">Roles in one person</dt><dd style="margin: 0; font-family: var(--xz-font-display); font-size: 3.5rem; font-weight: var(--xz-font-weight-bold); line-height: 1.1; color: var(--xz-primary)"><span data-xz-odometer>3</span></dd></div>
+      <div><dt class="xz-overline">Years in design</dt><dd style="margin: 0; font-family: var(--xz-font-display); font-size: 3.5rem; font-weight: var(--xz-font-weight-bold); line-height: 1.1; color: var(--xz-primary)"><span data-xz-odometer>7+</span></dd></div>
+    </dl>
+    <button class="xz-btn xz-btn--secondary xz-btn--sm" type="button" id="odometer-replay" style="align-self: start">Roll again</button>
+  </div>
+  <div class="doc-table-wrap"><table class="doc-table">
+    <thead><tr><th>Attribute or method</th><th>Use</th></tr></thead>
+    <tbody>
+      <tr><td><code>data-xz-odometer</code></td><td>On an element holding the number as text, such as <code>47+</code> or <code>1,20,000</code>. It rolls once when most of it is on screen.</td></tr>
+      <tr><td><code>data-xz-odometer="manual"</code></td><td>Waits for <code>el.xzOdometer.play()</code>.</td></tr>
+      <tr><td><code>el.xzOdometer</code></td><td><code>play()</code> rolls from zero, <code>show()</code> jumps to the number, <code>reset()</code> goes back to zero.</td></tr>
+    </tbody>
+  </table></div>
+  <p>The wheels use tabular figures, so the number does not jump about. With less motion the number shows at once.</p>
+</section>
+
+<!-- ================= TEXT SCRAMBLE ================= -->
+<section class="doc-section" id="scramble">
+  <h2>Text scramble</h2>
+  <p class="doc-family-note"><i data-xz-icon="layers" data-size="sm"></i><span>Text and numbers: see also the <a class="xz-link" href="#glow">glowing heading</a> and the <a class="xz-link" href="#odometer">odometer</a>.</span></p>
+  <p><code class="xz-code">data-xz-scramble</code> on a link or a short word shuffles its letters for a moment when the pointer or focus arrives, then settles back from the start; screen readers always hear the real word.</p>
+  <div class="doc-example">
+    <ul class="xz-prompts" aria-label="Contact">
+      <li><a class="xz-link--prompt" href="#scramble" data-xz-scramble>LinkedIn</a></li>
+      <li><a class="xz-link--prompt" href="#scramble" data-xz-scramble>Mail</a></li>
+      <li><a class="xz-link--prompt" href="#scramble" data-xz-scramble>Instagram</a></li>
+    </ul>
+  </div>
+  <div class="doc-table-wrap"><table class="doc-table">
+    <thead><tr><th>Attribute</th><th>Use</th><th>Default</th></tr></thead>
+    <tbody>
+      <tr><td><code>data-xz-scramble</code></td><td>Letters shuffle on hover and focus. A number sets how many steps it takes.</td><td>Length + 4</td></tr>
+    </tbody>
+  </table></div>
+  <p>It follows a mouse or pen and keyboard focus, and stands still with less motion.</p>
+</section>
+
 <!-- ================= FAMILY: LOADERS ================= -->
 <p class="doc-family-label" id="family-loaders">Loaders</p>
 <!-- ================= PIXEL PRELOADER ================= -->
@@ -724,6 +821,10 @@
   document.getElementById('pl-reset').addEventListener('click', () => {
     clearInterval(playing);
     loaders.forEach((l) => l.xzPreloader?.reset());
+  });
+  // Odometer demo: roll the three numbers again.
+  document.getElementById('odometer-replay').addEventListener('click', () => {
+    for (const el of document.querySelectorAll('#odometer [data-xz-odometer]')) el.xzOdometer?.play();
   });
   // File sizes from the last build.
   addEventListener('DOMContentLoaded', () => {

@@ -59,6 +59,12 @@
 .xz-crt__tape { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; pointer-events: none; }
 /* The picture on tape: chroma pushed up, zoomed 6% and swaying a few pixels like a hand-held camera. */
 .xz-crt--tape > :is(img, video, .xz-voxels__canvas, .xz-beads__canvas) { transform: translate3d(var(--xz-tape-x, 0px), var(--xz-tape-y, 0px), 0) scale(1.06); filter: saturate(1.6); }
+/* Film: no scan lines; a frame with rounded, bulging corners and soft dark edges drawn by the effects script, finer
+   grain, and a warmer picture. */
+.xz-crt--film { --xz-crt-grain: 0.12; }
+.xz-crt--film::before { background: none; }
+.xz-crt--film > :is(img, video, picture) { filter: sepia(0.12) saturate(1.06); }
+.xz-crt__film { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; pointer-events: none; }
 /* Flicker: the brightness dips now and then. */
 .xz-crt--flicker { animation: xz-crt-flicker 4s steps(1) infinite; }
 @keyframes xz-crt-flicker { 0%, 100% { filter: none; } 47% { filter: brightness(1.08); } 48% { filter: brightness(0.92); } 49% { filter: none; } 83% { filter: brightness(1.05); } 84% { filter: none; } }
@@ -317,6 +323,12 @@
 .xz-voxels__grid { z-index: 0; inset: -3%; width: 106%; height: 106%; opacity: 0; transition: opacity 1.5s cubic-bezier(0.5, 1, 0.89, 1); }
 .xz-voxels.is-ready > .xz-voxels__grid { opacity: 0.8; }
 
+/* Ink brush: the photo drawn on a canvas that the pointer wears away; the photo itself stays for screen readers. */
+.xz-ink { position: relative; overflow: hidden; background: #050507; touch-action: pan-y pinch-zoom; }
+.xz-ink > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.xz-ink.is-ready > img { opacity: 0; }
+.xz-ink__canvas { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; pointer-events: none; }
+
 .xz-sway { overflow: hidden; }
 .xz-sway > :is(img, video, picture) { transform: scale(1.06); will-change: transform; }
 
@@ -365,3 +377,30 @@
 .xz-closing__lead { max-width: 22rem; margin: 0; font-family: var(--xz-font-mono); font-size: var(--xz-font-size-sm); letter-spacing: 0.06em; text-transform: uppercase; }
 .xz-closing .xz-corners { --xz-corners-color: #fff; padding: var(--xz-space-5) var(--xz-space-8); }
 .xz-closing > .xz-crt__over > .xz-fineprint { grid-row: 3; align-self: end; width: 100%; color: rgb(255 255 255 / 0.75); }
+
+/* ---- fx/text ---- */
+/* Glowing heading: letters with a thin bright edge and a wide soft glow in their own colour. The glow scales with
+   the font size, so it suits big titles. Pair it with data-xz-goo to let the title melt into view. */
+.xz-glow {
+  filter:
+    drop-shadow(0 0 calc(1em / 116) color-mix(in srgb, currentColor 50%, transparent))
+    drop-shadow(0 0 calc(2em / 116) color-mix(in srgb, currentColor 27.5%, transparent))
+    drop-shadow(0 0 calc(16em / 116) color-mix(in srgb, currentColor 35%, transparent));
+}
+.xz-goo:is(span, a, em, strong) { display: inline-block; }
+.xz-goo.is-waiting { opacity: 0; }
+
+/* Odometer: each digit is a reel of 0 to 9, three times over, that rolls to its place. The real number is the
+   element's accessible name; the reels are hidden from screen readers. */
+.xz-odometer { display: inline-block; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.xz-odometer__slot { position: relative; display: inline-block; vertical-align: top; margin: -0.15em 0; padding: 0.15em 0; overflow: hidden; overflow: clip; overflow-x: visible; }
+.xz-odometer__size { display: inline-block; visibility: hidden; }
+.xz-odometer__reel { position: absolute; inset: 0.15em 0 auto; display: flex; flex-direction: column; text-align: center; transition: transform 2.2s cubic-bezier(0.215, 0.61, 0.355, 1); will-change: transform; }
+.xz-odometer__mark { visibility: visible; transform: translateY(100%); transition: transform 1.1s cubic-bezier(0.215, 0.61, 0.355, 1); }
+.xz-odometer { opacity: 0; transition: opacity 0.25s ease-out; }
+.xz-odometer.is-in, .xz-odometer.is-instant.is-in { opacity: 1; }
+.xz-odometer.is-in .xz-odometer__mark { transform: none; }
+.xz-odometer.is-instant :is(.xz-odometer__reel, .xz-odometer__mark), .xz-odometer.is-instant { transition: none; }
+[data-xz-motion="off"] .xz-odometer, [data-xz-motion="off"] :is(.xz-odometer__reel, .xz-odometer__mark) { transition: none; }
+@media (prefers-reduced-motion: reduce) { .xz-odometer, .xz-odometer__reel, .xz-odometer__mark { transition: none; } }
+@media (forced-colors: active) { .xz-glow { filter: none; } }

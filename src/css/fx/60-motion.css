@@ -82,5 +82,11 @@
 .xz-voxels__grid { z-index: 0; inset: -3%; width: 106%; height: 106%; opacity: 0; transition: opacity 1.5s cubic-bezier(0.5, 1, 0.89, 1); }
 .xz-voxels.is-ready > .xz-voxels__grid { opacity: 0.8; }
 
+/* Ink brush: the photo drawn on a canvas that the pointer wears away; the photo itself stays for screen readers. */
+.xz-ink { position: relative; overflow: hidden; background: #050507; touch-action: pan-y pinch-zoom; }
+.xz-ink > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.xz-ink.is-ready > img { opacity: 0; }
+.xz-ink__canvas { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; pointer-events: none; }
+
 .xz-sway { overflow: hidden; }
 .xz-sway > :is(img, video, picture) { transform: scale(1.06); will-change: transform; }

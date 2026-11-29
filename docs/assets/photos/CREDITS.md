@@ -9,4 +9,5 @@ The docs and the portfolio template use these photos. Each one is in the public 
 | lane.jpg | https://commons.wikimedia.org/wiki/File:Kamran_Alley_-_Night_-_Tehran.jpg | CC0 1.0 |
 | lantern-alley.jpg | https://commons.wikimedia.org/wiki/File:Yakitori_alley,_Shinjuku-ku,_Japan_(Unsplash).jpg (cropped) | CC0 1.0 |
 | bust.jpg | https://commons.wikimedia.org/wiki/File:Aelius_Verus_Ancient_Agora_Museum_S335_Athens.jpg (stand cropped, set on a wider black background) | CC0 1.0 |
+| apartment.jpg | https://commons.wikimedia.org/wiki/File:Budapest_Apartment_(Unsplash).jpg | CC0 1.0 |
 | circuit.jpg | https://commons.wikimedia.org/wiki/File:Circuit_board_after_manual_etching.jpg | CC0 1.0 |

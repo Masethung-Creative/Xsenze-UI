@@ -27,6 +27,11 @@
   .pf-hero__lead { max-width: 22rem; margin: 0; font-size: var(--xz-text-sm); letter-spacing: 0.08em; text-transform: uppercase; }
   @media (max-width: 899.98px) { .pf-hero .xz-crt__over { background: linear-gradient(to top, rgb(0 0 0 / 0.8), transparent 55%); } }
   @media (min-width: 900px) { .pf-hero .xz-crt__over { flex-direction: row; align-items: center; justify-content: space-between; } .pf-hero__lead { text-align: end; } }
+  .pf-studio { min-height: 100svh; }
+  .pf-studio .xz-crt__over { --xz-crt-shade: 0.15; justify-content: center; }
+  .pf-studio__title { margin: 0; color: #f1da75; font-family: var(--xz-font-display); font-size: clamp(2.5rem, 9vw, 7rem); font-weight: var(--xz-font-weight-bold); line-height: 0.95; letter-spacing: -0.04em; }
+  .pf-numbers { display: flex; flex-wrap: wrap; gap: var(--xz-space-8); margin: var(--xz-space-8) 0 0; }
+  .pf-numbers dd { margin: 0; color: #e0602f; font-family: var(--xz-font-display); font-size: clamp(2.5rem, 5vw, 3.5rem); font-weight: var(--xz-font-weight-bold); line-height: 1.1; }
   .pf-hero-title { margin: 0; font-family: var(--xz-font-display); font-size: clamp(2.5rem, 8vw, 6rem); font-weight: var(--xz-font-weight-bold); line-height: 0.95; letter-spacing: -0.03em; text-transform: uppercase; }
 </style>
 </head>
@@ -98,6 +103,15 @@
     </div>
   </section>
 
+  <!-- Studio: a room on warm film that the pointer wears away in ink (ink brush variant), with titles that melt in. -->
+  <section class="pf-studio xz-crt xz-crt--cover xz-crt--film" data-xz-ink aria-labelledby="pf-studio">
+    <img src="../docs/assets/photos/apartment.jpg" alt="">
+    <div class="xz-crt__over">
+      <h2 class="pf-studio__title xz-glow" id="pf-studio"><span data-xz-goo>Web</span> <span data-xz-goo>&amp;</span> <span data-xz-goo>motion</span></h2>
+      <p class="xz-overline" data-xz-goo style="margin: 0">Run the pointer or a finger across the room</p>
+    </div>
+  </section>
+
   <!-- About: a side note beside a photo drawn in dots. -->
   <section class="pf-section" id="about" aria-labelledby="pf-about">
     <div class="pf-about">
@@ -106,6 +120,11 @@
         <p class="xz-sidenote__lead">We design and build websites people remember.</p>
         <p>Most sites either look striking or work well. Ours do both: motion and depth where they help, plain fast pages where they do not, and every page smooth on a five-year-old phone.</p>
         <p>We work with schools, colleges, studios and small companies, in English and in Indian languages.</p>
+        <dl class="pf-numbers">
+          <div><dt class="xz-overline">Projects delivered</dt><dd class="xz-glow"><span data-xz-odometer>47+</span></dd></div>
+          <div><dt class="xz-overline">Languages</dt><dd class="xz-glow"><span data-xz-odometer>6</span></dd></div>
+          <div><dt class="xz-overline">Years</dt><dd class="xz-glow"><span data-xz-odometer>7+</span></dd></div>
+        </dl>
         <a class="xz-link--prompt" href="#contact">Start a project</a>
       </aside>
       <div data-xz-dotimage data-xz-cell="7" style="aspect-ratio: 4 / 3">

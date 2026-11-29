@@ -4,9 +4,11 @@ This project follows semantic versioning.
 
 ## Unreleased
 
+- Effects: an ink brush, the pointer photo's fourth variant (`data-xz-ink`): the pointer wears the photo away in a rough ink stroke that shows the picture as grey dust underneath and fades back in two seconds, over a fine moving film grain. A film style for the old-TV screen (`xz-crt--film`): no scan lines, finer grain, a warmer picture and a black frame with rounded, bulging corners and soft dark edges
+- Effects: a new Text and numbers family. A glowing heading (`xz-glow`) with a thin edge and a soft glow in the title's colour, and a goo reveal (`data-xz-goo`) that melts a title into view from soft blobs. An odometer (`data-xz-odometer`) that rolls a number into place digit by digit, with `el.xzOdometer`. The text scramble moves here from the bead trail section
+- Size limits for the effects pack: stylesheet 6 KB, script 20 KB gzipped
 - Effects: the pointer photo gets two more variants beside the bead trail, both drawn with WebGL. The voxel relief (`data-xz-voxels`) shows the photo as a fine grid of cells set at a depth in front of a camera; the pointer casts a cone into it, and the cells inside lift into dust that is pulled towards the middle of the view, carried with the pointer and curled by a 3D swirl, turning into soft round blobs that glow brighter with speed, bloom once they pass white and grow as they come near, then fade out and come back home. A resting pointer keeps lifting dust, the picture pans against the pointer (`data-xz-pan`), and a finger stirs it while it is down. The voxel portrait (`data-xz-voxels="portrait"`) builds a subject cut from a dark background out of rounded cubes, lit from its depth, in front of a curved grid that splits into smaller squares around its outline; it builds itself from the front the first time it shows, taking no notice of the pointer until it is half built and sending a gentle ring outwards when the pointer comes in, drifts on its own, and a moving pointer carries a shimmering disc of cubes with rainbow edges or throws a burst of streaks. The portfolio template uses the portrait for its hero and the relief for its closing screen
 - Old-TV screen: a tape style (`xz-crt--tape`) with white dropouts, a rolling hum bar and tracking slips; over a voxel picture the rows under the bar shake
-- Size limit for the effects script: 16 KB gzipped (14.7 KB today)
 
 ## 0.11.0 (29 Nov 2026)
 
