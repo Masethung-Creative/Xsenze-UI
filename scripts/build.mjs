@@ -198,7 +198,7 @@ const docsInfo = await buildDocs();
 // 0.10.0: scroll areas, the sidebar that folds to a rail, the confirm dialog, toggle buttons and the inline calendar
 // join the core (limit 48 KB); radar and radial charts, step lines, 100% stacks and gradient areas (charts 12 KB);
 // chat notes, reactions, folding, earlier messages and jumping to a message (apps 7 KB).
-// Unreleased: the optional effects pack (fx CSS 5 KB; fx script 8 KB, with the bead trail's particle physics).
+// 0.11.0: the optional effects pack (fx CSS 5 KB; fx script 8 KB, with the bead trail's particle physics).
 const budget = { 'dist/xsenze.min.css': 31, 'dist/xsenze.min.js': 48, 'dist/xsenze-charts.min.js': 12, 'dist/xsenze-apps.min.js': 7, 'dist/xsenze-tools.min.css': 10, 'dist/xsenze-tools.min.js': 20, 'dist/xsenze-fx.min.css': 5, 'dist/xsenze-fx.min.js': 8 };
 const kb = (p) => (fs.statSync(r(p)).size / 1024).toFixed(1).padStart(6) + ' KB  ' + p + (budget[p] ? `  (${(size(p).gzip / 1024).toFixed(1)} KB gzipped, limit ${budget[p]} KB)` : '');
 console.log(['dist/xsenze.min.css', 'dist/xsenze.min.js', 'dist/xsenze-charts.min.js', 'dist/xsenze-apps.min.js', 'dist/xsenze-tools.min.css', 'dist/xsenze-tools.min.js', 'dist/xsenze-fx.min.css', 'dist/xsenze-fx.min.js', 'dist/tokens/tokens.css', 'dist/tokens/tokens.json'].map(kb).join('\n'));

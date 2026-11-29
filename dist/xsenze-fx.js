@@ -1,4 +1,4 @@
-/*! Xsenze UI Kit effects v0.10.0 | MIT */
+/*! Xsenze UI Kit effects v0.11.0 | MIT */
 var XsenzeFx = (() => {
   var __defProp = Object.defineProperty;
   var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
