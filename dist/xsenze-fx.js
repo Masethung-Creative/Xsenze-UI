@@ -850,7 +850,7 @@ var XsenzeFx = (() => {
   var STEP = 1 / 120;
   var TAN = Math.tan(60.655 * Math.PI / 360);
   var VS = `attribute vec3 h;attribute vec3 c;attribute vec4 o;attribute vec3 v;
-uniform vec2 uHalf,uRot,uPan;uniform vec4 uTape;uniform float uP,uCell,uDpr,uBack,uThr,uZ0,uZ1;uniform mediump float uMode;
+uniform vec2 uHalf,uRot,uPan;uniform vec4 uTape;uniform float uP,uCell,uDpr,uBack,uThr,uZ0,uZ1;uniform mediump float uMode,uGlow;
 varying vec3 vC;varying float vA,vK,vR,vB;varying vec2 vD;
 float tape(float y){float u=y/(2.*uHalf.y),l=floor(y*.5),
 r=fract(sin(dot(vec2(l,uTape.z),vec2(12.9898,78.233)))*43758.545),q=fract(sin(dot(vec2(l,uTape.z+91.),vec2(39.346,11.135)))*43758.545);
@@ -858,7 +858,7 @@ return((r-.5)*.0011+sin(u*9.+uTape.w)*.00053+((q-.5)*.08+.015)*.35*(1.-smoothste
 void main(){vK=v.z;vB=1.;vR=0.;vD=vec2(1.,0.);
 if(uMode<.5){vec2 q=h.xy+uPan*h.z+o.xy;q.x+=tape(q.y+uHalf.y);float s=1.+o.z;
 vB=max(v.x,1.);vC=c*(1.-uBack*.2);vA=o.w;
-gl_Position=vec4(q.x/uHalf.x,-q.y/uHalf.y,uBack*.05-min(h.z*s*.08,.9),1.);gl_PointSize=uCell*uDpr*s*mix(1.08,1.5,vK);}
+gl_Position=vec4(q.x/uHalf.x,-q.y/uHalf.y,uBack*.05-min(h.z*s*.08,.9),1.);float z=uCell*uDpr*s*mix(1.08,1.5,vK);gl_PointSize=(z+uGlow*(z*.5+28.*uDpr))*(1.-uGlow*step(v.x,1.01));}
 else{vec3 p=h+o.xyz;p.z-=uBack*uCell;
 float cy=cos(uRot.x),sy=sin(uRot.x),cx=cos(uRot.y),sx=sin(uRot.y);
 p=vec3(p.x*cy+p.z*sy,p.y,-p.x*sy+p.z*cy);p=vec3(p.x,p.y*cx-p.z*sx,p.y*sx+p.z*cx);
@@ -866,10 +866,12 @@ float s=uP/max(uP-p.z,1.),d=clamp((h.z-uZ0)/max(uZ1-uZ0,1.),0.,1.);vec2 q=p.xy*s
 vD=length(v.xy)>.001?normalize(v.xy):vec2(1.,0.);vR=(1.-smoothstep(0.,.06,abs(d-uThr)))*step(0.,uThr);
 vC=c*(1.-uBack*.62);vA=o.w*smoothstep(uThr-.03,uThr+.03,d);
 gl_Position=vec4(q.x/uHalf.x,-q.y/uHalf.y,-p.z/(uP*2.),1.);gl_PointSize=uCell*s*uDpr*mix(1.,1.2,vK);}}`;
-  var FS = `precision mediump float;uniform float uMode,uShim;
+  var FS = `precision mediump float;uniform float uMode,uShim,uGlow;
 varying vec3 vC;varying float vA,vK,vR,vB;varying vec2 vD;
 float cube(vec2 p,vec2 e){vec2 d=abs(p/e)-.6;return length(max(d,0.))+min(max(d.x,d.y),0.)-.4;}
 void main(){vec2 q=gl_PointCoord*2.-1.;vec3 col=vC;float al=vA;
+if(uGlow>.5){float r=length(q);vec3 b=col*vB;if(r>1.||dot(b,vec3(.2126,.7152,.0722))<1.)discard;
+gl_FragColor=vec4(min(b-1.,1.)*.8*exp(-5.*r*r)*al,1.);return;}
 if(uMode<.5){float r=length(q),k=vK;if(mix(max(abs(q.x),abs(q.y)),r,k)>1.)discard;col*=vB;al*=mix(1.,exp(-3.*r*r),k);}
 else{col=(col+smoothstep(.5,1.,dot(col,vec3(.2126,.7152,.0722)))*.21-.5)*.84+.5;
 float k=vK*uShim,g=mix(1.,1.2,vK);vec2 n=vec2(-vD.y,vD.x),p=vec2(dot(q,vD),dot(q,n))*g;
@@ -1025,7 +1027,7 @@ gl_FragColor=vec4(col,al);}`;
         g.stroke();
       }, stepPortrait = function(push) {
         const speedU = Math.hypot(vx, vy) / U;
-        if (inside && speedU > 0) {
+        if (inside && speedU > 0 && reveal >= 0.5) {
           const g = smooth(0, 0.01, speedU) * Math.min(speedU, 2) * 0.45 * push * U * 40 * STEP;
           const ux = vx / (speedU * U);
           const uy = vy / (speedU * U);
@@ -1033,6 +1035,17 @@ gl_FragColor=vec4(col,al);}`;
             const f = smooth(R, 0, d) * g;
             VX[i] += ux * f;
             VY[i] += uy * f;
+            active.add(i);
+          });
+        }
+        if (wave) {
+          const front = (1 - (1 - wave.t) * (1 - wave.t)) * 18 * U;
+          const g = (1 - wave.t) * 0.015 * U * 40 * STEP * push;
+          near(wave.x, wave.y, front + 2.3 * U, (i, d, sx, sy) => {
+            const f = smooth(2.3 * U, 0, Math.abs(d - front)) * g;
+            if (f <= 0 || !d) return;
+            VX[i] += (sx - wave.x) / d * f;
+            VY[i] += (sy - wave.y) / d * f;
             active.add(i);
           });
         }
@@ -1180,6 +1193,7 @@ gl_FragColor=vec4(col,al);}`;
             lx = px;
             ly = py;
           }
+          if (wave && (wave.t += dt / 1.5) >= 1) wave = null;
           carry = Math.min(carry + dt, STEP * 8);
           while (carry >= STEP) {
             carry -= STEP;
@@ -1237,7 +1251,7 @@ gl_FragColor=vec4(col,al);}`;
         }
         draw();
         const settling = portrait ? Math.abs(ay - yaw) + Math.abs(ap - pitch) > 1e-4 : Math.abs(aimX - panX) + Math.abs(aimY - panY) > 1e-4;
-        if (settling || active.size || reveal < 1 || inside || on && seen && (portrait || tape)) request();
+        if (settling || active.size || wave || reveal < 1 || inside || on && seen && (portrait || tape)) request();
       }, draw = function() {
         gl.viewport(0, 0, canvas.width, canvas.height);
         gl.clearColor(0, 0, 0, 0);
@@ -1284,6 +1298,13 @@ gl_FragColor=vec4(col,al);}`;
         gl.enableVertexAttribArray(loc.v);
         gl.vertexAttribPointer(loc.v, 3, gl.FLOAT, false, 28, 16);
         gl.drawArrays(gl.POINTS, 0, count);
+        if (!portrait && active.size) {
+          gl.disable(gl.DEPTH_TEST);
+          gl.blendFuncSeparate(gl.ONE, gl.ONE, gl.ZERO, gl.ONE);
+          gl.uniform1f(loc.uGlow, 1);
+          gl.drawArrays(gl.POINTS, 0, count);
+          gl.uniform1f(loc.uGlow, 0);
+        }
       };
       if (ready(box, "Voxels")) continue;
       const img = box.querySelector("img");
@@ -1311,7 +1332,7 @@ gl_FragColor=vec4(col,al);}`;
       };
       const loc = {};
       for (const a of ["h", "c", "o", "v"]) loc[a] = gl.getAttribLocation(prog, a);
-      for (const u of ["uHalf", "uRot", "uPan", "uTape", "uP", "uCell", "uDpr", "uMode", "uBack", "uThr", "uZ0", "uZ1", "uShim"]) loc[u] = gl.getUniformLocation(prog, u);
+      for (const u of ["uHalf", "uRot", "uPan", "uTape", "uP", "uCell", "uDpr", "uMode", "uBack", "uThr", "uZ0", "uZ1", "uShim", "uGlow"]) loc[u] = gl.getUniformLocation(prog, u);
       const still = gl.createBuffer();
       const moving = gl.createBuffer();
       let W = 0;
@@ -1367,6 +1388,7 @@ gl_FragColor=vec4(col,al);}`;
       let carry = 0;
       let seen = true;
       let reveal = portrait && !box.hasAttribute("data-xz-no-reveal") ? 0 : 1;
+      let wave = null;
       let panX = 0;
       let panY = 0;
       let aimX = 0;
@@ -1572,6 +1594,7 @@ gl_FragColor=vec4(col,al);}`;
         if (!inside) {
           inside = true;
           aimed = false;
+          if (portrait && reveal >= 0.5 && !box.hasAttribute("data-xz-no-wave")) wave = { x: tx, y: ty, t: 0 };
           px = lx = tx;
           py = ly = ty;
           vx = vy = 0;
@@ -1604,6 +1627,7 @@ gl_FragColor=vec4(col,al);}`;
         inside = false;
         yaw = pitch = panX = panY = aimX = aimY = 0;
         reveal = 1;
+        wave = null;
         for (const i of active) rest(i);
         active.clear();
         if (grid) grid.style.transform = "";
