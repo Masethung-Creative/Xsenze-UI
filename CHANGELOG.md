@@ -4,7 +4,9 @@ This project follows semantic versioning.
 
 ## Unreleased
 
-- Effects: the pointer photo gets two more variants beside the bead trail. The voxel relief (`data-xz-voxels`), rebuilds the whole photo in depth from glossy beads drawn with WebGL; the view turns with the pointer, and a moving pointer throws the beads along its path and towards the viewer, stretched and tinted, before they settle back. The voxel portrait (`data-xz-voxels="portrait"`), builds a subject cut from a dark background out of cubes, in front of a curved grid that splits into smaller squares around its outline. The portfolio template uses the portrait variant for its hero and the relief variant for its closing screen. The effects script grows to 11.3 KB gzipped, and its size limit to 12 KB
+- Effects: the pointer photo gets two more variants beside the bead trail, both drawn with WebGL. The voxel relief (`data-xz-voxels`) shows the photo as a fine grid of cells set at a depth in front of a camera; the pointer casts a cone into it, and the cells inside lift into dust that is pulled towards the middle of the view, carried with the pointer and curled by a 3D swirl, turning into soft round blobs that glow brighter with speed and grow as they come near, then fade out and come back home. A resting pointer keeps lifting dust, the picture pans against the pointer (`data-xz-pan`), and a finger stirs it while it is down. The voxel portrait (`data-xz-voxels="portrait"`) builds a subject cut from a dark background out of rounded cubes, lit from its depth, in front of a curved grid that splits into smaller squares around its outline; it builds itself from the front the first time it shows, drifts on its own, and a moving pointer carries a shimmering disc of cubes with rainbow edges or throws a burst of streaks. The portfolio template uses the portrait for its hero and the relief for its closing screen
+- Old-TV screen: a tape style (`xz-crt--tape`) with white dropouts, a rolling hum bar and tracking slips; over a voxel picture the rows under the bar shake
+- Size limit for the effects script: 16 KB gzipped (14.7 KB today)
 
 ## 0.11.0 (29 Nov 2026)
 

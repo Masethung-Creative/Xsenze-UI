@@ -1,5 +1,5 @@
 // Optional effects: dot-matrix picture, glitch band, water reflection, pixel preloader, showcase, 2.5D scene,
-// bead trail, voxel pictures, sway and text scramble.
+// bead trail, voxel pictures, tape, sway and text scramble.
 // Browser: load dist/xsenze-fx.min.css after the kit's stylesheet and dist/xsenze-fx.min.js after its script.
 // Bundlers: import Xsenze from 'xsenze-ui'; import 'xsenze-ui/fx.css'; import fx from 'xsenze-ui/fx'; Xsenze.use(fx);
 import { initDotImages } from './dotimage.js';
@@ -10,6 +10,7 @@ import { initShowcases } from './showcase.js';
 import { initScenes } from './scene.js';
 import { initBeads } from './beads.js';
 import { initVoxels } from './voxels.js';
+import { initTapes } from './tape.js';
 import { initSways } from './sway.js';
 import { initScrambles } from './scramble.js';
 
@@ -25,6 +26,7 @@ const plugin = {
     initScenes(root, helpers);
     initBeads(root, helpers);
     initVoxels(root, helpers);
+    initTapes(root, helpers);
     initSways(root, helpers);
     initScrambles(root, helpers);
   },

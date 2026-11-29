@@ -76,8 +76,11 @@
 .xz-voxels { position: relative; overflow: hidden; background: #000; }
 .xz-voxels > img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .xz-voxels.is-ready > img { opacity: 0; }
+/* A finger stirs the relief sideways; the page still scrolls up and down and zooms. */
+.xz-voxels--relief { touch-action: pan-y pinch-zoom; }
 .xz-voxels__canvas, .xz-voxels__grid { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; pointer-events: none; }
-.xz-voxels__grid { z-index: 0; inset: -3%; width: 106%; height: 106%; opacity: 0.5; }
+.xz-voxels__grid { z-index: 0; inset: -3%; width: 106%; height: 106%; opacity: 0; transition: opacity 1.5s cubic-bezier(0.5, 1, 0.89, 1); }
+.xz-voxels.is-ready > .xz-voxels__grid { opacity: 0.8; }
 
 .xz-sway { overflow: hidden; }
 .xz-sway > :is(img, video, picture) { transform: scale(1.06); will-change: transform; }

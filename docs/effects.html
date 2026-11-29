@@ -49,8 +49,8 @@
       <tr><td>Dot-matrix picture</td><td>A photo drawn as dots or squares, raised by brightness so it tilts in depth with the pointer</td><td><a class="xz-link" href="#dot-picture"><code>data-xz-dotimage</code></a>, in the <a class="xz-link" href="blocks.html#dotfield">dot field</a> family</td><td>New</td></tr>
       <tr><td>Glitch band</td><td>Bands of a picture or title slide sideways for a moment</td><td><a class="xz-link" href="#glitch"><code>data-xz-glitch</code></a></td><td>New</td></tr>
       <tr><td>Bead trail</td><td>Pointer photo, bead variant: the photo boils into glossy beads along the pointer's path, then settles</td><td><a class="xz-link" href="#beads"><code>data-xz-beads</code></a></td><td>New</td></tr>
-      <tr><td>Voxel relief</td><td>Pointer photo, relief variant: the whole photo in depth as beads that the pointer throws</td><td><a class="xz-link" href="#voxels"><code>data-xz-voxels</code></a></td><td>New</td></tr>
-      <tr><td>Voxel portrait</td><td>Pointer photo, portrait variant: cubes in front of a curved grid</td><td><a class="xz-link" href="#voxels-portrait"><code>data-xz-voxels="portrait"</code></a></td><td>New</td></tr>
+      <tr><td>Voxel relief</td><td>Pointer photo, relief variant: the whole photo in depth; the pointer lifts it into swirling dust</td><td><a class="xz-link" href="#voxels"><code>data-xz-voxels</code></a></td><td>New</td></tr>
+      <tr><td>Voxel portrait</td><td>Pointer photo, portrait variant: rounded cubes in front of a curved grid that the pointer scatters</td><td><a class="xz-link" href="#voxels-portrait"><code>data-xz-voxels="portrait"</code></a></td><td>New</td></tr>
       <tr><td>Sway</td><td>The photo drifts a little towards the pointer</td><td><a class="xz-link" href="#beads--sway-and-scramble"><code>data-xz-sway</code></a></td><td>New</td></tr>
       <tr><td>Water reflection</td><td>The bottom of a photo mirrors the part above it and ripples</td><td><a class="xz-link" href="#water"><code>data-xz-ripple</code></a></td><td>New</td></tr>
       <tr><td>2.5D scene</td><td>Flat photos and cut-outs on layers that move apart with the pointer and scroll</td><td><a class="xz-link" href="#scene"><code>data-xz-scene</code></a></td><td>New</td></tr>
@@ -163,10 +163,10 @@
     </div>
   </div>
 
-  <h3 id="crt--styles">Curved glass, fringing and flicker</h3>
+  <h3 id="crt--styles">Curved glass, fringing, flicker and tape</h3>
   <p>Add them one by one. Fringing gives words a red and a blue edge; keep it to big titles, where it does not hurt reading.</p>
   <div class="doc-example" data-layout="block">
-    <div class="xz-crt xz-crt--curve xz-crt--flicker" style="aspect-ratio: 16 / 9; max-width: 44rem">
+    <div class="xz-crt xz-crt--curve xz-crt--flicker xz-crt--tape" style="aspect-ratio: 16 / 9; max-width: 44rem">
       <img src="assets/photos/alley.jpg" alt="A narrow stone alley at night, lit by one street lamp" loading="lazy">
       <div class="xz-crt__over xz-crt--fringe">
         <p class="xz-h1" style="margin: 0; text-transform: uppercase">Channel 03</p>
@@ -184,6 +184,7 @@
       <tr><td><code>xz-crt--cover</code></td><td>The picture fills the box behind the words, and the words set the height, so a long title never spills out on a phone. Give the box a <code>min-height</code>.</td></tr>
       <tr><td><code>xz-crt--fringe</code></td><td>Red and blue edges on the words inside.</td></tr>
       <tr><td><code>xz-crt--flicker</code></td><td>The brightness dips now and then. Stops with less motion.</td></tr>
+      <tr><td><code>xz-crt--tape</code></td><td>Worn video tape: short white dropouts, a soft bar of light rolling down every twelve seconds and now and then a tracking slip, drawn by the effects script over the picture and under the words. Over a voxel picture the rows the bar crosses also shake. Stops with less motion.</td></tr>
     </tbody>
   </table></div>
 </section>
@@ -295,10 +296,10 @@
 <section class="doc-section" id="voxels">
   <h2>Voxel relief</h2>
   <p class="doc-family-note"><i data-xz-icon="layers" data-size="sm"></i><span>Pointer photo, relief variant. The other variants: <a class="xz-link" href="#beads">bead trail</a> and <a class="xz-link" href="#voxels-portrait">voxel portrait</a>.</span></p>
-  <p>The whole photo rebuilt in depth from thousands of small glossy beads, drawn on the graphics card. The view turns a little with the pointer, so the near beads slide past the far ones. Moving the pointer throws the beads near it along its path and towards you: they stretch with their speed, catch a little colour like oil on water, slow down and settle back. Coming into the photo sends one ring outwards.</p>
-  <p>How it works: the photo is read into a grid of cells, and each cell gets a depth from the photo itself (brighter, and nearer the edges, comes forward). Every cell is one point with a shaded sphere drawn by a small shader; only the thrown cells are moved by the script, so a still view costs almost nothing. Without WebGL, or with a photo from another site that does not allow it, the photo stays as it is.</p>
+  <p>The whole photo rebuilt in depth from a fine grid of cells drawn on the graphics card, so at rest it reads as the photo. The pointer casts a cone into the picture, and the cells inside it lift into dust: pulled towards the middle of the view, carried along with the pointer and curled by a slowly changing swirl. Dust turns from fine squares into soft round blobs as it speeds up, glows brighter the faster it goes and grows as it comes towards you. A grain that slows down or travels too far fades out in 0.3 s and comes back home. A resting pointer keeps lifting dust, and the picture pans a little against the pointer, near things more than far ones. On a touch screen a finger stirs it while it is down.</p>
+  <p>How it works: each cell sits at a distance from a camera, taken from the photo (the edges near, the middle far, a little nearer where it is bright), and is one point drawn by a small shader. The script moves only the lifted cells, in world units and steps of at most 1/120 s: a pull towards the camera's axis, the pointer's sweep, a swirl from 3D noise and drag. A still layer behind keeps the picture whole while the dust is up. Without WebGL, or with a photo from another site that does not allow it, the photo stays as it is.</p>
   <div class="doc-example" data-layout="block">
-    <div class="xz-crt xz-crt--soft" data-xz-voxels style="aspect-ratio: 16 / 9; max-width: 48rem">
+    <div class="xz-crt xz-crt--soft xz-crt--tape" data-xz-voxels style="aspect-ratio: 16 / 9; max-width: 48rem">
       <img src="assets/photos/lantern-alley.jpg" alt="Red and white paper lanterns over a narrow restaurant alley at night">
     </div>
   </div>
@@ -308,10 +309,10 @@
 <section class="doc-section" id="voxels-portrait">
   <h2>Voxel portrait</h2>
   <p class="doc-family-note"><i data-xz-icon="layers" data-size="sm"></i><span>Pointer photo, portrait variant. The other variants: <a class="xz-link" href="#beads">bead trail</a> and <a class="xz-link" href="#voxels">voxel relief</a>.</span></p>
-  <p>A head or an object, cut from a dark background and built from small cubes in depth, in front of a curved grid. Where the outline crosses the grid, its squares break into smaller and smaller ones. The portrait drifts a little on its own and turns with the pointer; a fast pointer scatters the cubes in rainbow colours, and they fly back into place.</p>
-  <p>How it works: like the voxel relief, with cubes instead of beads. Cells darker than <code class="xz-code">data-xz-threshold</code> are background and are left out; the rest are rounded like a head, so the middle comes forward. Use a photo with a dark, plain background.</p>
+  <p>A head or an object, cut from a dark background and built from small rounded cubes in depth, in front of a curved grid. Where the outline crosses the grid, its squares break into smaller and smaller ones. The first time it shows, it builds itself from the nearest point back, with a teal edge running through it. It drifts a little on its own and turns with the pointer. A moving pointer pushes the cubes near it along its path: a slow one carries a shimmering disc of cubes with rainbow edges, a fast one throws a burst of streaks, and the picture closes behind it.</p>
+  <p>How it works: like the voxel relief, with cubes. Cells darker than <code class="xz-code">data-xz-threshold</code> are background and are left out; the rest are rounded like a head, so the middle comes forward, and lit from the top left. A pushed cube is pulled home; one pushed past its own limit starts again at home and fades in. Use a photo with a dark, plain background, and add <code class="xz-code">xz-crt--tape</code> for the worn tape over it.</p>
   <div class="doc-example" data-layout="block">
-    <div class="xz-crt xz-crt--curve" data-xz-voxels="portrait" style="aspect-ratio: 16 / 10; max-width: 48rem">
+    <div class="xz-crt xz-crt--curve xz-crt--tape" data-xz-voxels="portrait" style="aspect-ratio: 16 / 10; max-width: 48rem">
       <img src="assets/photos/bust.jpg" alt="A marble head of a bearded man with curly hair, on black">
     </div>
   </div>
@@ -320,18 +321,19 @@
     <tbody>
       <tr><td><code>data-xz-voxels</code></td><td>On a box holding one <code>img</code>: the relief variant, the photo as beads in depth. <code>data-xz-voxels="relief"</code> is the same.</td><td></td></tr>
       <tr><td><code>data-xz-voxels="portrait"</code></td><td>The portrait variant: the subject as cubes in front of a curved grid.</td><td></td></tr>
-      <tr><td><code>data-xz-cell</code></td><td>Size of one bead or cube, in pixels (4 or more).</td><td>6</td></tr>
+      <tr><td><code>data-xz-cell</code></td><td>Size of one cell or cube, in pixels (3 or more).</td><td>4, portrait about a hundredth of the height</td></tr>
       <tr><td><code>data-xz-relief</code></td><td>How deep the picture is; 0 is flat, 2 is twice as deep.</td><td>1</td></tr>
-      <tr><td><code>data-xz-tilt</code></td><td>How far the view turns with the pointer, in degrees.</td><td>6, portrait 9</td></tr>
-      <tr><td><code>data-xz-radius</code></td><td>How far around the pointer beads are thrown, in pixels.</td><td>110</td></tr>
-      <tr><td><code>data-xz-push</code></td><td>How hard the pointer throws.</td><td>1</td></tr>
-      <tr><td><code>data-xz-shimmer</code></td><td>How much colour thrown beads catch, 0 to 1.</td><td>0.35, portrait 0.7</td></tr>
+      <tr><td><code>data-xz-pan</code></td><td>Relief: how far the picture pans against the pointer; 0 keeps it still.</td><td>1</td></tr>
+      <tr><td><code>data-xz-tilt</code></td><td>Portrait: how far the view turns with the pointer, in degrees.</td><td>9</td></tr>
+      <tr><td><code>data-xz-radius</code></td><td>How far around the pointer cells are moved, in pixels on screen.</td><td>A fifth of the height (an eighth with a finger), portrait 0.15 of it</td></tr>
+      <tr><td><code>data-xz-push</code></td><td>How hard the pointer pushes.</td><td>1</td></tr>
+      <tr><td><code>data-xz-shimmer</code></td><td>Portrait: how much rainbow colour pushed cubes catch, 0 to 1.</td><td>1</td></tr>
       <tr><td><code>data-xz-threshold</code></td><td>Portrait: how dark the background is, 0 to 1. Darker cells are left out.</td><td>0.1</td></tr>
       <tr><td><code>data-xz-grid</code></td><td>Portrait: size of the grid squares behind, in pixels.</td><td>48</td></tr>
-      <tr><td><code>data-xz-no-wave</code></td><td>No ring when the pointer comes in.</td><td>Ring on</td></tr>
+      <tr><td><code>data-xz-no-reveal</code></td><td>Portrait: show it whole at once, without building from the front.</td><td>Builds over 3 s</td></tr>
     </tbody>
   </table></div>
-  <p>Both follow a mouse or pen, never touch. With less motion the picture stands still in depth and nothing is thrown. The photo stays in the page, hidden under the canvas, so screen readers still read its <code class="xz-code">alt</code>.</p>
+  <p>Both follow a mouse or pen; the relief also follows a finger while it is down, and the page still scrolls up and down over it. With less motion the picture stands still in depth, shows whole at once and nothing moves. The photo stays in the page, hidden under the canvas, so screen readers still read its <code class="xz-code">alt</code>.</p>
 </section>
 
 <!-- ================= 2.5D SCENE ================= -->
