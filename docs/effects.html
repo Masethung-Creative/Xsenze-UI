@@ -23,8 +23,8 @@
 
 <header class="doc-hero">
   <p class="xz-overline">Effects</p>
-  <h1 class="xz-h1">Screens, marks and small print</h1>
-  <p class="xz-lead">An old-TV screen, photos drawn as dots that tilt in depth, glitches, water that ripples, a pixel preloader, a 2.5D scene, a showcase on a curved screen, a closing section, numbered lists and menus, links that read like a terminal, side notes, corner marks, a live dot and a line of small print. They live in an optional pair of files, so pages that do not use them stay light.</p>
+  <h1 class="xz-h1">Pictures, motion and page parts</h1>
+  <p class="xz-lead">Pictures that move or answer the pointer, text and numbers in motion, lists and menus for portfolio pages, notes and marks, and the parts that open and close a page. They live in an optional pair of files, so pages that do not use them stay light.</p>
 </header>
 
 <!-- ================= FAMILY: START HERE ================= -->
@@ -40,25 +40,32 @@
     <div class="xz-readings__item xz-readings__item--warning" style="--xz-level: 6%"><dt>Left out</dt><dd>1</dd></div>
   </dl>
 
-  <h3 id="inventory--screens">Screens and surfaces</h3>
+  <h3 id="inventory--pictures">Pictures</h3>
   <div class="doc-table-wrap"><table class="doc-table">
     <thead><tr><th>Part</th><th>What it does</th><th>In Xsenze</th><th>Status</th></tr></thead>
     <tbody>
       <tr><td>Old-TV screen</td><td>Scan lines, dark corners, grain, colour fringing and flicker over a picture, video or section</td><td><a class="xz-link" href="#crt"><code>xz-crt</code></a></td><td>New</td></tr>
       <tr><td>Curved glass</td><td>Rounded, shaded edges, like the front of a picture tube</td><td><a class="xz-link" href="#crt--styles"><code>xz-crt--curve</code></a></td><td>New</td></tr>
+      <tr><td>Film</td><td>A warm film frame with rounded, bulging corners, no scan lines</td><td><a class="xz-link" href="#crt--styles"><code>xz-crt--film</code></a></td><td>New</td></tr>
       <tr><td>Dot-matrix picture</td><td>A photo drawn as dots or squares, raised by brightness so it tilts in depth with the pointer</td><td><a class="xz-link" href="#dot-picture"><code>data-xz-dotimage</code></a>, in the <a class="xz-link" href="blocks.html#dotfield">dot field</a> family</td><td>New</td></tr>
       <tr><td>Photo and dots</td><td>Half a photo, half the same picture in ink dots, split by a line that sweeps in</td><td><a class="xz-link" href="#split"><code>data-xz-split</code></a></td><td>New</td></tr>
-      <tr><td>Paper colours</td><td>Cream paper, dark brown ink and a terracotta accent for a page or a section</td><td><a class="xz-link" href="#paper"><code>data-xz-palette="paper"</code></a></td><td>New</td></tr>
       <tr><td>Glitch band</td><td>Bands of a picture or title slide sideways for a moment</td><td><a class="xz-link" href="#glitch"><code>data-xz-glitch</code></a></td><td>New</td></tr>
+      <tr><td>Water reflection</td><td>The bottom of a photo mirrors the part above it and ripples</td><td><a class="xz-link" href="#water"><code>data-xz-ripple</code></a></td><td>New</td></tr>
+      <tr><td>Roll-away pictures</td><td>Pictures in a page curl back over a fold as it scrolls</td><td><a class="xz-link" href="#roll"><code>data-xz-roll</code></a></td><td>New</td></tr>
+      <tr><td>2.5D scene</td><td>Flat photos and cut-outs on layers that move apart with the pointer and scroll</td><td><a class="xz-link" href="#scene"><code>data-xz-scene</code></a></td><td>New</td></tr>
+      <tr><td>Real 3D scenes</td><td>A camera flying through modelled rooms and streets</td><td>Left out: it needs a 3D engine and heavy models. Use the 2.5D scene</td><td>Left out</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 id="inventory--pointer">Pointer photo</h3>
+  <div class="doc-table-wrap"><table class="doc-table">
+    <thead><tr><th>Part</th><th>What it does</th><th>In Xsenze</th><th>Status</th></tr></thead>
+    <tbody>
       <tr><td>Bead trail</td><td>Pointer photo, bead variant: the photo boils into glossy beads along the pointer's path, then settles</td><td><a class="xz-link" href="#beads"><code>data-xz-beads</code></a></td><td>New</td></tr>
       <tr><td>Voxel relief</td><td>Pointer photo, relief variant: the whole photo in depth; the pointer lifts it into swirling dust</td><td><a class="xz-link" href="#voxels"><code>data-xz-voxels</code></a></td><td>New</td></tr>
       <tr><td>Voxel portrait</td><td>Pointer photo, portrait variant: rounded cubes in front of a curved grid that the pointer scatters</td><td><a class="xz-link" href="#voxels-portrait"><code>data-xz-voxels="portrait"</code></a></td><td>New</td></tr>
       <tr><td>Ink brush</td><td>Pointer photo, ink variant: the photo wears away in a rough ink stroke that fades back</td><td><a class="xz-link" href="#ink"><code>data-xz-ink</code></a></td><td>New</td></tr>
-      <tr><td>Film</td><td>A warm film frame with rounded, bulging corners, no scan lines</td><td><a class="xz-link" href="#crt--styles"><code>xz-crt--film</code></a></td><td>New</td></tr>
       <tr><td>Sway</td><td>The photo drifts a little towards the pointer</td><td><a class="xz-link" href="#beads--sway"><code>data-xz-sway</code></a></td><td>New</td></tr>
-      <tr><td>Water reflection</td><td>The bottom of a photo mirrors the part above it and ripples</td><td><a class="xz-link" href="#water"><code>data-xz-ripple</code></a></td><td>New</td></tr>
-      <tr><td>2.5D scene</td><td>Flat photos and cut-outs on layers that move apart with the pointer and scroll</td><td><a class="xz-link" href="#scene"><code>data-xz-scene</code></a></td><td>New</td></tr>
-      <tr><td>Real 3D scenes</td><td>A camera flying through modelled rooms and streets</td><td>Left out: it needs a 3D engine and heavy models. Use the 2.5D scene</td><td>Left out</td></tr>
     </tbody>
   </table></div>
 
@@ -70,11 +77,10 @@
       <tr><td>Prompt link</td><td>A link with a "&gt;" that steps forward on hover</td><td><a class="xz-link" href="#prompt-link"><code>xz-link--prompt</code></a></td><td>New</td></tr>
       <tr><td>Prompt links row</td><td>Several prompt links in a line, such as social links</td><td><a class="xz-link" href="#prompt-link--row"><code>xz-prompts</code></a></td><td>New</td></tr>
       <tr><td>Index menu</td><td>Big numbered rows; the current row in reverse colours</td><td><a class="xz-link" href="#index-menu"><code>xz-indexmenu</code></a>, <code>xz-drawer--index</code></td><td>New</td></tr>
+      <tr><td>Curved-screen showcase</td><td>An index list that switches the picture on a curved screen</td><td><a class="xz-link" href="#showcase"><code>data-xz-showcase</code></a></td><td>New</td></tr>
       <tr><td>Project strip</td><td>Projects on a band through a wide lens that you drag, flick and filter</td><td><a class="xz-link" href="#strip"><code>data-xz-strip</code></a></td><td>New</td></tr>
       <tr><td>Roll-away grid</td><td>The strip's grid view: cards roll back over a fold as they scroll up</td><td><a class="xz-link" href="#strip"><code>data-xz-view="grid"</code></a></td><td>New</td></tr>
       <tr><td>Hover preview</td><td>A smaller window with a second picture or video opens on a project card</td><td><a class="xz-link" href="#strip"><code>.xz-strip__peek</code></a></td><td>New</td></tr>
-      <tr><td>Roll-away pictures</td><td>Pictures in a page curl back over a fold as it scrolls</td><td><a class="xz-link" href="#roll"><code>data-xz-roll</code></a></td><td>New</td></tr>
-      <tr><td>Curved-screen showcase</td><td>An index list that switches the picture on a curved screen</td><td><a class="xz-link" href="#showcase"><code>data-xz-showcase</code></a></td><td>New</td></tr>
     </tbody>
   </table></div>
 
@@ -86,20 +92,28 @@
       <tr><td>Goo reveal</td><td>A title melts into view from soft blobs</td><td><a class="xz-link" href="#glow"><code>data-xz-goo</code></a></td><td>New</td></tr>
       <tr><td>Odometer</td><td>A number rolls into place digit by digit</td><td><a class="xz-link" href="#odometer"><code>data-xz-odometer</code></a></td><td>New</td></tr>
       <tr><td>Text scramble</td><td>A link's letters shuffle and settle on hover and focus</td><td><a class="xz-link" href="#scramble"><code>data-xz-scramble</code></a></td><td>New</td></tr>
+      <tr><td>Pixel display text</td><td>Dot-matrix lettering for big titles</td><td>Waiting for a choice: a free pixel font for titles, or the kit's own font</td><td>Waiting</td></tr>
     </tbody>
   </table></div>
 
-  <h3 id="inventory--marks">Notes, marks and status</h3>
+  <h3 id="inventory--marks">Notes and marks</h3>
   <div class="doc-table-wrap"><table class="doc-table">
     <thead><tr><th>Part</th><th>What it does</th><th>In Xsenze</th><th>Status</th></tr></thead>
     <tbody>
       <tr><td>Side note</td><td>A short block with a dotted line and an arrow at each end</td><td><a class="xz-link" href="#side-note"><code>xz-sidenote</code></a></td><td>New</td></tr>
-      <tr><td>Corner marks</td><td>A thin "+" on each corner of a box</td><td><a class="xz-link" href="#corner-marks"><code>xz-corners</code></a></td><td>New</td></tr>
       <tr><td>Voice note</td><td>A round photo that plays a short recording, with a ring that fills</td><td><a class="xz-link" href="#voice-note"><code>data-xz-talk</code></a></td><td>New</td></tr>
+      <tr><td>Corner marks</td><td>A thin "+" on each corner of a box</td><td><a class="xz-link" href="#corner-marks"><code>xz-corners</code></a></td><td>New</td></tr>
       <tr><td>Live dot</td><td>A small blinking light beside a word</td><td><a class="xz-link" href="#live-dot"><code>xz-livedot</code></a></td><td>New</td></tr>
-      <tr><td>Small print</td><td>Three short lines along the bottom: start, centre, end</td><td><a class="xz-link" href="#small-print"><code>xz-fineprint</code></a></td><td>New</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 id="inventory--page">Page parts</h3>
+  <div class="doc-table-wrap"><table class="doc-table">
+    <thead><tr><th>Part</th><th>What it does</th><th>In Xsenze</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td>Paper colours</td><td>Cream paper, dark brown ink and a terracotta accent for a page or a section</td><td><a class="xz-link" href="#paper"><code>data-xz-palette="paper"</code></a></td><td>New</td></tr>
       <tr><td>Pixel preloader</td><td>A pixel picture on a grid, the word "Loading" and a thin bar</td><td><a class="xz-link" href="#preloader"><code>data-xz-preloader</code></a>, in the <a class="xz-link" href="components.html#loading--family">loaders family</a></td><td>New</td></tr>
-      <tr><td>Pixel display text</td><td>Dot-matrix lettering for big titles</td><td>Waiting for a choice: a free pixel font for titles, or the kit's own font</td><td>Waiting</td></tr>
+      <tr><td>Small print</td><td>Three short lines along the bottom: start, centre, end</td><td><a class="xz-link" href="#small-print"><code>xz-fineprint</code></a></td><td>New</td></tr>
       <tr><td>Closing section</td><td>A full-height photo with a big title, links and small print</td><td><a class="xz-link" href="#closing"><code>xz-closing</code></a></td><td>New</td></tr>
       <tr><td>Portfolio pages</td><td>A home page, an about page, seven project pages and a contact page built from these parts</td><td><a class="xz-link" href="templates.html#portfolio">Portfolio template</a></td><td>New</td></tr>
     </tbody>
@@ -156,23 +170,8 @@
   </table></div>
 </section>
 
-<!-- ================= PAPER COLOURS ================= -->
-<section class="doc-section" id="paper">
-  <h2>Paper colours</h2>
-  <p>Cream paper, dark brown ink and a terracotta accent, for pages that sit beside a dark one, such as a project page or a contact page. Set <code class="xz-code">data-xz-palette="paper"</code> on the page or on one section: the kit's colour tokens follow, so buttons, fields, links and focus rings take the new colours. Every pair of text and background meets WCAG AA.</p>
-  <div class="doc-example">
-    <div data-xz-palette="paper" style="display: grid; gap: var(--xz-space-3); width: 100%; max-width: 30rem; padding: var(--xz-space-6); border-radius: var(--xz-radius-lg)">
-      <p class="xz-glow" style="margin: 0; color: var(--xz-accent-text); font-family: var(--xz-font-display); font-size: 2.25rem; font-weight: var(--xz-font-weight-bold); letter-spacing: -0.03em">Making the complex clear</p>
-      <p style="margin: 0; color: var(--xz-text-muted)">Body text in the muted ink, with a <a class="xz-link" href="#paper">link</a>.</p>
-      <div class="xz-field"><label class="xz-label" for="paper-name">Name</label><input class="xz-input" id="paper-name"></div>
-      <div style="display: flex; gap: var(--xz-space-2)"><button class="xz-btn xz-btn--primary" type="button">Get in touch</button><button class="xz-btn" type="button">Later</button></div>
-    </div>
-  </div>
-  <p>The film frame (<a class="xz-link" href="#crt--styles"><code>xz-crt--film</code></a>) and the <a class="xz-link" href="#split">photo and dots</a> suit it. See the project and contact pages in the <a class="xz-link" href="templates.html#portfolio">portfolio template</a>.</p>
-</section>
-
-<!-- ================= FAMILY: SCREENS ================= -->
-<p class="doc-family-label" id="family-screens">Screens and surfaces</p>
+<!-- ================= FAMILY: PICTURES ================= -->
+<p class="doc-family-label" id="family-pictures">Pictures</p>
 <!-- ================= OLD-TV SCREEN ================= -->
 <section class="doc-section" id="crt">
   <h2>Old-TV screen</h2>
@@ -315,7 +314,70 @@
   </div>
 </section>
 
+<!-- ================= ROLL-AWAY PICTURES ================= -->
+<section class="doc-section" id="roll">
+  <h2>Roll-away pictures</h2>
+  <p class="doc-family-note"><i data-xz-icon="layers" data-size="sm"></i><span>The same roll as the <a class="xz-link" href="#strip">project strip</a>'s grid view, for ordinary pictures in a page.</span></p>
+  <p>As the page scrolls, each picture curls back over a fold line near the top of the window, like paper going round a drum, darkening and fading as it turns, instead of sliding out under a fixed header. Scroll the page past the pictures below to see it; the <a class="xz-link" href="templates.html#template-project">project page</a> uses it for its picture column.</p>
+  <div class="doc-example" data-layout="block">
+    <div data-xz-roll data-xz-fold="120" style="display: grid; gap: var(--xz-space-3); width: 100%; max-width: 40rem">
+      <figure style="margin: 0; overflow: hidden; border-radius: var(--xz-radius-md)"><img src="assets/photos/apartment.jpg" alt="A living room with a brick wall" style="display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover"></figure>
+      <figure style="margin: 0; overflow: hidden; border-radius: var(--xz-radius-md)"><img src="assets/photos/lantern-alley.jpg" alt="Paper lanterns over a narrow lane" style="display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover"></figure>
+    </div>
+  </div>
+  <div class="doc-table-wrap"><table class="doc-table">
+    <thead><tr><th>Attribute</th><th>Use</th><th>Default</th></tr></thead>
+    <tbody>
+      <tr><td><code>data-xz-roll</code></td><td>On a box of <code>figure</code>s holding one <code>img</code> each, or of <code>img</code>s.</td><td></td></tr>
+      <tr><td><code>data-xz-fold</code></td><td>Where the fold sits, in pixels from the top of the window; put it just under a fixed header.</td><td>64</td></tr>
+      <tr><td><code>data-xz-radius</code></td><td>How far the picture curls before it is gone, in pixels.</td><td>9/192 of the window's width, 40 to 110</td></tr>
+    </tbody>
+  </table></div>
+  <p>Each picture is drawn into its own canvas only while it crosses the fold; the rest of the time the picture itself shows. With less motion, or without the script, the pictures simply scroll.</p>
+</section>
 
+<!-- ================= 2.5D SCENE ================= -->
+<section class="doc-section" id="scene">
+  <h2>2.5D scene</h2>
+  <p>Flat photos and words on layers at different depths, seen through one camera. The scene turns a little towards the pointer, so near layers move more than far ones. With <code class="xz-code">data-xz-scene="scroll"</code> the section grows tall, the view stays on screen, and the camera moves forward through the layers as the page scrolls: near layers pass by and fade, far ones come closer. It is the light, no-model stand-in for a 3D scene.</p>
+  <p>Each layer gets a depth in <code class="xz-code">data-xz-z</code>: 0 is the screen, negative numbers are further back. A far layer is scaled up so that, at rest, it fills the same space as a near one.</p>
+  <div class="doc-example" data-layout="block">
+    <div data-xz-scene style="--xz-scene-height: 30rem; width: 100%">
+      <div class="xz-scene__view">
+        <div class="xz-scene__stage">
+          <div class="xz-scene__layer" data-xz-z="-900"><img src="assets/photos/lane.jpg" alt=""></div>
+          <div class="xz-scene__layer xz-scene__shade" data-xz-z="-500"></div>
+          <div class="xz-scene__layer" data-xz-z="-300">
+            <figure class="xz-scene__card xz-crt xz-crt--soft" style="--x: 6%; --y: 12%; --w: 26%"><img src="assets/photos/alley.jpg" alt="A night alley lit by one lamp"></figure>
+            <figure class="xz-scene__card xz-crt xz-crt--soft" style="--x: 68%; --y: 50%; --w: 26%"><img src="assets/photos/night-street.jpg" alt="A street under neon signs"></figure>
+          </div>
+          <div class="xz-scene__layer" data-xz-z="-80">
+            <div class="xz-corners" style="--xz-corners-color: #fff; padding: var(--xz-space-5) var(--xz-space-8); text-align: center">
+              <p class="xz-overline" style="margin: 0 0 var(--xz-space-2)">Night school</p>
+              <p class="xz-h1" style="margin: 0; text-transform: uppercase">Learn after dark</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="doc-table-wrap"><table class="doc-table">
+    <thead><tr><th>Class or attribute</th><th>Use</th><th>Default</th></tr></thead>
+    <tbody>
+      <tr><td><code>data-xz-scene</code></td><td>On the outer box. <code>="scroll"</code> makes it tall, with a view that stays on screen while the camera moves.</td><td>Pointer only</td></tr>
+      <tr><td><code>xz-scene__view</code>, <code>xz-scene__stage</code></td><td>The window onto the scene, and the stage that turns and moves.</td><td></td></tr>
+      <tr><td><code>xz-scene__layer</code>, <code>data-xz-z</code></td><td>A layer and its depth in pixels; negative is further back.</td><td>0</td></tr>
+      <tr><td><code>xz-scene__card</code></td><td>A picture on a layer, placed with <code>--x</code>, <code>--y</code> and <code>--w</code>.</td><td>10%, 10%, 30%</td></tr>
+      <tr><td><code>xz-scene__shade</code></td><td>A layer that darkens the edges, between photos and words.</td><td></td></tr>
+      <tr><td><code>--xz-scene-height</code>, <code>--xz-scene-run</code></td><td>Height of the view; how tall the scroll version is, which sets how slow the camera moves.</td><td>32rem, 220svh</td></tr>
+      <tr><td><code>data-xz-travel</code></td><td>How far the camera moves in the scroll version, in pixels.</td><td>600</td></tr>
+    </tbody>
+  </table></div>
+  <p>The turn follows a mouse or pen, never touch. With less motion the scene is flat and still, and every layer stays readable.</p>
+</section>
+
+<!-- ================= FAMILY: POINTER PHOTO ================= -->
+<p class="doc-family-label" id="family-pointer-photo">Pointer photo</p>
 <!-- ================= BEAD TRAIL ================= -->
 <section class="doc-section" id="beads">
   <h2>Bead trail</h2>
@@ -343,7 +405,7 @@
   <p>Both follow a mouse or pen, never touch, and stand still with less motion. The bead trail reads the photo's pixels, so the photo must come from your own site or allow it (CORS); otherwise it stays plain.</p>
 </section>
 
-<!-- ================= CHANNEL 2: VOXEL RELIEF ================= -->
+<!-- ================= VOXEL RELIEF ================= -->
 <section class="doc-section" id="voxels">
   <h2>Voxel relief</h2>
   <p class="doc-family-note"><i data-xz-icon="layers" data-size="sm"></i><span>Pointer photo, relief variant. The other variants: <a class="xz-link" href="#beads">bead trail</a>, <a class="xz-link" href="#voxels-portrait">voxel portrait</a> and <a class="xz-link" href="#ink">ink brush</a>.</span></p>
@@ -356,7 +418,7 @@
   </div>
 </section>
 
-<!-- ================= CHANNEL 3: VOXEL PORTRAIT ================= -->
+<!-- ================= VOXEL PORTRAIT ================= -->
 <section class="doc-section" id="voxels-portrait">
   <h2>Voxel portrait</h2>
   <p class="doc-family-note"><i data-xz-icon="layers" data-size="sm"></i><span>Pointer photo, portrait variant. The other variants: <a class="xz-link" href="#beads">bead trail</a>, <a class="xz-link" href="#voxels">voxel relief</a> and <a class="xz-link" href="#ink">ink brush</a>.</span></p>
@@ -413,51 +475,12 @@
   <p>It follows a mouse or pen, and a finger while it is down; the page still scrolls up and down over it. With less motion the photo stands still and nothing wears away. The photo stays in the page under the canvas, so screen readers still read its <code class="xz-code">alt</code>.</p>
 </section>
 
-<!-- ================= 2.5D SCENE ================= -->
-<section class="doc-section" id="scene">
-  <h2>2.5D scene</h2>
-  <p>Flat photos and words on layers at different depths, seen through one camera. The scene turns a little towards the pointer, so near layers move more than far ones. With <code class="xz-code">data-xz-scene="scroll"</code> the section grows tall, the view stays on screen, and the camera moves forward through the layers as the page scrolls: near layers pass by and fade, far ones come closer. It is the light, no-model stand-in for a 3D scene.</p>
-  <p>Each layer gets a depth in <code class="xz-code">data-xz-z</code>: 0 is the screen, negative numbers are further back. A far layer is scaled up so that, at rest, it fills the same space as a near one.</p>
-  <div class="doc-example" data-layout="block">
-    <div data-xz-scene style="--xz-scene-height: 30rem; width: 100%">
-      <div class="xz-scene__view">
-        <div class="xz-scene__stage">
-          <div class="xz-scene__layer" data-xz-z="-900"><img src="assets/photos/lane.jpg" alt=""></div>
-          <div class="xz-scene__layer xz-scene__shade" data-xz-z="-500"></div>
-          <div class="xz-scene__layer" data-xz-z="-300">
-            <figure class="xz-scene__card xz-crt xz-crt--soft" style="--x: 6%; --y: 12%; --w: 26%"><img src="assets/photos/alley.jpg" alt="A night alley lit by one lamp"></figure>
-            <figure class="xz-scene__card xz-crt xz-crt--soft" style="--x: 68%; --y: 50%; --w: 26%"><img src="assets/photos/night-street.jpg" alt="A street under neon signs"></figure>
-          </div>
-          <div class="xz-scene__layer" data-xz-z="-80">
-            <div class="xz-corners" style="--xz-corners-color: #fff; padding: var(--xz-space-5) var(--xz-space-8); text-align: center">
-              <p class="xz-overline" style="margin: 0 0 var(--xz-space-2)">Night school</p>
-              <p class="xz-h1" style="margin: 0; text-transform: uppercase">Learn after dark</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-  <div class="doc-table-wrap"><table class="doc-table">
-    <thead><tr><th>Class or attribute</th><th>Use</th><th>Default</th></tr></thead>
-    <tbody>
-      <tr><td><code>data-xz-scene</code></td><td>On the outer box. <code>="scroll"</code> makes it tall, with a view that stays on screen while the camera moves.</td><td>Pointer only</td></tr>
-      <tr><td><code>xz-scene__view</code>, <code>xz-scene__stage</code></td><td>The window onto the scene, and the stage that turns and moves.</td><td></td></tr>
-      <tr><td><code>xz-scene__layer</code>, <code>data-xz-z</code></td><td>A layer and its depth in pixels; negative is further back.</td><td>0</td></tr>
-      <tr><td><code>xz-scene__card</code></td><td>A picture on a layer, placed with <code>--x</code>, <code>--y</code> and <code>--w</code>.</td><td>10%, 10%, 30%</td></tr>
-      <tr><td><code>xz-scene__shade</code></td><td>A layer that darkens the edges, between photos and words.</td><td></td></tr>
-      <tr><td><code>--xz-scene-height</code>, <code>--xz-scene-run</code></td><td>Height of the view; how tall the scroll version is, which sets how slow the camera moves.</td><td>32rem, 220svh</td></tr>
-      <tr><td><code>data-xz-travel</code></td><td>How far the camera moves in the scroll version, in pixels.</td><td>600</td></tr>
-    </tbody>
-  </table></div>
-  <p>The turn follows a mouse or pen, never touch. With less motion the scene is flat and still, and every layer stays readable.</p>
-</section>
-
 <!-- ================= FAMILY: LISTS, LINKS AND MENUS ================= -->
 <p class="doc-family-label" id="family-lists-links-and-menus">Lists, links and menus</p>
 <!-- ================= INDEX LIST ================= -->
 <section class="doc-section" id="index-list">
   <h2>Index list</h2>
+  <p class="doc-family-note"><i data-xz-icon="layers" data-size="sm"></i><span>Lists: the everyday <a class="xz-link" href="components.html#list-rows">list rows</a> are in Components, and the <a class="xz-link" href="tools.html#dual-list">dual list</a> is in Tools.</span></p>
   <p>Rows numbered [01], [02] and on, counted by the stylesheet, so you never type the numbers. The current row gets a dot and full-strength words. Use links with <code class="xz-code">aria-current</code> to move between pages, or buttons with <code class="xz-code">aria-pressed</code> when the list switches what the page shows.</p>
   <div class="doc-example" data-layout="block">
     <div style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--xz-space-8)">
@@ -483,10 +506,10 @@
   </table></div>
 </section>
 
-
 <!-- ================= SHOWCASE ================= -->
 <section class="doc-section" id="showcase">
   <h2>Showcase</h2>
+  <p class="doc-family-note"><i data-xz-icon="layers" data-size="sm"></i><span>Showcases: the <a class="xz-link" href="#strip">project strip</a> shows many projects at once; the <a class="xz-link" href="blocks.html#sections--showcase">showcase section</a> in Blocks is a plain page section.</span></p>
   <p>An index list beside a curved screen. Choosing a row shows its slide on the screen, with a short glitch when the screen has <code class="xz-code">data-xz-glitch="manual"</code>. Up and Down move between the rows. <code class="xz-code">data-xz-autoplay="6000"</code> moves on every six seconds, and pauses while the pointer or focus is inside, while it is off screen, and with less motion. Without the script every slide shows, one under the other.</p>
   <div class="doc-example" data-layout="block">
     <section class="xz-showcase" data-xz-showcase data-xz-autoplay="6000" aria-labelledby="sc-title" style="width: 100%">
@@ -568,28 +591,6 @@
   <p>It needs WebGL 2 and a mouse or pen. On touch screens, without WebGL 2 or without the script, the same list shows as a row that scrolls sideways or as a grid, and the filters and view buttons still work. Sideways scrolling moves the strip; up and down scrolling moves the grid while it can, then the page. With less motion it moves without gliding and the view stays straight.</p>
 </section>
 
-<!-- ================= ROLL-AWAY PICTURES ================= -->
-<section class="doc-section" id="roll">
-  <h2>Roll-away pictures</h2>
-  <p class="doc-family-note"><i data-xz-icon="layers" data-size="sm"></i><span>The same roll as the <a class="xz-link" href="#strip">project strip</a>'s grid view, for ordinary pictures in a page.</span></p>
-  <p>As the page scrolls, each picture curls back over a fold line near the top of the window, like paper going round a drum, darkening and fading as it turns, instead of sliding out under a fixed header. Scroll the page past the pictures below to see it; the <a class="xz-link" href="templates.html#template-project">project page</a> uses it for its picture column.</p>
-  <div class="doc-example" data-layout="block">
-    <div data-xz-roll data-xz-fold="120" style="display: grid; gap: var(--xz-space-3); width: 100%; max-width: 40rem">
-      <figure style="margin: 0; overflow: hidden; border-radius: var(--xz-radius-md)"><img src="assets/photos/apartment.jpg" alt="A living room with a brick wall" style="display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover"></figure>
-      <figure style="margin: 0; overflow: hidden; border-radius: var(--xz-radius-md)"><img src="assets/photos/lantern-alley.jpg" alt="Paper lanterns over a narrow lane" style="display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover"></figure>
-    </div>
-  </div>
-  <div class="doc-table-wrap"><table class="doc-table">
-    <thead><tr><th>Attribute</th><th>Use</th><th>Default</th></tr></thead>
-    <tbody>
-      <tr><td><code>data-xz-roll</code></td><td>On a box of <code>figure</code>s holding one <code>img</code> each, or of <code>img</code>s.</td><td></td></tr>
-      <tr><td><code>data-xz-fold</code></td><td>Where the fold sits, in pixels from the top of the window; put it just under a fixed header.</td><td>64</td></tr>
-      <tr><td><code>data-xz-radius</code></td><td>How far the picture curls before it is gone, in pixels.</td><td>9/192 of the window's width, 40 to 110</td></tr>
-    </tbody>
-  </table></div>
-  <p>Each picture is drawn into its own canvas only while it crosses the fold; the rest of the time the picture itself shows. With less motion, or without the script, the pictures simply scroll.</p>
-</section>
-
 <!-- ================= PROMPT LINK ================= -->
 <section class="doc-section" id="prompt-link">
   <h2>Prompt link</h2>
@@ -662,101 +663,6 @@
   </table></div>
 </section>
 
-<!-- ================= FAMILY: NOTES, MARKS AND STATUS ================= -->
-<p class="doc-family-label" id="family-notes-marks-and-status">Notes, marks and status</p>
-<!-- ================= SIDE NOTE ================= -->
-<section class="doc-section" id="side-note">
-  <h2>Side note</h2>
-  <p>A short block of words with a dotted line down its start edge and a small arrow head at each end, for an "about" paragraph beside a picture. A label, a lead line, the text and a prompt link fit inside.</p>
-  <div class="doc-example" data-layout="block">
-    <aside class="xz-sidenote" aria-labelledby="sn-label" style="margin-inline: auto">
-      <p class="xz-sidenote__label" id="sn-label">About the studio</p>
-      <p class="xz-sidenote__lead">We design and build websites people remember.</p>
-      <p>Most sites either look striking or work well. Ours do both, with motion that stays smooth on every phone.</p>
-      <a class="xz-link--prompt" href="#side-note">Learn more</a>
-    </aside>
-  </div>
-  <h3 id="side-note--on-a-picture">On a picture</h3>
-  <div class="doc-example" data-layout="block">
-    <div class="xz-crt xz-crt--soft" style="aspect-ratio: 16 / 9; max-width: 44rem">
-      <img src="assets/photos/night-street.jpg" alt="" loading="lazy">
-      <div class="xz-crt__over xz-crt__over--start">
-        <aside class="xz-sidenote" aria-label="Who we work with">
-          <p class="xz-sidenote__label">Who we work with</p>
-          <p>Schools, colleges and the people who teach in them, in every Indian language.</p>
-          <a class="xz-link--prompt" href="#side-note--on-a-picture">Learn more</a>
-        </aside>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= CORNER MARKS ================= -->
-<section class="doc-section" id="corner-marks">
-  <h2>Corner marks</h2>
-  <p>A thin "+" on each corner of a box, like crop marks, to frame a title or a picture without drawing a border. They sit outside the content and never catch the pointer.</p>
-  <div class="doc-example">
-    <div class="xz-corners" style="padding: var(--xz-space-6) var(--xz-space-8); text-align: center">
-      <p class="xz-h3" style="margin: 0; text-transform: uppercase">Let's talk about<br>your next project</p>
-    </div>
-    <div class="xz-corners xz-corners--strong xz-corners--lg" style="padding: var(--xz-space-8); margin-inline-start: var(--xz-space-8)">
-      <i data-xz-icon="image" data-size="lg"></i>
-    </div>
-  </div>
-  <div class="doc-table-wrap"><table class="doc-table">
-    <thead><tr><th>Class</th><th>Use</th></tr></thead>
-    <tbody>
-      <tr><td><code>xz-corners</code></td><td>On any box. Give it some padding so the marks clear the content.</td></tr>
-      <tr><td><code>xz-corners--strong</code>, <code>xz-corners--lg</code></td><td>Marks in the text colour; larger marks.</td></tr>
-    </tbody>
-  </table></div>
-</section>
-
-<!-- ================= LIVE DOT ================= -->
-<section class="doc-section" id="live-dot">
-  <h2>Live dot</h2>
-  <p class="doc-family-note"><i data-xz-icon="layers" data-size="sm"></i><span>Part of the <a class="xz-link" href="components.html#badges--family">status family</a>: every status mark side by side.</span></p>
-  <p>A small blinking light next to a word, for "taking new work", "on air" or "class is live". Say the state in words as well, here for screen readers, so the blink is never the only signal. It stands still with less motion.</p>
-  <div class="doc-example">
-    <a class="xz-link" href="#live-dot">Let's talk<span class="xz-livedot" aria-hidden="true"></span><span class="xz-sr-only">, taking new work</span></a>
-    <span>On air<span class="xz-livedot xz-livedot--round xz-livedot--danger" aria-hidden="true"></span></span>
-    <span>Class starts soon<span class="xz-livedot xz-livedot--warning" aria-hidden="true"></span></span>
-    <span>New notes<span class="xz-livedot xz-livedot--round xz-livedot--accent" aria-hidden="true"></span></span>
-  </div>
-  <div class="doc-table-wrap"><table class="doc-table">
-    <thead><tr><th>Class</th><th>Use</th></tr></thead>
-    <tbody>
-      <tr><td><code>xz-livedot</code></td><td>A square dot, green. Add <code>aria-hidden="true"</code> and say the state in words.</td></tr>
-      <tr><td><code>xz-livedot--round</code></td><td>A round dot.</td></tr>
-      <tr><td><code>xz-livedot--warning</code>, <code>--danger</code>, <code>--accent</code></td><td>Other colours.</td></tr>
-    </tbody>
-  </table></div>
-</section>
-
-<!-- ================= VOICE NOTE ================= -->
-<section class="doc-section" id="voice-note">
-  <h2>Voice note</h2>
-  <p>A round photo of the person speaking that plays a short recording: a play button sits on its edge, a ring round the photo fills as it plays, and the time shows beside it. For a project page or a hello on a contact page. The button names what it plays and says whether it is playing.</p>
-  <div class="doc-example">
-    <div class="xz-talk" data-xz-talk>
-      <button class="xz-talk__face" type="button" aria-label="Play the project presentation">
-        <img src="assets/photos/bust.jpg" alt="">
-        <span class="xz-talk__play"><i data-xz-icon="play" data-size="sm"></i><i data-xz-icon="pause" data-size="sm"></i></span>
-      </button>
-      <p class="xz-talk__label">Project presentation <span class="xz-talk__time">0:00 / 0:12</span></p>
-      <audio src="assets/audio/sample-note.wav" preload="metadata"></audio>
-    </div>
-  </div>
-  <div class="doc-table-wrap"><table class="doc-table">
-    <thead><tr><th>Part</th><th>Use</th></tr></thead>
-    <tbody>
-      <tr><td><code>data-xz-talk</code></td><td>On the box: a <code>.xz-talk__face</code> button with the photo and a <code>.xz-talk__play</code> holding a play and a pause icon, a <code>.xz-talk__label</code> with a <code>.xz-talk__time</code>, and an <code>audio</code> element.</td></tr>
-      <tr><td><code>--xz-talk-size</code></td><td>The photo's size (7.5rem).</td></tr>
-    </tbody>
-  </table></div>
-  <p>The sample is a short chord made for the kit; use your own recording, and give a written version nearby for people who cannot listen.</p>
-</section>
-
 <!-- ================= FAMILY: TEXT AND NUMBERS ================= -->
 <p class="doc-family-label" id="family-text-and-numbers">Text and numbers</p>
 <!-- ================= GLOWING HEADING ================= -->
@@ -824,8 +730,120 @@
   <p>It follows a mouse or pen and keyboard focus, and stands still with less motion.</p>
 </section>
 
-<!-- ================= FAMILY: LOADERS ================= -->
-<p class="doc-family-label" id="family-loaders">Loaders</p>
+<!-- ================= FAMILY: NOTES AND MARKS ================= -->
+<p class="doc-family-label" id="family-notes-and-marks">Notes and marks</p>
+<!-- ================= SIDE NOTE ================= -->
+<section class="doc-section" id="side-note">
+  <h2>Side note</h2>
+  <p>A short block of words with a dotted line down its start edge and a small arrow head at each end, for an "about" paragraph beside a picture. A label, a lead line, the text and a prompt link fit inside.</p>
+  <div class="doc-example" data-layout="block">
+    <aside class="xz-sidenote" aria-labelledby="sn-label" style="margin-inline: auto">
+      <p class="xz-sidenote__label" id="sn-label">About the studio</p>
+      <p class="xz-sidenote__lead">We design and build websites people remember.</p>
+      <p>Most sites either look striking or work well. Ours do both, with motion that stays smooth on every phone.</p>
+      <a class="xz-link--prompt" href="#side-note">Learn more</a>
+    </aside>
+  </div>
+  <h3 id="side-note--on-a-picture">On a picture</h3>
+  <div class="doc-example" data-layout="block">
+    <div class="xz-crt xz-crt--soft" style="aspect-ratio: 16 / 9; max-width: 44rem">
+      <img src="assets/photos/night-street.jpg" alt="" loading="lazy">
+      <div class="xz-crt__over xz-crt__over--start">
+        <aside class="xz-sidenote" aria-label="Who we work with">
+          <p class="xz-sidenote__label">Who we work with</p>
+          <p>Schools, colleges and the people who teach in them, in every Indian language.</p>
+          <a class="xz-link--prompt" href="#side-note--on-a-picture">Learn more</a>
+        </aside>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= VOICE NOTE ================= -->
+<section class="doc-section" id="voice-note">
+  <h2>Voice note</h2>
+  <p class="doc-family-note"><i data-xz-icon="layers" data-size="sm"></i><span>Media: the full <a class="xz-link" href="components.html#player">video and audio player</a> is in Components.</span></p>
+  <p>A round photo of the person speaking that plays a short recording: a play button sits on its edge, a ring round the photo fills as it plays, and the time shows beside it. For a project page or a hello on a contact page. The button names what it plays and says whether it is playing.</p>
+  <div class="doc-example">
+    <div class="xz-talk" data-xz-talk>
+      <button class="xz-talk__face" type="button" aria-label="Play the project presentation">
+        <img src="assets/photos/bust.jpg" alt="">
+        <span class="xz-talk__play"><i data-xz-icon="play" data-size="sm"></i><i data-xz-icon="pause" data-size="sm"></i></span>
+      </button>
+      <p class="xz-talk__label">Project presentation <span class="xz-talk__time">0:00 / 0:12</span></p>
+      <audio src="assets/audio/sample-note.wav" preload="metadata"></audio>
+    </div>
+  </div>
+  <div class="doc-table-wrap"><table class="doc-table">
+    <thead><tr><th>Part</th><th>Use</th></tr></thead>
+    <tbody>
+      <tr><td><code>data-xz-talk</code></td><td>On the box: a <code>.xz-talk__face</code> button with the photo and a <code>.xz-talk__play</code> holding a play and a pause icon, a <code>.xz-talk__label</code> with a <code>.xz-talk__time</code>, and an <code>audio</code> element.</td></tr>
+      <tr><td><code>--xz-talk-size</code></td><td>The photo's size (7.5rem).</td></tr>
+    </tbody>
+  </table></div>
+  <p>The sample is a short chord made for the kit; use your own recording, and give a written version nearby for people who cannot listen.</p>
+</section>
+
+<!-- ================= CORNER MARKS ================= -->
+<section class="doc-section" id="corner-marks">
+  <h2>Corner marks</h2>
+  <p>A thin "+" on each corner of a box, like crop marks, to frame a title or a picture without drawing a border. They sit outside the content and never catch the pointer.</p>
+  <div class="doc-example">
+    <div class="xz-corners" style="padding: var(--xz-space-6) var(--xz-space-8); text-align: center">
+      <p class="xz-h3" style="margin: 0; text-transform: uppercase">Let's talk about<br>your next project</p>
+    </div>
+    <div class="xz-corners xz-corners--strong xz-corners--lg" style="padding: var(--xz-space-8); margin-inline-start: var(--xz-space-8)">
+      <i data-xz-icon="image" data-size="lg"></i>
+    </div>
+  </div>
+  <div class="doc-table-wrap"><table class="doc-table">
+    <thead><tr><th>Class</th><th>Use</th></tr></thead>
+    <tbody>
+      <tr><td><code>xz-corners</code></td><td>On any box. Give it some padding so the marks clear the content.</td></tr>
+      <tr><td><code>xz-corners--strong</code>, <code>xz-corners--lg</code></td><td>Marks in the text colour; larger marks.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- ================= LIVE DOT ================= -->
+<section class="doc-section" id="live-dot">
+  <h2>Live dot</h2>
+  <p class="doc-family-note"><i data-xz-icon="layers" data-size="sm"></i><span>Part of the <a class="xz-link" href="components.html#badges--family">status family</a>: every status mark side by side.</span></p>
+  <p>A small blinking light next to a word, for "taking new work", "on air" or "class is live". Say the state in words as well, here for screen readers, so the blink is never the only signal. It stands still with less motion.</p>
+  <div class="doc-example">
+    <a class="xz-link" href="#live-dot">Let's talk<span class="xz-livedot" aria-hidden="true"></span><span class="xz-sr-only">, taking new work</span></a>
+    <span>On air<span class="xz-livedot xz-livedot--round xz-livedot--danger" aria-hidden="true"></span></span>
+    <span>Class starts soon<span class="xz-livedot xz-livedot--warning" aria-hidden="true"></span></span>
+    <span>New notes<span class="xz-livedot xz-livedot--round xz-livedot--accent" aria-hidden="true"></span></span>
+  </div>
+  <div class="doc-table-wrap"><table class="doc-table">
+    <thead><tr><th>Class</th><th>Use</th></tr></thead>
+    <tbody>
+      <tr><td><code>xz-livedot</code></td><td>A square dot, green. Add <code>aria-hidden="true"</code> and say the state in words.</td></tr>
+      <tr><td><code>xz-livedot--round</code></td><td>A round dot.</td></tr>
+      <tr><td><code>xz-livedot--warning</code>, <code>--danger</code>, <code>--accent</code></td><td>Other colours.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- ================= FAMILY: PAGE PARTS ================= -->
+<p class="doc-family-label" id="family-page-parts">Page parts</p>
+<!-- ================= PAPER COLOURS ================= -->
+<section class="doc-section" id="paper">
+  <h2>Paper colours</h2>
+  <p class="doc-family-note"><i data-xz-icon="layers" data-size="sm"></i><span>Colour: the kit's own palette and tokens are in <a class="xz-link" href="foundations.html#colour">Foundations</a>; light and dark themes in <a class="xz-link" href="getting-started.html#themes">Get started</a>.</span></p>
+  <p>Cream paper, dark brown ink and a terracotta accent, for pages that sit beside a dark one, such as a project page or a contact page. Set <code class="xz-code">data-xz-palette="paper"</code> on the page or on one section: the kit's colour tokens follow, so buttons, fields, links and focus rings take the new colours. Every pair of text and background meets WCAG AA.</p>
+  <div class="doc-example">
+    <div data-xz-palette="paper" style="display: grid; gap: var(--xz-space-3); width: 100%; max-width: 30rem; padding: var(--xz-space-6); border-radius: var(--xz-radius-lg)">
+      <p class="xz-glow" style="margin: 0; color: var(--xz-accent-text); font-family: var(--xz-font-display); font-size: 2.25rem; font-weight: var(--xz-font-weight-bold); letter-spacing: -0.03em">Making the complex clear</p>
+      <p style="margin: 0; color: var(--xz-text-muted)">Body text in the muted ink, with a <a class="xz-link" href="#paper">link</a>.</p>
+      <div class="xz-field"><label class="xz-label" for="paper-name">Name</label><input class="xz-input" id="paper-name"></div>
+      <div style="display: flex; gap: var(--xz-space-2)"><button class="xz-btn xz-btn--primary" type="button">Get in touch</button><button class="xz-btn" type="button">Later</button></div>
+    </div>
+  </div>
+  <p>The film frame (<a class="xz-link" href="#crt--styles"><code>xz-crt--film</code></a>) and the <a class="xz-link" href="#split">photo and dots</a> suit it. See the project and contact pages in the <a class="xz-link" href="templates.html#portfolio">portfolio template</a>.</p>
+</section>
+
 <!-- ================= PIXEL PRELOADER ================= -->
 <section class="doc-section" id="preloader">
   <h2>Pixel preloader</h2>
@@ -871,8 +889,6 @@
   </table></div>
 </section>
 
-<!-- ================= FAMILY: FOOTERS ================= -->
-<p class="doc-family-label" id="family-footers">Footers</p>
 <!-- ================= SMALL PRINT ================= -->
 <section class="doc-section" id="small-print">
   <h2>Small print</h2>
@@ -928,7 +944,6 @@
   </table></div>
   <p class="xz-caption">Photos on this page: public domain (CC0), from Wikimedia Commons. Sources are listed in <code>docs/assets/photos/CREDITS.md</code>.</p>
 </section>
-
 
 </main>
 </div>

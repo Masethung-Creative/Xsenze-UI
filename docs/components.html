@@ -185,6 +185,7 @@
 <!-- ================= INPUTS ================= -->
 <section class="doc-section" id="inputs">
   <h2>Inputs</h2>
+  <p class="doc-family-note"><i data-xz-icon="layers" data-size="sm"></i><span>Inputs: dates, times, numbers, ratings, codes, tags, rich text and file upload are on the <a class="xz-link" href="forms.html">Forms</a> page.</span></p>
   <p>Use an input for short free text and a textarea for longer answers. Every input has a visible label above it. Placeholder text is a hint, never the label.</p>
   <h3 id="inputs--family">Every input in the kit</h3>
   <ul class="doc-family doc-family--links" aria-label="Inputs">
@@ -855,8 +856,8 @@
   </table></div>
 </section>
 
-<!-- ================= FAMILY: MESSAGES AND LOADING ================= -->
-<p class="doc-family-label" id="family-messages-and-loading">Messages and loading</p>
+<!-- ================= FAMILY: MESSAGES ================= -->
+<p class="doc-family-label" id="family-messages">Messages</p>
 <!-- ================= ALERTS AND BANNERS ================= -->
 <section class="doc-section" id="alerts">
   <h2>Alerts and banners</h2>
@@ -990,6 +991,63 @@
   </table></div>
 </section>
 
+<!-- ================= EMPTY STATES ================= -->
+<section class="doc-section" id="empty-states">
+  <h2>Empty states</h2>
+  <p>An empty state says why there is nothing here and what to do next. Write one for each cause: nothing created yet, nothing matches, or something failed.</p>
+  <p class="doc-family-note"><i data-xz-icon="layers" data-size="sm"></i><span>Part of the <a class="xz-link" href="#alerts--family">messages family</a>: every message side by side.</span></p>
+
+  <h3 id="empty-states--first-use">First use</h3>
+  <div class="doc-example" data-layout="block">
+    <div class="xz-empty">
+      <div class="xz-empty__icon"><i data-xz-icon="graduation-cap" data-size="lg"></i></div>
+      <h4 class="xz-empty__title">No courses yet</h4>
+      <p class="xz-empty__text">Create your first course to start enrolling learners. You can add lessons and quizzes later.</p>
+      <div class="xz-empty__actions">
+        <button class="xz-btn xz-btn--primary" type="button"><i data-xz-icon="plus" data-size="sm"></i>Create course</button>
+        <button class="xz-btn xz-btn--ghost" type="button">Import from CSV</button>
+      </div>
+    </div>
+  </div>
+
+  <h3 id="empty-states--no-results">No results</h3>
+  <div class="doc-example" data-layout="block">
+    <div class="xz-empty">
+      <div class="xz-empty__icon"><i data-xz-icon="search" data-size="lg"></i></div>
+      <h4 class="xz-empty__title">No learners match "Kavya R"</h4>
+      <p class="xz-empty__text">Check the spelling, or search by mobile number or enrolment ID.</p>
+      <div class="xz-empty__actions">
+        <button class="xz-btn" type="button">Clear search</button>
+      </div>
+    </div>
+  </div>
+
+  <h3 id="empty-states--error">Error</h3>
+  <div class="doc-example" data-layout="block">
+    <div class="xz-empty" role="alert">
+      <div class="xz-empty__icon"><i data-xz-icon="file-warning" data-size="lg"></i></div>
+      <h4 class="xz-empty__title">We could not load your invoices</h4>
+      <p class="xz-empty__text">This is a problem on our side. Your payments are safe. Try again in a minute.</p>
+      <div class="xz-empty__actions">
+        <button class="xz-btn xz-btn--primary" type="button"><i data-xz-icon="refresh-cw" data-size="sm"></i>Try again</button>
+        <button class="xz-btn xz-btn--ghost" type="button">Contact support</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="doc-table-wrap"><table class="doc-table">
+    <thead><tr><th>Class</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td><code>xz-empty</code></td><td>Centred column, 28rem wide at most.</td></tr>
+      <tr><td><code>xz-empty__icon</code></td><td>Boxed icon. Decorative, so no label needed.</td></tr>
+      <tr><td><code>xz-empty__title</code> <code>__text</code></td><td>What happened, then what to do.</td></tr>
+      <tr><td><code>xz-empty__actions</code></td><td>One primary action, at most one secondary.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- ================= FAMILY: LOADING ================= -->
+<p class="doc-family-label" id="family-loading">Loading</p>
 <!-- ================= SPINNERS, PROGRESS, SKELETON ================= -->
 <section class="doc-section" id="loading">
   <h2>Spinners, progress, skeleton</h2>
@@ -1072,61 +1130,6 @@
       <tr><td><code>xz-progress</code> + <code>xz-progress__bar</code></td><td>Sizes: <code>--sm</code>, <code>--lg</code>. Colours: <code>--success</code>, <code>--warning</code>, <code>--danger</code>.</td></tr>
       <tr><td><code>xz-progress--indeterminate</code></td><td>Moving bar for unknown length. Leave out <code>aria-valuenow</code>.</td></tr>
       <tr><td><code>xz-skeleton</code></td><td>Shapes: <code>--text</code>, <code>--title</code>, <code>--avatar</code>, <code>--block</code>.</td></tr>
-    </tbody>
-  </table></div>
-</section>
-
-<!-- ================= EMPTY STATES ================= -->
-<section class="doc-section" id="empty-states">
-  <h2>Empty states</h2>
-  <p>An empty state says why there is nothing here and what to do next. Write one for each cause: nothing created yet, nothing matches, or something failed.</p>
-  <p class="doc-family-note"><i data-xz-icon="layers" data-size="sm"></i><span>Part of the <a class="xz-link" href="#alerts--family">messages family</a>: every message side by side.</span></p>
-
-  <h3 id="empty-states--first-use">First use</h3>
-  <div class="doc-example" data-layout="block">
-    <div class="xz-empty">
-      <div class="xz-empty__icon"><i data-xz-icon="graduation-cap" data-size="lg"></i></div>
-      <h4 class="xz-empty__title">No courses yet</h4>
-      <p class="xz-empty__text">Create your first course to start enrolling learners. You can add lessons and quizzes later.</p>
-      <div class="xz-empty__actions">
-        <button class="xz-btn xz-btn--primary" type="button"><i data-xz-icon="plus" data-size="sm"></i>Create course</button>
-        <button class="xz-btn xz-btn--ghost" type="button">Import from CSV</button>
-      </div>
-    </div>
-  </div>
-
-  <h3 id="empty-states--no-results">No results</h3>
-  <div class="doc-example" data-layout="block">
-    <div class="xz-empty">
-      <div class="xz-empty__icon"><i data-xz-icon="search" data-size="lg"></i></div>
-      <h4 class="xz-empty__title">No learners match "Kavya R"</h4>
-      <p class="xz-empty__text">Check the spelling, or search by mobile number or enrolment ID.</p>
-      <div class="xz-empty__actions">
-        <button class="xz-btn" type="button">Clear search</button>
-      </div>
-    </div>
-  </div>
-
-  <h3 id="empty-states--error">Error</h3>
-  <div class="doc-example" data-layout="block">
-    <div class="xz-empty" role="alert">
-      <div class="xz-empty__icon"><i data-xz-icon="file-warning" data-size="lg"></i></div>
-      <h4 class="xz-empty__title">We could not load your invoices</h4>
-      <p class="xz-empty__text">This is a problem on our side. Your payments are safe. Try again in a minute.</p>
-      <div class="xz-empty__actions">
-        <button class="xz-btn xz-btn--primary" type="button"><i data-xz-icon="refresh-cw" data-size="sm"></i>Try again</button>
-        <button class="xz-btn xz-btn--ghost" type="button">Contact support</button>
-      </div>
-    </div>
-  </div>
-
-  <div class="doc-table-wrap"><table class="doc-table">
-    <thead><tr><th>Class</th><th>What it does</th></tr></thead>
-    <tbody>
-      <tr><td><code>xz-empty</code></td><td>Centred column, 28rem wide at most.</td></tr>
-      <tr><td><code>xz-empty__icon</code></td><td>Boxed icon. Decorative, so no label needed.</td></tr>
-      <tr><td><code>xz-empty__title</code> <code>__text</code></td><td>What happened, then what to do.</td></tr>
-      <tr><td><code>xz-empty__actions</code></td><td>One primary action, at most one secondary.</td></tr>
     </tbody>
   </table></div>
 </section>
@@ -1363,6 +1366,7 @@
 <!-- ================= LIST ROWS ================= -->
 <section class="doc-section" id="list-rows">
   <h2>List rows</h2>
+  <p class="doc-family-note"><i data-xz-icon="layers" data-size="sm"></i><span>Lists: numbered rows for a portfolio are the <a class="xz-link" href="effects.html#index-list">index list</a>; moving items between two lists is the <a class="xz-link" href="tools.html#dual-list">dual list</a>.</span></p>
   <p>A row with a picture or icon, a title and a line of detail, and actions at the end: files, lessons, people, payments. Plain rows have dividers. <code class="xz-code">xz-list--boxed</code> frames the list, <code class="xz-code">--framed</code> frames each row, <code class="xz-code">--muted</code> tints them and <code class="xz-code">--sm</code> makes them tighter. A row with an <code class="xz-code">xz-list__link</code> opens as a whole, and its actions still work on their own.</p>
 
   <h3 id="list-rows--plain">Plain, with actions</h3>
@@ -1689,6 +1693,89 @@
   </table></div>
 </section>
 
+<!-- ================= BOTTOM NAVIGATION ================= -->
+<section class="doc-section" id="bottom-nav">
+  <h2>Bottom navigation</h2>
+  <p>Three to five top-level places for a phone app, fixed to the bottom of the screen where thumbs reach. It hides from 768px, where the sidebar or navbar takes over. Add <code class="xz-code">xz-has-bottom-nav</code> to the body so content is not hidden under it.</p>
+  <p class="doc-family-note"><i data-xz-icon="layers" data-size="sm"></i><span>Part of the <a class="xz-link" href="#navigation--family">navigation family</a>: every way to move around.</span></p>
+  <div class="doc-example">
+    <div style="width: 22rem; max-width: 100%; border: 1px solid var(--xz-border-control); border-radius: var(--xz-radius-surface); overflow: hidden; background: var(--xz-bg)">
+      <div style="height: 8rem; padding: var(--xz-space-4)" class="xz-small xz-text-muted">Page content</div>
+      <nav class="xz-bottom-nav xz-bottom-nav--static" aria-label="Main">
+        <a class="xz-bottom-nav__item" href="#bottom-nav" aria-current="page"><i data-xz-icon="house"></i>Home</a>
+        <a class="xz-bottom-nav__item" href="#bottom-nav"><i data-xz-icon="book-open"></i>Courses</a>
+        <a class="xz-bottom-nav__item" href="#bottom-nav"><i data-xz-icon="calendar"></i>Schedule</a>
+        <a class="xz-bottom-nav__item" href="#bottom-nav"><i data-xz-icon="bell"></i>Alerts<span class="xz-notify-count">3</span><span class="xz-sr-only">, 3 new</span></a>
+        <a class="xz-bottom-nav__item" href="#bottom-nav"><i data-xz-icon="user"></i>Profile</a>
+      </nav>
+    </div>
+  </div>
+  <div class="doc-table-wrap"><table class="doc-table">
+    <thead><tr><th>Class</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td><code>xz-bottom-nav</code></td><td>Fixed bar. Each link is <code>xz-bottom-nav__item</code> with an icon and a short label. Mark the current place with <code>aria-current="page"</code>.</td></tr>
+      <tr><td><code>xz-bottom-nav--static</code></td><td>Not fixed and never hidden. For previews like this one.</td></tr>
+      <tr><td><code>xz-has-bottom-nav</code></td><td>On <code>body</code>. Leaves room at the bottom on phones.</td></tr>
+      <tr><td><code>xz-notify-count</code></td><td>Count badge. Repeat the count in hidden text for screen readers.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- ================= MEGA MENU ================= -->
+<section class="doc-section" id="mega-menu">
+  <h2>Mega menu</h2>
+  <p>A navigation bar item that opens a wide panel of grouped links, for sites with many sections. It opens on click, not hover, so it works the same with a mouse, a keyboard and a touch screen. On phones, put the same links in the menu drawer instead. Shown from 768px.</p>
+  <p class="doc-family-note"><i data-xz-icon="layers" data-size="sm"></i><span>Part of the <a class="xz-link" href="#navigation--family">navigation family</a>: every way to move around.</span></p>
+  <div class="doc-example" data-layout="block" data-flush>
+    <header class="xz-navbar xz-navbar--static">
+      <span class="xz-logo">Xsenze Academy</span>
+      <ul class="xz-navbar__nav">
+        <li>
+          <div class="xz-megamenu" data-xz-megamenu>
+            <button class="xz-navbar__link" type="button">Courses <i data-xz-icon="chevron-down" data-size="sm"></i></button>
+            <div class="xz-megamenu__panel">
+              <div class="xz-megamenu__inner">
+                <div>
+                  <p class="xz-megamenu__heading">Data</p>
+                  <ul class="xz-megamenu__links">
+                    <li><a class="xz-megamenu__link" href="#mega-menu"><i data-xz-icon="chart-column"></i><span><strong>Data Analytics</strong><span>Excel, SQL and Power BI</span></span></a></li>
+                    <li><a class="xz-megamenu__link" href="#mega-menu"><i data-xz-icon="code"></i><span><strong>Data Science</strong><span>Python and machine learning</span></span></a></li>
+                  </ul>
+                </div>
+                <div>
+                  <p class="xz-megamenu__heading">Design and development</p>
+                  <ul class="xz-megamenu__links">
+                    <li><a class="xz-megamenu__link" href="#mega-menu"><i data-xz-icon="palette"></i><span><strong>UX Design</strong><span>Research to prototype</span></span></a></li>
+                    <li><a class="xz-megamenu__link" href="#mega-menu"><i data-xz-icon="terminal"></i><span><strong>Full Stack</strong><span>HTML, PHP and MySQL</span></span></a></li>
+                  </ul>
+                </div>
+                <div class="xz-megamenu__feature">
+                  <span class="xz-badge xz-badge--highlight">Starts 1 Dec</span>
+                  <p class="xz-h5" style="margin: var(--xz-space-3) 0 var(--xz-space-1)">Weekend batch B-15</p>
+                  <p class="xz-small xz-text-muted">Live classes on Saturday and Sunday mornings.</p>
+                  <a class="xz-link xz-link--standalone" href="#mega-menu" style="margin-top: var(--xz-space-3)">Reserve a seat</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </li>
+        <li><a class="xz-navbar__link" href="#mega-menu">Trainers</a></li>
+        <li><a class="xz-navbar__link" href="#mega-menu">Fees</a></li>
+      </ul>
+    </header>
+  </div>
+  <div class="doc-table-wrap"><table class="doc-table">
+    <thead><tr><th>Class or attribute</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td><code>data-xz-megamenu</code></td><td>On the wrapper. The first button opens <code>xz-megamenu__panel</code> under the navbar, full width.</td></tr>
+      <tr><td><code>xz-megamenu__inner</code></td><td>Centres the columns to the page width.</td></tr>
+      <tr><td><code>__heading</code> <code>__links</code> <code>__link</code> <code>__feature</code></td><td>Column heading, link list, link with icon and description, and a highlighted box.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- ================= FAMILY: PANELS ================= -->
+<p class="doc-family-label" id="family-panels">Panels</p>
 <!-- ================= TABS ================= -->
 <section class="doc-section" id="tabs">
   <h2>Tabs</h2>
@@ -1822,83 +1909,46 @@
   </table></div>
 </section>
 
-<!-- ================= BOTTOM NAVIGATION ================= -->
-<section class="doc-section" id="bottom-nav">
-  <h2>Bottom navigation</h2>
-  <p>Three to five top-level places for a phone app, fixed to the bottom of the screen where thumbs reach. It hides from 768px, where the sidebar or navbar takes over. Add <code class="xz-code">xz-has-bottom-nav</code> to the body so content is not hidden under it.</p>
-  <p class="doc-family-note"><i data-xz-icon="layers" data-size="sm"></i><span>Part of the <a class="xz-link" href="#navigation--family">navigation family</a>: every way to move around.</span></p>
-  <div class="doc-example">
-    <div style="width: 22rem; max-width: 100%; border: 1px solid var(--xz-border-control); border-radius: var(--xz-radius-surface); overflow: hidden; background: var(--xz-bg)">
-      <div style="height: 8rem; padding: var(--xz-space-4)" class="xz-small xz-text-muted">Page content</div>
-      <nav class="xz-bottom-nav xz-bottom-nav--static" aria-label="Main">
-        <a class="xz-bottom-nav__item" href="#bottom-nav" aria-current="page"><i data-xz-icon="house"></i>Home</a>
-        <a class="xz-bottom-nav__item" href="#bottom-nav"><i data-xz-icon="book-open"></i>Courses</a>
-        <a class="xz-bottom-nav__item" href="#bottom-nav"><i data-xz-icon="calendar"></i>Schedule</a>
-        <a class="xz-bottom-nav__item" href="#bottom-nav"><i data-xz-icon="bell"></i>Alerts<span class="xz-notify-count">3</span><span class="xz-sr-only">, 3 new</span></a>
-        <a class="xz-bottom-nav__item" href="#bottom-nav"><i data-xz-icon="user"></i>Profile</a>
-      </nav>
+<!-- ================= SCROLL AREA ================= -->
+<section class="doc-section" id="scroll-area">
+  <h2>Scroll area</h2>
+  <p>A box with its own thin scrollbar, for a long list inside a card, a menu or a side panel, so the page around it stays put. Name it with <code class="xz-code">aria-label</code>: the script makes it a region and lets keyboard users reach it with Tab when it scrolls, then scroll it with the arrow keys. <code class="xz-code">xz-scroll--fade</code> softens the edges that have more to scroll to, and <code class="xz-code">xz-scroll--x</code> scrolls sideways.</p>
+  <div class="doc-example" data-layout="block">
+    <div class="xz-card" style="max-width: 22rem">
+      <div class="xz-card__header"><span class="xz-card__title">Batch B-14</span><span class="xz-badge">32 learners</span></div>
+      <div class="xz-scroll xz-scroll--fade" aria-label="Learners in Batch B-14" style="--xz-scroll-height: 13rem">
+        <ul class="xz-list xz-list--sm" style="padding-inline: var(--xz-space-4)">
+          <li class="xz-list__item"><span class="xz-avatar xz-avatar--sm" aria-hidden="true">AI</span><div class="xz-list__body">Ananya Iyer</div><span class="xz-list__meta">92%</span></li>
+          <li class="xz-list__item"><span class="xz-avatar xz-avatar--sm" aria-hidden="true">AM</span><div class="xz-list__body">Arjun Mehta</div><span class="xz-list__meta">88%</span></li>
+          <li class="xz-list__item"><span class="xz-avatar xz-avatar--sm" aria-hidden="true">DS</span><div class="xz-list__body">Divya Shah</div><span class="xz-list__meta">85%</span></li>
+          <li class="xz-list__item"><span class="xz-avatar xz-avatar--sm" aria-hidden="true">KR</span><div class="xz-list__body">Kavya Reddy</div><span class="xz-list__meta">81%</span></li>
+          <li class="xz-list__item"><span class="xz-avatar xz-avatar--sm" aria-hidden="true">MI</span><div class="xz-list__body">Meera Iyer</div><span class="xz-list__meta">79%</span></li>
+          <li class="xz-list__item"><span class="xz-avatar xz-avatar--sm" aria-hidden="true">PN</span><div class="xz-list__body">Priya Nair</div><span class="xz-list__meta">77%</span></li>
+          <li class="xz-list__item"><span class="xz-avatar xz-avatar--sm" aria-hidden="true">RK</span><div class="xz-list__body">Rohan Kulkarni</div><span class="xz-list__meta">76%</span></li>
+          <li class="xz-list__item"><span class="xz-avatar xz-avatar--sm" aria-hidden="true">SB</span><div class="xz-list__body">Siddharth Bose</div><span class="xz-list__meta">71%</span></li>
+          <li class="xz-list__item"><span class="xz-avatar xz-avatar--sm" aria-hidden="true">TJ</span><div class="xz-list__body">Tanvi Joshi</div><span class="xz-list__meta">68%</span></li>
+        </ul>
+      </div>
     </div>
   </div>
-  <div class="doc-table-wrap"><table class="doc-table">
-    <thead><tr><th>Class</th><th>What it does</th></tr></thead>
-    <tbody>
-      <tr><td><code>xz-bottom-nav</code></td><td>Fixed bar. Each link is <code>xz-bottom-nav__item</code> with an icon and a short label. Mark the current place with <code>aria-current="page"</code>.</td></tr>
-      <tr><td><code>xz-bottom-nav--static</code></td><td>Not fixed and never hidden. For previews like this one.</td></tr>
-      <tr><td><code>xz-has-bottom-nav</code></td><td>On <code>body</code>. Leaves room at the bottom on phones.</td></tr>
-      <tr><td><code>xz-notify-count</code></td><td>Count badge. Repeat the count in hidden text for screen readers.</td></tr>
-    </tbody>
-  </table></div>
-</section>
-
-<!-- ================= MEGA MENU ================= -->
-<section class="doc-section" id="mega-menu">
-  <h2>Mega menu</h2>
-  <p>A navigation bar item that opens a wide panel of grouped links, for sites with many sections. It opens on click, not hover, so it works the same with a mouse, a keyboard and a touch screen. On phones, put the same links in the menu drawer instead. Shown from 768px.</p>
-  <p class="doc-family-note"><i data-xz-icon="layers" data-size="sm"></i><span>Part of the <a class="xz-link" href="#navigation--family">navigation family</a>: every way to move around.</span></p>
-  <div class="doc-example" data-layout="block" data-flush>
-    <header class="xz-navbar xz-navbar--static">
-      <span class="xz-logo">Xsenze Academy</span>
-      <ul class="xz-navbar__nav">
-        <li>
-          <div class="xz-megamenu" data-xz-megamenu>
-            <button class="xz-navbar__link" type="button">Courses <i data-xz-icon="chevron-down" data-size="sm"></i></button>
-            <div class="xz-megamenu__panel">
-              <div class="xz-megamenu__inner">
-                <div>
-                  <p class="xz-megamenu__heading">Data</p>
-                  <ul class="xz-megamenu__links">
-                    <li><a class="xz-megamenu__link" href="#mega-menu"><i data-xz-icon="chart-column"></i><span><strong>Data Analytics</strong><span>Excel, SQL and Power BI</span></span></a></li>
-                    <li><a class="xz-megamenu__link" href="#mega-menu"><i data-xz-icon="code"></i><span><strong>Data Science</strong><span>Python and machine learning</span></span></a></li>
-                  </ul>
-                </div>
-                <div>
-                  <p class="xz-megamenu__heading">Design and development</p>
-                  <ul class="xz-megamenu__links">
-                    <li><a class="xz-megamenu__link" href="#mega-menu"><i data-xz-icon="palette"></i><span><strong>UX Design</strong><span>Research to prototype</span></span></a></li>
-                    <li><a class="xz-megamenu__link" href="#mega-menu"><i data-xz-icon="terminal"></i><span><strong>Full Stack</strong><span>HTML, PHP and MySQL</span></span></a></li>
-                  </ul>
-                </div>
-                <div class="xz-megamenu__feature">
-                  <span class="xz-badge xz-badge--highlight">Starts 1 Dec</span>
-                  <p class="xz-h5" style="margin: var(--xz-space-3) 0 var(--xz-space-1)">Weekend batch B-15</p>
-                  <p class="xz-small xz-text-muted">Live classes on Saturday and Sunday mornings.</p>
-                  <a class="xz-link xz-link--standalone" href="#mega-menu" style="margin-top: var(--xz-space-3)">Reserve a seat</a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </li>
-        <li><a class="xz-navbar__link" href="#mega-menu">Trainers</a></li>
-        <li><a class="xz-navbar__link" href="#mega-menu">Fees</a></li>
-      </ul>
-    </header>
+  <div class="doc-example" data-layout="block">
+    <div class="xz-scroll xz-scroll--x xz-scroll--fade" aria-label="Upcoming classes">
+      <div class="xz-row xz-row--nowrap" style="width: max-content; padding-block-end: var(--xz-space-2)">
+        <div class="xz-card" style="width: 12rem"><div class="xz-card__body"><p class="xz-overline">Mon 7 pm</p><p class="xz-small"><strong>Lookups</strong></p></div></div>
+        <div class="xz-card" style="width: 12rem"><div class="xz-card__body"><p class="xz-overline">Wed 7 pm</p><p class="xz-small"><strong>Pivot tables</strong></p></div></div>
+        <div class="xz-card" style="width: 12rem"><div class="xz-card__body"><p class="xz-overline">Fri 7 pm</p><p class="xz-small"><strong>Charts</strong></p></div></div>
+        <div class="xz-card" style="width: 12rem"><div class="xz-card__body"><p class="xz-overline">Sat 10 am</p><p class="xz-small"><strong>Quiz 3</strong></p></div></div>
+        <div class="xz-card" style="width: 12rem"><div class="xz-card__body"><p class="xz-overline">Mon 7 pm</p><p class="xz-small"><strong>Power BI</strong></p></div></div>
+        <div class="xz-card" style="width: 12rem"><div class="xz-card__body"><p class="xz-overline">Wed 7 pm</p><p class="xz-small"><strong>Dashboards</strong></p></div></div>
+      </div>
+    </div>
   </div>
   <div class="doc-table-wrap"><table class="doc-table">
     <thead><tr><th>Class or attribute</th><th>What it does</th></tr></thead>
     <tbody>
-      <tr><td><code>data-xz-megamenu</code></td><td>On the wrapper. The first button opens <code>xz-megamenu__panel</code> under the navbar, full width.</td></tr>
-      <tr><td><code>xz-megamenu__inner</code></td><td>Centres the columns to the page width.</td></tr>
-      <tr><td><code>__heading</code> <code>__links</code> <code>__link</code> <code>__feature</code></td><td>Column heading, link list, link with icon and description, and a highlighted box.</td></tr>
+      <tr><td><code>xz-scroll</code> or <code>data-xz-scroll</code></td><td>A box with its own thin scrollbar. <code>--xz-scroll-height</code> sets the height (16rem). Give it an <code>aria-label</code>.</td></tr>
+      <tr><td><code>xz-scroll--x</code></td><td>Scrolls sideways, for a row of cards.</td></tr>
+      <tr><td><code>xz-scroll--fade</code></td><td>Fades the edges that have more to scroll to. The script sets <code>has-before</code> and <code>has-after</code>.</td></tr>
     </tbody>
   </table></div>
 </section>
@@ -3100,50 +3150,6 @@
   </table></div>
 </section>
 
-<!-- ================= SCROLL AREA ================= -->
-<section class="doc-section" id="scroll-area">
-  <h2>Scroll area</h2>
-  <p>A box with its own thin scrollbar, for a long list inside a card, a menu or a side panel, so the page around it stays put. Name it with <code class="xz-code">aria-label</code>: the script makes it a region and lets keyboard users reach it with Tab when it scrolls, then scroll it with the arrow keys. <code class="xz-code">xz-scroll--fade</code> softens the edges that have more to scroll to, and <code class="xz-code">xz-scroll--x</code> scrolls sideways.</p>
-  <div class="doc-example" data-layout="block">
-    <div class="xz-card" style="max-width: 22rem">
-      <div class="xz-card__header"><span class="xz-card__title">Batch B-14</span><span class="xz-badge">32 learners</span></div>
-      <div class="xz-scroll xz-scroll--fade" aria-label="Learners in Batch B-14" style="--xz-scroll-height: 13rem">
-        <ul class="xz-list xz-list--sm" style="padding-inline: var(--xz-space-4)">
-          <li class="xz-list__item"><span class="xz-avatar xz-avatar--sm" aria-hidden="true">AI</span><div class="xz-list__body">Ananya Iyer</div><span class="xz-list__meta">92%</span></li>
-          <li class="xz-list__item"><span class="xz-avatar xz-avatar--sm" aria-hidden="true">AM</span><div class="xz-list__body">Arjun Mehta</div><span class="xz-list__meta">88%</span></li>
-          <li class="xz-list__item"><span class="xz-avatar xz-avatar--sm" aria-hidden="true">DS</span><div class="xz-list__body">Divya Shah</div><span class="xz-list__meta">85%</span></li>
-          <li class="xz-list__item"><span class="xz-avatar xz-avatar--sm" aria-hidden="true">KR</span><div class="xz-list__body">Kavya Reddy</div><span class="xz-list__meta">81%</span></li>
-          <li class="xz-list__item"><span class="xz-avatar xz-avatar--sm" aria-hidden="true">MI</span><div class="xz-list__body">Meera Iyer</div><span class="xz-list__meta">79%</span></li>
-          <li class="xz-list__item"><span class="xz-avatar xz-avatar--sm" aria-hidden="true">PN</span><div class="xz-list__body">Priya Nair</div><span class="xz-list__meta">77%</span></li>
-          <li class="xz-list__item"><span class="xz-avatar xz-avatar--sm" aria-hidden="true">RK</span><div class="xz-list__body">Rohan Kulkarni</div><span class="xz-list__meta">76%</span></li>
-          <li class="xz-list__item"><span class="xz-avatar xz-avatar--sm" aria-hidden="true">SB</span><div class="xz-list__body">Siddharth Bose</div><span class="xz-list__meta">71%</span></li>
-          <li class="xz-list__item"><span class="xz-avatar xz-avatar--sm" aria-hidden="true">TJ</span><div class="xz-list__body">Tanvi Joshi</div><span class="xz-list__meta">68%</span></li>
-        </ul>
-      </div>
-    </div>
-  </div>
-  <div class="doc-example" data-layout="block">
-    <div class="xz-scroll xz-scroll--x xz-scroll--fade" aria-label="Upcoming classes">
-      <div class="xz-row xz-row--nowrap" style="width: max-content; padding-block-end: var(--xz-space-2)">
-        <div class="xz-card" style="width: 12rem"><div class="xz-card__body"><p class="xz-overline">Mon 7 pm</p><p class="xz-small"><strong>Lookups</strong></p></div></div>
-        <div class="xz-card" style="width: 12rem"><div class="xz-card__body"><p class="xz-overline">Wed 7 pm</p><p class="xz-small"><strong>Pivot tables</strong></p></div></div>
-        <div class="xz-card" style="width: 12rem"><div class="xz-card__body"><p class="xz-overline">Fri 7 pm</p><p class="xz-small"><strong>Charts</strong></p></div></div>
-        <div class="xz-card" style="width: 12rem"><div class="xz-card__body"><p class="xz-overline">Sat 10 am</p><p class="xz-small"><strong>Quiz 3</strong></p></div></div>
-        <div class="xz-card" style="width: 12rem"><div class="xz-card__body"><p class="xz-overline">Mon 7 pm</p><p class="xz-small"><strong>Power BI</strong></p></div></div>
-        <div class="xz-card" style="width: 12rem"><div class="xz-card__body"><p class="xz-overline">Wed 7 pm</p><p class="xz-small"><strong>Dashboards</strong></p></div></div>
-      </div>
-    </div>
-  </div>
-  <div class="doc-table-wrap"><table class="doc-table">
-    <thead><tr><th>Class or attribute</th><th>What it does</th></tr></thead>
-    <tbody>
-      <tr><td><code>xz-scroll</code> or <code>data-xz-scroll</code></td><td>A box with its own thin scrollbar. <code>--xz-scroll-height</code> sets the height (16rem). Give it an <code>aria-label</code>.</td></tr>
-      <tr><td><code>xz-scroll--x</code></td><td>Scrolls sideways, for a row of cards.</td></tr>
-      <tr><td><code>xz-scroll--fade</code></td><td>Fades the edges that have more to scroll to. The script sets <code>has-before</code> and <code>has-after</code>.</td></tr>
-    </tbody>
-  </table></div>
-</section>
-
 <!-- ================= FAMILY: MEDIA ================= -->
 <p class="doc-family-label" id="family-media">Media</p>
 <!-- ================= CAROUSEL ================= -->
@@ -3197,6 +3203,7 @@
 <!-- ================= VIDEO AND AUDIO PLAYER ================= -->
 <section class="doc-section" id="player">
   <h2>Video and audio player</h2>
+  <p class="doc-family-note"><i data-xz-icon="layers" data-size="sm"></i><span>Media: for a short spoken hello on a round photo, see the <a class="xz-link" href="effects.html#voice-note">voice note</a> in the effects pack.</span></p>
   <p>Kit controls over the browser's own player: play, time, seek, volume, speed, captions and full screen. Write a normal <code class="xz-code">video</code> or <code class="xz-code">audio</code> element with <code class="xz-code">controls</code>; the script swaps in the kit controls, and without it the browser's controls still work.</p>
   <p>Keyboard, with focus anywhere in the player: Space or K plays and pauses, Left and Right jump 5 seconds, M mutes, F goes full screen.</p>
   <h3 id="player--video">Video</h3>

@@ -4,6 +4,8 @@ This project follows semantic versioning.
 
 ## Unreleased
 
+- Docs: related parts grouped together. Effects: Pictures, Pointer photo (bead trail, voxel relief, voxel portrait, ink brush), Lists, links and menus, Text and numbers, Notes and marks (with the voice note) and Page parts (paper colours, preloader, small print, closing section), with the inventory in the same groups and a new title. Components: Messages and Loading are separate families, and tabs, accordion and scroll area form Panels. Blocks: Start here, Pieces of a section, Whole sections and Reference. Tools: Whole pages. Every section keeps its address, and related parts on different pages now link to each other: players, lists, showcases, footers, text in motion, fields, dates and colour
+
 ## 0.12.0 (29 Nov 2026)
 
 More of the effects pack: four pointer photos in all, film and tape, a Text and numbers family, a project strip, photo and dots, a voice note and paper colours, and a portfolio of four pages.
