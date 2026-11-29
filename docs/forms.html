@@ -23,9 +23,539 @@
 
 <header class="doc-hero">
   <p class="xz-overline">Forms</p>
-  <h1 class="xz-h1">Advanced form controls</h1>
-  <p class="xz-lead">Pickers, uploads and richer inputs. Each one keeps a normal form field up to date, so a plain HTML or PHP form post receives the value without any extra script.</p>
+  <h1 class="xz-h1">Every form field</h1>
+  <p class="xz-lead">Inputs, choices, dates, numbers, codes, tags, rich text, files and lists to move items between. Each one keeps a normal form field up to date, so a plain HTML or PHP form post receives the value without any extra script.</p>
 </header>
+
+<!-- ================= FAMILY: FIELDS ================= -->
+<p class="doc-family-label" id="family-fields">Fields</p>
+<!-- ================= INPUTS ================= -->
+<section class="doc-section" id="inputs">
+  <h2>Inputs</h2>
+  <p class="doc-family-note"><i data-xz-icon="layers" data-size="sm"></i><span>Inputs: dates, times, numbers, ratings, codes, tags, rich text and file upload are on the <a class="xz-link" href="forms.html">Forms</a> page.</span></p>
+  <p>Use an input for short free text and a textarea for longer answers. Every input has a visible label above it. Placeholder text is a hint, never the label.</p>
+  <h3 id="inputs--family">Every input in the kit</h3>
+  <ul class="doc-family doc-family--links" aria-label="Inputs">
+    <li class="is-here"><i class="doc-family__icon" data-xz-icon="type" data-size="sm"></i><a class="doc-family__name xz-link" href="#inputs--text">Text and password</a><span class="doc-family__where">Components</span></li>
+    <li class="is-here"><i class="doc-family__icon" data-xz-icon="list" data-size="sm"></i><a class="doc-family__name xz-link" href="#inputs--textarea">Textarea</a><span class="doc-family__where">Components</span></li>
+    <li class="is-here"><i class="doc-family__icon" data-xz-icon="indian-rupee" data-size="sm"></i><a class="doc-family__name xz-link" href="#inputs--box">Words and a bar in the box</a><span class="doc-family__where">Components</span></li>
+    <li class="is-here"><i class="doc-family__icon" data-xz-icon="panel-left" data-size="sm"></i><a class="doc-family__name xz-link" href="#inputs--row">Side-by-side field</a><span class="doc-family__where">Components</span></li>
+    <li class="is-here"><i class="doc-family__icon" data-xz-icon="chevrons-up-down" data-size="sm"></i><a class="doc-family__name xz-link" href="#select">Select and combobox</a><span class="doc-family__where">Components</span></li>
+    <li class="is-here"><i class="doc-family__icon" data-xz-icon="search" data-size="sm"></i><a class="doc-family__name xz-link" href="#search">Search with suggestions</a><span class="doc-family__where">Components</span></li>
+    <li><i class="doc-family__icon" data-xz-icon="calendar" data-size="sm"></i><a class="doc-family__name xz-link" href="forms.html#date">Date, range and calendar</a><span class="doc-family__where">Forms</span></li>
+    <li><i class="doc-family__icon" data-xz-icon="clock" data-size="sm"></i><a class="doc-family__name xz-link" href="forms.html#time">Time</a><span class="doc-family__where">Forms</span></li>
+    <li><i class="doc-family__icon" data-xz-icon="key-round" data-size="sm"></i><a class="doc-family__name xz-link" href="forms.html#otp">One-time code</a><span class="doc-family__where">Forms</span></li>
+    <li><i class="doc-family__icon" data-xz-icon="tag" data-size="sm"></i><a class="doc-family__name xz-link" href="forms.html#tags">Tags</a><span class="doc-family__where">Forms</span></li>
+    <li><i class="doc-family__icon" data-xz-icon="bold" data-size="sm"></i><a class="doc-family__name xz-link" href="forms.html#editor">Rich text</a><span class="doc-family__where">Forms</span></li>
+    <li><i class="doc-family__icon" data-xz-icon="plus" data-size="sm"></i><a class="doc-family__name xz-link" href="forms.html#stepper">Number stepper</a><span class="doc-family__where">Forms</span></li>
+    <li><i class="doc-family__icon" data-xz-icon="sliders-horizontal" data-size="sm"></i><a class="doc-family__name xz-link" href="forms.html#slider">Slider</a><span class="doc-family__where">Forms</span></li>
+    <li><i class="doc-family__icon" data-xz-icon="cloud-upload" data-size="sm"></i><a class="doc-family__name xz-link" href="forms.html#upload">File upload</a><span class="doc-family__where">Forms</span></li>
+    <li><i class="doc-family__icon" data-xz-icon="palette" data-size="sm"></i><a class="doc-family__name xz-link" href="tools.html#colour--field">Colour field</a><span class="doc-family__where">Tools</span></li>
+    <li><i class="doc-family__icon" data-xz-icon="sigma" data-size="sm"></i><a class="doc-family__name xz-link" href="tools.html#maths--field">Maths answer</a><span class="doc-family__where">Tools</span></li>
+    <li><i class="doc-family__icon" data-xz-icon="clipboard-paste" data-size="sm"></i><a class="doc-family__name xz-link" href="tools.html#text-tools--box">Text box</a><span class="doc-family__where">Tools</span></li>
+  </ul>
+
+  <h3 id="inputs--text">Text</h3>
+  <div class="doc-example" data-layout="stack">
+    <div class="xz-field">
+      <label class="xz-label" for="in-name">Full name</label>
+      <input class="xz-input" id="in-name" type="text" placeholder="As on your Aadhaar card" autocomplete="name" aria-describedby="in-name-help">
+      <p class="xz-help" id="in-name-help">This name is printed on your certificate.</p>
+    </div>
+  </div>
+
+  <h3 id="inputs--password">Password</h3>
+  <div class="doc-example" data-layout="stack">
+    <div class="xz-field">
+      <label class="xz-label" for="in-password">Password</label>
+      <div class="xz-input-group xz-input-group--action">
+        <input class="xz-input" id="in-password" type="password" autocomplete="current-password">
+        <button class="xz-input-group__action" type="button" data-xz-password-toggle aria-label="Show password" aria-pressed="false"><i data-xz-icon="eye" data-size="sm"></i></button>
+      </div>
+    </div>
+  </div>
+
+  <h3 id="inputs--number-with-an-addon">Number with an addon</h3>
+  <div class="doc-example" data-layout="stack">
+    <div class="xz-field">
+      <label class="xz-label" for="in-fee">Course fee</label>
+      <div class="xz-input-group">
+        <span class="xz-input-group__addon">₹</span>
+        <input class="xz-input" id="in-fee" type="number" inputmode="decimal" min="0" step="1" value="24999">
+        <span class="xz-input-group__addon">per learner</span>
+      </div>
+    </div>
+  </div>
+
+  <h3 id="inputs--search">Search</h3>
+  <div class="doc-example" data-layout="stack">
+    <div class="xz-field">
+      <label class="xz-label" for="in-search">Search courses</label>
+      <div class="xz-input-group">
+        <i data-xz-icon="search" data-size="sm" class="xz-input-group__icon"></i>
+        <input class="xz-input" id="in-search" type="search" placeholder="Course name or code">
+        <kbd class="xz-kbd xz-input-group__kbd">Ctrl K</kbd>
+      </div>
+    </div>
+  </div>
+
+  <h3 id="inputs--textarea">Textarea</h3>
+  <div class="doc-example" data-layout="stack">
+    <div class="xz-field">
+      <label class="xz-label" for="in-notes">Notes for the trainer <span class="xz-label__optional">(optional)</span></label>
+      <textarea class="xz-textarea" id="in-notes" rows="4" placeholder="Anything the trainer should know before the first session"></textarea>
+    </div>
+  </div>
+
+  <h3 id="inputs--box">Words, buttons and a bar inside the box</h3>
+  <p>With <code class="xz-code">xz-input-group--box</code> the group draws the border, so words such as ₹ or https://, an icon, a button or a bar of tools sit inside the box with the field. The whole box shows focus and errors. Add <code class="xz-code">--area</code> for a text area with a bar under it.</p>
+  <div class="doc-example" data-layout="stack">
+    <div class="xz-field">
+      <label class="xz-label" for="in-box-fee">Monthly fee</label>
+      <div class="xz-input-group xz-input-group--box">
+        <span class="xz-input-group__text">₹</span>
+        <input class="xz-input" id="in-box-fee" type="number" inputmode="decimal" min="0" value="2499">
+        <span class="xz-input-group__text">per month</span>
+      </div>
+    </div>
+    <div class="xz-field">
+      <label class="xz-label" for="in-box-link">Class link</label>
+      <div class="xz-input-group xz-input-group--box">
+        <span class="xz-input-group__text">https://</span>
+        <input class="xz-input" id="in-box-link" type="text" value="meet.xsenze.in/b14" readonly>
+        <button class="xz-btn xz-btn--sm" type="button" data-xz-copy="https://meet.xsenze.in/b14">Copy</button>
+      </div>
+    </div>
+    <div class="xz-field">
+      <label class="xz-label" for="in-box-reply">Reply to the batch</label>
+      <div class="xz-input-group xz-input-group--box xz-input-group--area">
+        <textarea class="xz-textarea" id="in-box-reply" rows="3" placeholder="Write to all 32 learners" aria-describedby="in-box-count"></textarea>
+        <div class="xz-input-group__bar">
+          <button class="xz-btn xz-btn--ghost xz-btn--icon xz-btn--sm" type="button" aria-label="Attach a file" data-xz-tooltip="Attach a file"><i data-xz-icon="paperclip" data-size="sm"></i></button>
+          <span class="xz-caption" id="in-box-count">Up to 500 characters</span>
+          <button class="xz-btn xz-btn--primary xz-btn--sm" type="button"><i data-xz-icon="send" data-size="sm"></i>Post</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h3 id="inputs--row">Side-by-side fields</h3>
+  <p>On settings pages the label and its help can sit beside the control: add <code class="xz-code">xz-field--row</code> and put the words in <code class="xz-code">xz-field__text</code>. Below 640px the field stacks again. A switch or a checkbox sits at the end of the row.</p>
+  <div class="doc-example" data-layout="stack" data-widths="on">
+    <form class="xz-form" style="max-width: 42rem">
+      <div class="xz-field xz-field--row">
+        <div class="xz-field__text"><label class="xz-label" for="in-row-name">Institute name</label><p class="xz-help" id="in-row-name-help">Printed on certificates and receipts.</p></div>
+        <input class="xz-input" id="in-row-name" type="text" value="Saffron Learning Institute" aria-describedby="in-row-name-help">
+      </div>
+      <div class="xz-field xz-field--row">
+        <div class="xz-field__text"><label class="xz-label" for="in-row-lang">Language of emails</label></div>
+        <select class="xz-select" id="in-row-lang"><option>English</option><option lang="hi">हिन्दी</option><option lang="ta">தமிழ்</option></select>
+      </div>
+      <div class="xz-field xz-field--row">
+        <div class="xz-field__text"><span class="xz-label" id="in-row-sms">SMS reminders</span><p class="xz-help" id="in-row-sms-help">A text the evening before each class.</p></div>
+        <label class="xz-toggle"><input type="checkbox" role="switch" checked aria-labelledby="in-row-sms" aria-describedby="in-row-sms-help"></label>
+      </div>
+    </form>
+  </div>
+
+  <h3 id="inputs--sizes">Sizes</h3>
+  <div class="doc-example" data-layout="stack">
+    <div class="xz-field">
+      <label class="xz-label" for="in-size-sm">Small</label>
+      <input class="xz-input xz-input--sm" id="in-size-sm" type="text" placeholder="32px">
+    </div>
+    <div class="xz-field">
+      <label class="xz-label" for="in-size-md">Medium</label>
+      <input class="xz-input" id="in-size-md" type="text" placeholder="40px">
+    </div>
+    <div class="xz-field">
+      <label class="xz-label" for="in-size-lg">Large</label>
+      <input class="xz-input xz-input--lg" id="in-size-lg" type="text" placeholder="48px">
+    </div>
+  </div>
+
+  <h3 id="inputs--labels-and-helper-text">Labels and helper text</h3>
+  <p>Mark the less common case. If most fields are required, mark only the optional ones.</p>
+  <div class="doc-example" data-layout="stack">
+    <div class="xz-field">
+      <label class="xz-label" for="in-mobile">Mobile number <span class="xz-label__required" aria-hidden="true">*</span></label>
+      <div class="xz-input-group">
+        <span class="xz-input-group__addon">+91</span>
+        <input class="xz-input" id="in-mobile" type="tel" inputmode="numeric" autocomplete="tel-national" required aria-describedby="in-mobile-help">
+      </div>
+      <p class="xz-help" id="in-mobile-help">We send the OTP to this number.</p>
+    </div>
+    <div class="xz-field">
+      <label class="xz-label" for="in-gstin">GSTIN <span class="xz-label__optional">(optional)</span></label>
+      <input class="xz-input" id="in-gstin" type="text" placeholder="22AAAAA0000A1Z5">
+    </div>
+  </div>
+
+  <h3 id="inputs--states">States</h3>
+  <p>An error message says what went wrong and how to fix it. Link it to the input with <code class="xz-code">aria-describedby</code> and set <code class="xz-code">aria-invalid="true"</code>.</p>
+  <div class="doc-example" data-layout="stack">
+    <div class="xz-field">
+      <label class="xz-label" for="in-st-hover">Hover</label>
+      <input class="xz-input is-hover" id="in-st-hover" type="text" value="Priya Nair">
+    </div>
+    <div class="xz-field">
+      <label class="xz-label" for="in-st-focus">Focus</label>
+      <input class="xz-input is-focus" id="in-st-focus" type="text" value="Priya Nair">
+    </div>
+    <div class="xz-field">
+      <label class="xz-label" for="in-st-invalid">Invalid</label>
+      <input class="xz-input" id="in-st-invalid" type="email" value="priya.nair@" aria-invalid="true" aria-describedby="in-st-invalid-error">
+      <p class="xz-error" id="in-st-invalid-error"><i data-xz-icon="circle-alert" data-size="sm"></i>Enter an email address like name@example.com</p>
+    </div>
+    <div class="xz-field">
+      <label class="xz-label" for="in-st-valid">Valid</label>
+      <input class="xz-input is-valid" id="in-st-valid" type="text" value="XSENZE25" aria-describedby="in-st-valid-msg">
+      <p class="xz-success-text" id="in-st-valid-msg">Coupon applied. You save ₹2,500.</p>
+    </div>
+    <div class="xz-field">
+      <label class="xz-label" for="in-st-disabled">Disabled</label>
+      <input class="xz-input" id="in-st-disabled" type="text" value="Not available on this plan" disabled>
+    </div>
+    <div class="xz-field">
+      <label class="xz-label" for="in-st-readonly">Read only</label>
+      <input class="xz-input" id="in-st-readonly" type="text" value="INV-2026-00482" readonly>
+    </div>
+  </div>
+
+  <div class="doc-table-wrap"><table class="doc-table">
+    <thead><tr><th>Class or attribute</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td><code>xz-field</code></td><td>Stacks label, control, helper text and error.</td></tr>
+      <tr><td><code>xz-label</code> <code>xz-help</code> <code>xz-error</code></td><td>Label, helper text, error message.</td></tr>
+      <tr><td><code>xz-input</code> <code>xz-textarea</code></td><td>The control. Sizes: <code>xz-input--sm</code>, <code>xz-input--lg</code>.</td></tr>
+      <tr><td><code>xz-input-group</code></td><td>Wraps an input with <code>__icon</code>, <code>__addon</code>, <code>__action</code> or <code>__kbd</code>. Add <code>--action</code> when there is a trailing button.</td></tr>
+      <tr><td><code>xz-input-group--box</code></td><td>The group draws the border. Inside: <code>__text</code> (words such as ₹), an icon, a button. <code>--area</code> with a text area and <code>__bar</code> under it.</td></tr>
+      <tr><td><code>xz-field--row</code> + <code>xz-field__text</code></td><td>Label and help beside the control from 640px up.</td></tr>
+      <tr><td><code>data-xz-password-toggle</code></td><td>On the trailing button. Shows or hides the password and updates its label.</td></tr>
+      <tr><td><code>aria-invalid="true"</code></td><td>Error outline. <code>is-valid</code> gives the success outline.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- ================= SELECT AND COMBOBOX ================= -->
+<section class="doc-section" id="select">
+  <h2>Select and combobox</h2>
+  <p>Use a native select for up to about ten options. Past that, use the searchable combobox so people can type to filter. For two or three options, radios are quicker.</p>
+  <p class="doc-family-note"><i data-xz-icon="layers" data-size="sm"></i><span>Part of the <a class="xz-link" href="#inputs--family">inputs family</a>: every input side by side.</span></p>
+
+  <h3 id="select--native-select">Native select</h3>
+  <div class="doc-example" data-layout="stack">
+    <div class="xz-field">
+      <label class="xz-label" for="sel-role">Role</label>
+      <select class="xz-select" id="sel-role">
+        <option value="">Select a role</option>
+        <option value="admin">Admin</option>
+        <option value="trainer">Trainer</option>
+        <option value="learner">Learner</option>
+      </select>
+    </div>
+  </div>
+
+  <h3 id="select--sizes-and-states">Sizes and states</h3>
+  <div class="doc-example" data-layout="stack">
+    <div class="xz-field">
+      <label class="xz-label" for="sel-sm">Small</label>
+      <select class="xz-select xz-select--sm" id="sel-sm"><option>10 per page</option><option>25 per page</option><option>50 per page</option></select>
+    </div>
+    <div class="xz-field">
+      <label class="xz-label" for="sel-lg">Large</label>
+      <select class="xz-select xz-select--lg" id="sel-lg"><option>English</option><option>हिन्दी</option><option>தமிழ்</option><option>ಕನ್ನಡ</option></select>
+    </div>
+    <div class="xz-field">
+      <label class="xz-label" for="sel-invalid">Invalid</label>
+      <select class="xz-select" id="sel-invalid" aria-invalid="true" aria-describedby="sel-invalid-error">
+        <option value="">Select a batch</option>
+        <option>Morning, 7:00 am</option>
+        <option>Evening, 6:30 pm</option>
+      </select>
+      <p class="xz-error" id="sel-invalid-error">Select a batch</p>
+    </div>
+    <div class="xz-field">
+      <label class="xz-label" for="sel-disabled">Disabled</label>
+      <select class="xz-select" id="sel-disabled" disabled><option>FY 2026-27</option></select>
+    </div>
+  </div>
+
+  <h3 id="select--searchable-combobox">Searchable combobox</h3>
+  <p>Wrap a normal select in <code class="xz-code">data-xz-combobox</code>. Without script it stays a working select; with it, people can type to filter, move with the arrow keys and choose with Enter. The select keeps the value, so forms submit as usual.</p>
+  <div class="doc-example" data-layout="stack">
+    <div class="xz-field">
+      <label class="xz-label" for="sel-state">State</label>
+      <div data-xz-combobox data-empty="No state matches. Check the spelling.">
+        <select class="xz-select" id="sel-state" name="state">
+          <option value="">Search states</option>
+          <option value="AP">Andhra Pradesh</option>
+          <option value="AS">Assam</option>
+          <option value="BR">Bihar</option>
+          <option value="DL">Delhi</option>
+          <option value="GA">Goa</option>
+          <option value="GJ">Gujarat</option>
+          <option value="HR">Haryana</option>
+          <option value="KA">Karnataka</option>
+          <option value="KL">Kerala</option>
+          <option value="MP">Madhya Pradesh</option>
+          <option value="MH">Maharashtra</option>
+          <option value="MN">Manipur</option>
+          <option value="OD">Odisha</option>
+          <option value="PB">Punjab</option>
+          <option value="RJ">Rajasthan</option>
+          <option value="TN" selected>Tamil Nadu</option>
+          <option value="TS">Telangana</option>
+          <option value="UP">Uttar Pradesh</option>
+          <option value="UK">Uttarakhand</option>
+          <option value="WB">West Bengal</option>
+        </select>
+      </div>
+      <p class="xz-help">Used to work out GST on your invoice.</p>
+    </div>
+  </div>
+
+  <div class="doc-table-wrap"><table class="doc-table">
+    <thead><tr><th>Class or attribute</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td><code>xz-select</code></td><td>Styled native select. Sizes: <code>xz-select--sm</code>, <code>xz-select--lg</code>.</td></tr>
+      <tr><td><code>data-xz-combobox</code></td><td>On a wrapper around the select. Turns it into a searchable list.</td></tr>
+      <tr><td><code>option value=""</code></td><td>Its text becomes the combobox placeholder.</td></tr>
+      <tr><td><code>data-empty</code></td><td>Message shown when nothing matches.</td></tr>
+      <tr><td><code>change</code> event</td><td>Fires on the select when the choice changes.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- ================= SEARCH WITH SUGGESTIONS ================= -->
+<section class="doc-section" id="search">
+  <h2>Search with suggestions</h2>
+  <p>A search field that suggests matches as people type, grouped by kind, and remembers the last five searches on this device. Pressing Enter without picking a suggestion runs a normal search, so the field still works as a plain form.</p>
+  <p class="doc-family-note"><i data-xz-icon="layers" data-size="sm"></i><span>Part of the <a class="xz-link" href="#inputs--family">inputs family</a>: every input side by side.</span></p>
+  <div class="doc-example" data-layout="stack">
+    <form class="xz-search" role="search" action="#search" data-xz-search data-xz-recent="docs-demo" data-xz-shortcut="/" id="search-demo">
+      <div class="xz-input-group">
+        <i data-xz-icon="search" data-size="sm" class="xz-input-group__icon"></i>
+        <input class="xz-input" type="search" name="q" placeholder="Search courses, learners and invoices" aria-label="Search">
+        <kbd class="xz-input-group__kbd">/</kbd>
+      </div>
+      <ul class="xz-search__source" hidden>
+        <li data-group="Courses" data-href="#search" data-meta="12 batches">Data Analytics</li>
+        <li data-group="Courses" data-href="#search" data-meta="8 batches">Data Science with Python</li>
+        <li data-group="Courses" data-href="#search" data-meta="5 batches">UX Design Foundations</li>
+        <li data-group="Courses" data-href="#search" data-meta="9 batches">Full Stack Web Development</li>
+        <li data-group="Learners" data-href="#search" data-meta="B-14">Ananya Iyer</li>
+        <li data-group="Learners" data-href="#search" data-meta="B-12">Rohan Deshmukh</li>
+        <li data-group="Learners" data-href="#search" data-meta="B-14" data-keywords="data">Meenakshi Sundaram</li>
+        <li data-group="Invoices" data-href="#search" data-meta="₹24,999">INV-2026-0412</li>
+        <li data-group="Invoices" data-href="#search" data-meta="₹18,500" data-keywords="design">INV-2026-0413</li>
+      </ul>
+    </form>
+  </div>
+  <p>For results from your server, add <code class="xz-code">data-xz-search-url="/api/search?q={q}"</code>. The kit waits until typing pauses, cancels older requests, and expects JSON like <code class="xz-code">[{ "label": "Data Analytics", "group": "Courses", "href": "/courses/12", "meta": "12 batches" }]</code>.</p>
+  <div class="doc-table-wrap"><table class="doc-table">
+    <thead><tr><th>Attribute</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td><code>data-xz-search</code></td><td>On the form (or any wrapper) around a search field.</td></tr>
+      <tr><td><code>.xz-search__source &gt; li</code></td><td>Suggestions written in the page. <code>data-group</code>, <code>data-href</code>, <code>data-meta</code> and <code>data-keywords</code> are all optional.</td></tr>
+      <tr><td><code>data-xz-search-url</code></td><td>Also fetch suggestions from this address. <code>{q}</code> is replaced with the typed text.</td></tr>
+      <tr><td><code>data-xz-recent="name"</code></td><td>Remember recent searches on this device under this name. Shown when the field is empty.</td></tr>
+      <tr><td><code>data-xz-shortcut="/"</code></td><td>Pressing this key anywhere on the page moves focus to the field.</td></tr>
+      <tr><td><code>data-xz-max</code></td><td>Most suggestions to show. Default 8.</td></tr>
+      <tr><td><code>xz:select</code> <code>xz:search</code></td><td>Fire when a suggestion is picked or a search runs. Call <code>event.preventDefault()</code> to handle it yourself.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- ================= FORM VALIDATION ================= -->
+<section class="doc-section" id="validation">
+  <h2>Form validation</h2>
+  <p>Add <code class="xz-code">data-xz-validate</code> to a form to check it on submit with the browser's own rules (<code class="xz-code">required</code>, <code class="xz-code">type</code>, <code class="xz-code">minlength</code>, <code class="xz-code">pattern</code>). Errors appear under each field in plain language, focus moves to the first one, and each field re-checks as the person fixes it.</p>
+
+  <div class="doc-example" data-layout="stack">
+    <form class="xz-form" data-xz-validate id="val-form" action="#validation">
+      <div class="xz-field">
+        <label class="xz-label" for="val-email">Email address</label>
+        <input class="xz-input" id="val-email" name="email" type="email" autocomplete="email" required>
+      </div>
+      <div class="xz-field">
+        <label class="xz-label" for="val-password">Password</label>
+        <input class="xz-input" id="val-password" name="password" type="password" autocomplete="new-password" required minlength="8" aria-describedby="val-password-help">
+        <p class="xz-help" id="val-password-help">At least 8 characters.</p>
+      </div>
+      <div class="xz-field">
+        <label class="xz-check">
+          <input type="checkbox" name="terms" required data-xz-msg-valuemissing="Accept the terms to create your account">
+          <span>I accept the terms of use</span>
+        </label>
+      </div>
+      <div class="xz-row">
+        <button class="xz-btn xz-btn--primary" type="submit">Create account</button>
+        <button class="xz-btn xz-btn--ghost" type="reset">Clear form</button>
+      </div>
+    </form>
+  </div>
+
+  <h3 id="validation--custom-messages">Custom messages</h3>
+  <p>The default messages cover the common cases. Override one rule, or all of them, per field.</p>
+  <div class="doc-table-wrap"><table class="doc-table">
+    <thead><tr><th>Attribute</th><th>Used when</th><th>Default message</th></tr></thead>
+    <tbody>
+      <tr><td><code>data-xz-msg-valuemissing</code></td><td>A required field is empty</td><td>Enter your email address</td></tr>
+      <tr><td><code>data-xz-msg-typemismatch</code></td><td>Email or URL is malformed</td><td>Enter an email address like name@example.com</td></tr>
+      <tr><td><code>data-xz-msg-tooshort</code></td><td>Shorter than <code>minlength</code></td><td>Use at least 8 characters</td></tr>
+      <tr><td><code>data-xz-msg-toolong</code></td><td>Longer than <code>maxlength</code></td><td>Use 50 characters or fewer</td></tr>
+      <tr><td><code>data-xz-msg-patternmismatch</code></td><td>Does not match <code>pattern</code></td><td>The field's <code>title</code>, or "Check the format"</td></tr>
+      <tr><td><code>data-xz-msg-rangeunderflow</code> <code>-rangeoverflow</code></td><td>Below <code>min</code> or above <code>max</code></td><td>Enter 1 or more</td></tr>
+      <tr><td><code>data-xz-msg</code></td><td>Any rule fails</td><td>One message for every rule on this field</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 id="validation--from-script">From script</h3>
+  <pre class="doc-snippet" data-lang="text">
+    const form = document.querySelector('#val-form');
+
+    // Returns true when every field passes. Shows the errors and focuses the first one when not.
+    if (Xsenze.validate(form)) {
+      form.submit();
+    }
+  </pre>
+</section>
+
+<!-- ================= FAMILY: CHOICES ================= -->
+<p class="doc-family-label" id="family-choices">Choices</p>
+<!-- ================= CHECKBOX, RADIO, TOGGLE ================= -->
+<section class="doc-section" id="choices">
+  <h2>Checkbox, radio, toggle</h2>
+  <p>Use checkboxes to pick any number of options, radios to pick exactly one, and a toggle for a setting that takes effect straight away. The whole label is the click target.</p>
+  <h3 id="choices--family">Every choice control</h3>
+  <div class="doc-example" data-layout="block" data-code="off">
+    <ul class="doc-family" aria-label="Choice controls">
+      <li class="is-here"><div class="doc-family__sample" inert><label class="xz-check"><input type="checkbox" checked><span>Agree</span></label></div><a class="doc-family__name xz-link" href="#choices--checkbox">Checkbox</a><span class="doc-family__where">Components</span></li>
+      <li class="is-here"><div class="doc-family__sample" inert><label class="xz-radio"><input type="radio" name="fam-radio" checked><span>Monthly</span></label></div><a class="doc-family__name xz-link" href="#choices--radio-group">Radio</a><span class="doc-family__where">Components</span></li>
+      <li class="is-here"><div class="doc-family__sample" inert><label class="xz-toggle"><input type="checkbox" role="switch" checked><span>On</span></label></div><a class="doc-family__name xz-link" href="#choices--toggle">Switch</a><span class="doc-family__where">Components</span></li>
+      <li class="is-here"><div class="doc-family__sample" inert><label class="xz-radio xz-choice-card" style="width: 100%; padding: var(--xz-space-2) var(--xz-space-3)"><input type="radio" name="fam-card" checked><span class="xz-choice-card__body"><span class="xz-choice-card__title">Live</span></span></label></div><a class="doc-family__name xz-link" href="#choices--cards">Choice card</a><span class="doc-family__where">Components</span></li>
+      <li class="is-here"><div class="doc-family__sample" inert><button class="xz-btn xz-btn--sm" type="button" aria-pressed="true" data-xz-toggle><i data-xz-icon="volume-x" data-size="sm"></i>Mute</button></div><a class="doc-family__name xz-link" href="components.html#buttons--toggle">Toggle button</a><span class="doc-family__where">Components › Buttons</span></li>
+      <li class="is-here"><div class="doc-family__sample" inert><div class="xz-segmented"><label><input type="radio" name="fam-seg" checked><span>Day</span></label><label><input type="radio" name="fam-seg"><span>Week</span></label></div></div><a class="doc-family__name xz-link" href="#segmented">Segmented</a><span class="doc-family__where">Components</span></li>
+      <li><div class="doc-family__sample" inert><div class="xz-segmented xz-segmented--cells" style="width: 8.5rem"><label><input type="radio" name="fam-cells" checked><span>A4</span></label><label><input type="radio" name="fam-cells"><span>A5</span></label></div></div><a class="doc-family__name xz-link" href="tools.html#panel--cells">Option cells</a><span class="doc-family__where">Tools</span></li>
+      <li class="is-here"><div class="doc-family__sample" inert><div class="xz-btn-group"><button class="xz-btn xz-btn--sm" type="button" aria-pressed="true">Day</button><button class="xz-btn xz-btn--sm" type="button" aria-pressed="false">Week</button></div></div><a class="doc-family__name xz-link" href="components.html#buttons--button-group">Button group</a><span class="doc-family__where">Components › Buttons</span></li>
+      <li class="is-here"><div class="doc-family__sample" inert><button class="xz-chip" type="button" aria-pressed="true">Live</button></div><a class="doc-family__name xz-link" href="components.html#badges--chips">Filter chip</a><span class="doc-family__where">Components › Badges</span></li>
+      <li><div class="doc-family__sample" inert><i data-xz-icon="star"></i></div><a class="doc-family__name xz-link" href="forms.html#rating">Rating</a><span class="doc-family__where">Forms</span></li>
+    </ul>
+  </div>
+
+  <h3 id="choices--checkbox">Checkbox</h3>
+  <p>The indeterminate state can only be set from script: <code class="xz-code">input.indeterminate = true</code>. Use it for a "select all" box when some rows are selected.</p>
+  <div class="doc-example" data-layout="stack">
+    <label class="xz-check"><input type="checkbox" name="ch-a"><span>Email me the weekly progress report</span></label>
+    <label class="xz-check"><input type="checkbox" name="ch-b" checked><span>Send payment reminders on WhatsApp</span></label>
+    <label class="xz-check"><input type="checkbox" name="ch-c" id="ch-indeterminate"><span>Select all learners (some selected)</span></label>
+    <label class="xz-check">
+      <input type="checkbox" name="ch-d">
+      <span>Issue certificates automatically
+        <span class="xz-check__hint">Learners get a certificate as soon as they pass the final quiz.</span>
+      </span>
+    </label>
+    <label class="xz-check"><input type="checkbox" name="ch-e" disabled><span>Disabled</span></label>
+    <label class="xz-check"><input type="checkbox" name="ch-f" checked disabled><span>Disabled and checked</span></label>
+  </div>
+
+  <h3 id="choices--radio-group">Radio group</h3>
+  <p>Group related choices in a <code class="xz-code">fieldset</code> with a <code class="xz-code">legend</code>, so screen readers announce the question with each option.</p>
+  <div class="doc-example" data-layout="stack">
+    <fieldset class="xz-fieldset">
+      <legend>How do you want to pay?</legend>
+      <div class="xz-stack xz-gap-3">
+        <label class="xz-radio"><input type="radio" name="rd-pay" value="upi" checked><span>UPI</span></label>
+        <label class="xz-radio"><input type="radio" name="rd-pay" value="card"><span>Credit or debit card</span></label>
+        <label class="xz-radio">
+          <input type="radio" name="rd-pay" value="emi">
+          <span>No-cost EMI
+            <span class="xz-check__hint">3 or 6 months, on orders above ₹10,000.</span>
+          </span>
+        </label>
+        <label class="xz-radio"><input type="radio" name="rd-pay" value="cod" disabled><span>Cash (not available for online courses)</span></label>
+      </div>
+    </fieldset>
+  </div>
+
+  <h3 id="choices--toggle">Toggle</h3>
+  <div class="doc-example" data-layout="stack">
+    <label class="xz-toggle"><input type="checkbox" role="switch" name="tg-a"><span>Dark theme</span></label>
+    <label class="xz-toggle"><input type="checkbox" role="switch" name="tg-b" checked><span>Attendance reminders</span></label>
+    <label class="xz-toggle">
+      <input type="checkbox" role="switch" name="tg-c" checked>
+      <span>Show amounts in lakh and crore
+        <span class="xz-check__hint">₹12,50,000 is shown as ₹12.5 L.</span>
+      </span>
+    </label>
+    <label class="xz-toggle"><input type="checkbox" role="switch" name="tg-d" disabled><span>Disabled</span></label>
+  </div>
+
+  <h3 id="choices--cards">Choice cards</h3>
+  <p>When each option needs a line of detail, such as a plan or a batch, put the radio or checkbox in a card: add <code class="xz-code">xz-choice-card</code> to the <code class="xz-code">xz-radio</code> or <code class="xz-code">xz-check</code> label. The whole card is the click target, and <code class="xz-code">xz-choice-cards</code> lays them out in a grid.</p>
+  <div class="doc-example" data-layout="stack">
+    <fieldset class="xz-fieldset">
+      <legend>Choose a batch</legend>
+      <div class="xz-choice-cards">
+        <label class="xz-radio xz-choice-card"><input type="radio" name="cc-batch" value="weekday" checked><span class="xz-choice-card__body"><span class="xz-choice-card__title">Weekday evenings <span class="xz-badge xz-badge--success">8 seats</span></span><span class="xz-choice-card__text">Mon to Fri, 7 to 9 pm. Starts 2 Dec.</span></span></label>
+        <label class="xz-radio xz-choice-card"><input type="radio" name="cc-batch" value="weekend"><span class="xz-choice-card__body"><span class="xz-choice-card__title">Weekends</span><span class="xz-choice-card__text">Sat and Sun, 10 am to 1 pm. Starts 7 Dec.</span></span></label>
+        <label class="xz-radio xz-choice-card"><input type="radio" name="cc-batch" value="fast" disabled><span class="xz-choice-card__body"><span class="xz-choice-card__title">Fast track <span class="xz-badge">Full</span></span><span class="xz-choice-card__text">Daily for four weeks. Join the waiting list.</span></span></label>
+      </div>
+    </fieldset>
+    <fieldset class="xz-fieldset">
+      <legend>Add to the course</legend>
+      <div class="xz-choice-cards">
+        <label class="xz-check xz-choice-card"><input type="checkbox" name="cc-add" value="mentor" checked><span class="xz-choice-card__body"><span class="xz-choice-card__title">Mentor hours <span>₹1,999</span></span><span class="xz-choice-card__text">Four one-to-one calls with a working analyst.</span></span></label>
+        <label class="xz-check xz-choice-card"><input type="checkbox" name="cc-add" value="print"><span class="xz-choice-card__body"><span class="xz-choice-card__title">Printed certificate <span>₹499</span></span><span class="xz-choice-card__text">Posted to your address in 7 days.</span></span></label>
+      </div>
+    </fieldset>
+  </div>
+
+  <div class="doc-table-wrap"><table class="doc-table">
+    <thead><tr><th>Class</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td><code>xz-choice-card</code></td><td>With <code>xz-radio</code> or <code>xz-check</code> on the label: the option in a card. Inside: <code>__body</code> with <code>__title</code> and <code>__text</code>. <code>xz-choice-cards</code> is the grid.</td></tr>
+      <tr><td><code>xz-check</code></td><td>Label wrapping a checkbox and its text.</td></tr>
+      <tr><td><code>xz-radio</code></td><td>Label wrapping a radio and its text.</td></tr>
+      <tr><td><code>xz-toggle</code></td><td>Label wrapping a checkbox with <code>role="switch"</code>.</td></tr>
+      <tr><td><code>xz-check__hint</code></td><td>Second line under the label text. Works in all three.</td></tr>
+      <tr><td><code>xz-fieldset</code></td><td>Unstyled <code>fieldset</code> with a styled <code>legend</code>.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- ================= SEGMENTED CONTROL ================= -->
+<section class="doc-section" id="segmented">
+  <h2>Segmented control</h2>
+  <p>Two to five choices shown side by side, where one is always picked, such as a view or a time range. It is a group of radio buttons, so arrow keys move the choice and a form post sends the value. For switching panels of content, use tabs.</p>
+  <p class="doc-family-note"><i data-xz-icon="layers" data-size="sm"></i><span>Part of the <a class="xz-link" href="#choices--family">choices family</a>: every choice control side by side.</span></p>
+  <div class="doc-example" data-layout="stack">
+    <div class="xz-segmented" role="radiogroup" aria-label="Time range">
+      <label><input type="radio" name="seg-range" value="7d"><span>7 days</span></label>
+      <label><input type="radio" name="seg-range" value="30d" checked><span>30 days</span></label>
+      <label><input type="radio" name="seg-range" value="qtr"><span>Quarter</span></label>
+      <label><input type="radio" name="seg-range" value="fy"><span>FY 2026-27</span></label>
+    </div>
+    <div class="xz-segmented xz-segmented--lg" role="radiogroup" aria-label="Layout">
+      <label><input type="radio" name="seg-view" value="grid" checked><span><i data-xz-icon="layout-grid" data-size="sm"></i>Grid</span></label>
+      <label><input type="radio" name="seg-view" value="list"><span><i data-xz-icon="list" data-size="sm"></i>List</span></label>
+      <label><input type="radio" name="seg-view" value="table" disabled><span><i data-xz-icon="table-2" data-size="sm"></i>Table</span></label>
+    </div>
+    <div class="xz-segmented xz-segmented--block" role="radiogroup" aria-label="Attendance">
+      <label><input type="radio" name="seg-att" value="present" checked><span>Present</span></label>
+      <label><input type="radio" name="seg-att" value="late"><span>Late</span></label>
+      <label><input type="radio" name="seg-att" value="absent"><span>Absent</span></label>
+    </div>
+  </div>
+  <div class="doc-table-wrap"><table class="doc-table">
+    <thead><tr><th>Class</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td><code>xz-segmented</code></td><td>Wrapper with <code>role="radiogroup"</code> and an <code>aria-label</code>. Each choice is <code>&lt;label&gt;&lt;input type="radio"&gt;&lt;span&gt;Text&lt;/span&gt;&lt;/label&gt;</code>.</td></tr>
+      <tr><td><code>xz-segmented--lg</code> <code>--block</code></td><td>Taller. Full width with equal parts.</td></tr>
+    </tbody>
+  </table></div>
+</section>
 
 <!-- ================= FAMILY: DATES AND TIMES ================= -->
 <p class="doc-family-label" id="family-dates-and-times">Dates and times</p>
@@ -34,7 +564,7 @@
   <h2>Date picker</h2>
   <p class="doc-family-note"><i data-xz-icon="layers" data-size="sm"></i><span>Dates: a month view with events is the <a class="xz-link" href="components.html#calendar">calendar</a> in Components.</span></p>
   <p>People can type a date as DD/MM/YYYY or pick it from the calendar. The hidden field holds the value as YYYY-MM-DD, which is what your server should read. The calendar always shows six weeks, so it keeps its size from month to month.</p>
-  <p class="doc-family-note"><i data-xz-icon="layers" data-size="sm"></i><span>Part of the <a class="xz-link" href="components.html#inputs--family">inputs family</a>: every input side by side.</span></p>
+  <p class="doc-family-note"><i data-xz-icon="layers" data-size="sm"></i><span>Part of the <a class="xz-link" href="forms.html#inputs--family">inputs family</a>: every input side by side.</span></p>
   <div class="doc-example" data-layout="stack">
     <div class="xz-field" style="max-width: 20rem">
       <label class="xz-label" for="dp-start">Batch start date</label>
@@ -338,8 +868,55 @@
   </table></div>
 </section>
 
+<!-- ================= FAMILY: LISTS ================= -->
+<p class="doc-family-label" id="family-lists">Lists</p>
+<!-- ================= DUAL LIST ================= -->
+<section class="doc-section" id="dual-list" data-doc-file="tools">
+  <h2>Dual list</h2>
+  <p>Pick items into a second list and put them in order: the columns a table shows, the learners in a batch, the subjects on a report card. The markup is a set of checkboxes, so the form sends the choice even without the script. With it, click to select, Shift and Ctrl to select more, double-click or Enter to move, and Alt with Up or Down to reorder. Both lists keep one height and scroll inside it, so moving items never moves the page.</p>
+  <div class="doc-example" data-layout="block">
+    <fieldset class="xz-duallist" data-xz-duallist data-xz-labels="Hidden|Shown" data-xz-buttons="Show|Hide|Up|Down" style="max-width: 36rem">
+      <legend>Columns in the fee table</legend>
+      <label><input type="checkbox" name="columns" value="learner" checked> Learner <small>text</small></label>
+      <label><input type="checkbox" name="columns" value="batch" checked> Batch <small>text</small></label>
+      <label><input type="checkbox" name="columns" value="due" checked> Due date <small>date</small></label>
+      <label><input type="checkbox" name="columns" value="amount" checked> Amount <small>₹</small></label>
+      <label><input type="checkbox" name="columns" value="mobile"> Mobile <small>+91</small></label>
+      <label><input type="checkbox" name="columns" value="city"> City <small>text</small></label>
+      <label><input type="checkbox" name="columns" value="gst"> GST number <small>code</small></label>
+    </fieldset>
+  </div>
+  <div class="doc-table-wrap"><table class="doc-table">
+    <thead><tr><th>Class or attribute</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td><code>xz-duallist</code> + <code>data-xz-duallist</code></td><td>On a <code>fieldset</code> with a <code>legend</code> and one <code>label</code> per item, each holding a checkbox. Ticked boxes start in the second list. A <code>small</code> adds a note at the end of the item.</td></tr>
+      <tr><td><code>data-xz-labels="Hidden|Shown"</code></td><td>The two lists' names. "Available" and "Chosen" unless set.</td></tr>
+      <tr><td><code>data-xz-buttons="Show|Hide|Up|Down"</code></td><td>The four buttons' words. "Add", "Remove", "Up" and "Down" unless set.</td></tr>
+      <tr><td><code>data-xz-empty</code></td><td>What an empty list says. "Nothing here" unless set.</td></tr>
+      <tr><td>The form value</td><td>The ticked checkboxes, sent in the chosen order.</td></tr>
+      <tr><td><code>xz:change</code></td><td>Fires when the choice or order changes, with <code>event.detail.value</code>: the chosen values in order. Each checkbox also fires <code>change</code>.</td></tr>
+      <tr><td><code>element.xzDuallist</code></td><td><code>value()</code> and <code>set(['learner', 'amount'])</code>.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
 </main>
 </div>
 <footer data-doc-footer></footer>
+<script>
+  {
+  // The indeterminate checkbox state can only be set from script.
+  document.getElementById('ch-indeterminate').indeterminate = true;
+  // Search demo: a choice or a search shows in a toast.
+  document.getElementById('search-demo').addEventListener('xz:select', (e) => { e.preventDefault(); Xsenze.toast({ message: 'Opened ' + e.detail.item.label }); });
+  document.getElementById('search-demo').addEventListener('xz:search', (e) => { e.preventDefault(); Xsenze.toast({ message: 'Searched for ' + e.detail.query }); });
+  // The validation demo should not navigate when it passes.
+  document.getElementById('val-form').addEventListener('submit', (event) => {
+    event.preventDefault();
+    Xsenze.toast({ message: 'Account created', variant: 'success' });
+  });
+  
+  }
+</script>
 </body>
 </html>

@@ -25,6 +25,15 @@
     ['effects', 'Effects', 'effects.html'],
     ['patterns', 'Guidelines', 'patterns.html'],
   ];
+  // Parts that moved to another page keep their old address: #id (or #id--sub) on the old page opens the new one.
+  const moved = {"effects":{"prompt-link":"components","live-dot":"components","preloader":"components","odometer":"components","index-list":"components","index-menu":"components","voice-note":"components"},"tools":{"loaders":"components","readouts":"components","rail":"components","menu-bar":"components","before-after":"components","dual-list":"forms"},"components":{"inputs":"forms","select":"forms","search":"forms","validation":"forms","choices":"forms","segmented":"forms"},"foundations":{"effects":"foundations#effects--gradients"}};
+  const goMoved = () => {
+    const id = decodeURIComponent(location.hash.slice(1));
+    const to = id && !document.getElementById(id) && (moved[page] || {})[id.split('--')[0]];
+    if (to) location.replace(to.includes('#') ? to.replace('#', '.html#') : `${to}.html#${id}`);
+  };
+  goMoved();
+  addEventListener('hashchange', goMoved);
   const inDocs = docsPages.some(([key]) => key === page);
   const nav = [
     ['get-started', 'Get started', 'getting-started.html'],

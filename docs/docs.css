@@ -38,6 +38,11 @@ html { scroll-behavior: smooth; scroll-padding-top: calc(3.5rem + var(--xz-space
 .doc-hero h1 { margin: var(--xz-space-3) 0 var(--xz-space-4); }
 .doc-section { margin-bottom: var(--xz-space-20); }
 .doc-section > h2 { font-family: var(--xz-font-display); margin-bottom: var(--xz-space-3); font-size: var(--xz-font-size-3xl); font-weight: var(--xz-font-weight-bold); line-height: 1.2; }
+.doc-section[data-doc-file] > h2::after { display: inline-block; margin-inline-start: var(--xz-space-3); padding: 0.15em 0.6em; font-family: var(--xz-font-mono); font-size: var(--xz-font-size-xs); font-weight: var(--xz-font-weight-medium); letter-spacing: 0.04em; vertical-align: middle; color: var(--xz-text-muted); border: 1px solid var(--xz-border); border-radius: var(--xz-radius-full, 999px); }
+.doc-section[data-doc-file="tools"] > h2::after { content: "Tools file"; }
+.doc-section[data-doc-file="fx"] > h2::after { content: "Effects file"; }
+.doc-section[data-doc-file="charts"] > h2::after { content: "Charts file"; }
+.doc-section[data-doc-file="apps"] > h2::after { content: "Apps file"; }
 .doc-section > h2::before { content: "# "; font-family: var(--xz-font-mono); font-weight: var(--xz-font-weight-regular); color: var(--xz-accent-text); }
 .doc-section > h3 { font-family: var(--xz-font-display); margin: var(--xz-space-10) 0 var(--xz-space-3); font-size: var(--xz-font-size-lg); font-weight: var(--xz-font-weight-semibold); }
 .doc-section > p, .doc-section > ul, .doc-section > ol { max-width: 44rem; margin-bottom: var(--xz-space-4); color: var(--xz-text-muted); line-height: var(--xz-line-height-relaxed); }

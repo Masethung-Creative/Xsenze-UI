@@ -65,6 +65,21 @@
     <div class="doc-do"><strong>Do</strong><ul><li>Pair <code class="xz-code">on-accent</code> with <code class="xz-code">accent</code>, and <code class="xz-code">on-accent-2</code> (dark) with the orange <code class="xz-code">accent-2</code>.</li><li>Use <code class="xz-code">accent-text</code> for links and <code class="xz-code">accent-2-text</code> for orange text.</li><li>Pair colour with an icon or a word for status.</li></ul></div>
     <div class="doc-dont"><strong>Do not</strong><ul><li>Put white text on the brand orange. It fails AA.</li><li>Use the orange <code class="xz-code">accent-2</code> as a text colour on light surfaces.</li><li>Use colour alone to show an error.</li></ul></div>
   </div>
+  <h3 id="effects--gradients">Gradients</h3>
+  <p>The kit is flat, so a gradient stands out. Use at most one per screen, for a hero band or a featured card.</p>
+  <div class="doc-example" data-code="off">
+    <div class="xz-gradient-brand" style="flex: 1 1 12rem; padding: var(--xz-space-6); border-radius: var(--xz-radius-surface)"><strong>gradient-brand</strong><br><span class="xz-small">Brand highlight</span></div>
+    <div class="xz-gradient-ink" style="flex: 1 1 12rem; padding: var(--xz-space-6); border-radius: var(--xz-radius-surface)"><strong>gradient-ink</strong><br><span class="xz-small">Dark promo surface</span></div>
+    <div class="xz-scrim" style="flex: 1 1 12rem; padding: var(--xz-space-6); border-radius: var(--xz-radius-surface); overflow: hidden; background: var(--xz-viz-2); color: #fafafa"><strong>gradient-scrim</strong><br><span class="xz-small">Behind text on a photo</span></div>
+  </div>
+  <div class="doc-table-wrap"><table class="doc-table">
+    <thead><tr><th>Class</th><th>Token</th><th>Use</th></tr></thead>
+    <tbody>
+      <tr><td><code>xz-gradient-brand</code></td><td><code>--xz-gradient-brand</code></td><td>Orange band. Text on it is dark.</td></tr>
+      <tr><td><code>xz-gradient-ink</code></td><td><code>--xz-gradient-ink</code></td><td>Near-black band. Text on it is light.</td></tr>
+      <tr><td><code>xz-scrim</code></td><td><code>--xz-gradient-scrim</code></td><td>Darkens the lower part of a photo so light text on it stays readable.</td></tr>
+    </tbody>
+  </table></div>
 </section>
 
 <section class="doc-section" id="typography">
@@ -154,6 +169,9 @@
   <p>For a row of equal cards that wraps by itself, use <code class="xz-code">xz-grid xz-grid--auto</code> and set the smallest card width with <code class="xz-code">--xz-grid-min</code>.</p>
   <h3 id="spacing--stack-and-row">Stack and row</h3>
   <p><code class="xz-code">xz-stack</code> places items in a column and <code class="xz-code">xz-row</code> in a wrapping line. Set the gap with <code class="xz-code">xz-gap-1</code> to <code class="xz-code">xz-gap-8</code>.</p>
+  <h3 id="effects--aspect-ratios">Aspect ratios</h3>
+  <p>Give images and video a fixed shape so the page does not jump while they load.</p>
+  <div class="doc-example" data-code="off" id="aspect-demo"></div>
 </section>
 
 <section class="doc-section" id="shape">
@@ -187,6 +205,13 @@
   <div class="doc-table-wrap"><table class="doc-table" data-token-table="z"></table></div>
   <h3 id="shape--opacity">Opacity</h3>
   <div class="doc-example" data-code="off" id="opacity-demo"></div>
+  <h3 id="effects--blur">Blur</h3>
+  <p><code class="xz-code">xz-glass</code> gives a bar that floats over content a frosted background. Where the browser cannot blur, it falls back to a solid surface. Tokens: <code class="xz-code">--xz-blur-sm</code> 4px, <code class="xz-code">-md</code> 8px, <code class="xz-code">-lg</code> 16px, <code class="xz-code">-xl</code> 24px.</p>
+  <div class="doc-example" data-code="off">
+    <div style="position: relative; flex: 1 1 100%; height: 7rem; border-radius: var(--xz-radius-surface); overflow: hidden; background: repeating-linear-gradient(45deg, var(--xz-viz-1) 0 1.5rem, var(--xz-viz-2) 1.5rem 3rem, var(--xz-viz-3) 3rem 4.5rem)">
+      <div class="xz-glass" style="position: absolute; inset: var(--xz-space-4); display: flex; align-items: center; justify-content: center; border: 1px solid var(--xz-border); border-radius: var(--xz-radius-control)"><strong>xz-glass</strong></div>
+    </div>
+  </div>
 </section>
 
 <section class="doc-section" id="motion">
@@ -222,35 +247,6 @@
     <div class="doc-do"><strong>Do</strong><ul><li>Label each series in the chart or its legend, so colour is never the only clue.</li><li>Use one colour in lighter and darker steps when the data is a single scale, such as low to high.</li><li>Keep green and red for good and bad only when that is what the data means.</li></ul></div>
     <div class="doc-dont"><strong>Do not</strong><ul><li>Use more than eight series in one chart. Group the small ones as "Other".</li><li>Use the status colours as series colours next to real statuses.</li></ul></div>
   </div>
-</section>
-
-<section class="doc-section" id="effects">
-  <h2>Gradients, blur and aspect ratios</h2>
-  <h3 id="effects--gradients">Gradients</h3>
-  <p>The kit is flat, so a gradient stands out. Use at most one per screen, for a hero band or a featured card.</p>
-  <div class="doc-example" data-code="off">
-    <div class="xz-gradient-brand" style="flex: 1 1 12rem; padding: var(--xz-space-6); border-radius: var(--xz-radius-surface)"><strong>gradient-brand</strong><br><span class="xz-small">Brand highlight</span></div>
-    <div class="xz-gradient-ink" style="flex: 1 1 12rem; padding: var(--xz-space-6); border-radius: var(--xz-radius-surface)"><strong>gradient-ink</strong><br><span class="xz-small">Dark promo surface</span></div>
-    <div class="xz-scrim" style="flex: 1 1 12rem; padding: var(--xz-space-6); border-radius: var(--xz-radius-surface); overflow: hidden; background: var(--xz-viz-2); color: #fafafa"><strong>gradient-scrim</strong><br><span class="xz-small">Behind text on a photo</span></div>
-  </div>
-  <div class="doc-table-wrap"><table class="doc-table">
-    <thead><tr><th>Class</th><th>Token</th><th>Use</th></tr></thead>
-    <tbody>
-      <tr><td><code>xz-gradient-brand</code></td><td><code>--xz-gradient-brand</code></td><td>Orange band. Text on it is dark.</td></tr>
-      <tr><td><code>xz-gradient-ink</code></td><td><code>--xz-gradient-ink</code></td><td>Near-black band. Text on it is light.</td></tr>
-      <tr><td><code>xz-scrim</code></td><td><code>--xz-gradient-scrim</code></td><td>Darkens the lower part of a photo so light text on it stays readable.</td></tr>
-    </tbody>
-  </table></div>
-  <h3 id="effects--blur">Blur</h3>
-  <p><code class="xz-code">xz-glass</code> gives a bar that floats over content a frosted background. Where the browser cannot blur, it falls back to a solid surface. Tokens: <code class="xz-code">--xz-blur-sm</code> 4px, <code class="xz-code">-md</code> 8px, <code class="xz-code">-lg</code> 16px, <code class="xz-code">-xl</code> 24px.</p>
-  <div class="doc-example" data-code="off">
-    <div style="position: relative; flex: 1 1 100%; height: 7rem; border-radius: var(--xz-radius-surface); overflow: hidden; background: repeating-linear-gradient(45deg, var(--xz-viz-1) 0 1.5rem, var(--xz-viz-2) 1.5rem 3rem, var(--xz-viz-3) 3rem 4.5rem)">
-      <div class="xz-glass" style="position: absolute; inset: var(--xz-space-4); display: flex; align-items: center; justify-content: center; border: 1px solid var(--xz-border); border-radius: var(--xz-radius-control)"><strong>xz-glass</strong></div>
-    </div>
-  </div>
-  <h3 id="effects--aspect-ratios">Aspect ratios</h3>
-  <p>Give images and video a fixed shape so the page does not jump while they load.</p>
-  <div class="doc-example" data-code="off" id="aspect-demo"></div>
 </section>
 
 <section class="doc-section" id="imagery">

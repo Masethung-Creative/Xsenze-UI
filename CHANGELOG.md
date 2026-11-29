@@ -4,6 +4,8 @@ This project follows semantic versioning.
 
 ## Unreleased
 
+- Docs: one home per part, by what it is. Components gathers every loader (with the pixel loaders and pixel preloader), every number (readouts, timer and odometer), every navigation and menu (rail sidebar, index menu, menu bar), lists (list rows, index list), media (voice note, before and after), the prompt link and the live dot. Forms becomes every form field: inputs, select, search, validation, choices and segmented control join dates, numbers, text, files and the dual list. A badge beside a name says when a part needs the tools, effects, charts or apps file. Foundations moves gradients to Colour, blur to Shape and depth and aspect ratios to Spacing and layout. Old addresses still work: they open the part on its new page
+
 - Docs: related parts grouped together. Effects: Pictures, Pointer photo (bead trail, voxel relief, voxel portrait, ink brush), Lists, links and menus, Text and numbers, Notes and marks (with the voice note) and Page parts (paper colours, preloader, small print, closing section), with the inventory in the same groups and a new title. Components: Messages and Loading are separate families, and tabs, accordion and scroll area form Panels. Blocks: Start here, Pieces of a section, Whole sections and Reference. Tools: Whole pages. Every section keeps its address, and related parts on different pages now link to each other: players, lists, showcases, footers, text in motion, fields, dates and colour
 
 ## 0.12.0 (29 Nov 2026)

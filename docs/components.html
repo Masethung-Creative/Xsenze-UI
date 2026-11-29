@@ -12,6 +12,7 @@
 <script src="docs.js" defer></script>
 <script src="../dist/xsenze.js" defer></script>
 <script src="../dist/xsenze-tools.js" defer></script>
+<script src="../dist/xsenze-fx.js" defer></script>
 <script src="../dist/xsenze-charts.js" defer></script>
 <script src="../dist/xsenze-apps.js" defer></script>
 </head>
@@ -25,7 +26,7 @@
 <header class="doc-hero">
   <p class="xz-overline">Components</p>
   <h1 class="xz-h1">Every part, every state</h1>
-  <p class="xz-lead">Copy the markup, keep the classes. Each example below is live, and its code panel shows exactly what to paste into an HTML or PHP page.</p>
+  <p class="xz-lead">Copy the markup, keep the classes. Each example below is live, and its code panel shows exactly what to paste into an HTML or PHP page. Parts grouped by kind; a badge beside a name says when it needs one of the optional files as well.</p>
 </header>
 
 <!-- ================= FAMILY: ACTIONS ================= -->
@@ -180,534 +181,24 @@
   </table></div>
 </section>
 
-<!-- ================= FAMILY: INPUTS ================= -->
-<p class="doc-family-label" id="family-inputs">Inputs</p>
-<!-- ================= INPUTS ================= -->
-<section class="doc-section" id="inputs">
-  <h2>Inputs</h2>
-  <p class="doc-family-note"><i data-xz-icon="layers" data-size="sm"></i><span>Inputs: dates, times, numbers, ratings, codes, tags, rich text and file upload are on the <a class="xz-link" href="forms.html">Forms</a> page.</span></p>
-  <p>Use an input for short free text and a textarea for longer answers. Every input has a visible label above it. Placeholder text is a hint, never the label.</p>
-  <h3 id="inputs--family">Every input in the kit</h3>
-  <ul class="doc-family doc-family--links" aria-label="Inputs">
-    <li class="is-here"><i class="doc-family__icon" data-xz-icon="type" data-size="sm"></i><a class="doc-family__name xz-link" href="#inputs--text">Text and password</a><span class="doc-family__where">Components</span></li>
-    <li class="is-here"><i class="doc-family__icon" data-xz-icon="list" data-size="sm"></i><a class="doc-family__name xz-link" href="#inputs--textarea">Textarea</a><span class="doc-family__where">Components</span></li>
-    <li class="is-here"><i class="doc-family__icon" data-xz-icon="indian-rupee" data-size="sm"></i><a class="doc-family__name xz-link" href="#inputs--box">Words and a bar in the box</a><span class="doc-family__where">Components</span></li>
-    <li class="is-here"><i class="doc-family__icon" data-xz-icon="panel-left" data-size="sm"></i><a class="doc-family__name xz-link" href="#inputs--row">Side-by-side field</a><span class="doc-family__where">Components</span></li>
-    <li class="is-here"><i class="doc-family__icon" data-xz-icon="chevrons-up-down" data-size="sm"></i><a class="doc-family__name xz-link" href="#select">Select and combobox</a><span class="doc-family__where">Components</span></li>
-    <li class="is-here"><i class="doc-family__icon" data-xz-icon="search" data-size="sm"></i><a class="doc-family__name xz-link" href="#search">Search with suggestions</a><span class="doc-family__where">Components</span></li>
-    <li><i class="doc-family__icon" data-xz-icon="calendar" data-size="sm"></i><a class="doc-family__name xz-link" href="forms.html#date">Date, range and calendar</a><span class="doc-family__where">Forms</span></li>
-    <li><i class="doc-family__icon" data-xz-icon="clock" data-size="sm"></i><a class="doc-family__name xz-link" href="forms.html#time">Time</a><span class="doc-family__where">Forms</span></li>
-    <li><i class="doc-family__icon" data-xz-icon="key-round" data-size="sm"></i><a class="doc-family__name xz-link" href="forms.html#otp">One-time code</a><span class="doc-family__where">Forms</span></li>
-    <li><i class="doc-family__icon" data-xz-icon="tag" data-size="sm"></i><a class="doc-family__name xz-link" href="forms.html#tags">Tags</a><span class="doc-family__where">Forms</span></li>
-    <li><i class="doc-family__icon" data-xz-icon="bold" data-size="sm"></i><a class="doc-family__name xz-link" href="forms.html#editor">Rich text</a><span class="doc-family__where">Forms</span></li>
-    <li><i class="doc-family__icon" data-xz-icon="plus" data-size="sm"></i><a class="doc-family__name xz-link" href="forms.html#stepper">Number stepper</a><span class="doc-family__where">Forms</span></li>
-    <li><i class="doc-family__icon" data-xz-icon="sliders-horizontal" data-size="sm"></i><a class="doc-family__name xz-link" href="forms.html#slider">Slider</a><span class="doc-family__where">Forms</span></li>
-    <li><i class="doc-family__icon" data-xz-icon="cloud-upload" data-size="sm"></i><a class="doc-family__name xz-link" href="forms.html#upload">File upload</a><span class="doc-family__where">Forms</span></li>
-    <li><i class="doc-family__icon" data-xz-icon="palette" data-size="sm"></i><a class="doc-family__name xz-link" href="tools.html#colour--field">Colour field</a><span class="doc-family__where">Tools</span></li>
-    <li><i class="doc-family__icon" data-xz-icon="sigma" data-size="sm"></i><a class="doc-family__name xz-link" href="tools.html#maths--field">Maths answer</a><span class="doc-family__where">Tools</span></li>
-    <li><i class="doc-family__icon" data-xz-icon="clipboard-paste" data-size="sm"></i><a class="doc-family__name xz-link" href="tools.html#text-tools--box">Text box</a><span class="doc-family__where">Tools</span></li>
-  </ul>
-
-  <h3 id="inputs--text">Text</h3>
-  <div class="doc-example" data-layout="stack">
-    <div class="xz-field">
-      <label class="xz-label" for="in-name">Full name</label>
-      <input class="xz-input" id="in-name" type="text" placeholder="As on your Aadhaar card" autocomplete="name" aria-describedby="in-name-help">
-      <p class="xz-help" id="in-name-help">This name is printed on your certificate.</p>
-    </div>
+<!-- ================= PROMPT LINK ================= -->
+<section class="doc-section" id="prompt-link" data-doc-file="fx">
+  <h2>Prompt link</h2>
+  <p class="doc-family-note"><i data-xz-icon="layers" data-size="sm"></i><span>A style of the <a class="xz-link" href="components.html#links">link</a>: the other link styles are there.</span></p>
+  <p>A link with a "&gt;" before it, like a line in a terminal. The mark steps forward when the pointer is on the link or it has focus. In right-to-left pages it turns into "&lt;" and steps the other way.</p>
+  <div class="doc-example">
+    <a class="xz-link--prompt" href="#prompt-link">Learn more</a>
+    <a class="xz-link--prompt" href="#prompt-link">Read the case study</a>
   </div>
-
-  <h3 id="inputs--password">Password</h3>
-  <div class="doc-example" data-layout="stack">
-    <div class="xz-field">
-      <label class="xz-label" for="in-password">Password</label>
-      <div class="xz-input-group xz-input-group--action">
-        <input class="xz-input" id="in-password" type="password" autocomplete="current-password">
-        <button class="xz-input-group__action" type="button" data-xz-password-toggle aria-label="Show password" aria-pressed="false"><i data-xz-icon="eye" data-size="sm"></i></button>
-      </div>
-    </div>
-  </div>
-
-  <h3 id="inputs--number-with-an-addon">Number with an addon</h3>
-  <div class="doc-example" data-layout="stack">
-    <div class="xz-field">
-      <label class="xz-label" for="in-fee">Course fee</label>
-      <div class="xz-input-group">
-        <span class="xz-input-group__addon">₹</span>
-        <input class="xz-input" id="in-fee" type="number" inputmode="decimal" min="0" step="1" value="24999">
-        <span class="xz-input-group__addon">per learner</span>
-      </div>
-    </div>
-  </div>
-
-  <h3 id="inputs--search">Search</h3>
-  <div class="doc-example" data-layout="stack">
-    <div class="xz-field">
-      <label class="xz-label" for="in-search">Search courses</label>
-      <div class="xz-input-group">
-        <i data-xz-icon="search" data-size="sm" class="xz-input-group__icon"></i>
-        <input class="xz-input" id="in-search" type="search" placeholder="Course name or code">
-        <kbd class="xz-kbd xz-input-group__kbd">Ctrl K</kbd>
-      </div>
-    </div>
-  </div>
-
-  <h3 id="inputs--textarea">Textarea</h3>
-  <div class="doc-example" data-layout="stack">
-    <div class="xz-field">
-      <label class="xz-label" for="in-notes">Notes for the trainer <span class="xz-label__optional">(optional)</span></label>
-      <textarea class="xz-textarea" id="in-notes" rows="4" placeholder="Anything the trainer should know before the first session"></textarea>
-    </div>
-  </div>
-
-  <h3 id="inputs--box">Words, buttons and a bar inside the box</h3>
-  <p>With <code class="xz-code">xz-input-group--box</code> the group draws the border, so words such as ₹ or https://, an icon, a button or a bar of tools sit inside the box with the field. The whole box shows focus and errors. Add <code class="xz-code">--area</code> for a text area with a bar under it.</p>
-  <div class="doc-example" data-layout="stack">
-    <div class="xz-field">
-      <label class="xz-label" for="in-box-fee">Monthly fee</label>
-      <div class="xz-input-group xz-input-group--box">
-        <span class="xz-input-group__text">₹</span>
-        <input class="xz-input" id="in-box-fee" type="number" inputmode="decimal" min="0" value="2499">
-        <span class="xz-input-group__text">per month</span>
-      </div>
-    </div>
-    <div class="xz-field">
-      <label class="xz-label" for="in-box-link">Class link</label>
-      <div class="xz-input-group xz-input-group--box">
-        <span class="xz-input-group__text">https://</span>
-        <input class="xz-input" id="in-box-link" type="text" value="meet.xsenze.in/b14" readonly>
-        <button class="xz-btn xz-btn--sm" type="button" data-xz-copy="https://meet.xsenze.in/b14">Copy</button>
-      </div>
-    </div>
-    <div class="xz-field">
-      <label class="xz-label" for="in-box-reply">Reply to the batch</label>
-      <div class="xz-input-group xz-input-group--box xz-input-group--area">
-        <textarea class="xz-textarea" id="in-box-reply" rows="3" placeholder="Write to all 32 learners" aria-describedby="in-box-count"></textarea>
-        <div class="xz-input-group__bar">
-          <button class="xz-btn xz-btn--ghost xz-btn--icon xz-btn--sm" type="button" aria-label="Attach a file" data-xz-tooltip="Attach a file"><i data-xz-icon="paperclip" data-size="sm"></i></button>
-          <span class="xz-caption" id="in-box-count">Up to 500 characters</span>
-          <button class="xz-btn xz-btn--primary xz-btn--sm" type="button"><i data-xz-icon="send" data-size="sm"></i>Post</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <h3 id="inputs--row">Side-by-side fields</h3>
-  <p>On settings pages the label and its help can sit beside the control: add <code class="xz-code">xz-field--row</code> and put the words in <code class="xz-code">xz-field__text</code>. Below 640px the field stacks again. A switch or a checkbox sits at the end of the row.</p>
-  <div class="doc-example" data-layout="stack" data-widths="on">
-    <form class="xz-form" style="max-width: 42rem">
-      <div class="xz-field xz-field--row">
-        <div class="xz-field__text"><label class="xz-label" for="in-row-name">Institute name</label><p class="xz-help" id="in-row-name-help">Printed on certificates and receipts.</p></div>
-        <input class="xz-input" id="in-row-name" type="text" value="Saffron Learning Institute" aria-describedby="in-row-name-help">
-      </div>
-      <div class="xz-field xz-field--row">
-        <div class="xz-field__text"><label class="xz-label" for="in-row-lang">Language of emails</label></div>
-        <select class="xz-select" id="in-row-lang"><option>English</option><option lang="hi">हिन्दी</option><option lang="ta">தமிழ்</option></select>
-      </div>
-      <div class="xz-field xz-field--row">
-        <div class="xz-field__text"><span class="xz-label" id="in-row-sms">SMS reminders</span><p class="xz-help" id="in-row-sms-help">A text the evening before each class.</p></div>
-        <label class="xz-toggle"><input type="checkbox" role="switch" checked aria-labelledby="in-row-sms" aria-describedby="in-row-sms-help"></label>
-      </div>
-    </form>
-  </div>
-
-  <h3 id="inputs--sizes">Sizes</h3>
-  <div class="doc-example" data-layout="stack">
-    <div class="xz-field">
-      <label class="xz-label" for="in-size-sm">Small</label>
-      <input class="xz-input xz-input--sm" id="in-size-sm" type="text" placeholder="32px">
-    </div>
-    <div class="xz-field">
-      <label class="xz-label" for="in-size-md">Medium</label>
-      <input class="xz-input" id="in-size-md" type="text" placeholder="40px">
-    </div>
-    <div class="xz-field">
-      <label class="xz-label" for="in-size-lg">Large</label>
-      <input class="xz-input xz-input--lg" id="in-size-lg" type="text" placeholder="48px">
-    </div>
-  </div>
-
-  <h3 id="inputs--labels-and-helper-text">Labels and helper text</h3>
-  <p>Mark the less common case. If most fields are required, mark only the optional ones.</p>
-  <div class="doc-example" data-layout="stack">
-    <div class="xz-field">
-      <label class="xz-label" for="in-mobile">Mobile number <span class="xz-label__required" aria-hidden="true">*</span></label>
-      <div class="xz-input-group">
-        <span class="xz-input-group__addon">+91</span>
-        <input class="xz-input" id="in-mobile" type="tel" inputmode="numeric" autocomplete="tel-national" required aria-describedby="in-mobile-help">
-      </div>
-      <p class="xz-help" id="in-mobile-help">We send the OTP to this number.</p>
-    </div>
-    <div class="xz-field">
-      <label class="xz-label" for="in-gstin">GSTIN <span class="xz-label__optional">(optional)</span></label>
-      <input class="xz-input" id="in-gstin" type="text" placeholder="22AAAAA0000A1Z5">
-    </div>
-  </div>
-
-  <h3 id="inputs--states">States</h3>
-  <p>An error message says what went wrong and how to fix it. Link it to the input with <code class="xz-code">aria-describedby</code> and set <code class="xz-code">aria-invalid="true"</code>.</p>
-  <div class="doc-example" data-layout="stack">
-    <div class="xz-field">
-      <label class="xz-label" for="in-st-hover">Hover</label>
-      <input class="xz-input is-hover" id="in-st-hover" type="text" value="Priya Nair">
-    </div>
-    <div class="xz-field">
-      <label class="xz-label" for="in-st-focus">Focus</label>
-      <input class="xz-input is-focus" id="in-st-focus" type="text" value="Priya Nair">
-    </div>
-    <div class="xz-field">
-      <label class="xz-label" for="in-st-invalid">Invalid</label>
-      <input class="xz-input" id="in-st-invalid" type="email" value="priya.nair@" aria-invalid="true" aria-describedby="in-st-invalid-error">
-      <p class="xz-error" id="in-st-invalid-error"><i data-xz-icon="circle-alert" data-size="sm"></i>Enter an email address like name@example.com</p>
-    </div>
-    <div class="xz-field">
-      <label class="xz-label" for="in-st-valid">Valid</label>
-      <input class="xz-input is-valid" id="in-st-valid" type="text" value="XSENZE25" aria-describedby="in-st-valid-msg">
-      <p class="xz-success-text" id="in-st-valid-msg">Coupon applied. You save ₹2,500.</p>
-    </div>
-    <div class="xz-field">
-      <label class="xz-label" for="in-st-disabled">Disabled</label>
-      <input class="xz-input" id="in-st-disabled" type="text" value="Not available on this plan" disabled>
-    </div>
-    <div class="xz-field">
-      <label class="xz-label" for="in-st-readonly">Read only</label>
-      <input class="xz-input" id="in-st-readonly" type="text" value="INV-2026-00482" readonly>
-    </div>
-  </div>
-
-  <div class="doc-table-wrap"><table class="doc-table">
-    <thead><tr><th>Class or attribute</th><th>What it does</th></tr></thead>
-    <tbody>
-      <tr><td><code>xz-field</code></td><td>Stacks label, control, helper text and error.</td></tr>
-      <tr><td><code>xz-label</code> <code>xz-help</code> <code>xz-error</code></td><td>Label, helper text, error message.</td></tr>
-      <tr><td><code>xz-input</code> <code>xz-textarea</code></td><td>The control. Sizes: <code>xz-input--sm</code>, <code>xz-input--lg</code>.</td></tr>
-      <tr><td><code>xz-input-group</code></td><td>Wraps an input with <code>__icon</code>, <code>__addon</code>, <code>__action</code> or <code>__kbd</code>. Add <code>--action</code> when there is a trailing button.</td></tr>
-      <tr><td><code>xz-input-group--box</code></td><td>The group draws the border. Inside: <code>__text</code> (words such as ₹), an icon, a button. <code>--area</code> with a text area and <code>__bar</code> under it.</td></tr>
-      <tr><td><code>xz-field--row</code> + <code>xz-field__text</code></td><td>Label and help beside the control from 640px up.</td></tr>
-      <tr><td><code>data-xz-password-toggle</code></td><td>On the trailing button. Shows or hides the password and updates its label.</td></tr>
-      <tr><td><code>aria-invalid="true"</code></td><td>Error outline. <code>is-valid</code> gives the success outline.</td></tr>
-    </tbody>
-  </table></div>
-</section>
-
-<!-- ================= SELECT AND COMBOBOX ================= -->
-<section class="doc-section" id="select">
-  <h2>Select and combobox</h2>
-  <p>Use a native select for up to about ten options. Past that, use the searchable combobox so people can type to filter. For two or three options, radios are quicker.</p>
-  <p class="doc-family-note"><i data-xz-icon="layers" data-size="sm"></i><span>Part of the <a class="xz-link" href="#inputs--family">inputs family</a>: every input side by side.</span></p>
-
-  <h3 id="select--native-select">Native select</h3>
-  <div class="doc-example" data-layout="stack">
-    <div class="xz-field">
-      <label class="xz-label" for="sel-role">Role</label>
-      <select class="xz-select" id="sel-role">
-        <option value="">Select a role</option>
-        <option value="admin">Admin</option>
-        <option value="trainer">Trainer</option>
-        <option value="learner">Learner</option>
-      </select>
-    </div>
-  </div>
-
-  <h3 id="select--sizes-and-states">Sizes and states</h3>
-  <div class="doc-example" data-layout="stack">
-    <div class="xz-field">
-      <label class="xz-label" for="sel-sm">Small</label>
-      <select class="xz-select xz-select--sm" id="sel-sm"><option>10 per page</option><option>25 per page</option><option>50 per page</option></select>
-    </div>
-    <div class="xz-field">
-      <label class="xz-label" for="sel-lg">Large</label>
-      <select class="xz-select xz-select--lg" id="sel-lg"><option>English</option><option>हिन्दी</option><option>தமிழ்</option><option>ಕನ್ನಡ</option></select>
-    </div>
-    <div class="xz-field">
-      <label class="xz-label" for="sel-invalid">Invalid</label>
-      <select class="xz-select" id="sel-invalid" aria-invalid="true" aria-describedby="sel-invalid-error">
-        <option value="">Select a batch</option>
-        <option>Morning, 7:00 am</option>
-        <option>Evening, 6:30 pm</option>
-      </select>
-      <p class="xz-error" id="sel-invalid-error">Select a batch</p>
-    </div>
-    <div class="xz-field">
-      <label class="xz-label" for="sel-disabled">Disabled</label>
-      <select class="xz-select" id="sel-disabled" disabled><option>FY 2026-27</option></select>
-    </div>
-  </div>
-
-  <h3 id="select--searchable-combobox">Searchable combobox</h3>
-  <p>Wrap a normal select in <code class="xz-code">data-xz-combobox</code>. Without script it stays a working select; with it, people can type to filter, move with the arrow keys and choose with Enter. The select keeps the value, so forms submit as usual.</p>
-  <div class="doc-example" data-layout="stack">
-    <div class="xz-field">
-      <label class="xz-label" for="sel-state">State</label>
-      <div data-xz-combobox data-empty="No state matches. Check the spelling.">
-        <select class="xz-select" id="sel-state" name="state">
-          <option value="">Search states</option>
-          <option value="AP">Andhra Pradesh</option>
-          <option value="AS">Assam</option>
-          <option value="BR">Bihar</option>
-          <option value="DL">Delhi</option>
-          <option value="GA">Goa</option>
-          <option value="GJ">Gujarat</option>
-          <option value="HR">Haryana</option>
-          <option value="KA">Karnataka</option>
-          <option value="KL">Kerala</option>
-          <option value="MP">Madhya Pradesh</option>
-          <option value="MH">Maharashtra</option>
-          <option value="MN">Manipur</option>
-          <option value="OD">Odisha</option>
-          <option value="PB">Punjab</option>
-          <option value="RJ">Rajasthan</option>
-          <option value="TN" selected>Tamil Nadu</option>
-          <option value="TS">Telangana</option>
-          <option value="UP">Uttar Pradesh</option>
-          <option value="UK">Uttarakhand</option>
-          <option value="WB">West Bengal</option>
-        </select>
-      </div>
-      <p class="xz-help">Used to work out GST on your invoice.</p>
-    </div>
-  </div>
-
-  <div class="doc-table-wrap"><table class="doc-table">
-    <thead><tr><th>Class or attribute</th><th>What it does</th></tr></thead>
-    <tbody>
-      <tr><td><code>xz-select</code></td><td>Styled native select. Sizes: <code>xz-select--sm</code>, <code>xz-select--lg</code>.</td></tr>
-      <tr><td><code>data-xz-combobox</code></td><td>On a wrapper around the select. Turns it into a searchable list.</td></tr>
-      <tr><td><code>option value=""</code></td><td>Its text becomes the combobox placeholder.</td></tr>
-      <tr><td><code>data-empty</code></td><td>Message shown when nothing matches.</td></tr>
-      <tr><td><code>change</code> event</td><td>Fires on the select when the choice changes.</td></tr>
-    </tbody>
-  </table></div>
-</section>
-
-<!-- ================= SEARCH WITH SUGGESTIONS ================= -->
-<section class="doc-section" id="search">
-  <h2>Search with suggestions</h2>
-  <p>A search field that suggests matches as people type, grouped by kind, and remembers the last five searches on this device. Pressing Enter without picking a suggestion runs a normal search, so the field still works as a plain form.</p>
-  <p class="doc-family-note"><i data-xz-icon="layers" data-size="sm"></i><span>Part of the <a class="xz-link" href="#inputs--family">inputs family</a>: every input side by side.</span></p>
-  <div class="doc-example" data-layout="stack">
-    <form class="xz-search" role="search" action="#search" data-xz-search data-xz-recent="docs-demo" data-xz-shortcut="/" id="search-demo">
-      <div class="xz-input-group">
-        <i data-xz-icon="search" data-size="sm" class="xz-input-group__icon"></i>
-        <input class="xz-input" type="search" name="q" placeholder="Search courses, learners and invoices" aria-label="Search">
-        <kbd class="xz-input-group__kbd">/</kbd>
-      </div>
-      <ul class="xz-search__source" hidden>
-        <li data-group="Courses" data-href="#search" data-meta="12 batches">Data Analytics</li>
-        <li data-group="Courses" data-href="#search" data-meta="8 batches">Data Science with Python</li>
-        <li data-group="Courses" data-href="#search" data-meta="5 batches">UX Design Foundations</li>
-        <li data-group="Courses" data-href="#search" data-meta="9 batches">Full Stack Web Development</li>
-        <li data-group="Learners" data-href="#search" data-meta="B-14">Ananya Iyer</li>
-        <li data-group="Learners" data-href="#search" data-meta="B-12">Rohan Deshmukh</li>
-        <li data-group="Learners" data-href="#search" data-meta="B-14" data-keywords="data">Meenakshi Sundaram</li>
-        <li data-group="Invoices" data-href="#search" data-meta="₹24,999">INV-2026-0412</li>
-        <li data-group="Invoices" data-href="#search" data-meta="₹18,500" data-keywords="design">INV-2026-0413</li>
-      </ul>
-    </form>
-  </div>
-  <p>For results from your server, add <code class="xz-code">data-xz-search-url="/api/search?q={q}"</code>. The kit waits until typing pauses, cancels older requests, and expects JSON like <code class="xz-code">[{ "label": "Data Analytics", "group": "Courses", "href": "/courses/12", "meta": "12 batches" }]</code>.</p>
-  <div class="doc-table-wrap"><table class="doc-table">
-    <thead><tr><th>Attribute</th><th>What it does</th></tr></thead>
-    <tbody>
-      <tr><td><code>data-xz-search</code></td><td>On the form (or any wrapper) around a search field.</td></tr>
-      <tr><td><code>.xz-search__source &gt; li</code></td><td>Suggestions written in the page. <code>data-group</code>, <code>data-href</code>, <code>data-meta</code> and <code>data-keywords</code> are all optional.</td></tr>
-      <tr><td><code>data-xz-search-url</code></td><td>Also fetch suggestions from this address. <code>{q}</code> is replaced with the typed text.</td></tr>
-      <tr><td><code>data-xz-recent="name"</code></td><td>Remember recent searches on this device under this name. Shown when the field is empty.</td></tr>
-      <tr><td><code>data-xz-shortcut="/"</code></td><td>Pressing this key anywhere on the page moves focus to the field.</td></tr>
-      <tr><td><code>data-xz-max</code></td><td>Most suggestions to show. Default 8.</td></tr>
-      <tr><td><code>xz:select</code> <code>xz:search</code></td><td>Fire when a suggestion is picked or a search runs. Call <code>event.preventDefault()</code> to handle it yourself.</td></tr>
-    </tbody>
-  </table></div>
-</section>
-
-<!-- ================= FORM VALIDATION ================= -->
-<section class="doc-section" id="validation">
-  <h2>Form validation</h2>
-  <p>Add <code class="xz-code">data-xz-validate</code> to a form to check it on submit with the browser's own rules (<code class="xz-code">required</code>, <code class="xz-code">type</code>, <code class="xz-code">minlength</code>, <code class="xz-code">pattern</code>). Errors appear under each field in plain language, focus moves to the first one, and each field re-checks as the person fixes it.</p>
-
-  <div class="doc-example" data-layout="stack">
-    <form class="xz-form" data-xz-validate id="val-form" action="#validation">
-      <div class="xz-field">
-        <label class="xz-label" for="val-email">Email address</label>
-        <input class="xz-input" id="val-email" name="email" type="email" autocomplete="email" required>
-      </div>
-      <div class="xz-field">
-        <label class="xz-label" for="val-password">Password</label>
-        <input class="xz-input" id="val-password" name="password" type="password" autocomplete="new-password" required minlength="8" aria-describedby="val-password-help">
-        <p class="xz-help" id="val-password-help">At least 8 characters.</p>
-      </div>
-      <div class="xz-field">
-        <label class="xz-check">
-          <input type="checkbox" name="terms" required data-xz-msg-valuemissing="Accept the terms to create your account">
-          <span>I accept the terms of use</span>
-        </label>
-      </div>
-      <div class="xz-row">
-        <button class="xz-btn xz-btn--primary" type="submit">Create account</button>
-        <button class="xz-btn xz-btn--ghost" type="reset">Clear form</button>
-      </div>
-    </form>
-  </div>
-
-  <h3 id="validation--custom-messages">Custom messages</h3>
-  <p>The default messages cover the common cases. Override one rule, or all of them, per field.</p>
-  <div class="doc-table-wrap"><table class="doc-table">
-    <thead><tr><th>Attribute</th><th>Used when</th><th>Default message</th></tr></thead>
-    <tbody>
-      <tr><td><code>data-xz-msg-valuemissing</code></td><td>A required field is empty</td><td>Enter your email address</td></tr>
-      <tr><td><code>data-xz-msg-typemismatch</code></td><td>Email or URL is malformed</td><td>Enter an email address like name@example.com</td></tr>
-      <tr><td><code>data-xz-msg-tooshort</code></td><td>Shorter than <code>minlength</code></td><td>Use at least 8 characters</td></tr>
-      <tr><td><code>data-xz-msg-toolong</code></td><td>Longer than <code>maxlength</code></td><td>Use 50 characters or fewer</td></tr>
-      <tr><td><code>data-xz-msg-patternmismatch</code></td><td>Does not match <code>pattern</code></td><td>The field's <code>title</code>, or "Check the format"</td></tr>
-      <tr><td><code>data-xz-msg-rangeunderflow</code> <code>-rangeoverflow</code></td><td>Below <code>min</code> or above <code>max</code></td><td>Enter 1 or more</td></tr>
-      <tr><td><code>data-xz-msg</code></td><td>Any rule fails</td><td>One message for every rule on this field</td></tr>
-    </tbody>
-  </table></div>
-
-  <h3 id="validation--from-script">From script</h3>
-  <pre class="doc-snippet" data-lang="text">
-    const form = document.querySelector('#val-form');
-
-    // Returns true when every field passes. Shows the errors and focuses the first one when not.
-    if (Xsenze.validate(form)) {
-      form.submit();
-    }
-  </pre>
-</section>
-
-<!-- ================= FAMILY: CHOICES ================= -->
-<p class="doc-family-label" id="family-choices">Choices</p>
-<!-- ================= CHECKBOX, RADIO, TOGGLE ================= -->
-<section class="doc-section" id="choices">
-  <h2>Checkbox, radio, toggle</h2>
-  <p>Use checkboxes to pick any number of options, radios to pick exactly one, and a toggle for a setting that takes effect straight away. The whole label is the click target.</p>
-  <h3 id="choices--family">Every choice control</h3>
-  <div class="doc-example" data-layout="block" data-code="off">
-    <ul class="doc-family" aria-label="Choice controls">
-      <li class="is-here"><div class="doc-family__sample" inert><label class="xz-check"><input type="checkbox" checked><span>Agree</span></label></div><a class="doc-family__name xz-link" href="#choices--checkbox">Checkbox</a><span class="doc-family__where">Components</span></li>
-      <li class="is-here"><div class="doc-family__sample" inert><label class="xz-radio"><input type="radio" name="fam-radio" checked><span>Monthly</span></label></div><a class="doc-family__name xz-link" href="#choices--radio-group">Radio</a><span class="doc-family__where">Components</span></li>
-      <li class="is-here"><div class="doc-family__sample" inert><label class="xz-toggle"><input type="checkbox" role="switch" checked><span>On</span></label></div><a class="doc-family__name xz-link" href="#choices--toggle">Switch</a><span class="doc-family__where">Components</span></li>
-      <li class="is-here"><div class="doc-family__sample" inert><label class="xz-radio xz-choice-card" style="width: 100%; padding: var(--xz-space-2) var(--xz-space-3)"><input type="radio" name="fam-card" checked><span class="xz-choice-card__body"><span class="xz-choice-card__title">Live</span></span></label></div><a class="doc-family__name xz-link" href="#choices--cards">Choice card</a><span class="doc-family__where">Components</span></li>
-      <li class="is-here"><div class="doc-family__sample" inert><button class="xz-btn xz-btn--sm" type="button" aria-pressed="true" data-xz-toggle><i data-xz-icon="volume-x" data-size="sm"></i>Mute</button></div><a class="doc-family__name xz-link" href="#buttons--toggle">Toggle button</a><span class="doc-family__where">Components › Buttons</span></li>
-      <li class="is-here"><div class="doc-family__sample" inert><div class="xz-segmented"><label><input type="radio" name="fam-seg" checked><span>Day</span></label><label><input type="radio" name="fam-seg"><span>Week</span></label></div></div><a class="doc-family__name xz-link" href="#segmented">Segmented</a><span class="doc-family__where">Components</span></li>
-      <li><div class="doc-family__sample" inert><div class="xz-segmented xz-segmented--cells" style="width: 8.5rem"><label><input type="radio" name="fam-cells" checked><span>A4</span></label><label><input type="radio" name="fam-cells"><span>A5</span></label></div></div><a class="doc-family__name xz-link" href="tools.html#panel--cells">Option cells</a><span class="doc-family__where">Tools</span></li>
-      <li class="is-here"><div class="doc-family__sample" inert><div class="xz-btn-group"><button class="xz-btn xz-btn--sm" type="button" aria-pressed="true">Day</button><button class="xz-btn xz-btn--sm" type="button" aria-pressed="false">Week</button></div></div><a class="doc-family__name xz-link" href="#buttons--button-group">Button group</a><span class="doc-family__where">Components › Buttons</span></li>
-      <li class="is-here"><div class="doc-family__sample" inert><button class="xz-chip" type="button" aria-pressed="true">Live</button></div><a class="doc-family__name xz-link" href="#badges--chips">Filter chip</a><span class="doc-family__where">Components › Badges</span></li>
-      <li><div class="doc-family__sample" inert><i data-xz-icon="star"></i></div><a class="doc-family__name xz-link" href="forms.html#rating">Rating</a><span class="doc-family__where">Forms</span></li>
+  <h3 id="prompt-link--row">A row of prompt links</h3>
+  <div class="doc-example">
+    <ul class="xz-prompts" aria-label="Elsewhere">
+      <li><a class="xz-link--prompt" href="#prompt-link--row">Mail</a></li>
+      <li><a class="xz-link--prompt" href="#prompt-link--row">GitHub</a></li>
+      <li><a class="xz-link--prompt" href="#prompt-link--row">LinkedIn</a></li>
+      <li><a class="xz-link--prompt" href="#prompt-link--row">Instagram</a></li>
     </ul>
   </div>
-
-  <h3 id="choices--checkbox">Checkbox</h3>
-  <p>The indeterminate state can only be set from script: <code class="xz-code">input.indeterminate = true</code>. Use it for a "select all" box when some rows are selected.</p>
-  <div class="doc-example" data-layout="stack">
-    <label class="xz-check"><input type="checkbox" name="ch-a"><span>Email me the weekly progress report</span></label>
-    <label class="xz-check"><input type="checkbox" name="ch-b" checked><span>Send payment reminders on WhatsApp</span></label>
-    <label class="xz-check"><input type="checkbox" name="ch-c" id="ch-indeterminate"><span>Select all learners (some selected)</span></label>
-    <label class="xz-check">
-      <input type="checkbox" name="ch-d">
-      <span>Issue certificates automatically
-        <span class="xz-check__hint">Learners get a certificate as soon as they pass the final quiz.</span>
-      </span>
-    </label>
-    <label class="xz-check"><input type="checkbox" name="ch-e" disabled><span>Disabled</span></label>
-    <label class="xz-check"><input type="checkbox" name="ch-f" checked disabled><span>Disabled and checked</span></label>
-  </div>
-
-  <h3 id="choices--radio-group">Radio group</h3>
-  <p>Group related choices in a <code class="xz-code">fieldset</code> with a <code class="xz-code">legend</code>, so screen readers announce the question with each option.</p>
-  <div class="doc-example" data-layout="stack">
-    <fieldset class="xz-fieldset">
-      <legend>How do you want to pay?</legend>
-      <div class="xz-stack xz-gap-3">
-        <label class="xz-radio"><input type="radio" name="rd-pay" value="upi" checked><span>UPI</span></label>
-        <label class="xz-radio"><input type="radio" name="rd-pay" value="card"><span>Credit or debit card</span></label>
-        <label class="xz-radio">
-          <input type="radio" name="rd-pay" value="emi">
-          <span>No-cost EMI
-            <span class="xz-check__hint">3 or 6 months, on orders above ₹10,000.</span>
-          </span>
-        </label>
-        <label class="xz-radio"><input type="radio" name="rd-pay" value="cod" disabled><span>Cash (not available for online courses)</span></label>
-      </div>
-    </fieldset>
-  </div>
-
-  <h3 id="choices--toggle">Toggle</h3>
-  <div class="doc-example" data-layout="stack">
-    <label class="xz-toggle"><input type="checkbox" role="switch" name="tg-a"><span>Dark theme</span></label>
-    <label class="xz-toggle"><input type="checkbox" role="switch" name="tg-b" checked><span>Attendance reminders</span></label>
-    <label class="xz-toggle">
-      <input type="checkbox" role="switch" name="tg-c" checked>
-      <span>Show amounts in lakh and crore
-        <span class="xz-check__hint">₹12,50,000 is shown as ₹12.5 L.</span>
-      </span>
-    </label>
-    <label class="xz-toggle"><input type="checkbox" role="switch" name="tg-d" disabled><span>Disabled</span></label>
-  </div>
-
-  <h3 id="choices--cards">Choice cards</h3>
-  <p>When each option needs a line of detail, such as a plan or a batch, put the radio or checkbox in a card: add <code class="xz-code">xz-choice-card</code> to the <code class="xz-code">xz-radio</code> or <code class="xz-code">xz-check</code> label. The whole card is the click target, and <code class="xz-code">xz-choice-cards</code> lays them out in a grid.</p>
-  <div class="doc-example" data-layout="stack">
-    <fieldset class="xz-fieldset">
-      <legend>Choose a batch</legend>
-      <div class="xz-choice-cards">
-        <label class="xz-radio xz-choice-card"><input type="radio" name="cc-batch" value="weekday" checked><span class="xz-choice-card__body"><span class="xz-choice-card__title">Weekday evenings <span class="xz-badge xz-badge--success">8 seats</span></span><span class="xz-choice-card__text">Mon to Fri, 7 to 9 pm. Starts 2 Dec.</span></span></label>
-        <label class="xz-radio xz-choice-card"><input type="radio" name="cc-batch" value="weekend"><span class="xz-choice-card__body"><span class="xz-choice-card__title">Weekends</span><span class="xz-choice-card__text">Sat and Sun, 10 am to 1 pm. Starts 7 Dec.</span></span></label>
-        <label class="xz-radio xz-choice-card"><input type="radio" name="cc-batch" value="fast" disabled><span class="xz-choice-card__body"><span class="xz-choice-card__title">Fast track <span class="xz-badge">Full</span></span><span class="xz-choice-card__text">Daily for four weeks. Join the waiting list.</span></span></label>
-      </div>
-    </fieldset>
-    <fieldset class="xz-fieldset">
-      <legend>Add to the course</legend>
-      <div class="xz-choice-cards">
-        <label class="xz-check xz-choice-card"><input type="checkbox" name="cc-add" value="mentor" checked><span class="xz-choice-card__body"><span class="xz-choice-card__title">Mentor hours <span>₹1,999</span></span><span class="xz-choice-card__text">Four one-to-one calls with a working analyst.</span></span></label>
-        <label class="xz-check xz-choice-card"><input type="checkbox" name="cc-add" value="print"><span class="xz-choice-card__body"><span class="xz-choice-card__title">Printed certificate <span>₹499</span></span><span class="xz-choice-card__text">Posted to your address in 7 days.</span></span></label>
-      </div>
-    </fieldset>
-  </div>
-
-  <div class="doc-table-wrap"><table class="doc-table">
-    <thead><tr><th>Class</th><th>What it does</th></tr></thead>
-    <tbody>
-      <tr><td><code>xz-choice-card</code></td><td>With <code>xz-radio</code> or <code>xz-check</code> on the label: the option in a card. Inside: <code>__body</code> with <code>__title</code> and <code>__text</code>. <code>xz-choice-cards</code> is the grid.</td></tr>
-      <tr><td><code>xz-check</code></td><td>Label wrapping a checkbox and its text.</td></tr>
-      <tr><td><code>xz-radio</code></td><td>Label wrapping a radio and its text.</td></tr>
-      <tr><td><code>xz-toggle</code></td><td>Label wrapping a checkbox with <code>role="switch"</code>.</td></tr>
-      <tr><td><code>xz-check__hint</code></td><td>Second line under the label text. Works in all three.</td></tr>
-      <tr><td><code>xz-fieldset</code></td><td>Unstyled <code>fieldset</code> with a styled <code>legend</code>.</td></tr>
-    </tbody>
-  </table></div>
-</section>
-
-<!-- ================= SEGMENTED CONTROL ================= -->
-<section class="doc-section" id="segmented">
-  <h2>Segmented control</h2>
-  <p>Two to five choices shown side by side, where one is always picked, such as a view or a time range. It is a group of radio buttons, so arrow keys move the choice and a form post sends the value. For switching panels of content, use tabs.</p>
-  <p class="doc-family-note"><i data-xz-icon="layers" data-size="sm"></i><span>Part of the <a class="xz-link" href="#choices--family">choices family</a>: every choice control side by side.</span></p>
-  <div class="doc-example" data-layout="stack">
-    <div class="xz-segmented" role="radiogroup" aria-label="Time range">
-      <label><input type="radio" name="seg-range" value="7d"><span>7 days</span></label>
-      <label><input type="radio" name="seg-range" value="30d" checked><span>30 days</span></label>
-      <label><input type="radio" name="seg-range" value="qtr"><span>Quarter</span></label>
-      <label><input type="radio" name="seg-range" value="fy"><span>FY 2026-27</span></label>
-    </div>
-    <div class="xz-segmented xz-segmented--lg" role="radiogroup" aria-label="Layout">
-      <label><input type="radio" name="seg-view" value="grid" checked><span><i data-xz-icon="layout-grid" data-size="sm"></i>Grid</span></label>
-      <label><input type="radio" name="seg-view" value="list"><span><i data-xz-icon="list" data-size="sm"></i>List</span></label>
-      <label><input type="radio" name="seg-view" value="table" disabled><span><i data-xz-icon="table-2" data-size="sm"></i>Table</span></label>
-    </div>
-    <div class="xz-segmented xz-segmented--block" role="radiogroup" aria-label="Attendance">
-      <label><input type="radio" name="seg-att" value="present" checked><span>Present</span></label>
-      <label><input type="radio" name="seg-att" value="late"><span>Late</span></label>
-      <label><input type="radio" name="seg-att" value="absent"><span>Absent</span></label>
-    </div>
-  </div>
-  <div class="doc-table-wrap"><table class="doc-table">
-    <thead><tr><th>Class</th><th>What it does</th></tr></thead>
-    <tbody>
-      <tr><td><code>xz-segmented</code></td><td>Wrapper with <code>role="radiogroup"</code> and an <code>aria-label</code>. Each choice is <code>&lt;label&gt;&lt;input type="radio"&gt;&lt;span&gt;Text&lt;/span&gt;&lt;/label&gt;</code>.</td></tr>
-      <tr><td><code>xz-segmented--lg</code> <code>--block</code></td><td>Taller. Full width with equal parts.</td></tr>
-    </tbody>
-  </table></div>
 </section>
 
 <!-- ================= FAMILY: LABELS AND STATUS ================= -->
@@ -725,8 +216,8 @@
       <li class="is-here"><div class="doc-family__sample" inert><span class="xz-tag">Python</span></div><a class="doc-family__name xz-link" href="#badges--tags">Tag</a><span class="doc-family__where">Components</span></li>
       <li class="is-here"><div class="doc-family__sample" inert><span class="xz-kbd-group"><kbd class="xz-kbd">Ctrl</kbd>+<kbd class="xz-kbd">K</kbd></span></div><a class="doc-family__name xz-link" href="#badges--keys">Keyboard keys</a><span class="doc-family__where">Components</span></li>
       <li><div class="doc-family__sample" inert><span class="xz-status xz-status--danger">Blocked</span></div><a class="doc-family__name xz-link" href="tools.html#panel--status">Status</a><span class="doc-family__where">Tools</span></li>
-      <li><div class="doc-family__sample" inert><span class="xz-lamp xz-lamp--danger is-on"><i data-xz-icon="circle-dot"></i>Recording</span></div><a class="doc-family__name xz-link" href="tools.html#readouts--lamps">Lamp</a><span class="doc-family__where">Tools</span></li>
-      <li><div class="doc-family__sample" inert><span>Live<span class="xz-livedot" aria-hidden="true"></span></span></div><a class="doc-family__name xz-link" href="effects.html#live-dot">Live dot</a><span class="doc-family__where">Effects</span></li>
+      <li><div class="doc-family__sample" inert><span class="xz-lamp xz-lamp--danger is-on"><i data-xz-icon="circle-dot"></i>Recording</span></div><a class="doc-family__name xz-link" href="components.html#readouts--lamps">Lamp</a><span class="doc-family__where">Tools</span></li>
+      <li><div class="doc-family__sample" inert><span>Live<span class="xz-livedot" aria-hidden="true"></span></span></div><a class="doc-family__name xz-link" href="components.html#live-dot">Live dot</a><span class="doc-family__where">Effects</span></li>
     </ul>
   </div>
 
@@ -856,6 +347,27 @@
   </table></div>
 </section>
 
+<!-- ================= LIVE DOT ================= -->
+<section class="doc-section" id="live-dot" data-doc-file="fx">
+  <h2>Live dot</h2>
+  <p class="doc-family-note"><i data-xz-icon="layers" data-size="sm"></i><span>Part of the <a class="xz-link" href="components.html#badges--family">status family</a>: every status mark side by side.</span></p>
+  <p>A small blinking light next to a word, for "taking new work", "on air" or "class is live". Say the state in words as well, here for screen readers, so the blink is never the only signal. It stands still with less motion.</p>
+  <div class="doc-example">
+    <a class="xz-link" href="#live-dot">Let's talk<span class="xz-livedot" aria-hidden="true"></span><span class="xz-sr-only">, taking new work</span></a>
+    <span>On air<span class="xz-livedot xz-livedot--round xz-livedot--danger" aria-hidden="true"></span></span>
+    <span>Class starts soon<span class="xz-livedot xz-livedot--warning" aria-hidden="true"></span></span>
+    <span>New notes<span class="xz-livedot xz-livedot--round xz-livedot--accent" aria-hidden="true"></span></span>
+  </div>
+  <div class="doc-table-wrap"><table class="doc-table">
+    <thead><tr><th>Class</th><th>Use</th></tr></thead>
+    <tbody>
+      <tr><td><code>xz-livedot</code></td><td>A square dot, green. Add <code>aria-hidden="true"</code> and say the state in words.</td></tr>
+      <tr><td><code>xz-livedot--round</code></td><td>A round dot.</td></tr>
+      <tr><td><code>xz-livedot--warning</code>, <code>--danger</code>, <code>--accent</code></td><td>Other colours.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
 <!-- ================= FAMILY: MESSAGES ================= -->
 <p class="doc-family-label" id="family-messages">Messages</p>
 <!-- ================= ALERTS AND BANNERS ================= -->
@@ -869,7 +381,7 @@
     <li class="is-here"><i class="doc-family__icon" data-xz-icon="message-square" data-size="sm"></i><a class="doc-family__name xz-link" href="#overlays--toast">Toast</a><span class="doc-family__where">Components › Overlays</span></li>
     <li class="is-here"><i class="doc-family__icon" data-xz-icon="bell" data-size="sm"></i><a class="doc-family__name xz-link" href="#notifications">Notification centre</a><span class="doc-family__where">Components</span></li>
     <li class="is-here"><i class="doc-family__icon" data-xz-icon="inbox" data-size="sm"></i><a class="doc-family__name xz-link" href="#empty-states">Empty state</a><span class="doc-family__where">Components</span></li>
-    <li class="is-here"><i class="doc-family__icon" data-xz-icon="circle-alert" data-size="sm"></i><a class="doc-family__name xz-link" href="#validation">Field errors</a><span class="doc-family__where">Components › Inputs</span></li>
+    <li class="is-here"><i class="doc-family__icon" data-xz-icon="circle-alert" data-size="sm"></i><a class="doc-family__name xz-link" href="forms.html#validation">Field errors</a><span class="doc-family__where">Components › Inputs</span></li>
     <li><i class="doc-family__icon" data-xz-icon="circle-check" data-size="sm"></i><a class="doc-family__name xz-link" href="tools.html#panel--status">Status</a><span class="doc-family__where">Tools</span></li>
   </ul>
   <p>Use <code class="xz-code">role="alert"</code> only for errors that need attention now, since it interrupts screen readers. Use <code class="xz-code">role="status"</code> for everything else that appears after the page loads. Alerts that are there from the start need no role.</p>
@@ -1061,9 +573,9 @@
       <li class="is-here"><div class="doc-family__sample" inert><div class="xz-ring xz-ring--sm" style="--xz-ring: 72">72</div></div><a class="doc-family__name xz-link" href="#charts--sparkline-and-progress-ring">Progress ring</a><span class="doc-family__where">Components › Charts</span></li>
       <li class="is-here"><div class="doc-family__sample" inert><span class="xz-stack xz-gap-2" style="width: 7rem"><span class="xz-skeleton xz-skeleton--title"></span><span class="xz-skeleton xz-skeleton--text"></span></span></div><a class="doc-family__name xz-link" href="#loading--skeleton">Skeleton</a><span class="doc-family__where">Components</span></li>
       <li class="is-here"><div class="doc-family__sample" inert><span class="xz-typing"><i></i><i></i><i></i></span></div><a class="doc-family__name xz-link" href="#chat">Typing dots</a><span class="doc-family__where">Components › Chat</span></li>
-      <li><div class="doc-family__sample" inert><span class="xz-loader"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div><a class="doc-family__name xz-link" href="tools.html#loaders">Pixel loader</a><span class="doc-family__where">Tools</span></li>
+      <li><div class="doc-family__sample" inert><span class="xz-loader"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div><a class="doc-family__name xz-link" href="components.html#loaders">Pixel loader</a><span class="doc-family__where">Tools</span></li>
       <li class="is-here"><div class="doc-family__sample" inert><span class="xz-shimmer xz-small">Thinking…</span></div><a class="doc-family__name xz-link" href="#loading--shimmer">Shimmer text</a><span class="doc-family__where">Components</span></li>
-      <li><div class="doc-family__sample" inert><span class="xz-preloader__bar" style="--xz-preloader-progress: 60%; width: 6rem; display: block"></span></div><a class="doc-family__name xz-link" href="effects.html#preloader">Pixel preloader</a><span class="doc-family__where">Effects</span></li>
+      <li><div class="doc-family__sample" inert><span class="xz-preloader__bar" style="--xz-preloader-progress: 60%; width: 6rem; display: block"></span></div><a class="doc-family__name xz-link" href="components.html#preloader">Pixel preloader</a><span class="doc-family__where">Effects</span></li>
       <li><div class="doc-family__sample" inert><span class="xz-spinner xz-spinner--sm"></span></div><a class="doc-family__name xz-link" href="#timeline--steps">Running step</a><span class="doc-family__where">Components › Timeline</span></li>
     </ul>
   </div>
@@ -1134,6 +646,75 @@
   </table></div>
 </section>
 
+<!-- ================= PIXEL LOADERS ================= -->
+<section class="doc-section" id="loaders" data-doc-file="tools">
+  <h2>Pixel loaders</h2>
+  <p>Nine cells that light up in a pattern while something loads, for tool screens where a spinner feels out of place. It is CSS only. With less motion, or the page's motion button off, the cells hold a still pattern. Give it <code class="xz-code">role="status"</code> and say what is loading in <code class="xz-code">aria-label</code>.</p>
+  <p class="doc-family-note"><i data-xz-icon="layers" data-size="sm"></i><span>Part of the <a class="xz-link" href="components.html#loading--family">loaders family</a>: every loader side by side.</span></p>
+  <div class="doc-example">
+    <figure style="display: grid; justify-items: center; gap: var(--xz-space-2); margin: 0"><span class="xz-loader" role="status" aria-label="Loading results"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><figcaption class="xz-caption">snake</figcaption></figure>
+    <figure style="display: grid; justify-items: center; gap: var(--xz-space-2); margin: 0"><span class="xz-loader xz-loader--comet" role="status" aria-label="Loading results"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><figcaption class="xz-caption">comet</figcaption></figure>
+    <figure style="display: grid; justify-items: center; gap: var(--xz-space-2); margin: 0"><span class="xz-loader xz-loader--dot" role="status" aria-label="Loading results"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><figcaption class="xz-caption">dot</figcaption></figure>
+    <figure style="display: grid; justify-items: center; gap: var(--xz-space-2); margin: 0"><span class="xz-loader xz-loader--twin" role="status" aria-label="Loading results"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><figcaption class="xz-caption">twin</figcaption></figure>
+    <figure style="display: grid; justify-items: center; gap: var(--xz-space-2); margin: 0"><span class="xz-loader xz-loader--pulse" role="status" aria-label="Loading results"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><figcaption class="xz-caption">pulse</figcaption></figure>
+    <figure style="display: grid; justify-items: center; gap: var(--xz-space-2); margin: 0"><span class="xz-loader xz-loader--lg xz-loader--accent xz-loader--reverse" role="status" aria-label="Loading results"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><figcaption class="xz-caption">large, accent, reverse</figcaption></figure>
+  </div>
+  <div class="doc-table-wrap"><table class="doc-table">
+    <thead><tr><th>Class</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td><code>xz-loader</code></td><td>Around nine empty <code>i</code> elements. Snake is the pattern unless another is set.</td></tr>
+      <tr><td><code>--comet</code>, <code>--dot</code>, <code>--twin</code>, <code>--pulse</code></td><td>The other patterns.</td></tr>
+      <tr><td><code>--lg</code>, <code>--accent</code>, <code>--reverse</code></td><td>Bigger cells, the brand colour, and the ring the other way round.</td></tr>
+      <tr><td><code>--xz-loader-cell</code>, <code>--xz-loader-step</code></td><td>Cell size and the time per step.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- ================= PIXEL PRELOADER ================= -->
+<section class="doc-section" id="preloader" data-doc-file="fx">
+  <h2>Pixel preloader</h2>
+  <p class="doc-family-note"><i data-xz-icon="layers" data-size="sm"></i><span>Part of the <a class="xz-link" href="components.html#loading--family">loaders family</a>: every loader side by side.</span></p>
+  <p>A cover for a page that needs a moment, such as one full of large photos: a pixel picture lights up square by square, with the word "Loading" and a thin bar, over a faint grid. With <code class="xz-code">data-xz-preloader="page"</code> it follows the page's pictures and fades out when the page has loaded. It tells screen readers it is loading, and "Ready" when done. Without the script it hides itself after six seconds, so it never blocks a page.</p>
+  <p>Here it sits inside a box with <code class="xz-code">xz-preloader--inline</code>, and waits for the buttons.</p>
+  <div class="doc-example" data-layout="block">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: var(--xz-space-4); width: 100%">
+      <div style="position: relative; height: 16rem; overflow: hidden; border-radius: var(--xz-radius-surface)">
+        <div class="xz-preloader xz-preloader--inline" data-xz-preloader="manual" id="pl-ring">
+          <p class="xz-preloader__label">Loading</p>
+        </div>
+      </div>
+      <div class="xz-crt xz-crt--curve xz-crt--strong" data-theme="dark" style="position: relative; height: 16rem">
+        <div class="xz-preloader xz-preloader--inline" data-xz-preloader="manual" id="pl-book" data-xz-pixels="000000000000000 011111101111110 010000101000010 010110101011010 010000101000010 010110101011010 010000101000010 010110101011010 011111101111110 000000111000000">
+          <p class="xz-preloader__label">Loading lessons</p>
+        </div>
+      </div>
+    </div>
+    <div style="display: flex; justify-content: center; gap: var(--xz-space-3); margin-top: var(--xz-space-4)">
+      <button class="xz-btn xz-btn--primary" type="button" id="pl-play">Play</button>
+      <button class="xz-btn" type="button" id="pl-reset">Reset</button>
+    </div>
+  </div>
+  <h3 id="preloader--page">For a whole page</h3>
+  <p>Put it first in the body. It covers the screen and fades out by itself.</p>
+  <textarea class="doc-snippet" data-lang="html" hidden>
+    <div class="xz-preloader" data-xz-preloader="page" data-theme="dark">
+      <p class="xz-preloader__label">Loading</p>
+    </div>
+  </textarea>
+  <div class="doc-table-wrap"><table class="doc-table">
+    <thead><tr><th>Attribute or method</th><th>Use</th><th>Default</th></tr></thead>
+    <tbody>
+      <tr><td><code>data-xz-preloader="page"</code></td><td>Follows the page's pictures; fades out when the page has loaded</td><td>page</td></tr>
+      <tr><td><code>data-xz-preloader="manual"</code></td><td>Waits for <code>el.xzPreloader.set(0.4)</code> and <code>el.xzPreloader.done()</code>. <code>reset()</code> starts again.</td><td></td></tr>
+      <tr><td><code>data-xz-pixels</code></td><td>The picture: rows of 0 and 1, split by spaces</td><td>A ring with a dot</td></tr>
+      <tr><td><code>data-xz-min</code></td><td>Shortest time on screen for a page, in milliseconds, so it never just flashes</td><td>600</td></tr>
+      <tr><td><code>data-xz-done-label</code></td><td>Words said when loading ends</td><td>Ready</td></tr>
+      <tr><td><code>xz-preloader--inline</code></td><td>Fills its nearest positioned box instead of the screen</td><td></td></tr>
+      <tr><td><code>xz:loaded</code></td><td>Fired when it is done</td><td></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
 <!-- ================= FAMILY: CARDS AND NUMBERS ================= -->
 <p class="doc-family-label" id="family-cards-and-numbers">Cards and numbers</p>
 <!-- ================= CARDS ================= -->
@@ -1144,12 +725,12 @@
   <div class="doc-example" data-layout="block" data-code="off">
     <ul class="doc-family" aria-label="Numbers">
       <li class="is-here"><div class="doc-family__sample" inert><div class="xz-stat" style="padding: var(--xz-space-3)"><div class="xz-stat__label">Learners</div><div class="xz-stat__value" style="font-size: var(--xz-font-size-xl)">1,284</div></div></div><a class="doc-family__name xz-link" href="#cards--stat-or-kpi">Stat card</a><span class="doc-family__where">Components</span></li>
-      <li><div class="doc-family__sample" inert><dl class="xz-readings" style="width: 8rem"><div class="xz-readings__item" style="--xz-level: 92%"><dt>Attendance</dt><dd>92%</dd></div></dl></div><a class="doc-family__name xz-link" href="tools.html#readouts--readings">Readings</a><span class="doc-family__where">Tools</span></li>
-      <li><div class="doc-family__sample" inert><div class="xz-delta" style="width: 8rem"><div class="xz-delta__bar"><span>Before</span></div><div class="xz-delta__bar xz-delta__bar--after" style="--xz-value: 45%"><span>After</span></div></div></div><a class="doc-family__name xz-link" href="tools.html#readouts--change">Change bars</a><span class="doc-family__where">Tools</span></li>
-      <li><div class="doc-family__sample" inert><meter class="xz-meter" min="0" max="10" low="7" high="9" optimum="0" value="3.2" style="width: 7rem">3.2</meter></div><a class="doc-family__name xz-link" href="tools.html#readouts--meter">Meter</a><span class="doc-family__where">Tools</span></li>
+      <li><div class="doc-family__sample" inert><dl class="xz-readings" style="width: 8rem"><div class="xz-readings__item" style="--xz-level: 92%"><dt>Attendance</dt><dd>92%</dd></div></dl></div><a class="doc-family__name xz-link" href="components.html#readouts--readings">Readings</a><span class="doc-family__where">Tools</span></li>
+      <li><div class="doc-family__sample" inert><div class="xz-delta" style="width: 8rem"><div class="xz-delta__bar"><span>Before</span></div><div class="xz-delta__bar xz-delta__bar--after" style="--xz-value: 45%"><span>After</span></div></div></div><a class="doc-family__name xz-link" href="components.html#readouts--change">Change bars</a><span class="doc-family__where">Tools</span></li>
+      <li><div class="doc-family__sample" inert><meter class="xz-meter" min="0" max="10" low="7" high="9" optimum="0" value="3.2" style="width: 7rem">3.2</meter></div><a class="doc-family__name xz-link" href="components.html#readouts--meter">Meter</a><span class="doc-family__where">Tools</span></li>
       <li class="is-here"><div class="doc-family__sample" inert><div class="xz-ring xz-ring--sm xz-ring--success" style="--xz-ring: 90">90</div></div><a class="doc-family__name xz-link" href="#charts--sparkline-and-progress-ring">Progress ring</a><span class="doc-family__where">Components › Charts</span></li>
       <li class="is-here"><div class="doc-family__sample" inert><span class="xz-sparkline" data-xz-sparkline="12 18 9 24 31 28 40" data-xz-sparkline-area></span></div><a class="doc-family__name xz-link" href="#charts--sparkline-and-progress-ring">Sparkline</a><span class="doc-family__where">Components › Charts</span></li>
-      <li><div class="doc-family__sample" inert><span class="xz-readout xz-readout--sm" data-xz-readout>12:30</span></div><a class="doc-family__name xz-link" href="tools.html#readouts--readout">Readout</a><span class="doc-family__where">Tools</span></li>
+      <li><div class="doc-family__sample" inert><span class="xz-readout xz-readout--sm" data-xz-readout>12:30</span></div><a class="doc-family__name xz-link" href="components.html#readouts--readout">Readout</a><span class="doc-family__where">Tools</span></li>
       <li><div class="doc-family__sample" inert><ul class="xz-facts"><li><b>4.8</b> rating</li></ul></div><a class="doc-family__name xz-link" href="blocks.html#facts">Facts</a><span class="doc-family__where">Blocks</span></li>
     </ul>
   </div>
@@ -1363,10 +944,137 @@
   </table></div>
 </section>
 
+<!-- ================= READOUTS AND TIMER ================= -->
+<section class="doc-section" id="readouts" data-doc-file="tools">
+  <h2>Readouts and timer</h2>
+  <p>Numbers and states that people read at a glance: a countdown, live class lights, a week's figures, a file before and after compression.</p>
+
+  <h3 id="readouts--readout">Readout</h3>
+  <p class="doc-family-note"><i data-xz-icon="layers" data-size="sm"></i><span>Part of the <a class="xz-link" href="components.html#cards--family">numbers family</a>: every way to show a number.</span></p>
+  <p>Numbers drawn as lit segments, like a clock. Screen readers, and the page without the script, get the text itself. It shows digits, the colon, the point, the minus sign and spaces.</p>
+  <div class="doc-example">
+    <span class="xz-readout" data-xz-readout>01:23.40</span>
+    <span class="xz-readout xz-readout--accent" data-xz-readout>18:30</span>
+    <span class="xz-readout xz-readout--sm xz-readout--success" data-xz-readout>098</span>
+  </div>
+
+  <h3 id="readouts--timer">Timer</h3>
+  <p class="doc-family-note"><i data-xz-icon="layers" data-size="sm"></i><span>The quiz has a countdown of its own, kept across reloads: see <a class="xz-link" href="components.html#quiz">Quiz</a>.</span></p>
+  <p>A countdown for an activity or a test, or a stopwatch. It warns once when time is short and says "Time is up" at the end; it does not read out every second.</p>
+  <div class="doc-example">
+    <div class="xz-timer" data-xz-timer="300" data-xz-warn="60" role="group" aria-label="Activity timer">
+      <span class="xz-readout xz-readout--lg" data-xz-readout role="timer" aria-label="Time left">05:00</span>
+      <div class="xz-timer__controls">
+        <button class="xz-btn xz-btn--primary" type="button" data-xz-timer-start><span>Start</span></button>
+        <button class="xz-btn" type="button" data-xz-timer-reset><i data-xz-icon="rotate-ccw" data-size="sm"></i>Reset</button>
+      </div>
+    </div>
+    <section class="xz-panel" aria-labelledby="tm-speak" style="flex: 0 1 18rem">
+      <header class="xz-panel__head"><i data-xz-icon="mic" data-size="sm"></i><h4 class="xz-panel__title" id="tm-speak">Speaking practice</h4></header>
+      <div class="xz-timer" data-xz-timer="0" data-xz-tenths>
+        <span class="xz-readout" data-xz-readout role="timer" aria-label="Time spoken">00:00.00</span>
+        <div class="xz-panel__actions">
+          <button class="xz-panel__action xz-panel__action--primary" type="button" data-xz-timer-start><span>Start</span></button>
+          <button class="xz-panel__action" type="button" data-xz-timer-reset>Reset</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <h3 id="readouts--lamps">Lamps</h3>
+  <p class="doc-family-note"><i data-xz-icon="layers" data-size="sm"></i><span>Part of the <a class="xz-link" href="components.html#badges--family">status family</a>: every status mark side by side.</span></p>
+  <p>Lights for live states. Each lamp also says its state in words, here hidden for screen readers, so colour and glow are never the only signal.</p>
+  <div class="doc-example">
+    <ul class="xz-lamps" aria-label="Live class">
+      <li class="xz-lamp xz-lamp--success is-on"><i data-xz-icon="radio"></i>Live<span class="xz-sr-only">: on</span></li>
+      <li class="xz-lamp xz-lamp--danger is-on is-blinking"><i data-xz-icon="circle-dot"></i>Recording<span class="xz-sr-only">: on</span></li>
+      <li class="xz-lamp is-on"><i data-xz-icon="video"></i>Camera<span class="xz-sr-only">: on</span></li>
+      <li class="xz-lamp"><i data-xz-icon="mic"></i>Microphone<span class="xz-sr-only">: off</span></li>
+      <li class="xz-lamp"><i data-xz-icon="monitor"></i>Screen<span class="xz-sr-only">: off</span></li>
+    </ul>
+  </div>
+
+  <h3 id="readouts--readings">Readings</h3>
+  <p class="doc-family-note"><i data-xz-icon="layers" data-size="sm"></i><span>Part of the <a class="xz-link" href="components.html#cards--family">numbers family</a>: every way to show a number.</span></p>
+  <p>Small labelled figures in a grid. A bar along the bottom shows a level when you set <code class="xz-code">--xz-level</code>.</p>
+  <div class="doc-example" data-layout="block">
+    <dl class="xz-readings" style="max-width: 40rem">
+      <div class="xz-readings__item xz-readings__item--success" style="--xz-level: 92%"><dt>Attendance</dt><dd>92%</dd></div>
+      <div class="xz-readings__item" style="--xz-level: 71%"><dt>Average score</dt><dd>71 / 100</dd></div>
+      <div class="xz-readings__item" style="--xz-level: 95%"><dt>Assignments in</dt><dd>38 of 40</dd></div>
+      <div class="xz-readings__item xz-readings__item--warning" style="--xz-level: 30%"><dt>Doubts open</dt><dd>6</dd></div>
+    </dl>
+  </div>
+
+  <h3 id="readouts--change">Change bars</h3>
+  <p class="doc-family-note"><i data-xz-icon="layers" data-size="sm"></i><span>Part of the <a class="xz-link" href="components.html#cards--family">numbers family</a>: every way to show a number.</span></p>
+  <p>An amount before and after, with the change in large type. Set each bar's length with <code class="xz-code">--xz-value</code>.</p>
+  <div class="doc-example">
+    <div class="xz-delta" style="flex: 0 1 22rem">
+      <p class="xz-delta__change xz-delta__change--down">−66<small>%</small></p>
+      <div class="xz-delta__bar" style="--xz-value: 100%"><span>Lecture 7, original</span><strong>1.2 GB</strong></div>
+      <div class="xz-delta__bar xz-delta__bar--after" style="--xz-value: 34%"><span>Compressed</span><strong>410 MB</strong></div>
+    </div>
+  </div>
+
+  <h3 id="readouts--meter">Meter</h3>
+  <p class="doc-family-note"><i data-xz-icon="layers" data-size="sm"></i><span>Part of the <a class="xz-link" href="components.html#cards--family">numbers family</a>: every way to show a number.</span></p>
+  <p>The browser's own <code class="xz-code">meter</code>, coloured by its <code class="xz-code">low</code>, <code class="xz-code">high</code> and <code class="xz-code">optimum</code> values: green when the value is good, amber when it is getting worse, red when it is bad.</p>
+  <div class="doc-example" data-layout="block">
+    <div class="xz-panel" style="max-width: 28rem">
+      <div class="xz-panel__row"><span><span class="xz-panel__key" id="mt-storage">Storage</span><span class="xz-panel__hint">3.2 GB of 10 GB</span></span><meter class="xz-meter" min="0" max="10" low="7" high="9" optimum="0" value="3.2" aria-labelledby="mt-storage">3.2 GB</meter></div>
+      <div class="xz-panel__row"><span><span class="xz-panel__key" id="mt-attend">Attendance</span><span class="xz-panel__hint">64%, the rule is 75%</span></span><meter class="xz-meter" min="0" max="100" low="75" high="90" optimum="100" value="64" aria-labelledby="mt-attend">64%</meter></div>
+    </div>
+  </div>
+
+  <div class="doc-table-wrap"><table class="doc-table">
+    <thead><tr><th>Class or attribute</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td><code>xz-readout</code> + <code>data-xz-readout</code></td><td>Draws its text as segments. <code>--sm</code>, <code>--lg</code> or <code>--xz-readout-size</code> for the size; <code>--accent</code>, <code>--success</code>, <code>--danger</code> for the colour. Change it with <code>element.xzReadout.set('12:00')</code>.</td></tr>
+      <tr><td><code>xz-timer</code> + <code>data-xz-timer="300"</code></td><td>Counts down from 300 seconds. <code>0</code> makes a stopwatch. Inside: an <code>xz-readout</code>, a <code>data-xz-timer-start</code> button (Start, Pause, Resume) and a <code>data-xz-timer-reset</code> button.</td></tr>
+      <tr><td><code>data-xz-warn="60"</code></td><td>Turns the readout red and says "1 minute left" once, 60 seconds from the end.</td></tr>
+      <tr><td><code>data-xz-tenths</code>, <code>data-xz-autostart</code></td><td>Shows hundredths of a second; starts on page load.</td></tr>
+      <tr><td><code>data-xz-labels="Start|Pause|Resume"</code>, <code>data-xz-done</code></td><td>The button's words, and what is said at the end ("Time is up").</td></tr>
+      <tr><td><code>xz:timer</code>, <code>xz:timeup</code></td><td>Fire on start, pause and reset (<code>event.detail.state</code>), and when a countdown ends.</td></tr>
+      <tr><td><code>element.xzTimer</code></td><td><code>start()</code>, <code>pause()</code>, <code>reset()</code> and <code>seconds()</code>.</td></tr>
+      <tr><td><code>xz-lamps</code>, <code>xz-lamp</code></td><td>A list of lamps: an icon and a name. <code>is-on</code> lights one; <code>--success</code>, <code>--danger</code>, <code>--warning</code>, <code>--accent</code> colour it; <code>is-blinking</code> blinks it (never with less motion); <code>--row</code> puts the name beside the icon.</td></tr>
+      <tr><td><code>xz-readings</code>, <code>__item</code></td><td>On a <code>dl</code>, with a <code>div</code> per reading holding <code>dt</code> and <code>dd</code>. <code>--xz-level</code> draws the bar; <code>--success</code>, <code>--warning</code> and <code>--danger</code> colour it.</td></tr>
+      <tr><td><code>xz-delta</code></td><td><code>__change</code> (<code>--down</code> green, <code>--up</code> red), then <code>__bar</code> and <code>__bar--after</code> with <code>--xz-value</code>.</td></tr>
+      <tr><td><code>meter.xz-meter</code></td><td>Name it with <code>aria-labelledby</code>. <code>--neutral</code> uses the accent colour for a plain level.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- ================= ODOMETER ================= -->
+<section class="doc-section" id="odometer" data-doc-file="fx">
+  <h2>Odometer</h2>
+  <p class="doc-family-note"><i data-xz-icon="layers" data-size="sm"></i><span>Text and numbers. For a row of figures, put odometers in the <a class="xz-link" href="blocks.html#facts">facts</a> block.</span></p>
+  <p>A number that rolls into place like a meter when it comes into view: every digit is a wheel that spins past zero twice and stops, the last digit first, each a little after the one to its right. Signs and letters such as + or % rise into place. Screen readers hear the number itself, not the wheels.</p>
+  <div class="doc-example">
+    <dl style="display: flex; flex-wrap: wrap; gap: var(--xz-space-8); margin: 0">
+      <div><dt class="xz-overline">Real projects delivered</dt><dd style="margin: 0; font-family: var(--xz-font-display); font-size: 3.5rem; font-weight: var(--xz-font-weight-bold); line-height: 1.1; color: var(--xz-accent-text)"><span data-xz-odometer>47+</span></dd></div>
+      <div><dt class="xz-overline">Roles in one person</dt><dd style="margin: 0; font-family: var(--xz-font-display); font-size: 3.5rem; font-weight: var(--xz-font-weight-bold); line-height: 1.1; color: var(--xz-accent-text)"><span data-xz-odometer>3</span></dd></div>
+      <div><dt class="xz-overline">Years in design</dt><dd style="margin: 0; font-family: var(--xz-font-display); font-size: 3.5rem; font-weight: var(--xz-font-weight-bold); line-height: 1.1; color: var(--xz-accent-text)"><span data-xz-odometer>7+</span></dd></div>
+    </dl>
+    <button class="xz-btn xz-btn--secondary xz-btn--sm" type="button" id="odometer-replay" style="align-self: start">Roll again</button>
+  </div>
+  <div class="doc-table-wrap"><table class="doc-table">
+    <thead><tr><th>Attribute or method</th><th>Use</th></tr></thead>
+    <tbody>
+      <tr><td><code>data-xz-odometer</code></td><td>On an element holding the number as text, such as <code>47+</code> or <code>1,20,000</code>. It rolls once when most of it is on screen.</td></tr>
+      <tr><td><code>data-xz-odometer="manual"</code></td><td>Waits for <code>el.xzOdometer.play()</code>.</td></tr>
+      <tr><td><code>el.xzOdometer</code></td><td><code>play()</code> rolls from zero, <code>show()</code> jumps to the number, <code>reset()</code> goes back to zero.</td></tr>
+    </tbody>
+  </table></div>
+  <p>The wheels use tabular figures, so the number does not jump about. With less motion the number shows at once.</p>
+</section>
+
+<!-- ================= FAMILY: LISTS ================= -->
+<p class="doc-family-label" id="family-lists">Lists</p>
 <!-- ================= LIST ROWS ================= -->
 <section class="doc-section" id="list-rows">
   <h2>List rows</h2>
-  <p class="doc-family-note"><i data-xz-icon="layers" data-size="sm"></i><span>Lists: numbered rows for a portfolio are the <a class="xz-link" href="effects.html#index-list">index list</a>; moving items between two lists is the <a class="xz-link" href="tools.html#dual-list">dual list</a>.</span></p>
+  <p class="doc-family-note"><i data-xz-icon="layers" data-size="sm"></i><span>Lists: numbered rows for a portfolio are the <a class="xz-link" href="components.html#index-list">index list</a>; moving items between two lists is the <a class="xz-link" href="forms.html#dual-list">dual list</a>.</span></p>
   <p>A row with a picture or icon, a title and a line of detail, and actions at the end: files, lessons, people, payments. Plain rows have dividers. <code class="xz-code">xz-list--boxed</code> frames the list, <code class="xz-code">--framed</code> frames each row, <code class="xz-code">--muted</code> tints them and <code class="xz-code">--sm</code> makes them tighter. A row with an <code class="xz-code">xz-list__link</code> opens as a whole, and its actions still work on their own.</p>
 
   <h3 id="list-rows--plain">Plain, with actions</h3>
@@ -1436,6 +1144,35 @@
   </table></div>
 </section>
 
+<!-- ================= INDEX LIST ================= -->
+<section class="doc-section" id="index-list" data-doc-file="fx">
+  <h2>Index list</h2>
+  <p class="doc-family-note"><i data-xz-icon="layers" data-size="sm"></i><span>Lists: the everyday <a class="xz-link" href="components.html#list-rows">list rows</a> are in Components, and the <a class="xz-link" href="forms.html#dual-list">dual list</a> is in Tools.</span></p>
+  <p>Rows numbered [01], [02] and on, counted by the stylesheet, so you never type the numbers. The current row gets a dot and full-strength words. Use links with <code class="xz-code">aria-current</code> to move between pages, or buttons with <code class="xz-code">aria-pressed</code> when the list switches what the page shows.</p>
+  <div class="doc-example" data-layout="block">
+    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--xz-space-8)">
+      <nav aria-labelledby="ix-title">
+        <h3 class="xz-index__title" id="ix-title">Selected work</h3>
+        <ol class="xz-index" id="ix-demo">
+          <li><button class="xz-index__item" type="button" aria-pressed="true" data-shows="A map of a city's trees">Tree map</button></li>
+          <li><button class="xz-index__item" type="button" aria-pressed="false" data-shows="A shop for a pottery studio">Pottery studio</button></li>
+          <li><button class="xz-index__item" type="button" aria-pressed="false" data-shows="A course catalogue for a college">Course catalogue</button></li>
+          <li><button class="xz-index__item" type="button" aria-pressed="false" data-shows="A gallery of scanned paintings">Painting scans</button></li>
+        </ol>
+      </nav>
+      <p class="xz-text-muted" id="ix-shows" aria-live="polite" style="margin: 0; max-width: 16rem">A map of a city's trees</p>
+    </div>
+  </div>
+  <div class="doc-table-wrap"><table class="doc-table">
+    <thead><tr><th>Class</th><th>Use</th></tr></thead>
+    <tbody>
+      <tr><td><code>ol.xz-index</code></td><td>The list. Numbers come from the stylesheet, two digits each.</td></tr>
+      <tr><td><code>xz-index__item</code></td><td>On each link or button. <code>aria-current="page"</code> or <code>aria-pressed="true"</code> marks the current row.</td></tr>
+      <tr><td><code>xz-index__title</code></td><td>A heading above the list.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
 <!-- ================= FAMILY: NAVIGATION ================= -->
 <p class="doc-family-label" id="family-navigation">Navigation</p>
 <!-- ================= NAVIGATION ================= -->
@@ -1457,8 +1194,8 @@
     <li class="is-here"><i class="doc-family__icon" data-xz-icon="list-ordered" data-size="sm"></i><a class="doc-family__name xz-link" href="#wizard">Wizard steps</a><span class="doc-family__where">Components</span></li>
     <li><i class="doc-family__icon" data-xz-icon="monitor" data-size="sm"></i><a class="doc-family__name xz-link" href="blocks.html#navbar">Overlay navbar</a><span class="doc-family__where">Blocks</span></li>
     <li><i class="doc-family__icon" data-xz-icon="columns-3" data-size="sm"></i><a class="doc-family__name xz-link" href="blocks.html#tabs-expand">Expanding tabs</a><span class="doc-family__where">Blocks</span></li>
-    <li><i class="doc-family__icon" data-xz-icon="list-ordered" data-size="sm"></i><a class="doc-family__name xz-link" href="effects.html#index-menu">Index menu</a><span class="doc-family__where">Effects</span></li>
-    <li><i class="doc-family__icon" data-xz-icon="list" data-size="sm"></i><a class="doc-family__name xz-link" href="effects.html#index-list">Index list</a><span class="doc-family__where">Effects</span></li>
+    <li><i class="doc-family__icon" data-xz-icon="list-ordered" data-size="sm"></i><a class="doc-family__name xz-link" href="components.html#index-menu">Index menu</a><span class="doc-family__where">Effects</span></li>
+    <li><i class="doc-family__icon" data-xz-icon="list" data-size="sm"></i><a class="doc-family__name xz-link" href="components.html#index-list">Index list</a><span class="doc-family__where">Effects</span></li>
     <li class="is-here"><i class="doc-family__icon" data-xz-icon="menu" data-size="sm"></i><a class="doc-family__name xz-link" href="#navigation--footer">Footer</a><span class="doc-family__where">Components</span></li>
   </ul>
 
@@ -1774,6 +1511,91 @@
   </table></div>
 </section>
 
+<!-- ================= RAIL SIDEBAR ================= -->
+<section class="doc-section" id="rail" data-doc-file="tools">
+  <h2>Rail sidebar</h2>
+  <p>The sidebar as a column of icons, for tool screens that need the room. Each link keeps its words for screen readers; a tooltip shows them to everyone else. <code class="xz-code">data-tone</code> gives a row a coloured edge for a live state. Since 0.10.0 the rail itself is in the main stylesheet, with a button that folds any sidebar into it and back: see <a class="xz-link" href="components.html#navigation--rail">Sidebar that folds to icons</a>. The tools pack adds the lit rows.</p>
+  <p class="doc-family-note"><i data-xz-icon="layers" data-size="sm"></i><span>Part of the <a class="xz-link" href="components.html#navigation--family">navigation family</a>: every way to move around.</span></p>
+  <div class="doc-example" data-layout="block">
+    <div style="display: flex; height: 19rem; border: 1px solid var(--xz-border); border-radius: var(--xz-radius-surface); overflow: hidden">
+      <nav class="xz-sidebar xz-sidebar--rail" aria-label="Teacher tools">
+        <div class="xz-sidebar__header"><i data-xz-icon="graduation-cap"></i></div>
+        <ul class="xz-sidebar__nav xz-sidebar__section">
+          <li><a class="xz-sidebar__link" href="#rail" aria-current="page" data-xz-tooltip="Dashboard"><i data-xz-icon="layout-dashboard"></i>Dashboard</a></li>
+          <li><a class="xz-sidebar__link" href="#rail" data-tone="danger" data-xz-tooltip="Live class, on air"><i data-xz-icon="radio"></i>Live class, on air</a></li>
+          <li><a class="xz-sidebar__link" href="#rail" data-xz-tooltip="Learners"><i data-xz-icon="users"></i>Learners</a></li>
+          <li><a class="xz-sidebar__link" href="#rail" data-xz-tooltip="Tests"><i data-xz-icon="list-checks"></i>Tests</a></li>
+          <li><a class="xz-sidebar__link" href="#rail" data-xz-tooltip="Fees, 3 overdue"><i data-xz-icon="indian-rupee"></i>Fees <span class="xz-badge xz-badge--count">3</span></a></li>
+        </ul>
+        <div class="xz-sidebar__footer"><a class="xz-sidebar__link" href="#rail" data-xz-tooltip="Settings"><i data-xz-icon="settings"></i>Settings</a></div>
+      </nav>
+      <div style="flex: 1; min-width: 0; padding: var(--xz-space-5)">
+        <p class="xz-overline">Dashboard</p>
+        <p class="xz-small">The rail leaves the rest of the screen to the work. Point at an icon, or move to it with Tab, to see its name.</p>
+      </div>
+    </div>
+  </div>
+  <div class="doc-table-wrap"><table class="doc-table">
+    <thead><tr><th>Class or attribute</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td><code>xz-sidebar--rail</code></td><td>On the kit's <code>xz-sidebar</code>. The words stay in each link, hidden from sight; add <code>data-xz-tooltip</code> with the same words. Section headings become thin lines.</td></tr>
+      <tr><td><code>data-tone</code></td><td>On an <code>xz-sidebar__link</code>: <code>success</code>, <code>danger</code>, <code>warning</code> or <code>accent</code>. Say the state in the link's words too, such as "Live class, on air".</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- ================= INDEX MENU ================= -->
+<section class="doc-section" id="index-menu" data-doc-file="fx">
+  <h2>Index menu</h2>
+  <p class="doc-family-note"><i data-xz-icon="layers" data-size="sm"></i><span>Part of the <a class="xz-link" href="components.html#navigation--family">navigation family</a>: every way to move around.</span></p>
+  <p>Big numbered rows for a site's main pages, the name at the start and its number at the end. The current page, and the row under the pointer, turn to reverse colours. Prompt links for elsewhere go underneath. Open it in <code class="xz-code">xz-drawer--index</code>, a drawer without a box that dims the page behind it, with a "Close" button in words.</p>
+  <div class="doc-example" data-layout="block">
+    <div style="display: flex; justify-content: flex-end; width: 100%">
+      <button class="xz-closeword" type="button" data-xz-open="#ix-menu">Menu<i data-xz-icon="menu" data-size="sm"></i></button>
+    <dialog class="xz-drawer xz-drawer--index" id="ix-menu" aria-label="Menu">
+      <div class="xz-drawer__header">
+        <button class="xz-closeword" type="button" data-xz-close>Close<i data-xz-icon="x" data-size="sm"></i></button>
+      </div>
+      <div class="xz-drawer__body">
+        <ol class="xz-indexmenu">
+          <li><a class="xz-indexmenu__link" href="#index-menu" aria-current="page">Home<span class="xz-indexmenu__num">01</span></a></li>
+          <li><a class="xz-indexmenu__link" href="#index-menu">About<span class="xz-indexmenu__num">02</span></a></li>
+          <li><a class="xz-indexmenu__link" href="#index-menu">Work<span class="xz-indexmenu__num">03</span></a></li>
+          <li><a class="xz-indexmenu__link" href="#index-menu">Notes<span class="xz-indexmenu__num">04</span></a></li>
+          <li><a class="xz-indexmenu__link" href="#index-menu">Contact<span class="xz-indexmenu__num">05</span></a></li>
+        </ol>
+        <ul class="xz-prompts" aria-label="Elsewhere">
+          <li><a class="xz-link--prompt" href="#index-menu">Mail</a></li>
+          <li><a class="xz-link--prompt" href="#index-menu">LinkedIn</a></li>
+          <li><a class="xz-link--prompt" href="#index-menu">Instagram</a></li>
+        </ul>
+      </div>
+    </dialog>
+    </div>
+  </div>
+  <h3 id="index-menu--inline">On the page</h3>
+  <p>The same list works without the drawer, for a site map or a footer.</p>
+  <div class="doc-example" data-layout="block">
+    <nav aria-label="Pages" style="width: min(100%, 20rem); margin-inline: auto">
+      <ol class="xz-indexmenu">
+        <li><a class="xz-indexmenu__link" href="#index-menu--inline">Home<span class="xz-indexmenu__num">01</span></a></li>
+        <li><a class="xz-indexmenu__link" href="#index-menu--inline" aria-current="page">About<span class="xz-indexmenu__num">02</span></a></li>
+        <li><a class="xz-indexmenu__link" href="#index-menu--inline">Work<span class="xz-indexmenu__num">03</span></a></li>
+        <li><a class="xz-indexmenu__link" href="#index-menu--inline">Contact<span class="xz-indexmenu__num">04</span></a></li>
+      </ol>
+    </nav>
+  </div>
+  <div class="doc-table-wrap"><table class="doc-table">
+    <thead><tr><th>Class</th><th>Use</th></tr></thead>
+    <tbody>
+      <tr><td><code>ol.xz-indexmenu</code></td><td>The list of pages.</td></tr>
+      <tr><td><code>xz-indexmenu__link</code>, <code>xz-indexmenu__num</code></td><td>Each row and its number. <code>aria-current="page"</code> marks the page you are on.</td></tr>
+      <tr><td><code>xz-drawer--index</code></td><td>On a <code>dialog.xz-drawer</code>: no box, the page dimmed, the menu at the top end corner. Opens with <code>data-xz-open</code>, closes with Escape or <code>data-xz-close</code>.</td></tr>
+      <tr><td><code>xz-closeword</code></td><td>A button in words, such as "Menu" or "Close", with an icon after it.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
 <!-- ================= FAMILY: PANELS ================= -->
 <p class="doc-family-label" id="family-panels">Panels</p>
 <!-- ================= TABS ================= -->
@@ -1965,7 +1787,7 @@
     <li class="is-here"><i class="doc-family__icon" data-xz-icon="list" data-size="sm"></i><a class="doc-family__name xz-link" href="#context-menu">Context menu</a><span class="doc-family__where">Components</span></li>
     <li class="is-here"><i class="doc-family__icon" data-xz-icon="command" data-size="sm"></i><a class="doc-family__name xz-link" href="#command-palette">Command palette</a><span class="doc-family__where">Components</span></li>
     <li class="is-here"><i class="doc-family__icon" data-xz-icon="layout-grid" data-size="sm"></i><a class="doc-family__name xz-link" href="#mega-menu">Mega menu</a><span class="doc-family__where">Components › Navigation</span></li>
-    <li><i class="doc-family__icon" data-xz-icon="menu" data-size="sm"></i><a class="doc-family__name xz-link" href="tools.html#menu-bar">Menu bar</a><span class="doc-family__where">Tools</span></li>
+    <li><i class="doc-family__icon" data-xz-icon="menu" data-size="sm"></i><a class="doc-family__name xz-link" href="components.html#menu-bar">Menu bar</a><span class="doc-family__where">Tools</span></li>
   </ul>
   <p>Keyboard: Enter or the Down arrow opens the menu, arrows move between items, Escape closes it and returns focus to the button.</p>
 
@@ -2080,6 +1902,94 @@
       <tr><td><code>data-xz-recent="name"</code> <code>data-xz-max</code></td><td>Remember recent picks on this device, and the most results to show (50).</td></tr>
       <tr><td><code>Xsenze.command.open(options)</code></td><td>Opens a palette with <code>items</code> and <code>providers</code>; returns a promise of the chosen item, or <code>null</code>. <code>Xsenze.command.register()</code> adds items to a palette in the page.</td></tr>
       <tr><td><code>xz:command</code></td><td>Fires when an item is chosen, with <code>item</code>, <code>query</code> and <code>action</code>. Call <code>preventDefault()</code> to stop the link from opening.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- ================= MENU BAR ================= -->
+<section class="doc-section" id="menu-bar" data-doc-file="tools">
+  <h2>Menu bar</h2>
+  <p>File, Edit and View menus for editor screens, such as a question paper or a certificate. Menus hold actions, tick items that switch something on and off, dot items that pick one of a group, and submenus. Ticks and dots change without closing the menu. Left and Right move along the bar, Down opens a menu, Escape closes it, and a letter jumps to the item that starts with it.</p>
+  <p class="doc-family-note"><i data-xz-icon="layers" data-size="sm"></i><span>Part of the <a class="xz-link" href="components.html#menu--family">menus family</a>: every menu side by side.</span></p>
+  <div class="doc-example" data-layout="block">
+    <div style="max-width: 40rem; border: 1px solid var(--xz-border); border-radius: var(--xz-radius-surface); overflow: hidden">
+      <ul class="xz-menubar" data-xz-menubar aria-label="Question paper" id="mb-demo">
+        <li>
+          <button class="xz-menubar__trigger" type="button">File</button>
+          <ul class="xz-menu__list">
+            <li><button class="xz-menu__item" type="button" data-xz-shortcut="mod+alt+n">New paper</button></li>
+            <li><button class="xz-menu__item" type="button" data-xz-shortcut="mod+o">Open…</button></li>
+            <li>
+              <button class="xz-menu__item" type="button">Open recent</button>
+              <ul class="xz-menu__list">
+                <li><button class="xz-menu__item" type="button">Unit test 3: Algebra</button></li>
+                <li><button class="xz-menu__item" type="button">Mock test: Physics</button></li>
+                <li><button class="xz-menu__item" type="button">Weekly quiz 12</button></li>
+              </ul>
+            </li>
+            <li class="xz-menu__separator"></li>
+            <li>
+              <button class="xz-menu__item" type="button">Export as</button>
+              <ul class="xz-menu__list">
+                <li><button class="xz-menu__item" type="button">PDF</button></li>
+                <li><button class="xz-menu__item" type="button">Word document</button></li>
+                <li><button class="xz-menu__item" type="button">Answer key only</button></li>
+              </ul>
+            </li>
+            <li><button class="xz-menu__item" type="button" data-xz-shortcut="mod+p">Print</button></li>
+            <li class="xz-menu__separator"></li>
+            <li><button class="xz-menu__item xz-menu__item--danger" type="button">Delete paper</button></li>
+          </ul>
+        </li>
+        <li>
+          <button class="xz-menubar__trigger" type="button">Edit</button>
+          <ul class="xz-menu__list">
+            <li><button class="xz-menu__item" type="button" data-xz-shortcut="mod+z">Undo</button></li>
+            <li><button class="xz-menu__item" type="button" data-xz-shortcut="mod+shift+z">Redo</button></li>
+            <li class="xz-menu__separator"></li>
+            <li><button class="xz-menu__item" type="button" data-xz-shortcut="mod+d">Duplicate question</button></li>
+            <li><button class="xz-menu__item" type="button" disabled>Paste as plain text</button></li>
+          </ul>
+        </li>
+        <li>
+          <button class="xz-menubar__trigger" type="button">View</button>
+          <ul class="xz-menu__list">
+            <li><button class="xz-menu__item" type="button" role="menuitemcheckbox" aria-checked="true">Show answers</button></li>
+            <li><button class="xz-menu__item" type="button" role="menuitemcheckbox">Show marks</button></li>
+            <li class="xz-menu__separator"></li>
+            <li>
+              <ul class="xz-menu__group" aria-label="Zoom">
+                <li><button class="xz-menu__item" type="button" role="menuitemradio">75%</button></li>
+                <li><button class="xz-menu__item" type="button" role="menuitemradio" aria-checked="true">100%</button></li>
+                <li><button class="xz-menu__item" type="button" role="menuitemradio">125%</button></li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+        <li>
+          <button class="xz-menubar__trigger" type="button">Help</button>
+          <ul class="xz-menu__list">
+            <li><button class="xz-menu__item" type="button" data-xz-shortcut="mod+/">Keyboard shortcuts</button></li>
+            <li><a class="xz-menu__item" href="#menu-bar">Writing good questions</a></li>
+          </ul>
+        </li>
+      </ul>
+      <div class="xz-panel__row" style="border-top: 0"><span class="xz-text-muted">Chosen</span><output class="xz-panel__value" id="mb-chosen">Nothing yet</output></div>
+    </div>
+  </div>
+  <div class="doc-table-wrap"><table class="doc-table">
+    <thead><tr><th>Class or attribute</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td><code>xz-menubar</code> + <code>data-xz-menubar</code></td><td>On a <code>ul</code> with an <code>aria-label</code>. Each <code>li</code> holds an <code>xz-menubar__trigger</code> button and its <code>xz-menu__list</code>.</td></tr>
+      <tr><td><code>xz-menu__item</code></td><td>A button, or a link for a page. <code>disabled</code> greys it out; <code>xz-menu__item--danger</code> marks a risky action.</td></tr>
+      <tr><td>A nested <code>xz-menu__list</code></td><td>After an item, makes it open a submenu. Right opens it and Left closes it (the other way round in right-to-left pages).</td></tr>
+      <tr><td><code>role="menuitemcheckbox"</code></td><td>A tick item. <code>aria-checked="true"</code> starts it ticked.</td></tr>
+      <tr><td><code>role="menuitemradio"</code> in <code>xz-menu__group</code></td><td>Dot items; one in the group is picked. Give the group an <code>aria-label</code>.</td></tr>
+      <tr><td><code>xz-menu__separator</code></td><td>A line between groups of items.</td></tr>
+      <tr><td><code>data-xz-shortcut="mod+o"</code></td><td>Shows the key label (Ctrl O, or ⌘O on Apple devices) and sets <code>aria-keyshortcuts</code>. The menu does not run the shortcut; your page does.</td></tr>
+      <tr><td><code>data-action</code></td><td>The name sent with the event. The item's words are used without it.</td></tr>
+      <tr><td><code>xz:action</code></td><td>Fires on every choice, with <code>event.detail.action</code>, <code>item</code> and, for ticks and dots, <code>checked</code>.</td></tr>
+      <tr><td><code>element.xzMenubar</code></td><td><code>open('File')</code> and <code>close()</code>.</td></tr>
     </tbody>
   </table></div>
 </section>
@@ -2833,7 +2743,7 @@
 </section>
 
 <!-- ================= CHARTS ================= -->
-<section class="doc-section" id="charts">
+<section class="doc-section" id="charts" data-doc-file="charts">
   <h2>Charts</h2>
   <p>Bar, line, area, donut, pie, radar and radial charts, drawn from a table in the page. The table stays for screen readers and behind a "Show table" link, so the numbers are never only in a picture. Hover a chart, or Tab to it and use the arrow keys. Charts are an optional file: add <code class="xz-code">xsenze-charts.min.js</code> after the main script on pages that show them.</p>
   <h3 id="charts--bar">Bar</h3>
@@ -3203,7 +3113,7 @@
 <!-- ================= VIDEO AND AUDIO PLAYER ================= -->
 <section class="doc-section" id="player">
   <h2>Video and audio player</h2>
-  <p class="doc-family-note"><i data-xz-icon="layers" data-size="sm"></i><span>Media: for a short spoken hello on a round photo, see the <a class="xz-link" href="effects.html#voice-note">voice note</a> in the effects pack.</span></p>
+  <p class="doc-family-note"><i data-xz-icon="layers" data-size="sm"></i><span>Media: for a short spoken hello on a round photo, see the <a class="xz-link" href="components.html#voice-note">voice note</a> in the effects pack.</span></p>
   <p>Kit controls over the browser's own player: play, time, seek, volume, speed, captions and full screen. Write a normal <code class="xz-code">video</code> or <code class="xz-code">audio</code> element with <code class="xz-code">controls</code>; the script swaps in the kit controls, and without it the browser's controls still work.</p>
   <p>Keyboard, with focus anywhere in the player: Space or K plays and pauses, Left and Right jump 5 seconds, M mutes, F goes full screen.</p>
   <h3 id="player--video">Video</h3>
@@ -3233,6 +3143,55 @@
       <tr><td><code>data-xz-resume="key"</code></td><td>Remembers where the person stopped, on this device, and starts there next time.</td></tr>
       <tr><td><code>track kind="captions"</code></td><td>Adds a CC button. Give every lesson video captions.</td></tr>
       <tr><td><code>xz-player__meta</code></td><td>Audio only: cover, <code>__title</code> and <code>__subtitle</code> above the controls.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- ================= VOICE NOTE ================= -->
+<section class="doc-section" id="voice-note" data-doc-file="fx">
+  <h2>Voice note</h2>
+  <p class="doc-family-note"><i data-xz-icon="layers" data-size="sm"></i><span>Media: the full <a class="xz-link" href="components.html#player">video and audio player</a> is in Components.</span></p>
+  <p>A round photo of the person speaking that plays a short recording: a play button sits on its edge, a ring round the photo fills as it plays, and the time shows beside it. For a project page or a hello on a contact page. The button names what it plays and says whether it is playing.</p>
+  <div class="doc-example">
+    <div class="xz-talk" data-xz-talk>
+      <button class="xz-talk__face" type="button" aria-label="Play the project presentation">
+        <img src="assets/photos/bust.jpg" alt="">
+        <span class="xz-talk__play"><i data-xz-icon="play" data-size="sm"></i><i data-xz-icon="pause" data-size="sm"></i></span>
+      </button>
+      <p class="xz-talk__label">Project presentation <span class="xz-talk__time">0:00 / 0:12</span></p>
+      <audio src="assets/audio/sample-note.wav" preload="metadata"></audio>
+    </div>
+  </div>
+  <div class="doc-table-wrap"><table class="doc-table">
+    <thead><tr><th>Part</th><th>Use</th></tr></thead>
+    <tbody>
+      <tr><td><code>data-xz-talk</code></td><td>On the box: a <code>.xz-talk__face</code> button with the photo and a <code>.xz-talk__play</code> holding a play and a pause icon, a <code>.xz-talk__label</code> with a <code>.xz-talk__time</code>, and an <code>audio</code> element.</td></tr>
+      <tr><td><code>--xz-talk-size</code></td><td>The photo's size (7.5rem).</td></tr>
+    </tbody>
+  </table></div>
+  <p>The sample is a short chord made for the kit; use your own recording, and give a written version nearby for people who cannot listen.</p>
+</section>
+
+<!-- ================= BEFORE AND AFTER ================= -->
+<section class="doc-section" id="before-after" data-doc-file="tools">
+  <h2>Before and after</h2>
+  <p>Two pictures in one frame with a line between them: a scan before and after clean-up, a photo before and after a filter, a design before and after feedback. Drag anywhere on the picture, or focus it and use the arrow keys, Home and End. Without the script the two pictures sit side by side.</p>
+  <p class="doc-family-note"><i data-xz-icon="layers" data-size="sm"></i><span>Compares two pictures. To compare options, such as plans or prices, use <a class="xz-link" href="blocks.html#compare">Compare</a> in Blocks.</span></p>
+  <div class="doc-example" data-layout="block">
+    <figure class="xz-beforeafter" data-xz-beforeafter data-xz-before="Scanned" data-xz-after="Cleaned" aria-label="Answer sheet, scanned and cleaned" style="max-width: 40rem">
+      <img src="media/scan-before.svg" alt="Answer sheet as scanned: yellowed paper and faint pencil">
+      <img src="media/scan-after.svg" alt="The same sheet cleaned: white paper and dark ink">
+      <figcaption>Drag the line, or focus the picture and use the arrow keys.</figcaption>
+    </figure>
+  </div>
+  <div class="doc-table-wrap"><table class="doc-table">
+    <thead><tr><th>Class or attribute</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td><code>xz-beforeafter</code> + <code>data-xz-beforeafter</code></td><td>On a <code>figure</code> with two pictures (<code>img</code>, <code>picture</code>, <code>video</code> or <code>svg</code>) of the same shape, and an optional <code>figcaption</code>. Give it an <code>aria-label</code>.</td></tr>
+      <tr><td><code>data-xz-before</code>, <code>data-xz-after</code></td><td>The two tags. "Before" and "After" unless set.</td></tr>
+      <tr><td><code>data-xz-start="30"</code></td><td>Where the line starts, in per cent. 50 unless set.</td></tr>
+      <tr><td><code>xz:compare</code></td><td>Fires as the line moves, with <code>event.detail.position</code>.</td></tr>
+      <tr><td><code>element.xzBeforeafter</code></td><td><code>set(30)</code> and <code>get()</code>.</td></tr>
     </tbody>
   </table></div>
 </section>
@@ -3315,7 +3274,7 @@
 </section>
 
 <!-- ================= CHAT AND AI ================= -->
-<section class="doc-section" id="chat">
+<section class="doc-section" id="chat" data-doc-file="apps">
   <h2>Chat and AI</h2>
   <p>A message list and a prompt box, for a help desk, a mentor chat or an AI assistant. People's messages sit in a filled bubble. Replies read as plain text with the kit's prose styles, so lists, code and links in an answer look right. The kit runs the list and the box; your page sends the message and writes the reply.</p>
   <p>The chat and the quiz live in <code class="xz-code">xsenze-apps.min.js</code>. Load it after the main script, on the pages that use them.</p>
@@ -3482,10 +3441,10 @@
 </section>
 
 <!-- ================= QUIZ AND QUESTIONNAIRE ================= -->
-<section class="doc-section" id="quiz">
+<section class="doc-section" id="quiz" data-doc-file="apps">
   <h2>Quiz and questionnaire</h2>
   <p>A test or a survey, one question at a time, with a count, a progress bar, Flag for review and a review grid before submitting. Choose a mode:</p>
-  <p class="doc-family-note"><i data-xz-icon="layers" data-size="sm"></i><span>For a countdown on any page, such as an activity timer, use the <a class="xz-link" href="tools.html#readouts--timer">timer</a> in Tools.</span></p>
+  <p class="doc-family-note"><i data-xz-icon="layers" data-size="sm"></i><span>For a countdown on any page, such as an activity timer, use the <a class="xz-link" href="components.html#readouts--timer">timer</a> in Tools.</span></p>
   <ul>
     <li><strong>Practice</strong> scores in the browser and shows why each answer is right.</li>
     <li><strong>Exam</strong> sends the answers to your server. The right answers are never in the page.</li>
@@ -3541,8 +3500,6 @@
 </div>
 <footer data-doc-footer></footer>
 <script>
-  // The indeterminate checkbox state can only be set from script.
-  document.getElementById('ch-indeterminate').indeterminate = true;
   // Toast with an action, from the API.
   document.getElementById('ov-toast-undo').addEventListener('click', () => {
     Xsenze.toast({
@@ -3560,14 +3517,7 @@
   });
   // Phase 2 demos stay on this page and show what happened in a toast.
   document.getElementById('ctx-demo').addEventListener('xz:action', (e) => Xsenze.toast({ message: 'Action: ' + e.detail.action }));
-  document.getElementById('search-demo').addEventListener('xz:select', (e) => { e.preventDefault(); Xsenze.toast({ message: 'Opened ' + e.detail.item.label }); });
-  document.getElementById('search-demo').addEventListener('xz:search', (e) => { e.preventDefault(); Xsenze.toast({ message: 'Searched for ' + e.detail.query }); });
   document.getElementById('wizard-demo').addEventListener('submit', (e) => { e.preventDefault(); Xsenze.toast({ title: 'Learner enrolled', message: 'Welcome email sent.', variant: 'success' }); });
-  // The validation demo should not navigate when it passes.
-  document.getElementById('val-form').addEventListener('submit', (event) => {
-    event.preventDefault();
-    Xsenze.toast({ message: 'Account created', variant: 'success' });
-  });
   // Command palette demo: actions show a toast, "Switch theme" switches it.
   document.getElementById('palette-demo')?.addEventListener('xz:command', (e) => {
     if (!e.detail.action) return;
@@ -3644,6 +3594,44 @@
   document.getElementById('quiz-demo')?.addEventListener('xz:quiz', (e) => {
     if (e.detail.reason === 'time') Xsenze.toast({ message: 'Time is up. Your answers were marked.' });
   });
+  {
+  // Menu bar demo: show the last choice.
+  const chosen = document.getElementById('mb-chosen');
+  document.getElementById('mb-demo').addEventListener('xz:action', (e) => {
+    chosen.textContent = e.detail.checked === undefined ? e.detail.action : `${e.detail.action}: ${e.detail.checked ? 'on' : 'off'}`;
+  });
+  // Index list demo: one row pressed at a time, and the words beside it follow.
+  const ix = document.getElementById('ix-demo');
+  const shows = document.getElementById('ix-shows');
+  ix.addEventListener('click', (e) => {
+    const btn = e.target.closest('.xz-index__item');
+    if (!btn) return;
+    for (const b of ix.querySelectorAll('.xz-index__item')) b.setAttribute('aria-pressed', String(b === btn));
+    shows.textContent = btn.dataset.shows;
+  });
+  // Preloader demo: Play fills both preloaders over about two seconds; Reset empties them.
+  const loaders = ['pl-ring', 'pl-book'].map((id) => document.getElementById(id));
+  let playing = 0;
+  document.getElementById('pl-play').addEventListener('click', () => {
+    clearInterval(playing);
+    loaders.forEach((l) => l.xzPreloader?.reset());
+    let share = 0;
+    playing = setInterval(() => {
+      share += 0.08 + Math.random() * 0.08;
+      loaders.forEach((l) => (share >= 1 ? l.xzPreloader?.done() : l.xzPreloader?.set(share)));
+      if (share >= 1) clearInterval(playing);
+    }, 180);
+  });
+  document.getElementById('pl-reset').addEventListener('click', () => {
+    clearInterval(playing);
+    loaders.forEach((l) => l.xzPreloader?.reset());
+  });
+  // Odometer demo: roll the three numbers again.
+  document.getElementById('odometer-replay').addEventListener('click', () => {
+    for (const el of document.querySelectorAll('#odometer [data-xz-odometer]')) el.xzOdometer?.play();
+  });
+  
+  }
 </script>
 </body>
 </html>
