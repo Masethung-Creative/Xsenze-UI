@@ -34,8 +34,8 @@
   <h2>Inventory</h2>
   <p>Every effect planned for this pack, and where each one is. <strong>New</strong> parts are on this page now. One part is <strong>waiting</strong> for a choice of font. Parts that are <strong>left out</strong> say why, and what to use instead.</p>
   <dl class="xz-readings" style="margin-block: var(--xz-space-4) var(--xz-space-6)">
-    <div class="xz-readings__item" style="--xz-level: 100%"><dt>Parts listed</dt><dd>34</dd></div>
-    <div class="xz-readings__item xz-readings__item--success" style="--xz-level: 94%"><dt>New on this page</dt><dd>32</dd></div>
+    <div class="xz-readings__item" style="--xz-level: 100%"><dt>Parts listed</dt><dd>36</dd></div>
+    <div class="xz-readings__item xz-readings__item--success" style="--xz-level: 94%"><dt>New on this page</dt><dd>34</dd></div>
     <div class="xz-readings__item" style="--xz-level: 5%"><dt>Waiting for a choice</dt><dd>1</dd></div>
     <div class="xz-readings__item xz-readings__item--warning" style="--xz-level: 6%"><dt>Left out</dt><dd>1</dd></div>
   </dl>
@@ -72,6 +72,8 @@
       <tr><td>Index menu</td><td>Big numbered rows; the current row in reverse colours</td><td><a class="xz-link" href="#index-menu"><code>xz-indexmenu</code></a>, <code>xz-drawer--index</code></td><td>New</td></tr>
       <tr><td>Project strip</td><td>Projects on a band through a wide lens that you drag, flick and filter</td><td><a class="xz-link" href="#strip"><code>data-xz-strip</code></a></td><td>New</td></tr>
       <tr><td>Roll-away grid</td><td>The strip's grid view: cards roll back over a fold as they scroll up</td><td><a class="xz-link" href="#strip"><code>data-xz-view="grid"</code></a></td><td>New</td></tr>
+      <tr><td>Hover preview</td><td>A smaller window with a second picture or video opens on a project card</td><td><a class="xz-link" href="#strip"><code>.xz-strip__peek</code></a></td><td>New</td></tr>
+      <tr><td>Roll-away pictures</td><td>Pictures in a page curl back over a fold as it scrolls</td><td><a class="xz-link" href="#roll"><code>data-xz-roll</code></a></td><td>New</td></tr>
       <tr><td>Curved-screen showcase</td><td>An index list that switches the picture on a curved screen</td><td><a class="xz-link" href="#showcase"><code>data-xz-showcase</code></a></td><td>New</td></tr>
     </tbody>
   </table></div>
@@ -99,7 +101,7 @@
       <tr><td>Pixel preloader</td><td>A pixel picture on a grid, the word "Loading" and a thin bar</td><td><a class="xz-link" href="#preloader"><code>data-xz-preloader</code></a>, in the <a class="xz-link" href="components.html#loading--family">loaders family</a></td><td>New</td></tr>
       <tr><td>Pixel display text</td><td>Dot-matrix lettering for big titles</td><td>Waiting for a choice: a free pixel font for titles, or the kit's own font</td><td>Waiting</td></tr>
       <tr><td>Closing section</td><td>A full-height photo with a big title, links and small print</td><td><a class="xz-link" href="#closing"><code>xz-closing</code></a></td><td>New</td></tr>
-      <tr><td>Portfolio pages</td><td>A home page, a project page and a contact page built from these parts</td><td><a class="xz-link" href="templates.html#portfolio">Portfolio template</a></td><td>New</td></tr>
+      <tr><td>Portfolio pages</td><td>A home page, an about page, seven project pages and a contact page built from these parts</td><td><a class="xz-link" href="templates.html#portfolio">Portfolio template</a></td><td>New</td></tr>
     </tbody>
   </table></div>
 </section>
@@ -107,7 +109,7 @@
 <!-- ================= ADD THE FILE ================= -->
 <section class="doc-section" id="add-effects">
   <h2>Add the effects file</h2>
-  <p>The pack is one stylesheet and one script. Load them after the kit's own files, on the pages that use them. The stylesheet alone covers the still parts: the old-TV screen, lists, links, the menu, notes, marks and small print. The dot-matrix picture, bead trail, voxel pictures, ink brush, film frame, tape, odometer, goo reveal, project strip, photo and dots, voice note, sway, text scramble, glitch band, water reflection, preloader, showcase and 2.5D scene also need the script.</p>
+  <p>The pack is one stylesheet and one script. Load them after the kit's own files, on the pages that use them. The stylesheet alone covers the still parts: the old-TV screen, lists, links, the menu, notes, marks and small print. The dot-matrix picture, bead trail, voxel pictures, ink brush, film frame, tape, odometer, goo reveal, project strip, roll-away pictures, photo and dots, voice note, sway, text scramble, glitch band, water reflection, preloader, showcase and 2.5D scene also need the script.</p>
   <h3 id="add-effects--cdn">From the CDN</h3>
   <textarea class="doc-snippet" data-lang="html" hidden>
     <link rel="stylesheet" href="__XZ_CDN__/xsenze.min.css">
@@ -135,7 +137,7 @@
     <thead><tr><th>File</th><th>Size, gzipped</th><th>Holds</th></tr></thead>
     <tbody>
       <tr><td><code>xsenze-fx.min.css</code></td><td data-doc-size="fxCss">4 KB</td><td>Every style on this page</td></tr>
-      <tr><td><code>xsenze-fx.min.js</code></td><td data-doc-size="fx">7 KB</td><td>Dot-matrix picture, bead trail, voxel relief and portrait, ink brush, film and tape, sway, text scramble, odometer, goo reveal, project strip, photo and dots, voice note, glitch band, water reflection, pixel preloader, showcase and 2.5D scene</td></tr>
+      <tr><td><code>xsenze-fx.min.js</code></td><td data-doc-size="fx">7 KB</td><td>Dot-matrix picture, bead trail, voxel relief and portrait, ink brush, film and tape, sway, text scramble, odometer, goo reveal, project strip, roll-away pictures, photo and dots, voice note, glitch band, water reflection, pixel preloader, showcase and 2.5D scene</td></tr>
     </tbody>
   </table></div>
   <h3 id="add-effects--tokens">Design tokens</h3>
@@ -259,7 +261,7 @@
 <section class="doc-section" id="split">
   <h2>Photo and dots</h2>
   <p class="doc-family-note"><i data-xz-icon="layers" data-size="sm"></i><span>Part of the dot family: the <a class="xz-link" href="#dot-picture">dot-matrix picture</a> draws a whole photo in coloured dots; this one keeps half of it a photo.</span></p>
-  <p>One picture, two ways: to the left of a line, the photo; to the right, the same picture in fine ink dots on paper, darker where the photo is darker, each dot wandering a little now and then. When it first comes into view the line sweeps in from the right, wide and ragged, and settles sharp and straight in 1.4 s. With the line at 0 the whole picture is dots, for a strip of a face or a quiet background.</p>
+  <p>One picture, two ways: to the left of a line, the photo; to the right, the same picture in fine ink dots on paper, darker where the photo is darker, each dot wandering a little now and then. When it first comes into view the line sweeps in from the right, wide and ragged, and settles sharp and straight in 1.4 s. With the line at 0 the whole picture is dots, for a strip of a face or a quiet background. The pointer stirs the dots near it, so a darker patch of them follows it, even through words laid on top of the picture.</p>
   <div class="doc-example" data-layout="block">
     <div data-xz-split="0.42" data-xz-dots="light" style="aspect-ratio: 16 / 9; max-width: 48rem">
       <img src="assets/photos/bust.jpg" alt="A marble head of a bearded man, half as a photo and half drawn in dots">
@@ -271,11 +273,12 @@
       <tr><td><code>data-xz-split</code></td><td>On a box holding one <code>img</code>. The number is where the line rests, as a share of the width; 0 is all dots.</td><td>0.4</td></tr>
       <tr><td><code>data-xz-dots="light"</code></td><td>Dots where the photo is light, for a pale subject on a dark background. Without it, dots gather where the photo is dark.</td><td>Dark</td></tr>
       <tr><td><code>data-xz-focus</code></td><td>Which part of the photo stays in view, as two shares, like <code>object-position</code>.</td><td>0.5 0.5</td></tr>
+      <tr><td><code>data-xz-no-push</code></td><td>The dots ignore the pointer.</td><td>Push on</td></tr>
       <tr><td><code>--xz-split-paper</code>, <code>--xz-split-ink</code></td><td>The paper and the dots' ink.</td><td>Cream, dark brown</td></tr>
       <tr><td><code>--xz-split-density</code></td><td>How many dots, 0 to 1.</td><td>0.95</td></tr>
     </tbody>
   </table></div>
-  <p>With less motion the line is already in place and the dots stand still. Without WebGL, or with a photo from another site that does not allow it, the photo stays as it is.</p>
+  <p>The push follows a mouse or pen. With less motion the line is already in place, the dots stand still and the pointer does not stir them. Without WebGL, or with a photo from another site that does not allow it, the photo stays as it is.</p>
 </section>
 
 <!-- ================= GLITCH BAND ================= -->
@@ -521,7 +524,7 @@
 <section class="doc-section" id="strip">
   <h2>Project strip</h2>
   <p class="doc-family-note"><i data-xz-icon="layers" data-size="sm"></i><span>Lists, links and menus: see also the <a class="xz-link" href="#showcase">showcase</a>, which switches one picture on a curved screen from an index list.</span></p>
-  <p>A list of projects in two views. <strong>Strip</strong>: the cards sit side by side on a band seen through a wide lens, so they bulge taller, fringe red and blue and blur towards the sides. Drag it, flick it, scroll sideways or use the arrow keys: it glides on a spring, settles on a card and loops round. The middle card gets a thin frame with a "+" at each corner and its title below. The faster it moves, the further it falls back and the wider the corners spread. <strong>Grid</strong>: two columns that scroll inside the box; near the top the cards roll back over a fold like paper round a drum, darkening and fading as they turn. Filters show one kind of project. The view turns a little with the pointer.</p>
+  <p>A list of projects in two views. <strong>Strip</strong>: the cards sit side by side on a band seen through a wide lens, so they bulge taller, fringe red and blue and blur towards the sides. Drag it, flick it, scroll sideways or use the arrow keys: it glides on a spring, settles on a card and loops round. The middle card gets a thin frame with a "+" at each corner and its title below. The faster it moves, the further it falls back and the wider the corners spread. <strong>Grid</strong>: two columns that scroll inside the box; near the top the cards roll back over a fold like paper round a drum, darkening and fading as they turn. Filters show one kind of project. The view turns a little with the pointer. <strong>Hover preview</strong>: a project can carry a second picture or a short muted video; on the strip's middle card, or the grid card under the pointer, it opens as a smaller rounded window near the bottom while the card dims round it, and a grid card gets a "+" at each corner.</p>
   <div class="doc-example" data-layout="block">
     <div style="width: 100%; padding: var(--xz-space-6) 0; color: #f4ede4; background: #1c1714; border-radius: var(--xz-radius-lg)">
   <div class="xz-strip" data-xz-strip aria-labelledby="strip" style="--xz-strip-height: 30rem">
@@ -538,13 +541,13 @@
     </div>
     <div class="xz-strip__stage">
     <ul class="xz-strip__list">
-      <li data-kind="web"><a href="#strip"><img src="assets/photos/night-street.jpg" alt="" loading="lazy"><span class="xz-strip__title">Night school</span><span class="xz-strip__sub">Website and timetable</span></a></li>
-      <li data-kind="web"><a href="#strip"><img src="assets/photos/lantern-alley.jpg" alt="" loading="lazy"><span class="xz-strip__title">Lantern lane</span><span class="xz-strip__sub">Restaurant booking</span></a></li>
-      <li data-kind="motion"><a href="#strip"><img src="assets/photos/circuit.jpg" alt="" loading="lazy"><span class="xz-strip__title">Electronics lab</span><span class="xz-strip__sub">Course film</span></a></li>
-      <li data-kind="web"><a href="#strip"><img src="assets/photos/alley.jpg" alt="" loading="lazy"><span class="xz-strip__title">Old town walks</span><span class="xz-strip__sub">Booking site</span></a></li>
-      <li data-kind="motion"><a href="#strip"><img src="assets/photos/bust.jpg" alt="" loading="lazy"><span class="xz-strip__title">Museum night</span><span class="xz-strip__sub">Opening titles</span></a></li>
-      <li data-kind="web"><a href="#strip"><img src="assets/photos/lane.jpg" alt="" loading="lazy"><span class="xz-strip__title">Garden quarter</span><span class="xz-strip__sub">Residents' app</span></a></li>
-      <li data-kind="motion"><a href="#strip"><img src="assets/photos/apartment.jpg" alt="" loading="lazy"><span class="xz-strip__title">Brick house</span><span class="xz-strip__sub">Show reel</span></a></li>
+      <li data-kind="web"><a href="#strip"><img src="assets/photos/night-street.jpg" alt="" loading="lazy"><img class="xz-strip__peek" src="assets/photos/lane.jpg" alt="" loading="lazy"><span class="xz-strip__title">Night school</span><span class="xz-strip__sub">Website and timetable</span></a></li>
+      <li data-kind="web"><a href="#strip"><img src="assets/photos/lantern-alley.jpg" alt="" loading="lazy"><img class="xz-strip__peek" src="assets/photos/alley.jpg" alt="" loading="lazy"><span class="xz-strip__title">Lantern lane</span><span class="xz-strip__sub">Restaurant booking</span></a></li>
+      <li data-kind="motion"><a href="#strip"><img src="assets/photos/circuit.jpg" alt="" loading="lazy"><img class="xz-strip__peek" src="assets/photos/apartment.jpg" alt="" loading="lazy"><span class="xz-strip__title">Electronics lab</span><span class="xz-strip__sub">Course film</span></a></li>
+      <li data-kind="web"><a href="#strip"><img src="assets/photos/alley.jpg" alt="" loading="lazy"><img class="xz-strip__peek" src="assets/photos/lantern-alley.jpg" alt="" loading="lazy"><span class="xz-strip__title">Old town walks</span><span class="xz-strip__sub">Booking site</span></a></li>
+      <li data-kind="motion"><a href="#strip"><img src="assets/photos/bust.jpg" alt="" loading="lazy"><img class="xz-strip__peek" src="assets/photos/circuit.jpg" alt="" loading="lazy"><span class="xz-strip__title">Museum night</span><span class="xz-strip__sub">Opening titles</span></a></li>
+      <li data-kind="web"><a href="#strip"><img src="assets/photos/lane.jpg" alt="" loading="lazy"><img class="xz-strip__peek" src="assets/photos/night-street.jpg" alt="" loading="lazy"><span class="xz-strip__title">Garden quarter</span><span class="xz-strip__sub">Residents' app</span></a></li>
+      <li data-kind="motion"><a href="#strip"><img src="assets/photos/apartment.jpg" alt="" loading="lazy"><img class="xz-strip__peek" src="assets/photos/bust.jpg" alt="" loading="lazy"><span class="xz-strip__title">Brick house</span><span class="xz-strip__sub">Show reel</span></a></li>
     </ul>
     </div>
   </div>
@@ -556,12 +559,35 @@
     <tbody>
       <tr><td><code>data-xz-strip</code></td><td>On the box; <code>="grid"</code> starts in the grid view.</td></tr>
       <tr><td><code>.xz-strip__list &gt; li</code></td><td>One project: a link holding an <code>img</code>, <code>.xz-strip__title</code> and <code>.xz-strip__sub</code>. <code>data-kind</code> on the <code>li</code> is what the filters match.</td></tr>
+      <tr><td><code>.xz-strip__peek</code></td><td>Optional, in a project's link: an <code>img</code> or a muted <code>video</code> for the hover preview. It stays hidden in the plain list.</td></tr>
       <tr><td><code>data-xz-filter</code></td><td>A button that shows one kind, or <code>all</code>.</td></tr>
       <tr><td><code>data-xz-view</code></td><td>A button for <code>strip</code> or <code>grid</code>.</td></tr>
       <tr><td><code>--xz-strip-height</code></td><td>The stage's height while it draws (34rem).</td></tr>
     </tbody>
   </table></div>
   <p>It needs WebGL 2 and a mouse or pen. On touch screens, without WebGL 2 or without the script, the same list shows as a row that scrolls sideways or as a grid, and the filters and view buttons still work. Sideways scrolling moves the strip; up and down scrolling moves the grid while it can, then the page. With less motion it moves without gliding and the view stays straight.</p>
+</section>
+
+<!-- ================= ROLL-AWAY PICTURES ================= -->
+<section class="doc-section" id="roll">
+  <h2>Roll-away pictures</h2>
+  <p class="doc-family-note"><i data-xz-icon="layers" data-size="sm"></i><span>The same roll as the <a class="xz-link" href="#strip">project strip</a>'s grid view, for ordinary pictures in a page.</span></p>
+  <p>As the page scrolls, each picture curls back over a fold line near the top of the window, like paper going round a drum, darkening and fading as it turns, instead of sliding out under a fixed header. Scroll the page past the pictures below to see it; the <a class="xz-link" href="templates.html#template-project">project page</a> uses it for its picture column.</p>
+  <div class="doc-example" data-layout="block">
+    <div data-xz-roll data-xz-fold="120" style="display: grid; gap: var(--xz-space-3); width: 100%; max-width: 40rem">
+      <figure style="margin: 0; overflow: hidden; border-radius: var(--xz-radius-md)"><img src="assets/photos/apartment.jpg" alt="A living room with a brick wall" style="display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover"></figure>
+      <figure style="margin: 0; overflow: hidden; border-radius: var(--xz-radius-md)"><img src="assets/photos/lantern-alley.jpg" alt="Paper lanterns over a narrow lane" style="display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover"></figure>
+    </div>
+  </div>
+  <div class="doc-table-wrap"><table class="doc-table">
+    <thead><tr><th>Attribute</th><th>Use</th><th>Default</th></tr></thead>
+    <tbody>
+      <tr><td><code>data-xz-roll</code></td><td>On a box of <code>figure</code>s holding one <code>img</code> each, or of <code>img</code>s.</td><td></td></tr>
+      <tr><td><code>data-xz-fold</code></td><td>Where the fold sits, in pixels from the top of the window; put it just under a fixed header.</td><td>64</td></tr>
+      <tr><td><code>data-xz-radius</code></td><td>How far the picture curls before it is gone, in pixels.</td><td>9/192 of the window's width, 40 to 110</td></tr>
+    </tbody>
+  </table></div>
+  <p>Each picture is drawn into its own canvas only while it crosses the fold; the rest of the time the picture itself shows. With less motion, or without the script, the pictures simply scroll.</p>
 </section>
 
 <!-- ================= PROMPT LINK ================= -->

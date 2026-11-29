@@ -1,4 +1,4 @@
-/*! Xsenze UI Kit v0.11.0 | MIT */
+/*! Xsenze UI Kit v0.12.0 | MIT */
 var __defProp = Object.defineProperty;
 var __export = (target2, all) => {
   for (var name in all)
@@ -4598,7 +4598,7 @@ if (typeof document !== "undefined") {
   else init();
 }
 var Xsenze = {
-  version: "0.11.0",
+  version: "0.12.0",
   init,
   icon: icon3,
   icons: Object.keys(icons_generated_default),

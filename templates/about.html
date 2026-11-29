@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>About · Xsenze Studio</title>
+<meta name="description" content="A small studio that makes complex things clear: interface design, motion and the build, in one team.">
+<link rel="stylesheet" href="../dist/xsenze.min.css">
+<link rel="stylesheet" href="../dist/xsenze-fx.min.css">
+<script src="../dist/xsenze.min.js" defer></script>
+<script src="../dist/xsenze-fx.min.js" defer></script>
+<style>
+  /* Layout glue for this page only; every look comes from the kit. A portrait that stays put on the left, half
+     photo and half dots, with numbered sections scrolling past on the right. On phones the portrait is a band at
+     the top. */
+  body { margin: 0; }
+  .ab-bar { position: fixed; inset: 0 0 auto; z-index: 5; display: flex; align-items: center; justify-content: space-between; padding: var(--xz-space-4) clamp(1rem, 3vw, 2.5rem); }
+  .ab-bar a { color: inherit; text-decoration: none; }
+  .ab-bar .ab-name { color: #f4ede4; font-family: var(--xz-font-display); font-weight: var(--xz-font-weight-bold); letter-spacing: 0.02em; text-transform: uppercase; text-shadow: 0 1px 8px rgb(0 0 0 / 0.6); }
+  .ab-nav { display: flex; gap: var(--xz-space-4); font-size: var(--xz-font-size-sm); }
+  .ab-nav [aria-current] { font-weight: var(--xz-font-weight-medium); text-decoration: underline; text-underline-offset: 0.3em; }
+  .ab-scene { position: relative; height: min(70svh, 34rem); }
+  .ab-col { position: relative; z-index: 1; display: grid; gap: var(--xz-space-12, 4rem); padding: var(--xz-space-8) clamp(1rem, 4vw, 2.5rem) var(--xz-space-12, 4rem); }
+  .ab-title { margin: 0; color: var(--xz-accent-text); font-family: var(--xz-font-display); font-size: clamp(2.75rem, 6vw, 4.5rem); font-weight: var(--xz-font-weight-bold); line-height: 0.95; letter-spacing: -0.04em; }
+  .ab-lead { max-width: 34rem; margin: var(--xz-space-4) 0 0; color: var(--xz-text-muted); }
+  .ab-part { display: grid; gap: var(--xz-space-6); }
+  .ab-part__head { display: flex; justify-content: space-between; padding-top: var(--xz-space-3); color: var(--xz-text-muted); font-size: var(--xz-font-size-sm); border-top: 1px solid var(--xz-border); }
+  .ab-numbers { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: var(--xz-space-6); margin: 0; }
+  .ab-numbers dd { margin: 0 0 var(--xz-space-1); color: var(--xz-accent-text); font-family: var(--xz-font-display); font-size: clamp(2.75rem, 5vw, 4rem); font-weight: var(--xz-font-weight-bold); line-height: 1; }
+  .ab-numbers div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
+  .ab-numbers dt { color: var(--xz-text-muted); font-size: var(--xz-font-size-sm); }
+  .ab-list { display: grid; gap: var(--xz-space-8); margin: 0; padding: 0; list-style: none; counter-reset: ab; }
+  .ab-list li { display: grid; gap: var(--xz-space-2); counter-increment: ab; }
+  .ab-list li::before { content: counter(ab, decimal-leading-zero); color: var(--xz-accent-text); font-size: var(--xz-font-size-sm); }
+  .ab-list h3 { margin: 0; color: var(--xz-accent-text); font-family: var(--xz-font-display); font-size: clamp(1.75rem, 3vw, 2.5rem); font-weight: var(--xz-font-weight-bold); line-height: 1.05; letter-spacing: -0.03em; }
+  .ab-list p { max-width: 32rem; margin: 0; color: var(--xz-text-muted); }
+  .ab-end { display: grid; gap: var(--xz-space-6); justify-items: start; }
+  .ab-end .ab-title { font-size: clamp(2.25rem, 4.5vw, 3.5rem); }
+  .ab-end .xz-btn { min-width: min(100%, 22rem); color: var(--xz-bg); background: var(--xz-text); border-color: var(--xz-text); }
+  @media (min-width: 900px) {
+    .ab-scene { position: fixed; inset: 0; height: auto; }
+    .ab-col { width: min(34rem, 38vw); margin-left: auto; padding: 8rem clamp(1.5rem, 4vw, 3rem) 6rem; background: color-mix(in srgb, var(--xz-bg) 86%, transparent); }
+  }
+</style>
+</head>
+<body data-xz-palette="paper">
+<!-- About page: a portrait that stays on the left, half photo and half ink dots that the pointer pushes aside, with
+     numbered sections scrolling past on the right. The photo is public domain. -->
+<a class="xz-skip-link" href="#main">Skip to content</a>
+<header class="ab-bar">
+  <a class="ab-name" href="portfolio.html">Xsenze Studio</a>
+  <nav class="ab-nav" aria-label="Pages"><a href="portfolio.html#projects">Projects</a><a href="about.html" aria-current="page">About</a><a href="contact.html">Contact</a></nav>
+</header>
+<div class="ab-scene" data-xz-split="0.4" data-xz-dots="light" data-xz-focus="0.5 0.3">
+  <img src="../docs/assets/photos/bust.jpg" alt="A marble head of a bearded man, half as a photo and half drawn in ink dots">
+</div>
+<main class="ab-col" id="main">
+  <header>
+    <p class="xz-overline" style="margin: 0 0 var(--xz-space-3)">About the studio</p>
+    <h1 class="ab-title xz-glow"><span data-xz-goo>Making the</span> <span data-xz-goo>complex clear</span></h1>
+    <p class="ab-lead">We design interfaces and motion. Before we draw anything we learn the business, its rivals and its people, so we can say in plain words what it sells and why it matters. Then we build the site, the app or the film on those words.</p>
+  </header>
+
+  <section class="ab-part" aria-labelledby="ab-numbers">
+    <p class="ab-part__head"><span id="ab-numbers">Numbers</span><span>01</span></p>
+    <dl class="ab-numbers">
+      <div><dt>real projects delivered</dt><dd class="xz-glow"><span data-xz-odometer>47+</span></dd></div>
+      <div><dt>roles in one team: interface, motion, build</dt><dd class="xz-glow"><span data-xz-odometer>3</span></dd></div>
+      <div><dt>years in design and advertising</dt><dd class="xz-glow"><span data-xz-odometer>7+</span></dd></div>
+    </dl>
+  </section>
+
+  <section class="ab-part" aria-labelledby="ab-do">
+    <p class="ab-part__head"><span id="ab-do">What we do</span><span>02</span></p>
+    <ol class="ab-list">
+      <li><h3 data-xz-goo>Interface design</h3><p>Websites from a single landing page to a large catalogue, and apps people can use without a manual.</p></li>
+      <li><h3 data-xz-goo>Motion</h3><p>Short films, titles and moving pictures for a site or an advert, made to explain rather than decorate.</p></li>
+      <li><h3 data-xz-goo>The build</h3><p>Fast pages that work on a five-year-old phone, in English and in Indian languages.</p></li>
+    </ol>
+  </section>
+
+  <section class="ab-part" aria-labelledby="ab-matters">
+    <p class="ab-part__head"><span id="ab-matters">What matters to us</span><span>03</span></p>
+    <ol class="ab-list">
+      <li><h3 data-xz-goo>Results you can count</h3><p>More enquiries, or a product people finally understand, and good to look at as well.</p></li>
+      <li><h3 data-xz-goo>Work we are proud of</h3><p>Fewer projects, done properly, so every one can go in the portfolio.</p></li>
+      <li><h3 data-xz-goo>Trying new things</h3><p>New tools when they make the work better; trying them is how we learn fastest.</p></li>
+    </ol>
+  </section>
+
+  <section class="ab-end" aria-labelledby="ab-end">
+    <h2 class="ab-title xz-glow" id="ab-end"><span data-xz-goo>Something complex?</span><br><span data-xz-goo>Let's make it clear.</span></h2>
+    <a class="xz-btn xz-btn--lg" href="contact.html">Leave a request</a>
+  </section>
+</main>
+</body>
+</html>

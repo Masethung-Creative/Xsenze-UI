@@ -1,4 +1,4 @@
-/*! Xsenze UI Kit effects v0.11.0 | MIT */
+/*! Xsenze UI Kit effects v0.12.0 | MIT */
 /* Load after xsenze.css. */
 /* ---- fx/crt ---- */
 /* Old-TV screen: scan lines, dark corners, grain and a soft flicker over any section, picture or video.
@@ -396,6 +396,7 @@
 .xz-strip__list a { display: grid; gap: var(--xz-space-1); color: inherit; text-decoration: none; border-radius: var(--xz-radius-md); }
 .xz-strip__list a:focus-visible { outline: 2px solid var(--xz-focus, currentColor); outline-offset: 3px; }
 .xz-strip__list img { display: block; width: 100%; aspect-ratio: 51.3 / 31.8; object-fit: cover; border-radius: var(--xz-radius-sm); }
+.xz-strip__peek { display: none; }
 .xz-strip__title { margin-top: var(--xz-space-2); font-weight: var(--xz-font-weight-medium); }
 .xz-strip__sub { color: color-mix(in srgb, currentColor 60%, transparent); font-size: var(--xz-font-size-sm); }
 /* Drawn: the canvas fills the stage; the list stays for keyboards and screen readers, out of sight. */
@@ -422,7 +423,7 @@
 
 /* Odometer: each digit is a reel of 0 to 9, three times over, that rolls to its place. The real number is the
    element's accessible name; the reels are hidden from screen readers. */
-.xz-odometer { display: inline-block; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.xz-odometer { display: inline-block; white-space: nowrap; font-variant-numeric: tabular-nums; line-height: 1.2; }
 .xz-odometer__slot { position: relative; display: inline-block; vertical-align: top; margin: -0.15em 0; padding: 0.15em 0; overflow: hidden; overflow: clip; overflow-x: visible; }
 .xz-odometer__size { display: inline-block; visibility: hidden; }
 .xz-odometer__reel { position: absolute; inset: 0.15em 0 auto; display: flex; flex-direction: column; text-align: center; transition: transform 2.2s cubic-bezier(0.215, 0.61, 0.355, 1); will-change: transform; }
@@ -441,6 +442,10 @@
 .xz-split > img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .xz-split.is-ready > img { opacity: 0; }
 .xz-split__canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+/* Roll-away pictures: the canvas covers its picture only while the picture rolls over the fold. */
+.xz-roll__item { position: relative; }
+.xz-roll__canvas { position: absolute; inset: 0; display: none; width: 100%; height: 100%; pointer-events: none; }
 
 /* Voice note: a round photo that plays a recording, with a ring that fills as it plays. */
 .xz-talk { --xz-talk-size: 7.5rem; --xz-talk-progress: 0%; display: flex; align-items: center; gap: var(--xz-space-4); }

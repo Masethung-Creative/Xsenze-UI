@@ -27,6 +27,14 @@
   .pf-hero__lead { max-width: 22rem; margin: 0; font-size: var(--xz-text-sm); letter-spacing: 0.08em; text-transform: uppercase; }
   @media (max-width: 899.98px) { .pf-hero .xz-crt__over { background: linear-gradient(to top, rgb(0 0 0 / 0.8), transparent 55%); } }
   @media (min-width: 900px) { .pf-hero .xz-crt__over { flex-direction: row; align-items: center; justify-content: space-between; } .pf-hero__lead { text-align: end; } }
+  /* The scroll hint: a small line at the bottom of the hero whose arrow nods down. */
+  .pf-hint { position: absolute; left: 50%; bottom: clamp(1rem, 3vh, 2rem); display: grid; justify-items: center; gap: var(--xz-space-1); padding: var(--xz-space-2) var(--xz-space-4); color: rgb(255 255 255 / 0.85); font-size: var(--xz-font-size-sm); text-decoration: none; background: rgb(0 0 0 / 0.55); border-radius: var(--xz-radius-full, 999px); transform: translateX(-50%); }
+  .pf-hint:hover { color: #fff; }
+  .pf-hint i { animation: pf-nod 1.8s ease-in-out infinite; }
+  @keyframes pf-nod { 50% { transform: translateY(0.3rem); } }
+  @media (prefers-reduced-motion: reduce) { .pf-hint i { animation: none; } }
+  [data-xz-motion="off"] .pf-hint i { animation: none; }
+  @media (max-width: 899.98px) { .pf-hint { display: none; } }
   .pf-projects { padding-inline: 0; }
   .pf-projects .xz-strip:not(.is-live) { padding-inline: clamp(1rem, 4vw, 3rem); }
   .pf-studio { min-height: 100svh; }
@@ -60,7 +68,7 @@
     <ol class="xz-indexmenu">
       <li><a class="xz-indexmenu__link" href="#main" aria-current="page" data-xz-close>Home<span class="xz-indexmenu__num">01</span></a></li>
       <li><a class="xz-indexmenu__link" href="#work" data-xz-close>Work<span class="xz-indexmenu__num">02</span></a></li>
-      <li><a class="xz-indexmenu__link" href="#about" data-xz-close>About<span class="xz-indexmenu__num">03</span></a></li>
+      <li><a class="xz-indexmenu__link" href="about.html">About<span class="xz-indexmenu__num">03</span></a></li>
       <li><a class="xz-indexmenu__link" href="contact.html">Contact<span class="xz-indexmenu__num">04</span></a></li>
     </ol>
     <ul class="xz-prompts" aria-label="Elsewhere">
@@ -81,6 +89,7 @@
         <h1 class="pf-hero-title xz-crt--fringe" id="pf-title" data-xz-glitch="auto">Websites people<br>remember</h1>
       </div>
       <p class="pf-hero__lead">A small studio building fast, memorable websites for founders and artists</p>
+      <a class="pf-hint" href="#projects">Scroll to see the work<i data-xz-icon="arrow-down" data-size="sm"></i></a>
     </div>
   </section>
 
@@ -122,13 +131,13 @@
     </div>
     <div class="xz-strip__stage">
     <ul class="xz-strip__list">
-      <li data-kind="web"><a href="project.html"><img src="../docs/assets/photos/night-street.jpg" alt="" loading="lazy"><span class="xz-strip__title">Night school</span><span class="xz-strip__sub">Website and timetable</span></a></li>
-      <li data-kind="web"><a href="project.html"><img src="../docs/assets/photos/lantern-alley.jpg" alt="" loading="lazy"><span class="xz-strip__title">Lantern lane</span><span class="xz-strip__sub">Restaurant booking</span></a></li>
-      <li data-kind="motion"><a href="project.html"><img src="../docs/assets/photos/circuit.jpg" alt="" loading="lazy"><span class="xz-strip__title">Electronics lab</span><span class="xz-strip__sub">Course film</span></a></li>
-      <li data-kind="web"><a href="project.html"><img src="../docs/assets/photos/alley.jpg" alt="" loading="lazy"><span class="xz-strip__title">Old town walks</span><span class="xz-strip__sub">Booking site</span></a></li>
-      <li data-kind="motion"><a href="project.html"><img src="../docs/assets/photos/bust.jpg" alt="" loading="lazy"><span class="xz-strip__title">Museum night</span><span class="xz-strip__sub">Opening titles</span></a></li>
-      <li data-kind="web"><a href="project.html"><img src="../docs/assets/photos/lane.jpg" alt="" loading="lazy"><span class="xz-strip__title">Garden quarter</span><span class="xz-strip__sub">Residents' app</span></a></li>
-      <li data-kind="motion"><a href="project.html"><img src="../docs/assets/photos/apartment.jpg" alt="" loading="lazy"><span class="xz-strip__title">Brick house</span><span class="xz-strip__sub">Show reel</span></a></li>
+      <li data-kind="web"><a href="project.html?p=1"><img src="../docs/assets/photos/night-street.jpg" alt="" loading="lazy"><img class="xz-strip__peek" src="../docs/assets/photos/lane.jpg" alt="" loading="lazy"><span class="xz-strip__title">Night school</span><span class="xz-strip__sub">Website and timetable</span></a></li>
+      <li data-kind="web"><a href="project.html?p=2"><img src="../docs/assets/photos/lantern-alley.jpg" alt="" loading="lazy"><img class="xz-strip__peek" src="../docs/assets/photos/alley.jpg" alt="" loading="lazy"><span class="xz-strip__title">Lantern lane</span><span class="xz-strip__sub">Restaurant booking</span></a></li>
+      <li data-kind="motion"><a href="project.html?p=3"><img src="../docs/assets/photos/circuit.jpg" alt="" loading="lazy"><img class="xz-strip__peek" src="../docs/assets/photos/apartment.jpg" alt="" loading="lazy"><span class="xz-strip__title">Electronics lab</span><span class="xz-strip__sub">Course film</span></a></li>
+      <li data-kind="web"><a href="project.html?p=4"><img src="../docs/assets/photos/alley.jpg" alt="" loading="lazy"><img class="xz-strip__peek" src="../docs/assets/photos/lantern-alley.jpg" alt="" loading="lazy"><span class="xz-strip__title">Old town walks</span><span class="xz-strip__sub">Booking site</span></a></li>
+      <li data-kind="motion"><a href="project.html?p=5"><img src="../docs/assets/photos/bust.jpg" alt="" loading="lazy"><img class="xz-strip__peek" src="../docs/assets/photos/circuit.jpg" alt="" loading="lazy"><span class="xz-strip__title">Museum night</span><span class="xz-strip__sub">Opening titles</span></a></li>
+      <li data-kind="web"><a href="project.html?p=6"><img src="../docs/assets/photos/lane.jpg" alt="" loading="lazy"><img class="xz-strip__peek" src="../docs/assets/photos/night-street.jpg" alt="" loading="lazy"><span class="xz-strip__title">Garden quarter</span><span class="xz-strip__sub">Residents' app</span></a></li>
+      <li data-kind="motion"><a href="project.html?p=7"><img src="../docs/assets/photos/apartment.jpg" alt="" loading="lazy"><img class="xz-strip__peek" src="../docs/assets/photos/bust.jpg" alt="" loading="lazy"><span class="xz-strip__title">Brick house</span><span class="xz-strip__sub">Show reel</span></a></li>
     </ul>
     </div>
   </div>
@@ -156,7 +165,10 @@
           <div><dt class="xz-overline">Languages</dt><dd class="xz-glow"><span data-xz-odometer>6</span></dd></div>
           <div><dt class="xz-overline">Years</dt><dd class="xz-glow"><span data-xz-odometer>7+</span></dd></div>
         </dl>
-        <a class="xz-link--prompt" href="#contact">Start a project</a>
+        <ul class="xz-prompts" aria-label="Next">
+          <li><a class="xz-link--prompt" href="about.html">More about the studio</a></li>
+          <li><a class="xz-link--prompt" href="contact.html">Start a project</a></li>
+        </ul>
       </aside>
       <div data-xz-dotimage data-xz-cell="7" style="aspect-ratio: 4 / 3">
         <img src="../docs/assets/photos/night-street.jpg" alt="A city street at night under neon signs, drawn in coloured dots">

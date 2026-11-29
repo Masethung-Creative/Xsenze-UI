@@ -1,4 +1,4 @@
-/*! Xsenze UI Kit effects v0.11.0 | MIT */
+/*! Xsenze UI Kit effects v0.12.0 | MIT */
 
 // src/js/shared.js
 var $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
@@ -592,11 +592,11 @@ function initBeads(root, H) {
         ly = py;
         const speed = Math.hypot(vx, vy);
         if (speed > 1) {
-          const gain = smooth4(0, 60, speed) * Math.min(speed, 2400) * 1.6 * push;
+          const gain = smooth5(0, 60, speed) * Math.min(speed, 2400) * 1.6 * push;
           const ux = vx / speed;
           const uy = vy / speed;
           near(px, py, R, (c) => {
-            const f = smooth4(R, 0, Math.hypot(c.hx + c.ox - px, c.hy + c.oy - py));
+            const f = smooth5(R, 0, Math.hypot(c.hx + c.ox - px, c.hy + c.oy - py));
             if (f <= 0) return;
             c.vx += ux * f * gain * dt * 6;
             c.vy += uy * f * gain * dt * 6;
@@ -615,7 +615,7 @@ function initBeads(root, H) {
             const dx = c.hx - wave.x;
             const dy = c.hy - wave.y;
             const d = Math.hypot(dx, dy) || 1;
-            const f = smooth4(cell * 2, 0, Math.abs(d - front)) * (1 - wave.t);
+            const f = smooth5(cell * 2, 0, Math.abs(d - front)) * (1 - wave.t);
             if (f <= 0) return;
             c.vx += dx / d * f * 70 * dt * 6;
             c.vy += dy / d * f * 70 * dt * 6;
@@ -756,7 +756,7 @@ function initBeads(root, H) {
       const y1 = Math.min(rows - 1, Math.floor((y + r) / cell));
       for (let j = y0; j <= y1; j++) for (let i = x0; i <= x1; i++) fn(cells[j * cols + i]);
     };
-    const smooth4 = (e0, e1, v) => {
+    const smooth5 = (e0, e1, v) => {
       const t = Math.max(0, Math.min(1, (v - e0) / (e1 - e0)));
       return t * t * (3 - 2 * t);
     };
@@ -2141,17 +2141,18 @@ var ASPECT = 51.3 / 31.8;
 var SLOTS = 4;
 var CARD_VS = `#version 300 es
 in vec2 a;uniform vec4 uRect;uniform float uZ,uFold,uRad,uP,uZoom,uShift;uniform vec2 uSize,uCrop,uOff;uniform mat3 uRT;uniform vec3 uC;
-out vec2 vUv;out float vTurn;
-void main(){vec3 p=vec3(uRect.x+(a.x-.5)*uRect.z,uRect.y+(a.y-.5)*uRect.w,uZ);
+out vec2 vUv,vA;out float vTurn;
+void main(){vA=a;vec3 p=vec3(uRect.x+(a.x-.5)*uRect.z,uRect.y+(a.y-.5)*uRect.w,uZ);
 float t=uRad>0.?min(max(p.y-uFold,0.)/uRad,3.):0.;vTurn=t;
 if(t>0.){p.y=uFold+uRad*sin(t);p.z-=uRad*(1.-cos(t));}
 vec3 v=uRT*(p-uC);vUv=.5+(uOff+a*uCrop-.5)/uZoom+vec2(0.,uShift);
 gl_Position=vec4(v.x*2.*uP/uSize.x,v.y*2.*uP/uSize.y,0.,-v.z);}`;
 var CARD_FS = `#version 300 es
-precision mediump float;uniform sampler2D map;uniform float uBias,uAlpha,uSolid,uShade,uTurnBlur;uniform vec2 uFade;uniform vec3 uColor;
-in vec2 vUv;in float vTurn;out vec4 o;
+precision mediump float;uniform sampler2D map;uniform float uBias,uAlpha,uSolid,uShade,uTurnBlur,uDim,uRound;uniform vec2 uFade,uBox;uniform vec3 uColor;
+in vec2 vUv,vA;in float vTurn;out vec4 o;
 void main(){float al=uAlpha*(1.-smoothstep(uFade.x,uFade.y,vTurn)),sh=1.-uShade*(1.-cos(min(vTurn,1.5708)));
-vec4 c=uSolid>.5?vec4(uColor,1.):texture(map,vUv,uBias+vTurn*uTurnBlur);o=vec4(c.rgb*sh,c.a)*al;}`;
+vec4 c=uSolid>.5?vec4(uColor,1.):texture(map,vUv,uBias+vTurn*uTurnBlur);vec2 q=abs(vA-.5)*uBox,e=uBox*.5-uRound;float r=length(max(q-e,0.))-uRound;al*=uRound>0.?1.-smoothstep(-.75,.75,r):1.;
+o=vec4(c.rgb*sh*(1.-uDim),c.a)*al;}`;
 var POST_VS = `#version 300 es
 in vec2 a;out vec2 vUv;void main(){vUv=a*.5+.5;gl_Position=vec4(a,0.,1.);}`;
 var POST_FS = `#version 300 es
@@ -2255,7 +2256,9 @@ function initStrips(root, H) {
           const depth = depthOf(x, y, z);
           const tex = texFor(w);
           if (depth <= 5e-3 || !tex) continue;
-          drawCard(tex, [x, y, s.cardW * rem, s.cardH * rem], z, { alpha: smooth3(0.06, 0.55, depth) * k * fade2, bias: clamp(Math.abs(depth - 1), 0, 1) * 6 + (1 - k) * 5, crop: cropFor(w, ASPECT) });
+          const o = { alpha: smooth3(0.06, 0.55, depth) * k * fade2, bias: clamp(Math.abs(depth - 1), 0, 1) * 6 + (1 - k) * 5 };
+          drawCard(tex, [x, y, s.cardW * rem, s.cardH * rem], z, { ...o, crop: cropFor(w, ASPECT), dim: 0.34 * w.show });
+          if (Math.abs(rel) < 0.5) drawPeek(w, x, y, s.cardW * rem, s.cardH * rem, z, o);
         }
         const fz = s.frameZ * rem - push;
         const sc = (P - s.frameZ * rem) / P;
@@ -2296,7 +2299,21 @@ function initStrips(root, H) {
           if (top - G.ch - G.capH < -Hh / 2 - G.pitch || top > fold + 1.5 * Math.PI * G.g.radius * rem + G.pitch) return;
           const tex = texFor(w);
           if (!tex) return;
-          drawCard(tex, [x, cy, G.cw, G.ch], z, { alpha, radius: G.g.radius * rem, fold, crop: cropFor(w, ASPECT), zoom: 1.12, shift: clamp(cy / Hh, -1, 1) * 0.07 * 0.5 });
+          drawCard(tex, [x, cy, G.cw, G.ch], z, { alpha, radius: G.g.radius * rem, fold, crop: cropFor(w, ASPECT), zoom: 1.12, shift: clamp(cy / Hh, -1, 1) * 0.07 * 0.5, dim: 0.34 * w.show });
+          drawPeek(w, x, cy, G.cw, G.ch, z, { alpha, radius: G.g.radius * rem, fold });
+          if (w.show > 0.01) {
+            const px = 1 / dpr;
+            const cs = 1.6 * rem;
+            const pad = 0.9 * rem;
+            const fh = G.ch + G.capH;
+            const fcy = top - fh / 2;
+            for (const [sx, sy] of [[-1, 1], [1, 1], [-1, -1], [1, -1]]) {
+              const mx = x + sx * (G.cw / 2 + pad);
+              const my = fcy + sy * (fh / 2 + pad);
+              drawCard(null, [mx, my, cs, px * 1.5], z, { alpha: alpha * w.show, radius: G.g.radius * rem, fold });
+              drawCard(null, [mx, my, px * 1.5, cs], z, { alpha: alpha * w.show, radius: G.g.radius * rem, fold });
+            }
+          }
           const cap = captionFor(w, G.cw);
           drawCard(cap.tex, [x, top - G.ch - cap.h / 2, G.cw, cap.h], z, { alpha, radius: G.g.radius * rem, fold });
         });
@@ -2355,8 +2372,23 @@ function initStrips(root, H) {
       const o = 1 - Math.exp(-4 * dt);
       orbitX += ((motionOn2 ? aimX : 0) - orbitX) * o;
       orbitY += ((motionOn2 ? aimY : 0) - orbitY) * o;
+      const settled = !drag && !wheeling && Math.abs(velocity) < 0.2 && Math.abs(offset - Math.round(offset)) < 0.04;
+      const middle = works.length && k > 0.5 && settled ? works[mod(Math.round(offset), works.length)] : null;
+      let peeking = false;
+      for (const w of all) {
+        if (!w.peek) continue;
+        const want = motionOn2 && (w === middle || k < 0.5 && w === hover) ? 1 : 0;
+        const next = w.show + (want - w.show) * (1 - Math.exp(-6 * dt));
+        w.show = Math.abs(want - next) < 2e-3 ? want : next;
+        if (w.show > 0) peeking = true;
+        if (w.peek.tagName === "VIDEO") {
+          if (want && w.peek.paused) w.peek.play().catch(() => {
+          });
+          else if (!want && w.show === 0 && !w.peek.paused) w.peek.pause();
+        }
+      }
       draw(k, dt);
-      const busy = offset !== goal || velocity || pull || drag || wheeling || scroll !== scrollGoal || shown !== target || fade2 !== fadeTo || Math.abs(orbitX - aimX) + Math.abs(orbitY - aimY) > 1e-3;
+      const busy = peeking || offset !== goal || velocity || pull || drag || wheeling || scroll !== scrollGoal || shown !== target || fade2 !== fadeTo || Math.abs(orbitX - aimX) + Math.abs(orbitY - aimY) > 1e-3;
       if (busy && seen) request();
     };
     if (ready(box, "Strip")) continue;
@@ -2366,7 +2398,9 @@ function initStrips(root, H) {
     const all = [...list.children].map((li) => {
       var _a, _b;
       const link = li.querySelector("a");
-      return { li, link, img: li.querySelector("img"), title: ((_a = li.querySelector(".xz-strip__title")) == null ? void 0 : _a.textContent.trim()) || "", sub: ((_b = li.querySelector(".xz-strip__sub")) == null ? void 0 : _b.textContent.trim()) || "", kind: li.dataset.kind || "" };
+      const peek = li.querySelector(".xz-strip__peek");
+      if (peek) peek.hidden = true;
+      return { li, link, peek, show: 0, img: li.querySelector("img:not(.xz-strip__peek)"), title: ((_a = li.querySelector(".xz-strip__title")) == null ? void 0 : _a.textContent.trim()) || "", sub: ((_b = li.querySelector(".xz-strip__sub")) == null ? void 0 : _b.textContent.trim()) || "", kind: li.dataset.kind || "" };
     });
     let works = all;
     let view = box.getAttribute("data-xz-strip") === "grid" ? "grid" : "strip";
@@ -2591,9 +2625,48 @@ function initStrips(root, H) {
       gl.uniform2f(u.uOff, o.crop ? (1 - o.crop[0]) / 2 : 0, o.crop ? (1 - o.crop[1]) / 2 : 0);
       gl.uniform1f(u.uZoom, o.zoom || 1);
       gl.uniform1f(u.uShift, o.shift || 0);
+      gl.uniform1f(u.uDim, o.dim || 0);
+      gl.uniform1f(u.uRound, o.round || 0);
+      gl.uniform2f(u.uBox, rect[2], rect[3]);
       if (tex) gl.bindTexture(gl.TEXTURE_2D, tex);
       gl.drawArrays(gl.TRIANGLES, 0, rows * 6);
     };
+    const peekTex = (w) => {
+      const el = w.peek;
+      if (!el) return null;
+      const video = el.tagName === "VIDEO";
+      const ok = video ? el.readyState >= 2 : el.complete && el.naturalWidth;
+      if (!ok) return null;
+      if (!w.peekTex || video) {
+        try {
+          if (!w.peekTex) w.peekTex = makeTex(el, false);
+          else {
+            gl.bindTexture(gl.TEXTURE_2D, w.peekTex);
+            gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+            gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+            gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, el);
+            gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+            gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+          }
+        } catch {
+          w.peek = null;
+          return null;
+        }
+      }
+      return w.peekTex;
+    };
+    const drawPeek = (w, x, cy, cw, ch, z, o) => {
+      if (w.show < 1e-3) return;
+      const tex = peekTex(w);
+      if (!tex) return;
+      const pw = cw * 0.62;
+      const ph = ch * 0.66;
+      const py = cy - ch / 2 + ch * 0.07 + ph / 2;
+      const ia = (w.peek.videoWidth || w.peek.naturalWidth) / (w.peek.videoHeight || w.peek.naturalHeight) || pw / ph;
+      const a = pw / ph;
+      drawCard(tex, [x, py, pw, ph], z, { ...o, alpha: o.alpha * w.show, round: ch * 0.035, crop: ia > a ? [a / ia, 1] : [1, ia / a] });
+    };
+    let hover = null;
     const cropFor = (w, aspect) => {
       const ia = w.img.naturalWidth / w.img.naturalHeight || aspect;
       return ia > aspect ? [aspect / ia, 1] : [1, ia / aspect];
@@ -2708,7 +2781,11 @@ function initStrips(root, H) {
         drag.last = pos;
         if (view === "strip") goal = drag.offset - d / (STRIP[narrow ? "narrow" : "wide"].pitch * rem);
         else scrollGoal = drag.scroll - d;
-      } else canvas.classList.toggle("is-pointing", Boolean(cardAt(x, y)));
+      } else {
+        const hit = cardAt(x, y);
+        hover = view === "grid" && hit ? hit.w : null;
+        canvas.classList.toggle("is-pointing", Boolean(hit));
+      }
       request();
     });
     canvas.addEventListener("pointerup", (e) => {
@@ -2734,6 +2811,7 @@ function initStrips(root, H) {
     });
     canvas.addEventListener("pointerleave", () => {
       aimX = aimY = 0;
+      hover = null;
       request();
     });
     stage.addEventListener(
@@ -2789,6 +2867,12 @@ function initStrips(root, H) {
     for (const w of all) {
       w.img.loading = "eager";
       if (!w.img.complete) w.img.addEventListener("load", () => request(), { once: true });
+      if (w.peek && w.peek.tagName === "VIDEO") {
+        w.peek.muted = true;
+        w.peek.loop = true;
+        w.peek.playsInline = true;
+        w.peek.preload = "auto";
+      } else if (w.peek) w.peek.loading = "eager";
     }
     begin();
     if (typeof ResizeObserver === "function") {
@@ -2811,17 +2895,19 @@ function initStrips(root, H) {
 
 // src/js/fx/split.js
 var VS3 = `attribute vec2 a;varying vec2 vUv;void main(){vUv=vec2(a.x*.5+.5,.5-a.y*.5);gl_Position=vec4(a,0.,1.);}`;
-var FS3 = `precision mediump float;uniform sampler2D uPhoto;uniform vec2 uCrop,uOff,uRes;uniform float uEdge,uSoft,uRough,uT,uDot,uDensity,uLight;uniform vec3 uPaper,uInk;varying vec2 vUv;
+var FS3 = `precision mediump float;uniform sampler2D uPhoto;uniform vec2 uCrop,uOff,uRes;uniform vec3 uPush;uniform vec2 uMouse;uniform float uEdge,uSoft,uRough,uT,uDot,uDensity,uLight;uniform vec3 uPaper,uInk;varying vec2 vUv;
 float h(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+1.),f.x),f.y);}
 void main(){vec3 c=texture2D(uPhoto,uOff+vUv*uCrop).rgb;
 float y=vUv.y*uRes.y,x=vUv.x*uRes.x+uRough*(.7*(n(vec2(y*.004,uEdge*.002))*2.-1.)+.3*(n(vec2(y*.02,uEdge*.01+5.))*2.-1.));
 float m=smoothstep(uEdge-uSoft*.5-.5,uEdge+uSoft*.5+.5,x);
+vec2 v=gl_FragCoord.xy-uMouse;float g=length(v);
+float b=(1.-smoothstep(0.,uPush.x,g))*uPush.z;
 vec2 p=gl_FragCoord.xy/uDot,cell=floor(p);
 float k=h(cell+floor(uT*.35+h(cell)*4.)*7.31);
-vec2 j=vec2(h(cell+k+1.7),h(cell-k+3.1))-.5;
+vec2 j=(vec2(h(cell+k+1.7),h(cell-k+3.1))-.5)*(1.+b*1.6);
 vec3 s=texture2D(uPhoto,uOff+(cell+.5)*uDot/uRes*vec2(1.,-1.)*uCrop+vec2(0.,uCrop.y)).rgb;
-float l=dot(s,vec3(.2126,.7152,.0722)),on=step(k,pow(mix(1.-l,l,uLight),1.25)*uDensity);
+float l=dot(s,vec3(.2126,.7152,.0722)),on=step(k,pow(mix(1.-l,l,uLight),1.25)*uDensity*(1.+b*uPush.y)+b*.18);
 float d=1.-smoothstep(.22,.38,length(fract(p)-.5-j*.35));
 gl_FragColor=vec4(mix(c,mix(uPaper,uInk,on*d*.72),m),1.);}`;
 function program4(gl) {
@@ -2856,7 +2942,7 @@ function initSplits(root, H) {
     canvas.setAttribute("aria-hidden", "true");
     img.after(canvas);
     const u = {};
-    for (const k of ["uPhoto", "uCrop", "uOff", "uRes", "uEdge", "uSoft", "uRough", "uT", "uDot", "uDensity", "uLight", "uPaper", "uInk"]) u[k] = gl.getUniformLocation(prog, k);
+    for (const k of ["uPhoto", "uCrop", "uOff", "uRes", "uEdge", "uSoft", "uRough", "uT", "uDot", "uDensity", "uLight", "uPaper", "uInk", "uPush", "uMouse"]) u[k] = gl.getUniformLocation(prog, k);
     const quad = gl.createBuffer();
     gl.bindBuffer(gl.ARRAY_BUFFER, quad);
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
@@ -2869,6 +2955,13 @@ function initSplits(root, H) {
     let frame = 0;
     let start = 0;
     let loaded = false;
+    let mx = 0;
+    let my = 0;
+    let tx = 0;
+    let ty = 0;
+    let hold = 0;
+    let aim = 0;
+    let lastNow = 0;
     const draw = (now) => {
       const raw = parseFloat(box.getAttribute("data-xz-split"));
       const at = Math.min(Math.max(Number.isFinite(raw) ? raw : 0.4, 0), 1);
@@ -2890,6 +2983,8 @@ function initSplits(root, H) {
       gl.uniform1f(u.uRough, 300 / 1920 * W * (1 - t) * dpr);
       gl.uniform1f(u.uT, H.motionOn() ? now / 1e3 : 0);
       gl.uniform1f(u.uDot, Math.max(2, 2.4 * dpr));
+      gl.uniform2f(u.uMouse, mx, my);
+      gl.uniform3f(u.uPush, 0.11 * canvas.height, 0.9, hold);
       gl.uniform1f(u.uLight, box.getAttribute("data-xz-dots") === "light" ? 1 : 0);
       gl.uniform1f(u.uDensity, parseFloat(getComputedStyle(box).getPropertyValue("--xz-split-density")) || 0.95);
       const cs = getComputedStyle(box);
@@ -2912,8 +3007,15 @@ function initSplits(root, H) {
         if (!start) start = now;
         sweep = Math.min(1, (now - start) / 1400);
       }
+      const dt = Math.min(0.1, lastNow ? (now - lastNow) / 1e3 : 0);
+      lastNow = now;
+      const k = 1 - Math.exp(-6 * dt);
+      hold += ((H.motionOn() ? aim : 0) - hold) * k;
+      if (hold < 2e-3 && !aim) hold = 0;
+      mx += (tx - mx) * (1 - Math.exp(-12 * dt));
+      my += (ty - my) * (1 - Math.exp(-12 * dt));
       const tick = Math.floor(now / 120);
-      if (sweep < 1 || tick !== lastTick || !H.motionOn()) {
+      if (sweep < 1 || tick !== lastTick || hold > 0 || !H.motionOn()) {
         lastTick = tick;
         draw(now);
       }
@@ -2956,6 +3058,23 @@ function initSplits(root, H) {
         sweep = 1;
       }
     };
+    const near = (e) => {
+      if (!loaded || !seen || e.pointerType === "touch" || box.hasAttribute("data-xz-no-push")) return;
+      const r = box.getBoundingClientRect();
+      const inside = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+      const x = (e.clientX - r.left) * dpr;
+      const y = (r.bottom - e.clientY) * dpr;
+      if (inside && !aim) {
+        mx = x;
+        my = y;
+      }
+      tx = x;
+      ty = y;
+      aim = inside ? 1 : 0;
+      if (inside || hold > 0) request();
+    };
+    addEventListener("pointermove", near, { passive: true });
+    document.addEventListener("pointerleave", () => (aim = 0, request()));
     if (img.complete && img.naturalWidth) begin();
     else img.addEventListener("load", begin, { once: true });
     H.onMotion((on) => {
@@ -2994,6 +3113,103 @@ function initTalks(root) {
     }) : audio.pause());
     for (const type of ["play", "pause", "ended", "timeupdate", "loadedmetadata", "durationchange"]) audio.addEventListener(type, show);
     show();
+  }
+}
+
+// src/js/fx/roll.js
+var FADE = [0.45, 1.45];
+var SHADE = 0.45;
+var smooth4 = (a, b, v) => {
+  const t = Math.min(Math.max((v - a) / (b - a), 0), 1);
+  return t * t * (3 - 2 * t);
+};
+function initRolls(root, H) {
+  for (const box of $$("[data-xz-roll]", root)) {
+    if (ready(box, "Roll")) continue;
+    const items = $$(":scope > figure > img, :scope > img", box).map((img) => {
+      const host = img.parentElement;
+      const canvas = document.createElement("canvas");
+      canvas.className = "xz-roll__canvas";
+      canvas.setAttribute("aria-hidden", "true");
+      host.classList.add("xz-roll__item");
+      img.after(canvas);
+      return { img, host, canvas, g: canvas.getContext("2d"), on: false };
+    });
+    if (!items.length) continue;
+    box.classList.add("xz-roll");
+    const num = (name, fallback) => {
+      const v = parseFloat(box.getAttribute(name));
+      return Number.isFinite(v) ? v : fallback;
+    };
+    let frame = 0;
+    const off = (it) => {
+      if (!it.on) return;
+      it.on = false;
+      it.img.style.opacity = "";
+      it.canvas.style.display = "";
+    };
+    const draw = () => {
+      frame = 0;
+      const F = num("data-xz-fold", 64);
+      const R = num("data-xz-radius", Math.min(110, Math.max(40, 9 * innerWidth / 192)));
+      const dpr = Math.min(2, devicePixelRatio || 1);
+      for (const it of items) {
+        const r = it.host.getBoundingClientRect();
+        const { img } = it;
+        if (!H.motionOn() || r.top >= F || r.bottom <= F - R || !img.complete || !img.naturalWidth) {
+          off(it);
+          continue;
+        }
+        const w = r.width;
+        const h = r.height;
+        if (it.canvas.width !== Math.round(w * dpr) || it.canvas.height !== Math.round(h * dpr)) {
+          it.canvas.width = Math.round(w * dpr);
+          it.canvas.height = Math.round(h * dpr);
+        }
+        const g = it.g;
+        g.setTransform(dpr, 0, 0, dpr, 0, 0);
+        g.clearRect(0, 0, w, h);
+        const s = Math.max(w / img.naturalWidth, h / img.naturalHeight);
+        const sw = w / s;
+        const sx = (img.naturalWidth - sw) / 2;
+        const sy0 = (img.naturalHeight - h / s) / 2;
+        const src = (y) => sy0 + y / s;
+        const f = Math.min(F - r.top, h);
+        if (f < h) g.drawImage(img, sx, src(f), sw, src(h) - src(f), 0, f, w, h - f);
+        const last = Math.min(f, R * FADE[1]);
+        for (let d = Math.ceil(last); d > 0; d--) {
+          const t1 = (d - 1) / R;
+          const t2 = d / R;
+          const alpha = 1 - smooth4(FADE[0], FADE[1], t2);
+          if (alpha <= 3e-3) continue;
+          const yTop = f - R * Math.sin(Math.min(t2, Math.PI / 2));
+          const yBot = f - R * Math.sin(Math.min(t1, Math.PI / 2));
+          const row = f - d;
+          if (row < 0) continue;
+          const hgt = Math.max(yBot - yTop, 0.5);
+          g.globalAlpha = alpha;
+          g.drawImage(img, sx, src(row), sw, 1 / s, 0, yTop, w, hgt + 0.5);
+          const dark = SHADE * (1 - Math.cos(Math.min(t2, Math.PI / 2)));
+          if (dark > 2e-3) {
+            g.globalAlpha = alpha * dark;
+            g.fillStyle = "#000";
+            g.fillRect(0, yTop, w, hgt + 0.5);
+          }
+        }
+        g.globalAlpha = 1;
+        if (!it.on) {
+          it.on = true;
+          it.img.style.opacity = "0";
+          it.canvas.style.display = "block";
+        }
+      }
+    };
+    const request = () => frame || (frame = requestAnimationFrame(draw));
+    addEventListener("scroll", request, { passive: true, capture: true });
+    addEventListener("resize", request, { passive: true });
+    for (const it of items) if (!it.img.complete) it.img.addEventListener("load", request, { once: true });
+    H.onMotion(request);
+    request();
   }
 }
 
@@ -3082,6 +3298,7 @@ var plugin = {
     initStrips(root, helpers);
     initSplits(root, helpers);
     initTalks(root, helpers);
+    initRolls(root, helpers);
     initSways(root, helpers);
     initScrambles(root, helpers);
   }

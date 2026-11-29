@@ -1,22 +1,26 @@
 // Photo and dots: one picture, two ways. To the left of a line the photo; to the right the same picture drawn in
 // fine ink dots on paper, thicker where the photo is darker (or lighter, with data-xz-dots="light"), each dot wandering a little now and then. When it first
 // comes into view the line sweeps in from the right edge, wide and ragged, and settles sharp and straight.
+// The pointer stirs the dots near it, so a darker patch of them follows it and fades when it leaves;
+// it works through words laid over the picture. data-xz-no-push turns it off.
 // data-xz-split="0.4" sets where the line rests, as a share of the width. Still with less motion. Without WebGL,
 // or with a photo from another site that does not allow it, the photo stays as it is.
 import { $$, ready } from '../shared.js';
 
 const VS = `attribute vec2 a;varying vec2 vUv;void main(){vUv=vec2(a.x*.5+.5,.5-a.y*.5);gl_Position=vec4(a,0.,1.);}`;
-const FS = `precision mediump float;uniform sampler2D uPhoto;uniform vec2 uCrop,uOff,uRes;uniform float uEdge,uSoft,uRough,uT,uDot,uDensity,uLight;uniform vec3 uPaper,uInk;varying vec2 vUv;
+const FS = `precision mediump float;uniform sampler2D uPhoto;uniform vec2 uCrop,uOff,uRes;uniform vec3 uPush;uniform vec2 uMouse;uniform float uEdge,uSoft,uRough,uT,uDot,uDensity,uLight;uniform vec3 uPaper,uInk;varying vec2 vUv;
 float h(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+1.),f.x),f.y);}
 void main(){vec3 c=texture2D(uPhoto,uOff+vUv*uCrop).rgb;
 float y=vUv.y*uRes.y,x=vUv.x*uRes.x+uRough*(.7*(n(vec2(y*.004,uEdge*.002))*2.-1.)+.3*(n(vec2(y*.02,uEdge*.01+5.))*2.-1.));
 float m=smoothstep(uEdge-uSoft*.5-.5,uEdge+uSoft*.5+.5,x);
+vec2 v=gl_FragCoord.xy-uMouse;float g=length(v);
+float b=(1.-smoothstep(0.,uPush.x,g))*uPush.z;
 vec2 p=gl_FragCoord.xy/uDot,cell=floor(p);
 float k=h(cell+floor(uT*.35+h(cell)*4.)*7.31);
-vec2 j=vec2(h(cell+k+1.7),h(cell-k+3.1))-.5;
+vec2 j=(vec2(h(cell+k+1.7),h(cell-k+3.1))-.5)*(1.+b*1.6);
 vec3 s=texture2D(uPhoto,uOff+(cell+.5)*uDot/uRes*vec2(1.,-1.)*uCrop+vec2(0.,uCrop.y)).rgb;
-float l=dot(s,vec3(.2126,.7152,.0722)),on=step(k,pow(mix(1.-l,l,uLight),1.25)*uDensity);
+float l=dot(s,vec3(.2126,.7152,.0722)),on=step(k,pow(mix(1.-l,l,uLight),1.25)*uDensity*(1.+b*uPush.y)+b*.18);
 float d=1.-smoothstep(.22,.38,length(fract(p)-.5-j*.35));
 gl_FragColor=vec4(mix(c,mix(uPaper,uInk,on*d*.72),m),1.);}`;
 
@@ -53,7 +57,7 @@ export function initSplits(root, H) {
     canvas.setAttribute('aria-hidden', 'true');
     img.after(canvas);
     const u = {};
-    for (const k of ['uPhoto', 'uCrop', 'uOff', 'uRes', 'uEdge', 'uSoft', 'uRough', 'uT', 'uDot', 'uDensity', 'uLight', 'uPaper', 'uInk']) u[k] = gl.getUniformLocation(prog, k);
+    for (const k of ['uPhoto', 'uCrop', 'uOff', 'uRes', 'uEdge', 'uSoft', 'uRough', 'uT', 'uDot', 'uDensity', 'uLight', 'uPaper', 'uInk', 'uPush', 'uMouse']) u[k] = gl.getUniformLocation(prog, k);
     const quad = gl.createBuffer();
     gl.bindBuffer(gl.ARRAY_BUFFER, quad);
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
@@ -66,6 +70,14 @@ export function initSplits(root, H) {
     let frame = 0;
     let start = 0;
     let loaded = false;
+    // The pointer in canvas pixels (y up), eased; how strongly it pushes now, 0 to 1.
+    let mx = 0;
+    let my = 0;
+    let tx = 0;
+    let ty = 0;
+    let hold = 0;
+    let aim = 0;
+    let lastNow = 0;
 
     const draw = (now) => {
       const raw = parseFloat(box.getAttribute('data-xz-split'));
@@ -90,6 +102,10 @@ export function initSplits(root, H) {
       gl.uniform1f(u.uRough, ((300 / 1920) * W * (1 - t)) * dpr);
       gl.uniform1f(u.uT, H.motionOn() ? now / 1000 : 0);
       gl.uniform1f(u.uDot, Math.max(2, 2.4 * dpr));
+      // The pointer stirs the dots within 0.11 of the height: more of them, and wandering further, so a darker
+      // patch follows it.
+      gl.uniform2f(u.uMouse, mx, my);
+      gl.uniform3f(u.uPush, 0.11 * canvas.height, 0.9, hold);
       // Dots where the photo is dark, or with data-xz-dots="light" where it is light (a pale subject on black).
       gl.uniform1f(u.uLight, box.getAttribute('data-xz-dots') === 'light' ? 1 : 0);
       gl.uniform1f(u.uDensity, parseFloat(getComputedStyle(box).getPropertyValue('--xz-split-density')) || 0.95);
@@ -114,8 +130,15 @@ export function initSplits(root, H) {
         if (!start) start = now;
         sweep = Math.min(1, (now - start) / 1400);
       }
+      const dt = Math.min(0.1, lastNow ? (now - lastNow) / 1000 : 0);
+      lastNow = now;
+      const k = 1 - Math.exp(-6 * dt);
+      hold += ((H.motionOn() ? aim : 0) - hold) * k;
+      if (hold < 0.002 && !aim) hold = 0;
+      mx += (tx - mx) * (1 - Math.exp(-12 * dt));
+      my += (ty - my) * (1 - Math.exp(-12 * dt));
       const tick = Math.floor(now / 120);
-      if (sweep < 1 || tick !== lastTick || !H.motionOn()) {
+      if (sweep < 1 || tick !== lastTick || hold > 0 || !H.motionOn()) {
         lastTick = tick;
         draw(now);
       }
@@ -158,6 +181,24 @@ export function initSplits(root, H) {
         sweep = 1;
       }
     };
+    // Follow a mouse or pen anywhere over the box, even under words laid on top of it.
+    const near = (e) => {
+      if (!loaded || !seen || e.pointerType === 'touch' || box.hasAttribute('data-xz-no-push')) return;
+      const r = box.getBoundingClientRect();
+      const inside = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+      const x = (e.clientX - r.left) * dpr;
+      const y = (r.bottom - e.clientY) * dpr;
+      if (inside && !aim) {
+        mx = x;
+        my = y;
+      }
+      tx = x;
+      ty = y;
+      aim = inside ? 1 : 0;
+      if (inside || hold > 0) request();
+    };
+    addEventListener('pointermove', near, { passive: true });
+    document.addEventListener('pointerleave', () => ((aim = 0), request()));
     if (img.complete && img.naturalWidth) begin();
     else img.addEventListener('load', begin, { once: true });
     H.onMotion((on) => {

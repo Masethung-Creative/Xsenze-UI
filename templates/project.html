@@ -37,12 +37,22 @@
     .pj { grid-template-columns: minmax(0, 2fr) minmax(22rem, 1fr); }
     .pj__panel { position: sticky; top: 0; height: 100svh; overflow: auto; }
   }
+  .pj__nav { display: inline-flex; gap: var(--xz-space-1); align-items: center; }
+  .pj__nav a { display: inline-grid; place-items: center; width: 2rem; height: 2rem; color: inherit; border-radius: 50%; }
+  .pj__nav a:hover { background: var(--xz-surface-2); }
+  .pj__next { display: grid; gap: var(--xz-space-3); margin-top: var(--xz-space-8); padding-top: var(--xz-space-6); color: #f4ede4; text-decoration: none; border-top: 1px solid rgb(255 255 255 / 0.2); }
+  .pj__next-label { font-size: var(--xz-font-size-sm); letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.7; }
+  .pj__next-title { font-family: var(--xz-font-display); font-size: clamp(2.5rem, 7vw, 5.5rem); font-weight: var(--xz-font-weight-bold); line-height: 0.95; letter-spacing: -0.04em; }
+  .pj__next img { display: block; width: min(100%, 22rem); aspect-ratio: 16 / 10; object-fit: cover; border-radius: var(--xz-radius-md); opacity: 0.85; transition: opacity var(--xz-duration-fast) ease; }
+  .pj__next:hover img { opacity: 1; }
   @media (max-width: 899.98px) { .pj__panel { order: -1; } .pj__media { padding-top: var(--xz-space-4); } }
 </style>
 </head>
 <body data-theme="dark">
-<!-- Project page: opened from the portfolio's project strip. The photos are public domain; the voice note is a
-     short sample chord made for the kit. -->
+<!-- Project page: opened from the portfolio's project strip as project.html?p=1 to 7. The first project is written
+     into the page, so it reads without the script; the small script at the end fills in the others from a list.
+     In PHP or a CMS, print each project's fields instead. The photos are public domain; the voice note is a short
+     sample chord made for the kit. -->
 <a class="xz-skip-link" href="#main">Skip to content</a>
 <header class="pj-bar">
   <a class="pj-name" href="portfolio.html">Xsenze Studio</a>
@@ -50,26 +60,35 @@
 </header>
 
 <main class="pj" id="main">
-  <div class="pj__media">
+  <div class="pj__media" data-xz-roll data-xz-fold="64">
     <figure><img src="../docs/assets/photos/night-street.jpg" alt="The school's street at night, under neon signs"></figure>
     <figure><img src="../docs/assets/photos/lane.jpg" alt="A quiet lane where the evening classes meet"></figure>
     <figure><img src="../docs/assets/photos/circuit.jpg" alt="A circuit board from the electronics class"></figure>
+    <a class="pj__next" href="project.html?p=2" id="pj-next">
+      <span class="pj__next-label">Next project</span>
+      <span class="pj__next-title">Lantern lane</span>
+      <img src="../docs/assets/photos/lantern-alley.jpg" alt="">
+    </a>
   </div>
 
   <aside class="pj__panel" data-xz-palette="paper" aria-labelledby="pj-title">
     <div class="pj__top">
       <a class="pj__back" href="portfolio.html#projects"><i data-xz-icon="arrow-left" data-size="sm"></i>All projects</a>
-      <span class="pj__count" aria-label="Project 1 of 7">01 / 07</span>
+      <span class="pj__nav">
+        <a href="project.html?p=7" id="pj-prev" aria-label="Previous project"><i data-xz-icon="chevron-left" data-size="sm"></i></a>
+        <span class="pj__count" id="pj-count" aria-label="Project 1 of 7">01 / 07</span>
+        <a href="project.html?p=2" id="pj-nextbtn" aria-label="Next project"><i data-xz-icon="chevron-right" data-size="sm"></i></a>
+      </span>
     </div>
     <h1 class="pj__title xz-glow" id="pj-title" data-xz-goo>Night school</h1>
-    <p class="pj__lead"><span>Evening classes</span> anyone can find and join in a minute.</p>
-    <p class="pj__about">A school that teaches after work needed one page for everything: what each class covers, what it costs, and a timetable that reads well on a phone at a bus stop.</p>
-    <dl class="pj__facts">
-      <div><dt>Year</dt><dd>2026</dd></div>
-      <div><dt>Role</dt><dd>Design, words, build</dd></div>
-      <div><dt>Client</dt><dd>Evening school</dd></div>
+    <p class="pj__lead" id="pj-lead"><span>Evening classes</span> anyone can find and join in a minute.</p>
+    <p class="pj__about" id="pj-about">A school that teaches after work needed one page for everything: what each class covers, what it costs, and a timetable that reads well on a phone at a bus stop.</p>
+    <dl class="pj__facts" id="pj-facts">
+      <div><dt>Year</dt><dd data-pj="year">2026</dd></div>
+      <div><dt>Role</dt><dd data-pj="role">Design, words, build</dd></div>
+      <div><dt>Client</dt><dd data-pj="client">Evening school</dd></div>
       <div><dt>Studio</dt><dd>Xsenze Studio</dd></div>
-      <div><dt>Work</dt><dd>Website</dd></div>
+      <div><dt>Work</dt><dd data-pj="work">Website</dd></div>
       <div><dt>Site</dt><dd><a class="xz-link" href="#main">example.com</a></dd></div>
     </dl>
     <div class="xz-talk" data-xz-talk>
@@ -82,5 +101,44 @@
     </div>
   </aside>
 </main>
+<script>
+  // The seven projects, in the strip's order. ?p=3 shows the third; the arrows and the last block move between them.
+  const P = '../docs/assets/photos/';
+  const projects = [
+    { title: 'Night school', kicker: 'Evening classes', lead: 'anyone can find and join in a minute.', about: 'A school that teaches after work needed one page for everything: what each class covers, what it costs, and a timetable that reads well on a phone at a bus stop.', year: '2026', role: 'Design, words, build', client: 'Evening school', work: 'Website', pics: [['night-street', "The school's street at night, under neon signs"], ['lane', 'A quiet lane where the evening classes meet'], ['circuit', 'A circuit board from the electronics class']] },
+    { title: 'Lantern lane', kicker: 'A table for tonight', lead: 'booked in three taps.', about: 'A small restaurant row wanted bookings without phone calls: today\'s tables, the menu in two languages, and a reminder an hour before.', year: '2026', role: 'Design, build', client: 'Restaurant row', work: 'Booking site', pics: [['lantern-alley', 'Paper lanterns over a narrow restaurant lane'], ['night-street', 'The street outside at night'], ['alley', 'A side lane lit by one lamp']] },
+    { title: 'Electronics lab', kicker: 'A course film', lead: 'that shows the hands, not the slides.', about: 'A two-minute film for a soldering course: close shots of the work, plain captions, and the same steps as the printed sheet.', year: '2025', role: 'Script, motion, edit', client: 'Polytechnic lab', work: 'Course film', pics: [['circuit', 'A hand-etched circuit board'], ['apartment', 'The studio where the film was cut'], ['lane', 'The walk to the lab at night']] },
+    { title: 'Old town walks', kicker: 'Guided walks', lead: 'with the map in your pocket.', about: 'Walking tours of an old quarter: routes, times and a booking form that works on a slow connection.', year: '2025', role: 'Design, build', client: 'Walking guides', work: 'Booking site', pics: [['alley', 'A stone alley at night'], ['lantern-alley', 'A lantern-lit lane on the route'], ['night-street', 'The square where the walks start']] },
+    { title: 'Museum night', kicker: 'Opening titles', lead: 'for a late night at the museum.', about: 'Titles and a short film for an evening opening: marble heads in the dark, names that melt in, and nothing longer than it needs to be.', year: '2026', role: 'Motion, sound', client: 'City museum', work: 'Titles', pics: [['bust', 'A marble head on black'], ['circuit', 'Details from the exhibition'], ['apartment', 'The reading room']] },
+    { title: 'Garden quarter', kicker: "A residents' app", lead: 'for parking, post and the gate.', about: 'One small app for a housing estate: guest parking, parcels at the gate and notices from the office.', year: '2024', role: 'Product design', client: 'Housing estate', work: 'App', pics: [['lane', 'The estate road under trees at night'], ['night-street', 'The shops nearby'], ['alley', 'A footpath between houses']] },
+    { title: 'Brick house', kicker: 'A show reel', lead: 'for a small building firm.', about: 'A thirty-second reel of finished rooms, cut to the firm\'s own drawings, for their site and the trade fair.', year: '2024', role: 'Edit, motion', client: 'Building firm', work: 'Show reel', pics: [['apartment', 'A living room with a brick wall'], ['lane', 'A street of new houses'], ['lantern-alley', 'The opening night at the showroom']] },
+  ];
+  const n = projects.length;
+  const i = Math.min(Math.max(parseInt(new URLSearchParams(location.search).get('p'), 10) || 1, 1), n) - 1;
+  const p = projects[i];
+  const two = (v) => String(v).padStart(2, '0');
+  const link = (k) => 'project.html?p=' + (((k % n) + n) % n + 1);
+  document.title = p.title + ', ' + p.work.toLowerCase() + ' · Xsenze Studio';
+  document.getElementById('pj-title').textContent = p.title;
+  document.getElementById('pj-lead').innerHTML = '<span></span> ';
+  document.querySelector('#pj-lead span').textContent = p.kicker;
+  document.getElementById('pj-lead').append(p.lead);
+  document.getElementById('pj-about').textContent = p.about;
+  for (const dd of document.querySelectorAll('#pj-facts [data-pj]')) dd.textContent = p[dd.dataset.pj];
+  const count = document.getElementById('pj-count');
+  count.textContent = two(i + 1) + ' / ' + two(n);
+  count.setAttribute('aria-label', 'Project ' + (i + 1) + ' of ' + n);
+  document.getElementById('pj-prev').href = link(i - 1);
+  document.getElementById('pj-nextbtn').href = link(i + 1);
+  document.querySelectorAll('.pj__media figure img').forEach((img, k) => {
+    img.src = P + p.pics[k][0] + '.jpg';
+    img.alt = p.pics[k][1];
+  });
+  const next = projects[(i + 1) % n];
+  const nb = document.getElementById('pj-next');
+  nb.href = link(i + 1);
+  nb.querySelector('.pj__next-title').textContent = next.title;
+  nb.querySelector('img').src = P + next.pics[0][0] + '.jpg';
+</script>
 </body>
 </html>

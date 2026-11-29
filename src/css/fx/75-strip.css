@@ -15,6 +15,7 @@
 .xz-strip__list a { display: grid; gap: var(--xz-space-1); color: inherit; text-decoration: none; border-radius: var(--xz-radius-md); }
 .xz-strip__list a:focus-visible { outline: 2px solid var(--xz-focus, currentColor); outline-offset: 3px; }
 .xz-strip__list img { display: block; width: 100%; aspect-ratio: 51.3 / 31.8; object-fit: cover; border-radius: var(--xz-radius-sm); }
+.xz-strip__peek { display: none; }
 .xz-strip__title { margin-top: var(--xz-space-2); font-weight: var(--xz-font-weight-medium); }
 .xz-strip__sub { color: color-mix(in srgb, currentColor 60%, transparent); font-size: var(--xz-font-size-sm); }
 /* Drawn: the canvas fills the stage; the list stays for keyboards and screen readers, out of sight. */

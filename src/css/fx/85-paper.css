@@ -4,6 +4,10 @@
 .xz-split.is-ready > img { opacity: 0; }
 .xz-split__canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 
+/* Roll-away pictures: the canvas covers its picture only while the picture rolls over the fold. */
+.xz-roll__item { position: relative; }
+.xz-roll__canvas { position: absolute; inset: 0; display: none; width: 100%; height: 100%; pointer-events: none; }
+
 /* Voice note: a round photo that plays a recording, with a ring that fills as it plays. */
 .xz-talk { --xz-talk-size: 7.5rem; --xz-talk-progress: 0%; display: flex; align-items: center; gap: var(--xz-space-4); }
 .xz-talk__face { position: relative; flex: none; width: var(--xz-talk-size); height: var(--xz-talk-size); padding: 0.4rem; color: inherit; background: conic-gradient(currentColor var(--xz-talk-progress), color-mix(in srgb, currentColor 18%, transparent) 0); border: 0; border-radius: 50%; cursor: pointer; }

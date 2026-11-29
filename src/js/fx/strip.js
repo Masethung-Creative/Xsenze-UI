@@ -9,6 +9,10 @@
 // Grid: two columns that scroll inside the box. Near the top, cards roll back over a fold like paper going round a
 // drum, darkening and fading as they turn, with their captions.
 //
+// Hover preview: a project can carry a second picture or a short muted video (.xz-strip__peek). On the middle card
+// of the strip, or the grid card under the pointer, it opens as a smaller rounded window near the bottom while the
+// card dims round it, and the grid card gets a "+" at each corner.
+//
 // Filters (data-xz-filter) show one kind of project; view buttons (data-xz-view) switch between strip and grid.
 // The links stay in the page for keyboards and screen readers; focusing one brings its card forward. Without
 // WebGL 2, on touch screens or without the script, the same list shows as a plain row or grid, and the filters and
@@ -26,17 +30,18 @@ const SLOTS = 4;
 
 const CARD_VS = `#version 300 es
 in vec2 a;uniform vec4 uRect;uniform float uZ,uFold,uRad,uP,uZoom,uShift;uniform vec2 uSize,uCrop,uOff;uniform mat3 uRT;uniform vec3 uC;
-out vec2 vUv;out float vTurn;
-void main(){vec3 p=vec3(uRect.x+(a.x-.5)*uRect.z,uRect.y+(a.y-.5)*uRect.w,uZ);
+out vec2 vUv,vA;out float vTurn;
+void main(){vA=a;vec3 p=vec3(uRect.x+(a.x-.5)*uRect.z,uRect.y+(a.y-.5)*uRect.w,uZ);
 float t=uRad>0.?min(max(p.y-uFold,0.)/uRad,3.):0.;vTurn=t;
 if(t>0.){p.y=uFold+uRad*sin(t);p.z-=uRad*(1.-cos(t));}
 vec3 v=uRT*(p-uC);vUv=.5+(uOff+a*uCrop-.5)/uZoom+vec2(0.,uShift);
 gl_Position=vec4(v.x*2.*uP/uSize.x,v.y*2.*uP/uSize.y,0.,-v.z);}`;
 const CARD_FS = `#version 300 es
-precision mediump float;uniform sampler2D map;uniform float uBias,uAlpha,uSolid,uShade,uTurnBlur;uniform vec2 uFade;uniform vec3 uColor;
-in vec2 vUv;in float vTurn;out vec4 o;
+precision mediump float;uniform sampler2D map;uniform float uBias,uAlpha,uSolid,uShade,uTurnBlur,uDim,uRound;uniform vec2 uFade,uBox;uniform vec3 uColor;
+in vec2 vUv,vA;in float vTurn;out vec4 o;
 void main(){float al=uAlpha*(1.-smoothstep(uFade.x,uFade.y,vTurn)),sh=1.-uShade*(1.-cos(min(vTurn,1.5708)));
-vec4 c=uSolid>.5?vec4(uColor,1.):texture(map,vUv,uBias+vTurn*uTurnBlur);o=vec4(c.rgb*sh,c.a)*al;}`;
+vec4 c=uSolid>.5?vec4(uColor,1.):texture(map,vUv,uBias+vTurn*uTurnBlur);vec2 q=abs(vA-.5)*uBox,e=uBox*.5-uRound;float r=length(max(q-e,0.))-uRound;al*=uRound>0.?1.-smoothstep(-.75,.75,r):1.;
+o=vec4(c.rgb*sh*(1.-uDim),c.a)*al;}`;
 const POST_VS = `#version 300 es
 in vec2 a;out vec2 vUv;void main(){vUv=a*.5+.5;gl_Position=vec4(a,0.,1.);}`;
 const POST_FS = `#version 300 es
@@ -82,7 +87,9 @@ export function initStrips(root, H) {
     if (!list) continue;
     const all = [...list.children].map((li) => {
       const link = li.querySelector('a');
-      return { li, link, img: li.querySelector('img'), title: li.querySelector('.xz-strip__title')?.textContent.trim() || '', sub: li.querySelector('.xz-strip__sub')?.textContent.trim() || '', kind: li.dataset.kind || '' };
+      const peek = li.querySelector('.xz-strip__peek');
+      if (peek) peek.hidden = true;
+      return { li, link, peek, show: 0, img: li.querySelector('img:not(.xz-strip__peek)'), title: li.querySelector('.xz-strip__title')?.textContent.trim() || '', sub: li.querySelector('.xz-strip__sub')?.textContent.trim() || '', kind: li.dataset.kind || '' };
     });
     let works = all;
     let view = box.getAttribute('data-xz-strip') === 'grid' ? 'grid' : 'strip';
@@ -316,9 +323,50 @@ export function initStrips(root, H) {
       gl.uniform2f(u.uOff, o.crop ? (1 - o.crop[0]) / 2 : 0, o.crop ? (1 - o.crop[1]) / 2 : 0);
       gl.uniform1f(u.uZoom, o.zoom || 1);
       gl.uniform1f(u.uShift, o.shift || 0);
+      gl.uniform1f(u.uDim, o.dim || 0);
+      gl.uniform1f(u.uRound, o.round || 0);
+      gl.uniform2f(u.uBox, rect[2], rect[3]);
       if (tex) gl.bindTexture(gl.TEXTURE_2D, tex);
       gl.drawArrays(gl.TRIANGLES, 0, rows * 6);
     };
+    // The preview's texture: a picture once, a video every frame while it shows.
+    const peekTex = (w) => {
+      const el = w.peek;
+      if (!el) return null;
+      const video = el.tagName === 'VIDEO';
+      const ok = video ? el.readyState >= 2 : el.complete && el.naturalWidth;
+      if (!ok) return null;
+      if (!w.peekTex || video) {
+        try {
+          if (!w.peekTex) w.peekTex = makeTex(el, false);
+          else {
+            gl.bindTexture(gl.TEXTURE_2D, w.peekTex);
+            gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+            gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+            gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, el);
+            gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+            gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+          }
+        } catch {
+          w.peek = null;
+          return null;
+        }
+      }
+      return w.peekTex;
+    };
+    // The window: 62% of the card's width and 66% of its height, 7% up from its bottom, corners 3.5% of its height.
+    const drawPeek = (w, x, cy, cw, ch, z, o) => {
+      if (w.show < 0.001) return;
+      const tex = peekTex(w);
+      if (!tex) return;
+      const pw = cw * 0.62;
+      const ph = ch * 0.66;
+      const py = cy - ch / 2 + ch * 0.07 + ph / 2;
+      const ia = (w.peek.videoWidth || w.peek.naturalWidth) / (w.peek.videoHeight || w.peek.naturalHeight) || pw / ph;
+      const a = pw / ph;
+      drawCard(tex, [x, py, pw, ph], z, { ...o, alpha: o.alpha * w.show, round: ch * 0.035, crop: ia > a ? [a / ia, 1] : [1, ia / a] });
+    };
+    let hover = null; // The grid card under the pointer.
     const cropFor = (w, aspect) => {
       const ia = w.img.naturalWidth / w.img.naturalHeight || aspect;
       return ia > aspect ? [aspect / ia, 1] : [1, ia / aspect];
@@ -429,7 +477,9 @@ export function initStrips(root, H) {
           const depth = depthOf(x, y, z);
           const tex = texFor(w);
           if (depth <= 0.005 || !tex) continue;
-          drawCard(tex, [x, y, s.cardW * rem, s.cardH * rem], z, { alpha: smooth(0.06, 0.55, depth) * k * fade, bias: clamp(Math.abs(depth - 1), 0, 1) * 6 + (1 - k) * 5, crop: cropFor(w, ASPECT) });
+          const o = { alpha: smooth(0.06, 0.55, depth) * k * fade, bias: clamp(Math.abs(depth - 1), 0, 1) * 6 + (1 - k) * 5 };
+          drawCard(tex, [x, y, s.cardW * rem, s.cardH * rem], z, { ...o, crop: cropFor(w, ASPECT), dim: 0.34 * w.show });
+          if (Math.abs(rel) < 0.5) drawPeek(w, x, y, s.cardW * rem, s.cardH * rem, z, o);
         }
         // The frame round the middle card: faint sides, and a "+" at each corner that spreads with speed.
         const fz = s.frameZ * rem - push;
@@ -472,7 +522,21 @@ export function initStrips(root, H) {
           if (top - G.ch - G.capH < -Hh / 2 - G.pitch || top > fold + 1.5 * Math.PI * G.g.radius * rem + G.pitch) return;
           const tex = texFor(w);
           if (!tex) return;
-          drawCard(tex, [x, cy, G.cw, G.ch], z, { alpha, radius: G.g.radius * rem, fold, crop: cropFor(w, ASPECT), zoom: 1.12, shift: clamp(cy / Hh, -1, 1) * 0.07 * 0.5 });
+          drawCard(tex, [x, cy, G.cw, G.ch], z, { alpha, radius: G.g.radius * rem, fold, crop: cropFor(w, ASPECT), zoom: 1.12, shift: clamp(cy / Hh, -1, 1) * 0.07 * 0.5, dim: 0.34 * w.show });
+          drawPeek(w, x, cy, G.cw, G.ch, z, { alpha, radius: G.g.radius * rem, fold });
+          if (w.show > 0.01) {
+            const px = 1 / dpr;
+            const cs = 1.6 * rem;
+            const pad = 0.9 * rem;
+            const fh = G.ch + G.capH;
+            const fcy = top - fh / 2;
+            for (const [sx, sy] of [[-1, 1], [1, 1], [-1, -1], [1, -1]]) {
+              const mx = x + sx * (G.cw / 2 + pad);
+              const my = fcy + sy * (fh / 2 + pad);
+              drawCard(null, [mx, my, cs, px * 1.5], z, { alpha: alpha * w.show, radius: G.g.radius * rem, fold });
+              drawCard(null, [mx, my, px * 1.5, cs], z, { alpha: alpha * w.show, radius: G.g.radius * rem, fold });
+            }
+          }
           const cap = captionFor(w, G.cw);
           drawCard(cap.tex, [x, top - G.ch - cap.h / 2, G.cw, cap.h], z, { alpha, radius: G.g.radius * rem, fold });
         });
@@ -537,8 +601,23 @@ export function initStrips(root, H) {
       const o = 1 - Math.exp(-4 * dt);
       orbitX += ((motionOn ? aimX : 0) - orbitX) * o;
       orbitY += ((motionOn ? aimY : 0) - orbitY) * o;
+      // Previews open on the settled middle card (strip) or the card under the pointer (grid), at a rate of 6.
+      const settled = !drag && !wheeling && Math.abs(velocity) < 0.2 && Math.abs(offset - Math.round(offset)) < 0.04;
+      const middle = works.length && k > 0.5 && settled ? works[mod(Math.round(offset), works.length)] : null;
+      let peeking = false;
+      for (const w of all) {
+        if (!w.peek) continue;
+        const want = motionOn && (w === middle || (k < 0.5 && w === hover)) ? 1 : 0;
+        const next = w.show + (want - w.show) * (1 - Math.exp(-6 * dt));
+        w.show = Math.abs(want - next) < 0.002 ? want : next;
+        if (w.show > 0) peeking = true;
+        if (w.peek.tagName === 'VIDEO') {
+          if (want && w.peek.paused) w.peek.play().catch(() => {});
+          else if (!want && w.show === 0 && !w.peek.paused) w.peek.pause();
+        }
+      }
       draw(k, dt);
-      const busy = offset !== goal || velocity || pull || drag || wheeling || scroll !== scrollGoal || shown !== target || fade !== fadeTo || Math.abs(orbitX - aimX) + Math.abs(orbitY - aimY) > 1e-3;
+      const busy = peeking || offset !== goal || velocity || pull || drag || wheeling || scroll !== scrollGoal || shown !== target || fade !== fadeTo || Math.abs(orbitX - aimX) + Math.abs(orbitY - aimY) > 1e-3;
       if (busy && seen) request();
     }
     const request = () => {
@@ -624,7 +703,11 @@ export function initStrips(root, H) {
         drag.last = pos;
         if (view === 'strip') goal = drag.offset - d / (STRIP[narrow ? 'narrow' : 'wide'].pitch * rem);
         else scrollGoal = drag.scroll - d;
-      } else canvas.classList.toggle('is-pointing', Boolean(cardAt(x, y)));
+      } else {
+        const hit = cardAt(x, y);
+        hover = view === 'grid' && hit ? hit.w : null;
+        canvas.classList.toggle('is-pointing', Boolean(hit));
+      }
       request();
     });
     canvas.addEventListener('pointerup', (e) => {
@@ -649,6 +732,7 @@ export function initStrips(root, H) {
     });
     canvas.addEventListener('pointerleave', () => {
       aimX = aimY = 0;
+      hover = null;
       request();
     });
     // Sideways scrolling moves the strip; up and down scroll the grid while it can, then the page.
@@ -707,6 +791,12 @@ export function initStrips(root, H) {
     for (const w of all) {
       w.img.loading = 'eager';
       if (!w.img.complete) w.img.addEventListener('load', () => request(), { once: true });
+      if (w.peek && w.peek.tagName === 'VIDEO') {
+        w.peek.muted = true;
+        w.peek.loop = true;
+        w.peek.playsInline = true;
+        w.peek.preload = 'auto';
+      } else if (w.peek) w.peek.loading = 'eager';
     }
     begin();
     if (typeof ResizeObserver === 'function') {

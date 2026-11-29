@@ -11,7 +11,7 @@
 
 /* Odometer: each digit is a reel of 0 to 9, three times over, that rolls to its place. The real number is the
    element's accessible name; the reels are hidden from screen readers. */
-.xz-odometer { display: inline-block; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.xz-odometer { display: inline-block; white-space: nowrap; font-variant-numeric: tabular-nums; line-height: 1.2; }
 .xz-odometer__slot { position: relative; display: inline-block; vertical-align: top; margin: -0.15em 0; padding: 0.15em 0; overflow: hidden; overflow: clip; overflow-x: visible; }
 .xz-odometer__size { display: inline-block; visibility: hidden; }
 .xz-odometer__reel { position: absolute; inset: 0.15em 0 auto; display: flex; flex-direction: column; text-align: center; transition: transform 2.2s cubic-bezier(0.215, 0.61, 0.355, 1); will-change: transform; }
