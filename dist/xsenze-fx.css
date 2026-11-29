@@ -378,6 +378,36 @@
 .xz-closing .xz-corners { --xz-corners-color: #fff; padding: var(--xz-space-5) var(--xz-space-8); }
 .xz-closing > .xz-crt__over > .xz-fineprint { grid-row: 3; align-self: end; width: 100%; color: rgb(255 255 255 / 0.75); }
 
+/* ---- fx/strip ---- */
+/* Project strip: a bar of filters and view buttons over a stage. With the effects script and WebGL 2 the stage draws
+   the projects; otherwise the list itself shows, as a row that scrolls sideways or as a grid. */
+.xz-strip { --xz-strip-height: 34rem; position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--xz-space-4); }
+.xz-strip__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--xz-space-2) var(--xz-space-8); font-size: var(--xz-font-size-sm); }
+.xz-strip__group { display: flex; gap: var(--xz-space-3); }
+.xz-strip__bar button { display: inline-flex; align-items: center; gap: var(--xz-space-1); min-height: 2rem; padding: 0 var(--xz-space-1); color: inherit; font: inherit; background: none; border: 0; border-radius: var(--xz-radius-sm); opacity: 0.6; cursor: pointer; transition: opacity var(--xz-duration-fast) ease; }
+.xz-strip__bar button:hover, .xz-strip__bar button[aria-pressed="true"] { opacity: 1; }
+.xz-strip__bar button[aria-pressed="true"] { font-weight: var(--xz-font-weight-medium); }
+.xz-strip__bar button:focus-visible { outline: 2px solid var(--xz-focus, currentColor); outline-offset: 2px; }
+.xz-strip__stage { position: relative; min-height: var(--xz-strip-height); }
+.xz-strip:not(.is-live) .xz-strip__stage { min-height: 0; }
+.xz-strip__list { display: flex; gap: var(--xz-space-4); margin: 0; padding: 0 0 var(--xz-space-2); list-style: none; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; }
+.xz-strip__list > li { flex: 0 0 min(80%, 26rem); scroll-snap-align: center; }
+.xz-strip--grid .xz-strip__list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); overflow: visible; }
+.xz-strip__list a { display: grid; gap: var(--xz-space-1); color: inherit; text-decoration: none; border-radius: var(--xz-radius-md); }
+.xz-strip__list a:focus-visible { outline: 2px solid var(--xz-focus, currentColor); outline-offset: 3px; }
+.xz-strip__list img { display: block; width: 100%; aspect-ratio: 51.3 / 31.8; object-fit: cover; border-radius: var(--xz-radius-sm); }
+.xz-strip__title { margin-top: var(--xz-space-2); font-weight: var(--xz-font-weight-medium); }
+.xz-strip__sub { color: color-mix(in srgb, currentColor 60%, transparent); font-size: var(--xz-font-size-sm); }
+/* Drawn: the canvas fills the stage; the list stays for keyboards and screen readers, out of sight. */
+.xz-strip__canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; }
+.xz-strip.is-dragging .xz-strip__canvas { cursor: grabbing; }
+.xz-strip__canvas.is-pointing { cursor: pointer; }
+.xz-strip.is-live .xz-strip__list { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.xz-strip__caption { position: absolute; left: 0; right: 0; display: grid; margin: 0; text-align: center; pointer-events: none; transition: opacity 0.2s ease; }
+.xz-strip__caption-title { font-weight: var(--xz-font-weight-medium); font-size: var(--xz-font-size-lg); }
+.xz-strip__caption-sub { color: color-mix(in srgb, currentColor 60%, transparent); font-size: var(--xz-font-size-sm); }
+.xz-strip--grid .xz-strip__caption { display: none; }
+
 /* ---- fx/text ---- */
 /* Glowing heading: letters with a thin bright edge and a wide soft glow in their own colour. The glow scales with
    the font size, so it suits big titles. Pair it with data-xz-goo to let the title melt into view. */
@@ -404,3 +434,52 @@
 [data-xz-motion="off"] .xz-odometer, [data-xz-motion="off"] :is(.xz-odometer__reel, .xz-odometer__mark) { transition: none; }
 @media (prefers-reduced-motion: reduce) { .xz-odometer, .xz-odometer__reel, .xz-odometer__mark { transition: none; } }
 @media (forced-colors: active) { .xz-glow { filter: none; } }
+
+/* ---- fx/paper ---- */
+/* Photo and dots: the canvas covers the photo once it draws; the photo stays for screen readers. */
+.xz-split { --xz-split-paper: #dccfb8; --xz-split-ink: #352e27; --xz-split-density: 0.95; position: relative; overflow: hidden; background: var(--xz-split-paper); }
+.xz-split > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.xz-split.is-ready > img { opacity: 0; }
+.xz-split__canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+/* Voice note: a round photo that plays a recording, with a ring that fills as it plays. */
+.xz-talk { --xz-talk-size: 7.5rem; --xz-talk-progress: 0%; display: flex; align-items: center; gap: var(--xz-space-4); }
+.xz-talk__face { position: relative; flex: none; width: var(--xz-talk-size); height: var(--xz-talk-size); padding: 0.4rem; color: inherit; background: conic-gradient(currentColor var(--xz-talk-progress), color-mix(in srgb, currentColor 18%, transparent) 0); border: 0; border-radius: 50%; cursor: pointer; }
+.xz-talk__face img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+.xz-talk__face:focus-visible { outline: 2px solid var(--xz-focus, currentColor); outline-offset: 3px; }
+.xz-talk__play { position: absolute; right: 2%; bottom: 2%; display: grid; place-items: center; width: 32%; height: 32%; color: var(--xz-paper-ink, #1f1a16); background: var(--xz-paper-bg, #f4ede4); border-radius: 50%; box-shadow: 0 2px 8px rgb(0 0 0 / 0.25); }
+.xz-talk__play > :last-child, .xz-talk.is-playing .xz-talk__play > :first-child { display: none; }
+.xz-talk.is-playing .xz-talk__play > :last-child { display: inline-flex; }
+.xz-talk__label { display: grid; gap: var(--xz-space-1); margin: 0; font-weight: var(--xz-font-weight-medium); }
+.xz-talk__time { display: inline-flex; align-items: center; gap: var(--xz-space-2); color: color-mix(in srgb, currentColor 65%, transparent); font-size: var(--xz-font-size-sm); font-weight: var(--xz-font-weight-regular); font-variant-numeric: tabular-nums; }
+.xz-talk__time::before { content: ""; width: 0.4em; height: 0.4em; background: var(--xz-paper-accent, #a8401c); border-radius: 50%; }
+
+/* Paper colours: cream paper, dark brown ink and a terracotta accent, for pages that sit beside a dark one. Set
+   data-xz-palette="paper" on the page or a section; the kit's colour tokens follow. */
+[data-xz-palette="paper"] {
+  --xz-paper-bg: #dccfb8;
+  --xz-paper-ink: #1f1a16;
+  --xz-paper-accent: #9a3a14;
+  --xz-bg: var(--xz-paper-bg);
+  --xz-surface: #e6dbc7;
+  --xz-surface-2: #d2c4ab;
+  --xz-surface-3: #c7b89d;
+  --xz-text: var(--xz-paper-ink);
+  --xz-text-muted: #4f4539;
+  --xz-text-subtle: #5e5244;
+  --xz-border: #b3a48a;
+  --xz-border-strong: #7d6f5b;
+  --xz-border-control: #7d6f5b;
+  --xz-accent: var(--xz-paper-accent);
+  --xz-accent-hover: #86310f;
+  --xz-accent-active: #742a0c;
+  --xz-accent-strong: #742a0c;
+  --xz-accent-text: #86310f;
+  --xz-accent-soft: #e7c9b3;
+  --xz-accent-border: #b8775a;
+  --xz-on-accent: #fbf6ee;
+  --xz-focus: #1f1a16;
+  color: var(--xz-text);
+  background: var(--xz-bg);
+  color-scheme: light;
+}

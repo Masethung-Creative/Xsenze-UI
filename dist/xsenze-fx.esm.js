@@ -112,8 +112,8 @@ function initDotImages(root, H) {
       }
       mono = box.hasAttribute("data-xz-mono");
       ink = getComputedStyle(box).color;
-      const rgb = (ink.match(/\d+(\.\d+)?/g) || [255, 255, 255]).map(Number);
-      const invert = mono && (0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2]) / 255 < 0.5;
+      const rgb2 = (ink.match(/\d+(\.\d+)?/g) || [255, 255, 255]).map(Number);
+      const invert = mono && (0.2126 * rgb2[0] + 0.7152 * rgb2[1] + 0.0722 * rgb2[2]) / 255 < 0.5;
       const floor = num("data-xz-floor", 0.06);
       cells = [];
       for (let y = 0; y < rows; y++) {
@@ -592,11 +592,11 @@ function initBeads(root, H) {
         ly = py;
         const speed = Math.hypot(vx, vy);
         if (speed > 1) {
-          const gain = smooth3(0, 60, speed) * Math.min(speed, 2400) * 1.6 * push;
+          const gain = smooth4(0, 60, speed) * Math.min(speed, 2400) * 1.6 * push;
           const ux = vx / speed;
           const uy = vy / speed;
           near(px, py, R, (c) => {
-            const f = smooth3(R, 0, Math.hypot(c.hx + c.ox - px, c.hy + c.oy - py));
+            const f = smooth4(R, 0, Math.hypot(c.hx + c.ox - px, c.hy + c.oy - py));
             if (f <= 0) return;
             c.vx += ux * f * gain * dt * 6;
             c.vy += uy * f * gain * dt * 6;
@@ -615,7 +615,7 @@ function initBeads(root, H) {
             const dx = c.hx - wave.x;
             const dy = c.hy - wave.y;
             const d = Math.hypot(dx, dy) || 1;
-            const f = smooth3(cell * 2, 0, Math.abs(d - front)) * (1 - wave.t);
+            const f = smooth4(cell * 2, 0, Math.abs(d - front)) * (1 - wave.t);
             if (f <= 0) return;
             c.vx += dx / d * f * 70 * dt * 6;
             c.vy += dy / d * f * 70 * dt * 6;
@@ -756,7 +756,7 @@ function initBeads(root, H) {
       const y1 = Math.min(rows - 1, Math.floor((y + r) / cell));
       for (let j = y0; j <= y1; j++) for (let i = x0; i <= x1; i++) fn(cells[j * cols + i]);
     };
-    const smooth3 = (e0, e1, v) => {
+    const smooth4 = (e0, e1, v) => {
       const t = Math.max(0, Math.min(1, (v - e0) / (e1 - e0)));
       return t * t * (3 - 2 * t);
     };
@@ -1139,15 +1139,15 @@ function initVoxels(root, H) {
       if (!count) return;
       const dt = Math.min(0.05, last ? (now - last) / 1e3 : 1 / 60);
       last = now;
-      clock += dt;
+      clock2 += dt;
       const on = H.motionOn();
       const push = num("data-xz-push", 1);
       if (reveal < 1) reveal = on && seen ? Math.min(1, reveal + dt / 3) : on ? reveal : 1;
       let ay = 0;
       let ap = 0;
       if (portrait) {
-        ay = (inside ? aimYaw : 0) + (on ? Math.sin(clock * 0.5) * 0.035 : 0);
-        ap = (inside ? aimPitch : 0) + (on ? Math.sin(clock * 0.37) * 0.02 : 0);
+        ay = (inside ? aimYaw : 0) + (on ? Math.sin(clock2 * 0.5) * 0.035 : 0);
+        ap = (inside ? aimPitch : 0) + (on ? Math.sin(clock2 * 0.37) * 0.02 : 0);
         const k = 1 - Math.exp(-4 * dt);
         yaw += (ay - yaw) * k;
         pitch += (ap - pitch) * k;
@@ -1359,7 +1359,7 @@ function initVoxels(root, H) {
     let touch = false;
     let frame = 0;
     let last = 0;
-    let clock = 0;
+    let clock2 = 0;
     let carry = 0;
     let seen = true;
     let reveal = portrait && !box.hasAttribute("data-xz-no-reveal") ? 0 : 1;
@@ -2130,6 +2130,873 @@ function initGoo(root, H) {
   H.onMotion((on) => on || list.forEach((el) => el.classList.remove("is-waiting")));
 }
 
+// src/js/fx/strip.js
+var STRIP = { wide: { cardW: 51.3, cardH: 31.8, pitch: 54.9, centerY: 1.48, frameW: 53, frameH: 33.5, cross: 1.6, frameZ: 6 }, narrow: { cardW: 30, cardH: 18.6, pitch: 32.4, centerY: 1, frameW: 31, frameH: 19.6, cross: 1.2, frameZ: 4 } };
+var GRID = { wide: { cardW: 64, gap: 3.2, top: 22.5, fold: 20, end: 8, captionTop: 1.4, text: 2, line: 2.6, rule: 1.2, rowGap: 4.6, radius: 9 }, narrow: { cardW: 0, edge: 2, gap: 2.4, top: 15, fold: 13, end: 10, captionTop: 1.2, text: 1.6, line: 2.1, rule: 1, rowGap: 3.6, radius: 7 } };
+var SPRING = { glide: 4.7, drag: 19.5, wheel: 6 };
+var PULL = { max: 0.335, speed: 3.35, follow: 0.19, release: 0.04 };
+var LENS = { strip: [0.65, 0.7, 0.029, 3.1, 1.8], grid: [0.1, 0.5, 0.05, 2, 1.6] };
+var ORBIT = { strip: [6.1, 3.9], grid: [3.2, 2.2] };
+var ASPECT = 51.3 / 31.8;
+var SLOTS = 4;
+var CARD_VS = `#version 300 es
+in vec2 a;uniform vec4 uRect;uniform float uZ,uFold,uRad,uP,uZoom,uShift;uniform vec2 uSize,uCrop,uOff;uniform mat3 uRT;uniform vec3 uC;
+out vec2 vUv;out float vTurn;
+void main(){vec3 p=vec3(uRect.x+(a.x-.5)*uRect.z,uRect.y+(a.y-.5)*uRect.w,uZ);
+float t=uRad>0.?min(max(p.y-uFold,0.)/uRad,3.):0.;vTurn=t;
+if(t>0.){p.y=uFold+uRad*sin(t);p.z-=uRad*(1.-cos(t));}
+vec3 v=uRT*(p-uC);vUv=.5+(uOff+a*uCrop-.5)/uZoom+vec2(0.,uShift);
+gl_Position=vec4(v.x*2.*uP/uSize.x,v.y*2.*uP/uSize.y,0.,-v.z);}`;
+var CARD_FS = `#version 300 es
+precision mediump float;uniform sampler2D map;uniform float uBias,uAlpha,uSolid,uShade,uTurnBlur;uniform vec2 uFade;uniform vec3 uColor;
+in vec2 vUv;in float vTurn;out vec4 o;
+void main(){float al=uAlpha*(1.-smoothstep(uFade.x,uFade.y,vTurn)),sh=1.-uShade*(1.-cos(min(vTurn,1.5708)));
+vec4 c=uSolid>.5?vec4(uColor,1.):texture(map,vUv,uBias+vTurn*uTurnBlur);o=vec4(c.rgb*sh,c.a)*al;}`;
+var POST_VS = `#version 300 es
+in vec2 a;out vec2 vUv;void main(){vUv=a*.5+.5;gl_Position=vec4(a,0.,1.);}`;
+var POST_FS = `#version 300 es
+precision mediump float;uniform sampler2D tStrip;uniform vec2 uCenter;uniform float uLens,uLensStart,uAberration,uEdgeBlur,uMotion;
+in vec2 vUv;out vec4 o;
+vec4 tap(vec2 uv,float b){vec2 i=step(vec2(0.),uv)*step(uv,vec2(1.));return texture(tStrip,uv,b)*i.x*i.y;}
+void main(){float e=max(abs(vUv.x-.5)*2.-uLensStart,0.)/(1.-uLensStart);e*=e*e;
+float m=1.+uLens*e,b=e*(uEdgeBlur+uMotion),ca=uAberration*e;vec2 d=vUv-uCenter;
+vec4 g=tap(uCenter+vec2(d.x,d.y/m),b),r=tap(uCenter+vec2(d.x*(1.-ca*.5),d.y/(m*(1.+ca))),b),k=tap(uCenter+vec2(d.x*(1.+ca*.5),d.y/(m*(1.-ca))),b);
+o=vec4(r.r,g.g,k.b,max(max(r.a,g.a),k.a));}`;
+function program3(gl, vs, fs) {
+  const p = gl.createProgram();
+  for (const [type, src] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) {
+    const s = gl.createShader(type);
+    gl.shaderSource(s, src);
+    gl.compileShader(s);
+    gl.attachShader(p, s);
+  }
+  gl.linkProgram(p);
+  if (!gl.getProgramParameter(p, gl.LINK_STATUS)) return null;
+  const u = {};
+  const n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS);
+  for (let i = 0; i < n; i++) {
+    const name = gl.getActiveUniform(p, i).name;
+    u[name] = gl.getUniformLocation(p, name);
+  }
+  return { p, u, a: gl.getAttribLocation(p, "a") };
+}
+var smooth3 = (a, b, v) => {
+  const t = Math.min(Math.max((v - a) / (b - a), 0), 1);
+  return t * t * (3 - 2 * t);
+};
+var mod = (n, m) => (n % m + m) % m;
+var clamp = (v, a, b) => Math.min(Math.max(v, a), b);
+function initStrips(root, H) {
+  for (const box of $$("[data-xz-strip]", root)) {
+    let stepStrip = function(dt, still) {
+      if (wheeling && performance.now() - wheelAt > 150) settleWheel();
+      const k = drag ? SPRING.drag : wheeling ? SPRING.wheel : SPRING.glide;
+      if (still) {
+        offset = goal;
+        velocity = 0;
+      } else {
+        const n = offset - goal;
+        const r = (velocity + k * n) * dt;
+        const e = Math.exp(-k * dt);
+        offset = goal + (n + r) * e;
+        velocity = (velocity - r * k) * e;
+        if (Math.abs(offset - goal) < 1e-4 && Math.abs(velocity) < 1e-3) {
+          offset = goal;
+          velocity = 0;
+        }
+      }
+      const target = still ? 0 : PULL.max * (1 - Math.exp(-Math.abs(velocity) / PULL.speed));
+      const f = target > pull ? PULL.follow : PULL.release;
+      pull += (target - pull) * (1 - (1 - f) ** (dt * 60));
+      if (Math.abs(target - pull) < 1e-4) pull = target;
+    }, settleWheel = function() {
+      wheeling = false;
+      const s = Math.sign(wheelSum);
+      let t = Math.round(goal);
+      if ((t - offset) * s < 0 && Math.abs(velocity) > 1) t += s;
+      if (t === wheelFrom && Math.abs(wheelSum) >= 60) t += s;
+      goal = anchor = t;
+    }, draw = function(k, dt) {
+      const L = { strip: LENS.strip, grid: LENS.grid };
+      placeCamera(k);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, fb);
+      gl.viewport(0, 0, canvas.width, canvas.height);
+      gl.clearColor(0, 0, 0, 0);
+      gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.enable(gl.BLEND);
+      gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+      gl.useProgram(card.p);
+      gl.bindBuffer(gl.ARRAY_BUFFER, cardBuf);
+      gl.enableVertexAttribArray(card.a);
+      gl.vertexAttribPointer(card.a, 2, gl.FLOAT, false, 0, 0);
+      gl.uniform2f(card.u.uSize, W, Hh);
+      gl.uniform1f(card.u.uP, P);
+      gl.uniformMatrix3fv(card.u.uRT, false, [R[0], R[3], R[6], R[1], R[4], R[7], R[2], R[5], R[8]]);
+      gl.uniform3f(card.u.uC, C[0], C[1], C[2]);
+      gl.uniform3f(card.u.uColor, ink[0], ink[1], ink[2]);
+      gl.activeTexture(gl.TEXTURE0);
+      gl.uniform1i(card.u.map, 0);
+      const n = works.length;
+      const s = STRIP[narrow ? "narrow" : "wide"];
+      const push = (1 - k) * (1 - k) * 0.6 * P;
+      if (k > 0 && n) {
+        gl.uniform1f(card.u.uShade, 0);
+        gl.uniform2f(card.u.uFade, 9, 10);
+        gl.uniform1f(card.u.uTurnBlur, 0);
+        const back = pull / (1 - pull) * P;
+        const base = Math.floor(offset);
+        for (let i = -SLOTS; i <= SLOTS; i++) {
+          const idx = base + i;
+          const w = works[mod(idx, n)];
+          const rel = idx - offset;
+          const x = rel * s.pitch * rem;
+          const y = s.centerY * rem;
+          const z = -back - push;
+          const depth = depthOf(x, y, z);
+          const tex = texFor(w);
+          if (depth <= 5e-3 || !tex) continue;
+          drawCard(tex, [x, y, s.cardW * rem, s.cardH * rem], z, { alpha: smooth3(0.06, 0.55, depth) * k * fade2, bias: clamp(Math.abs(depth - 1), 0, 1) * 6 + (1 - k) * 5, crop: cropFor(w, ASPECT) });
+        }
+        const fz = s.frameZ * rem - push;
+        const sc = (P - s.frameZ * rem) / P;
+        const fw = s.frameW * rem * sc;
+        const fh = s.frameH * rem * sc;
+        const fy = s.centerY * rem;
+        const px = 1 / dpr;
+        const a = smooth3(0.06, 0.55, depthOf(0, fy, fz)) * k * fade2;
+        const line = (x, y, w, h, al) => drawCard(null, [x, y, w, h], fz, { alpha: al });
+        line(0, fy + fh / 2, fw, px, 0.2 * a);
+        line(0, fy - fh / 2, fw, px, 0.2 * a);
+        line(-fw / 2, fy, px, fh, 0.2 * a);
+        line(fw / 2, fy, px, fh, 0.2 * a);
+        const T2 = Math.min(Math.abs(velocity) * 0.6, 1);
+        const ex = fw / 2 + T2 * 3 * rem * sc;
+        const ey = fh / 2 + T2 * 3 * rem * sc;
+        const cs = s.cross * rem * sc;
+        for (const [sx, sy] of [[-1, 1], [1, 1], [-1, -1], [1, -1]]) {
+          line(sx * ex, fy + sy * ey, cs, px * 1.5, a);
+          line(sx * ex, fy + sy * ey, px * 1.5, cs, a);
+        }
+      }
+      let motion = 0;
+      if (k < 1 && n) {
+        const G = gridLayout();
+        const fold = Hh / 2 - G.g.fold * rem;
+        gl.uniform1f(card.u.uShade, 0.55);
+        gl.uniform2f(card.u.uFade, 0.4, 1.4);
+        gl.uniform1f(card.u.uTurnBlur, 2.4);
+        const alpha = (1 - k) * fade2;
+        const z = -(k * k) * 0.6 * P;
+        works.forEach((w, i) => {
+          const col = i % G.cols;
+          const row = Math.floor(i / G.cols);
+          const x = -G.total / 2 + G.cw / 2 + col * (G.cw + G.g.gap * rem);
+          const top = Hh / 2 - G.g.top * rem - row * G.pitch + scroll;
+          const cy = top - G.ch / 2;
+          if (top - G.ch - G.capH < -Hh / 2 - G.pitch || top > fold + 1.5 * Math.PI * G.g.radius * rem + G.pitch) return;
+          const tex = texFor(w);
+          if (!tex) return;
+          drawCard(tex, [x, cy, G.cw, G.ch], z, { alpha, radius: G.g.radius * rem, fold, crop: cropFor(w, ASPECT), zoom: 1.12, shift: clamp(cy / Hh, -1, 1) * 0.07 * 0.5 });
+          const cap = captionFor(w, G.cw);
+          drawCard(cap.tex, [x, top - G.ch - cap.h / 2, G.cw, cap.h], z, { alpha, radius: G.g.radius * rem, fold });
+        });
+        motion = Math.min(Math.abs(scrollVel) / (Hh * 2), 1);
+      }
+      gl.bindTexture(gl.TEXTURE_2D, fbTex);
+      gl.generateMipmap(gl.TEXTURE_2D);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+      gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.useProgram(post.p);
+      gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf);
+      gl.enableVertexAttribArray(post.a);
+      gl.vertexAttribPointer(post.a, 2, gl.FLOAT, false, 0, 0);
+      const mix = (i) => L.strip[i] * k + L.grid[i] * (1 - k);
+      const T = Math.min(Math.abs(velocity) * 0.6, 1);
+      gl.uniform2f(post.u.uCenter, 0.5, 0.5 + k * s.centerY * rem / Hh);
+      gl.uniform1f(post.u.uLens, mix(0));
+      gl.uniform1f(post.u.uLensStart, Math.min(mix(1), 0.99));
+      gl.uniform1f(post.u.uAberration, mix(2));
+      gl.uniform1f(post.u.uEdgeBlur, mix(3));
+      gl.uniform1f(post.u.uMotion, T * L.strip[4] * k + motion * L.grid[4] * (1 - k));
+      gl.uniform1i(post.u.tStrip, 0);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      const now = n ? mod(Math.round(offset), n) : -1;
+      if (now !== active) {
+        active = now;
+        const w = works[now];
+        caption.firstChild.textContent = w ? w.title : "";
+        caption.lastChild.textContent = w ? w.sub : "";
+      }
+      caption.style.opacity = String(k * fade2 * (Math.abs(velocity) < 0.2 && Math.abs(offset - Math.round(offset)) < 0.04 ? 1 : 0.35));
+      caption.style.top = `${Hh / 2 + s.cardH * rem / 2 * 1.06 - s.centerY * rem + 1.6 * rem}px`;
+    }, step = function(now) {
+      frame = 0;
+      if (!W) return;
+      const dt = Math.min(0.1, last ? (now - last) / 1e3 : 1 / 60);
+      last = now;
+      const motionOn2 = H.motionOn();
+      stepStrip(dt, !motionOn2);
+      const G = gridLayout();
+      scrollGoal = clamp(scrollGoal, 0, G.max);
+      const before = scroll;
+      scroll = motionOn2 ? scroll + (scrollGoal - scroll) * (1 - Math.exp(-7 * dt)) : scrollGoal;
+      if (Math.abs(scrollGoal - scroll) < 0.1) scroll = scrollGoal;
+      scrollVel = dt ? (scroll - before) / dt : 0;
+      const target = view === "strip" ? 1 : 0;
+      shown = motionOn2 ? shown + clamp(target - shown, -dt / 0.6, dt / 0.6) : target;
+      fade2 = motionOn2 ? fade2 + clamp(fadeTo - fade2, -dt / 0.2, dt / 0.2) : fadeTo;
+      if (fade2 === 0 && pending) {
+        pending();
+        pending = null;
+        fadeTo = 1;
+      }
+      const ease3 = (t) => t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
+      const k = ease3(shown);
+      const o = 1 - Math.exp(-4 * dt);
+      orbitX += ((motionOn2 ? aimX : 0) - orbitX) * o;
+      orbitY += ((motionOn2 ? aimY : 0) - orbitY) * o;
+      draw(k, dt);
+      const busy = offset !== goal || velocity || pull || drag || wheeling || scroll !== scrollGoal || shown !== target || fade2 !== fadeTo || Math.abs(orbitX - aimX) + Math.abs(orbitY - aimY) > 1e-3;
+      if (busy && seen) request();
+    };
+    if (ready(box, "Strip")) continue;
+    box.classList.add("xz-strip");
+    const list = box.querySelector(".xz-strip__list");
+    if (!list) continue;
+    const all = [...list.children].map((li) => {
+      var _a, _b;
+      const link = li.querySelector("a");
+      return { li, link, img: li.querySelector("img"), title: ((_a = li.querySelector(".xz-strip__title")) == null ? void 0 : _a.textContent.trim()) || "", sub: ((_b = li.querySelector(".xz-strip__sub")) == null ? void 0 : _b.textContent.trim()) || "", kind: li.dataset.kind || "" };
+    });
+    let works = all;
+    let view = box.getAttribute("data-xz-strip") === "grid" ? "grid" : "strip";
+    const filters = $$("[data-xz-filter]", box);
+    const views = $$("[data-xz-view]", box);
+    const press = (btns, attr, value) => btns.forEach((b) => b.setAttribute("aria-pressed", String(b.getAttribute(attr) === value)));
+    let live = null;
+    const setView = (v) => {
+      view = v;
+      box.classList.toggle("xz-strip--grid", v === "grid");
+      press(views, "data-xz-view", v);
+      live == null ? void 0 : live.view(v);
+    };
+    const setFilter = (k) => {
+      press(filters, "data-xz-filter", k);
+      const next = k === "all" ? all : all.filter((w) => w.kind === k);
+      if (!next.length) return;
+      for (const w of all) w.li.hidden = !next.includes(w);
+      works = next;
+      live == null ? void 0 : live.filter(next);
+    };
+    views.forEach((b) => b.addEventListener("click", () => setView(b.getAttribute("data-xz-view"))));
+    filters.forEach((b) => b.addEventListener("click", () => setFilter(b.getAttribute("data-xz-filter"))));
+    setView(view);
+    if (!finePointer()) continue;
+    const canvas = document.createElement("canvas");
+    const gl = canvas.getContext("webgl2", { antialias: true, premultipliedAlpha: true });
+    const card = gl && program3(gl, CARD_VS, CARD_FS);
+    const post = gl && program3(gl, POST_VS, POST_FS);
+    if (!card || !post) continue;
+    const stage = box.querySelector(".xz-strip__stage") || box;
+    canvas.className = "xz-strip__canvas";
+    canvas.setAttribute("aria-hidden", "true");
+    stage.prepend(canvas);
+    const caption = document.createElement("p");
+    caption.className = "xz-strip__caption";
+    caption.setAttribute("aria-hidden", "true");
+    caption.innerHTML = '<span class="xz-strip__caption-title"></span><span class="xz-strip__caption-sub"></span>';
+    stage.append(caption);
+    const rows = 32;
+    const mesh = [];
+    for (let i = 0; i < rows; i++) {
+      const y0 = i / rows;
+      const y1 = (i + 1) / rows;
+      mesh.push(0, y0, 1, y0, 0, y1, 0, y1, 1, y0, 1, y1);
+    }
+    const cardBuf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, cardBuf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(mesh), gl.STATIC_DRAW);
+    const quadBuf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+    const fbTex = gl.createTexture();
+    const fb = gl.createFramebuffer();
+    const makeTex = (source, mips) => {
+      const t = gl.createTexture();
+      gl.bindTexture(gl.TEXTURE_2D, t);
+      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+      gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, source);
+      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+      gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, mips ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      if (mips) gl.generateMipmap(gl.TEXTURE_2D);
+      return t;
+    };
+    let W = 0;
+    let Hh = 0;
+    let dpr = 1;
+    let rem = 8;
+    let narrow = false;
+    let P = 1;
+    let ink = [1, 1, 1];
+    let offset = 0;
+    let goal = 0;
+    let anchor = 0;
+    let velocity = 0;
+    let pull = 0;
+    let wheeling = false;
+    let wheelAt = 0;
+    let wheelFrom = 0;
+    let wheelSum = 0;
+    let drag = null;
+    let scroll = 0;
+    let scrollGoal = 0;
+    let scrollVel = 0;
+    let shown = view === "strip" ? 1 : 0;
+    let fade2 = 1;
+    let fadeTo = 1;
+    let pending = null;
+    let orbitX = 0;
+    let orbitY = 0;
+    let aimX = 0;
+    let aimY = 0;
+    let frame = 0;
+    let last = 0;
+    let seen = true;
+    let active = -1;
+    const R = [1, 0, 0, 0, 1, 0, 0, 0, 1];
+    const C = [0, 0, 1];
+    const texFor = (w) => {
+      if (!w.img.complete || !w.img.naturalWidth) return null;
+      if (w.tex === void 0) {
+        try {
+          w.tex = makeTex(w.img, true);
+        } catch {
+          w.tex = null;
+        }
+      }
+      return w.tex;
+    };
+    const captionFor = (w, cw) => {
+      const g = GRID[narrow ? "narrow" : "wide"];
+      const key = `${cw}x${rem}`;
+      if (w.capKey === key) return w.cap;
+      const size2 = Math.max(g.text * rem, 13);
+      const line = Math.max(g.line * rem, size2 * 1.25);
+      const h = Math.ceil(g.captionTop * rem + line * 2 + g.rule * rem);
+      const c = document.createElement("canvas");
+      c.width = Math.max(1, Math.round(cw * dpr));
+      c.height = Math.max(1, Math.round(h * dpr));
+      const x = c.getContext("2d");
+      x.scale(dpr, dpr);
+      x.textBaseline = "middle";
+      const font = getComputedStyle(box).fontFamily;
+      const rgb2 = `rgb(${ink.map((v) => Math.round(v * 255)).join(",")})`;
+      const soft = `rgba(${ink.map((v) => Math.round(v * 255)).join(",")},0.6)`;
+      const y = g.captionTop * rem + line / 2;
+      x.font = `500 ${size2}px ${font}`;
+      x.fillStyle = rgb2;
+      x.fillText(w.title, 0, y);
+      x.font = `400 ${size2}px ${font}`;
+      x.fillStyle = soft;
+      x.fillText(w.sub, 0, y + line);
+      const e = size2 * 0.42;
+      const ax = cw - e - 1;
+      const ay = y + line - e / 2;
+      x.strokeStyle = soft;
+      x.lineWidth = Math.max(1, size2 / 16);
+      x.beginPath();
+      x.moveTo(ax, ay);
+      x.lineTo(ax + e, ay + e);
+      x.moveTo(ax + e * 0.35, ay + e);
+      x.lineTo(ax + e, ay + e);
+      x.lineTo(ax + e, ay + e * 0.35);
+      x.stroke();
+      x.fillStyle = `rgba(${ink.map((v) => Math.round(v * 255)).join(",")},0.2)`;
+      x.fillRect(0, h - 1, cw, 1);
+      if (w.cap) gl.deleteTexture(w.cap.tex);
+      w.cap = { tex: makeTex(c, false), h };
+      w.capKey = key;
+      return w.cap;
+    };
+    const size = () => {
+      W = stage.clientWidth;
+      Hh = stage.clientHeight;
+      if (!W || !Hh) return false;
+      dpr = Math.min(2, window.devicePixelRatio || 1);
+      canvas.width = Math.round(W * dpr);
+      canvas.height = Math.round(Hh * dpr);
+      narrow = W < 720;
+      rem = narrow ? W / 36 : W / 192;
+      P = Hh;
+      const m = getComputedStyle(box).color.match(/[\d.]+/g) || [255, 255, 255];
+      ink = m.slice(0, 3).map((v) => Number(v) / 255);
+      gl.bindTexture(gl.TEXTURE_2D, fbTex);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, canvas.width, canvas.height, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, fb);
+      gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, fbTex, 0);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+      return true;
+    };
+    const placeCamera = (k) => {
+      const [yawDeg, pitchDeg] = [ORBIT.strip[0] * k + ORBIT.grid[0] * (1 - k), ORBIT.strip[1] * k + ORBIT.grid[1] * (1 - k)];
+      const yaw = orbitX * yawDeg * Math.PI / 180;
+      const pit = orbitY * pitchDeg * Math.PI / 180;
+      const cy = Math.cos(yaw);
+      const sy = Math.sin(yaw);
+      const cx = Math.cos(pit);
+      const sx = Math.sin(pit);
+      R[0] = cy;
+      R[1] = sy * sx;
+      R[2] = sy * cx;
+      R[3] = 0;
+      R[4] = cx;
+      R[5] = -sx;
+      R[6] = -sy;
+      R[7] = cy * sx;
+      R[8] = cy * cx;
+      C[0] = R[2] * P;
+      C[1] = R[5] * P;
+      C[2] = R[8] * P;
+    };
+    const toView = (x, y, z) => {
+      const dx = x - C[0];
+      const dy = y - C[1];
+      const dz = z - C[2];
+      return [R[0] * dx + R[3] * dy + R[6] * dz, R[1] * dx + R[4] * dy + R[7] * dz, R[2] * dx + R[5] * dy + R[8] * dz];
+    };
+    const depthOf = (x, y, z) => -toView(x, y, z)[2] / P;
+    const toScreen = (x, y, z) => {
+      const v = toView(x, y, z);
+      return [W / 2 + v[0] * P / -v[2], Hh / 2 - v[1] * P / -v[2]];
+    };
+    const drawCard = (tex, rect, z, o) => {
+      const u = card.u;
+      gl.uniform4f(u.uRect, rect[0], rect[1], rect[2], rect[3]);
+      gl.uniform1f(u.uZ, z);
+      gl.uniform1f(u.uAlpha, o.alpha);
+      gl.uniform1f(u.uBias, o.bias || 0);
+      gl.uniform1f(u.uSolid, tex ? 0 : 1);
+      gl.uniform1f(u.uRad, o.radius || 0);
+      gl.uniform1f(u.uFold, o.fold || 0);
+      gl.uniform2f(u.uCrop, o.crop ? o.crop[0] : 1, o.crop ? o.crop[1] : 1);
+      gl.uniform2f(u.uOff, o.crop ? (1 - o.crop[0]) / 2 : 0, o.crop ? (1 - o.crop[1]) / 2 : 0);
+      gl.uniform1f(u.uZoom, o.zoom || 1);
+      gl.uniform1f(u.uShift, o.shift || 0);
+      if (tex) gl.bindTexture(gl.TEXTURE_2D, tex);
+      gl.drawArrays(gl.TRIANGLES, 0, rows * 6);
+    };
+    const cropFor = (w, aspect) => {
+      const ia = w.img.naturalWidth / w.img.naturalHeight || aspect;
+      return ia > aspect ? [aspect / ia, 1] : [1, ia / aspect];
+    };
+    const settle = () => {
+      const e = goal - anchor;
+      goal = e > 0.15 ? Math.ceil(goal) : e < -0.15 ? Math.floor(goal) : Math.round(goal);
+      anchor = goal;
+    };
+    const stepTo = (n) => {
+      goal = Math.round(goal) + n;
+      anchor = goal;
+      wheeling = false;
+      request();
+    };
+    const goTo = (i) => {
+      const n = works.length;
+      if (i < 0 || !n) return;
+      let d = i - mod(Math.round(goal), n);
+      if (d > n / 2) d -= n;
+      if (d < -n / 2) d += n;
+      stepTo(d);
+    };
+    const gridLayout = () => {
+      const g = GRID[narrow ? "narrow" : "wide"];
+      const cols = narrow ? 1 : 2;
+      const cw = narrow ? W - 2 * g.edge * rem : g.cardW * rem;
+      const ch = cw / ASPECT;
+      const total = cols * cw + (cols - 1) * g.gap * rem;
+      const capH = g.captionTop * rem + Math.max(g.line * rem, Math.max(g.text * rem, 13) * 1.25) * 2 + g.rule * rem;
+      const pitch = ch + capH + g.rowGap * rem;
+      const rowsN = Math.ceil(works.length / cols);
+      const max = Math.max(0, g.top * rem + rowsN * pitch - Hh + g.end * rem);
+      return { g, cols, cw, ch, total, capH, pitch, max };
+    };
+    const request = () => {
+      if (!frame) frame = requestAnimationFrame(step);
+    };
+    live = {
+      view: () => request(),
+      filter: (next) => {
+        pending = () => {
+          offset = goal = anchor = velocity = pull = 0;
+          scroll = scrollGoal = 0;
+          active = -1;
+        };
+        fadeTo = 0;
+        if (!H.motionOn()) {
+          pending();
+          pending = null;
+          fadeTo = 1;
+        }
+        works = next;
+        request();
+      }
+    };
+    const cardAt = (cx, cy) => {
+      const n = works.length;
+      if (!n) return null;
+      if (view === "strip") {
+        const s = STRIP[narrow ? "narrow" : "wide"];
+        const base = Math.floor(offset);
+        for (let i = -SLOTS; i <= SLOTS; i++) {
+          const rel = base + i - offset;
+          const x = rel * s.pitch * rem;
+          const y = s.centerY * rem;
+          const a = toScreen(x - s.cardW * rem / 2, y + s.cardH * rem / 2, 0);
+          const b = toScreen(x + s.cardW * rem / 2, y - s.cardH * rem / 2, 0);
+          if (cx >= a[0] && cx <= b[0] && cy >= a[1] && cy <= b[1]) return { w: works[mod(base + i, n)], rel };
+        }
+        return null;
+      }
+      const G = gridLayout();
+      const fold = Hh / 2 - G.g.fold * rem;
+      for (let i = 0; i < n; i++) {
+        const col = i % G.cols;
+        const row = Math.floor(i / G.cols);
+        const x = -G.total / 2 + col * (G.cw + G.g.gap * rem);
+        const top = Math.min(Hh / 2 - G.g.top * rem - row * G.pitch + scroll, fold);
+        const bottom = Hh / 2 - G.g.top * rem - row * G.pitch + scroll - G.ch - G.capH;
+        if (bottom >= fold) continue;
+        const a = toScreen(x, top, 0);
+        const b = toScreen(x + G.cw, bottom, 0);
+        if (cx >= a[0] && cx <= b[0] && cy >= a[1] && cy <= b[1]) return { w: works[i], rel: 0 };
+      }
+      return null;
+    };
+    const local = (e) => {
+      const r = stage.getBoundingClientRect();
+      return [e.clientX - r.left, e.clientY - r.top];
+    };
+    canvas.addEventListener("pointerdown", (e) => {
+      if (e.button !== 0) return;
+      const [x, y] = local(e);
+      drag = { x, y, offset: goal, scroll: scrollGoal, moved: false, t: performance.now(), last: view === "strip" ? x : y, v: 0 };
+      canvas.setPointerCapture(e.pointerId);
+      box.classList.add("is-dragging");
+      request();
+    });
+    canvas.addEventListener("pointermove", (e) => {
+      const [x, y] = local(e);
+      aimX = x / W * 2 - 1;
+      aimY = -(y / Hh * 2 - 1);
+      if (drag) {
+        const d = view === "strip" ? x - drag.x : y - drag.y;
+        if (Math.abs(d) > 5) drag.moved = true;
+        const now = performance.now();
+        const span = Math.max(now - drag.t, 1) / 1e3;
+        const pos = view === "strip" ? x : y;
+        drag.v = (pos - drag.last) / span;
+        drag.t = now;
+        drag.last = pos;
+        if (view === "strip") goal = drag.offset - d / (STRIP[narrow ? "narrow" : "wide"].pitch * rem);
+        else scrollGoal = drag.scroll - d;
+      } else canvas.classList.toggle("is-pointing", Boolean(cardAt(x, y)));
+      request();
+    });
+    canvas.addEventListener("pointerup", (e) => {
+      var _a;
+      const d = drag;
+      drag = null;
+      box.classList.remove("is-dragging");
+      if (!d) return;
+      if (d.moved) {
+        if (view === "strip") {
+          goal -= clamp(d.v / (STRIP[narrow ? "narrow" : "wide"].pitch * rem) * 0.2, -1, 1);
+          anchor = d.offset;
+          settle();
+        } else scrollGoal -= d.v * 0.3;
+        request();
+        return;
+      }
+      const [x, y] = local(e);
+      const hit = cardAt(x, y);
+      if (!hit) return;
+      if (view === "strip" && Math.abs(hit.rel) >= 0.5) stepTo(Math.round(hit.rel));
+      else (_a = hit.w.link) == null ? void 0 : _a.click();
+    });
+    canvas.addEventListener("pointerleave", () => {
+      aimX = aimY = 0;
+      request();
+    });
+    stage.addEventListener(
+      "wheel",
+      (e) => {
+        const unit = e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? Hh : 1;
+        if (view === "strip") {
+          if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+          e.preventDefault();
+          const t = e.deltaX * unit;
+          if (!wheeling) {
+            wheeling = true;
+            wheelFrom = Math.round(goal);
+            wheelSum = 0;
+          }
+          wheelSum += t;
+          wheelAt = performance.now();
+          goal += t / (STRIP[narrow ? "narrow" : "wide"].pitch * rem);
+        } else {
+          const t = e.deltaY * unit;
+          const max = gridLayout().max;
+          if (t < 0 && scrollGoal <= 0 || t > 0 && scrollGoal >= max) return;
+          e.preventDefault();
+          scrollGoal = clamp(scrollGoal + t, 0, max);
+        }
+        request();
+      },
+      { passive: false }
+    );
+    box.addEventListener("keydown", (e) => {
+      var _a;
+      if (view !== "strip" || !["ArrowLeft", "ArrowRight"].includes(e.key) || !list.contains(document.activeElement)) return;
+      e.preventDefault();
+      const n = works.length;
+      const next = works[mod(mod(Math.round(goal), n) + (e.key === "ArrowRight" ? 1 : -1), n)];
+      (_a = next == null ? void 0 : next.link) == null ? void 0 : _a.focus();
+    });
+    list.addEventListener("focusin", (e) => {
+      const i = works.findIndex((w) => w.li.contains(e.target));
+      if (i < 0) return;
+      if (view === "strip") goTo(i);
+      else {
+        const G = gridLayout();
+        scrollGoal = clamp(Math.floor(i / G.cols) * G.pitch, 0, G.max);
+        request();
+      }
+    });
+    const begin = () => {
+      if (!size()) return;
+      box.classList.add("is-live");
+      request();
+    };
+    for (const w of all) {
+      w.img.loading = "eager";
+      if (!w.img.complete) w.img.addEventListener("load", () => request(), { once: true });
+    }
+    begin();
+    if (typeof ResizeObserver === "function") {
+      new ResizeObserver(() => {
+        if (size()) {
+          for (const w of all) w.capKey = "";
+          request();
+        }
+      }).observe(stage);
+    }
+    if (typeof IntersectionObserver === "function") {
+      new IntersectionObserver(([e]) => {
+        seen = e.isIntersecting;
+        if (seen) request();
+      }).observe(stage);
+    }
+    H.onMotion(() => request());
+  }
+}
+
+// src/js/fx/split.js
+var VS3 = `attribute vec2 a;varying vec2 vUv;void main(){vUv=vec2(a.x*.5+.5,.5-a.y*.5);gl_Position=vec4(a,0.,1.);}`;
+var FS3 = `precision mediump float;uniform sampler2D uPhoto;uniform vec2 uCrop,uOff,uRes;uniform float uEdge,uSoft,uRough,uT,uDot,uDensity,uLight;uniform vec3 uPaper,uInk;varying vec2 vUv;
+float h(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+1.),f.x),f.y);}
+void main(){vec3 c=texture2D(uPhoto,uOff+vUv*uCrop).rgb;
+float y=vUv.y*uRes.y,x=vUv.x*uRes.x+uRough*(.7*(n(vec2(y*.004,uEdge*.002))*2.-1.)+.3*(n(vec2(y*.02,uEdge*.01+5.))*2.-1.));
+float m=smoothstep(uEdge-uSoft*.5-.5,uEdge+uSoft*.5+.5,x);
+vec2 p=gl_FragCoord.xy/uDot,cell=floor(p);
+float k=h(cell+floor(uT*.35+h(cell)*4.)*7.31);
+vec2 j=vec2(h(cell+k+1.7),h(cell-k+3.1))-.5;
+vec3 s=texture2D(uPhoto,uOff+(cell+.5)*uDot/uRes*vec2(1.,-1.)*uCrop+vec2(0.,uCrop.y)).rgb;
+float l=dot(s,vec3(.2126,.7152,.0722)),on=step(k,pow(mix(1.-l,l,uLight),1.25)*uDensity);
+float d=1.-smoothstep(.22,.38,length(fract(p)-.5-j*.35));
+gl_FragColor=vec4(mix(c,mix(uPaper,uInk,on*d*.72),m),1.);}`;
+function program4(gl) {
+  const p = gl.createProgram();
+  for (const [type, src] of [[gl.VERTEX_SHADER, VS3], [gl.FRAGMENT_SHADER, FS3]]) {
+    const s = gl.createShader(type);
+    gl.shaderSource(s, src);
+    gl.compileShader(s);
+    gl.attachShader(p, s);
+  }
+  gl.linkProgram(p);
+  return gl.getProgramParameter(p, gl.LINK_STATUS) ? p : null;
+}
+var rgb = (css, fallback) => {
+  const m = String(css).match(/#([0-9a-f]{6})/i);
+  if (m) return [0, 2, 4].map((i) => parseInt(m[1].slice(i, i + 2), 16) / 255);
+  const n = String(css).match(/[\d.]+/g);
+  return n && n.length >= 3 ? n.slice(0, 3).map((v) => Number(v) / 255) : fallback;
+};
+var ease2 = (t) => t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
+function initSplits(root, H) {
+  for (const box of $$("[data-xz-split]", root)) {
+    if (ready(box, "Split")) continue;
+    const img = box.querySelector("img");
+    if (!img) continue;
+    const canvas = document.createElement("canvas");
+    const gl = canvas.getContext("webgl", { antialias: false, alpha: false });
+    const prog = gl && program4(gl);
+    if (!prog) continue;
+    box.classList.add("xz-split");
+    canvas.className = "xz-split__canvas";
+    canvas.setAttribute("aria-hidden", "true");
+    img.after(canvas);
+    const u = {};
+    for (const k of ["uPhoto", "uCrop", "uOff", "uRes", "uEdge", "uSoft", "uRough", "uT", "uDot", "uDensity", "uLight", "uPaper", "uInk"]) u[k] = gl.getUniformLocation(prog, k);
+    const quad = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, quad);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+    const tex = gl.createTexture();
+    let W = 0;
+    let Hh = 0;
+    let dpr = 1;
+    let sweep = H.motionOn() ? -1 : 1;
+    let seen = false;
+    let frame = 0;
+    let start = 0;
+    let loaded = false;
+    const draw = (now) => {
+      const raw = parseFloat(box.getAttribute("data-xz-split"));
+      const at = Math.min(Math.max(Number.isFinite(raw) ? raw : 0.4, 0), 1);
+      const t = sweep < 0 ? 0 : ease2(sweep);
+      const rest = at * W;
+      gl.viewport(0, 0, canvas.width, canvas.height);
+      gl.useProgram(prog);
+      const a = W / Hh;
+      const ia = img.naturalWidth / img.naturalHeight;
+      const cx = ia > a ? a / ia : 1;
+      const cy = ia > a ? 1 : ia / a;
+      gl.uniform2f(u.uCrop, cx, cy);
+      const [fx, fy] = (box.getAttribute("data-xz-focus") || "0.5 0.5").split(/\s+/).map(Number);
+      gl.uniform2f(u.uOff, (1 - cx) * (Number.isFinite(fx) ? fx : 0.5), (1 - cy) * (Number.isFinite(fy) ? fy : 0.5));
+      gl.uniform2f(u.uRes, canvas.width, canvas.height);
+      const soft = 800 / 1920 * W * (1 - t) * dpr;
+      gl.uniform1f(u.uEdge, (W + 800 / 1920 * W) * dpr * (1 - t) + rest * dpr * t);
+      gl.uniform1f(u.uSoft, soft);
+      gl.uniform1f(u.uRough, 300 / 1920 * W * (1 - t) * dpr);
+      gl.uniform1f(u.uT, H.motionOn() ? now / 1e3 : 0);
+      gl.uniform1f(u.uDot, Math.max(2, 2.4 * dpr));
+      gl.uniform1f(u.uLight, box.getAttribute("data-xz-dots") === "light" ? 1 : 0);
+      gl.uniform1f(u.uDensity, parseFloat(getComputedStyle(box).getPropertyValue("--xz-split-density")) || 0.95);
+      const cs = getComputedStyle(box);
+      gl.uniform3fv(u.uPaper, rgb(cs.getPropertyValue("--xz-split-paper"), [0.86, 0.81, 0.72]));
+      gl.uniform3fv(u.uInk, rgb(cs.getPropertyValue("--xz-split-ink"), [0.2, 0.18, 0.15]));
+      gl.activeTexture(gl.TEXTURE0);
+      gl.bindTexture(gl.TEXTURE_2D, tex);
+      gl.uniform1i(u.uPhoto, 0);
+      const loc = gl.getAttribLocation(prog, "a");
+      gl.bindBuffer(gl.ARRAY_BUFFER, quad);
+      gl.enableVertexAttribArray(loc);
+      gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    };
+    let lastTick = -1;
+    const step = (now) => {
+      frame = 0;
+      if (!loaded) return;
+      if (sweep >= 0 && sweep < 1) {
+        if (!start) start = now;
+        sweep = Math.min(1, (now - start) / 1400);
+      }
+      const tick = Math.floor(now / 120);
+      if (sweep < 1 || tick !== lastTick || !H.motionOn()) {
+        lastTick = tick;
+        draw(now);
+      }
+      if (H.motionOn() && seen) frame = requestAnimationFrame(step);
+    };
+    const request = () => frame || (frame = requestAnimationFrame(step));
+    const size = () => {
+      W = box.clientWidth;
+      Hh = box.clientHeight;
+      if (!W || !Hh) return false;
+      dpr = Math.min(2, window.devicePixelRatio || 1);
+      canvas.width = Math.round(W * dpr);
+      canvas.height = Math.round(Hh * dpr);
+      return true;
+    };
+    const begin = () => {
+      if (!size()) return;
+      gl.bindTexture(gl.TEXTURE_2D, tex);
+      for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
+      try {
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img);
+      } catch {
+        return;
+      }
+      loaded = true;
+      box.classList.add("is-ready");
+      request();
+      if (typeof ResizeObserver === "function") new ResizeObserver(() => size() && request()).observe(box);
+      if (typeof IntersectionObserver === "function") {
+        new IntersectionObserver(
+          ([e]) => {
+            seen = e.isIntersecting;
+            if (seen && sweep < 0) sweep = 0;
+            if (seen) request();
+          },
+          { threshold: 0.3 }
+        ).observe(box);
+      } else {
+        seen = true;
+        sweep = 1;
+      }
+    };
+    if (img.complete && img.naturalWidth) begin();
+    else img.addEventListener("load", begin, { once: true });
+    H.onMotion((on) => {
+      if (!on) sweep = 1;
+      request();
+    });
+  }
+}
+
+// src/js/fx/talk.js
+var clock = (s) => {
+  if (!Number.isFinite(s)) return "0:00";
+  const m = Math.floor(s / 60);
+  return `${m}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+};
+function initTalks(root) {
+  for (const box of $$("[data-xz-talk]", root)) {
+    if (ready(box, "Talk")) continue;
+    const audio = box.querySelector("audio");
+    const btn = box.querySelector(".xz-talk__face");
+    const time = box.querySelector(".xz-talk__time");
+    if (!audio || !btn) continue;
+    box.classList.add("xz-talk");
+    audio.controls = false;
+    const name = btn.getAttribute("aria-label") || "Play";
+    const show = () => {
+      const playing = !audio.paused && !audio.ended;
+      box.classList.toggle("is-playing", playing);
+      btn.setAttribute("aria-pressed", String(playing));
+      btn.setAttribute("aria-label", name);
+      const share = audio.duration ? audio.currentTime / audio.duration : 0;
+      box.style.setProperty("--xz-talk-progress", `${(share * 100).toFixed(2)}%`);
+      if (time) time.textContent = `${clock(audio.currentTime)} / ${clock(audio.duration)}`;
+    };
+    btn.addEventListener("click", () => audio.paused ? audio.play().catch(() => {
+    }) : audio.pause());
+    for (const type of ["play", "pause", "ended", "timeupdate", "loadedmetadata", "durationchange"]) audio.addEventListener(type, show);
+    show();
+  }
+}
+
 // src/js/fx/sway.js
 function initSways(root, H) {
   for (const box of $$("[data-xz-sway]", root)) {
@@ -2212,6 +3079,9 @@ var plugin = {
     initFilms(root, helpers);
     initOdometers(root, helpers);
     initGoo(root, helpers);
+    initStrips(root, helpers);
+    initSplits(root, helpers);
+    initTalks(root, helpers);
     initSways(root, helpers);
     initScrambles(root, helpers);
   }

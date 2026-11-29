@@ -1,0 +1,28 @@
+/* Project strip: a bar of filters and view buttons over a stage. With the effects script and WebGL 2 the stage draws
+   the projects; otherwise the list itself shows, as a row that scrolls sideways or as a grid. */
+.xz-strip { --xz-strip-height: 34rem; position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--xz-space-4); }
+.xz-strip__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--xz-space-2) var(--xz-space-8); font-size: var(--xz-font-size-sm); }
+.xz-strip__group { display: flex; gap: var(--xz-space-3); }
+.xz-strip__bar button { display: inline-flex; align-items: center; gap: var(--xz-space-1); min-height: 2rem; padding: 0 var(--xz-space-1); color: inherit; font: inherit; background: none; border: 0; border-radius: var(--xz-radius-sm); opacity: 0.6; cursor: pointer; transition: opacity var(--xz-duration-fast) ease; }
+.xz-strip__bar button:hover, .xz-strip__bar button[aria-pressed="true"] { opacity: 1; }
+.xz-strip__bar button[aria-pressed="true"] { font-weight: var(--xz-font-weight-medium); }
+.xz-strip__bar button:focus-visible { outline: 2px solid var(--xz-focus, currentColor); outline-offset: 2px; }
+.xz-strip__stage { position: relative; min-height: var(--xz-strip-height); }
+.xz-strip:not(.is-live) .xz-strip__stage { min-height: 0; }
+.xz-strip__list { display: flex; gap: var(--xz-space-4); margin: 0; padding: 0 0 var(--xz-space-2); list-style: none; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; }
+.xz-strip__list > li { flex: 0 0 min(80%, 26rem); scroll-snap-align: center; }
+.xz-strip--grid .xz-strip__list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); overflow: visible; }
+.xz-strip__list a { display: grid; gap: var(--xz-space-1); color: inherit; text-decoration: none; border-radius: var(--xz-radius-md); }
+.xz-strip__list a:focus-visible { outline: 2px solid var(--xz-focus, currentColor); outline-offset: 3px; }
+.xz-strip__list img { display: block; width: 100%; aspect-ratio: 51.3 / 31.8; object-fit: cover; border-radius: var(--xz-radius-sm); }
+.xz-strip__title { margin-top: var(--xz-space-2); font-weight: var(--xz-font-weight-medium); }
+.xz-strip__sub { color: color-mix(in srgb, currentColor 60%, transparent); font-size: var(--xz-font-size-sm); }
+/* Drawn: the canvas fills the stage; the list stays for keyboards and screen readers, out of sight. */
+.xz-strip__canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; }
+.xz-strip.is-dragging .xz-strip__canvas { cursor: grabbing; }
+.xz-strip__canvas.is-pointing { cursor: pointer; }
+.xz-strip.is-live .xz-strip__list { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.xz-strip__caption { position: absolute; left: 0; right: 0; display: grid; margin: 0; text-align: center; pointer-events: none; transition: opacity 0.2s ease; }
+.xz-strip__caption-title { font-weight: var(--xz-font-weight-medium); font-size: var(--xz-font-size-lg); }
+.xz-strip__caption-sub { color: color-mix(in srgb, currentColor 60%, transparent); font-size: var(--xz-font-size-sm); }
+.xz-strip--grid .xz-strip__caption { display: none; }

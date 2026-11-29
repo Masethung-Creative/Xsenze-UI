@@ -1,5 +1,5 @@
 // Optional effects: dot-matrix picture, glitch band, water reflection, pixel preloader, showcase, 2.5D scene,
-// bead trail, voxel pictures, ink brush, tape and film, sway, text scramble, odometer and goo reveal.
+// bead trail, voxel pictures, ink brush, tape and film, sway, text scramble, odometer, goo reveal, project strip, photo and dots, and voice note.
 // Browser: load dist/xsenze-fx.min.css after the kit's stylesheet and dist/xsenze-fx.min.js after its script.
 // Bundlers: import Xsenze from 'xsenze-ui'; import 'xsenze-ui/fx.css'; import fx from 'xsenze-ui/fx'; Xsenze.use(fx);
 import { initDotImages } from './dotimage.js';
@@ -15,6 +15,9 @@ import { initInks } from './ink.js';
 import { initFilms } from './film.js';
 import { initOdometers } from './odometer.js';
 import { initGoo } from './goo.js';
+import { initStrips } from './strip.js';
+import { initSplits } from './split.js';
+import { initTalks } from './talk.js';
 import { initSways } from './sway.js';
 import { initScrambles } from './scramble.js';
 
@@ -35,6 +38,9 @@ const plugin = {
     initFilms(root, helpers);
     initOdometers(root, helpers);
     initGoo(root, helpers);
+    initStrips(root, helpers);
+    initSplits(root, helpers);
+    initTalks(root, helpers);
     initSways(root, helpers);
     initScrambles(root, helpers);
   },

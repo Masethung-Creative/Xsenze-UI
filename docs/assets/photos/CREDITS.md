@@ -11,3 +11,5 @@ The docs and the portfolio template use these photos. Each one is in the public 
 | bust.jpg | https://commons.wikimedia.org/wiki/File:Aelius_Verus_Ancient_Agora_Museum_S335_Athens.jpg (stand cropped, set on a wider black background) | CC0 1.0 |
 | apartment.jpg | https://commons.wikimedia.org/wiki/File:Budapest_Apartment_(Unsplash).jpg | CC0 1.0 |
 | circuit.jpg | https://commons.wikimedia.org/wiki/File:Circuit_board_after_manual_etching.jpg | CC0 1.0 |
+
+The voice note sample, `docs/assets/audio/sample-note.wav`, is a short chord made for the kit; it is free to use.

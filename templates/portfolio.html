@@ -27,6 +27,8 @@
   .pf-hero__lead { max-width: 22rem; margin: 0; font-size: var(--xz-text-sm); letter-spacing: 0.08em; text-transform: uppercase; }
   @media (max-width: 899.98px) { .pf-hero .xz-crt__over { background: linear-gradient(to top, rgb(0 0 0 / 0.8), transparent 55%); } }
   @media (min-width: 900px) { .pf-hero .xz-crt__over { flex-direction: row; align-items: center; justify-content: space-between; } .pf-hero__lead { text-align: end; } }
+  .pf-projects { padding-inline: 0; }
+  .pf-projects .xz-strip:not(.is-live) { padding-inline: clamp(1rem, 4vw, 3rem); }
   .pf-studio { min-height: 100svh; }
   .pf-studio .xz-crt__over { --xz-crt-shade: 0.15; justify-content: center; }
   .pf-studio__title { margin: 0; color: #f1da75; font-family: var(--xz-font-display); font-size: clamp(2.5rem, 9vw, 7rem); font-weight: var(--xz-font-weight-bold); line-height: 0.95; letter-spacing: -0.04em; }
@@ -59,7 +61,7 @@
       <li><a class="xz-indexmenu__link" href="#main" aria-current="page" data-xz-close>Home<span class="xz-indexmenu__num">01</span></a></li>
       <li><a class="xz-indexmenu__link" href="#work" data-xz-close>Work<span class="xz-indexmenu__num">02</span></a></li>
       <li><a class="xz-indexmenu__link" href="#about" data-xz-close>About<span class="xz-indexmenu__num">03</span></a></li>
-      <li><a class="xz-indexmenu__link" href="#contact" data-xz-close>Contact<span class="xz-indexmenu__num">04</span></a></li>
+      <li><a class="xz-indexmenu__link" href="contact.html">Contact<span class="xz-indexmenu__num">04</span></a></li>
     </ol>
     <ul class="xz-prompts" aria-label="Elsewhere">
       <li><a class="xz-link--prompt" href="mailto:hello@example.com">Mail</a></li>
@@ -101,6 +103,35 @@
         <figure class="xz-showcase__slide" id="pf-s4"><img src="../docs/assets/photos/lane.jpg" alt="A tree-lined lane at night"><figcaption>Garden quarter · Residents' app</figcaption></figure>
       </div>
     </div>
+  </section>
+
+  <!-- All projects: a strip through a wide lens, or a grid that rolls away; filters by kind. -->
+  <section class="pf-section pf-projects" id="projects" aria-labelledby="pf-projects">
+    <h2 class="xz-sr-only" id="pf-projects">All projects</h2>
+  <div class="xz-strip" data-xz-strip aria-labelledby="pf-projects" style="--xz-strip-height: min(44rem, 80svh)">
+    <div class="xz-strip__bar">
+      <div class="xz-strip__group" role="group" aria-label="Show">
+        <button type="button" data-xz-filter="all" aria-pressed="true">All</button>
+        <button type="button" data-xz-filter="web" aria-pressed="false">Web</button>
+        <button type="button" data-xz-filter="motion" aria-pressed="false">Motion</button>
+      </div>
+      <div class="xz-strip__group" role="group" aria-label="View">
+        <button type="button" data-xz-view="strip" aria-pressed="true"><i data-xz-icon="columns-3" data-size="sm"></i><span class="xz-sr-only">As a strip</span></button>
+        <button type="button" data-xz-view="grid" aria-pressed="false"><i data-xz-icon="layout-grid" data-size="sm"></i><span class="xz-sr-only">As a grid</span></button>
+      </div>
+    </div>
+    <div class="xz-strip__stage">
+    <ul class="xz-strip__list">
+      <li data-kind="web"><a href="project.html"><img src="../docs/assets/photos/night-street.jpg" alt="" loading="lazy"><span class="xz-strip__title">Night school</span><span class="xz-strip__sub">Website and timetable</span></a></li>
+      <li data-kind="web"><a href="project.html"><img src="../docs/assets/photos/lantern-alley.jpg" alt="" loading="lazy"><span class="xz-strip__title">Lantern lane</span><span class="xz-strip__sub">Restaurant booking</span></a></li>
+      <li data-kind="motion"><a href="project.html"><img src="../docs/assets/photos/circuit.jpg" alt="" loading="lazy"><span class="xz-strip__title">Electronics lab</span><span class="xz-strip__sub">Course film</span></a></li>
+      <li data-kind="web"><a href="project.html"><img src="../docs/assets/photos/alley.jpg" alt="" loading="lazy"><span class="xz-strip__title">Old town walks</span><span class="xz-strip__sub">Booking site</span></a></li>
+      <li data-kind="motion"><a href="project.html"><img src="../docs/assets/photos/bust.jpg" alt="" loading="lazy"><span class="xz-strip__title">Museum night</span><span class="xz-strip__sub">Opening titles</span></a></li>
+      <li data-kind="web"><a href="project.html"><img src="../docs/assets/photos/lane.jpg" alt="" loading="lazy"><span class="xz-strip__title">Garden quarter</span><span class="xz-strip__sub">Residents' app</span></a></li>
+      <li data-kind="motion"><a href="project.html"><img src="../docs/assets/photos/apartment.jpg" alt="" loading="lazy"><span class="xz-strip__title">Brick house</span><span class="xz-strip__sub">Show reel</span></a></li>
+    </ul>
+    </div>
+  </div>
   </section>
 
   <!-- Studio: a room on warm film that the pointer wears away in ink (ink brush variant), with titles that melt in. -->
