@@ -12,6 +12,7 @@ export function initLanyards(root, H) {
     box.classList.add('xz-lanyard');
     const front = card.querySelector('.xz-lanyard__face--front');
     const back = card.querySelector('.xz-lanyard__face--back');
+    const strap = rig.querySelector('.xz-lanyard__strap');
     if (!box.hasAttribute('tabindex')) box.tabIndex = 0;
     if (!box.getAttribute('role')) box.setAttribute('role', 'group');
     const hint = Object.assign(document.createElement('span'), { className: 'xz-sr-only', id: nextId('lanyard') });
@@ -21,8 +22,8 @@ export function initLanyards(root, H) {
     back?.setAttribute('aria-hidden', 'true');
 
     // t: the strap's angle (radians) and w its speed; r: the card's own angle under the clip; s: how far the strap stretches;
-    // f: the turn, 0 or 180 degrees.
-    let t = 0, w = 0, r = 0, rv = 0, s = 0, sv = 0, f = 0, fv = 0;
+    // f: the turn, 0 or 180 degrees; q: how far the strap twists (degrees), most at its foot, as the card spins under it.
+    let t = 0, w = 0, r = 0, rv = 0, s = 0, sv = 0, f = 0, fv = 0, q = 0, qv = 0;
     let turned = false, drag = null, frame = 0, last = 0;
     const show = () => {
       rig.style.setProperty('--_t', `${t.toFixed(4)}rad`);
@@ -32,6 +33,21 @@ export function initLanyards(root, H) {
       card.style.setProperty('--_y', `${clamp(w * 6, -18, 18).toFixed(2)}deg`);
       // The light on the plastic moves as the pass swings and leans.
       card.style.setProperty('--_g', clamp(t * 1.4 + r + w * 0.12, -1.5, 1.5).toFixed(3));
+      // The twisted strap narrows towards its foot and darkens where it turns away; the clip turns with it.
+      const a = (q * Math.PI) / 180;
+      rig.style.setProperty('--_k', Math.max(0.14, Math.abs(Math.cos(a))).toFixed(3));
+      rig.style.setProperty('--_d', Math.min(1, Math.abs(Math.sin(a)) * 1.2).toFixed(3));
+      if (strap) {
+        if (Math.abs(q) < 0.5) strap.style.clipPath = '';
+        else {
+          const side = [];
+          for (let i = 0; i <= 8; i++) {
+            const k = i / 8;
+            side.push([k * 100, 50 * Math.max(0.1, Math.abs(Math.cos(a * k * k)))]);
+          }
+          strap.style.clipPath = `polygon(${side.map(([y, h]) => `${(50 - h).toFixed(1)}% ${y}%`).concat(side.reverse().map(([y, h]) => `${(50 + h).toFixed(1)}% ${y}%`)).join(',')})`;
+        }
+      }
     };
     const step = (now) => {
       frame = 0;
@@ -54,12 +70,15 @@ export function initLanyards(root, H) {
       rv += (-70 * r - 7 * rv - 0.45 * push) * dt;
       r += rv * dt;
       const goal = turned ? 180 : 0;
-      fv += (90 * (goal - f) - 13 * fv) * dt;
+      fv += (90 * (goal - f) - 9 * fv) * dt;
       f += fv * dt;
+      // The strap is a soft torsion spring: the card's spin and sway wind it up, and it unwinds with a wobble.
+      qv += (120 * (fv * 0.12 + w * 5 - q) - 10 * qv) * dt;
+      q += qv * dt;
       show();
-      if (drag || Math.abs(t) + Math.abs(w) + Math.abs(r) + Math.abs(rv) > 0.002 || Math.abs(s) + Math.abs(sv) > 0.05 || Math.abs(goal - f) + Math.abs(fv) > 0.05) go();
+      if (drag || Math.abs(t) + Math.abs(w) + Math.abs(r) + Math.abs(rv) > 0.002 || Math.abs(s) + Math.abs(sv) > 0.05 || Math.abs(goal - f) + Math.abs(fv) + Math.abs(q) + Math.abs(qv) > 0.05) go();
       else {
-        t = w = r = rv = s = sv = fv = 0;
+        t = w = r = rv = s = sv = fv = q = qv = 0;
         f = goal;
         show();
       }
@@ -72,7 +91,7 @@ export function initLanyards(root, H) {
     const settle = () => {
       cancelAnimationFrame(frame);
       frame = 0;
-      t = w = r = rv = s = sv = fv = 0;
+      t = w = r = rv = s = sv = fv = q = qv = 0;
       f = turned ? 180 : 0;
       show();
     };
@@ -82,7 +101,11 @@ export function initLanyards(root, H) {
       box.classList.toggle('is-turned', turned);
       front?.setAttribute('aria-hidden', String(turned));
       back.setAttribute('aria-hidden', String(!turned));
-      H.motionOn() ? go() : settle();
+      // Turning it gives the pass a small sideways swing too.
+      if (H.motionOn()) {
+        w += turned ? 0.7 : -0.7;
+        go();
+      } else settle();
       H.fire(box, 'xz:turn', { turned });
     };
     const anchor = () => {

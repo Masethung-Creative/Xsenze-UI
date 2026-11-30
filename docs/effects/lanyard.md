@@ -2,7 +2,7 @@
 
 Effects › Pointer and play. Page with live previews: https://xsenze-ui.vercel.app/docs/effects/lanyard.html
 
-An ID card on a strap that hangs from the top of its box. Drag the card and it swings, and the strap stretches as you pull; let go and it settles on a spring, the card lagging a little behind the strap and light moving across its plastic as it leans. Click it, or press Enter, and it turns over to show its back. For a team page, an event pass or the "about" screen of a studio site.
+An ID card on a strap that hangs from the top of its box. Drag the card and it swings, and the strap stretches as you pull; let go and it settles on a spring, the card lagging a little behind the strap and light moving across its plastic as it leans. Click it, or press Enter, and it turns over to show its back: the strap twists above it as it spins, then unwinds with a little wobble. For a team page, an event pass or the "about" screen of a studio site.
 
 ```html
 <div data-xz-lanyard aria-label="Staff pass for Asha Raman" style="width: 100%">
