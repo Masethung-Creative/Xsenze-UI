@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Theming · Xsenze UI Kit</title>
+<link rel="stylesheet" href="../dist/xsenze.css">
+<link rel="stylesheet" href="docs.css">
+<script src="data.generated.js" defer></script>
+<script src="site.generated.js" defer></script>
+<script src="docs.js" defer></script>
+<script src="../dist/xsenze.js" defer></script>
+</head>
+<body class="doc" data-page="theming">
+<a class="xz-skip-link" href="#main">Skip to content</a>
+<header data-doc-header></header>
+<div class="doc-layout">
+<aside class="doc-toc" data-doc-toc></aside>
+<main id="main" class="doc-main">
+
+<header class="doc-hero">
+  <p class="xz-overline">Theming</p>
+  <h1 class="xz-h1">Make the kit look like your product</h1>
+  <p class="xz-lead">Every colour, corner and font in the kit comes from a CSS variable. Choose light or dark, theme one part of a page, or set your own brand colours, and every component follows.</p>
+</header>
+
+<section class="doc-section" id="how">
+  <h2>How themes work</h2>
+  <p>Components never use a colour directly. They use <strong>theme tokens</strong>, names that describe a job, such as <code class="xz-code">--xz-surface</code> for a card or <code class="xz-code">--xz-accent</code> for the main action. Each theme token has a value for the light theme and one for the dark theme, and <code class="xz-code">data-theme</code> picks which set applies.</p>
+  <div class="doc-example" data-code="open">
+    <div data-theme="light" style="flex: 1 1 14rem; padding: var(--xz-space-5); background: var(--xz-bg); color: var(--xz-text)">
+      <div class="xz-card"><div class="xz-card__body xz-stack xz-gap-3"><strong>Batch B-14</strong><span class="xz-text-muted">32 learners, starts 5 Dec</span><button class="xz-btn xz-btn--primary" type="button">Open batch</button></div></div>
+    </div>
+    <div data-theme="dark" style="flex: 1 1 14rem; padding: var(--xz-space-5); background: var(--xz-bg); color: var(--xz-text)">
+      <div class="xz-card"><div class="xz-card__body xz-stack xz-gap-3"><strong>Batch B-14</strong><span class="xz-text-muted">32 learners, starts 5 Dec</span><button class="xz-btn xz-btn--primary" type="button">Open batch</button></div></div>
+    </div>
+  </div>
+  <p>The raw palette (<code class="xz-code">--xz-neutral-900</code>, <code class="xz-code">--xz-brand-500</code> and the rest) stays the same in both themes. Use it only for things that should not change with the theme, such as a chart that is printed. The full list of values is in <a class="xz-link" href="foundations/colour.html">Foundations: Colour</a>.</p>
+</section>
+
+<section class="doc-section" id="switch">
+  <h2>Choose and switch the theme</h2>
+  <p>Set <code class="xz-code">data-theme</code> on the <code class="xz-code">html</code> element. Light is the default.</p>
+  <div class="doc-table-wrap"><table class="doc-table">
+    <thead><tr><th>Markup or call</th><th>Result</th></tr></thead>
+    <tbody>
+      <tr><td><code>data-theme="light"</code></td><td>Light theme.</td></tr>
+      <tr><td><code>data-theme="dark"</code></td><td>Dark theme.</td></tr>
+      <tr><td><code>data-theme="auto"</code></td><td>Follows the device setting when the page loads.</td></tr>
+      <tr><td><code>data-xz-theme-toggle</code></td><td>Put this on a button. A click switches between light and dark and remembers the choice in the browser. The button's icon shows a sun in the dark theme and a moon in the light theme.</td></tr>
+      <tr><td><code>Xsenze.theme.set('dark')</code></td><td>Sets and remembers a theme. Pass <code>{ persist: false }</code> as a second argument to set it without remembering.</td></tr>
+      <tr><td><code>Xsenze.theme.get()</code>, <code>Xsenze.theme.toggle()</code></td><td>Reads the current theme, or switches it.</td></tr>
+      <tr><td><code>xz:theme</code></td><td>Event on <code>document</code> after every change. <code>event.detail.theme</code> is the new theme.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="doc-example">
+    <button class="xz-btn xz-btn--icon" type="button" data-xz-theme-toggle aria-label="Switch between light and dark theme"><i data-xz-icon="moon"></i></button>
+  </div>
+  <h3 id="switch--no-flash">Show the saved theme from the first frame</h3>
+  <p>The kit's script restores a remembered theme when it starts. Its script loads with <code class="xz-code">defer</code>, so on a slow connection a page set to light can show light for a moment before turning dark. To avoid that, put this line in the <code class="xz-code">head</code>, before the stylesheets.</p>
+  <textarea class="doc-snippet" data-lang="html" hidden>
+    <script>try { const t = localStorage.getItem('xz-theme'); if (t) document.documentElement.dataset.theme = t; } catch {}</script>
+  </textarea>
+</section>
+
+<section class="doc-section" id="part">
+  <h2>Theme one part of a page</h2>
+  <p><code class="xz-code">data-theme</code> works on any element, not only <code class="xz-code">html</code>: everything inside it uses that theme. Use it for a dark band on a light landing page, or a light card inside a dark tool. Give the element a background from the tokens, such as <code class="xz-code">var(--xz-bg)</code> or <code class="xz-code">var(--xz-surface)</code>, so the area changes colour as well as its text.</p>
+  <div class="doc-example" data-layout="stack">
+    <div style="padding: var(--xz-space-5); background: var(--xz-bg); color: var(--xz-text); border: 1px solid var(--xz-border)">
+      <p style="margin: 0 0 var(--xz-space-3)">A light page with a dark band inside it.</p>
+      <div data-theme="dark" style="padding: var(--xz-space-5); background: var(--xz-bg); color: var(--xz-text)">
+        <div class="xz-row xz-gap-3" style="align-items: center; justify-content: space-between"><strong>Admissions close on 20 Dec</strong><button class="xz-btn xz-btn--primary" type="button">Apply now</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="doc-section" id="brand">
+  <h2>Your brand colours</h2>
+  <p>The kit's main actions are black in the light theme and white in the dark theme, with orange as a second accent for small highlights. To use your own colours, give the accent tokens new values for both themes in a stylesheet that loads after the kit's.</p>
+  <pre class="doc-snippet" data-lang="css">
+    /* brand.css, after xsenze.css */
+    :root,
+    [data-theme="light"] {
+      --xz-accent: #0f766e;         /* main buttons, selected items */
+      --xz-accent-hover: #115e59;
+      --xz-accent-active: #134e4a;
+      --xz-on-accent: #ffffff;      /* text and icons on the accent */
+      --xz-accent-text: #0f766e;    /* links */
+      --xz-accent-soft: #f0fdfa;    /* selected rows, soft badges */
+      --xz-accent-border: #99f6e4;
+      --xz-focus: #0f766e;          /* focus rings */
+    }
+    [data-theme="dark"] {
+      --xz-accent: #5eead4;
+      --xz-accent-hover: #99f6e4;
+      --xz-accent-active: #ccfbf1;
+      --xz-on-accent: #042f2e;
+      --xz-accent-text: #5eead4;
+      --xz-accent-soft: #042f2e;
+      --xz-accent-border: #115e59;
+      --xz-focus: #5eead4;
+    }
+  </pre>
+  <p>Here are the same values set on two boxes, one in each theme:</p>
+  <div class="doc-example">
+    <div data-theme="light" style="flex: 1 1 14rem; padding: var(--xz-space-5); background: var(--xz-bg); color: var(--xz-text); --xz-accent: #0f766e; --xz-accent-hover: #115e59; --xz-accent-active: #134e4a; --xz-on-accent: #ffffff; --xz-accent-text: #0f766e; --xz-accent-soft: #f0fdfa; --xz-accent-border: #99f6e4; --xz-focus: #0f766e">
+      <div class="xz-row xz-gap-3"><button class="xz-btn xz-btn--primary" type="button">Save</button><a class="xz-link" href="#brand">Fee rules</a><span class="xz-badge xz-badge--accent">New</span></div>
+    </div>
+    <div data-theme="dark" style="flex: 1 1 14rem; padding: var(--xz-space-5); background: var(--xz-bg); color: var(--xz-text); --xz-accent: #5eead4; --xz-accent-hover: #99f6e4; --xz-accent-active: #ccfbf1; --xz-on-accent: #042f2e; --xz-accent-text: #5eead4; --xz-accent-soft: #042f2e; --xz-accent-border: #115e59; --xz-focus: #5eead4">
+      <div class="xz-row xz-gap-3"><button class="xz-btn xz-btn--primary" type="button">Save</button><a class="xz-link" href="#brand">Fee rules</a><span class="xz-badge xz-badge--accent">New</span></div>
+    </div>
+  </div>
+  <p>Keep every pair readable: text on the accent needs 4.5:1, and the accent against the page needs 3:1 for focus rings and control edges. The <a class="xz-link" href="create.html">Create</a> page builds a whole theme from a few choices, checks every pair in both themes as you pick, and gives you the file as CSS or JSON.</p>
+  <div class="doc-dodont">
+    <div class="doc-do"><strong>Do</strong><ul><li>Set the light and the dark value of each token you change.</li><li>Change the second accent (<code class="xz-code">--xz-accent-2</code> and its <code class="xz-code">-text</code>, <code class="xz-code">-soft</code> and <code class="xz-code">-border</code>) for highlights in your brand's second colour.</li><li>Keep the status colours for success, warning, error and information.</li></ul></div>
+    <div class="doc-dont"><strong>Do not</strong><ul><li>Edit the kit's files. Your stylesheet is kept when you update the kit.</li><li>Use a status colour as the brand colour, so that a normal button never looks like an error.</li></ul></div>
+  </div>
+</section>
+
+<section class="doc-section" id="shape-and-type">
+  <h2>Corners and fonts</h2>
+  <p>Two tokens set the corners of every component, and three set the fonts.</p>
+  <pre class="doc-snippet" data-lang="css">
+    :root {
+      --xz-radius-control: var(--xz-radius-lg);  /* buttons, inputs, badges */
+      --xz-radius-surface: 12px;                 /* cards, modals */
+      --xz-font-display: "Your Heading Font", system-ui, sans-serif;
+      --xz-font-sans: "Your Body Font", system-ui, sans-serif;
+      --xz-font-mono: "Your Code Font", ui-monospace, monospace;
+    }
+  </pre>
+  <div class="doc-example">
+    <div class="xz-row xz-gap-3" style="--xz-radius-control: 999px; --xz-radius-surface: 16px">
+      <button class="xz-btn xz-btn--primary" type="button">Enrol</button>
+      <button class="xz-btn" type="button">Later</button>
+      <span class="xz-badge">Round corners</span>
+    </div>
+  </div>
+  <p>Keep a fallback in each font stack, and keep Noto Sans in the body stack if your text includes Indian languages. To use Satoshi for headings, see <a class="xz-link" href="foundations/typography.html">Typography</a>.</p>
+</section>
+
+<section class="doc-section" id="paper">
+  <h2>Paper colours</h2>
+  <p>For a page or section in cream paper and dark brown ink, such as an about page beside a dark portfolio, set <code class="xz-code">data-xz-palette="paper"</code>. The kit's colour tokens follow, so components inside take the paper look. It is part of the effects pack: see <a class="xz-link" href="effects/paper.html">Paper colours</a>.</p>
+</section>
+
+<section class="doc-section" id="tokens">
+  <h2>Theme tokens</h2>
+  <p>Every theme token with its light and dark value, read from the built tokens. Swatches of each one are in <a class="xz-link" href="foundations/colour.html#colour--theme-tokens">Foundations: Colour</a>.</p>
+  <div class="doc-table-wrap"><table class="doc-table" id="theme-token-table"></table></div>
+</section>
+
+</main>
+</div>
+<footer data-doc-footer></footer>
+<script>
+  // The theme token table, from the built tokens.
+  addEventListener('DOMContentLoaded', () => {
+    const t = window.XZ_DOCS?.tokens;
+    if (!t) return;
+    const chip = (v) => `<span style="display:inline-block;width:0.875rem;height:0.875rem;margin-inline-end:0.5rem;vertical-align:-2px;border:1px solid var(--xz-border);background:${v}"></span>`;
+    document.getElementById('theme-token-table').innerHTML = '<thead><tr><th>Token</th><th>Light</th><th>Dark</th></tr></thead><tbody>' + Object.keys(t.light).map((k) => `<tr><td><code>--xz-${k}</code></td><td>${chip(t.light[k])}${t.light[k]}</td><td>${chip(t.dark[k])}${t.dark[k]}</td></tr>`).join('') + '</tbody>';
+  });
+</script>
+</body>
+</html>

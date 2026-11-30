@@ -15,22 +15,46 @@
   for (const el of document.querySelectorAll('[data-doc-copy]')) el.setAttribute('data-doc-copy', fill(el.getAttribute('data-doc-copy')));
   // Links and kit copy buttons can use the placeholders too.
   for (const el of document.querySelectorAll('a[href*="__XZ_"], [data-xz-copy*="__XZ_"]')) for (const name of ['href', 'data-xz-copy']) if (el.hasAttribute(name)) el.setAttribute(name, fill(el.getAttribute(name)));
+  // File sizes from the last build, in the tables that list the kit's files.
+  const sizes = window.XZ_DOCS?.sizes || {};
+  for (const td of document.querySelectorAll('[data-doc-size]')) {
+    const s = sizes[td.dataset.docSize];
+    if (s) td.textContent = (s.gzip / 1024).toFixed(1) + ' KB';
+  }
   // The reference pages share one "Docs" link in the header and a side menu inside the pages.
   const docsPages = [
     ['parts', 'All parts', 'parts.html'],
     ['foundations', 'Foundations', 'foundations.html'],
+    ['theming', 'Theming', 'theming.html'],
     ['components', 'Components', 'components.html'],
     ['forms', 'Forms', 'forms.html'],
     ['tools', 'Tools', 'tools.html'],
     ['effects', 'Effects', 'effects.html'],
     ['patterns', 'Guidelines', 'patterns.html'],
+    ['changelog', 'Changelog', 'changelog.html'],
   ];
   // Parts that moved to another page keep their old address: #id (or #id--sub) on the old page opens the new one.
   const moved = {"effects":{"prompt-link":"components","live-dot":"components","preloader":"components","odometer":"components","index-list":"components","index-menu":"components","voice-note":"components"},"tools":{"loaders":"components","readouts":"components","rail":"components","menu-bar":"components","before-after":"components","dual-list":"forms"},"components":{"inputs":"forms","select":"forms","search":"forms","validation":"forms","choices":"forms","segmented":"forms"},"foundations":{"effects":"foundations#effects--gradients"}};
+  // Pages split into one page per part (scripts/docs/parts.mjs): their families and parts, for the side menu,
+  // and the address of the part that holds an id. Their overview has no sections, so #id there opens the part.
+  const splits = site.parts || {};
+  const split = splits[page] && !document.body.hasAttribute('data-doc-source') ? splits[page] : null;
+  const part = split ? document.body.dataset.part || '' : '';
+  const partUrl = (key, id) => {
+    const s = splits[key];
+    if (!s) return '';
+    const at = s.alias[id] || id.split('--')[0];
+    if (!s.families.some((f) => f[2].some(([p]) => p === at))) return '';
+    return `${base}${s.folder}/${at}.html${id === at ? '' : `#${id}`}`;
+  };
   const goMoved = () => {
     const id = decodeURIComponent(location.hash.slice(1));
-    const to = id && !document.getElementById(id) && (moved[page] || {})[id.split('--')[0]];
-    if (to) location.replace(to.includes('#') ? to.replace('#', '.html#') : `${to}.html#${id}`);
+    if (!id || document.getElementById(id) || part) return;
+    if (split && partUrl(page, id)) return location.replace(partUrl(page, id));
+    const to = (moved[page] || {})[id.split('--')[0]];
+    if (!to) return;
+    const [key, hash = id] = to.split('#');
+    location.replace(partUrl(key, hash) || `${base}${key}.html#${hash}`);
   };
   goMoved();
   addEventListener('hashchange', goMoved);
@@ -50,7 +74,7 @@
     id: el.id,
     // A family label just before a section starts a group, shown in the side menu too.
     family: el.previousElementSibling?.matches('.doc-family-label') ? el.previousElementSibling.textContent.trim() : '',
-    title: (el.querySelector('h2')?.textContent || el.id).trim(),
+    title: (el.querySelector('h1, h2')?.textContent || el.id).trim(),
     subs: [...el.querySelectorAll(':scope > h3')].map((h) => {
       if (!h.id) {
         let id = `${el.id}--${slug(h.textContent)}`;
@@ -64,7 +88,15 @@
   const current = (key) => key === page || (key === 'docs' && inDocs);
   const link = ([key, label, href]) => `<li><a class="xz-navbar__link" href="${base}${href}"${current(key) ? ' aria-current="page"' : ''}>${label}</a></li>`;
   // In the phone menu the current page also lists its sections.
-  const drawerSections = () => sections.length ? `<ul class="xz-sidebar__nav doc-drawer__sections">${sections.map((s) => `<li><a class="xz-sidebar__link" href="#${s.id}">${s.title}</a></li>`).join('')}</ul>` : '';
+  // A split page lists its families on the overview, and the parts of the current family on a part's page.
+  const partHref = (id) => `${base}${split.folder}/${id}.html`;
+  const family = split && part ? split.families.find((f) => f[2].some(([p]) => p === part)) : null;
+  const drawerItems = split
+    ? family
+      ? family[2].map(([id, title]) => [id === part ? `#${id}` : partHref(id), title, id === part])
+      : split.families.map(([label, id]) => [`#${id}`, label])
+    : sections.map((s) => [`#${s.id}`, s.title]);
+  const drawerSections = () => drawerItems.length ? `<ul class="xz-sidebar__nav doc-drawer__sections">${drawerItems.map(([href, title, here]) => `<li><a class="xz-sidebar__link" href="${href}"${here ? ' aria-current="page"' : ''}>${title}</a></li>`).join('')}</ul>` : '';
   const sideLink = ([key, label, href]) => `<li><a class="xz-sidebar__link" href="${base}${href}"${key === page ? ' aria-current="page"' : ''}>${label}</a>${key === page ? drawerSections() : ''}</li>`;
   // Phone menu: the same order, with the Docs pages listed under their own heading.
   const drawerNav = nav
@@ -153,8 +185,8 @@
   const WIDE = '.xz-table-wrap, .xz-table, .xz-panel, .xz-split, .xz-duallist, .xz-calendar-view, .xz-chat, .xz-quiz, .xz-tabs, .xz-wizard, .xz-navbar, .xz-sidebar, .xz-hero, .xz-band, .xz-feature, .xz-footer, .xz-codeblock, .xz-readings, .xz-shades, .xz-colorpicker, .xz-contrast, .xz-beforeafter, .xz-pagestrip, .xz-carousel, .xz-player, .xz-editor, .xz-dropzone, .xz-chart, .xz-menubar, .xz-stage, .xz-card, .xz-pricing, .xz-profile, .xz-notifications, .xz-bottom-nav, .xz-megamenu, .xz-flow, .xz-ledger, .xz-compare, .xz-window, .xz-tiles, .xz-facts, .xz-grid, .xz-auth, .xz-gallery, .xz-crt, .xz-fineprint, .xz-dotimage, .xz-ripple';
   const WIDTHS = { desktop: ['Desktop', 'monitor', 0], tablet: ['Tablet', 'tablet', 768], phone: ['Phone', 'smartphone', 390] };
   const kitFiles = {
-    css: ['../dist/xsenze.css', '../dist/xsenze-tools.css', '../dist/xsenze-fx.css'],
-    js: ['../dist/xsenze.js', '../dist/xsenze-charts.js', '../dist/xsenze-apps.js', '../dist/xsenze-tools.js', '../dist/xsenze-fx.js'],
+    css: ['xsenze.css', 'xsenze-tools.css', 'xsenze-fx.css'].map((f) => `${base}../dist/${f}`),
+    js: ['xsenze.js', 'xsenze-charts.js', 'xsenze-apps.js', 'xsenze-tools.js', 'xsenze-fx.js'].map((f) => `${base}../dist/${f}`),
   };
   const pageTheme = () => document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
   const frameDoc = (html, theme, layout) => `<!doctype html><html lang="en" data-theme="${theme}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><base href="${location.href.split('#')[0]}">${kitFiles.css.map((h) => `<link rel="stylesheet" href="${h}">`).join('')}${kitFiles.js.map((s) => `<script src="${s}" defer><\/script>`).join('')}<style>body { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 16px; margin: 0; padding: 24px 16px; background: var(--xz-surface); color: var(--xz-text); } body.stack { flex-direction: column; } body.stack > * { width: 100%; } body.block { display: block; } body.block > * { margin-inline: auto; }</style></head><body class="${layout}">${html}<script>document.addEventListener('click', (e) => { if (e.target.closest('a[href]')) e.preventDefault(); }); new ResizeObserver(() => parent.postMessage({ xzExampleHeight: Math.ceil(document.documentElement.getBoundingClientRect().height) }, '*')).observe(document.documentElement);<\/script></body></html>`;
@@ -270,6 +302,32 @@
     // Write HTML samples in a <textarea hidden> so the browser does not parse them.
     pre.replaceWith(codeBlock(dedent(pre.value ?? pre.textContent), { plain: pre.dataset.lang !== 'html' }));
   }
+  // Overview tiles: a code button shows the tile's example as written, in one shared dialog.
+  const peeks = document.querySelectorAll('textarea.doc-tile__code');
+  if (peeks.length) {
+    const dialog = document.createElement('dialog');
+    dialog.className = 'xz-modal xz-modal--lg doc-peek';
+    dialog.setAttribute('aria-labelledby', 'doc-peek-title');
+    dialog.innerHTML = `<div class="xz-modal__header"><h2 class="xz-modal__title" id="doc-peek-title"></h2><button class="xz-btn xz-btn--ghost xz-btn--icon xz-btn--sm xz-modal__close" type="button" data-xz-close aria-label="Close"><i data-xz-icon="x" data-size="sm"></i></button></div><div class="xz-modal__body"></div><div class="xz-modal__footer"><button class="xz-btn" type="button" data-xz-close>Close</button><a class="xz-btn xz-btn--primary" href="#">Open the page</a></div>`;
+    document.body.append(dialog);
+    for (const ta of peeks) {
+      const tile = ta.closest('.doc-tile');
+      const link = tile.querySelector('.doc-tile__link');
+      const name = tile.querySelector('.doc-tile__name').textContent;
+      const source = fill(dedent(ta.value));
+      const btn = Object.assign(document.createElement('button'), { type: 'button', className: 'xz-btn xz-btn--sm xz-btn--icon doc-tile__peek' });
+      btn.setAttribute('aria-label', `Show the code for ${name}`);
+      btn.setAttribute('data-xz-tooltip', 'Show code');
+      btn.innerHTML = '<i data-xz-icon="code" data-size="sm"></i>';
+      btn.addEventListener('click', () => {
+        dialog.querySelector('.xz-modal__title').textContent = name;
+        dialog.querySelector('.xz-modal__body').replaceChildren(codeBlock(source));
+        dialog.querySelector('.xz-modal__footer a').href = link.href;
+        dialog.showModal();
+      });
+      ta.replaceWith(btn);
+    }
+  }
   for (const btn of document.querySelectorAll('[data-doc-copy]')) {
     btn.addEventListener('click', async () => {
       await navigator.clipboard.writeText(btn.dataset.docCopy).catch(() => {});
@@ -284,7 +342,13 @@
   // Only the section you are reading opens to its sub-headings, so the menu stays short.
   const toc = document.querySelector('[data-doc-toc]');
   if (toc && (inDocs || sections.length)) {
-    const tree = sections.length
+    const subList = (s) => s.subs.length ? `<ul class="doc-tree__list doc-tree__list--sub" hidden>${s.subs.map((h) => `<li class="doc-tree__item"><a class="doc-tree__link" href="#${h.id}">${h.title}</a></li>`).join('')}</ul>` : '';
+    // A split page: every family and part, each part a page of its own; the one you are on opens to its sub-headings.
+    const tree = split
+      ? `<ul class="doc-tree__list">${split.families.map(([label, , parts]) => `<li class="doc-tree__family">${label}</li>${parts.map(([id, title]) => id === part && sections[0]
+        ? `<li class="doc-tree__item" data-id="${id}"><a class="doc-tree__link" href="#${id}">${title}</a>${subList(sections[0])}</li>`
+        : `<li class="doc-tree__item"><a class="doc-tree__link" href="${partHref(id)}">${title}</a></li>`).join('')}`).join('')}</ul>`
+      : sections.length
       ? `<ul class="doc-tree__list">${sections.map((s) => `${s.family ? `<li class="doc-tree__family">${s.family}</li>` : ''}<li class="doc-tree__item" data-id="${s.id}"><a class="doc-tree__link" href="#${s.id}">${s.title}</a>${s.subs.length
         ? `<ul class="doc-tree__list doc-tree__list--sub" hidden>${s.subs.map((h) => `<li class="doc-tree__item"><a class="doc-tree__link" href="#${h.id}">${h.title}</a></li>`).join('')}</ul>`
         : ''}</li>`).join('')}</ul>`

@@ -37,13 +37,13 @@ html { scroll-behavior: smooth; scroll-padding-top: calc(3.5rem + var(--xz-space
 .doc-hero { margin-bottom: var(--xz-space-12); padding-bottom: var(--xz-space-8); border-bottom: 1px solid var(--xz-border); }
 .doc-hero h1 { margin: var(--xz-space-3) 0 var(--xz-space-4); }
 .doc-section { margin-bottom: var(--xz-space-20); }
-.doc-section > h2 { font-family: var(--xz-font-display); margin-bottom: var(--xz-space-3); font-size: var(--xz-font-size-3xl); font-weight: var(--xz-font-weight-bold); line-height: 1.2; }
-.doc-section[data-doc-file] > h2::after { display: inline-block; margin-inline-start: var(--xz-space-3); padding: 0.15em 0.6em; font-family: var(--xz-font-mono); font-size: var(--xz-font-size-xs); font-weight: var(--xz-font-weight-medium); letter-spacing: 0.04em; vertical-align: middle; color: var(--xz-text-muted); border: 1px solid var(--xz-border); border-radius: var(--xz-radius-full, 999px); }
-.doc-section[data-doc-file="tools"] > h2::after { content: "Tools file"; }
-.doc-section[data-doc-file="fx"] > h2::after { content: "Effects file"; }
-.doc-section[data-doc-file="charts"] > h2::after { content: "Charts file"; }
-.doc-section[data-doc-file="apps"] > h2::after { content: "Apps file"; }
-.doc-section > h2::before { content: "# "; font-family: var(--xz-font-mono); font-weight: var(--xz-font-weight-regular); color: var(--xz-accent-text); }
+.doc-section > :is(h1, h2) { font-family: var(--xz-font-display); margin-bottom: var(--xz-space-3); font-size: var(--xz-font-size-3xl); font-weight: var(--xz-font-weight-bold); line-height: 1.2; }
+.doc-section[data-doc-file] > :is(h1, h2)::after { display: inline-block; margin-inline-start: var(--xz-space-3); padding: 0.15em 0.6em; font-family: var(--xz-font-mono); font-size: var(--xz-font-size-xs); font-weight: var(--xz-font-weight-medium); letter-spacing: 0.04em; vertical-align: middle; color: var(--xz-text-muted); border: 1px solid var(--xz-border); border-radius: var(--xz-radius-full, 999px); }
+.doc-section[data-doc-file="tools"] > :is(h1, h2)::after { content: "Tools file"; }
+.doc-section[data-doc-file="fx"] > :is(h1, h2)::after { content: "Effects file"; }
+.doc-section[data-doc-file="charts"] > :is(h1, h2)::after { content: "Charts file"; }
+.doc-section[data-doc-file="apps"] > :is(h1, h2)::after { content: "Apps file"; }
+.doc-section > :is(h1, h2)::before { content: "# "; font-family: var(--xz-font-mono); font-weight: var(--xz-font-weight-regular); color: var(--xz-accent-text); }
 .doc-section > h3 { font-family: var(--xz-font-display); margin: var(--xz-space-10) 0 var(--xz-space-3); font-size: var(--xz-font-size-lg); font-weight: var(--xz-font-weight-semibold); }
 .doc-section > p, .doc-section > ul, .doc-section > ol { max-width: 44rem; margin-bottom: var(--xz-space-4); color: var(--xz-text-muted); line-height: var(--xz-line-height-relaxed); }
 .doc-section > ul, .doc-section > ol { padding-left: var(--xz-space-5); }
@@ -133,6 +133,57 @@ html { scroll-behavior: smooth; scroll-padding-top: calc(3.5rem + var(--xz-space
 @media (min-width: 1024px) { .doc-search-btn { min-width: 12rem; justify-content: flex-start; } .doc-search-btn .xz-kbd { margin-inline-start: auto; } }
 .doc-install { display: flex; align-items: center; justify-content: space-between; gap: var(--xz-space-4); width: 100%; max-width: 34rem; padding: var(--xz-space-3) var(--xz-space-4); background: var(--xz-surface); border: 1px solid var(--xz-border-control); font-family: var(--xz-font-mono); font-size: var(--xz-font-size-sm); }
 .doc-install code { overflow-x: auto; white-space: nowrap; }
+
+/* One page per part (scripts/docs/parts.mjs). The overview: each family's parts as tiles, with a small live
+   copy of the part's first example behind the name. The whole tile is the link. */
+.doc-tiles-family { margin-bottom: var(--xz-space-12); }
+.doc-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: var(--xz-space-4); margin: 0; padding: 0; list-style: none; }
+.doc-tile { position: relative; display: flex; flex-direction: column; min-width: 0; background: var(--xz-surface); border: 1px solid var(--xz-border); transition: border-color var(--xz-duration-fast) var(--xz-ease-out); }
+.doc-tile:hover { border-color: var(--xz-border-control); }
+.doc-tile:has(.doc-tile__link:focus-visible) { outline: 2px solid var(--xz-focus, var(--xz-accent)); outline-offset: 2px; }
+.doc-tile__preview { position: relative; height: 9.5rem; overflow: hidden; border-bottom: 1px solid var(--xz-border); background-color: var(--xz-surface); background-image: radial-gradient(var(--xz-border) 1px, transparent 1px); background-size: 12px 12px; pointer-events: none; user-select: none; }
+.doc-tile__stage { position: absolute; top: 0; left: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; align-content: center; gap: var(--xz-space-4); width: calc(100% / 0.6); height: calc(100% / 0.6); padding: var(--xz-space-5); box-sizing: border-box; overflow: hidden; color: var(--xz-text); transform: scale(0.6); transform-origin: 0 0; }
+.doc-tile__stage--stack { flex-direction: column; flex-wrap: nowrap; }
+.doc-tile__stage--stack > * { width: 100%; }
+.doc-tile__stage--block { display: block; }
+.doc-tile__stage--block > * { margin-inline: auto; }
+.doc-tile__link { display: flex; flex-wrap: wrap; align-items: center; gap: var(--xz-space-2); padding: var(--xz-space-4) var(--xz-space-4) var(--xz-space-1); color: var(--xz-text); font-family: var(--xz-font-display); font-weight: var(--xz-font-weight-semibold); text-decoration: none; outline: none; }
+.doc-tile__link::after { content: ""; position: absolute; inset: 0; }
+.doc-tile:hover .doc-tile__name { color: var(--xz-accent-text); }
+/* Changelog page */
+.doc-release__date { margin-top: calc(-1 * var(--xz-space-2)); color: var(--xz-text-muted); font-family: var(--xz-font-mono); font-size: var(--xz-font-size-sm); }
+.doc-changes { display: grid; gap: var(--xz-space-3); padding-inline-start: var(--xz-space-5); line-height: var(--xz-line-height-relaxed); }
+.doc-changes ul { display: grid; gap: var(--xz-space-2); margin-top: var(--xz-space-2); padding-inline-start: var(--xz-space-5); }
+/* The code button sits over the preview's corner, above the link that covers the tile. */
+.doc-tile__peek { position: absolute; top: var(--xz-space-2); right: var(--xz-space-2); z-index: 1; background: var(--xz-surface); }
+.doc-peek .doc-code { margin: 0; }
+.doc-peek .xz-modal__body { padding: 0; }
+.doc-peek .doc-code pre { max-height: min(60vh, 32rem); }
+.doc-tile__text { display: -webkit-box; margin: 0 var(--xz-space-4) var(--xz-space-4); overflow: hidden; color: var(--xz-text-muted); font-size: var(--xz-font-size-sm); line-height: var(--xz-line-height-relaxed); -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
+/* Which optional file a part needs, as a small mark beside its name. */
+.doc-file { display: inline-block; padding: 0.1em 0.55em; font-family: var(--xz-font-mono); font-size: 0.6875rem; font-weight: var(--xz-font-weight-medium); letter-spacing: 0.04em; color: var(--xz-text-muted); border: 1px solid var(--xz-border); border-radius: var(--xz-radius-full, 999px); }
+/* A part's page: where it sits, the part, the rest of its family, and the parts before and after it. */
+.doc-crumbs { margin-bottom: var(--xz-space-6); font-size: var(--xz-font-size-sm); }
+.doc--part .doc-section > h1 { font-size: var(--xz-font-size-4xl); }
+.doc-more { margin: var(--xz-space-16) 0 var(--xz-space-8); padding-top: var(--xz-space-8); border-top: 1px solid var(--xz-border); }
+.doc-more__title { margin: 0 0 var(--xz-space-4); font-family: var(--xz-font-display); font-size: var(--xz-font-size-lg); font-weight: var(--xz-font-weight-semibold); }
+.doc-more__list { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: var(--xz-space-3); margin: 0; padding: 0; list-style: none; }
+.doc-more__link { display: flex; flex-wrap: wrap; align-items: center; gap: var(--xz-space-1) var(--xz-space-2); height: 100%; padding: var(--xz-space-3) var(--xz-space-4); background: var(--xz-surface); border: 1px solid var(--xz-border); color: var(--xz-text); text-decoration: none; }
+.doc-more__link:hover { border-color: var(--xz-border-control); }
+.doc-more__name { font-family: var(--xz-font-display); font-weight: var(--xz-font-weight-semibold); }
+.doc-more__link:hover .doc-more__name { color: var(--xz-accent-text); }
+.doc-more__text { flex-basis: 100%; color: var(--xz-text-muted); font-size: var(--xz-font-size-sm); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.doc-pager { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--xz-space-3); }
+.doc-pager__link { display: flex; flex-direction: column; gap: 2px; padding: var(--xz-space-3) var(--xz-space-4); border: 1px solid var(--xz-border); color: var(--xz-text); text-decoration: none; }
+.doc-pager__link:hover { border-color: var(--xz-border-control); }
+.doc-pager__link--next { grid-column: 2; text-align: end; }
+.doc-pager__word { color: var(--xz-text-subtle); font-family: var(--xz-font-mono); font-size: var(--xz-font-size-xs); letter-spacing: var(--xz-letter-spacing-wide); text-transform: uppercase; }
+.doc-pager__word::before { content: "← "; }
+.doc-pager__link--next .doc-pager__word::before { content: ""; }
+.doc-pager__link--next .doc-pager__word::after { content: " →"; }
+.doc-pager__name { font-family: var(--xz-font-display); font-weight: var(--xz-font-weight-semibold); }
+.doc-pager__link:hover .doc-pager__name { color: var(--xz-accent-text); }
+.doc-pager__family { color: var(--xz-text-muted); font-size: var(--xz-font-size-xs); }
 
 /* tables of tokens, classes and options */
 .doc-table { width: 100%; margin: var(--xz-space-4) 0 var(--xz-space-6); border-collapse: collapse; font-size: var(--xz-font-size-sm); }

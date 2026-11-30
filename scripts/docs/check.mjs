@@ -3,7 +3,7 @@
 //     and every #hash points at an id on that page
 //   - no page has the same id twice
 //   - code samples use __XZ_VERSION__ and the other placeholders, not typed version numbers
-//   - the generated docs data is up to date
+//   - the generated docs data, split pages, changelog page and Markdown copies are up to date
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -14,6 +14,8 @@ const r = (...p) => path.join(root, ...p);
 const pages = [
   ...fs.readdirSync(r('docs')).filter((f) => f.endsWith('.html')).map((f) => `docs/${f}`),
   ...(fs.existsSync(r('docs/lab')) ? fs.readdirSync(r('docs/lab')).filter((f) => f.endsWith('.html')).map((f) => `docs/lab/${f}`) : []),
+  // Part pages written by scripts/docs/parts.mjs, one folder per split page.
+  ...fs.readdirSync(r('docs'), { withFileTypes: true }).filter((d) => d.isDirectory() && d.name !== 'lab').flatMap((d) => fs.readdirSync(r('docs', d.name)).filter((f) => f.endsWith('.html')).map((f) => `docs/${d.name}/${f}`)),
   ...fs.readdirSync(r('templates')).filter((f) => f.endsWith('.html')).map((f) => `templates/${f}`),
   'index.html',
 ];
@@ -26,7 +28,7 @@ const idsOf = (file) => {
 // Code samples are text, not links: leave them out of the link check.
 const withoutSamples = (html) =>
   html
-    .replace(/<textarea[^>]*class="doc-snippet"[\s\S]*?<\/textarea>/g, '')
+    .replace(/<textarea[^>]*class="(?:doc-snippet|doc-tile__code)"[\s\S]*?<\/textarea>/g, '')
     .replace(/<pre[^>]*class="doc-snippet"[\s\S]*?<\/pre>/g, '')
     .replace(/<code[^>]*>[\s\S]*?<\/code>/g, '')
     .replace(/<script[\s\S]*?<\/script>/g, '');
@@ -63,12 +65,23 @@ for (const file of pages) {
 }
 
 // The generated docs data must match the pages.
-const generated = ['docs/site.generated.js', 'docs/search.generated.js'];
-const before = generated.map((f) => (fs.existsSync(r(f)) ? fs.readFileSync(r(f), 'utf8') : ''));
-await buildDocs();
-generated.forEach((f, i) => {
-  if (fs.readFileSync(r(f), 'utf8') !== before[i]) problems.push(`${f} was out of date. It has been rebuilt; commit the new file.`);
+// Split pages: the overview and every part page, written from docs/<page>.src.html.
+const splitFiles = () => fs.readdirSync(r('docs')).filter((f) => f.endsWith('.src.html')).flatMap((f) => {
+  const key = f.replace('.src.html', '');
+  const dir = r('docs', key);
+  return [`docs/${key}.html`, ...(fs.existsSync(dir) ? fs.readdirSync(dir).filter((x) => /.(html|md)$/.test(x)).map((x) => `docs/${key}/${x}`) : [])];
 });
+// Pages and files made from other files (scripts/docs/extras.mjs): the changelog page, the Markdown copies and llms.txt.
+const extraFiles = () => ['docs/changelog.html', 'docs/llms.txt', 'docs/llms-full.txt', ...fs.readdirSync(r('docs')).filter((f) => f.endsWith('.md')).map((f) => `docs/${f}`)];
+const generated = ['docs/site.generated.js', 'docs/search.generated.js', ...splitFiles(), ...extraFiles()];
+const before = generated.map((f) => (fs.existsSync(r(f)) ? fs.readFileSync(r(f), 'utf8').replace(/\r\n/g, '\n') : ''));
+await buildDocs();
+const after = new Set([...generated, ...splitFiles(), ...extraFiles()]);
+for (const f of after) {
+  const i = generated.indexOf(f);
+  if (!fs.existsSync(r(f))) problems.push(`${f} is no longer written; delete it from the repository.`);
+  else if (i < 0 || fs.readFileSync(r(f), 'utf8').replace(/\r\n/g, '\n') !== before[i]) problems.push(`${f} was out of date. It has been rebuilt; commit the new file.`);
+}
 
 if (problems.length) {
   console.log(problems.map((p) => `  - ${p}`).join('\n'));

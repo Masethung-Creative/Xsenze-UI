@@ -3,17 +3,22 @@
 export default {
   pages: [
     { file: 'index.html', label: 'Home', kind: 'page' },
-    { file: 'getting-started.html', label: 'Get started', kind: 'guide' },
+    // markdown: the build also writes a Markdown copy of the page for docs/llms.txt (scripts/docs/extras.mjs).
+    { file: 'getting-started.html', label: 'Get started', kind: 'guide', markdown: true },
     { file: 'parts.html', label: 'All parts', kind: 'guide' },
-    { file: 'foundations.html', label: 'Foundations', kind: 'guide' },
-    { file: 'components.html', label: 'Components', kind: 'components' },
-    { file: 'forms.html', label: 'Forms', kind: 'components' },
-    { file: 'tools.html', label: 'Tools', kind: 'components' },
-    { file: 'effects.html', label: 'Effects', kind: 'components' },
-    { file: 'patterns.html', label: 'Guidelines', kind: 'guide' },
+    // split: written once as <page>.src.html; the build makes an overview and one page per part (scripts/docs/parts.mjs).
+    { file: 'foundations.html', label: 'Foundations', kind: 'guide', split: { lead: 'Each value is a token in <code class="xz-code">tokens/tokens.json</code> and a CSS variable with the <code class="xz-code">--xz-</code> prefix. Each topic has its own page, and every page reads the built tokens, so it always matches the code.' } },
+    { file: 'theming.html', label: 'Theming', kind: 'guide', markdown: true },
+    { file: 'components.html', label: 'Components', kind: 'components', split: { lead: 'Every part has its own page: a live preview in light and dark and at each screen width, the code to copy and its settings. Parts are grouped by kind, and a badge says when a part needs one of the optional files as well.' } },
+    { file: 'forms.html', label: 'Forms', kind: 'components', split: { lead: 'Inputs, choices, dates, numbers, codes, tags, rich text, files and lists to move items between. Each one keeps a normal form field up to date, so a plain HTML or PHP form post receives the value without any extra script. Every field has its own page: a live preview, the code to copy and its settings.' } },
+    { file: 'tools.html', label: 'Tools', kind: 'components', split: { lead: 'Settings pages, editors, print set-ups, colour and maths. They live in an optional pair of files, so pages that do not use them stay light. Each part has its own page. Parts from this pack that are kinds of something else (the menu bar, rail sidebar, readouts, pixel loaders, before and after, and the dual list) live with their kind in Components and Forms, marked "Tools file".' } },
+    { file: 'effects.html', label: 'Effects', kind: 'components', split: { lead: 'Pictures that move or answer the pointer, showcases, text in motion, notes and marks, and the parts that frame a page. They live in an optional pair of files, so pages that do not use them stay light. Each effect has its own page. Parts from this pack that are kinds of something else (the prompt link, live dot, pixel preloader, odometer, index list, index menu and voice note) live with their kind in Components, marked "Effects file".' } },
+    { file: 'patterns.html', label: 'Guidelines', kind: 'guide', markdown: true },
     { file: 'blocks.html', label: 'Blocks', kind: 'components' },
     { file: 'templates.html', label: 'Templates', kind: 'guide' },
     { file: 'create.html', label: 'Create a theme', kind: 'page' },
+    // Written by scripts/docs/extras.mjs from CHANGELOG.md.
+    { file: 'changelog.html', label: 'Changelog', kind: 'guide' },
   ],
   // Which Foundations section documents each token, by name.
   tokens: [

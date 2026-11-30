@@ -1,0 +1,250 @@
+# Xsenze UI Kit
+
+> A CSS and JavaScript kit with no dependencies for building web screens in plain HTML, PHP or any framework: components, form fields, data tables, charts, tools and effects, in light and dark themes, with WCAG 2.2 AA contrast and Indian formats (₹, lakh and crore, day-first dates).
+
+Version 0.12.0. Add the main files from the CDN:
+
+```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.12.0/dist/xsenze.min.css">
+<script src="https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.12.0/dist/xsenze.min.js" defer></script>
+```
+
+Parts are plain HTML with `xz-` classes and `data-xz-` attributes; the script starts them when the page loads (call `Xsenze.init(root)` after adding markup later). Some parts need an optional pair of files as well, named in their entry: `xsenze-tools`, `xsenze-fx`, `xsenze-charts` or `xsenze-apps`. Each link below is a Markdown copy of the part's page, with its markup and settings.
+
+## Guides
+
+- [Get started](https://xsenze-ui.vercel.app/docs/getting-started.md): Two files give you everything: one stylesheet and one script. Link them from the CDN, install them with npm, or copy them into your project. There is no build step for HTML and PHP projects.
+- [Theming](https://xsenze-ui.vercel.app/docs/theming.md): Every colour, corner and font in the kit comes from a CSS variable. Choose light or dark, theme one part of a page, or set your own brand colours, and every component follows.
+- [Guidelines](https://xsenze-ui.vercel.app/docs/patterns.md): The rules that make screens built with the kit behave the same way, read the same way and work for everyone.
+
+## Foundations
+
+### Colour
+
+- [Colour](https://xsenze-ui.vercel.app/docs/foundations/colour.md): The palette is black and white on pure grey neutrals, one orange for highlights, and four status colours.
+- [Data colours](https://xsenze-ui.vercel.app/docs/foundations/data-colours.md): Eight colours for charts, one per series.
+
+### Type and space
+
+- [Typography](https://xsenze-ui.vercel.app/docs/foundations/typography.md): Space Grotesk is the one font for everything you read: headings, buttons, labels, numbers, body text and what people type into forms.
+- [Spacing and layout](https://xsenze-ui.vercel.app/docs/foundations/spacing.md): Spacing uses a 4px base.
+
+### Shape and motion
+
+- [Shape and depth](https://xsenze-ui.vercel.app/docs/foundations/shape.md): Corners, borders, shadows, layers, opacity and blur.
+- [Motion](https://xsenze-ui.vercel.app/docs/foundations/motion.md): Motion shows where something came from and that an action worked.
+
+### Pictures and brand
+
+- [Illustration and imagery](https://xsenze-ui.vercel.app/docs/foundations/imagery.md): Pictures should help a person understand or decide.
+- [Icons](https://xsenze-ui.vercel.app/docs/foundations/icons.md): Icons are line icons on a 24px grid with a 1.75px stroke and square ends.
+- [Logo](https://xsenze-ui.vercel.app/docs/foundations/logo.md): The final logo is still to come.
+
+## Components
+
+### Actions
+
+- [Buttons](https://xsenze-ui.vercel.app/docs/components/buttons.md): Use a button for an action and a link for navigation.
+- [Links and dividers](https://xsenze-ui.vercel.app/docs/components/links.md): Links take people somewhere; they are underlined so they do not depend on colour.
+- [Prompt link](https://xsenze-ui.vercel.app/docs/components/prompt-link.md): A link with a ">" before it, like a line in a terminal. (Effects file)
+
+### Labels and status
+
+- [Badges, tags, chips](https://xsenze-ui.vercel.app/docs/components/badges.md): Three small labels with three different jobs.
+- [Avatars](https://xsenze-ui.vercel.app/docs/components/avatars.md): Use an avatar to represent a person or a team.
+- [Live dot](https://xsenze-ui.vercel.app/docs/components/live-dot.md): A small blinking light next to a word, for "taking new work", "on air" or "class is live". (Effects file)
+
+### Messages
+
+- [Alerts and banners](https://xsenze-ui.vercel.app/docs/components/alerts.md): An alert is a message inside the page about that page's content.
+- [Notification centre](https://xsenze-ui.vercel.app/docs/components/notifications.md): A bell button with an unread count that opens a list of recent updates.
+- [Empty states](https://xsenze-ui.vercel.app/docs/components/empty-states.md): An empty state says why there is nothing here and what to do next.
+
+### Loading
+
+- [Spinners, progress, skeleton](https://xsenze-ui.vercel.app/docs/components/loading.md): Use a spinner for a short wait with no known length, a progress bar when you can measure it, and a skeleton when a whole block of content is loading.
+- [Pixel loaders](https://xsenze-ui.vercel.app/docs/components/loaders.md): Nine cells that light up in a pattern while something loads, for tool screens where a spinner feels out of place. (Tools file)
+- [Pixel preloader](https://xsenze-ui.vercel.app/docs/components/preloader.md): A cover for a page that needs a moment, such as one full of large photos: a pixel picture lights up square by square, with the word "Loading" and a thin bar, over a faint grid. (Effects file)
+
+### Cards and numbers
+
+- [Cards](https://xsenze-ui.vercel.app/docs/components/cards.md): Use a card to group one subject: a course, an invoice, a setting.
+- [Media, profile and pricing cards](https://xsenze-ui.vercel.app/docs/components/rich-cards.md): Variants of the card for things people browse and compare.
+- [Readouts and timer](https://xsenze-ui.vercel.app/docs/components/readouts.md): Numbers and states that people read at a glance: a countdown, live class lights, a week's figures, a file before and after compression. (Tools file)
+- [Odometer](https://xsenze-ui.vercel.app/docs/components/odometer.md): A number that rolls into place like a meter when it comes into view: every digit is a wheel that spins past zero twice and stops, the last digit first, each a little after the one to its right. (Effects file)
+
+### Lists
+
+- [List rows](https://xsenze-ui.vercel.app/docs/components/list-rows.md): A row with a picture or icon, a title and a line of detail, and actions at the end: files, lessons, people, payments.
+- [Index list](https://xsenze-ui.vercel.app/docs/components/index-list.md): Rows numbered [01], [02] and on, counted by the stylesheet, so you never type the numbers. (Effects file)
+
+### Navigation
+
+- [Navigation](https://xsenze-ui.vercel.app/docs/components/navigation.md): Use the top navbar for a handful of top-level sections and the sidebar when a product has many.
+- [Breadcrumbs and pagination](https://xsenze-ui.vercel.app/docs/components/wayfinding.md): Breadcrumbs show where a page sits and let people step back up.
+- [Bottom navigation](https://xsenze-ui.vercel.app/docs/components/bottom-nav.md): Three to five top-level places for a phone app, fixed to the bottom of the screen where thumbs reach.
+- [Mega menu](https://xsenze-ui.vercel.app/docs/components/mega-menu.md): A navigation bar item that opens a wide panel of grouped links, for sites with many sections.
+- [Rail sidebar](https://xsenze-ui.vercel.app/docs/components/rail.md): The sidebar as a column of icons, for tool screens that need the room. (Tools file)
+- [Index menu](https://xsenze-ui.vercel.app/docs/components/index-menu.md): Big numbered rows for a site's main pages, the name at the start and its number at the end. (Effects file)
+
+### Panels
+
+- [Tabs](https://xsenze-ui.vercel.app/docs/components/tabs.md): Use tabs to switch between views of the same thing without leaving the page.
+- [Accordion and collapsible](https://xsenze-ui.vercel.app/docs/components/accordion.md): Use an accordion for content people scan and open selectively, such as FAQs, and a collapsible for one section that shows and hides, such as "Show 4 more lessons".
+- [Scroll area](https://xsenze-ui.vercel.app/docs/components/scroll-area.md): A box with its own thin scrollbar, for a long list inside a card, a menu or a side panel, so the page around it stays put.
+
+### Menus
+
+- [Dropdown menu](https://xsenze-ui.vercel.app/docs/components/menu.md): Use a menu for a short list of actions on one item, such as row actions in a table.
+- [Context menu](https://xsenze-ui.vercel.app/docs/components/context-menu.md): Actions for one item, opened with a right click, a long press on touch screens, or the Menu key (Shift+F10) from the keyboard.
+- [Command palette](https://xsenze-ui.vercel.app/docs/components/command-palette.md): A search box in a dialog that finds pages and runs actions as people type.
+- [Menu bar](https://xsenze-ui.vercel.app/docs/components/menu-bar.md): File, Edit and View menus for editor screens, such as a question paper or a certificate. (Tools file)
+
+### Overlays
+
+- [Modal, drawer, toast](https://xsenze-ui.vercel.app/docs/components/overlays.md): Use a modal for a short task or a decision that must be made before going on.
+- [Bottom sheet](https://xsenze-ui.vercel.app/docs/components/bottom-sheet.md): A panel that slides up from the bottom of the screen.
+- [Popover](https://xsenze-ui.vercel.app/docs/components/popover.md): A small panel that opens from a button and holds a few controls or details.
+- [Hover card](https://xsenze-ui.vercel.app/docs/components/hover-card.md): A preview of what a link leads to: a learner, a course, an invoice.
+- [Tooltips](https://xsenze-ui.vercel.app/docs/components/tooltips.md): Use a tooltip to name an icon button or add a short hint.
+
+### Data
+
+- [Table](https://xsenze-ui.vercel.app/docs/components/table.md): Use a table to compare rows of the same kind of data.
+- [Charts](https://xsenze-ui.vercel.app/docs/components/charts.md): Bar, line, area, donut, pie, radar and radial charts, drawn from a table in the page. (Charts file)
+- [Calendar](https://xsenze-ui.vercel.app/docs/components/calendar.md): A month of events: classes, tests, fee dates and holidays.
+- [Timeline](https://xsenze-ui.vercel.app/docs/components/timeline.md): What happened, in order: a learner's activity, an application's progress, an order's history.
+- [Tree view](https://xsenze-ui.vercel.app/docs/components/tree-view.md): Folders that open and close: course modules and lessons, departments and teams, files.
+
+### Media
+
+- [Carousel](https://xsenze-ui.vercel.app/docs/components/carousel.md): A row of cards that scrolls sideways, with arrows and dots.
+- [Gallery and lightbox](https://xsenze-ui.vercel.app/docs/components/lightbox.md): Thumbnails that open a full-screen viewer.
+- [Video and audio player](https://xsenze-ui.vercel.app/docs/components/player.md): Kit controls over the browser's own player: play, time, seek, volume, speed, captions and full screen.
+- [Voice note](https://xsenze-ui.vercel.app/docs/components/voice-note.md): A round photo of the person speaking that plays a short recording: a play button sits on its edge, a ring round the photo fills as it plays, and the time shows beside it. (Effects file)
+- [Before and after](https://xsenze-ui.vercel.app/docs/components/before-after.md): Two pictures in one frame with a line between them: a scan before and after clean-up, a photo before and after a filter, a design before and after feedback. (Tools file)
+
+### Flows and apps
+
+- [Wizard](https://xsenze-ui.vercel.app/docs/components/wizard.md): A long form split into short steps.
+- [Chat and AI](https://xsenze-ui.vercel.app/docs/components/chat.md): A message list and a prompt box, for a help desk, a mentor chat or an AI assistant. (Apps file)
+- [Quiz and questionnaire](https://xsenze-ui.vercel.app/docs/components/quiz.md): A test or a survey, one question at a time, with a count, a progress bar, Flag for review and a review grid before submitting. (Apps file)
+
+## Forms
+
+### Fields
+
+- [Inputs](https://xsenze-ui.vercel.app/docs/forms/inputs.md): Use an input for short free text and a textarea for longer answers.
+- [Select and combobox](https://xsenze-ui.vercel.app/docs/forms/select.md): Use a native select for up to about ten options.
+- [Search with suggestions](https://xsenze-ui.vercel.app/docs/forms/search.md): A search field that suggests matches as people type, grouped by kind, and remembers the last five searches on this device.
+- [Form validation](https://xsenze-ui.vercel.app/docs/forms/validation.md): Add data-xz-validate to a form to check it on submit with the browser's own rules (required, type, minlength, pattern).
+
+### Choices
+
+- [Checkbox, radio, toggle](https://xsenze-ui.vercel.app/docs/forms/choices.md): Use checkboxes to pick any number of options, radios to pick exactly one, and a toggle for a setting that takes effect straight away.
+- [Segmented control](https://xsenze-ui.vercel.app/docs/forms/segmented.md): Two to five choices shown side by side, where one is always picked, such as a view or a time range.
+
+### Dates and times
+
+- [Date picker](https://xsenze-ui.vercel.app/docs/forms/date.md): People can type a date as DD/MM/YYYY or pick it from the calendar.
+- [Time picker](https://xsenze-ui.vercel.app/docs/forms/time.md): A list of times at a fixed step.
+
+### Numbers and ranges
+
+- [Slider](https://xsenze-ui.vercel.app/docs/forms/slider.md): Use a slider when the rough position matters more than the exact number, such as a budget or a pass mark.
+- [Number stepper](https://xsenze-ui.vercel.app/docs/forms/stepper.md): For small whole numbers that people adjust by one or two, such as seats or copies.
+- [Rating](https://xsenze-ui.vercel.app/docs/forms/rating.md): Five radio buttons drawn as stars, so it works with the keyboard and in a form post.
+
+### Text entry
+
+- [One-time code](https://xsenze-ui.vercel.app/docs/forms/otp.md): One box per digit.
+- [Tag input](https://xsenze-ui.vercel.app/docs/forms/tags.md): Type a word and press Enter or comma to add it.
+- [Rich text editor](https://xsenze-ui.vercel.app/docs/forms/editor.md): A small editor for descriptions and notes: bold, italic, underline, a heading, lists and links.
+
+### Files
+
+- [File upload](https://xsenze-ui.vercel.app/docs/forms/upload.md): People can drag files in or browse for them.
+
+### Lists
+
+- [Dual list](https://xsenze-ui.vercel.app/docs/forms/dual-list.md): Pick items into a second list and put them in order: the columns a table shows, the learners in a batch, the subjects on a report card. (Tools file)
+
+## Tools
+
+### Start here
+
+- [Inventory](https://xsenze-ui.vercel.app/docs/tools/inventory.md): Every part a full tool kit needs, and where each one lives in Xsenze.
+- [Add the tools files](https://xsenze-ui.vercel.app/docs/tools/add-tools.md): The tools pack is one stylesheet and one script.
+- [Design tokens](https://xsenze-ui.vercel.app/docs/tools/tools-tokens.md): The pack adds no colours, fonts or corners of its own.
+
+### Layout
+
+- [Panel](https://xsenze-ui.vercel.app/docs/tools/panel.md): A box of rows with hairlines between them, for settings, side inspectors and tool screens.
+- [Split view](https://xsenze-ui.vercel.app/docs/tools/split-view.md): Two panes with a handle between them: a list and its detail, a question and its answer, a form and its preview.
+
+### Print
+
+- [Measure and paper](https://xsenze-ui.vercel.app/docs/tools/measure.md): For print set-ups and previews: certificates, report cards, ID cards and slides.
+
+### Colour, maths and text
+
+- [Colour](https://xsenze-ui.vercel.app/docs/tools/colour.md): For brand colours, themes and anything people colour in: a field that takes any colour, swatches, shades worked out from one colour, a contrast check and a full picker.
+- [Maths](https://xsenze-ui.vercel.app/docs/tools/maths.md): Maths typed as plain text, such as sqrt(x^2+1)/(2x), shown as real notation.
+- [Text tools](https://xsenze-ui.vercel.app/docs/tools/text-tools.md): Code for lessons, a text box with the buttons people reach for, and letter tiles.
+
+### Whole pages
+
+- [Tool screens](https://xsenze-ui.vercel.app/docs/tools/screens.md): Whole pages built from these parts, in the templates folder.
+
+## Effects
+
+### Start here
+
+- [Inventory](https://xsenze-ui.vercel.app/docs/effects/inventory.md): Every effect planned for this pack, and where each one is.
+- [Add the effects file](https://xsenze-ui.vercel.app/docs/effects/add-effects.md): The pack is one stylesheet and one script.
+
+### Pictures
+
+- [Old-TV screen](https://xsenze-ui.vercel.app/docs/effects/crt.md): Lays scan lines, dark corners and moving grain over a picture, a video or a whole section, so it looks like it plays on an old television.
+- [Dot-matrix picture](https://xsenze-ui.vercel.app/docs/effects/dot-picture.md): Redraws a photo as dots, or squares, in the photo's own colours.
+- [Photo and dots](https://xsenze-ui.vercel.app/docs/effects/split.md): One picture, two ways: to the left of a line, the photo; to the right, the same picture in fine ink dots on paper, darker where the photo is darker, each dot wandering a little now and then.
+- [Glitch band](https://xsenze-ui.vercel.app/docs/effects/glitch.md): For a moment, a few thin bands of a picture or a title slide sideways with a red and blue split, like a bad signal.
+- [Water reflection](https://xsenze-ui.vercel.app/docs/effects/water.md): The bottom of a photo becomes water: it mirrors the part above it, a little darker, and ripples.
+- [Roll-away pictures](https://xsenze-ui.vercel.app/docs/effects/roll.md): As the page scrolls, each picture curls back over a fold line near the top of the window, like paper going round a drum, darkening and fading as it turns, instead of sliding out under a fixed header.
+- [2.5D scene](https://xsenze-ui.vercel.app/docs/effects/scene.md): Flat photos and words on layers at different depths, seen through one camera.
+
+### Pointer photo
+
+- [Bead trail](https://xsenze-ui.vercel.app/docs/effects/beads.md): Move the pointer across the photo.
+- [Voxel relief](https://xsenze-ui.vercel.app/docs/effects/voxels.md): The whole photo rebuilt in depth from a fine grid of cells drawn on the graphics card, so at rest it reads as the photo.
+- [Voxel portrait](https://xsenze-ui.vercel.app/docs/effects/voxels-portrait.md): A head or an object, cut from a dark background and built from small rounded cubes in depth, in front of a curved grid.
+- [Ink brush](https://xsenze-ui.vercel.app/docs/effects/ink.md): Move the pointer over the photo: it wears away in a rough ink stroke along the pointer's path, and the same picture shows underneath as grey dust on near black.
+
+### Showcases
+
+- [Showcase](https://xsenze-ui.vercel.app/docs/effects/showcase.md): An index list beside a curved screen.
+- [Project strip](https://xsenze-ui.vercel.app/docs/effects/strip.md): A list of projects in two views.
+
+### Text
+
+- [Glowing heading](https://xsenze-ui.vercel.app/docs/effects/glow.md): A big title with a thin bright edge and a wide soft glow in its own colour, like lettering on film.
+- [Text scramble](https://xsenze-ui.vercel.app/docs/effects/scramble.md): data-xz-scramble on a link or a short word shuffles its letters for a moment when the pointer or focus arrives, then settles back from the start; screen readers always hear the real word.
+
+### Notes and marks
+
+- [Side note](https://xsenze-ui.vercel.app/docs/effects/side-note.md): A short block of words with a dotted line down its start edge and a small arrow head at each end, for an "about" paragraph beside a picture.
+- [Corner marks](https://xsenze-ui.vercel.app/docs/effects/corner-marks.md): A thin "+" on each corner of a box, like crop marks, to frame a title or a picture without drawing a border.
+
+### Page parts
+
+- [Paper colours](https://xsenze-ui.vercel.app/docs/effects/paper.md): Cream paper, dark brown ink and a terracotta accent, for pages that sit beside a dark one, such as a project page or a contact page.
+- [Small print](https://xsenze-ui.vercel.app/docs/effects/small-print.md): Three short lines along the bottom of a footer or a full-screen section: one at the start, one in the centre, one at the end.
+- [Closing section](https://xsenze-ui.vercel.app/docs/effects/closing.md): The last screen of a page: a full-height photo that boils into beads under the pointer and drifts with it, water at the bottom, a big title in corner marks that glitches now and then, a short line, links whose letters scramble on hover, and small print.
+
+## Optional
+
+- [Blocks](https://xsenze-ui.vercel.app/docs/blocks.html): landing page sections built from the kit
+- [Templates](https://xsenze-ui.vercel.app/docs/templates.html): whole pages to start from
+- [Create a theme](https://xsenze-ui.vercel.app/docs/create.html): build and export a theme
+- [Changelog](https://xsenze-ui.vercel.app/docs/changelog.html): what changed in each version
+- [Everything in one file](https://xsenze-ui.vercel.app/docs/llms-full.txt): every Markdown copy above, one after another
