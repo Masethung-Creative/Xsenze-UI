@@ -17,3 +17,11 @@ Use a tooltip to name an icon button or add a short hint. It shows on hover and 
 | --- | --- |
 | `data-xz-tooltip="Text"` | Tooltip text. Keep it under about eight words. |
 | `data-xz-tooltip-place="bottom"` | Opens below. The default is above; it flips when there is no room. |
+
+## Info link
+
+A small round "i" under a picture or a hero that links somewhere, with a tooltip that says where. The link itself has the full name, so the tooltip only repeats it for people who point at it.
+
+```html
+<a class="xz-btn xz-btn--ghost xz-btn--icon xz-btn--sm" style="border-radius: 50%" href="getting-started.html" aria-label="Get started with Xsenze UI" data-xz-tooltip="Get started →"><i data-xz-icon="info" data-size="sm"></i></a>
+```

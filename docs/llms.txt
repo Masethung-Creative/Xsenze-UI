@@ -220,6 +220,12 @@ Parts are plain HTML with `xz-` classes and `data-xz-` attributes; the script st
 - [Voxel portrait](https://xsenze-ui.vercel.app/docs/effects/voxels-portrait.md): A head or an object, cut from a dark background and built from small rounded cubes in depth, in front of a curved grid.
 - [Ink brush](https://xsenze-ui.vercel.app/docs/effects/ink.md): Move the pointer over the photo: it wears away in a rough ink stroke along the pointer's path, and the same picture shows underneath as grey dust on near black.
 
+### Pointer and play
+
+- [Hanging pass](https://xsenze-ui.vercel.app/docs/effects/lanyard.md): An ID card on a strap that hangs from the top of its box.
+- [Dot trail](https://xsenze-ui.vercel.app/docs/effects/dot-trail.md): The pointer leaves a ring of halftone dots behind it that thins out and fades in about a second, and a press or tap sends out a wave: a ring of dots that runs out like a ripple on water to the far edges of the box, thinning as it goes.
+- [Payment card](https://xsenze-ui.vercel.app/docs/effects/payment-card.md): A bank card that leans towards the pointer, with a soft glare that follows it, and turns over on a click, Enter or Space to show the signature strip and security code.
+
 ### Showcases
 
 - [Showcase](https://xsenze-ui.vercel.app/docs/effects/showcase.md): An index list beside a curved screen.
@@ -238,7 +244,10 @@ Parts are plain HTML with `xz-` classes and `data-xz-` attributes; the script st
 ### Page parts
 
 - [Paper colours](https://xsenze-ui.vercel.app/docs/effects/paper.md): Cream paper, dark brown ink and a terracotta accent, for pages that sit beside a dark one, such as a project page or a contact page.
+- [Paper texture](https://xsenze-ui.vercel.app/docs/effects/paper-texture.md): A faint grain behind any box, like printed paper, with fold lines or fine halftone dots on top if you like.
 - [Small print](https://xsenze-ui.vercel.app/docs/effects/small-print.md): Three short lines along the bottom of a footer or a full-screen section: one at the start, one in the centre, one at the end.
+- [Page cover](https://xsenze-ui.vercel.app/docs/effects/page-cover.md): When someone follows a link to another page of your site, a thin line runs along the bottom and a cover wipes up over the page.
+- [Status strip](https://xsenze-ui.vercel.app/docs/effects/status-strip.md): A row of small mono chips in KEY::value form along the top of a page: the time where you are, the frame rate, how many people are on the site, what is playing, when you are next free.
 - [Closing section](https://xsenze-ui.vercel.app/docs/effects/closing.md): The last screen of a page: a full-height photo that boils into beads under the pointer and drifts with it, water at the bottom, a big title in corner marks that glitches now and then, a short line, links whose letters scramble on hover, and small print.
 
 ## Optional

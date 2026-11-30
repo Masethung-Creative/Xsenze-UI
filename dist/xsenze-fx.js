@@ -26,6 +26,7 @@ var XsenzeFx = (() => {
   });
 
   // src/js/shared.js
+  var $ = (sel, root = document) => root.querySelector(sel);
   var $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
   var ready = (el, key) => {
     const k = `xz${key}Ready`;
@@ -34,6 +35,9 @@ var XsenzeFx = (() => {
     return false;
   };
   var fire = (el, type, detail, cancelable = false) => el.dispatchEvent(new CustomEvent(type, { bubbles: true, cancelable, detail }));
+  var clamp = (v, min = 0, max = 1) => Math.min(max, Math.max(min, v));
+  var uid = 0;
+  var nextId = (p) => `xz-${p}-s${++uid}`;
   var query = (q) => typeof matchMedia === "function" ? matchMedia(q) : { matches: false, addEventListener() {
   } };
   var reducedQuery = query("(prefers-reduced-motion: reduce)");
@@ -52,7 +56,7 @@ var XsenzeFx = (() => {
   function initDotImages(root, H) {
     for (const box of $$("[data-xz-dotimage]", root)) {
       let draw = function(now) {
-        frame = 0;
+        frame2 = 0;
         const cell = box._xzCell || 8;
         const depth = num("data-xz-lift", 1);
         if (grow < 1) grow = Math.min(1, (now - start) / 1400);
@@ -68,9 +72,9 @@ var XsenzeFx = (() => {
           const g = grow >= 1 ? 1 : Math.max(0, Math.min(1, grow * 1.8 - p.d * 1.4));
           const r = cell * 0.48 * Math.sqrt(p.l) * g;
           if (r < 0.35) continue;
-          const lift = p.l * depth * cell * 1.6;
-          const x = p.x + px * lift;
-          const y = p.y + py * lift;
+          const lift2 = p.l * depth * cell * 1.6;
+          const x = p.x + px * lift2;
+          const y = p.y + py * lift2;
           if (!mono) {
             ctx.fillStyle = p.c;
             ctx.beginPath();
@@ -108,7 +112,7 @@ var XsenzeFx = (() => {
       let ty = 0;
       let grow = 1;
       let start = 0;
-      let frame = 0;
+      let frame2 = 0;
       let mono = false;
       let ink = "";
       const sample = () => {
@@ -154,9 +158,9 @@ var XsenzeFx = (() => {
         return true;
       };
       const request = () => {
-        if (!frame) frame = requestAnimationFrame(draw);
+        if (!frame2) frame2 = requestAnimationFrame(draw);
       };
-      const build = () => {
+      const build2 = () => {
         if (!sample()) return;
         box.classList.add("is-drawn");
         request();
@@ -172,10 +176,10 @@ var XsenzeFx = (() => {
         request();
       };
       const begin = () => {
-        build();
+        build2();
         H.watch(box, (visible) => visible && first(), { threshold: 0.2 });
         if (box.hasAttribute("data-xz-mono") && typeof MutationObserver === "function") {
-          new MutationObserver(build).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"], subtree: true });
+          new MutationObserver(build2).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"], subtree: true });
         }
         if (typeof ResizeObserver === "function") {
           let last = "";
@@ -183,7 +187,7 @@ var XsenzeFx = (() => {
             const size = `${box.clientWidth}x${box.clientHeight}`;
             if (size !== last) {
               last = size;
-              build();
+              build2();
             }
           }).observe(box);
         }
@@ -209,7 +213,7 @@ var XsenzeFx = (() => {
         }
         request();
       });
-      box.xzDotImage = { redraw: build };
+      box.xzDotImage = { redraw: build2 };
     }
   }
 
@@ -289,11 +293,11 @@ var XsenzeFx = (() => {
       canvas.setAttribute("aria-hidden", "true");
       box.append(canvas);
       const ctx = canvas.getContext("2d");
-      let frame = 0;
+      let frame2 = 0;
       let visible = false;
       let t0 = performance.now();
       const draw = (now = 0) => {
-        frame = 0;
+        frame2 = 0;
         const W = box.clientWidth;
         const Hh = box.clientHeight;
         const nw = img.naturalWidth;
@@ -301,7 +305,7 @@ var XsenzeFx = (() => {
         if (!W || !Hh || !nw) return;
         const dpr = Math.min(2, window.devicePixelRatio || 1);
         const waterH = Math.round(Hh * share);
-        const line = Hh - waterH;
+        const line2 = Hh - waterH;
         if (canvas.width !== Math.round(W * dpr) || canvas.height !== Math.round(waterH * dpr)) {
           canvas.width = Math.round(W * dpr);
           canvas.height = Math.round(waterH * dpr);
@@ -314,7 +318,7 @@ var XsenzeFx = (() => {
         for (let j = 0; j < waterH; j++) {
           const d = j / waterH;
           const wave = Math.sin(j * 0.32 - t * 2.4) * (0.8 + d * 5) + Math.sin(j * 0.09 + t * 1.2) * d * 6;
-          const mirrorY = Math.max(0, line - 1 - j * 0.92);
+          const mirrorY = Math.max(0, line2 - 1 - j * 0.92);
           const sy = Math.max(0, Math.min(nh - 1, (mirrorY - oy) / s));
           ctx.drawImage(img, -ox / s, sy, W / s, Math.max(1, 1 / s), wave, j, W, 1.02);
         }
@@ -323,10 +327,10 @@ var XsenzeFx = (() => {
         g.addColorStop(1, "rgba(0,0,0,0.65)");
         ctx.fillStyle = g;
         ctx.fillRect(0, 0, W, waterH);
-        if (visible && H.motionOn()) frame = requestAnimationFrame(draw);
+        if (visible && H.motionOn()) frame2 = requestAnimationFrame(draw);
       };
       const go = () => {
-        if (!frame) frame = requestAnimationFrame(draw);
+        if (!frame2) frame2 = requestAnimationFrame(draw);
       };
       const begin = () => {
         draw();
@@ -378,7 +382,7 @@ var XsenzeFx = (() => {
       const labelText = label ? label.textContent : "";
       let shown = 0;
       let target = 0;
-      let frame = 0;
+      let frame2 = 0;
       let finished = false;
       const paint = () => {
         const size = parseFloat(getComputedStyle(art).getPropertyValue("--xz-preloader-pixel")) || 10;
@@ -403,16 +407,16 @@ var XsenzeFx = (() => {
         el.style.setProperty("--xz-preloader-progress", `${(shown * 100).toFixed(1)}%`);
       };
       const step = () => {
-        frame = 0;
+        frame2 = 0;
         shown = H.motionOn() ? shown + (target - shown) * 0.12 : target;
         if (target - shown < 2e-3) shown = target;
         paint();
-        if (shown < target) frame = requestAnimationFrame(step);
+        if (shown < target) frame2 = requestAnimationFrame(step);
         else if (finished && shown >= 1) hide();
       };
       const set = (share) => {
         target = Math.max(target, Math.min(1, Number(share) || 0));
-        if (!frame) frame = requestAnimationFrame(step);
+        if (!frame2) frame2 = requestAnimationFrame(step);
       };
       const hide = () => {
         el.classList.add("is-done");
@@ -436,9 +440,9 @@ var XsenzeFx = (() => {
       if (mode === "page") {
         const pics = [...document.images];
         const total = pics.length + 1;
-        const count = () => set(pics.filter((i) => i.complete).length / total * 0.95);
-        pics.forEach((i) => i.complete || i.addEventListener("load", count, { once: true }) || i.addEventListener("error", count, { once: true }));
-        count();
+        const count2 = () => set(pics.filter((i) => i.complete).length / total * 0.95);
+        pics.forEach((i) => i.complete || i.addEventListener("load", count2, { once: true }) || i.addEventListener("error", count2, { once: true }));
+        count2();
         const min = parseFloat(el.getAttribute("data-xz-min")) || 600;
         const started = performance.now();
         const finish = () => setTimeout(done, Math.max(0, min - (performance.now() - started)));
@@ -522,7 +526,7 @@ var XsenzeFx = (() => {
       let tx = 0;
       let ty = 0;
       let cam = 0;
-      let frame = 0;
+      let frame2 = 0;
       const persp = () => parseFloat(getComputedStyle(box).getPropertyValue("--xz-scene-perspective")) || 1e3;
       const place = () => {
         const P = persp();
@@ -534,7 +538,7 @@ var XsenzeFx = (() => {
         }
       };
       const draw = () => {
-        frame = 0;
+        frame2 = 0;
         rx += (tx - rx) * 0.1;
         ry += (ty - ry) * 0.1;
         if (scroll && H.motionOn()) {
@@ -547,7 +551,7 @@ var XsenzeFx = (() => {
         if (Math.abs(tx - rx) > 0.01 || Math.abs(ty - ry) > 0.01) request();
       };
       const request = () => {
-        if (!frame) frame = requestAnimationFrame(draw);
+        if (!frame2) frame2 = requestAnimationFrame(draw);
       };
       box.addEventListener("pointermove", (e) => {
         if (e.pointerType === "touch" || !finePointer() || !H.motionOn()) return;
@@ -594,7 +598,7 @@ var XsenzeFx = (() => {
   function initBeads(root, H) {
     for (const box of $$("[data-xz-beads]", root)) {
       let step = function(now) {
-        frame = 0;
+        frame2 = 0;
         const dt = Math.min(0.05, last ? (now - last) / 1e3 : 1 / 60);
         last = now;
         const R = num("data-xz-radius", 110);
@@ -734,7 +738,7 @@ var XsenzeFx = (() => {
       let inside = false;
       let seeded = false;
       let wave = null;
-      let frame = 0;
+      let frame2 = 0;
       let last = 0;
       const sample = () => {
         W = box.clientWidth;
@@ -772,7 +776,7 @@ var XsenzeFx = (() => {
         return true;
       };
       const request = () => {
-        if (!frame) frame = requestAnimationFrame(step);
+        if (!frame2) frame2 = requestAnimationFrame(step);
       };
       const near = (x, y, r, fn) => {
         const x0 = Math.max(0, Math.floor((x - r) / cell));
@@ -785,18 +789,18 @@ var XsenzeFx = (() => {
         const t = Math.max(0, Math.min(1, (v - e0) / (e1 - e0)));
         return t * t * (3 - 2 * t);
       };
-      const build = () => {
+      const build2 = () => {
         if (sample()) box.classList.add("is-ready");
       };
       const begin = () => {
-        build();
+        build2();
         if (typeof ResizeObserver === "function") {
           let size = "";
           new ResizeObserver(() => {
             const s = `${box.clientWidth}x${box.clientHeight}`;
             if (s !== size) {
               size = s;
-              build();
+              build2();
             }
           }).observe(box);
         }
@@ -988,7 +992,7 @@ gl_FragColor=vec4(col,al);}`;
           const ny = (y / Hh - 0.5) * 2;
           return [ox + (nx * (1 + 0.08 * ny * ny) * 0.5 + 0.5) * W, oy + (ny * (1 + 0.05 * nx * nx) * 0.5 + 0.5) * Hh];
         };
-        const cover = (x0, y0, s) => {
+        const cover2 = (x0, y0, s) => {
           let on = 0;
           let all = 0;
           const step2 = Math.max(1, Math.floor(s / cell / 3));
@@ -1009,21 +1013,21 @@ gl_FragColor=vec4(col,al);}`;
           g.moveTo(pts[0][0], pts[0][1]);
           for (const [x, y] of pts) g.lineTo(x, y);
         };
-        const split = (x0, y0, s, depth) => {
-          const c = cover(x0, y0, s);
+        const split2 = (x0, y0, s, depth) => {
+          const c = cover2(x0, y0, s);
           if (c > 0.97) return;
           if (c > 0.02 && depth < 3 && s > 6) {
             const half = s / 2;
-            split(x0, y0, half, depth + 1);
-            split(x0 + half, y0, half, depth + 1);
-            split(x0, y0 + half, half, depth + 1);
-            split(x0 + half, y0 + half, half, depth + 1);
+            split2(x0, y0, half, depth + 1);
+            split2(x0 + half, y0, half, depth + 1);
+            split2(x0, y0 + half, half, depth + 1);
+            split2(x0 + half, y0 + half, half, depth + 1);
           } else square(x0, y0, s);
         };
         g.beginPath();
         const sx = W / 2 % size - size;
         const sy = Hh / 2 % size - size;
-        for (let y = sy; y < Hh; y += size) for (let x = sx; x < W; x += size) split(x, y, size, 0);
+        for (let y = sy; y < Hh; y += size) for (let x = sx; x < W; x += size) split2(x, y, size, 0);
         g.stroke();
       }, stepPortrait = function(push) {
         const speedU = Math.hypot(vx, vy) / U;
@@ -1160,8 +1164,8 @@ gl_FragColor=vec4(col,al);}`;
           }
         }
       }, step = function(now) {
-        frame = 0;
-        if (!count) return;
+        frame2 = 0;
+        if (!count2) return;
         const dt = Math.min(0.05, last ? (now - last) / 1e3 : 1 / 60);
         last = now;
         clock2 += dt;
@@ -1256,7 +1260,7 @@ gl_FragColor=vec4(col,al);}`;
         gl.viewport(0, 0, canvas.width, canvas.height);
         gl.clearColor(0, 0, 0, 0);
         gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-        if (!count) return;
+        if (!count2) return;
         gl.enable(gl.DEPTH_TEST);
         gl.enable(gl.BLEND);
         gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
@@ -1285,7 +1289,7 @@ gl_FragColor=vec4(col,al);}`;
         gl.vertexAttrib4f(loc.o, 0, 0, 0, 1);
         gl.vertexAttrib3f(loc.v, 0, 0, 0);
         gl.uniform1f(loc.uBack, 1);
-        gl.drawArrays(gl.POINTS, 0, count);
+        gl.drawArrays(gl.POINTS, 0, count2);
         gl.uniform1f(loc.uBack, 0);
         gl.bindBuffer(gl.ARRAY_BUFFER, moving);
         if (hi >= lo) {
@@ -1297,12 +1301,12 @@ gl_FragColor=vec4(col,al);}`;
         gl.vertexAttribPointer(loc.o, 4, gl.FLOAT, false, 28, 0);
         gl.enableVertexAttribArray(loc.v);
         gl.vertexAttribPointer(loc.v, 3, gl.FLOAT, false, 28, 16);
-        gl.drawArrays(gl.POINTS, 0, count);
+        gl.drawArrays(gl.POINTS, 0, count2);
         if (!portrait && active.size) {
           gl.disable(gl.DEPTH_TEST);
           gl.blendFuncSeparate(gl.ONE, gl.ONE, gl.ZERO, gl.ONE);
           gl.uniform1f(loc.uGlow, 1);
-          gl.drawArrays(gl.POINTS, 0, count);
+          gl.drawArrays(gl.POINTS, 0, count2);
           gl.uniform1f(loc.uGlow, 0);
         }
       };
@@ -1341,7 +1345,7 @@ gl_FragColor=vec4(col,al);}`;
       let cell = 6;
       let cols = 0;
       let rows = 0;
-      let count = 0;
+      let count2 = 0;
       let P = 1600;
       let U = 1;
       let R = 1;
@@ -1382,7 +1386,7 @@ gl_FragColor=vec4(col,al);}`;
       let vy = 0;
       let inside = false;
       let touch = false;
-      let frame = 0;
+      let frame2 = 0;
       let last = 0;
       let clock2 = 0;
       let carry = 0;
@@ -1468,33 +1472,33 @@ gl_FragColor=vec4(col,al);}`;
             homes.push(hx, hy, z, Math.min(1, data[i * 4] / 255 * lit), Math.min(1, data[i * 4 + 1] / 255 * lit), Math.min(1, data[i * 4 + 2] / 255 * lit));
           }
         }
-        count = homes.length / 6;
+        count2 = homes.length / 6;
         P = Math.max(W, Hh) * 1.6;
         U = Hh * 0.14;
         R = num("data-xz-radius", 1.1 * U);
         reach = portrait ? depth * 0.3 + cell * 2 : 0.16 * Hh + cell * 2;
         gl.bindBuffer(gl.ARRAY_BUFFER, still);
         gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(homes), gl.STATIC_DRAW);
-        HX = new Float32Array(count);
-        HY = new Float32Array(count);
-        HZ = new Float32Array(count);
-        for (let i = 0; i < count; i++) HX[i] = homes[i * 6], HY[i] = homes[i * 6 + 1], HZ[i] = homes[i * 6 + 2];
-        OX = new Float32Array(count);
-        OY = new Float32Array(count);
-        OZ = new Float32Array(count);
-        VX = new Float32Array(count);
-        VY = new Float32Array(count);
-        VZ = new Float32Array(count);
-        LF = new Float32Array(count).fill(portrait ? 0 : 0.05);
-        LM = new Float32Array(count);
-        EL = new Float32Array(count);
-        for (let i = 0; i < count; i++) {
+        HX = new Float32Array(count2);
+        HY = new Float32Array(count2);
+        HZ = new Float32Array(count2);
+        for (let i = 0; i < count2; i++) HX[i] = homes[i * 6], HY[i] = homes[i * 6 + 1], HZ[i] = homes[i * 6 + 2];
+        OX = new Float32Array(count2);
+        OY = new Float32Array(count2);
+        OZ = new Float32Array(count2);
+        VX = new Float32Array(count2);
+        VY = new Float32Array(count2);
+        VZ = new Float32Array(count2);
+        LF = new Float32Array(count2).fill(portrait ? 0 : 0.05);
+        LM = new Float32Array(count2);
+        EL = new Float32Array(count2);
+        for (let i = 0; i < count2; i++) {
           const r = Math.random();
           if (portrait) LM[i] = (1 + (r - 0.5) * 1.2) * 1.06 * U;
           else EL[i] = 2 + 6 * r * r;
         }
-        dyn = new Float32Array(count * 7);
-        for (let i = 0; i < count; i++) dyn[i * 7 + 3] = 1;
+        dyn = new Float32Array(count2 * 7);
+        for (let i = 0; i < count2; i++) dyn[i * 7 + 3] = 1;
         gl.bindBuffer(gl.ARRAY_BUFFER, moving);
         gl.bufferData(gl.ARRAY_BUFFER, dyn, gl.DYNAMIC_DRAW);
         active.clear();
@@ -1502,7 +1506,7 @@ gl_FragColor=vec4(col,al);}`;
         return true;
       };
       const request = () => {
-        if (!frame) frame = requestAnimationFrame(step);
+        if (!frame2) frame2 = requestAnimationFrame(step);
       };
       const project = (i) => {
         const x = HX[i] + OX[i];
@@ -1551,7 +1555,7 @@ gl_FragColor=vec4(col,al);}`;
         dyn[b + 3] = 1;
         mark(i);
       };
-      const build = () => {
+      const build2 = () => {
         if (sample()) {
           box.classList.add("is-ready");
           if (!H.motionOn()) reveal = 1;
@@ -1559,14 +1563,14 @@ gl_FragColor=vec4(col,al);}`;
         }
       };
       const begin = () => {
-        build();
+        build2();
         if (typeof ResizeObserver === "function") {
           let size = "";
           new ResizeObserver(() => {
             const s = `${box.clientWidth}x${box.clientHeight}`;
             if (s !== size) {
               size = s;
-              build();
+              build2();
             }
           }).observe(box);
         }
@@ -1606,9 +1610,9 @@ gl_FragColor=vec4(col,al);}`;
         vx = vy = 0;
         request();
       };
-      const can = (e) => H.motionOn() && count && (e.pointerType !== "touch" || !portrait && touch);
+      const can = (e) => H.motionOn() && count2 && (e.pointerType !== "touch" || !portrait && touch);
       box.addEventListener("pointerdown", (e) => {
-        if (e.pointerType !== "touch" || portrait || !H.motionOn() || !count) return;
+        if (e.pointerType !== "touch" || portrait || !H.motionOn() || !count2) return;
         touch = true;
         go(e);
       });
@@ -1652,7 +1656,7 @@ gl_FragColor=vec4(col,al);}`;
       else box.append(canvas);
       const g = canvas.getContext("2d");
       let seen = false;
-      let frame = 0;
+      let frame2 = 0;
       let shown = -1;
       const clear = () => {
         g.clearRect(0, 0, canvas.width, canvas.height);
@@ -1660,9 +1664,9 @@ gl_FragColor=vec4(col,al);}`;
         box.style.removeProperty("--xz-tape-y");
       };
       const tick = (now) => {
-        frame = 0;
+        frame2 = 0;
         if (!seen || !H.motionOn()) return clear();
-        frame = requestAnimationFrame(tick);
+        frame2 = requestAnimationFrame(tick);
         const t = tapeClock(now);
         if (t.frame === shown) return;
         shown = t.frame;
@@ -1704,7 +1708,7 @@ gl_FragColor=vec4(col,al);}`;
           if (hash(t.frame * 17 + i + 0.75) < weight) streak(hash(t.frame * 91 + i) * w, y, 0.55);
         }
       };
-      const go = () => frame || (frame = requestAnimationFrame(tick));
+      const go = () => frame2 || (frame2 = requestAnimationFrame(tick));
       if (typeof IntersectionObserver === "function") {
         new IntersectionObserver(([e]) => {
           seen = e.isIntersecting;
@@ -1823,7 +1827,7 @@ gl_FragColor=vec4(mix(c,u,m),1.);}`;
         gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
       }, step = function(now) {
-        frame = 0;
+        frame2 = 0;
         if (!loaded || !W) return;
         const dt = Math.min(0.1, last ? (now - last) / 1e3 : 0);
         last = now;
@@ -1871,7 +1875,7 @@ gl_FragColor=vec4(mix(c,u,m),1.);}`;
       let touch = false;
       let loaded = false;
       let seen = true;
-      let frame = 0;
+      let frame2 = 0;
       let last = 0;
       let grainFrame = -1;
       let dirty = true;
@@ -1906,7 +1910,7 @@ gl_FragColor=vec4(mix(c,u,m),1.);}`;
         return true;
       };
       const request = () => {
-        if (!frame) frame = requestAnimationFrame(step);
+        if (!frame2) frame2 = requestAnimationFrame(step);
       };
       const begin = () => {
         if (!size() || !load()) return;
@@ -2093,7 +2097,7 @@ gl_FragColor=vec4(mix(c,u,m),1.);}`;
   var TIME = 1200;
   var STAGGER2 = 100;
   var defs = null;
-  var uid = 0;
+  var uid2 = 0;
   var ease = (t) => 1 - (1 - t) ** 4;
   function filter() {
     if (!defs) {
@@ -2103,7 +2107,7 @@ gl_FragColor=vec4(mix(c,u,m),1.);}`;
       document.body.prepend(defs);
     }
     const f = document.createElementNS(NS, "filter");
-    f.id = `xz-goo-${++uid}`;
+    f.id = `xz-goo-${++uid2}`;
     for (const [k, v] of [["x", "-50%"], ["y", "-50%"], ["width", "200%"], ["height", "200%"], ["color-interpolation-filters", "sRGB"]]) f.setAttribute(k, v);
     const blur2 = document.createElementNS(NS, "feGaussianBlur");
     blur2.setAttribute("in", "SourceGraphic");
@@ -2211,7 +2215,7 @@ o=vec4(r.r,g.g,k.b,max(max(r.a,g.a),k.a));}`;
     return t * t * (3 - 2 * t);
   };
   var mod = (n, m) => (n % m + m) % m;
-  var clamp = (v, a, b) => Math.min(Math.max(v, a), b);
+  var clamp2 = (v, a, b) => Math.min(Math.max(v, a), b);
   function initStrips(root, H) {
     for (const box of $$("[data-xz-strip]", root)) {
       let stepStrip = function(dt, still) {
@@ -2281,7 +2285,7 @@ o=vec4(r.r,g.g,k.b,max(max(r.a,g.a),k.a));}`;
             const depth = depthOf(x, y, z);
             const tex = texFor(w);
             if (depth <= 5e-3 || !tex) continue;
-            const o = { alpha: smooth3(0.06, 0.55, depth) * k * fade2, bias: clamp(Math.abs(depth - 1), 0, 1) * 6 + (1 - k) * 5 };
+            const o = { alpha: smooth3(0.06, 0.55, depth) * k * fade2, bias: clamp2(Math.abs(depth - 1), 0, 1) * 6 + (1 - k) * 5 };
             drawCard(tex, [x, y, s.cardW * rem, s.cardH * rem], z, { ...o, crop: cropFor(w, ASPECT), dim: 0.34 * w.show });
             if (Math.abs(rel) < 0.5) drawPeek(w, x, y, s.cardW * rem, s.cardH * rem, z, o);
           }
@@ -2292,18 +2296,18 @@ o=vec4(r.r,g.g,k.b,max(max(r.a,g.a),k.a));}`;
           const fy = s.centerY * rem;
           const px = 1 / dpr;
           const a = smooth3(0.06, 0.55, depthOf(0, fy, fz)) * k * fade2;
-          const line = (x, y, w, h, al) => drawCard(null, [x, y, w, h], fz, { alpha: al });
-          line(0, fy + fh / 2, fw, px, 0.2 * a);
-          line(0, fy - fh / 2, fw, px, 0.2 * a);
-          line(-fw / 2, fy, px, fh, 0.2 * a);
-          line(fw / 2, fy, px, fh, 0.2 * a);
+          const line2 = (x, y, w, h, al) => drawCard(null, [x, y, w, h], fz, { alpha: al });
+          line2(0, fy + fh / 2, fw, px, 0.2 * a);
+          line2(0, fy - fh / 2, fw, px, 0.2 * a);
+          line2(-fw / 2, fy, px, fh, 0.2 * a);
+          line2(fw / 2, fy, px, fh, 0.2 * a);
           const T2 = Math.min(Math.abs(velocity) * 0.6, 1);
           const ex = fw / 2 + T2 * 3 * rem * sc;
           const ey = fh / 2 + T2 * 3 * rem * sc;
           const cs = s.cross * rem * sc;
           for (const [sx, sy] of [[-1, 1], [1, 1], [-1, -1], [1, -1]]) {
-            line(sx * ex, fy + sy * ey, cs, px * 1.5, a);
-            line(sx * ex, fy + sy * ey, px * 1.5, cs, a);
+            line2(sx * ex, fy + sy * ey, cs, px * 1.5, a);
+            line2(sx * ex, fy + sy * ey, px * 1.5, cs, a);
           }
         }
         let motion = 0;
@@ -2324,7 +2328,7 @@ o=vec4(r.r,g.g,k.b,max(max(r.a,g.a),k.a));}`;
             if (top - G.ch - G.capH < -Hh / 2 - G.pitch || top > fold + 1.5 * Math.PI * G.g.radius * rem + G.pitch) return;
             const tex = texFor(w);
             if (!tex) return;
-            drawCard(tex, [x, cy, G.cw, G.ch], z, { alpha, radius: G.g.radius * rem, fold, crop: cropFor(w, ASPECT), zoom: 1.12, shift: clamp(cy / Hh, -1, 1) * 0.07 * 0.5, dim: 0.34 * w.show });
+            drawCard(tex, [x, cy, G.cw, G.ch], z, { alpha, radius: G.g.radius * rem, fold, crop: cropFor(w, ASPECT), zoom: 1.12, shift: clamp2(cy / Hh, -1, 1) * 0.07 * 0.5, dim: 0.34 * w.show });
             drawPeek(w, x, cy, G.cw, G.ch, z, { alpha, radius: G.g.radius * rem, fold });
             if (w.show > 0.01) {
               const px = 1 / dpr;
@@ -2372,21 +2376,21 @@ o=vec4(r.r,g.g,k.b,max(max(r.a,g.a),k.a));}`;
         caption.style.opacity = String(k * fade2 * (Math.abs(velocity) < 0.2 && Math.abs(offset - Math.round(offset)) < 0.04 ? 1 : 0.35));
         caption.style.top = `${Hh / 2 + s.cardH * rem / 2 * 1.06 - s.centerY * rem + 1.6 * rem}px`;
       }, step = function(now) {
-        frame = 0;
+        frame2 = 0;
         if (!W) return;
         const dt = Math.min(0.1, last ? (now - last) / 1e3 : 1 / 60);
         last = now;
         const motionOn2 = H.motionOn();
         stepStrip(dt, !motionOn2);
         const G = gridLayout();
-        scrollGoal = clamp(scrollGoal, 0, G.max);
+        scrollGoal = clamp2(scrollGoal, 0, G.max);
         const before = scroll;
         scroll = motionOn2 ? scroll + (scrollGoal - scroll) * (1 - Math.exp(-7 * dt)) : scrollGoal;
         if (Math.abs(scrollGoal - scroll) < 0.1) scroll = scrollGoal;
         scrollVel = dt ? (scroll - before) / dt : 0;
         const target = view === "strip" ? 1 : 0;
-        shown = motionOn2 ? shown + clamp(target - shown, -dt / 0.6, dt / 0.6) : target;
-        fade2 = motionOn2 ? fade2 + clamp(fadeTo - fade2, -dt / 0.2, dt / 0.2) : fadeTo;
+        shown = motionOn2 ? shown + clamp2(target - shown, -dt / 0.6, dt / 0.6) : target;
+        fade2 = motionOn2 ? fade2 + clamp2(fadeTo - fade2, -dt / 0.2, dt / 0.2) : fadeTo;
         if (fade2 === 0 && pending) {
           pending();
           pending = null;
@@ -2523,7 +2527,7 @@ o=vec4(r.r,g.g,k.b,max(max(r.a,g.a),k.a));}`;
       let orbitY = 0;
       let aimX = 0;
       let aimY = 0;
-      let frame = 0;
+      let frame2 = 0;
       let last = 0;
       let seen = true;
       let active = -1;
@@ -2545,8 +2549,8 @@ o=vec4(r.r,g.g,k.b,max(max(r.a,g.a),k.a));}`;
         const key = `${cw}x${rem}`;
         if (w.capKey === key) return w.cap;
         const size2 = Math.max(g.text * rem, 13);
-        const line = Math.max(g.line * rem, size2 * 1.25);
-        const h = Math.ceil(g.captionTop * rem + line * 2 + g.rule * rem);
+        const line2 = Math.max(g.line * rem, size2 * 1.25);
+        const h = Math.ceil(g.captionTop * rem + line2 * 2 + g.rule * rem);
         const c = document.createElement("canvas");
         c.width = Math.max(1, Math.round(cw * dpr));
         c.height = Math.max(1, Math.round(h * dpr));
@@ -2556,16 +2560,16 @@ o=vec4(r.r,g.g,k.b,max(max(r.a,g.a),k.a));}`;
         const font = getComputedStyle(box).fontFamily;
         const rgb2 = `rgb(${ink.map((v) => Math.round(v * 255)).join(",")})`;
         const soft = `rgba(${ink.map((v) => Math.round(v * 255)).join(",")},0.6)`;
-        const y = g.captionTop * rem + line / 2;
+        const y = g.captionTop * rem + line2 / 2;
         x.font = `500 ${size2}px ${font}`;
         x.fillStyle = rgb2;
         x.fillText(w.title, 0, y);
         x.font = `400 ${size2}px ${font}`;
         x.fillStyle = soft;
-        x.fillText(w.sub, 0, y + line);
+        x.fillText(w.sub, 0, y + line2);
         const e = size2 * 0.42;
         const ax = cw - e - 1;
-        const ay = y + line - e / 2;
+        const ay = y + line2 - e / 2;
         x.strokeStyle = soft;
         x.lineWidth = Math.max(1, size2 / 16);
         x.beginPath();
@@ -2728,7 +2732,7 @@ o=vec4(r.r,g.g,k.b,max(max(r.a,g.a),k.a));}`;
         return { g, cols, cw, ch, total, capH, pitch, max };
       };
       const request = () => {
-        if (!frame) frame = requestAnimationFrame(step);
+        if (!frame2) frame2 = requestAnimationFrame(step);
       };
       live = {
         view: () => request(),
@@ -2821,7 +2825,7 @@ o=vec4(r.r,g.g,k.b,max(max(r.a,g.a),k.a));}`;
         if (!d) return;
         if (d.moved) {
           if (view === "strip") {
-            goal -= clamp(d.v / (STRIP[narrow ? "narrow" : "wide"].pitch * rem) * 0.2, -1, 1);
+            goal -= clamp2(d.v / (STRIP[narrow ? "narrow" : "wide"].pitch * rem) * 0.2, -1, 1);
             anchor = d.offset;
             settle();
           } else scrollGoal -= d.v * 0.3;
@@ -2860,7 +2864,7 @@ o=vec4(r.r,g.g,k.b,max(max(r.a,g.a),k.a));}`;
             const max = gridLayout().max;
             if (t < 0 && scrollGoal <= 0 || t > 0 && scrollGoal >= max) return;
             e.preventDefault();
-            scrollGoal = clamp(scrollGoal + t, 0, max);
+            scrollGoal = clamp2(scrollGoal + t, 0, max);
           }
           request();
         },
@@ -2880,7 +2884,7 @@ o=vec4(r.r,g.g,k.b,max(max(r.a,g.a),k.a));}`;
         if (view === "strip") goTo(i);
         else {
           const G = gridLayout();
-          scrollGoal = clamp(Math.floor(i / G.cols) * G.pitch, 0, G.max);
+          scrollGoal = clamp2(Math.floor(i / G.cols) * G.pitch, 0, G.max);
           request();
         }
       });
@@ -2977,7 +2981,7 @@ gl_FragColor=vec4(mix(c,mix(uPaper,uInk,on*d*.72),m),1.);}`;
       let dpr = 1;
       let sweep = H.motionOn() ? -1 : 1;
       let seen = false;
-      let frame = 0;
+      let frame2 = 0;
       let start = 0;
       let loaded = false;
       let mx = 0;
@@ -3026,7 +3030,7 @@ gl_FragColor=vec4(mix(c,mix(uPaper,uInk,on*d*.72),m),1.);}`;
       };
       let lastTick = -1;
       const step = (now) => {
-        frame = 0;
+        frame2 = 0;
         if (!loaded) return;
         if (sweep >= 0 && sweep < 1) {
           if (!start) start = now;
@@ -3044,9 +3048,9 @@ gl_FragColor=vec4(mix(c,mix(uPaper,uInk,on*d*.72),m),1.);}`;
           lastTick = tick;
           draw(now);
         }
-        if (H.motionOn() && seen) frame = requestAnimationFrame(step);
+        if (H.motionOn() && seen) frame2 = requestAnimationFrame(step);
       };
-      const request = () => frame || (frame = requestAnimationFrame(step));
+      const request = () => frame2 || (frame2 = requestAnimationFrame(step));
       const size = () => {
         W = box.clientWidth;
         Hh = box.clientHeight;
@@ -3166,7 +3170,7 @@ gl_FragColor=vec4(mix(c,mix(uPaper,uInk,on*d*.72),m),1.);}`;
         const v = parseFloat(box.getAttribute(name));
         return Number.isFinite(v) ? v : fallback;
       };
-      let frame = 0;
+      let frame2 = 0;
       const off = (it) => {
         if (!it.on) return;
         it.on = false;
@@ -3174,7 +3178,7 @@ gl_FragColor=vec4(mix(c,mix(uPaper,uInk,on*d*.72),m),1.);}`;
         it.canvas.style.display = "";
       };
       const draw = () => {
-        frame = 0;
+        frame2 = 0;
         const F = num("data-xz-fold", 64);
         const R = num("data-xz-radius", Math.min(110, Math.max(40, 9 * innerWidth / 192)));
         const dpr = Math.min(2, devicePixelRatio || 1);
@@ -3229,7 +3233,7 @@ gl_FragColor=vec4(mix(c,mix(uPaper,uInk,on*d*.72),m),1.);}`;
           }
         }
       };
-      const request = () => frame || (frame = requestAnimationFrame(draw));
+      const request = () => frame2 || (frame2 = requestAnimationFrame(draw));
       addEventListener("scroll", request, { passive: true, capture: true });
       addEventListener("resize", request, { passive: true });
       for (const it of items) if (!it.img.complete) it.img.addEventListener("load", request, { once: true });
@@ -3249,15 +3253,15 @@ gl_FragColor=vec4(mix(c,mix(uPaper,uInk,on*d*.72),m),1.);}`;
       let ty = 0;
       let x = 0;
       let y = 0;
-      let frame = 0;
+      let frame2 = 0;
       const tick = () => {
-        frame = 0;
+        frame2 = 0;
         x += (tx - x) * 0.08;
         y += (ty - y) * 0.08;
         media.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) scale(1.06)`;
-        if (Math.abs(tx - x) > 0.05 || Math.abs(ty - y) > 0.05) frame = requestAnimationFrame(tick);
+        if (Math.abs(tx - x) > 0.05 || Math.abs(ty - y) > 0.05) frame2 = requestAnimationFrame(tick);
       };
-      const go = () => frame || (frame = requestAnimationFrame(tick));
+      const go = () => frame2 || (frame2 = requestAnimationFrame(tick));
       box.addEventListener("pointermove", (e) => {
         if (e.pointerType === "touch" || !finePointer() || !H.motionOn()) return;
         const r = box.getBoundingClientRect();
@@ -3303,6 +3307,698 @@ gl_FragColor=vec4(mix(c,mix(uPaper,uInk,on*d*.72),m),1.);}`;
     }
   }
 
+  // src/js/fx/lanyard.js
+  function initLanyards(root, H) {
+    for (const box of $$("[data-xz-lanyard]", root)) {
+      if (ready(box, "Lanyard")) continue;
+      const rig = box.querySelector(".xz-lanyard__rig");
+      const card = box.querySelector(".xz-lanyard__card");
+      if (!rig || !card) continue;
+      box.classList.add("xz-lanyard");
+      const front = card.querySelector(".xz-lanyard__face--front");
+      const back = card.querySelector(".xz-lanyard__face--back");
+      if (!box.hasAttribute("tabindex")) box.tabIndex = 0;
+      if (!box.getAttribute("role")) box.setAttribute("role", "group");
+      const hint = Object.assign(document.createElement("span"), { className: "xz-sr-only", id: nextId("lanyard") });
+      hint.textContent = `Drag it or use the arrow keys to swing it.${back ? " Enter turns it over." : ""}`;
+      box.append(hint);
+      box.setAttribute("aria-describedby", [box.getAttribute("aria-describedby"), hint.id].filter(Boolean).join(" "));
+      back == null ? void 0 : back.setAttribute("aria-hidden", "true");
+      let t = 0, w = 0, r = 0, rv = 0, s = 0, sv = 0, f = 0, fv = 0;
+      let turned = false, drag = null, frame2 = 0, last = 0;
+      const show = () => {
+        rig.style.setProperty("--_t", `${t.toFixed(4)}rad`);
+        rig.style.setProperty("--_s", `${s.toFixed(1)}px`);
+        card.style.setProperty("--_r", `${r.toFixed(4)}rad`);
+        card.style.setProperty("--_f", `${f.toFixed(2)}deg`);
+        card.style.setProperty("--_y", `${clamp(w * 6, -18, 18).toFixed(2)}deg`);
+        card.style.setProperty("--_g", clamp(t * 1.4 + r + w * 0.12, -1.5, 1.5).toFixed(3));
+      };
+      const step = (now) => {
+        frame2 = 0;
+        const dt = Math.min(0.033, (now - last) / 1e3 || 0.016);
+        last = now;
+        const before = w;
+        if (drag) {
+          const next = t + (drag.t - t) * 0.35;
+          w = (next - t) / dt;
+          t = next;
+          s += (drag.s - s) * 0.35;
+          sv = 0;
+        } else {
+          w += (-16 * Math.sin(t) - 1.1 * w) * dt;
+          t += w * dt;
+          sv += (-120 * s - 8 * sv) * dt;
+          s += sv * dt;
+        }
+        const push = clamp((w - before) / dt, -60, 60);
+        rv += (-70 * r - 7 * rv - 0.45 * push) * dt;
+        r += rv * dt;
+        const goal = turned ? 180 : 0;
+        fv += (90 * (goal - f) - 13 * fv) * dt;
+        f += fv * dt;
+        show();
+        if (drag || Math.abs(t) + Math.abs(w) + Math.abs(r) + Math.abs(rv) > 2e-3 || Math.abs(s) + Math.abs(sv) > 0.05 || Math.abs(goal - f) + Math.abs(fv) > 0.05) go();
+        else {
+          t = w = r = rv = s = sv = fv = 0;
+          f = goal;
+          show();
+        }
+      };
+      const go = () => {
+        if (frame2) return;
+        if (!last || performance.now() - last > 100) last = performance.now();
+        frame2 = requestAnimationFrame(step);
+      };
+      const settle = () => {
+        cancelAnimationFrame(frame2);
+        frame2 = 0;
+        t = w = r = rv = s = sv = fv = 0;
+        f = turned ? 180 : 0;
+        show();
+      };
+      const turn = (to = !turned) => {
+        if (!back || to === turned) return;
+        turned = to;
+        box.classList.toggle("is-turned", turned);
+        front == null ? void 0 : front.setAttribute("aria-hidden", String(turned));
+        back.setAttribute("aria-hidden", String(!turned));
+        H.motionOn() ? go() : settle();
+        H.fire(box, "xz:turn", { turned });
+      };
+      const anchor = () => {
+        const b = box.getBoundingClientRect();
+        return { x: b.left + rig.offsetLeft + rig.offsetWidth / 2, y: b.top + rig.offsetTop };
+      };
+      card.addEventListener("pointerdown", (e) => {
+        var _a;
+        if (e.button) return;
+        const a = anchor();
+        const dx = e.clientX - a.x;
+        const dy = e.clientY - a.y;
+        drag = { id: e.pointerId, a, g: Math.atan2(dx, dy), d: Math.hypot(dx, dy), t0: t, t, s, x: e.clientX, y: e.clientY, at: performance.now(), moved: false };
+        (_a = card.setPointerCapture) == null ? void 0 : _a.call(card, e.pointerId);
+        box.classList.add("is-dragging");
+      });
+      card.addEventListener("pointermove", (e) => {
+        if (!drag || e.pointerId !== drag.id) return;
+        if (Math.hypot(e.clientX - drag.x, e.clientY - drag.y) > 5) drag.moved = true;
+        if (!H.motionOn() || !drag.moved) return;
+        const dx = e.clientX - drag.a.x;
+        const dy = Math.max(8, e.clientY - drag.a.y);
+        drag.t = clamp(drag.t0 - (Math.atan2(dx, dy) - drag.g), -1.25, 1.25);
+        const pull = Math.hypot(dx, dy) - drag.d;
+        drag.s = pull > 0 ? 240 * (1 - Math.exp(-pull / 240)) : Math.max(-10, pull);
+        go();
+      });
+      const end = (e) => {
+        if (!drag || e.pointerId !== drag.id) return;
+        const far = drag.moved || Math.hypot(e.clientX - drag.x, e.clientY - drag.y) > 5;
+        const tap = e.type === "pointerup" && !far && performance.now() - drag.at < 450;
+        drag = null;
+        box.classList.remove("is-dragging");
+        if (tap) turn();
+        else if (H.motionOn()) go();
+      };
+      card.addEventListener("pointerup", end);
+      card.addEventListener("pointercancel", end);
+      box.addEventListener("keydown", (e) => {
+        if (e.target !== box) return;
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          turn();
+        } else if ((e.key === "ArrowLeft" || e.key === "ArrowRight") && H.motionOn()) {
+          e.preventDefault();
+          w += e.key === "ArrowLeft" ? 2.2 : -2.2;
+          go();
+        }
+      });
+      let swung = false;
+      const io = H.watch(box, (seen) => {
+        if (!seen || swung) return;
+        swung = true;
+        setTimeout(() => io == null ? void 0 : io.disconnect());
+        if (H.motionOn()) {
+          w = 1.3;
+          go();
+        }
+      });
+      document.addEventListener("xz:burst", (e) => {
+        if (!H.motionOn() || drag || card.contains(e.target)) return;
+        const c = card.getBoundingClientRect();
+        const dx = c.left + c.width / 2 - e.detail.x;
+        const far = Math.hypot(dx, c.top + c.height / 2 - e.detail.y);
+        if (far > 700) return;
+        w -= Math.sign(dx) * 2.4 * (1 - far / 700);
+        go();
+      });
+      H.onMotion((on) => on || settle());
+      box.xzLanyard = { turn, push: (v = 2) => H.motionOn() && (w += v, go()) };
+    }
+  }
+
+  // src/js/fx/dottrail.js
+  function initDotTrails(root, H) {
+    for (const box of $$("[data-xz-dottrail]", root)) {
+      if (ready(box, "Dottrail")) continue;
+      const whole = box === document.body;
+      box.classList.add("xz-dottrail");
+      const canvas = document.createElement("canvas");
+      canvas.className = "xz-dottrail__canvas" + (whole ? " xz-dottrail__canvas--fixed" : "");
+      canvas.setAttribute("aria-hidden", "true");
+      const ctx = canvas.getContext("2d");
+      if (!ctx) continue;
+      box.prepend(canvas);
+      const gap = parseFloat(box.getAttribute("data-xz-dottrail")) || 7;
+      const radius = parseFloat(box.getAttribute("data-xz-dottrail-size")) || 64;
+      const burstAttr = box.getAttribute("data-xz-dottrail-burst");
+      const reach = burstAttr === null || burstAttr === "" ? Infinity : parseFloat(burstAttr) || 0;
+      const bursts = [];
+      let cols = 0, rows = 0, w = 0, h = 0, dpr = 1, frame2 = 0, last = 0, colour = "", px = null, py = null;
+      let heat = new Float32Array(0), flash = new Float32Array(0), seed = new Float32Array(0);
+      const size = () => {
+        const r = whole ? { width: innerWidth, height: innerHeight } : box.getBoundingClientRect();
+        if (r.width === w && r.height === h) return;
+        w = r.width;
+        h = r.height;
+        dpr = Math.min(2, devicePixelRatio || 1);
+        canvas.width = Math.round(w * dpr);
+        canvas.height = Math.round(h * dpr);
+        cols = Math.ceil(w / gap) + 1;
+        rows = Math.ceil(h / gap) + 1;
+        heat = new Float32Array(cols * rows);
+        flash = new Float32Array(cols * rows);
+        seed = Float32Array.from({ length: cols * rows }, Math.random);
+      };
+      const stamp = (x, y, peak = radius * 0.7, width = radius * 0.42, amount = 0.3, into = heat) => {
+        const far = peak + width * 2.2;
+        const c0 = Math.max(0, Math.floor((x - far) / gap)), c1 = Math.min(cols - 1, Math.ceil((x + far) / gap));
+        const r0 = Math.max(0, Math.floor((y - far) / gap)), r1 = Math.min(rows - 1, Math.ceil((y + far) / gap));
+        for (let j = r0; j <= r1; j++) {
+          for (let i = c0; i <= c1; i++) {
+            const d = (Math.hypot(i * gap - x, j * gap - y) - peak) / width;
+            const n = j * cols + i;
+            into[n] = Math.min(1, into[n] + Math.exp(-d * d) * amount);
+          }
+        }
+      };
+      const draw = (now) => {
+        frame2 = 0;
+        const fade2 = Math.pow(0.93, Math.min(4, (now - last) / 16.7 || 1));
+        last = now;
+        if (bursts.length) flash.fill(0);
+        for (let b = bursts.length - 1; b >= 0; b--) {
+          const wave = bursts[b];
+          const age = (now - wave.at) / wave.life;
+          if (age >= 1) bursts.splice(b, 1);
+          else {
+            const peak = 16 + (wave.max - 16) * (1 - Math.pow(1 - age, 1.5));
+            stamp(wave.x, wave.y, peak, 24 + peak * 0.1, 1.3 * (1 - Math.pow(age, 4)) * (1 - 0.25 * age), flash);
+          }
+        }
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, w, h);
+        ctx.fillStyle = colour;
+        ctx.beginPath();
+        let warm = false;
+        const dot = gap * 0.3;
+        for (let n = 0; n < heat.length; n++) {
+          const hot = heat[n];
+          const v = hot + flash[n];
+          if (v < 0.01) continue;
+          if (hot >= 0.01) {
+            warm = true;
+            heat[n] = hot * fade2;
+          }
+          if (v < seed[n] * 0.85) continue;
+          const x = n % cols * gap;
+          const y = Math.floor(n / cols) * gap;
+          const s = dot * Math.min(1, 0.45 + v);
+          ctx.moveTo(x + s, y);
+          ctx.arc(x, y, s, 0, Math.PI * 2);
+        }
+        ctx.fill();
+        if (warm || bursts.length) frame2 = requestAnimationFrame(draw);
+        else flash.fill(0);
+      };
+      const go = () => {
+        if (frame2) return;
+        last = performance.now();
+        frame2 = requestAnimationFrame(draw);
+      };
+      const prep = () => {
+        if (frame2) return;
+        size();
+        px = py = null;
+        colour = getComputedStyle(box).getPropertyValue("--xz-dottrail-color").trim() || getComputedStyle(box).color;
+      };
+      const target = whole ? window : box;
+      target.addEventListener("pointerdown", (e) => {
+        if (!reach || !H.motionOn()) return;
+        prep();
+        const r = whole ? { left: 0, top: 0 } : box.getBoundingClientRect();
+        const x = e.clientX - r.left;
+        const y = e.clientY - r.top;
+        const max = Math.min(reach, Math.max(Math.hypot(x, y), Math.hypot(w - x, y), Math.hypot(x, h - y), Math.hypot(w - x, h - y)) + 80);
+        bursts.push({ x, y, max, life: Math.max(450, max / 1.2), at: performance.now() });
+        H.fire(box, "xz:burst", { x: e.clientX, y: e.clientY });
+        go();
+      });
+      target.addEventListener("pointermove", (e) => {
+        if (e.pointerType === "touch" || !finePointer() || !H.motionOn()) return;
+        prep();
+        const r = whole ? { left: 0, top: 0 } : box.getBoundingClientRect();
+        const x = e.clientX - r.left;
+        const y = e.clientY - r.top;
+        const steps = px === null ? 1 : Math.min(12, Math.ceil(Math.hypot(x - px, y - py) / (gap * 3)));
+        for (let k = 1; k <= steps; k++) stamp(px === null ? x : px + (x - px) * k / steps, py === null ? y : py + (y - py) * k / steps);
+        px = x;
+        py = y;
+        go();
+      });
+      (whole ? document.documentElement : box).addEventListener("pointerleave", () => px = py = null);
+      H.onMotion((on) => {
+        if (on) return;
+        bursts.length = 0;
+        heat.fill(0);
+        flash.fill(0);
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+      });
+    }
+  }
+
+  // src/js/fx/pagecover.js
+  var KEY = "xz-pagecover";
+  var session = {
+    get: () => {
+      try {
+        return sessionStorage.getItem(KEY);
+      } catch {
+        return null;
+      }
+    },
+    set: (v) => {
+      try {
+        sessionStorage.setItem(KEY, v);
+      } catch {
+      }
+    }
+  };
+  var cover = null;
+  var line = null;
+  var count = null;
+  var build = () => {
+    if (cover) return;
+    cover = Object.assign(document.createElement("div"), { className: "xz-pagecover" });
+    count = Object.assign(document.createElement("span"), { className: "xz-pagecover__count" });
+    line = Object.assign(document.createElement("div"), { className: "xz-pagecover__line" });
+    cover.append(count);
+    for (const el of [cover, line]) {
+      el.setAttribute("aria-hidden", "true");
+      document.body.append(el);
+    }
+  };
+  var wait = (ms) => new Promise((done) => setTimeout(done, ms));
+  var frame = () => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+  var state = (name) => {
+    cover.classList.remove("is-in", "is-shut", "is-out");
+    if (name) cover.classList.add(name);
+  };
+  async function shut() {
+    build();
+    count.textContent = "";
+    line.className = "xz-pagecover__line";
+    state("");
+    await frame();
+    line.classList.add("is-running");
+    state("is-in");
+    await wait(560);
+  }
+  async function lift() {
+    build();
+    state("is-shut");
+    document.documentElement.classList.remove("xz-pagecover-in");
+    await frame();
+    line.className = "xz-pagecover__line is-done";
+    state("is-out");
+    await wait(620);
+    state("");
+    count.textContent = "";
+  }
+  async function countUp() {
+    build();
+    state("is-shut");
+    document.documentElement.classList.remove("xz-pagecover-in");
+    const loaded = document.readyState === "complete" ? Promise.resolve() : new Promise((done2) => addEventListener("load", done2, { once: true }));
+    let done = false;
+    loaded.then(() => done = true);
+    const start = performance.now();
+    let n = 0;
+    while (n < 100) {
+      await new Promise((go) => requestAnimationFrame(go));
+      const time = (performance.now() - start) / 1400;
+      const clock2 = 100 * (1 - Math.pow(1 - Math.min(1, time), 3));
+      const goal = time > 2.8 ? 100 : done ? clock2 : Math.min(90, clock2);
+      n = Math.min(100, Math.max(n, Math.round(n + (goal - n) * 0.18 + (goal > n ? 0.5 : 0))));
+      count.textContent = String(n).padStart(3, "0");
+    }
+    await wait(180);
+    await lift();
+  }
+  function initPageCovers(root, H) {
+    var _a;
+    const scopes = [...((_a = root.matches) == null ? void 0 : _a.call(root, "[data-xz-pagecover]")) ? [root] : [], ...$$("[data-xz-pagecover]", root)].filter((el) => el.tagName !== "A" && el.getAttribute("data-xz-pagecover") !== "off");
+    const plays = $$("[data-xz-pagecover-play]", root);
+    if (!scopes.length && !plays.length) return;
+    if (!ready(document.documentElement, "Pagecover")) {
+      const arrived = session.get();
+      const counted = scopes.some((el) => el.getAttribute("data-xz-pagecover") === "count");
+      if (!H.motionOn()) document.documentElement.classList.remove("xz-pagecover-in");
+      else if (arrived === "go") lift();
+      else if (counted && arrived !== "seen") countUp();
+      if (scopes.length || arrived === "go") session.set("seen");
+      addEventListener("pageshow", (e) => {
+        if (!e.persisted || !cover) return;
+        state("");
+        line.className = "xz-pagecover__line";
+      });
+    }
+    for (const scope of scopes) {
+      if (ready(scope, "Pagecover")) continue;
+      scope.addEventListener("click", (e) => {
+        var _a2, _b;
+        const a = (_b = (_a2 = e.target).closest) == null ? void 0 : _b.call(_a2, "a[href]");
+        if (!a || !scope.contains(a) || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        if (a.target && a.target !== "_self" || a.hasAttribute("download") || a.closest('[data-xz-pagecover="off"]') || !H.motionOn()) return;
+        const to = new URL(a.href, location.href);
+        if (to.origin !== location.origin || !/^https?:$/.test(to.protocol)) return;
+        if (to.pathname === location.pathname && to.search === location.search && to.hash) return;
+        e.preventDefault();
+        session.set("go");
+        shut().then(() => {
+          location.href = to.href;
+          setTimeout(() => {
+            if (document.visibilityState === "visible") {
+              session.set("seen");
+              lift();
+            }
+          }, 4e3);
+        });
+      });
+    }
+    for (const btn of plays) {
+      if (ready(btn, "Pagecover")) continue;
+      btn.addEventListener("click", async () => {
+        if (!H.motionOn() || btn.getAttribute("aria-busy") === "true") return;
+        btn.setAttribute("aria-busy", "true");
+        if (btn.getAttribute("data-xz-pagecover-play") === "count") await countUp();
+        else {
+          await shut();
+          await wait(250);
+          await lift();
+        }
+        btn.removeAttribute("aria-busy");
+      });
+    }
+  }
+
+  // src/js/fx/hud.js
+  function initHuds(root, H) {
+    for (const strip of $$("[data-xz-hud]", root)) {
+      if (ready(strip, "Hud")) continue;
+      strip.classList.add("xz-hud");
+      if (strip.hasAttribute("aria-label") && !strip.getAttribute("role")) strip.setAttribute("role", "group");
+      const values = {};
+      for (const el of $$("[data-xz-hud-value]", strip)) values[el.getAttribute("data-xz-hud-value")] = el;
+      const clock2 = values.clock;
+      if (clock2) {
+        const zone = clock2.getAttribute("data-zone") || void 0;
+        let fmt;
+        try {
+          fmt = new Intl.DateTimeFormat(void 0, { hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZone: zone, timeZoneName: "short" });
+        } catch {
+          fmt = new Intl.DateTimeFormat(void 0, { hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZoneName: "short" });
+        }
+        const tick = () => {
+          var _a, _b;
+          const now = /* @__PURE__ */ new Date();
+          const p = Object.fromEntries(fmt.formatToParts(now).map((x) => [x.type, x.value]));
+          clock2.textContent = `${p.hour}:${p.minute} ${(_b = (_a = clock2.getAttribute("data-zone-name")) != null ? _a : p.timeZoneName) != null ? _b : ""}`.trim();
+          if (clock2.tagName === "TIME") clock2.dateTime = now.toISOString();
+          setTimeout(tick, 6e4 - (now.getSeconds() * 1e3 + now.getMilliseconds()) + 50);
+        };
+        tick();
+      }
+      const fps = values.fps;
+      if (fps) {
+        let on = false, frames = 0, from = 0, loop = 0;
+        const count2 = (now) => {
+          frames++;
+          if (now - from >= 500) {
+            fps.textContent = String(Math.round(frames * 1e3 / (now - from)));
+            frames = 0;
+            from = now;
+          }
+          loop = on && document.visibilityState === "visible" ? requestAnimationFrame(count2) : 0;
+        };
+        const run = () => {
+          if (on && !loop && document.visibilityState === "visible") {
+            frames = 0;
+            from = performance.now();
+            loop = requestAnimationFrame(count2);
+          }
+        };
+        H.watch(strip, (seen) => (on = seen, run()));
+        document.addEventListener("visibilitychange", run);
+      }
+      const set = (name, value) => {
+        const el = values[name];
+        if (!el) return;
+        const to = Number(value);
+        const from = Number(el.textContent.replace(/[^\d.-]/g, ""));
+        if (!Number.isFinite(to) || !Number.isFinite(from) || !H.motionOn() || String(value).trim() === "" || from === to) {
+          el.textContent = value;
+          return;
+        }
+        const start = performance.now();
+        const run = (now) => {
+          const k = Math.min(1, (now - start) / 400);
+          el.textContent = String(Math.round(from + (to - from) * (1 - Math.pow(1 - k, 3))));
+          if (k < 1) requestAnimationFrame(run);
+        };
+        requestAnimationFrame(run);
+      };
+      for (const btn of $$("button[aria-pressed]", strip)) {
+        btn.addEventListener("click", () => {
+          const on = btn.getAttribute("aria-pressed") !== "true";
+          btn.setAttribute("aria-pressed", String(on));
+          const v = btn.querySelector(".xz-hud__value");
+          if (v) v.textContent = on ? btn.getAttribute("data-on") || "On" : btn.getAttribute("data-off") || "Off";
+          H.fire(btn, "xz:change", { name: btn.getAttribute("data-name") || "", on });
+        });
+      }
+      strip.xzHud = { set };
+    }
+  }
+
+  // src/js/fx/paycard.js
+  var layout = (d) => /^3[47]/.test(d) ? [4, 6, 5] : d.length > 16 ? [4, 4, 4, 4, 3] : [4, 4, 4, 4];
+  var split = (d, sizes) => sizes.map((s, g) => d.slice(sizes.slice(0, g).reduce((a, b) => a + b, 0)).slice(0, s)).filter(Boolean);
+  var refill = (el, text, before) => {
+    el.value = text;
+    let p = 0;
+    for (let n = 0; p < text.length && n < before; p++) if (/\d/.test(text[p])) n++;
+    if (document.activeElement === el) el.setSelectionRange(p, p);
+  };
+  function initPayCards(root, H) {
+    for (const box of $$("[data-xz-paycard]", root)) {
+      if (ready(box, "Paycard")) continue;
+      const card = box.querySelector(".xz-paycard__card");
+      if (!card) continue;
+      box.classList.add("xz-paycard");
+      const front = $(".xz-paycard__face--front", card);
+      const back = $(".xz-paycard__face--back", card);
+      const field = (k) => $(`[data-xz-paycard-field="${k}"]`, card);
+      const num = field("number");
+      const tilt = box.hasAttribute("data-xz-paycard-tilt") ? parseFloat(box.getAttribute("data-xz-paycard-tilt")) || 0 : 14;
+      const set = (k, v) => card.style.setProperty(k, v);
+      const say = Object.assign(document.createElement("span"), { className: "xz-sr-only" });
+      say.setAttribute("role", "status");
+      box.append(say);
+      const tell = (text) => {
+        say.textContent = "";
+        setTimeout(() => say.textContent = text, 50);
+      };
+      if (back) {
+        if (!card.hasAttribute("tabindex")) card.tabIndex = 0;
+        if (!card.getAttribute("role")) card.setAttribute("role", "group");
+        if (!card.hasAttribute("aria-label") && !card.hasAttribute("aria-labelledby")) card.setAttribute("aria-label", "Payment card");
+        const hint = Object.assign(document.createElement("span"), { className: "xz-sr-only", id: nextId("paycard"), textContent: "Enter turns it over." });
+        box.append(hint);
+        card.setAttribute("aria-describedby", [card.getAttribute("aria-describedby"), hint.id].filter(Boolean).join(" "));
+        back.setAttribute("aria-hidden", "true");
+      }
+      let digits = "";
+      let hidden = box.hasAttribute("data-xz-paycard-hidden");
+      let drawn = false;
+      const read = Object.assign(document.createElement("span"), { className: "xz-sr-only" });
+      const draw = () => {
+        if (!num) return;
+        const sizes = layout(digits);
+        const total = sizes.reduce((a, b) => a + b, 0);
+        digits = digits.slice(0, total);
+        if (num.dataset.layout !== sizes.join()) {
+          num.dataset.layout = sizes.join();
+          num.replaceChildren(read, ...sizes.map((s) => {
+            const g = Object.assign(document.createElement("span"), { className: "xz-paycard__group" });
+            g.setAttribute("aria-hidden", "true");
+            g.append(...Array.from({ length: s }, () => Object.assign(document.createElement("span"), { className: "xz-paycard__digit" })));
+            return g;
+          }));
+        }
+        let k = 0;
+        for (const [i, s] of $$(".xz-paycard__digit", num).entries()) {
+          const c = i < digits.length && !(hidden && i < digits.length - 4) ? digits[i] : "\u2022";
+          if (s.textContent === c) continue;
+          s.textContent = c;
+          if (!drawn || !H.motionOn()) continue;
+          s.classList.remove("is-new");
+          void s.offsetWidth;
+          s.style.setProperty("--i", k++);
+          s.classList.add("is-new");
+        }
+        drawn = true;
+        read.textContent = !digits ? "Card number" : hidden ? `Card number ending ${digits.slice(-4)}` : split(digits, sizes).join(" ");
+      };
+      digits = ((num == null ? void 0 : num.textContent) || "").replace(/\D/g, "");
+      draw();
+      let turned = false;
+      const turn = (to = !turned) => {
+        if (!back || to === turned) return;
+        turned = to;
+        box.classList.toggle("is-turned", turned);
+        set("--_f", turned ? "180deg" : "0deg");
+        front == null ? void 0 : front.setAttribute("aria-hidden", String(turned));
+        back.setAttribute("aria-hidden", String(!turned));
+        for (const b of $$('[data-xz-paycard-action="turn"]', box)) b.setAttribute("aria-pressed", String(turned));
+        H.fire(box, "xz:turn", { turned });
+      };
+      const hide = (to = !hidden) => {
+        hidden = to;
+        for (const b of $$('[data-xz-paycard-action="hide"]', box)) b.setAttribute("aria-pressed", String(hidden));
+        draw();
+      };
+      const rest = () => {
+        box.classList.remove("is-over");
+        set("--_x", "0deg");
+        set("--_y", "0deg");
+        set("--_z", "1");
+        set("--_l", "0");
+        set("--_px", "0px");
+        set("--_py", "0px");
+      };
+      card.addEventListener("pointermove", (e) => {
+        if (e.pointerType === "touch" || !finePointer() || !H.motionOn()) return;
+        const b = box.getBoundingClientRect();
+        const nx = clamp((e.clientX - b.left - card.offsetLeft) / card.offsetWidth * 2 - 1, -1, 1);
+        const ny = clamp((e.clientY - b.top - card.offsetTop) / card.offsetHeight * 2 - 1, -1, 1);
+        box.classList.add("is-over");
+        set("--_x", `${(-ny * tilt * 0.8).toFixed(2)}deg`);
+        set("--_y", `${(nx * tilt).toFixed(2)}deg`);
+        set("--_z", "1.04");
+        set("--_l", "1");
+        set("--_gx", `${((nx + 1) * 50).toFixed(1)}%`);
+        set("--_gy", `${((ny + 1) * 50).toFixed(1)}%`);
+        set("--_px", `${(-nx * 5).toFixed(1)}px`);
+        set("--_py", `${(-ny * 4).toFixed(1)}px`);
+      });
+      card.addEventListener("pointerleave", rest);
+      card.addEventListener("click", () => turn());
+      card.addEventListener("keydown", (e) => {
+        if (e.target !== card || e.key !== "Enter" && e.key !== " ") return;
+        e.preventDefault();
+        turn();
+      });
+      H.onMotion((on) => on || rest());
+      for (const btn of $$("[data-xz-paycard-action]", box)) {
+        const act = btn.getAttribute("data-xz-paycard-action");
+        if (act === "turn" && !back) btn.hidden = true;
+        if (act !== "copy") btn.setAttribute("aria-pressed", String(act === "hide" ? hidden : turned));
+        btn.addEventListener("click", async () => {
+          var _a, _b;
+          if (act === "turn") return turn();
+          if (act === "hide") return hide();
+          if (act !== "copy" || !digits) return;
+          const label = [...btn.children].find((c) => c.tagName === "SPAN");
+          try {
+            await navigator.clipboard.writeText(digits);
+            tell("Card number copied");
+            if (label) {
+              (_b = (_a = label.dataset).was) != null ? _b : _a.was = label.textContent;
+              label.textContent = btn.getAttribute("data-done") || "Copied";
+              clearTimeout(btn._t);
+              btn._t = setTimeout(() => label.textContent = label.dataset.was, 1600);
+            }
+          } catch {
+            tell("The number could not be copied");
+          }
+        });
+      }
+      const put = (k, v, empty) => {
+        const el = field(k);
+        if (el) el.textContent = v || el.getAttribute("data-empty") || empty;
+      };
+      const form = document.getElementById(box.getAttribute("data-xz-paycard-for") || "");
+      if (form) {
+        const input = (t) => $(`[autocomplete~="${t}"]`, form);
+        const inNum = input("cc-number"), inName = input("cc-name"), inExp = input("cc-exp"), inCvc = input("cc-csc");
+        const onNum = (e) => {
+          var _a;
+          const at = (_a = inNum.selectionStart) != null ? _a : inNum.value.length;
+          let before = inNum.value.slice(0, at).replace(/\D/g, "").length;
+          let d = inNum.value.replace(/\D/g, "");
+          if ((e == null ? void 0 : e.inputType) === "deleteContentBackward" && d === digits && before > 0) {
+            d = d.slice(0, before - 1) + d.slice(before);
+            before--;
+          }
+          digits = d.slice(0, 19);
+          draw();
+          refill(inNum, split(digits, layout(digits)).join(" "), before);
+        };
+        const onExp = () => {
+          let d = inExp.value.replace(/\D/g, "").slice(0, 4);
+          if (/^[2-9]/.test(d)) d = "0" + d;
+          const text = d.length > 2 ? `${d.slice(0, 2)}/${d.slice(2)}` : d;
+          refill(inExp, text, 4);
+          put("expiry", text, "MM/YY");
+        };
+        const onName = () => put("name", inName.value.trim(), "Your name");
+        const onCvc = () => put("cvv", inCvc.value.replace(/\D/g, ""), "\u2022\u2022\u2022");
+        inNum == null ? void 0 : inNum.addEventListener("input", onNum);
+        inExp == null ? void 0 : inExp.addEventListener("input", onExp);
+        inName == null ? void 0 : inName.addEventListener("input", onName);
+        inCvc == null ? void 0 : inCvc.addEventListener("input", onCvc);
+        inCvc == null ? void 0 : inCvc.addEventListener("focus", () => turn(true));
+        inCvc == null ? void 0 : inCvc.addEventListener("blur", () => turn(false));
+        inNum && onNum();
+        inExp && onExp();
+        inName && onName();
+        inCvc && onCvc();
+      }
+      box.xzPayCard = {
+        turn,
+        hide,
+        set(o = {}) {
+          if (o.number != null) {
+            digits = String(o.number).replace(/\D/g, "");
+            draw();
+          }
+          for (const k of ["name", "expiry", "cvv"]) if (o[k] != null) put(k, String(o[k]), "");
+        }
+      };
+    }
+  }
+
   // src/js/fx/index.js
   var plugin = {
     name: "fx",
@@ -3326,6 +4022,11 @@ gl_FragColor=vec4(mix(c,mix(uPaper,uInk,on*d*.72),m),1.);}`;
       initRolls(root, helpers);
       initSways(root, helpers);
       initScrambles(root, helpers);
+      initLanyards(root, helpers);
+      initDotTrails(root, helpers);
+      initPageCovers(root, helpers);
+      initHuds(root, helpers);
+      initPayCards(root, helpers);
     }
   };
   var index_default = plugin;

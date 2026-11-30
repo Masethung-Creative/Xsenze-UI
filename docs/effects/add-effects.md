@@ -2,7 +2,7 @@
 
 Effects › Start here. Page with live previews: https://xsenze-ui.vercel.app/docs/effects/add-effects.html
 
-The pack is one stylesheet and one script. Load them after the kit's own files, on the pages that use them. The stylesheet alone covers the still parts: the old-TV screen, lists, links, the menu, notes, marks and small print. The dot-matrix picture, bead trail, voxel pictures, ink brush, film frame, tape, odometer, goo reveal, project strip, roll-away pictures, photo and dots, voice note, sway, text scramble, glitch band, water reflection, preloader, showcase and 2.5D scene also need the script.
+The pack is one stylesheet and one script. Load them after the kit's own files, on the pages that use them. The stylesheet alone covers the still parts: the old-TV screen, lists, links, the menu, notes, marks and small print. The dot-matrix picture, bead trail, voxel pictures, ink brush, film frame, tape, odometer, goo reveal, project strip, roll-away pictures, photo and dots, voice note, sway, text scramble, hanging pass, dot trail, page cover, status strip, glitch band, water reflection, preloader, showcase and 2.5D scene also need the script.
 
 ## From the CDN
 
@@ -34,7 +34,7 @@ Xsenze.use(fx);
 | File | Size, gzipped | Holds |
 | --- | --- | --- |
 | `xsenze-fx.min.css` | 4 KB | Every style on this page |
-| `xsenze-fx.min.js` | 7 KB | Dot-matrix picture, bead trail, voxel relief and portrait, ink brush, film and tape, sway, text scramble, odometer, goo reveal, project strip, roll-away pictures, photo and dots, voice note, glitch band, water reflection, pixel preloader, showcase and 2.5D scene |
+| `xsenze-fx.min.js` | 7 KB | Dot-matrix picture, bead trail, voxel relief and portrait, ink brush, film and tape, sway, text scramble, odometer, goo reveal, project strip, roll-away pictures, photo and dots, voice note, hanging pass, dot trail, page cover, status strip, glitch band, water reflection, pixel preloader, showcase and 2.5D scene |
 
 ## Design tokens
 

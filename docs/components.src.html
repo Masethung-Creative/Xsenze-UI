@@ -2236,6 +2236,15 @@
     <button class="xz-btn xz-btn--primary" type="button" id="ov-toast-undo">With an action</button>
   </div>
 
+  <h3 id="overlays--live-toast">Live toast</h3>
+  <p>For something happening right now, such as people joining a class or a live page: a blinking dot before the title and a short line in mono. It needs the <a class="xz-link" href="effects/add-effects.html">effects stylesheet</a>; without it, it is a plain toast. Use <code class="xz-code">variant: 'live'</code>, or <code class="xz-code">data-xz-toast-variant="live"</code> on a button. The dot stands still with less motion.</p>
+  <div class="doc-example">
+    <button class="xz-btn" type="button" data-xz-toast="101 online" data-xz-toast-title="5 people joined" data-xz-toast-variant="live">Live toast</button>
+  </div>
+  <textarea class="doc-snippet" hidden>
+    Xsenze.toast({ title: '5 people joined', message: '101 online', variant: 'live' });
+  </textarea>
+
   <pre class="doc-snippet" data-lang="text">
     // Shortest form
     Xsenze.toast('Changes saved');
@@ -2454,6 +2463,12 @@
       <tr><td><code>data-xz-tooltip-place="bottom"</code></td><td>Opens below. The default is above; it flips when there is no room.</td></tr>
     </tbody>
   </table></div>
+
+  <h3 id="tooltips--info-link">Info link</h3>
+  <p>A small round "i" under a picture or a hero that links somewhere, with a tooltip that says where. The link itself has the full name, so the tooltip only repeats it for people who point at it.</p>
+  <div class="doc-example">
+    <a class="xz-btn xz-btn--ghost xz-btn--icon xz-btn--sm" style="border-radius: 50%" href="getting-started.html" aria-label="Get started with Xsenze UI" data-xz-tooltip="Get started →"><i data-xz-icon="info" data-size="sm"></i></a>
+  </div>
 </section>
 
 <!-- ================= FAMILY: DATA ================= -->

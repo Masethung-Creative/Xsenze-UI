@@ -29,6 +29,14 @@ Every effect planned for this pack, and where each one is. **New** parts are on 
 | Ink brush | Pointer photo, ink variant: the photo wears away in a rough ink stroke that fades back | [`data-xz-ink`](https://xsenze-ui.vercel.app/docs/effects/ink.html) | New |
 | Sway | The photo drifts a little towards the pointer | [`data-xz-sway`](https://xsenze-ui.vercel.app/docs/effects/beads.html#beads--sway) | New |
 
+## Pointer and play
+
+| Part | What it does | In Xsenze | Status |
+| --- | --- | --- | --- |
+| Hanging pass | An ID card on a strap that you drag and swing; it settles on a spring and turns over | [`data-xz-lanyard`](https://xsenze-ui.vercel.app/docs/effects/lanyard.html) | New |
+| Dot trail | The pointer leaves a ring of halftone dots that thins out and fades | [`data-xz-dottrail`](https://xsenze-ui.vercel.app/docs/effects/dot-trail.html) | New |
+| Payment card | A bank card that leans towards the pointer, catches the light, turns over and fills in from a checkout form | [`data-xz-paycard`](https://xsenze-ui.vercel.app/docs/effects/payment-card.html) | New |
+
 ## Lists, links and menus
 
 | Part | What it does | In Xsenze | Status |
@@ -60,12 +68,16 @@ Every effect planned for this pack, and where each one is. **New** parts are on 
 | Voice note | A round photo that plays a short recording, with a ring that fills | [`data-xz-talk`](https://xsenze-ui.vercel.app/docs/components/voice-note.html) | New |
 | Corner marks | A thin "+" on each corner of a box | [`xz-corners`](https://xsenze-ui.vercel.app/docs/effects/corner-marks.html) | New |
 | Live dot | A small blinking light beside a word | [`xz-livedot`](https://xsenze-ui.vercel.app/docs/components/live-dot.html) | New |
+| Live toast | A toast with a blinking dot and a line in mono, for "5 people joined · 101 online" | [`variant: 'live'`](https://xsenze-ui.vercel.app/docs/components/overlays.html#overlays--live-toast) | New |
 
 ## Page parts
 
 | Part | What it does | In Xsenze | Status |
 | --- | --- | --- | --- |
 | Paper colours | Cream paper, dark brown ink and a terracotta accent for a page or a section | [`data-xz-palette="paper"`](https://xsenze-ui.vercel.app/docs/effects/paper.html) | New |
+| Paper texture | Grain, fold lines or fine halftone dots behind a box or the whole page, in both themes | [`xz-texture`](https://xsenze-ui.vercel.app/docs/effects/paper-texture.html) | New |
+| Page cover | A line runs along the bottom and a cover wipes over the page between pages; it can count to 100 on the first page | [`data-xz-pagecover`](https://xsenze-ui.vercel.app/docs/effects/page-cover.html) | New |
+| Status strip | Small KEY::value chips: the time somewhere, the frame rate, people online, a switch | [`data-xz-hud`](https://xsenze-ui.vercel.app/docs/effects/status-strip.html) | New |
 | Pixel preloader | A pixel picture on a grid, the word "Loading" and a thin bar | [`data-xz-preloader`](https://xsenze-ui.vercel.app/docs/components/preloader.html), in the [loaders family](https://xsenze-ui.vercel.app/docs/components/loading.html#loading--family) | New |
 | Small print | Three short lines along the bottom: start, centre, end | [`xz-fineprint`](https://xsenze-ui.vercel.app/docs/effects/small-print.html) | New |
 | Closing section | A full-height photo with a big title, links and small print | [`xz-closing`](https://xsenze-ui.vercel.app/docs/effects/closing.html) | New |

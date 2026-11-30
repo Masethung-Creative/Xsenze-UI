@@ -1,5 +1,5 @@
 // Optional effects: dot-matrix picture, glitch band, water reflection, pixel preloader, showcase, 2.5D scene,
-// bead trail, voxel pictures, ink brush, tape and film, sway, text scramble, odometer, goo reveal, project strip, photo and dots, roll-away pictures and voice note.
+// bead trail, voxel pictures, ink brush, tape and film, sway, text scramble, odometer, goo reveal, project strip, photo and dots, roll-away pictures, voice note, hanging pass, dot trail, page cover, status strip and payment card.
 // Browser: load dist/xsenze-fx.min.css after the kit's stylesheet and dist/xsenze-fx.min.js after its script.
 // Bundlers: import Xsenze from 'xsenze-ui'; import 'xsenze-ui/fx.css'; import fx from 'xsenze-ui/fx'; Xsenze.use(fx);
 import { initDotImages } from './dotimage.js';
@@ -21,6 +21,11 @@ import { initTalks } from './talk.js';
 import { initRolls } from './roll.js';
 import { initSways } from './sway.js';
 import { initScrambles } from './scramble.js';
+import { initLanyards } from './lanyard.js';
+import { initDotTrails } from './dottrail.js';
+import { initPageCovers } from './pagecover.js';
+import { initHuds } from './hud.js';
+import { initPayCards } from './paycard.js';
 
 const plugin = {
   name: 'fx',
@@ -45,6 +50,11 @@ const plugin = {
     initRolls(root, helpers);
     initSways(root, helpers);
     initScrambles(root, helpers);
+    initLanyards(root, helpers);
+    initDotTrails(root, helpers);
+    initPageCovers(root, helpers);
+    initHuds(root, helpers);
+    initPayCards(root, helpers);
   },
 };
 

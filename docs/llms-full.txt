@@ -3496,6 +3496,18 @@ Toasts appear at the bottom right and leave after 5 seconds. They pause while th
 <button class="xz-btn xz-btn--primary" type="button" id="ov-toast-undo">With an action</button>
 ```
 
+## Live toast
+
+For something happening right now, such as people joining a class or a live page: a blinking dot before the title and a short line in mono. It needs the [effects stylesheet](https://xsenze-ui.vercel.app/docs/effects/add-effects.html); without it, it is a plain toast. Use `variant: 'live'`, or `data-xz-toast-variant="live"` on a button. The dot stands still with less motion.
+
+```html
+<button class="xz-btn" type="button" data-xz-toast="101 online" data-xz-toast-title="5 people joined" data-xz-toast-variant="live">Live toast</button>
+```
+
+```html
+Xsenze.toast({ title: '5 people joined', message: '101 online', variant: 'live' });
+```
+
 ```text
 // Shortest form
 Xsenze.toast('Changes saved');
@@ -3706,6 +3718,14 @@ Use a tooltip to name an icon button or add a short hint. It shows on hover and 
 | --- | --- |
 | `data-xz-tooltip="Text"` | Tooltip text. Keep it under about eight words. |
 | `data-xz-tooltip-place="bottom"` | Opens below. The default is above; it flips when there is no room. |
+
+## Info link
+
+A small round "i" under a picture or a hero that links somewhere, with a tooltip that says where. The link itself has the full name, so the tooltip only repeats it for people who point at it.
+
+```html
+<a class="xz-btn xz-btn--ghost xz-btn--icon xz-btn--sm" style="border-radius: 50%" href="getting-started.html" aria-label="Get started with Xsenze UI" data-xz-tooltip="Get started →"><i data-xz-icon="info" data-size="sm"></i></a>
+```
 
 ---
 
@@ -6653,6 +6673,14 @@ Every effect planned for this pack, and where each one is. **New** parts are on 
 | Ink brush | Pointer photo, ink variant: the photo wears away in a rough ink stroke that fades back | [`data-xz-ink`](https://xsenze-ui.vercel.app/docs/effects/ink.html) | New |
 | Sway | The photo drifts a little towards the pointer | [`data-xz-sway`](https://xsenze-ui.vercel.app/docs/effects/beads.html#beads--sway) | New |
 
+## Pointer and play
+
+| Part | What it does | In Xsenze | Status |
+| --- | --- | --- | --- |
+| Hanging pass | An ID card on a strap that you drag and swing; it settles on a spring and turns over | [`data-xz-lanyard`](https://xsenze-ui.vercel.app/docs/effects/lanyard.html) | New |
+| Dot trail | The pointer leaves a ring of halftone dots that thins out and fades | [`data-xz-dottrail`](https://xsenze-ui.vercel.app/docs/effects/dot-trail.html) | New |
+| Payment card | A bank card that leans towards the pointer, catches the light, turns over and fills in from a checkout form | [`data-xz-paycard`](https://xsenze-ui.vercel.app/docs/effects/payment-card.html) | New |
+
 ## Lists, links and menus
 
 | Part | What it does | In Xsenze | Status |
@@ -6684,12 +6712,16 @@ Every effect planned for this pack, and where each one is. **New** parts are on 
 | Voice note | A round photo that plays a short recording, with a ring that fills | [`data-xz-talk`](https://xsenze-ui.vercel.app/docs/components/voice-note.html) | New |
 | Corner marks | A thin "+" on each corner of a box | [`xz-corners`](https://xsenze-ui.vercel.app/docs/effects/corner-marks.html) | New |
 | Live dot | A small blinking light beside a word | [`xz-livedot`](https://xsenze-ui.vercel.app/docs/components/live-dot.html) | New |
+| Live toast | A toast with a blinking dot and a line in mono, for "5 people joined · 101 online" | [`variant: 'live'`](https://xsenze-ui.vercel.app/docs/components/overlays.html#overlays--live-toast) | New |
 
 ## Page parts
 
 | Part | What it does | In Xsenze | Status |
 | --- | --- | --- | --- |
 | Paper colours | Cream paper, dark brown ink and a terracotta accent for a page or a section | [`data-xz-palette="paper"`](https://xsenze-ui.vercel.app/docs/effects/paper.html) | New |
+| Paper texture | Grain, fold lines or fine halftone dots behind a box or the whole page, in both themes | [`xz-texture`](https://xsenze-ui.vercel.app/docs/effects/paper-texture.html) | New |
+| Page cover | A line runs along the bottom and a cover wipes over the page between pages; it can count to 100 on the first page | [`data-xz-pagecover`](https://xsenze-ui.vercel.app/docs/effects/page-cover.html) | New |
+| Status strip | Small KEY::value chips: the time somewhere, the frame rate, people online, a switch | [`data-xz-hud`](https://xsenze-ui.vercel.app/docs/effects/status-strip.html) | New |
 | Pixel preloader | A pixel picture on a grid, the word "Loading" and a thin bar | [`data-xz-preloader`](https://xsenze-ui.vercel.app/docs/components/preloader.html), in the [loaders family](https://xsenze-ui.vercel.app/docs/components/loading.html#loading--family) | New |
 | Small print | Three short lines along the bottom: start, centre, end | [`xz-fineprint`](https://xsenze-ui.vercel.app/docs/effects/small-print.html) | New |
 | Closing section | A full-height photo with a big title, links and small print | [`xz-closing`](https://xsenze-ui.vercel.app/docs/effects/closing.html) | New |
@@ -6702,7 +6734,7 @@ Every effect planned for this pack, and where each one is. **New** parts are on 
 Effects › Start here. Page with live previews: https://xsenze-ui.vercel.app/docs/effects/add-effects.html
 
 
-The pack is one stylesheet and one script. Load them after the kit's own files, on the pages that use them. The stylesheet alone covers the still parts: the old-TV screen, lists, links, the menu, notes, marks and small print. The dot-matrix picture, bead trail, voxel pictures, ink brush, film frame, tape, odometer, goo reveal, project strip, roll-away pictures, photo and dots, voice note, sway, text scramble, glitch band, water reflection, preloader, showcase and 2.5D scene also need the script.
+The pack is one stylesheet and one script. Load them after the kit's own files, on the pages that use them. The stylesheet alone covers the still parts: the old-TV screen, lists, links, the menu, notes, marks and small print. The dot-matrix picture, bead trail, voxel pictures, ink brush, film frame, tape, odometer, goo reveal, project strip, roll-away pictures, photo and dots, voice note, sway, text scramble, hanging pass, dot trail, page cover, status strip, glitch band, water reflection, preloader, showcase and 2.5D scene also need the script.
 
 ## From the CDN
 
@@ -6734,7 +6766,7 @@ Xsenze.use(fx);
 | File | Size, gzipped | Holds |
 | --- | --- | --- |
 | `xsenze-fx.min.css` | 4 KB | Every style on this page |
-| `xsenze-fx.min.js` | 7 KB | Dot-matrix picture, bead trail, voxel relief and portrait, ink brush, film and tape, sway, text scramble, odometer, goo reveal, project strip, roll-away pictures, photo and dots, voice note, glitch band, water reflection, pixel preloader, showcase and 2.5D scene |
+| `xsenze-fx.min.js` | 7 KB | Dot-matrix picture, bead trail, voxel relief and portrait, ink brush, film and tape, sway, text scramble, odometer, goo reveal, project strip, roll-away pictures, photo and dots, voice note, hanging pass, dot trail, page cover, status strip, glitch band, water reflection, pixel preloader, showcase and 2.5D scene |
 
 ## Design tokens
 
@@ -7106,6 +7138,277 @@ It follows a mouse or pen, and a finger while it is down; the page still scrolls
 
 ---
 
+# Hanging pass
+
+Effects › Pointer and play. Page with live previews: https://xsenze-ui.vercel.app/docs/effects/lanyard.html
+
+
+An ID card on a strap that hangs from the top of its box. Drag the card and it swings, and the strap stretches as you pull; let go and it settles on a spring, the card lagging a little behind the strap and light moving across its plastic as it leans. Click it, or press Enter, and it turns over to show its back. For a team page, an event pass or the "about" screen of a studio site.
+
+```html
+<div data-xz-lanyard aria-label="Staff pass for Asha Raman" style="width: 100%">
+  <div class="xz-lanyard__rig">
+    <span class="xz-lanyard__strap" aria-hidden="true">Xsenze Studio · Xsenze Studio · Xsenze Studio</span>
+    <span class="xz-lanyard__clip" aria-hidden="true"></span>
+    <div class="xz-lanyard__card">
+      <div class="xz-lanyard__face xz-lanyard__face--front">
+        <div class="xz-lanyard__paper">
+          <p class="xz-lanyard__meta"><span>Staff pass</span><span>2026</span></p>
+          <div class="xz-lanyard__mark" style="color: #f0a23b"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1b1b1b"/><path d="M21 21l22 22M43 21L21 43" stroke="currentColor" stroke-width="7" stroke-linecap="round"/></svg></div>
+          <p class="xz-lanyard__name">Asha Raman</p>
+          <p class="xz-lanyard__role">Head of design</p>
+          <p class="xz-lanyard__meta xz-lanyard__foot"><span>Xsenze Studio</span><span>Pune, India</span></p>
+        </div>
+      </div>
+      <div class="xz-lanyard__face xz-lanyard__face--back">
+        <div class="xz-lanyard__paper">
+          <p class="xz-lanyard__line">Make the web feel alive again.</p>
+          <p class="xz-lanyard__meta"><span class="xz-lanyard__code" role="img" aria-label="Barcode"></span><span>XS-0426</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+```
+
+## With the dot trail
+
+Inside a [dot trail](https://xsenze-ui.vercel.app/docs/effects/dot-trail.html), a press anywhere around the pass sends a wave of dots out to the edges, and the pass swings away from it.
+
+```html
+<div data-xz-dottrail style="width: 100%; border-radius: var(--xz-radius-lg)">
+  <div data-xz-lanyard aria-label="Event pass for Rohan Mehta" style="--xz-lanyard-width: 13rem; --xz-lanyard-height: 30rem; --xz-lanyard-strap: 6rem">
+    <div class="xz-lanyard__rig">
+      <span class="xz-lanyard__strap" aria-hidden="true">Design week · Design week · Design week</span>
+      <span class="xz-lanyard__clip" aria-hidden="true"></span>
+      <div class="xz-lanyard__card">
+        <div class="xz-lanyard__face xz-lanyard__face--front">
+          <div class="xz-lanyard__paper">
+            <p class="xz-lanyard__meta"><span>Speaker</span><span>Day 2</span></p>
+            <div class="xz-lanyard__mark" style="color: #f0a23b"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1b1b1b"/><circle cx="32" cy="32" r="13" fill="none" stroke="currentColor" stroke-width="7"/></svg></div>
+            <p class="xz-lanyard__name">Rohan Mehta</p>
+            <p class="xz-lanyard__role">Motion and type</p>
+            <p class="xz-lanyard__meta xz-lanyard__foot"><span>Hall B</span><span>Bengaluru</span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+```
+
+## How it works
+
+- The strap, clip and card are plain markup, so the pass reads as text and shows hanging straight without the script.
+- The box is one tab stop. The arrow keys give it a push, and Enter or Space turns it over. Screen readers hear its name, a short hint, and only the side that faces them.
+- It drags with a mouse, a pen or a finger; on a phone, scrolling still works anywhere outside the card.
+- With less motion it hangs still, and turning it over is instant.
+
+| Class, attribute or property | Use |
+| --- | --- |
+| `data-xz-lanyard` | On the box. Give it an `aria-label`, such as "Staff pass for Asha Raman". |
+| `xz-lanyard__rig`, `__strap`, `__clip`, `__card` | The parts that swing. Text in the strap runs down it. |
+| `xz-lanyard__face--front`, `--back` | The two sides. Leave out the back for a card that does not turn. |
+| `xz-lanyard__paper`, `__meta`, `__mark`, `__name`, `__role`, `__foot`, `__line`, `__code` | The printed card: small mono lines, a logo or photo, the name and role, a footer, a big line and a barcode. Text grows and shrinks with the card. |
+| `--xz-lanyard-width`, `--xz-lanyard-height`, `--xz-lanyard-strap` | Card width (16rem), box height (36rem) and strap length (8rem). |
+| `--xz-lanyard-holder`, `--xz-lanyard-card`, `--xz-lanyard-ink`, `--xz-lanyard-band` | The holder, the printed card, its ink and the strap. The card stays light in both themes, like a real one. |
+| `el.xzLanyard.turn()`, `.push(2)`; event `xz:turn` | Turn it over or give it a push from a script. `xz:turn` says `{ turned }`. |
+
+---
+
+# Dot trail
+
+Effects › Pointer and play. Page with live previews: https://xsenze-ui.vercel.app/docs/effects/dot-trail.html
+
+
+> See also: the [dot field](https://xsenze-ui.vercel.app/docs/blocks.html#dotfield) drifts on its own, the [dot-matrix picture](https://xsenze-ui.vercel.app/docs/effects/dot-picture.html) draws a photo; this one follows the pointer.
+
+The pointer leaves a ring of halftone dots behind it that thins out and fades in about a second, and a press or tap sends out a wave: a ring of dots that runs out like a ripple on water to the far edges of the box, thinning as it goes. Put `data-xz-dottrail` on a section, or on `<body>` for the whole window. The dots sit behind the content and never catch the pointer.
+
+```html
+<div class="xz-texture xz-texture--halftone" data-xz-dottrail style="display: grid; place-items: center; width: 100%; min-height: 18rem; padding: var(--xz-space-6); background: var(--xz-surface); border-radius: var(--xz-radius-lg); text-align: center">
+  <p class="xz-h3" style="margin: 0">Move the pointer here, or press</p>
+</div>
+```
+
+| Attribute or property | Use | Default |
+| --- | --- | --- |
+| `data-xz-dottrail` | Starts the trail. A number sets the gap between dots in pixels. | 7 |
+| `data-xz-dottrail-size` | The ring's radius in pixels. | 64 |
+| `data-xz-dottrail-burst` | Caps how far the wave from a press or tap runs, in pixels. `0` turns it off. | To the far edges |
+| `--xz-dottrail-color` | Colour of the dots. | `--xz-text-subtle` |
+| Event `xz:burst` | Sent on each press, with `{ x, y }` in window pixels. A [hanging pass](https://xsenze-ui.vercel.app/docs/effects/lanyard.html) nearby swings away from it. |   |
+
+The trail follows a mouse or pen; the burst also answers a finger. Both are off with less motion. It draws only while dots are still fading, so a still page costs nothing.
+
+---
+
+# Payment card
+
+Effects › Pointer and play. Page with live previews: https://xsenze-ui.vercel.app/docs/effects/payment-card.html
+
+
+A bank card that leans towards the pointer, with a soft glare that follows it, and turns over on a click, Enter or Space to show the signature strip and security code. The number is spaced in groups of four, or 4-6-5 for a 15-digit card. Buttons under it hide all but the last four digits, each digit rolling over, copy the number and turn the card over. For a wallet screen, saved cards in settings, or the top of a checkout.
+
+```html
+<div style="display: grid; place-items: center; width: 100%; padding-block: var(--xz-space-6)">
+  <div data-xz-paycard>
+    <div class="xz-paycard__card" aria-label="Payment card ending 1881">
+      <div class="xz-paycard__face xz-paycard__face--front">
+        <div class="xz-paycard__top"><span class="xz-paycard__chip" aria-hidden="true"></span><span class="xz-paycard__brand">Xsenze</span></div>
+        <p class="xz-paycard__number" data-xz-paycard-field="number">4012 8888 8888 1881</p>
+        <div class="xz-paycard__row">
+          <span><span class="xz-paycard__label">Card holder</span><span class="xz-paycard__value" data-xz-paycard-field="name">Asha Raman</span></span>
+          <span><span class="xz-paycard__label">Valid thru</span><span class="xz-paycard__value" data-xz-paycard-field="expiry">08/29</span></span>
+        </div>
+      </div>
+      <div class="xz-paycard__face xz-paycard__face--back">
+        <span class="xz-paycard__band" aria-hidden="true"></span>
+        <p class="xz-paycard__sign"><span class="xz-paycard__label">CVV</span><span data-xz-paycard-field="cvv">123</span></p>
+        <p class="xz-paycard__note">For show only. Not a real card.</p>
+      </div>
+    </div>
+    <div class="xz-paycard__actions">
+      <button class="xz-btn xz-btn--ghost xz-btn--sm" type="button" data-xz-paycard-action="hide"><i data-xz-icon="eye-off" class="xz-paycard__shown"></i><i data-xz-icon="eye" class="xz-paycard__hidden"></i><span>Hide number</span></button>
+      <button class="xz-btn xz-btn--ghost xz-btn--sm" type="button" data-xz-paycard-action="copy"><i data-xz-icon="copy"></i><span>Copy</span></button>
+      <button class="xz-btn xz-btn--ghost xz-btn--sm" type="button" data-xz-paycard-action="turn"><i data-xz-icon="refresh-cw"></i><span>Turn over</span></button>
+    </div>
+  </div>
+</div>
+```
+
+## Finishes
+
+Graphite is the default. `xz-paycard--silver` is a light metal card, and `xz-paycard--brand` takes the theme's accent colour. Any other look, like the deep sea card here, is two properties: `--xz-paycard-bg` and `--xz-paycard-ink`.
+
+```html
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: var(--xz-space-6); width: 100%; padding-block: var(--xz-space-4)">
+  <div class="xz-paycard--silver" data-xz-paycard style="--xz-paycard-width: 19rem">
+    <div class="xz-paycard__card" aria-label="Payment card ending 4444">
+      <div class="xz-paycard__face xz-paycard__face--front">
+        <div class="xz-paycard__top"><span class="xz-paycard__chip" aria-hidden="true"></span><span class="xz-paycard__brand">Xsenze</span></div>
+        <p class="xz-paycard__number" data-xz-paycard-field="number">5555 5555 5555 4444</p>
+        <div class="xz-paycard__row">
+          <span><span class="xz-paycard__label">Card holder</span><span class="xz-paycard__value" data-xz-paycard-field="name">Rohan Mehta</span></span>
+          <span><span class="xz-paycard__label">Valid thru</span><span class="xz-paycard__value" data-xz-paycard-field="expiry">11/28</span></span>
+        </div>
+      </div>
+      <div class="xz-paycard__face xz-paycard__face--back">
+        <span class="xz-paycard__band" aria-hidden="true"></span>
+        <p class="xz-paycard__sign"><span class="xz-paycard__label">CVV</span><span data-xz-paycard-field="cvv">482</span></p>
+        <p class="xz-paycard__note">For show only. Not a real card.</p>
+      </div>
+    </div>
+  </div>
+  <div class="xz-paycard--brand" data-xz-paycard style="--xz-paycard-width: 19rem">
+    <div class="xz-paycard__card" aria-label="Payment card ending 0005">
+      <div class="xz-paycard__face xz-paycard__face--front">
+        <div class="xz-paycard__top"><span class="xz-paycard__chip" aria-hidden="true"></span><span class="xz-paycard__brand">Xsenze</span></div>
+        <p class="xz-paycard__number" data-xz-paycard-field="number">3782 822463 10005</p>
+        <div class="xz-paycard__row">
+          <span><span class="xz-paycard__label">Card holder</span><span class="xz-paycard__value" data-xz-paycard-field="name">Meera Iyer</span></span>
+          <span><span class="xz-paycard__label">Valid thru</span><span class="xz-paycard__value" data-xz-paycard-field="expiry">04/30</span></span>
+        </div>
+      </div>
+      <div class="xz-paycard__face xz-paycard__face--back">
+        <span class="xz-paycard__band" aria-hidden="true"></span>
+        <p class="xz-paycard__sign"><span class="xz-paycard__label">CVV</span><span data-xz-paycard-field="cvv">7316</span></p>
+        <p class="xz-paycard__note">For show only. Not a real card.</p>
+      </div>
+    </div>
+  </div>
+  <div data-xz-paycard style="--xz-paycard-width: 19rem; --xz-paycard-bg: radial-gradient(120% 90% at 0% 0%, #3d6f8f, transparent 60%), linear-gradient(135deg, #18425c, #0b2233 60%, #1d4e66); --xz-paycard-ink: #eef6f8">
+    <div class="xz-paycard__card" aria-label="Payment card ending 0004">
+      <div class="xz-paycard__face xz-paycard__face--front">
+        <div class="xz-paycard__top"><span class="xz-paycard__chip" aria-hidden="true"></span><span class="xz-paycard__brand">Xsenze</span></div>
+        <p class="xz-paycard__number" data-xz-paycard-field="number">6070 0000 0000 0004</p>
+        <div class="xz-paycard__row">
+          <span><span class="xz-paycard__label">Card holder</span><span class="xz-paycard__value" data-xz-paycard-field="name">Kabir Shah</span></span>
+          <span><span class="xz-paycard__label">Valid thru</span><span class="xz-paycard__value" data-xz-paycard-field="expiry">02/31</span></span>
+        </div>
+      </div>
+      <div class="xz-paycard__face xz-paycard__face--back">
+        <span class="xz-paycard__band" aria-hidden="true"></span>
+        <p class="xz-paycard__sign"><span class="xz-paycard__label">CVV</span><span data-xz-paycard-field="cvv">905</span></p>
+        <p class="xz-paycard__note">For show only. Not a real card.</p>
+      </div>
+    </div>
+  </div>
+</div>
+```
+
+## With a checkout form
+
+Give the card `data-xz-paycard-for` with the form's id. It finds the form's card fields by their `autocomplete` names, fills in as someone types, spaces the number and the date in the fields themselves, and turns over while the security code has focus.
+
+```html
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--xz-space-6); width: 100%">
+  <div class="xz-paycard--brand" data-xz-paycard data-xz-paycard-for="pay-form" style="--xz-paycard-width: 20rem">
+    <div class="xz-paycard__card" aria-label="Your card">
+      <div class="xz-paycard__face xz-paycard__face--front">
+        <div class="xz-paycard__top"><span class="xz-paycard__chip" aria-hidden="true"></span><span class="xz-paycard__brand">Xsenze</span></div>
+        <p class="xz-paycard__number" data-xz-paycard-field="number"></p>
+        <div class="xz-paycard__row">
+          <span><span class="xz-paycard__label">Card holder</span><span class="xz-paycard__value" data-xz-paycard-field="name" data-empty="Your name">Your name</span></span>
+          <span><span class="xz-paycard__label">Valid thru</span><span class="xz-paycard__value" data-xz-paycard-field="expiry" data-empty="MM/YY">MM/YY</span></span>
+        </div>
+      </div>
+      <div class="xz-paycard__face xz-paycard__face--back">
+        <span class="xz-paycard__band" aria-hidden="true"></span>
+        <p class="xz-paycard__sign"><span class="xz-paycard__label">CVV</span><span data-xz-paycard-field="cvv">•••</span></p>
+        <p class="xz-paycard__note">For show only. Not a real card.</p>
+      </div>
+    </div>
+  </div>
+  <form id="pay-form" style="display: grid; flex: 1 1 18rem; gap: var(--xz-space-3); max-width: 24rem" onsubmit="event.preventDefault()">
+    <div class="xz-field">
+      <label class="xz-label" for="pay-number">Card number</label>
+      <input class="xz-input" id="pay-number" type="text" inputmode="numeric" autocomplete="cc-number" placeholder="1234 5678 9012 3456">
+    </div>
+    <div class="xz-field">
+      <label class="xz-label" for="pay-name">Name on card</label>
+      <input class="xz-input" id="pay-name" type="text" autocomplete="cc-name" placeholder="As printed on the card">
+    </div>
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--xz-space-3)">
+      <div class="xz-field">
+        <label class="xz-label" for="pay-exp">Expiry</label>
+        <input class="xz-input" id="pay-exp" type="text" inputmode="numeric" autocomplete="cc-exp" placeholder="MM/YY">
+      </div>
+      <div class="xz-field">
+        <label class="xz-label" for="pay-cvc">CVV</label>
+        <input class="xz-input" id="pay-cvc" type="text" inputmode="numeric" autocomplete="cc-csc" maxlength="4" placeholder="123">
+      </div>
+    </div>
+    <button class="xz-btn xz-btn--primary" type="submit"><i data-xz-icon="lock"></i>Pay ₹2,499</button>
+  </form>
+</div>
+```
+
+## How it works
+
+- The card is plain markup, so without the script it shows flat, with its number and name as text.
+- A card with a back is one tab stop: Enter or Space turns it over, and screen readers hear only the side that faces them. A hidden number is read as "Card number ending 1881".
+- The lean follows a mouse or pen; a tap on a phone turns the card over. With less motion it stays flat and turns over at once.
+- Use test numbers in demos, never a real card. The copy button copies the digits only.
+
+| Class, attribute or property | Use | Default |
+| --- | --- | --- |
+| `data-xz-paycard` | On the box that holds the card and its buttons. |   |
+| `xz-paycard__card` | The card that leans and turns. Give it an `aria-label`, such as "Payment card ending 1881". |   |
+| `xz-paycard__face--front`, `--back` | The two sides. Leave out the back for a card that does not turn. |   |
+| `xz-paycard__top`, `__chip`, `__brand`, `__number`, `__row`, `__label`, `__value` | The front: the chip and a name or logo, the number, then the holder and date. Text grows and shrinks with the card. |   |
+| `xz-paycard__band`, `__sign`, `__note` | The back: the dark band, the signature strip with the code, and small print. |   |
+| `data-xz-paycard-field` | `number`, `name`, `expiry` or `cvv`: what a form or `set()` fills. `data-empty` shows while its form field is empty. |   |
+| `data-xz-paycard-action` | On a button in the box: `hide`, `copy` or `turn`. Hide and turn are switches with `aria-pressed`; put `xz-paycard__shown` and `__hidden` on two icons to swap them. `data-done` sets the copy button's "Copied". |   |
+| `data-xz-paycard-hidden` | Starts with all but the last four digits hidden. | Off |
+| `data-xz-paycard-for` | The id of a form whose `cc-number`, `cc-name`, `cc-exp` and `cc-csc` fields fill the card. |   |
+| `data-xz-paycard-tilt` | How far it leans, in degrees. `0` keeps it flat. | 14 |
+| `xz-paycard--silver`, `--brand` | Light metal, or the theme's accent colour. | Graphite |
+| `--xz-paycard-width`, `--xz-paycard-radius`, `--xz-paycard-bg`, `--xz-paycard-ink` | Width, corners, the card's colour and its print. | 24rem, 1rem |
+| `el.xzPayCard.turn()`, `.hide()`, `.set({ number, name, expiry, cvv })`; event `xz:turn` | From a script. `xz:turn` says `{ turned }`. |   |
+
+---
+
 # Showcase
 
 Effects › Showcases. Page with live previews: https://xsenze-ui.vercel.app/docs/effects/showcase.html
@@ -7325,6 +7628,33 @@ The film frame ([`xz-crt--film`](https://xsenze-ui.vercel.app/docs/effects/crt.h
 
 ---
 
+# Paper texture
+
+Effects › Page parts. Page with live previews: https://xsenze-ui.vercel.app/docs/effects/paper-texture.html
+
+
+> See also: Pairs with the [paper colours](https://xsenze-ui.vercel.app/docs/effects/paper.html), and the [page cover](https://xsenze-ui.vercel.app/docs/effects/page-cover.html) uses the same grain.
+
+A faint grain behind any box, like printed paper, with fold lines or fine halftone dots on top if you like. It lightens and darkens what is under it, so it works on any colour and in both themes, and it sits behind the content.
+
+```html
+<div class="xz-texture" style="display: grid; place-items: end start; width: 12rem; aspect-ratio: 4 / 5; padding: var(--xz-space-3); background: var(--xz-surface-2); border-radius: var(--xz-radius-md)"><code class="xz-code">xz-texture</code></div>
+<div class="xz-texture xz-texture--folds" style="display: grid; place-items: end start; width: 12rem; aspect-ratio: 4 / 5; padding: var(--xz-space-3); background: var(--xz-surface-2); border-radius: var(--xz-radius-md)"><code class="xz-code">--folds</code></div>
+<div class="xz-texture xz-texture--halftone" style="display: grid; place-items: end start; width: 12rem; aspect-ratio: 4 / 5; padding: var(--xz-space-3); background: var(--xz-surface-2); border-radius: var(--xz-radius-md)"><code class="xz-code">--halftone</code></div>
+<div class="xz-texture xz-texture--folds xz-texture--halftone" data-xz-palette="paper" style="display: grid; place-items: end start; width: 12rem; aspect-ratio: 4 / 5; padding: var(--xz-space-3); border-radius: var(--xz-radius-md)"><code class="xz-code">paper colours</code></div>
+```
+
+| Class or property | Use |
+| --- | --- |
+| `xz-texture` | Grain behind the box's content. |
+| `xz-texture--folds`, `--halftone` | Add fold lines (a sheet folded in half one way and in three the other), or fine dots. Both together work. |
+| `xz-texture--fixed` | On `<body>`: the texture stays put while the page scrolls, so the folds fit the window. |
+| `--xz-texture-strength` | How strong it shows, 0 to 1. Default 1. |
+
+It is hidden in high-contrast mode.
+
+---
+
 # Small print
 
 Effects › Page parts. Page with live previews: https://xsenze-ui.vercel.app/docs/effects/small-print.html
@@ -7343,6 +7673,95 @@ Three short lines along the bottom of a footer or a full-screen section: one at 
 | Class | Use |
 | --- | --- |
 | `xz-fineprint` | Holds exactly three items: start, centre and end. Links inside take the same quiet colour. |
+
+---
+
+# Page cover
+
+Effects › Page parts. Page with live previews: https://xsenze-ui.vercel.app/docs/effects/page-cover.html
+
+
+> See also: the [pixel preloader](https://xsenze-ui.vercel.app/docs/components/preloader.html) covers one slow page; this one joins pages together. See every loader in the [loaders family](https://xsenze-ui.vercel.app/docs/components/loading.html#loading--family).
+
+When someone follows a link to another page of your site, a thin line runs along the bottom and a cover wipes up over the page. The next page opens covered and the cover lifts off it, so the two pages feel like one. With `data-xz-pagecover="count"`, the first page of a visit also opens covered, counting from 000 to 100 while it loads.
+
+```html
+<button class="xz-btn" type="button" data-xz-pagecover-play>Show the cover</button>
+<button class="xz-btn" type="button" data-xz-pagecover-play="count">Show the count</button>
+```
+
+## Add it to a site
+
+Put the attribute on `<body>` of every page, or only on the menu whose links should use it. Then add one line to `<head>`, so the next page never shows for a moment before the script runs.
+
+```html
+<head>
+  <!-- Between pages -->
+  <script>try { if (sessionStorage.getItem('xz-pagecover') === 'go') document.documentElement.classList.add('xz-pagecover-in'); } catch {}</script>
+  <!-- Or, with data-xz-pagecover="count": also the first page of a visit -->
+  <script>try { if (sessionStorage.getItem('xz-pagecover') !== 'seen') document.documentElement.classList.add('xz-pagecover-in'); } catch {}</script>
+</head>
+<body data-xz-pagecover>
+  …
+</body>
+```
+
+| Attribute or property | Use |
+| --- | --- |
+| `data-xz-pagecover` | Links inside this element use the cover. `"count"` also covers the first page of a visit with the count. |
+| `data-xz-pagecover="off"` | On a link, or around some links: those open as usual. |
+| `data-xz-pagecover-play` | On a button: shows the cover in and out without leaving the page. `"count"` shows the count. |
+| `--xz-pagecover-bg` | Colour of the cover. Default `--xz-bg`, with the paper grain on top. |
+
+Links that open another site, a new tab, a download or a place on the same page are left alone, and so are clicks with Ctrl, ⌘ or Shift. If the next page does not open within four seconds, the cover lifts again. With less motion nothing is covered. The cover is hidden from screen readers, which simply hear the new page.
+
+---
+
+# Status strip
+
+Effects › Page parts. Page with live previews: https://xsenze-ui.vercel.app/docs/effects/status-strip.html
+
+
+> See also: see also the [readouts](https://xsenze-ui.vercel.app/docs/components/readouts.html), the [live dot](https://xsenze-ui.vercel.app/docs/components/live-dot.html) and the [live toast](https://xsenze-ui.vercel.app/docs/components/overlays.html#overlays--live-toast).
+
+A row of small mono chips in `KEY::value` form along the top of a page: the time where you are, the frame rate, how many people are on the site, what is playing, when you are next free. A chip can also be a switch. On a narrow screen the chips wrap.
+
+```html
+<div data-xz-hud aria-label="Studio status" id="hud-demo">
+  <span class="xz-hud__chip"><span class="xz-hud__key">Pune</span> <time class="xz-hud__value" data-xz-hud-value="clock" data-zone="Asia/Kolkata" data-zone-name="IST">10:30 IST</time></span>
+  <span class="xz-hud__chip" aria-hidden="true"><span class="xz-hud__key">FPS</span><span class="xz-hud__value" data-xz-hud-value="fps">60</span></span>
+  <span class="xz-hud__chip"><span class="xz-hud__key">Online</span> <span class="xz-hud__value" data-xz-hud-value="online">128</span></span>
+  <button class="xz-hud__chip" type="button" aria-pressed="true" data-name="cursors"><span class="xz-hud__key">Cursors</span> <span class="xz-hud__value">On</span></button>
+  <span class="xz-hud__chip"><span class="xz-hud__key">Playing</span> <span class="xz-hud__value xz-hud__value--trunc">Raag Yaman, evening</span></span>
+  <span class="xz-hud__chip"><span class="xz-hud__key">Booking</span> <span class="xz-hud__value">Q2 2027</span></span>
+</div>
+<p style="margin-block: var(--xz-space-4) 0"><button class="xz-btn xz-btn--sm" type="button" id="hud-join">Someone joins</button></p>
+```
+
+## Without chips
+
+```html
+<div class="xz-hud xz-hud--plain" data-xz-hud aria-label="Office hours">
+  <span class="xz-hud__chip"><span class="xz-hud__key">Delhi</span> <time class="xz-hud__value" data-xz-hud-value="clock" data-zone="Asia/Kolkata" data-zone-name="IST">10:30 IST</time></span>
+  <span class="xz-hud__chip"><span class="xz-hud__key">London</span> <time class="xz-hud__value" data-xz-hud-value="clock" data-zone="Europe/London">05:00 GMT</time></span>
+  <span class="xz-hud__chip"><span class="xz-hud__key">Replies</span> <span class="xz-hud__value">Within a day</span></span>
+</div>
+```
+
+```html
+const strip = document.querySelector('#hud-demo');
+strip.xzHud.set('online', 131);   // numbers count to the new value
+strip.addEventListener('xz:change', (e) => console.log(e.detail)); // { name: 'cursors', on: false }
+```
+
+| Class or attribute | Use |
+| --- | --- |
+| `data-xz-hud` with `aria-label` | The strip. `xz-hud--plain` drops the chip backgrounds. |
+| `xz-hud__chip`, `__key`, `__value` | One chip: the key in capitals, then `::`, then the value. Leave a space between key and value in the markup, so screen readers hear two words. A `button` chip with `aria-pressed` is a switch; `data-on` and `data-off` set its words. |
+| `xz-hud__value--trunc` | Cuts a long value with "…". |
+| `data-xz-hud-value="clock"` | The time, kept up to date. `data-zone` takes a time zone, such as `Asia/Kolkata`, and `data-zone-name` the short name to show, such as `IST`; otherwise the browser names it. |
+| `data-xz-hud-value="fps"` | The frame rate, measured only while the strip is on screen. Hide that chip from screen readers with `aria-hidden="true"`. |
+| `data-xz-hud-value="name"` | Any other value, set with `strip.xzHud.set(name, value)`. |
 
 ---
 

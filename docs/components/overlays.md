@@ -180,6 +180,18 @@ Toasts appear at the bottom right and leave after 5 seconds. They pause while th
 <button class="xz-btn xz-btn--primary" type="button" id="ov-toast-undo">With an action</button>
 ```
 
+## Live toast
+
+For something happening right now, such as people joining a class or a live page: a blinking dot before the title and a short line in mono. It needs the [effects stylesheet](https://xsenze-ui.vercel.app/docs/effects/add-effects.html); without it, it is a plain toast. Use `variant: 'live'`, or `data-xz-toast-variant="live"` on a button. The dot stands still with less motion.
+
+```html
+<button class="xz-btn" type="button" data-xz-toast="101 online" data-xz-toast-title="5 people joined" data-xz-toast-variant="live">Live toast</button>
+```
+
+```html
+Xsenze.toast({ title: '5 people joined', message: '101 online', variant: 'live' });
+```
+
 ```text
 // Shortest form
 Xsenze.toast('Changes saved');
