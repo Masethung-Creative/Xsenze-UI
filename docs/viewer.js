@@ -99,8 +99,9 @@ new ResizeObserver(() => parent.postMessage({ xzFrameHeight: Math.ceil(document.
     };
     v.fit = fit;
 
-    const page = (sectionHtml, head) =>
-      `<!doctype html><html lang="en" data-theme="${themeOf()}"><head><base href="${absolute(template)}">${head}<style>body { min-height: ${section === 'navigation' ? '4.5rem' : '0'}; }</style></head><body>${sectionHtml}${inner}</body></html>`;
+    // The section keeps the attributes of its page's <body>, such as a palette.
+    const page = (sectionHtml, head, body = '') =>
+      `<!doctype html><html lang="en" data-theme="${themeOf()}"><head><base href="${absolute(template)}">${head}<style>body { min-height: ${section.includes('navigation') ? '4.5rem' : '0'}; }</style></head><body${body}>${sectionHtml}${inner}</body></html>`;
     const load = async () => {
       v.loaded = true;
       if (kind === 'page') {
@@ -113,7 +114,7 @@ new ResizeObserver(() => parent.postMessage({ xzFrameHeight: Math.ceil(document.
         const match = new RegExp(`<!-- section:${section} -->\\r?\\n([\\s\\S]*?)\\r?\\n<!-- /section:${section} -->`).exec(html);
         if (!match) throw new Error(`No section "${section}" in ${template}`);
         v.source = dedent(match[1]);
-        v.html = page(match[1], head);
+        v.html = page(match[1], head, (/<body([^>]*)>/.exec(html) || [, ''])[1]);
         frame.srcdoc = v.html;
       } catch {
         stage.hidden = true;

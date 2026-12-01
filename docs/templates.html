@@ -22,23 +22,146 @@
 <header class="doc-hero">
   <p class="xz-overline">Templates</p>
   <h1 class="xz-h1">Start from a working page</h1>
-  <p class="xz-lead">Each template is a single HTML file in the <code class="xz-code">templates</code> folder. Copy the file, fix the two paths at the top, and replace the sample content.</p>
+  <p class="xz-lead">Each template is a single HTML file in the <code class="xz-code">templates</code> folder. Copy the file, fix the two paths at the top, and replace the sample content. Each one lists the files it needs and the sections it is made of, and each section has its own page to take on its own.</p>
 </header>
+
+<div class="doc-catalog" data-doc-catalog>
+  <div class="doc-browse__bar">
+    <div class="doc-browse__chips" role="group" aria-label="Kind">
+      <button class="xz-chip" type="button" data-kind="" aria-pressed="true">All<span class="doc-browse__n">14</span></button>
+      <button class="xz-chip" type="button" data-kind="sites" aria-pressed="false">Sites<span class="doc-browse__n">5</span></button>
+      <button class="xz-chip" type="button" data-kind="apps" aria-pressed="false">Apps<span class="doc-browse__n">3</span></button>
+      <button class="xz-chip" type="button" data-kind="signin" aria-pressed="false">Sign in<span class="doc-browse__n">4</span></button>
+      <button class="xz-chip" type="button" data-kind="errors" aria-pressed="false">Errors<span class="doc-browse__n">2</span></button>
+    </div>
+    <label class="doc-browse__sort"><span>Sort</span>
+      <select class="xz-select" data-doc-sort>
+        <option value="kind">By kind</option>
+        <option value="az">A to Z</option>
+      </select>
+    </label>
+  </div>
+  <p class="doc-browse__count" role="status" data-doc-count>14 templates</p>
+  <ul class="doc-tiles">
+  <li class="doc-tile" data-kind="sites" data-name="Landing page">
+    <div class="doc-tile__preview" aria-hidden="true" inert><div class="doc-tile__stage doc-tile__stage--frame"><iframe class="doc-tile__frame" src="section-frame.html?t=landing" loading="lazy" tabindex="-1" title=""></iframe></div></div>
+    <a class="doc-tile__link" href="#template-landing"><span class="doc-tile__name">Landing page</span></a>
+    <p class="doc-tile__where">Sites · 8 sections</p>
+    <p class="doc-tile__text">A product page for a campus app: hero with a flow, customer names, a showcase, features with live demos, proof, a closing band and a footer.</p>
+    <p class="doc-tile__actions"><a class="xz-btn xz-btn--sm" href="../templates/landing.html" target="_blank" rel="noopener"><i data-xz-icon="external-link" data-size="sm"></i>Live preview</a></p>
+  </li>
+  <li class="doc-tile" data-kind="sites" data-name="Portfolio">
+    <div class="doc-tile__preview" aria-hidden="true" inert><div class="doc-tile__stage doc-tile__stage--frame"><iframe class="doc-tile__frame" src="section-frame.html?t=portfolio" loading="lazy" tabindex="-1" title=""></iframe></div></div>
+    <a class="doc-tile__link" href="#template-portfolio"><span class="doc-tile__name">Portfolio</span></a>
+    <p class="doc-tile__where">Sites · 7 sections</p>
+    <p class="doc-tile__text">The home page of a dark studio site: a voxel portrait hero, selected work on a curved screen, every project on a strip, a room in ink, an about note and a closing screen.</p>
+    <p class="doc-tile__actions"><a class="xz-btn xz-btn--sm" href="../templates/portfolio.html" target="_blank" rel="noopener"><i data-xz-icon="external-link" data-size="sm"></i>Live preview</a></p>
+  </li>
+  <li class="doc-tile" data-kind="sites" data-name="About page">
+    <div class="doc-tile__preview" aria-hidden="true" inert><div class="doc-tile__stage doc-tile__stage--frame"><iframe class="doc-tile__frame" src="section-frame.html?t=about" loading="lazy" tabindex="-1" title=""></iframe></div></div>
+    <a class="doc-tile__link" href="#template-about"><span class="doc-tile__name">About page</span></a>
+    <p class="doc-tile__where">Sites</p>
+    <p class="doc-tile__text">The studio's about page on paper colours: a portrait in photo and dots on the left, numbered sections scrolling past on the right.</p>
+    <p class="doc-tile__actions"><a class="xz-btn xz-btn--sm" href="../templates/about.html" target="_blank" rel="noopener"><i data-xz-icon="external-link" data-size="sm"></i>Live preview</a></p>
+  </li>
+  <li class="doc-tile" data-kind="sites" data-name="Project page">
+    <div class="doc-tile__preview" aria-hidden="true" inert><div class="doc-tile__stage doc-tile__stage--frame"><iframe class="doc-tile__frame" src="section-frame.html?t=project" loading="lazy" tabindex="-1" title=""></iframe></div></div>
+    <a class="doc-tile__link" href="#template-project"><span class="doc-tile__name">Project page</span></a>
+    <p class="doc-tile__where">Sites</p>
+    <p class="doc-tile__text">One project of seven: pictures that roll away on the left, the facts and a voice note on paper on the right.</p>
+    <p class="doc-tile__actions"><a class="xz-btn xz-btn--sm" href="../templates/project.html" target="_blank" rel="noopener"><i data-xz-icon="external-link" data-size="sm"></i>Live preview</a></p>
+  </li>
+  <li class="doc-tile" data-kind="sites" data-name="Contact page">
+    <div class="doc-tile__preview" aria-hidden="true" inert><div class="doc-tile__stage doc-tile__stage--frame"><iframe class="doc-tile__frame" src="section-frame.html?t=contact" loading="lazy" tabindex="-1" title=""></iframe></div></div>
+    <a class="doc-tile__link" href="#template-contact"><span class="doc-tile__name">Contact page</span></a>
+    <p class="doc-tile__where">Sites</p>
+    <p class="doc-tile__text">Paper colours in a film frame: the city and its live time, a face in dots, big links and a short form.</p>
+    <p class="doc-tile__actions"><a class="xz-btn xz-btn--sm" href="../templates/contact.html" target="_blank" rel="noopener"><i data-xz-icon="external-link" data-size="sm"></i>Live preview</a></p>
+  </li>
+  <li class="doc-tile" data-kind="apps" data-name="Dashboard">
+    <div class="doc-tile__preview" aria-hidden="true" inert><div class="doc-tile__stage doc-tile__stage--frame"><iframe class="doc-tile__frame" src="section-frame.html?t=dashboard" loading="lazy" tabindex="-1" title=""></iframe></div></div>
+    <a class="doc-tile__link" href="#template-dashboard"><span class="doc-tile__name">Dashboard</span></a>
+    <p class="doc-tile__where">Apps · 6 sections</p>
+    <p class="doc-tile__text">An admin screen: sidebar, top bar, numbers, charts, a table, progress and activity, with a dialog and a drawer for phones.</p>
+    <p class="doc-tile__actions"><a class="xz-btn xz-btn--sm" href="../templates/dashboard.html" target="_blank" rel="noopener"><i data-xz-icon="external-link" data-size="sm"></i>Live preview</a></p>
+  </li>
+  <li class="doc-tile" data-kind="apps" data-name="Settings">
+    <div class="doc-tile__preview" aria-hidden="true" inert><div class="doc-tile__stage doc-tile__stage--frame"><iframe class="doc-tile__frame" src="section-frame.html?t=settings" loading="lazy" tabindex="-1" title=""></iframe></div></div>
+    <a class="doc-tile__link" href="#template-settings"><span class="doc-tile__name">Settings</span></a>
+    <p class="doc-tile__where">Apps · 3 sections</p>
+    <p class="doc-tile__text">Institute settings as panels of rows in two columns, with a save bar that says when there are changes.</p>
+    <p class="doc-tile__actions"><a class="xz-btn xz-btn--sm" href="../templates/settings.html" target="_blank" rel="noopener"><i data-xz-icon="external-link" data-size="sm"></i>Live preview</a></p>
+  </li>
+  <li class="doc-tile" data-kind="apps" data-name="Certificate maker">
+    <div class="doc-tile__preview" aria-hidden="true" inert><div class="doc-tile__stage doc-tile__stage--frame"><iframe class="doc-tile__frame" src="section-frame.html?t=certificate" loading="lazy" tabindex="-1" title=""></iframe></div></div>
+    <a class="doc-tile__link" href="#template-certificate"><span class="doc-tile__name">Certificate maker</span></a>
+    <p class="doc-tile__where">Apps</p>
+    <p class="doc-tile__text">A tool screen: a menu bar, the set-up beside a live certificate at paper size, and an export job.</p>
+    <p class="doc-tile__actions"><a class="xz-btn xz-btn--sm" href="../templates/certificate.html" target="_blank" rel="noopener"><i data-xz-icon="external-link" data-size="sm"></i>Live preview</a></p>
+  </li>
+  <li class="doc-tile" data-kind="signin" data-name="Login">
+    <div class="doc-tile__preview" aria-hidden="true" inert><div class="doc-tile__stage doc-tile__stage--frame"><iframe class="doc-tile__frame" src="section-frame.html?t=login" loading="lazy" tabindex="-1" title=""></iframe></div></div>
+    <a class="doc-tile__link" href="#template-login"><span class="doc-tile__name">Login</span></a>
+    <p class="doc-tile__where">Sign in</p>
+    <p class="doc-tile__text">Email and password with show and hide, remember me and single sign-on, beside a brand panel.</p>
+    <p class="doc-tile__actions"><a class="xz-btn xz-btn--sm" href="../templates/login.html" target="_blank" rel="noopener"><i data-xz-icon="external-link" data-size="sm"></i>Live preview</a></p>
+  </li>
+  <li class="doc-tile" data-kind="signin" data-name="Signup">
+    <div class="doc-tile__preview" aria-hidden="true" inert><div class="doc-tile__stage doc-tile__stage--frame"><iframe class="doc-tile__frame" src="section-frame.html?t=signup" loading="lazy" tabindex="-1" title=""></iframe></div></div>
+    <a class="doc-tile__link" href="#template-signup"><span class="doc-tile__name">Signup</span></a>
+    <p class="doc-tile__where">Sign in</p>
+    <p class="doc-tile__text">Name, work email, +91 mobile, password rules, role and terms.</p>
+    <p class="doc-tile__actions"><a class="xz-btn xz-btn--sm" href="../templates/signup.html" target="_blank" rel="noopener"><i data-xz-icon="external-link" data-size="sm"></i>Live preview</a></p>
+  </li>
+  <li class="doc-tile" data-kind="signin" data-name="Forgot password">
+    <div class="doc-tile__preview" aria-hidden="true" inert><div class="doc-tile__stage doc-tile__stage--frame"><iframe class="doc-tile__frame" src="section-frame.html?t=forgot-password" loading="lazy" tabindex="-1" title=""></iframe></div></div>
+    <a class="doc-tile__link" href="#template-forgot-password"><span class="doc-tile__name">Forgot password</span></a>
+    <p class="doc-tile__where">Sign in</p>
+    <p class="doc-tile__text">One field, then a note that does not reveal whether the account exists.</p>
+    <p class="doc-tile__actions"><a class="xz-btn xz-btn--sm" href="../templates/forgot-password.html" target="_blank" rel="noopener"><i data-xz-icon="external-link" data-size="sm"></i>Live preview</a></p>
+  </li>
+  <li class="doc-tile" data-kind="signin" data-name="One-time code">
+    <div class="doc-tile__preview" aria-hidden="true" inert><div class="doc-tile__stage doc-tile__stage--frame"><iframe class="doc-tile__frame" src="section-frame.html?t=verify" loading="lazy" tabindex="-1" title=""></iframe></div></div>
+    <a class="doc-tile__link" href="#template-verify"><span class="doc-tile__name">One-time code</span></a>
+    <p class="doc-tile__where">Sign in</p>
+    <p class="doc-tile__text">Six boxes for the SMS code, sent as soon as the last digit is in, with "Send again" after 30 seconds.</p>
+    <p class="doc-tile__actions"><a class="xz-btn xz-btn--sm" href="../templates/verify.html" target="_blank" rel="noopener"><i data-xz-icon="external-link" data-size="sm"></i>Live preview</a></p>
+  </li>
+  <li class="doc-tile" data-kind="errors" data-name="404: page not found">
+    <div class="doc-tile__preview" aria-hidden="true" inert><div class="doc-tile__stage doc-tile__stage--frame"><iframe class="doc-tile__frame" src="section-frame.html?t=404" loading="lazy" tabindex="-1" title=""></iframe></div></div>
+    <a class="doc-tile__link" href="#template-404"><span class="doc-tile__name">404: page not found</span></a>
+    <p class="doc-tile__where">Errors</p>
+    <p class="doc-tile__text">A large 404, one line about what happened, and the ways back.</p>
+    <p class="doc-tile__actions"><a class="xz-btn xz-btn--sm" href="../templates/404.html" target="_blank" rel="noopener"><i data-xz-icon="external-link" data-size="sm"></i>Live preview</a></p>
+  </li>
+  <li class="doc-tile" data-kind="errors" data-name="500: server error">
+    <div class="doc-tile__preview" aria-hidden="true" inert><div class="doc-tile__stage doc-tile__stage--frame"><iframe class="doc-tile__frame" src="section-frame.html?t=500" loading="lazy" tabindex="-1" title=""></iframe></div></div>
+    <a class="doc-tile__link" href="#template-500"><span class="doc-tile__name">500: server error</span></a>
+    <p class="doc-tile__where">Errors</p>
+    <p class="doc-tile__text">A calm line, a retry button and a request id to quote to support.</p>
+    <p class="doc-tile__actions"><a class="xz-btn xz-btn--sm" href="../templates/500.html" target="_blank" rel="noopener"><i data-xz-icon="external-link" data-size="sm"></i>Live preview</a></p>
+  </li>
+  </ul>
+</div>
 
 <section class="doc-section" id="auth">
   <h2>Sign in and account</h2>
   <p>A two-panel layout: brand panel on the left, form on the right. On phones the brand panel is hidden and the logo moves above the form. Forms validate before they submit and show the kit's error messages.</p>
   <h3 id="template-login">Login</h3>
   <p>Email, password with show and hide, remember me, and a single sign-on button.</p>
+  <dl class="doc-facts"><div><dt>Built with</dt><dd><code class="xz-code">xsenze.min.css · xsenze.min.js</code></dd></div><div><dt>Its own page</dt><dd><ol class="doc-included"><li><a class="xz-link" href="screens/login.html">Login</a></li></ol></dd></div></dl>
   <div class="doc-viewer" data-doc-viewer="page" data-src="../templates/login.html" data-title="Login"></div>
   <h3 id="template-signup">Signup</h3>
   <p>Name, email, +91 mobile number, password rules, role and terms.</p>
+  <dl class="doc-facts"><div><dt>Built with</dt><dd><code class="xz-code">xsenze.min.css · xsenze.min.js</code></dd></div><div><dt>Its own page</dt><dd><ol class="doc-included"><li><a class="xz-link" href="screens/signup.html">Sign up</a></li></ol></dd></div></dl>
   <div class="doc-viewer" data-doc-viewer="page" data-src="../templates/signup.html" data-title="Signup"></div>
   <h3 id="template-forgot-password">Forgot password</h3>
   <p>One field, then a confirmation that does not reveal whether the account exists.</p>
+  <dl class="doc-facts"><div><dt>Built with</dt><dd><code class="xz-code">xsenze.min.css · xsenze.min.js</code></dd></div><div><dt>Its own page</dt><dd><ol class="doc-included"><li><a class="xz-link" href="screens/forgot-password.html">Forgot password</a></li></ol></dd></div></dl>
   <div class="doc-viewer" data-doc-viewer="page" data-src="../templates/forgot-password.html" data-title="Forgot password"></div>
   <h3 id="template-verify">One-time code</h3>
   <p>Six boxes for the code sent by SMS, sent as soon as the last digit is in. A wrong code empties the boxes and says so, and "Send again" opens after 30 seconds. In this demo the right code is 123456.</p>
+  <dl class="doc-facts"><div><dt>Built with</dt><dd><code class="xz-code">xsenze.min.css · xsenze.min.js</code></dd></div><div><dt>Its own page</dt><dd><ol class="doc-included"><li><a class="xz-link" href="screens/one-time-code.html">One-time code</a></li></ol></dd></div></dl>
   <div class="doc-viewer" data-doc-viewer="page" data-src="../templates/verify.html" data-title="One-time code"></div>
   <h3 id="auth--layout-classes">Layout classes</h3>
   <div class="doc-table-wrap"><table class="doc-table">
@@ -58,6 +181,7 @@
   <p>The application shell: a sidebar that becomes a drawer below 1024px, a sticky top bar, a page header, KPI cards, a searchable table with sorting, pagination and row actions, and a side column for progress and activity.</p>
   <h3 id="template-dashboard">Dashboard layout</h3>
   <p>Shell, KPIs, table, modal form and toast. The button at the top of the sidebar folds it to a rail of icons and remembers the choice, and Courses opens a group of sub-pages.</p>
+  <dl class="doc-facts"><div><dt>Built with</dt><dd><code class="xz-code">xsenze.min.css · xsenze.min.js · xsenze-charts.min.js</code></dd></div><div><dt>Pieces in App screens</dt><dd><ol class="doc-included"><li><a class="xz-link" href="screens/sidebar.html">Sidebar</a></li><li><a class="xz-link" href="screens/page-header.html">Page header</a></li><li><a class="xz-link" href="screens/numbers.html">Key numbers</a></li><li><a class="xz-link" href="screens/charts.html">Charts</a></li><li><a class="xz-link" href="screens/data-table.html">Data table</a></li><li><a class="xz-link" href="screens/progress-activity.html">Progress and activity</a></li></ol></dd></div></dl>
   <div class="doc-viewer" data-doc-viewer="page" data-src="../templates/dashboard.html" data-title="Dashboard layout"></div>
   <h3 id="dashboard--shell-structure">Shell structure</h3>
   <textarea class="doc-snippet" data-lang="html" hidden>
@@ -85,9 +209,11 @@
   <p>Both pages say what happened in plain words and give a way forward. The 500 page shows a reference the person can quote to support.</p>
   <h3 id="template-404">404: page not found</h3>
   <p>Go to the dashboard or go back.</p>
+  <dl class="doc-facts"><div><dt>Built with</dt><dd><code class="xz-code">xsenze.min.css · xsenze.min.js</code></dd></div><div><dt>Its own page</dt><dd><ol class="doc-included"><li><a class="xz-link" href="sections/error-1.html">Error 1</a></li></ol></dd></div></dl>
   <div class="doc-viewer" data-doc-viewer="page" data-src="../templates/404.html" data-title="404: page not found"></div>
   <h3 id="template-500">500: server error</h3>
   <p>Try again or contact support.</p>
+  <dl class="doc-facts"><div><dt>Built with</dt><dd><code class="xz-code">xsenze.min.css · xsenze.min.js</code></dd></div><div><dt>Its own page</dt><dd><ol class="doc-included"><li><a class="xz-link" href="sections/error-2.html">Error 2</a></li></ol></dd></div></dl>
   <div class="doc-viewer" data-doc-viewer="page" data-src="../templates/500.html" data-title="500: server error"></div>
 </section>
 
@@ -96,6 +222,7 @@
   <p>A full product page built from the blocks: hero with a flow diagram, customer names, a module catalogue, three feature rows with live demos, a pricing claim, a closing band and a dark footer. Every section is documented on the <a class="xz-link" href="blocks.html">Blocks</a> page, with its code ready to paste.</p>
   <h3 id="template-landing">Landing page</h3>
   <p>Eight sections, light and dark, with a button that pauses all motion.</p>
+  <dl class="doc-facts"><div><dt>Built with</dt><dd><code class="xz-code">xsenze.min.css · xsenze.min.js</code></dd></div><div><dt>Included sections</dt><dd><ol class="doc-included"><li><a class="xz-link" href="sections/navigation-1.html">Navigation 1</a></li><li><a class="xz-link" href="sections/hero-1.html">Hero 1</a></li><li><a class="xz-link" href="sections/social-proof-1.html">Social proof 1</a></li><li><a class="xz-link" href="sections/showcase-1.html">Showcase 1</a></li><li><a class="xz-link" href="sections/features-1.html">Features 1</a></li><li><a class="xz-link" href="sections/proof-1.html">Proof 1</a></li><li><a class="xz-link" href="sections/cta-1.html">Call to action 1</a></li><li><a class="xz-link" href="sections/footer-1.html">Footer 1</a></li></ol></dd></div></dl>
   <div class="doc-viewer" data-doc-viewer="page" data-src="../templates/landing.html" data-title="Landing page"></div>
 </section>
 
@@ -104,15 +231,19 @@
   <p>A dark site for a small studio in four pages, built from the <a class="xz-link" href="effects.html">Effects</a> pack. The home page: a pixel preloader, a 2.5D scene the camera moves through as you scroll, selected work on a curved screen, a side note beside a photo drawn in dots, and a closing screen with water and small print. The menu opens as an index. The photos are public domain.</p>
   <h3 id="template-portfolio">Portfolio page</h3>
   <p>Scroll inside the viewer to move through the scene. With less motion everything stands still and every word stays readable.</p>
+  <dl class="doc-facts"><div><dt>Built with</dt><dd><code class="xz-code">xsenze.min.css · xsenze.min.js · xsenze-fx.min.css · xsenze-fx.min.js</code></dd></div><div><dt>Included sections</dt><dd><ol class="doc-included"><li><a class="xz-link" href="sections/navigation-2.html">Navigation 2</a></li><li><a class="xz-link" href="sections/hero-2.html">Hero 2</a></li><li><a class="xz-link" href="sections/work-1.html">Work 1</a></li><li><a class="xz-link" href="sections/projects-1.html">Projects 1</a></li><li><a class="xz-link" href="sections/studio-1.html">Studio 1</a></li><li><a class="xz-link" href="sections/about-1.html">About 1</a></li><li><a class="xz-link" href="sections/closing-1.html">Closing 1</a></li></ol></dd></div></dl>
   <div class="doc-viewer" data-doc-viewer="page" data-src="../templates/portfolio.html" data-title="Portfolio"></div>
   <h3 id="template-about">About page</h3>
   <p>Paper colours with a portrait that stays on the left, half photo and half ink dots that the pointer stirs, and numbered sections scrolling past on the right: numbers that roll into place, what the studio does, what matters to it, and a closing line with a button to the contact page. On phones the portrait is a band at the top.</p>
+  <dl class="doc-facts"><div><dt>Built with</dt><dd><code class="xz-code">xsenze.min.css · xsenze.min.js · xsenze-fx.min.css · xsenze-fx.min.js</code></dd></div></dl>
   <div class="doc-viewer" data-doc-viewer="page" data-src="../templates/about.html" data-title="About page"></div>
   <h3 id="template-project">Project page</h3>
   <p>Opened from the project strip as <code class="xz-code">project.html?p=1</code> to <code class="xz-code">7</code>; arrows beside the count and a "Next project" block at the end move between them, and the pictures roll away over a fold as the page scrolls. The first project is written into the page, so it reads without the script. the pictures on the left on the dark page, and the facts on <a class="xz-link" href="effects/paper.html">paper colours</a> on the right, with a back link, a count, a title that melts in, a short lead, a table of facts and a <a class="xz-link" href="components/voice-note.html">voice note</a>. On phones the facts come first.</p>
+  <dl class="doc-facts"><div><dt>Built with</dt><dd><code class="xz-code">xsenze.min.css · xsenze.min.js · xsenze-fx.min.css · xsenze-fx.min.js</code></dd></div></dl>
   <div class="doc-viewer" data-doc-viewer="page" data-src="../templates/project.html" data-title="Project page"></div>
   <h3 id="template-contact">Contact page</h3>
   <p>Paper colours in a <a class="xz-link" href="effects/crt.html#crt--styles">film frame</a>: the city and its live time, a strip of a face drawn in <a class="xz-link" href="effects/split.html">dots</a>, big links whose letters shuffle, and a short form. Point the form at your server.</p>
+  <dl class="doc-facts"><div><dt>Built with</dt><dd><code class="xz-code">xsenze.min.css · xsenze.min.js · xsenze-fx.min.css · xsenze-fx.min.js</code></dd></div><div><dt>Its own page</dt><dd><ol class="doc-included"><li><a class="xz-link" href="sections/contact-1.html">Contact 1</a></li></ol></dd></div></dl>
   <div class="doc-viewer" data-doc-viewer="page" data-src="../templates/contact.html" data-title="Contact page"></div>
 </section>
 
@@ -121,9 +252,11 @@
   <p>Two pages built from the <a class="xz-link" href="tools.html">tools</a>. They load <code class="xz-code">xsenze-tools.min.css</code> and <code class="xz-code">xsenze-tools.min.js</code> after the main files.</p>
   <h3 id="template-settings">Settings</h3>
   <p>Institute settings as panels of rows: theme, text size, formats, class defaults, messages, brand colour with its shades, storage, and a save bar that says when there are changes.</p>
+  <dl class="doc-facts"><div><dt>Built with</dt><dd><code class="xz-code">xsenze.min.css · xsenze.min.js · xsenze-tools.min.css · xsenze-tools.min.js</code></dd></div><div><dt>Pieces in App screens</dt><dd><ol class="doc-included"><li><a class="xz-link" href="screens/appearance.html">Appearance panel</a></li><li><a class="xz-link" href="screens/formats.html">Formats panel</a></li><li><a class="xz-link" href="screens/brand.html">Brand panel</a></li></ol></dd></div></dl>
   <div class="doc-viewer" data-doc-viewer="page" data-src="../templates/settings.html" data-title="Settings"></div>
   <h3 id="template-certificate">Certificate maker</h3>
   <p>A menu bar, a split view with the set-up on the left, a live certificate preview with paper sizes, ink and paper colours with a contrast check, a page strip and an export job.</p>
+  <dl class="doc-facts"><div><dt>Built with</dt><dd><code class="xz-code">xsenze.min.css · xsenze.min.js · xsenze-tools.min.css · xsenze-tools.min.js</code></dd></div><div><dt>Its own page</dt><dd><ol class="doc-included"><li><a class="xz-link" href="screens/certificate.html">Certificate maker</a></li></ol></dd></div></dl>
   <div class="doc-viewer" data-doc-viewer="page" data-src="../templates/certificate.html" data-title="Certificate maker"></div>
 </section>
 

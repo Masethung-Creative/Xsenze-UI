@@ -1,0 +1,37 @@
+# Xsenze skill
+
+> Teaches an AI coding tool to build with the Xsenze UI Kit correctly on the first try: the files, the class and attribute names, tokens, themes and the checks to run.
+
+Give this file to your coding tool before you ask it for a page. Then add a look, a brief or a recipe from the same kit.
+
+## Load the kit
+
+- Every page needs one stylesheet and one script: `xsenze.min.css` and `xsenze.min.js` (with `defer`). Copy the current lines from https://xsenze-ui.vercel.app/docs/getting-started.md.
+- Some parts need an optional pair as well. Each part's page says which: `xsenze-charts` (charts), `xsenze-apps` (chat and quiz), `xsenze-tools` (panels, colour, maths, print) or `xsenze-fx` (effects).
+- No build step. Markup added after the page loads starts with `Xsenze.init(root)`.
+
+## Write markup the kit's way
+
+- Look up each part in the index before writing it: https://xsenze-ui.vercel.app/docs/llms.txt. Every link there is a Markdown copy with the part's markup and settings. Copy that markup, then change the words.
+- Classes start with `xz-` and follow block, element, modifier: `xz-card`, `xz-card__body`, `xz-btn--primary`.
+- Behaviour is switched on with `data-xz-` attributes, such as `data-xz-table`, `data-xz-reveal` or `data-xz-theme-toggle`. Do not write your own script for something a part already does.
+- Use real elements: `button` for actions, `a` for links, `label` for every field, `table` for tables. Keep the `aria-` attributes from the part's markup.
+
+## Colour, type and space
+
+- Never type a colour, size or font into a component. Use the tokens: `var(--xz-text)`, `var(--xz-surface)`, `var(--xz-accent)`, `var(--xz-space-4)`, `var(--xz-radius-surface)`. The list is in https://xsenze-ui.vercel.app/docs/theming.md.
+- Brand colours go in a separate stylesheet after the kit's, with a value for the light and the dark theme for each token you change.
+- Set `data-theme="light"`, `"dark"` or `"auto"` on `html`. A dark band on a light page is `data-theme="dark"` on that band, with `background: var(--xz-bg)`.
+
+## For India
+
+- Money with `₹` and lakh and crore grouping, dates day first (`DD/MM/YYYY` or `1 Dec 2026`), mobile numbers as `+91` and ten digits. `Xsenze.format` has the helpers.
+- Keep Noto Sans in the font stack when the page has Indian-language text.
+
+## Before you hand the page back
+
+1. Every field has a label, every icon-only button has an `aria-label`, every image has `alt`.
+2. Text keeps 4.5:1 contrast in both themes. Do not put light grey text on white.
+3. The page works at 390px wide with no sideways scroll.
+4. Motion stops with "reduce motion": the kit's parts already do, so do not add your own animation without the same check.
+5. Forms post as plain HTML forms: set `action`, `method` and each field's `name`.

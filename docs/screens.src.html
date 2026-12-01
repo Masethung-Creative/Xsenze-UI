@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>App screens · Xsenze UI Kit</title>
+<link rel="stylesheet" href="../dist/xsenze.css">
+<link rel="stylesheet" href="../dist/xsenze-tools.css">
+<link rel="stylesheet" href="../dist/xsenze-fx.css">
+<link rel="stylesheet" href="docs.css">
+<script src="site.generated.js" defer></script>
+<script src="docs.js" defer></script>
+<script src="viewer.js" defer></script>
+<script src="../dist/xsenze.js" defer></script>
+<script src="../dist/xsenze-tools.js" defer></script>
+<script src="../dist/xsenze-fx.js" defer></script>
+<script src="../dist/xsenze-charts.js" defer></script>
+<script src="../dist/xsenze-apps.js" defer></script>
+</head>
+<body class="doc" data-page="screens" data-doc-source>
+<a class="xz-skip-link" href="#main">Skip to content</a>
+<header data-doc-header></header>
+<div class="doc-layout">
+<aside class="doc-toc" data-doc-toc></aside>
+<main id="main" class="doc-main">
+
+<header class="doc-hero">
+  <p class="xz-overline">App screens</p>
+  <h1 class="xz-h1">Screens and pieces for an app</h1>
+  <p class="xz-lead">Sign-in screens, the app shell, numbers, charts, tables and settings panels, each live from a working template. Use a whole screen as it is, or take one piece into your own app.</p>
+</header>
+
+<!-- ================= FAMILY: SIGN IN AND ACCOUNTS ================= -->
+<p class="doc-family-label" id="family-sign-in">Sign in and accounts</p>
+<!-- ================= LOGIN ================= -->
+<section class="doc-section" id="login">
+  <h2>Login</h2>
+  <p>A sign-in screen with a brand panel beside the form from 1024px up, with clear messages under any field that needs fixing.</p>
+  <div class="doc-viewer" data-doc-viewer="page" data-src="../templates/login.html" data-title="Login"></div>
+  <p class="doc-built"><strong>Built from</strong> <a class="xz-link" href="forms/inputs.html">inputs</a>, <a class="xz-link" href="forms/validation.html">form validation</a>, <a class="xz-link" href="components/buttons.html">buttons</a>.</p>
+  <p>From the <a class="xz-link" href="templates.html#auth">sign-in templates</a>. It needs only the main files and posts as a plain form.</p>
+</section>
+
+<!-- ================= SIGN UP ================= -->
+<section class="doc-section" id="signup">
+  <h2>Sign up</h2>
+  <p>A sign-up screen with full name, work email, mobile number, password and role, each with a short hint, beside the same brand panel.</p>
+  <div class="doc-viewer" data-doc-viewer="page" data-src="../templates/signup.html" data-title="Sign up"></div>
+  <p class="doc-built"><strong>Built from</strong> <a class="xz-link" href="forms/inputs.html">inputs</a>, <a class="xz-link" href="forms/choices.html">checkbox</a>, <a class="xz-link" href="forms/validation.html">form validation</a>.</p>
+  <p>From the <a class="xz-link" href="templates.html#auth">sign-in templates</a>. It needs only the main files and posts as a plain form.</p>
+</section>
+
+<!-- ================= FORGOT PASSWORD ================= -->
+<section class="doc-section" id="forgot-password">
+  <h2>Forgot password</h2>
+  <p>One field and one button to send a reset link, with what happens next said plainly.</p>
+  <div class="doc-viewer" data-doc-viewer="page" data-src="../templates/forgot-password.html" data-title="Forgot password"></div>
+  <p class="doc-built"><strong>Built from</strong> <a class="xz-link" href="forms/inputs.html">inputs</a>, <a class="xz-link" href="components/alerts.html">alerts</a>.</p>
+  <p>From the <a class="xz-link" href="templates.html#auth">sign-in templates</a>. It needs only the main files and posts as a plain form.</p>
+</section>
+
+<!-- ================= ONE-TIME CODE ================= -->
+<section class="doc-section" id="one-time-code">
+  <h2>One-time code</h2>
+  <p>The six-digit code screen after sign-in or sign-up, with paste, a resend timer and a way back.</p>
+  <div class="doc-viewer" data-doc-viewer="page" data-src="../templates/verify.html" data-title="One-time code"></div>
+  <p class="doc-built"><strong>Built from</strong> <a class="xz-link" href="forms/otp.html">one-time code</a>, <a class="xz-link" href="components/buttons.html">buttons</a>.</p>
+  <p>From the <a class="xz-link" href="templates.html#auth">sign-in templates</a>. It needs only the main files and posts as a plain form.</p>
+</section>
+
+<!-- ================= FAMILY: APP SHELL ================= -->
+<p class="doc-family-label" id="family-shell">App shell</p>
+<!-- ================= DASHBOARD ================= -->
+<section class="doc-section" id="dashboard">
+  <h2>Dashboard</h2>
+  <p>A whole admin screen: a sidebar, a top bar with search and a user menu, numbers, charts, a table and recent activity, with a drawer for the menu on phones.</p>
+  <div class="doc-viewer" data-doc-viewer="page" data-src="../templates/dashboard.html" data-title="Dashboard"></div>
+  <p class="doc-built"><strong>Built from</strong> <a class="xz-link" href="components/navigation.html">navigation</a>, <a class="xz-link" href="components/table.html">table</a>, <a class="xz-link" href="components/charts.html">charts</a>, <a class="xz-link" href="components/overlays.html">modal and drawer</a>.</p>
+  <p>From the <a class="xz-link" href="templates.html#dashboard">dashboard template</a>. It needs the main files and the <a class="xz-link" href="components/charts.html">charts file</a> for its charts.</p>
+</section>
+
+<!-- ================= SIDEBAR ================= -->
+<section class="doc-section" id="sidebar">
+  <h2>Sidebar</h2>
+  <p>The app sidebar on its own: the product name, grouped links with counts and the signed-in person at the foot.</p>
+  <div class="doc-viewer" data-doc-viewer="fragment" data-template="../templates/dashboard.html" data-section="dash-sidebar" data-title="Sidebar"></div>
+  <p class="doc-built"><strong>Built from</strong> <a class="xz-link" href="components/navigation.html">sidebar</a>, <a class="xz-link" href="components/avatars.html">avatar</a>, <a class="xz-link" href="components/badges.html">badges</a>.</p>
+  <p>From the <a class="xz-link" href="templates.html#dashboard">dashboard template</a>. It needs the main files and the <a class="xz-link" href="components/charts.html">charts file</a> for its charts.</p>
+</section>
+
+<!-- ================= PAGE HEADER ================= -->
+<section class="doc-section" id="page-header">
+  <h2>Page header</h2>
+  <p>The title row at the top of an app page: a title and a line under it, with the page's main actions on the right.</p>
+  <div class="doc-viewer" data-doc-viewer="fragment" data-template="../templates/dashboard.html" data-section="dash-header" data-title="Page header"></div>
+  <p class="doc-built"><strong>Built from</strong> <a class="xz-link" href="components/buttons.html">buttons</a>.</p>
+  <p>From the <a class="xz-link" href="templates.html#dashboard">dashboard template</a>. It needs the main files and the <a class="xz-link" href="components/charts.html">charts file</a> for its charts.</p>
+</section>
+
+<!-- ================= FAMILY: DATA ================= -->
+<p class="doc-family-label" id="family-data">Data</p>
+<!-- ================= KEY NUMBERS ================= -->
+<section class="doc-section" id="numbers">
+  <h2>Key numbers</h2>
+  <p>Four numbers in a row with their change since last month and a small trend line, in two columns on tablets and one on phones.</p>
+  <div class="doc-viewer" data-doc-viewer="fragment" data-template="../templates/dashboard.html" data-section="dash-kpis" data-title="Key numbers"></div>
+  <p class="doc-built"><strong>Built from</strong> <a class="xz-link" href="components/readouts.html">stats</a>, <a class="xz-link" href="components/charts.html">sparklines</a>.</p>
+  <p>From the <a class="xz-link" href="templates.html#dashboard">dashboard template</a>. It needs the main files and the <a class="xz-link" href="components/charts.html">charts file</a> for its charts.</p>
+</section>
+
+<!-- ================= CHARTS ================= -->
+<section class="doc-section" id="charts">
+  <h2>Charts</h2>
+  <p>A revenue chart, a course mix ring and an enrolments chart in cards, each drawn from a table inside it, so the numbers are still there without the script.</p>
+  <div class="doc-viewer" data-doc-viewer="fragment" data-template="../templates/dashboard.html" data-section="dash-charts" data-title="Charts"></div>
+  <p class="doc-built"><strong>Built from</strong> <a class="xz-link" href="components/charts.html">charts</a>, <a class="xz-link" href="components/cards.html">cards</a>.</p>
+  <p>From the <a class="xz-link" href="templates.html#dashboard">dashboard template</a>. It needs the main files and the <a class="xz-link" href="components/charts.html">charts file</a> for its charts.</p>
+</section>
+
+<!-- ================= DATA TABLE ================= -->
+<section class="doc-section" id="data-table">
+  <h2>Data table</h2>
+  <p>Recent enrolments as one card: a toolbar with search and filters, a table that sorts, selects and pages, and a message when a search finds nothing.</p>
+  <div class="doc-viewer" data-doc-viewer="fragment" data-template="../templates/dashboard.html" data-section="dash-table" data-title="Data table"></div>
+  <p class="doc-built"><strong>Built from</strong> <a class="xz-link" href="components/table.html">table</a>, <a class="xz-link" href="components/empty-states.html">empty states</a>, <a class="xz-link" href="components/badges.html">badges</a>.</p>
+  <p>From the <a class="xz-link" href="templates.html#dashboard">dashboard template</a>. It needs the main files and the <a class="xz-link" href="components/charts.html">charts file</a> for its charts.</p>
+</section>
+
+<!-- ================= PROGRESS AND ACTIVITY ================= -->
+<section class="doc-section" id="progress-activity">
+  <h2>Progress and activity</h2>
+  <p>Batch progress bars and a list of recent activity, for the narrow column beside a table.</p>
+  <div class="doc-viewer" data-doc-viewer="fragment" data-template="../templates/dashboard.html" data-section="dash-side" data-title="Progress and activity"></div>
+  <p class="doc-built"><strong>Built from</strong> <a class="xz-link" href="components/loading.html">progress</a>, <a class="xz-link" href="components/list-rows.html">list rows</a>, <a class="xz-link" href="components/timeline.html">timeline</a>.</p>
+  <p>From the <a class="xz-link" href="templates.html#dashboard">dashboard template</a>. It needs the main files and the <a class="xz-link" href="components/charts.html">charts file</a> for its charts.</p>
+</section>
+
+<!-- ================= FAMILY: SETTINGS ================= -->
+<p class="doc-family-label" id="family-settings">Settings</p>
+<!-- ================= SETTINGS ================= -->
+<section class="doc-section" id="settings">
+  <h2>Settings</h2>
+  <p>A whole settings page in two columns of panels, with one save bar at the foot and a confirm before anything is deleted.</p>
+  <div class="doc-viewer" data-doc-viewer="page" data-src="../templates/settings.html" data-title="Settings"></div>
+  <p class="doc-built"><strong>Built from</strong> <a class="xz-link" href="tools/panel.html">panels</a>, <a class="xz-link" href="forms/segmented.html">segmented controls</a>, <a class="xz-link" href="tools/colour.html">colour field</a>.</p>
+  <p>From the <a class="xz-link" href="templates.html#tool-screens">settings template</a>. It needs the <a class="xz-link" href="tools/add-tools.html">tools files</a> as well as the main files.</p>
+</section>
+
+<!-- ================= APPEARANCE PANEL ================= -->
+<section class="doc-section" id="appearance">
+  <h2>Appearance panel</h2>
+  <p>A settings panel with a theme choice in cells and rows of switches and fields, each with its label on the left.</p>
+  <div class="doc-viewer" data-doc-viewer="fragment" data-template="../templates/settings.html" data-section="settings-appearance" data-title="Appearance panel"></div>
+  <p class="doc-built"><strong>Built from</strong> <a class="xz-link" href="tools/panel.html">panel</a>, <a class="xz-link" href="forms/segmented.html">segmented control</a>, <a class="xz-link" href="forms/choices.html">switch</a>.</p>
+  <p>From the <a class="xz-link" href="templates.html#tool-screens">settings template</a>. It needs the <a class="xz-link" href="tools/add-tools.html">tools files</a> as well as the main files.</p>
+</section>
+
+<!-- ================= FORMATS PANEL ================= -->
+<section class="doc-section" id="formats">
+  <h2>Formats panel</h2>
+  <p>Number and date formats chosen in cells: Indian lakh grouping or international, and day-first dates.</p>
+  <div class="doc-viewer" data-doc-viewer="fragment" data-template="../templates/settings.html" data-section="settings-formats" data-title="Formats panel"></div>
+  <p class="doc-built"><strong>Built from</strong> <a class="xz-link" href="tools/panel.html">panel</a>, <a class="xz-link" href="forms/segmented.html">segmented control</a>.</p>
+  <p>From the <a class="xz-link" href="templates.html#tool-screens">settings template</a>. It needs the <a class="xz-link" href="tools/add-tools.html">tools files</a> as well as the main files.</p>
+</section>
+
+<!-- ================= BRAND PANEL ================= -->
+<section class="doc-section" id="brand">
+  <h2>Brand panel</h2>
+  <p>A logo, a brand colour with its shades, and the institute's code and UPI id.</p>
+  <div class="doc-viewer" data-doc-viewer="fragment" data-template="../templates/settings.html" data-section="settings-brand" data-title="Brand panel"></div>
+  <p class="doc-built"><strong>Built from</strong> <a class="xz-link" href="tools/panel.html">panel</a>, <a class="xz-link" href="tools/colour.html">colour field and shades</a>.</p>
+  <p>From the <a class="xz-link" href="templates.html#tool-screens">settings template</a>. It needs the <a class="xz-link" href="tools/add-tools.html">tools files</a> as well as the main files.</p>
+</section>
+
+<!-- ================= FAMILY: TOOL SCREENS ================= -->
+<p class="doc-family-label" id="family-tools">Tool screens</p>
+<!-- ================= CERTIFICATE MAKER ================= -->
+<section class="doc-section" id="certificate">
+  <h2>Certificate maker</h2>
+  <p>A tool screen with a menu bar, a form beside the certificate at its paper size, names filled from a batch list, and printing.</p>
+  <div class="doc-viewer" data-doc-viewer="page" data-src="../templates/certificate.html" data-title="Certificate maker"></div>
+  <p class="doc-built"><strong>Built from</strong> <a class="xz-link" href="components/menu-bar.html">menu bar</a>, <a class="xz-link" href="tools/split-view.html">split view</a>, <a class="xz-link" href="tools/measure.html">measure and paper</a>.</p>
+  <p>From the <a class="xz-link" href="templates.html#tool-screens">tool screen templates</a>. It needs the <a class="xz-link" href="tools/add-tools.html">tools files</a> as well as the main files.</p>
+</section>
+
+
+</main>
+</div>
+<footer data-doc-footer></footer>
+</body>
+</html>

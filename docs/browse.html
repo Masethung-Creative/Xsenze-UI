@@ -5,7 +5,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:,">
 <title>Browse · Xsenze UI Kit</title>
-<meta name="description" content="Every part of the Xsenze UI Kit in one place: 107 parts with live previews, to search and filter by area and family.">
+<meta name="description" content="Every part of the Xsenze UI Kit in one place: 141 parts with live previews, to search and filter by area and family.">
 <link rel="stylesheet" href="../dist/xsenze.css">
 <link rel="stylesheet" href="../dist/xsenze-tools.css">
 <link rel="stylesheet" href="../dist/xsenze-fx.css">
@@ -29,14 +29,14 @@
 <header class="doc-hero">
   <p class="xz-overline">Browse</p>
   <h1 class="xz-h1">Every part in one place</h1>
-  <p class="xz-lead">All 107 parts of the kit, each with a small live preview. Search by name or use, pick an area and a family, or show only what is new. Open a part for its full page, then come back to the same results.</p>
+  <p class="xz-lead">All 141 parts of the kit, each with a small live preview. Search by name or use, pick an area and a family, or show only what is new. Open a part for its full page, then come back to the same results.</p>
 </header>
 
 <div class="doc-browse" data-doc-browse>
   <div class="doc-browse__bar">
     <div class="xz-input-group doc-browse__search">
       <i data-xz-icon="search" data-size="sm" class="xz-input-group__icon"></i>
-      <input class="xz-input" id="browse-q" type="search" placeholder="Search 107 parts" aria-label="Search parts" autocomplete="off">
+      <input class="xz-input" id="browse-q" type="search" placeholder="Search 141 parts" aria-label="Search parts" autocomplete="off">
     </div>
     <label class="doc-browse__sort"><span>Sort</span>
       <select class="xz-select" id="browse-sort">
@@ -47,9 +47,11 @@
     </label>
   </div>
   <div class="doc-browse__chips" role="group" aria-label="Area">
-    <button class="xz-chip" type="button" data-area="" aria-pressed="true">All<span class="doc-browse__n">107</span></button>
+    <button class="xz-chip" type="button" data-area="" aria-pressed="true">All<span class="doc-browse__n">141</span></button>
     <button class="xz-chip" type="button" data-area="components" aria-pressed="false">Components<span class="doc-browse__n">49</span></button>
     <button class="xz-chip" type="button" data-area="forms" aria-pressed="false">Forms<span class="doc-browse__n">16</span></button>
+    <button class="xz-chip" type="button" data-area="sections" aria-pressed="false">Sections<span class="doc-browse__n">18</span></button>
+    <button class="xz-chip" type="button" data-area="screens" aria-pressed="false">App screens<span class="doc-browse__n">16</span></button>
     <button class="xz-chip" type="button" data-area="effects" aria-pressed="false">Effects<span class="doc-browse__n">26</span></button>
     <button class="xz-chip" type="button" data-area="tools" aria-pressed="false">Tools<span class="doc-browse__n">7</span></button>
     <button class="xz-chip" type="button" data-area="foundations" aria-pressed="false">Foundations<span class="doc-browse__n">9</span></button>
@@ -81,6 +83,27 @@
     <button class="xz-chip" type="button" data-family="forms:family-files" aria-pressed="false">Files<span class="doc-browse__n">1</span></button>
     <button class="xz-chip" type="button" data-family="forms:family-lists" aria-pressed="false">Lists<span class="doc-browse__n">1</span></button>
   </div>
+  <div class="doc-browse__chips doc-browse__families" role="group" aria-label="Families in Sections" data-for="sections" hidden>
+    <button class="xz-chip" type="button" data-family="" aria-pressed="true">All sections<span class="doc-browse__n">18</span></button>
+    <button class="xz-chip" type="button" data-family="sections:family-navigation" aria-pressed="false">Navigation<span class="doc-browse__n">2</span></button>
+    <button class="xz-chip" type="button" data-family="sections:family-hero" aria-pressed="false">Hero<span class="doc-browse__n">2</span></button>
+    <button class="xz-chip" type="button" data-family="sections:family-proof" aria-pressed="false">Social proof and numbers<span class="doc-browse__n">2</span></button>
+    <button class="xz-chip" type="button" data-family="sections:family-features" aria-pressed="false">Features<span class="doc-browse__n">2</span></button>
+    <button class="xz-chip" type="button" data-family="sections:family-work" aria-pressed="false">Work and projects<span class="doc-browse__n">3</span></button>
+    <button class="xz-chip" type="button" data-family="sections:family-about" aria-pressed="false">About<span class="doc-browse__n">1</span></button>
+    <button class="xz-chip" type="button" data-family="sections:family-cta" aria-pressed="false">Call to action and closing<span class="doc-browse__n">2</span></button>
+    <button class="xz-chip" type="button" data-family="sections:family-contact" aria-pressed="false">Contact<span class="doc-browse__n">1</span></button>
+    <button class="xz-chip" type="button" data-family="sections:family-footer" aria-pressed="false">Footer<span class="doc-browse__n">1</span></button>
+    <button class="xz-chip" type="button" data-family="sections:family-errors" aria-pressed="false">Error pages<span class="doc-browse__n">2</span></button>
+  </div>
+  <div class="doc-browse__chips doc-browse__families" role="group" aria-label="Families in App screens" data-for="screens" hidden>
+    <button class="xz-chip" type="button" data-family="" aria-pressed="true">All app screens<span class="doc-browse__n">16</span></button>
+    <button class="xz-chip" type="button" data-family="screens:family-sign-in" aria-pressed="false">Sign in and accounts<span class="doc-browse__n">4</span></button>
+    <button class="xz-chip" type="button" data-family="screens:family-shell" aria-pressed="false">App shell<span class="doc-browse__n">3</span></button>
+    <button class="xz-chip" type="button" data-family="screens:family-data" aria-pressed="false">Data<span class="doc-browse__n">4</span></button>
+    <button class="xz-chip" type="button" data-family="screens:family-settings" aria-pressed="false">Settings<span class="doc-browse__n">4</span></button>
+    <button class="xz-chip" type="button" data-family="screens:family-tools" aria-pressed="false">Tool screens<span class="doc-browse__n">1</span></button>
+  </div>
   <div class="doc-browse__chips doc-browse__families" role="group" aria-label="Families in Effects" data-for="effects" hidden>
     <button class="xz-chip" type="button" data-family="" aria-pressed="true">All effects<span class="doc-browse__n">26</span></button>
     <button class="xz-chip" type="button" data-family="effects:family-pictures" aria-pressed="false">Pictures<span class="doc-browse__n">7</span></button>
@@ -105,7 +128,7 @@
     <button class="xz-chip" type="button" data-family="foundations:family-shape-and-motion" aria-pressed="false">Shape and motion<span class="doc-browse__n">2</span></button>
     <button class="xz-chip" type="button" data-family="foundations:family-pictures-and-brand" aria-pressed="false">Pictures and brand<span class="doc-browse__n">3</span></button>
   </div>
-  <p class="doc-browse__count" id="browse-count" role="status">107 parts</p>
+  <p class="doc-browse__count" id="browse-count" role="status">141 parts</p>
   <ul class="doc-tiles doc-browse__grid">
   <li class="doc-tile" data-area="components" data-family="components:family-actions" data-name="Buttons" data-words="buttons actions components use a button for an action and a link for navigation. give each screen one primary button, and label it with a verb and an object: &quot;save changes&quot;, not &quot;ok&quot;.">
     <div class="doc-tile__preview" aria-hidden="true" inert><template><div class="doc-tile__stage doc-tile__stage--row"><button class="xz-btn xz-btn--primary" type="button">Save changes</button>
@@ -3018,6 +3041,210 @@
     <p class="doc-tile__where">Forms · Lists</p>
     <p class="doc-tile__text">Pick items into a second list and put them in order: the columns a table shows, the learners in a batch, the subjects on a report card.</p>
   </li>
+  <li class="doc-tile" data-area="sections" data-family="sections:family-navigation" data-name="Navigation 1" data-words="navigation 1 navigation sections a bar that sits over the hero and turns frosted as the page scrolls, with a reading-progress line, a motion button and a theme button. on phones its links fold away and the actions stay.">
+    <div class="doc-tile__preview" aria-hidden="true" inert><template><div class="doc-tile__stage doc-tile__stage--frame"><iframe class="doc-tile__frame" src="section-frame.html?t=landing&amp;s=navigation" loading="lazy" tabindex="-1" title=""></iframe></div></template></div>
+    <a class="doc-tile__link" href="sections/navigation-1.html?from=browse"><span class="doc-tile__name">Navigation 1</span></a>
+    <p class="doc-tile__where">Sections · Navigation</p>
+    <p class="doc-tile__text">A bar that sits over the hero and turns frosted as the page scrolls, with a reading-progress line, a motion button and a theme button.</p>
+  </li>
+  <li class="doc-tile" data-area="sections" data-family="sections:family-navigation" data-name="Navigation 2" data-words="navigation 2 navigation sections a thin bar for a studio site over dark pictures: the name on the left, and on the right a &quot;let's talk&quot; link with a live dot and a menu word that opens the full-screen menu.">
+    <div class="doc-tile__preview" aria-hidden="true" inert><template><div class="doc-tile__stage doc-tile__stage--frame"><iframe class="doc-tile__frame" src="section-frame.html?t=portfolio&amp;s=studio-navigation" loading="lazy" tabindex="-1" title=""></iframe></div></template></div>
+    <a class="doc-tile__link" href="sections/navigation-2.html?from=browse"><span class="doc-tile__name">Navigation 2</span></a>
+    <p class="doc-tile__where">Sections · Navigation</p>
+    <p class="doc-tile__text">A thin bar for a studio site over dark pictures: the name on the left, and on the right a "Let's talk" link with a live dot and a Menu word that opens the full-screen menu.</p>
+  </li>
+  <li class="doc-tile" data-area="sections" data-family="sections:family-hero" data-name="Hero 1" data-words="hero 1 hero sections a hero on a dot field: an eyebrow line, a headline with a word that changes, two buttons, an install command with a copy button, and a flow of small cards that shows the product working.">
+    <div class="doc-tile__preview" aria-hidden="true" inert><template><div class="doc-tile__stage doc-tile__stage--frame"><iframe class="doc-tile__frame" src="section-frame.html?t=landing&amp;s=hero" loading="lazy" tabindex="-1" title=""></iframe></div></template></div>
+    <a class="doc-tile__link" href="sections/hero-1.html?from=browse"><span class="doc-tile__name">Hero 1</span></a>
+    <p class="doc-tile__where">Sections · Hero</p>
+    <p class="doc-tile__text">A hero on a dot field: an eyebrow line, a headline with a word that changes, two buttons, an install command with a copy button, and a flow of small cards that shows the product working.</p>
+  </li>
+  <li class="doc-tile" data-area="sections" data-family="sections:family-hero" data-name="Hero 2" data-words="hero 2 hero sections a full-screen portrait built from small cubes on an old-tv screen, with a glitching headline, a short line and a hint to scroll.">
+    <div class="doc-tile__preview" aria-hidden="true" inert><template><div class="doc-tile__stage doc-tile__stage--frame"><iframe class="doc-tile__frame" src="section-frame.html?t=portfolio&amp;s=studio-hero" loading="lazy" tabindex="-1" title=""></iframe></div></template></div>
+    <a class="doc-tile__link" href="sections/hero-2.html?from=browse"><span class="doc-tile__name">Hero 2</span></a>
+    <p class="doc-tile__where">Sections · Hero</p>
+    <p class="doc-tile__text">A full-screen portrait built from small cubes on an old-TV screen, with a glitching headline, a short line and a hint to scroll.</p>
+  </li>
+  <li class="doc-tile" data-area="sections" data-family="sections:family-proof" data-name="Social proof 1" data-words="social proof 1 social proof and numbers sections a row of names that slides past and four numbers that rise in turn, for the strip under a hero.">
+    <div class="doc-tile__preview" aria-hidden="true" inert><template><div class="doc-tile__stage doc-tile__stage--frame"><iframe class="doc-tile__frame" src="section-frame.html?t=landing&amp;s=social-proof" loading="lazy" tabindex="-1" title=""></iframe></div></template></div>
+    <a class="doc-tile__link" href="sections/social-proof-1.html?from=browse"><span class="doc-tile__name">Social proof 1</span></a>
+    <p class="doc-tile__where">Sections · Social proof and numbers</p>
+    <p class="doc-tile__text">A row of names that slides past and four numbers that rise in turn, for the strip under a hero.</p>
+  </li>
+  <li class="doc-tile" data-area="sections" data-family="sections:family-proof" data-name="Proof 1" data-words="proof 1 social proof and numbers sections a dark command window that types out a line once, beside a few facts, to show something real instead of describing it.">
+    <div class="doc-tile__preview" aria-hidden="true" inert><template><div class="doc-tile__stage doc-tile__stage--frame"><iframe class="doc-tile__frame" src="section-frame.html?t=landing&amp;s=proof" loading="lazy" tabindex="-1" title=""></iframe></div></template></div>
+    <a class="doc-tile__link" href="sections/proof-1.html?from=browse"><span class="doc-tile__name">Proof 1</span></a>
+    <p class="doc-tile__where">Sections · Social proof and numbers</p>
+    <p class="doc-tile__text">A dark command window that types out a line once, beside a few facts, to show something real instead of describing it.</p>
+  </li>
+  <li class="doc-tile" data-area="sections" data-family="sections:family-features" data-name="Features 1" data-words="features 1 features sections feature rows that alternate sides, each with a working demo: a command palette, a comparison and a ledger that play when they come on screen.">
+    <div class="doc-tile__preview" aria-hidden="true" inert><template><div class="doc-tile__stage doc-tile__stage--frame"><iframe class="doc-tile__frame" src="section-frame.html?t=landing&amp;s=features" loading="lazy" tabindex="-1" title=""></iframe></div></template></div>
+    <a class="doc-tile__link" href="sections/features-1.html?from=browse"><span class="doc-tile__name">Features 1</span></a>
+    <p class="doc-tile__where">Sections · Features</p>
+    <p class="doc-tile__text">Feature rows that alternate sides, each with a working demo: a command palette, a comparison and a ledger that play when they come on screen.</p>
+  </li>
+  <li class="doc-tile" data-area="sections" data-family="sections:family-features" data-name="Showcase 1" data-words="showcase 1 features sections tabs that open one group of cards at a time, with cards that tip slightly near the screen edges, for showing who a product is for.">
+    <div class="doc-tile__preview" aria-hidden="true" inert><template><div class="doc-tile__stage doc-tile__stage--frame"><iframe class="doc-tile__frame" src="section-frame.html?t=landing&amp;s=showcase" loading="lazy" tabindex="-1" title=""></iframe></div></template></div>
+    <a class="doc-tile__link" href="sections/showcase-1.html?from=browse"><span class="doc-tile__name">Showcase 1</span></a>
+    <p class="doc-tile__where">Sections · Features</p>
+    <p class="doc-tile__text">Tabs that open one group of cards at a time, with cards that tip slightly near the screen edges, for showing who a product is for.</p>
+  </li>
+  <li class="doc-tile" data-area="sections" data-family="sections:family-work" data-name="Work 1" data-words="work 1 work and projects sections selected work on a curved screen: a numbered list of projects on one side, and the picture of the chosen one on a bulging glass screen that glitches as it changes.">
+    <div class="doc-tile__preview" aria-hidden="true" inert><template><div class="doc-tile__stage doc-tile__stage--frame"><iframe class="doc-tile__frame" src="section-frame.html?t=portfolio&amp;s=studio-work" loading="lazy" tabindex="-1" title=""></iframe></div></template></div>
+    <a class="doc-tile__link" href="sections/work-1.html?from=browse"><span class="doc-tile__name">Work 1</span></a>
+    <p class="doc-tile__where">Sections · Work and projects</p>
+    <p class="doc-tile__text">Selected work on a curved screen: a numbered list of projects on one side, and the picture of the chosen one on a bulging glass screen that glitches as it changes.</p>
+  </li>
+  <li class="doc-tile" data-area="sections" data-family="sections:family-work" data-name="Projects 1" data-words="projects 1 work and projects sections every project on a strip seen through a wide lens, with filters by kind and a switch to a grid whose pictures roll away as it scrolls.">
+    <div class="doc-tile__preview" aria-hidden="true" inert><template><div class="doc-tile__stage doc-tile__stage--frame"><iframe class="doc-tile__frame" src="section-frame.html?t=portfolio&amp;s=studio-projects" loading="lazy" tabindex="-1" title=""></iframe></div></template></div>
+    <a class="doc-tile__link" href="sections/projects-1.html?from=browse"><span class="doc-tile__name">Projects 1</span></a>
+    <p class="doc-tile__where">Sections · Work and projects</p>
+    <p class="doc-tile__text">Every project on a strip seen through a wide lens, with filters by kind and a switch to a grid whose pictures roll away as it scrolls.</p>
+  </li>
+  <li class="doc-tile" data-area="sections" data-family="sections:family-work" data-name="Studio 1" data-words="studio 1 work and projects sections a full-screen room on warm film that the pointer wears away like an ink brush, with titles that melt into view.">
+    <div class="doc-tile__preview" aria-hidden="true" inert><template><div class="doc-tile__stage doc-tile__stage--frame"><iframe class="doc-tile__frame" src="section-frame.html?t=portfolio&amp;s=studio-room" loading="lazy" tabindex="-1" title=""></iframe></div></template></div>
+    <a class="doc-tile__link" href="sections/studio-1.html?from=browse"><span class="doc-tile__name">Studio 1</span></a>
+    <p class="doc-tile__where">Sections · Work and projects</p>
+    <p class="doc-tile__text">A full-screen room on warm film that the pointer wears away like an ink brush, with titles that melt into view.</p>
+  </li>
+  <li class="doc-tile" data-area="sections" data-family="sections:family-about" data-name="About 1" data-words="about 1 about sections a side note beside a photo drawn in ink dots: a label, a lead line, a short paragraph and a link.">
+    <div class="doc-tile__preview" aria-hidden="true" inert><template><div class="doc-tile__stage doc-tile__stage--frame"><iframe class="doc-tile__frame" src="section-frame.html?t=portfolio&amp;s=studio-about" loading="lazy" tabindex="-1" title=""></iframe></div></template></div>
+    <a class="doc-tile__link" href="sections/about-1.html?from=browse"><span class="doc-tile__name">About 1</span></a>
+    <p class="doc-tile__where">Sections · About</p>
+    <p class="doc-tile__text">A side note beside a photo drawn in ink dots: a label, a lead line, a short paragraph and a link.</p>
+  </li>
+  <li class="doc-tile" data-area="sections" data-family="sections:family-cta" data-name="Call to action 1" data-words="call to action 1 call to action and closing sections a dark band that opens out like a curtain as it scrolls in, on a dot field, with the main button, a second one and three short facts.">
+    <div class="doc-tile__preview" aria-hidden="true" inert><template><div class="doc-tile__stage doc-tile__stage--frame"><iframe class="doc-tile__frame" src="section-frame.html?t=landing&amp;s=cta" loading="lazy" tabindex="-1" title=""></iframe></div></template></div>
+    <a class="doc-tile__link" href="sections/cta-1.html?from=browse"><span class="doc-tile__name">Call to action 1</span></a>
+    <p class="doc-tile__where">Sections · Call to action and closing</p>
+    <p class="doc-tile__text">A dark band that opens out like a curtain as it scrolls in, on a dot field, with the main button, a second one and three short facts.</p>
+  </li>
+  <li class="doc-tile" data-area="sections" data-family="sections:family-cta" data-name="Closing 1" data-words="closing 1 call to action and closing sections the last screen of a studio site: the whole photo in depth behind a glitching question, contact links that shuffle their letters, and the small print.">
+    <div class="doc-tile__preview" aria-hidden="true" inert><template><div class="doc-tile__stage doc-tile__stage--frame"><iframe class="doc-tile__frame" src="section-frame.html?t=portfolio&amp;s=studio-closing" loading="lazy" tabindex="-1" title=""></iframe></div></template></div>
+    <a class="doc-tile__link" href="sections/closing-1.html?from=browse"><span class="doc-tile__name">Closing 1</span></a>
+    <p class="doc-tile__where">Sections · Call to action and closing</p>
+    <p class="doc-tile__text">The last screen of a studio site: the whole photo in depth behind a glitching question, contact links that shuffle their letters, and the small print.</p>
+  </li>
+  <li class="doc-tile" data-area="sections" data-family="sections:family-contact" data-name="Contact 1" data-words="contact 1 contact sections a whole contact screen on paper colours in a film frame: the city and its live time, a face drawn in dots, big links and a short form.">
+    <div class="doc-tile__preview" aria-hidden="true" inert><template><div class="doc-tile__stage doc-tile__stage--frame"><iframe class="doc-tile__frame" src="section-frame.html?t=contact&amp;s=studio-contact" loading="lazy" tabindex="-1" title=""></iframe></div></template></div>
+    <a class="doc-tile__link" href="sections/contact-1.html?from=browse"><span class="doc-tile__name">Contact 1</span></a>
+    <p class="doc-tile__where">Sections · Contact</p>
+    <p class="doc-tile__text">A whole contact screen on paper colours in a film frame: the city and its live time, a face drawn in dots, big links and a short form.</p>
+  </li>
+  <li class="doc-tile" data-area="sections" data-family="sections:family-footer" data-name="Footer 1" data-words="footer 1 footer sections link columns, a big wordmark and a theme switch, for the foot of a product site.">
+    <div class="doc-tile__preview" aria-hidden="true" inert><template><div class="doc-tile__stage doc-tile__stage--frame"><iframe class="doc-tile__frame" src="section-frame.html?t=landing&amp;s=footer" loading="lazy" tabindex="-1" title=""></iframe></div></template></div>
+    <a class="doc-tile__link" href="sections/footer-1.html?from=browse"><span class="doc-tile__name">Footer 1</span></a>
+    <p class="doc-tile__where">Sections · Footer</p>
+    <p class="doc-tile__text">Link columns, a big wordmark and a theme switch, for the foot of a product site.</p>
+  </li>
+  <li class="doc-tile" data-area="sections" data-family="sections:family-errors" data-name="Error 1" data-words="error 1 error pages sections page not found: a large 404, one line that says what happened, and the ways back.">
+    <div class="doc-tile__preview" aria-hidden="true" inert><template><div class="doc-tile__stage doc-tile__stage--frame"><iframe class="doc-tile__frame" src="section-frame.html?t=404&amp;s=error-404" loading="lazy" tabindex="-1" title=""></iframe></div></template></div>
+    <a class="doc-tile__link" href="sections/error-1.html?from=browse"><span class="doc-tile__name">Error 1</span></a>
+    <p class="doc-tile__where">Sections · Error pages</p>
+    <p class="doc-tile__text">Page not found: a large 404, one line that says what happened, and the ways back.</p>
+  </li>
+  <li class="doc-tile" data-area="sections" data-family="sections:family-errors" data-name="Error 2" data-words="error 2 error pages sections something went wrong on the server: a 500 with a calm line, a retry button and a place for the request id to quote to support.">
+    <div class="doc-tile__preview" aria-hidden="true" inert><template><div class="doc-tile__stage doc-tile__stage--frame"><iframe class="doc-tile__frame" src="section-frame.html?t=500&amp;s=error-500" loading="lazy" tabindex="-1" title=""></iframe></div></template></div>
+    <a class="doc-tile__link" href="sections/error-2.html?from=browse"><span class="doc-tile__name">Error 2</span></a>
+    <p class="doc-tile__where">Sections · Error pages</p>
+    <p class="doc-tile__text">Something went wrong on the server: a 500 with a calm line, a retry button and a place for the request id to quote to support.</p>
+  </li>
+  <li class="doc-tile" data-area="screens" data-family="screens:family-sign-in" data-name="Login" data-words="login sign in and accounts app screens a sign-in screen with a brand panel beside the form from 1024px up, with clear messages under any field that needs fixing.">
+    <div class="doc-tile__preview" aria-hidden="true" inert><template><div class="doc-tile__stage doc-tile__stage--frame"><iframe class="doc-tile__frame" src="section-frame.html?t=login" loading="lazy" tabindex="-1" title=""></iframe></div></template></div>
+    <a class="doc-tile__link" href="screens/login.html?from=browse"><span class="doc-tile__name">Login</span></a>
+    <p class="doc-tile__where">App screens · Sign in and accounts</p>
+    <p class="doc-tile__text">A sign-in screen with a brand panel beside the form from 1024px up, with clear messages under any field that needs fixing.</p>
+  </li>
+  <li class="doc-tile" data-area="screens" data-family="screens:family-sign-in" data-name="Sign up" data-words="sign up sign in and accounts app screens a sign-up screen with full name, work email, mobile number, password and role, each with a short hint, beside the same brand panel.">
+    <div class="doc-tile__preview" aria-hidden="true" inert><template><div class="doc-tile__stage doc-tile__stage--frame"><iframe class="doc-tile__frame" src="section-frame.html?t=signup" loading="lazy" tabindex="-1" title=""></iframe></div></template></div>
+    <a class="doc-tile__link" href="screens/signup.html?from=browse"><span class="doc-tile__name">Sign up</span></a>
+    <p class="doc-tile__where">App screens · Sign in and accounts</p>
+    <p class="doc-tile__text">A sign-up screen with full name, work email, mobile number, password and role, each with a short hint, beside the same brand panel.</p>
+  </li>
+  <li class="doc-tile" data-area="screens" data-family="screens:family-sign-in" data-name="Forgot password" data-words="forgot password sign in and accounts app screens one field and one button to send a reset link, with what happens next said plainly.">
+    <div class="doc-tile__preview" aria-hidden="true" inert><template><div class="doc-tile__stage doc-tile__stage--frame"><iframe class="doc-tile__frame" src="section-frame.html?t=forgot-password" loading="lazy" tabindex="-1" title=""></iframe></div></template></div>
+    <a class="doc-tile__link" href="screens/forgot-password.html?from=browse"><span class="doc-tile__name">Forgot password</span></a>
+    <p class="doc-tile__where">App screens · Sign in and accounts</p>
+    <p class="doc-tile__text">One field and one button to send a reset link, with what happens next said plainly.</p>
+  </li>
+  <li class="doc-tile" data-area="screens" data-family="screens:family-sign-in" data-name="One-time code" data-words="one-time code sign in and accounts app screens the six-digit code screen after sign-in or sign-up, with paste, a resend timer and a way back.">
+    <div class="doc-tile__preview" aria-hidden="true" inert><template><div class="doc-tile__stage doc-tile__stage--frame"><iframe class="doc-tile__frame" src="section-frame.html?t=verify" loading="lazy" tabindex="-1" title=""></iframe></div></template></div>
+    <a class="doc-tile__link" href="screens/one-time-code.html?from=browse"><span class="doc-tile__name">One-time code</span></a>
+    <p class="doc-tile__where">App screens · Sign in and accounts</p>
+    <p class="doc-tile__text">The six-digit code screen after sign-in or sign-up, with paste, a resend timer and a way back.</p>
+  </li>
+  <li class="doc-tile" data-area="screens" data-family="screens:family-shell" data-name="Dashboard" data-words="dashboard app shell app screens a whole admin screen: a sidebar, a top bar with search and a user menu, numbers, charts, a table and recent activity, with a drawer for the menu on phones.">
+    <div class="doc-tile__preview" aria-hidden="true" inert><template><div class="doc-tile__stage doc-tile__stage--frame"><iframe class="doc-tile__frame" src="section-frame.html?t=dashboard" loading="lazy" tabindex="-1" title=""></iframe></div></template></div>
+    <a class="doc-tile__link" href="screens/dashboard.html?from=browse"><span class="doc-tile__name">Dashboard</span></a>
+    <p class="doc-tile__where">App screens · App shell</p>
+    <p class="doc-tile__text">A whole admin screen: a sidebar, a top bar with search and a user menu, numbers, charts, a table and recent activity, with a drawer for the menu on phones.</p>
+  </li>
+  <li class="doc-tile" data-area="screens" data-family="screens:family-shell" data-name="Sidebar" data-words="sidebar app shell app screens the app sidebar on its own: the product name, grouped links with counts and the signed-in person at the foot.">
+    <div class="doc-tile__preview" aria-hidden="true" inert><template><div class="doc-tile__stage doc-tile__stage--frame"><iframe class="doc-tile__frame" src="section-frame.html?t=dashboard&amp;s=dash-sidebar" loading="lazy" tabindex="-1" title=""></iframe></div></template></div>
+    <a class="doc-tile__link" href="screens/sidebar.html?from=browse"><span class="doc-tile__name">Sidebar</span></a>
+    <p class="doc-tile__where">App screens · App shell</p>
+    <p class="doc-tile__text">The app sidebar on its own: the product name, grouped links with counts and the signed-in person at the foot.</p>
+  </li>
+  <li class="doc-tile" data-area="screens" data-family="screens:family-shell" data-name="Page header" data-words="page header app shell app screens the title row at the top of an app page: a title and a line under it, with the page's main actions on the right.">
+    <div class="doc-tile__preview" aria-hidden="true" inert><template><div class="doc-tile__stage doc-tile__stage--frame"><iframe class="doc-tile__frame" src="section-frame.html?t=dashboard&amp;s=dash-header" loading="lazy" tabindex="-1" title=""></iframe></div></template></div>
+    <a class="doc-tile__link" href="screens/page-header.html?from=browse"><span class="doc-tile__name">Page header</span></a>
+    <p class="doc-tile__where">App screens · App shell</p>
+    <p class="doc-tile__text">The title row at the top of an app page: a title and a line under it, with the page's main actions on the right.</p>
+  </li>
+  <li class="doc-tile" data-area="screens" data-family="screens:family-data" data-name="Key numbers" data-words="key numbers data app screens four numbers in a row with their change since last month and a small trend line, in two columns on tablets and one on phones.">
+    <div class="doc-tile__preview" aria-hidden="true" inert><template><div class="doc-tile__stage doc-tile__stage--frame"><iframe class="doc-tile__frame" src="section-frame.html?t=dashboard&amp;s=dash-kpis" loading="lazy" tabindex="-1" title=""></iframe></div></template></div>
+    <a class="doc-tile__link" href="screens/numbers.html?from=browse"><span class="doc-tile__name">Key numbers</span></a>
+    <p class="doc-tile__where">App screens · Data</p>
+    <p class="doc-tile__text">Four numbers in a row with their change since last month and a small trend line, in two columns on tablets and one on phones.</p>
+  </li>
+  <li class="doc-tile" data-area="screens" data-family="screens:family-data" data-name="Charts" data-words="charts data app screens a revenue chart, a course mix ring and an enrolments chart in cards, each drawn from a table inside it, so the numbers are still there without the script.">
+    <div class="doc-tile__preview" aria-hidden="true" inert><template><div class="doc-tile__stage doc-tile__stage--frame"><iframe class="doc-tile__frame" src="section-frame.html?t=dashboard&amp;s=dash-charts" loading="lazy" tabindex="-1" title=""></iframe></div></template></div>
+    <a class="doc-tile__link" href="screens/charts.html?from=browse"><span class="doc-tile__name">Charts</span></a>
+    <p class="doc-tile__where">App screens · Data</p>
+    <p class="doc-tile__text">A revenue chart, a course mix ring and an enrolments chart in cards, each drawn from a table inside it, so the numbers are still there without the script.</p>
+  </li>
+  <li class="doc-tile" data-area="screens" data-family="screens:family-data" data-name="Data table" data-words="data table data app screens recent enrolments as one card: a toolbar with search and filters, a table that sorts, selects and pages, and a message when a search finds nothing.">
+    <div class="doc-tile__preview" aria-hidden="true" inert><template><div class="doc-tile__stage doc-tile__stage--frame"><iframe class="doc-tile__frame" src="section-frame.html?t=dashboard&amp;s=dash-table" loading="lazy" tabindex="-1" title=""></iframe></div></template></div>
+    <a class="doc-tile__link" href="screens/data-table.html?from=browse"><span class="doc-tile__name">Data table</span></a>
+    <p class="doc-tile__where">App screens · Data</p>
+    <p class="doc-tile__text">Recent enrolments as one card: a toolbar with search and filters, a table that sorts, selects and pages, and a message when a search finds nothing.</p>
+  </li>
+  <li class="doc-tile" data-area="screens" data-family="screens:family-data" data-name="Progress and activity" data-words="progress and activity data app screens batch progress bars and a list of recent activity, for the narrow column beside a table.">
+    <div class="doc-tile__preview" aria-hidden="true" inert><template><div class="doc-tile__stage doc-tile__stage--frame"><iframe class="doc-tile__frame" src="section-frame.html?t=dashboard&amp;s=dash-side" loading="lazy" tabindex="-1" title=""></iframe></div></template></div>
+    <a class="doc-tile__link" href="screens/progress-activity.html?from=browse"><span class="doc-tile__name">Progress and activity</span></a>
+    <p class="doc-tile__where">App screens · Data</p>
+    <p class="doc-tile__text">Batch progress bars and a list of recent activity, for the narrow column beside a table.</p>
+  </li>
+  <li class="doc-tile" data-area="screens" data-family="screens:family-settings" data-name="Settings" data-words="settings settings app screens a whole settings page in two columns of panels, with one save bar at the foot and a confirm before anything is deleted.">
+    <div class="doc-tile__preview" aria-hidden="true" inert><template><div class="doc-tile__stage doc-tile__stage--frame"><iframe class="doc-tile__frame" src="section-frame.html?t=settings" loading="lazy" tabindex="-1" title=""></iframe></div></template></div>
+    <a class="doc-tile__link" href="screens/settings.html?from=browse"><span class="doc-tile__name">Settings</span></a>
+    <p class="doc-tile__where">App screens · Settings</p>
+    <p class="doc-tile__text">A whole settings page in two columns of panels, with one save bar at the foot and a confirm before anything is deleted.</p>
+  </li>
+  <li class="doc-tile" data-area="screens" data-family="screens:family-settings" data-name="Appearance panel" data-words="appearance panel settings app screens a settings panel with a theme choice in cells and rows of switches and fields, each with its label on the left.">
+    <div class="doc-tile__preview" aria-hidden="true" inert><template><div class="doc-tile__stage doc-tile__stage--frame"><iframe class="doc-tile__frame" src="section-frame.html?t=settings&amp;s=settings-appearance" loading="lazy" tabindex="-1" title=""></iframe></div></template></div>
+    <a class="doc-tile__link" href="screens/appearance.html?from=browse"><span class="doc-tile__name">Appearance panel</span></a>
+    <p class="doc-tile__where">App screens · Settings</p>
+    <p class="doc-tile__text">A settings panel with a theme choice in cells and rows of switches and fields, each with its label on the left.</p>
+  </li>
+  <li class="doc-tile" data-area="screens" data-family="screens:family-settings" data-name="Formats panel" data-words="formats panel settings app screens number and date formats chosen in cells: indian lakh grouping or international, and day-first dates.">
+    <div class="doc-tile__preview" aria-hidden="true" inert><template><div class="doc-tile__stage doc-tile__stage--frame"><iframe class="doc-tile__frame" src="section-frame.html?t=settings&amp;s=settings-formats" loading="lazy" tabindex="-1" title=""></iframe></div></template></div>
+    <a class="doc-tile__link" href="screens/formats.html?from=browse"><span class="doc-tile__name">Formats panel</span></a>
+    <p class="doc-tile__where">App screens · Settings</p>
+    <p class="doc-tile__text">Number and date formats chosen in cells: Indian lakh grouping or international, and day-first dates.</p>
+  </li>
+  <li class="doc-tile" data-area="screens" data-family="screens:family-settings" data-name="Brand panel" data-words="brand panel settings app screens a logo, a brand colour with its shades, and the institute's code and upi id.">
+    <div class="doc-tile__preview" aria-hidden="true" inert><template><div class="doc-tile__stage doc-tile__stage--frame"><iframe class="doc-tile__frame" src="section-frame.html?t=settings&amp;s=settings-brand" loading="lazy" tabindex="-1" title=""></iframe></div></template></div>
+    <a class="doc-tile__link" href="screens/brand.html?from=browse"><span class="doc-tile__name">Brand panel</span></a>
+    <p class="doc-tile__where">App screens · Settings</p>
+    <p class="doc-tile__text">A logo, a brand colour with its shades, and the institute's code and UPI id.</p>
+  </li>
+  <li class="doc-tile" data-area="screens" data-family="screens:family-tools" data-name="Certificate maker" data-words="certificate maker tool screens app screens a tool screen with a menu bar, a form beside the certificate at its paper size, names filled from a batch list, and printing.">
+    <div class="doc-tile__preview" aria-hidden="true" inert><template><div class="doc-tile__stage doc-tile__stage--frame"><iframe class="doc-tile__frame" src="section-frame.html?t=certificate" loading="lazy" tabindex="-1" title=""></iframe></div></template></div>
+    <a class="doc-tile__link" href="screens/certificate.html?from=browse"><span class="doc-tile__name">Certificate maker</span></a>
+    <p class="doc-tile__where">App screens · Tool screens</p>
+    <p class="doc-tile__text">A tool screen with a menu bar, a form beside the certificate at its paper size, names filled from a batch list, and printing.</p>
+  </li>
   <li class="doc-tile" data-area="effects" data-family="effects:family-pictures" data-name="Old-TV screen" data-words="old-tv screen pictures effects lays scan lines, dark corners and moving grain over a picture, a video or a whole section, so it looks like it plays on an old television. the layers never catch the pointer, and the grain stands still when motion is off. put words over the picture in xz-crt__over: they sit under the lines, as part of the screen.">
     <div class="doc-tile__preview" aria-hidden="true" inert><template><div class="doc-tile__stage doc-tile__stage--block"><div class="xz-crt" style="aspect-ratio: 16 / 9; max-width: 44rem">
   <img src="assets/photos/night-street.jpg" alt="A city street at night under red and blue neon signs" loading="lazy">
@@ -3716,8 +3943,7 @@ print(f"Average: {average:.1f}")&lt;/code>&lt;/pre>
     <p class="doc-tile__text">Code for lessons, a text box with the buttons people reach for, and letter tiles.</p>
   </li>
   <li class="doc-tile" data-area="tools" data-family="tools:family-whole-pages" data-name="Tool screens" data-words="tool screens whole pages tools whole pages built from these parts, in the templates folder. they are also on the templates page, with the other whole pages.">
-    <div class="doc-tile__preview" aria-hidden="true" inert><template><div class="doc-tile__stage doc-tile__stage--row"><div class="doc-box" style="flex-direction:column;gap:var(--xz-space-2);width:10rem;height:7rem"><i data-xz-icon="settings" data-size="lg"></i>Settings</div>
-    <div class="doc-box" style="flex-direction:column;gap:var(--xz-space-2);width:10rem;height:7rem"><i data-xz-icon="award" data-size="lg"></i>Certificate maker</div></div></template></div>
+    <div class="doc-tile__preview" aria-hidden="true" inert><template><div class="doc-tile__stage doc-tile__stage--frame"><iframe class="doc-tile__frame" src="section-frame.html?t=settings" loading="lazy" tabindex="-1" title=""></iframe></div></template></div>
     <a class="doc-tile__link" href="tools/screens.html?from=browse"><span class="doc-tile__name">Tool screens</span></a>
     <p class="doc-tile__where">Tools · Whole pages</p>
     <p class="doc-tile__text">Whole pages built from these parts, in the templates folder.</p>

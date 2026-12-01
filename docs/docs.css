@@ -244,7 +244,7 @@ html { scroll-behavior: smooth; scroll-padding-top: calc(3.5rem + var(--xz-space
 .doc-tree__toggle[aria-expanded="true"] .xz-icon { transform: rotate(180deg); }
 .doc-library > button.is-current { color: var(--xz-text); }
 .doc-library .xz-megamenu__inner { grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: var(--xz-space-6); }
-@media (min-width: 75rem) { .doc-library .xz-megamenu__inner { grid-template-columns: repeat(5, minmax(0, 1fr)) 15rem; } }
+@media (min-width: 75rem) { .doc-library .xz-megamenu__inner { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .doc-library__area { display: flex; align-items: baseline; color: inherit; text-decoration: none; }
 .doc-library__area:hover { color: var(--xz-accent-text); }
 .doc-library__list { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
@@ -300,3 +300,21 @@ html { scroll-behavior: smooth; scroll-padding-top: calc(3.5rem + var(--xz-space
   .doc-example--custom > .doc-example__foot { grid-column: 1 / -1; }
   .doc-example--custom .doc-custom__fields { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* ---- Sections and App screens: a tile draws its section small (docs/section-frame.html), and a part says what it is built from ---- */
+.doc-tile__stage--frame { display: block; width: 100%; height: 100%; padding: 0; transform: none; }
+.doc-tile__frame { display: block; width: 1280px; height: 900px; border: 0; background: var(--xz-bg); transform: scale(0.24); transform-origin: 0 0; pointer-events: none; }
+.doc-built { color: var(--xz-text-muted); font-size: var(--xz-font-size-sm); }
+.doc-built strong { margin-inline-end: var(--xz-space-1); font-family: var(--xz-font-mono); font-size: var(--xz-font-size-xs); font-weight: var(--xz-font-weight-medium); letter-spacing: var(--xz-letter-spacing-wide); text-transform: uppercase; }
+
+/* ---- Templates: the catalog, and what each template needs and holds ---- */
+.doc-catalog { display: grid; gap: var(--xz-space-4); margin-bottom: var(--xz-space-12); }
+.doc-catalog .doc-tile[hidden] { display: none; }
+.doc-tile__actions { position: relative; z-index: 1; margin: auto var(--xz-space-4) var(--xz-space-4); }
+.doc-facts { display: grid; gap: var(--xz-space-3); margin: var(--xz-space-3) 0 var(--xz-space-4); padding: var(--xz-space-4); background: var(--xz-surface); border: 1px solid var(--xz-border); font-size: var(--xz-font-size-sm); }
+.doc-facts > div { display: grid; gap: var(--xz-space-1); }
+@media (min-width: 48rem) { .doc-facts > div { grid-template-columns: 11rem minmax(0, 1fr); align-items: baseline; } }
+.doc-facts dt { color: var(--xz-text-subtle); font-family: var(--xz-font-mono); font-size: var(--xz-font-size-xs); letter-spacing: var(--xz-letter-spacing-wide); text-transform: uppercase; }
+.doc-facts dd { margin: 0; }
+.doc-included { display: flex; flex-wrap: wrap; gap: var(--xz-space-1) var(--xz-space-4); margin: 0; padding-inline-start: 1.25rem; }
+.doc-included li { padding-inline-end: var(--xz-space-2); }

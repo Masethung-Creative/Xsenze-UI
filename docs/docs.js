@@ -27,6 +27,7 @@
     ['theming', 'Theming', 'theming.html'],
     ['patterns', 'Guidelines', 'patterns.html'],
     ['parts', 'A to Z', 'parts.html'],
+    ['ai', 'For AI tools', 'ai.html'],
     ['changelog', 'Changelog', 'changelog.html'],
   ];
   // Parts that moved to another page keep their old address: #id (or #id--sub) on the old page opens the new one.
@@ -89,7 +90,7 @@
 
   const current = (key) => key === page
     || (key === 'library' && (page === 'browse' || page === 'parts' || areas.includes(page)))
-    || (key === 'get-started' && ['theming', 'patterns', 'changelog'].includes(page));
+    || (key === 'get-started' && ['theming', 'patterns', 'changelog', 'ai'].includes(page));
   const count = (n) => `<span class="doc-count">${n}</span>`;
   const browseHref = (q) => `${base}browse.html${q ? `?${q}` : ''}`;
   // Library: a mega menu with every area and its families, each opening the Browse page with that filter.
@@ -691,6 +692,32 @@
     if (document.querySelector('dialog.xz-command-palette[open]')) return window.Xsenze?.command.close();
     openSearch();
   });
+
+  // ---- a catalog of cards (the Templates page): chips that show one kind, and a sort ----
+  for (const box of document.querySelectorAll('[data-doc-catalog]')) {
+    const list = box.querySelector('.doc-tiles');
+    const cards = [...list.children];
+    const chips = [...box.querySelectorAll('button[data-kind]')];
+    const sort = box.querySelector('[data-doc-sort]');
+    const out = box.querySelector('[data-doc-count]');
+    const unit = box.dataset.docUnit || 'templates';
+    let kind = '';
+    const show = () => {
+      chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.kind === kind)));
+      const order = sort?.value === 'az' ? [...cards].sort((a, b) => a.dataset.name.localeCompare(b.dataset.name, 'en')) : cards;
+      list.append(...order);
+      let n = 0;
+      for (const c of cards) n += (c.hidden = Boolean(kind) && c.dataset.kind !== kind) ? 0 : 1;
+      if (out) out.textContent = n === cards.length ? `${n} ${unit}` : `${n} of ${cards.length} ${unit}`;
+    };
+    box.addEventListener('click', (e) => {
+      const chip = e.target.closest('button[data-kind]');
+      if (!chip) return;
+      kind = chip.dataset.kind;
+      show();
+    });
+    sort?.addEventListener('change', show);
+  }
 
   // For pages that build code panels later, such as the section templates read from a template file.
   window.XZ_DOC = { codeBlock, dedent, url: (key) => urls[key] || '' };

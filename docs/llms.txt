@@ -250,10 +250,113 @@ Parts are plain HTML with `xz-` classes and `data-xz-` attributes; the script st
 - [Status strip](https://xsenze-ui.vercel.app/docs/effects/status-strip.md): A row of small mono chips in KEY::value form along the top of a page: the time where you are, the frame rate, how many people are on the site, what is playing, when you are next free.
 - [Closing section](https://xsenze-ui.vercel.app/docs/effects/closing.md): The last screen of a page: a full-height photo that boils into beads under the pointer and drifts with it, water at the bottom, a big title in corner marks that glitches now and then, a short line, links whose letters scramble on hover, and small print.
 
+## Sections
+
+### Navigation
+
+- [Navigation 1](https://xsenze-ui.vercel.app/docs/sections/navigation-1.md): A bar that sits over the hero and turns frosted as the page scrolls, with a reading-progress line, a motion button and a theme button.
+- [Navigation 2](https://xsenze-ui.vercel.app/docs/sections/navigation-2.md): A thin bar for a studio site over dark pictures: the name on the left, and on the right a "Let's talk" link with a live dot and a Menu word that opens the full-screen menu.
+
+### Hero
+
+- [Hero 1](https://xsenze-ui.vercel.app/docs/sections/hero-1.md): A hero on a dot field: an eyebrow line, a headline with a word that changes, two buttons, an install command with a copy button, and a flow of small cards that shows the product working.
+- [Hero 2](https://xsenze-ui.vercel.app/docs/sections/hero-2.md): A full-screen portrait built from small cubes on an old-TV screen, with a glitching headline, a short line and a hint to scroll.
+
+### Social proof and numbers
+
+- [Social proof 1](https://xsenze-ui.vercel.app/docs/sections/social-proof-1.md): A row of names that slides past and four numbers that rise in turn, for the strip under a hero.
+- [Proof 1](https://xsenze-ui.vercel.app/docs/sections/proof-1.md): A dark command window that types out a line once, beside a few facts, to show something real instead of describing it.
+
+### Features
+
+- [Features 1](https://xsenze-ui.vercel.app/docs/sections/features-1.md): Feature rows that alternate sides, each with a working demo: a command palette, a comparison and a ledger that play when they come on screen.
+- [Showcase 1](https://xsenze-ui.vercel.app/docs/sections/showcase-1.md): Tabs that open one group of cards at a time, with cards that tip slightly near the screen edges, for showing who a product is for.
+
+### Work and projects
+
+- [Work 1](https://xsenze-ui.vercel.app/docs/sections/work-1.md): Selected work on a curved screen: a numbered list of projects on one side, and the picture of the chosen one on a bulging glass screen that glitches as it changes.
+- [Projects 1](https://xsenze-ui.vercel.app/docs/sections/projects-1.md): Every project on a strip seen through a wide lens, with filters by kind and a switch to a grid whose pictures roll away as it scrolls.
+- [Studio 1](https://xsenze-ui.vercel.app/docs/sections/studio-1.md): A full-screen room on warm film that the pointer wears away like an ink brush, with titles that melt into view.
+
+### About
+
+- [About 1](https://xsenze-ui.vercel.app/docs/sections/about-1.md): A side note beside a photo drawn in ink dots: a label, a lead line, a short paragraph and a link.
+
+### Call to action and closing
+
+- [Call to action 1](https://xsenze-ui.vercel.app/docs/sections/cta-1.md): A dark band that opens out like a curtain as it scrolls in, on a dot field, with the main button, a second one and three short facts.
+- [Closing 1](https://xsenze-ui.vercel.app/docs/sections/closing-1.md): The last screen of a studio site: the whole photo in depth behind a glitching question, contact links that shuffle their letters, and the small print.
+
+### Contact
+
+- [Contact 1](https://xsenze-ui.vercel.app/docs/sections/contact-1.md): A whole contact screen on paper colours in a film frame: the city and its live time, a face drawn in dots, big links and a short form.
+
+### Footer
+
+- [Footer 1](https://xsenze-ui.vercel.app/docs/sections/footer-1.md): Link columns, a big wordmark and a theme switch, for the foot of a product site.
+
+### Error pages
+
+- [Error 1](https://xsenze-ui.vercel.app/docs/sections/error-1.md): Page not found: a large 404, one line that says what happened, and the ways back.
+- [Error 2](https://xsenze-ui.vercel.app/docs/sections/error-2.md): Something went wrong on the server: a 500 with a calm line, a retry button and a place for the request id to quote to support.
+
+## App screens
+
+### Sign in and accounts
+
+- [Login](https://xsenze-ui.vercel.app/docs/screens/login.md): A sign-in screen with a brand panel beside the form from 1024px up, with clear messages under any field that needs fixing.
+- [Sign up](https://xsenze-ui.vercel.app/docs/screens/signup.md): A sign-up screen with full name, work email, mobile number, password and role, each with a short hint, beside the same brand panel.
+- [Forgot password](https://xsenze-ui.vercel.app/docs/screens/forgot-password.md): One field and one button to send a reset link, with what happens next said plainly.
+- [One-time code](https://xsenze-ui.vercel.app/docs/screens/one-time-code.md): The six-digit code screen after sign-in or sign-up, with paste, a resend timer and a way back.
+
+### App shell
+
+- [Dashboard](https://xsenze-ui.vercel.app/docs/screens/dashboard.md): A whole admin screen: a sidebar, a top bar with search and a user menu, numbers, charts, a table and recent activity, with a drawer for the menu on phones.
+- [Sidebar](https://xsenze-ui.vercel.app/docs/screens/sidebar.md): The app sidebar on its own: the product name, grouped links with counts and the signed-in person at the foot.
+- [Page header](https://xsenze-ui.vercel.app/docs/screens/page-header.md): The title row at the top of an app page: a title and a line under it, with the page's main actions on the right.
+
+### Data
+
+- [Key numbers](https://xsenze-ui.vercel.app/docs/screens/numbers.md): Four numbers in a row with their change since last month and a small trend line, in two columns on tablets and one on phones.
+- [Charts](https://xsenze-ui.vercel.app/docs/screens/charts.md): A revenue chart, a course mix ring and an enrolments chart in cards, each drawn from a table inside it, so the numbers are still there without the script.
+- [Data table](https://xsenze-ui.vercel.app/docs/screens/data-table.md): Recent enrolments as one card: a toolbar with search and filters, a table that sorts, selects and pages, and a message when a search finds nothing.
+- [Progress and activity](https://xsenze-ui.vercel.app/docs/screens/progress-activity.md): Batch progress bars and a list of recent activity, for the narrow column beside a table.
+
+### Settings
+
+- [Settings](https://xsenze-ui.vercel.app/docs/screens/settings.md): A whole settings page in two columns of panels, with one save bar at the foot and a confirm before anything is deleted.
+- [Appearance panel](https://xsenze-ui.vercel.app/docs/screens/appearance.md): A settings panel with a theme choice in cells and rows of switches and fields, each with its label on the left.
+- [Formats panel](https://xsenze-ui.vercel.app/docs/screens/formats.md): Number and date formats chosen in cells: Indian lakh grouping or international, and day-first dates.
+- [Brand panel](https://xsenze-ui.vercel.app/docs/screens/brand.md): A logo, a brand colour with its shades, and the institute's code and UPI id.
+
+### Tool screens
+
+- [Certificate maker](https://xsenze-ui.vercel.app/docs/screens/certificate.md): A tool screen with a menu bar, a form beside the certificate at its paper size, names filled from a batch list, and printing.
+
 ## Optional
 
 - [Blocks](https://xsenze-ui.vercel.app/docs/blocks.html): landing page sections built from the kit
 - [Templates](https://xsenze-ui.vercel.app/docs/templates.html): whole pages to start from
 - [Create a theme](https://xsenze-ui.vercel.app/docs/create.html): build and export a theme
 - [Changelog](https://xsenze-ui.vercel.app/docs/changelog.html): what changed in each version
+## AI kit
+
+Setup, looks, briefs and recipes to give a coding tool, listed on https://xsenze-ui.vercel.app/docs/ai.html
+
+- [Recipe: Admin app home](https://xsenze-ui.vercel.app/docs/ai/admin-app.md): The home screen of an admin app from six pieces of App screens, in the dashboard template's layout.
+- [Look: Bright retail](https://xsenze-ui.vercel.app/docs/ai/bright-retail.md): Bright, friendly pages for a local shop or a product: rounded corners, a confident brand colour, big pictures and prices in rupees.
+- [Look: Calm campus](https://xsenze-ui.vercel.app/docs/ai/calm-campus.md): Light, quiet pages for colleges, schools and institutes: lots of white, one brand colour, clear numbers and no showy motion.
+- [Brief: Clinic](https://xsenze-ui.vercel.app/docs/ai/clinic.md): A clinic or doctor's page where a patient books a visit in under a minute: timings, doctors, fees and the address.
+- [Brief: Coaching institute](https://xsenze-ui.vercel.app/docs/ai/coaching-institute.md): A page for a coaching class that turns a worried student into a booked demo class: batches, results, fees and a free demo.
+- [Recipe: College home page](https://xsenze-ui.vercel.app/docs/ai/college-home.md): A college home page assembled from seven sections in this order, each linked to its Markdown copy.
+- [Brief: College site](https://xsenze-ui.vercel.app/docs/ai/college-site.md): A college or institute home page that answers what parents and students check first: courses, fees, dates, results and how to apply.
+- [Look: Dark console](https://xsenze-ui.vercel.app/docs/ai/dark-console.md): Dark, precise screens for tools and products for developers: near-black, hairlines, mono labels and the real product as the picture.
+- [Brief: Local shop](https://xsenze-ui.vercel.app/docs/ai/local-shop.md): A page for a local shop or café: what it sells, prices, where it is and when it is open, with ordering on WhatsApp.
+- [Look: Paper and ink](https://xsenze-ui.vercel.app/docs/ai/paper-and-ink.md): Warm cream paper and dark brown ink for about, story and contact pages: big serif-free headings, dotted pictures and short notes.
+- [Brief: Portfolio](https://xsenze-ui.vercel.app/docs/ai/portfolio.md): A personal or studio portfolio one busy reader can judge in a minute: a clear line about the work, a few projects with the role in each, and one way to get in touch.
+- [Brief: SaaS product](https://xsenze-ui.vercel.app/docs/ai/saas-product.md): A product page for a software service that turns a visitor into a sign-up: the problem, the product working, the price and one main button.
+- [Recipe: Sign-in flow](https://xsenze-ui.vercel.app/docs/ai/sign-in-flow.md): The four sign-in screens in the order a person meets them, with the links between them.
+- [Recipe: Studio site](https://xsenze-ui.vercel.app/docs/ai/studio-site.md): A one-page studio or personal portfolio from seven sections, the same order as the portfolio template.
+- [Xsenze skill](https://xsenze-ui.vercel.app/docs/ai/xsenze-skill.md): Teaches an AI coding tool to build with the Xsenze UI Kit correctly on the first try: the files, the class and attribute names, tokens, themes and the checks to run.
+
 - [Everything in one file](https://xsenze-ui.vercel.app/docs/llms-full.txt): every Markdown copy above, one after another

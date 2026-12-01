@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Section preview</title>
+<!-- The small preview on a Sections or App screens tile: section-frame.html?t=landing&s=hero draws one section of
+     templates/landing.html (cut out between its <!- - section:hero - -> comments), and ?t=login draws the whole page.
+     It draws at 1280px wide and scales itself to the width of the box it sits in. -->
+</head>
+<body>
+<script>
+(async () => {
+  const q = new URLSearchParams(location.search);
+  const t = q.get('t') || '';
+  const s = q.get('s') || '';
+  if (!/^[\w-]+$/.test(t) || (s && !/^[\w-]+$/.test(s))) return;
+  const url = new URL(`../templates/${t}.html`, location.href).href;
+  let html;
+  try {
+    html = await (await fetch(url)).text();
+  } catch {
+    return;
+  }
+  const head = (/<head>([\s\S]*?)<\/head>/.exec(html) || [, ''])[1];
+  const bodyAttrs = (/<body([^>]*)>/.exec(html) || [, ''])[1];
+  let body;
+  if (s) {
+    const m = new RegExp(`<!-- section:${s} -->\\r?\\n([\\s\\S]*?)\\r?\\n<!-- /section:${s} -->`).exec(html);
+    if (!m) return;
+    body = m[1];
+  } else body = html.slice(html.indexOf('>', html.indexOf('<body')) + 1, html.lastIndexOf('</body>'));
+  let theme = 'light';
+  try {
+    theme = parent.document.documentElement.dataset.theme || theme;
+  } catch {}
+  const frame = window.frameElement;
+  const fit = () => {
+    if (frame?.parentElement) frame.style.transform = `scale(${frame.parentElement.clientWidth / 1280})`;
+  };
+  document.open();
+  document.write(`<!doctype html><html lang="en" data-theme="${theme}"><head><base href="${url}">${head}<style>html, body { overflow: hidden; }</style></head><body${bodyAttrs}>${body}</body></html>`);
+  document.close();
+  fit();
+  try {
+    parent.addEventListener('resize', fit);
+  } catch {}
+})();
+</script>
+</body>
+</html>

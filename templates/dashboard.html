@@ -15,6 +15,7 @@
 
   <!-- Sidebar. Shown from 1024px up. A copy lives in the drawer at the end of the page for smaller screens.
        The button in its header folds it to a rail of icons; data-xz-sidebar keeps that choice on this device. -->
+<!-- section:dash-sidebar -->
   <aside class="xz-sidebar" data-xz-sidebar="dashboard">
     <div class="xz-sidebar__header">
       <a class="xz-logo" href="./dashboard.html">Xsenze</a>
@@ -62,6 +63,7 @@
       </div>
     </div>
   </aside>
+<!-- /section:dash-sidebar -->
 
   <div class="xz-shell__main">
 
@@ -92,6 +94,7 @@
 
     <main class="xz-shell__content" id="main">
 
+<!-- section:dash-header -->
       <div class="xz-page-header">
         <div>
           <h1 class="xz-page-header__title">Dashboard</h1>
@@ -102,6 +105,7 @@
           <button class="xz-btn xz-btn--primary" type="button" data-xz-open="#new-course"><i data-xz-icon="plus"></i> New course</button>
         </div>
       </div>
+<!-- /section:dash-header -->
 
       <div class="xz-stack xz-gap-6">
 
@@ -115,6 +119,7 @@
         </div>
 
         <!-- KPI row -->
+<!-- section:dash-kpis -->
         <section class="xz-grid" aria-label="Key numbers">
           <div class="xz-stat xz-col-sm-6 xz-col-lg-3">
             <div class="xz-stat__label">Revenue <i data-xz-icon="indian-rupee" data-size="sm"></i></div>
@@ -137,8 +142,10 @@
             <div class="xz-stat__meta">14 invoices · 5 overdue</div>
           </div>
         </section>
+<!-- /section:dash-kpis -->
 
         <!-- Charts are drawn from the tables inside them. In PHP, print one row per month or course. -->
+<!-- section:dash-charts -->
         <div class="xz-grid">
           <section class="xz-card xz-col-lg-8" aria-label="Revenue">
             <div class="xz-card__body">
@@ -195,10 +202,12 @@
             </div>
           </section>
         </div>
+<!-- /section:dash-charts -->
 
         <div class="xz-grid">
 
           <!-- Recent enrolments: toolbar + table + footer read as one card. -->
+<!-- section:dash-table -->
           <section class="xz-col-lg-8" aria-labelledby="enrol-title">
             <div class="xz-table-toolbar">
               <h2 class="xz-card__title" id="enrol-title">Recent enrolments</h2>
@@ -435,7 +444,9 @@
               <div class="xz-w-full" id="enrol-pages"></div>
             </div>
           </section>
+<!-- /section:dash-table -->
 
+<!-- section:dash-side -->
           <div class="xz-col-lg-4 xz-stack xz-gap-6">
 
             <section class="xz-card" aria-labelledby="batch-title">
@@ -500,6 +511,7 @@
             </section>
 
           </div>
+<!-- /section:dash-side -->
         </div>
       </div>
     </main>

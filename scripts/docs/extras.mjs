@@ -186,12 +186,42 @@ function toMarkdown(html, { link, fill, level = 0, tokens }) {
   return out.filter(Boolean).join('\n\n');
 }
 
+// A live preview of a template (docs/viewer.js) becomes its code: the section between its <!-- section:NAME -->
+// comments, or the whole page.
+const viewerCode = (html) =>
+  html.replace(/<div class="doc-viewer" data-doc-viewer="(fragment|page)"([^>]*)><\/div>/g, (m, kind, attrs) => {
+    const a = (n) => (new RegExp(`${n}="([^"]+)"`).exec(attrs) || [])[1];
+    const file = r('docs', a(kind === 'page' ? 'data-src' : 'data-template') || '');
+    if (!fs.existsSync(file)) return m;
+    let text = fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n');
+    if (kind === 'fragment') {
+      const s = a('data-section');
+      text = (new RegExp(`<!-- section:${s} -->\\n([\\s\\S]*?)\\n<!-- /section:${s} -->`).exec(text) || [, ''])[1];
+    }
+    return `<textarea class="doc-snippet" data-lang="html">${text.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</textarea>`;
+  });
+
+// The AI kit (docs/ai/*.md, written by hand): a line for each file, from its "> " summary.
+const aiKit = () => {
+  const dir = r('docs/ai');
+  if (!fs.existsSync(dir)) return '';
+  const lines = fs.readdirSync(dir).filter((f) => f.endsWith('.md')).sort().map((f) => {
+    const md = fs.readFileSync(path.join(dir, f), 'utf8');
+    const title = (/^# (.+)$/m.exec(md) || [, f])[1];
+    const line = (/^> (.+)$/m.exec(md) || [, ''])[1];
+    return `- [${title}](${new URL(`ai/${f}`, AI_BASE.url).href}): ${line}`;
+  });
+  return `## AI kit\n\nSetup, looks, briefs and recipes to give a coding tool, listed on ${new URL('ai.html', AI_BASE.url).href}\n\n${lines.join('\n')}\n\n`;
+};
+const AI_BASE = { url: 'https://example.com/docs/' };
+
 /** Markdown copies of the split pages' parts and the guide pages, and the llms.txt index. */
 export function buildMarkdown(config, sources, urls, version, written = []) {
   const docs = urls.docs || 'https://example.com/docs/';
   const vars = { __XZ_VERSION__: version, __XZ_CDN__: urls.cdn || '', __XZ_NPM__: urls.npm || '', __XZ_REPO__: urls.repo || '' };
   const fill = (s) => s.replace(/__XZ_(VERSION|CDN|NPM|REPO)__/g, (m) => vars[m] ?? m);
   const abs = (rel) => new URL(rel, docs).href;
+  AI_BASE.url = docs;
   const tokens = JSON.parse(fs.readFileSync(r('dist/tokens/tokens.json'), 'utf8'));
   // An address as written in a page in docs/, made absolute; #id points at the part that holds it.
   const linker = (file, src) => (href) => {
@@ -229,7 +259,7 @@ export function buildMarkdown(config, sources, urls, version, written = []) {
     for (const fam of src.families) {
       lines.push(`### ${fam.label}`, '');
       for (const part of fam.parts) {
-        const body = part.block.slice(part.block.indexOf('>') + 1, part.block.lastIndexOf('</section>'));
+        const body = viewerCode(part.block.slice(part.block.indexOf('>') + 1, part.block.lastIndexOf('</section>')));
         const needs = part.file ? ` Needs ${NEEDS[part.file]} as well as the main files.` : '';
         const md = `${toMarkdown(body, { link: linker(page.file, src), fill, level: -1, tokens })}\n`.replace(/^#?\s*/, `# `);
         const head = md.indexOf('\n');
@@ -268,7 +298,7 @@ ${index.pages.join('\n')}
 - [Templates](${abs('templates.html')}): whole pages to start from
 - [Create a theme](${abs('create.html')}): build and export a theme
 - [Changelog](${abs('changelog.html')}): what changed in each version
-- [Everything in one file](${abs('llms-full.txt')}): every Markdown copy above, one after another
+${aiKit()}- [Everything in one file](${abs('llms-full.txt')}): every Markdown copy above, one after another
 `;
   write('docs/llms.txt', llms, written);
   write('docs/llms-full.txt', `${intro}\n---\n\n${full.join('\n---\n\n')}`, written);

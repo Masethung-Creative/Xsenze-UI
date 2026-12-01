@@ -15,15 +15,19 @@ export default {
     { file: 'forms.html', label: 'Forms', kind: 'components', split: { lead: 'Inputs, choices, dates, numbers, codes, tags, rich text, files and lists to move items between. Each one keeps a normal form field up to date, so a plain HTML or PHP form post receives the value without any extra script. Every field has its own page: a live preview, the code to copy and its settings.' } },
     { file: 'tools.html', label: 'Tools', kind: 'components', split: { lead: 'Settings pages, editors, print set-ups, colour and maths. They live in an optional pair of files, so pages that do not use them stay light. Each part has its own page. Parts from this pack that are kinds of something else (the menu bar, rail sidebar, readouts, pixel loaders, before and after, and the dual list) live with their kind in Components and Forms, marked "Tools file".' } },
     { file: 'effects.html', label: 'Effects', kind: 'components', split: { lead: 'Pictures that move or answer the pointer, showcases, text in motion, notes and marks, and the parts that frame a page. They live in an optional pair of files, so pages that do not use them stay light. Each effect has its own page. Parts from this pack that are kinds of something else (the prompt link, live dot, pixel preloader, odometer, index list, index menu and voice note) live with their kind in Components, marked "Effects file".' } },
+    { file: 'sections.html', label: 'Sections', kind: 'components', split: { lead: 'Whole sections for a website, grouped by the job they do: navigation, hero, proof, features, work, about, closing, contact, footer and error pages. Each one is live from a working template, so you can check it in light and dark and at every width before you copy it.' } },
+    { file: 'screens.html', label: 'App screens', kind: 'components', split: { lead: 'Screens and pieces for an app: sign-in, the app shell, numbers, charts, tables and settings panels. Each one is live from a working template; use a whole screen, or take one piece into your own app.' } },
     { file: 'patterns.html', label: 'Guidelines', kind: 'guide', markdown: true },
     { file: 'blocks.html', label: 'Blocks', kind: 'components' },
     { file: 'templates.html', label: 'Templates', kind: 'guide' },
     { file: 'create.html', label: 'Create a theme', kind: 'page' },
+    // The AI kit: a setup file, looks, briefs and recipes, written by hand in docs/ai/*.md.
+    { file: 'ai.html', label: 'For AI tools', kind: 'guide' },
     // Written by scripts/docs/extras.mjs from CHANGELOG.md.
     { file: 'changelog.html', label: 'Changelog', kind: 'guide' },
   ],
   // The order of the areas on the Browse page and in the Library menu.
-  browse: ['components', 'forms', 'effects', 'tools', 'foundations'],
+  browse: ['components', 'forms', 'sections', 'screens', 'effects', 'tools', 'foundations'],
   // Parts added since the last release, by area/part. They carry a "New" tag on the Browse page, in the side menu and on their page.
   fresh: ['effects/lanyard', 'effects/dot-trail', 'effects/payment-card', 'effects/page-cover', 'effects/status-strip', 'effects/paper-texture'],
   // Which Foundations section documents each token, by name.

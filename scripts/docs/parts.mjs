@@ -179,6 +179,14 @@ ${siblings.map((p) => `    <li><a class="doc-more__link" href="${p.id}.html"><sp
 // else the example marked data-doc-tile, else the first one that shows the part itself (examples without code
 // are overviews of a whole family), else the first.
 function tileBits(part) {
+  // A part shown by a live template preview (docs/viewer.js): the tile draws the same section, small (docs/section-frame.html).
+  const view = /<div class="doc-viewer" data-doc-viewer="(fragment|page)"([^>]*)>/.exec(part.block);
+  if (view) {
+    const a = (n) => (new RegExp(`${n}="([^"]+)"`).exec(view[2]) || [])[1];
+    const file = (a('data-template') || a('data-src') || '').replace(/^.*\/|\.html$/g, '');
+    const q = `t=${file}${view[1] === 'fragment' ? `&amp;s=${a('data-section')}` : ''}`;
+    return { stage: `<div class="doc-tile__stage doc-tile__stage--frame"><iframe class="doc-tile__frame" src="section-frame.html?${q}" loading="lazy" tabindex="-1" title=""></iframe></div>`, code: '' };
+  }
   const own = /<template data-doc-tile(?: data-layout="([^"]+)")?>([\s\S]*?)<\/template>/.exec(part.block);
   if (own) return { stage: `<div class="doc-tile__stage doc-tile__stage--${own[1] || 'row'}">${own[2].trim()}</div>`, code: '' };
   // Any other element marked data-doc-tile, such as a summary at the top of the part, is shown whole.
