@@ -108,7 +108,7 @@ export async function buildDocs() {
     }
   };
   walk(r('src/blocks'));
-  const site = { version: pkg.version, urls, templates, blocks: blocks.size, pages: config.pages.map(({ file, label }) => ({ file, label, ...counts[file] })), parts: splits };
+  const site = { version: pkg.version, urls, templates, blocks: blocks.size, browse: config.browse, pages: config.pages.map(({ file, label }) => ({ file, label, ...counts[file] })), parts: splits };
   fs.writeFileSync(r('docs/site.generated.js'), `${banner}window.XZ_SITE = ${JSON.stringify(site)};\n`);
   fs.writeFileSync(r('docs/search.generated.js'), `${banner}window.XZ_SEARCH = ${JSON.stringify(items)};\n`);
   return { pages: config.pages.length, items: items.length };

@@ -4,6 +4,10 @@ Components › Labels and status. Page with live previews: https://xsenze-ui.ver
 
 Three small labels with three different jobs. A **badge** shows status and cannot be clicked. A **tag** names a category. A **chip** is a control: it can be selected or removed.
 
+```html
+<span class="xz-badge xz-badge--success">Paid</span>
+```
+
 ## Every status mark
 
 ## Badges

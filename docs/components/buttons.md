@@ -4,6 +4,10 @@ Components › Actions. Page with live previews: https://xsenze-ui.vercel.app/do
 
 Use a button for an action and a link for navigation. Give each screen one primary button, and label it with a verb and an object: "Save changes", not "OK".
 
+```html
+<button class="xz-btn xz-btn--primary" type="button"><i data-xz-icon="plus" data-size="sm"></i><span>Add learner</span></button>
+```
+
 ## Variants
 
 ```html

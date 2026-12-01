@@ -25,18 +25,28 @@
 <aside class="doc-toc" data-doc-toc></aside>
 <main id="main" class="doc-main">
 
+<div class="doc-part-top">
 <nav class="doc-crumbs" aria-label="Breadcrumb">
   <ol class="xz-breadcrumbs">
+    <li><a href="../browse.html">Browse</a></li>
     <li><a href="../components.html">Components</a></li>
     <li><a href="../components.html#family-actions">Actions</a></li>
     <li><span aria-current="page">Buttons</span></li>
   </ol>
 </nav>
+<div class="doc-part-bar">
+  <button class="xz-btn xz-btn--sm" type="button" data-doc-ai="buttons.md"><i data-xz-icon="bot" data-size="sm"></i>Copy for AI</button>
+  <a class="xz-btn xz-btn--sm xz-btn--ghost" href="buttons.md"><i data-xz-icon="file-text" data-size="sm"></i>Markdown</a>
+</div>
+</div>
 
 <section class="doc-section" id="buttons">
   <h1>Buttons</h1>
   <p>Use a button for an action and a link for navigation. Give each screen one primary button, and label it with a verb and an object: "Save changes", not "OK".</p>
 
+  <div class="doc-example" data-doc-play data-doc-custom='[{"label":"Label","type":"text","el":".xz-btn \u003e span","text":true},{"label":"Style","type":"select","class":true,"options":[["xz-btn--primary","Primary"],["","Default"],["xz-btn--soft","Soft"],["xz-btn--ghost","Ghost"],["xz-btn--link","Link"],["xz-btn--danger","Danger"],["xz-btn--danger-outline","Danger outline"]],"el":".xz-btn"},{"label":"Size","type":"select","class":true,"options":[["xz-btn--sm","Small"],["","Medium"],["xz-btn--lg","Large"]],"el":".xz-btn"},{"label":"Icon","type":"switch","el":".xz-btn \u003e i","remove":true},{"label":"Full width","type":"switch","el":".xz-btn","class":"xz-btn--block"},{"label":"Disabled","type":"switch","el":".xz-btn","attr":"disabled"}]'>
+    <button class="xz-btn xz-btn--primary" type="button"><i data-xz-icon="plus" data-size="sm"></i><span>Add learner</span></button>
+  </div>
   <h3 id="buttons--variants">Variants</h3>
   <div class="doc-example">
     <button class="xz-btn xz-btn--primary" type="button">Save changes</button>

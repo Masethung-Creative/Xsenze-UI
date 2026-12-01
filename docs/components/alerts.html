@@ -25,17 +25,34 @@
 <aside class="doc-toc" data-doc-toc></aside>
 <main id="main" class="doc-main">
 
+<div class="doc-part-top">
 <nav class="doc-crumbs" aria-label="Breadcrumb">
   <ol class="xz-breadcrumbs">
+    <li><a href="../browse.html">Browse</a></li>
     <li><a href="../components.html">Components</a></li>
     <li><a href="../components.html#family-messages">Messages</a></li>
     <li><span aria-current="page">Alerts and banners</span></li>
   </ol>
 </nav>
+<div class="doc-part-bar">
+  <button class="xz-btn xz-btn--sm" type="button" data-doc-ai="alerts.md"><i data-xz-icon="bot" data-size="sm"></i>Copy for AI</button>
+  <a class="xz-btn xz-btn--sm xz-btn--ghost" href="alerts.md"><i data-xz-icon="file-text" data-size="sm"></i>Markdown</a>
+</div>
+</div>
 
 <section class="doc-section" id="alerts">
   <h1>Alerts and banners</h1>
   <p>An alert is a message inside the page about that page's content. A banner runs across the top and applies to the whole product. For feedback on something the person just did, use a toast.</p>
+  <div class="doc-example" data-doc-play data-doc-custom='[{"label":"Kind","type":"select","class":true,"options":[["","Neutral"],["xz-alert--info","Info"],["xz-alert--success","Success"],["xz-alert--warning","Warning"],["xz-alert--danger","Danger"]],"el":".xz-alert"},{"label":"Title","type":"text","el":".xz-alert__title","text":true},{"label":"Text","type":"text","el":".xz-alert__text","text":true},{"label":"Icon","type":"switch","el":".xz-alert \u003e i","remove":true},{"label":"Close button","type":"switch","el":".xz-alert__close","remove":true}]'>
+    <div class="xz-alert xz-alert--info" role="status">
+      <i data-xz-icon="info"></i>
+      <div class="xz-alert__body">
+        <p class="xz-alert__title">New batch dates are open</p>
+        <p class="xz-alert__text">December batches for all courses can now be booked.</p>
+      </div>
+      <button class="xz-alert__close" type="button" data-xz-dismiss aria-label="Dismiss"><i data-xz-icon="x" data-size="sm"></i></button>
+    </div>
+  </div>
   <h3 id="alerts--family">Every message in the kit</h3>
   <ul class="doc-family doc-family--links" aria-label="Messages">
     <li class="is-here"><i class="doc-family__icon" data-xz-icon="info" data-size="sm"></i><a class="doc-family__name xz-link" href="#alerts--alerts">Alert</a><span class="doc-family__where">Components</span></li>

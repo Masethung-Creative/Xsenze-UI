@@ -20,6 +20,20 @@ document.addEventListener('DOMContentLoaded', () => {
     const n = key.endsWith('.html') ? page(key).sections : site[key];
     if (n) el.textContent = `${n} ${el.getAttribute('data-lp-unit')}`;
   }
+  // Parts by area and family, as the Browse page counts them ("Start here" notes left out).
+  const areas = (site.browse || Object.keys(site.parts || {})).filter((k) => site.parts?.[k]);
+  const families = (k) => site.parts[k].families.filter(([, id]) => id !== 'family-start-here');
+  const partCount = (k) => families(k).reduce((n, f) => n + f[2].length, 0);
+  for (const el of document.querySelectorAll('[data-lp-area]')) {
+    const k = el.getAttribute('data-lp-area');
+    const n = k ? (site.parts?.[k] ? partCount(k) : 0) : areas.reduce((sum, a) => sum + partCount(a), 0);
+    if (n) el.textContent = `${n} ${el.getAttribute('data-lp-unit')}`;
+  }
+  const famBox = document.querySelector('[data-lp-families]');
+  if (famBox) {
+    const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+    famBox.innerHTML = areas.map((k) => `<div class="lp-families__area"><a class="lp-families__name" href="browse.html?area=${k}">${esc(site.parts[k].label)}<span>${partCount(k)}</span></a><ul class="lp-families__list">${families(k).map(([label, id, parts]) => `<li><a class="xz-chip" href="browse.html?family=${encodeURIComponent(`${k}:${id}`)}">${esc(label)}<span class="lp-families__n">${parts.length}</span></a></li>`).join('')}</ul></div>`).join('');
+  }
 
   // ---- file sizes ----
   const files = [

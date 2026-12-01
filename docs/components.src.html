@@ -36,6 +36,9 @@
   <h2>Buttons</h2>
   <p>Use a button for an action and a link for navigation. Give each screen one primary button, and label it with a verb and an object: "Save changes", not "OK".</p>
 
+  <div class="doc-example" data-doc-play data-doc-custom='[{"label":"Label","type":"text","el":".xz-btn \u003e span","text":true},{"label":"Style","type":"select","class":true,"options":[["xz-btn--primary","Primary"],["","Default"],["xz-btn--soft","Soft"],["xz-btn--ghost","Ghost"],["xz-btn--link","Link"],["xz-btn--danger","Danger"],["xz-btn--danger-outline","Danger outline"]],"el":".xz-btn"},{"label":"Size","type":"select","class":true,"options":[["xz-btn--sm","Small"],["","Medium"],["xz-btn--lg","Large"]],"el":".xz-btn"},{"label":"Icon","type":"switch","el":".xz-btn \u003e i","remove":true},{"label":"Full width","type":"switch","el":".xz-btn","class":"xz-btn--block"},{"label":"Disabled","type":"switch","el":".xz-btn","attr":"disabled"}]'>
+    <button class="xz-btn xz-btn--primary" type="button"><i data-xz-icon="plus" data-size="sm"></i><span>Add learner</span></button>
+  </div>
   <h3 id="buttons--variants">Variants</h3>
   <div class="doc-example">
     <button class="xz-btn xz-btn--primary" type="button">Save changes</button>
@@ -207,6 +210,9 @@
 <section class="doc-section" id="badges">
   <h2>Badges, tags, chips</h2>
   <p>Three small labels with three different jobs. A <strong>badge</strong> shows status and cannot be clicked. A <strong>tag</strong> names a category. A <strong>chip</strong> is a control: it can be selected or removed.</p>
+  <div class="doc-example" data-doc-play data-doc-custom='[{"label":"Text","type":"text","text":true},{"label":"Colour","type":"select","class":true,"options":[["","Neutral"],["xz-badge--success","Success"],["xz-badge--warning","Warning"],["xz-badge--danger","Danger"],["xz-badge--info","Info"],["xz-badge--accent","Accent"],["xz-badge--highlight","Highlight"]]},{"label":"Dot","type":"switch","class":"xz-badge--dot"}]'>
+    <span class="xz-badge xz-badge--success">Paid</span>
+  </div>
   <h3 id="badges--family">Every status mark</h3>
   <div class="doc-example" data-layout="block" data-code="off">
     <ul class="doc-family" aria-label="Status marks">
@@ -293,6 +299,9 @@
   <h2>Avatars</h2>
   <p>Use an avatar to represent a person or a team. Show a photo when there is one, and fall back to one or two initials.</p>
 
+  <div class="doc-example" data-doc-play data-doc-custom='[{"label":"Initials","type":"text","text":true},{"label":"Size","type":"select","class":true,"options":[["xz-avatar--xs","Extra small"],["xz-avatar--sm","Small"],["","Medium"],["xz-avatar--lg","Large"],["xz-avatar--xl","Extra large"]]},{"label":"Round","type":"switch","class":"xz-avatar--round"},{"label":"Brand colour","type":"switch","class":"xz-avatar--accent"}]'>
+    <span class="xz-avatar xz-avatar--lg" role="img" aria-label="Meera Iyer">MI</span>
+  </div>
   <h3 id="avatars--sizes">Sizes</h3>
   <div class="doc-example">
     <span class="xz-avatar xz-avatar--xs" aria-hidden="true">AK</span>
@@ -374,6 +383,16 @@
 <section class="doc-section" id="alerts">
   <h2>Alerts and banners</h2>
   <p>An alert is a message inside the page about that page's content. A banner runs across the top and applies to the whole product. For feedback on something the person just did, use a toast.</p>
+  <div class="doc-example" data-doc-play data-doc-custom='[{"label":"Kind","type":"select","class":true,"options":[["","Neutral"],["xz-alert--info","Info"],["xz-alert--success","Success"],["xz-alert--warning","Warning"],["xz-alert--danger","Danger"]],"el":".xz-alert"},{"label":"Title","type":"text","el":".xz-alert__title","text":true},{"label":"Text","type":"text","el":".xz-alert__text","text":true},{"label":"Icon","type":"switch","el":".xz-alert \u003e i","remove":true},{"label":"Close button","type":"switch","el":".xz-alert__close","remove":true}]'>
+    <div class="xz-alert xz-alert--info" role="status">
+      <i data-xz-icon="info"></i>
+      <div class="xz-alert__body">
+        <p class="xz-alert__title">New batch dates are open</p>
+        <p class="xz-alert__text">December batches for all courses can now be booked.</p>
+      </div>
+      <button class="xz-alert__close" type="button" data-xz-dismiss aria-label="Dismiss"><i data-xz-icon="x" data-size="sm"></i></button>
+    </div>
+  </div>
   <h3 id="alerts--family">Every message in the kit</h3>
   <ul class="doc-family doc-family--links" aria-label="Messages">
     <li class="is-here"><i class="doc-family__icon" data-xz-icon="info" data-size="sm"></i><a class="doc-family__name xz-link" href="#alerts--alerts">Alert</a><span class="doc-family__where">Components</span></li>
@@ -651,6 +670,9 @@
   <h2>Pixel loaders</h2>
   <p>Nine cells that light up in a pattern while something loads, for tool screens where a spinner feels out of place. It is CSS only. With less motion, or the page's motion button off, the cells hold a still pattern. Give it <code class="xz-code">role="status"</code> and say what is loading in <code class="xz-code">aria-label</code>.</p>
   <p class="doc-family-note"><i data-xz-icon="layers" data-size="sm"></i><span>Part of the <a class="xz-link" href="#loading--family">loaders family</a>: every loader side by side.</span></p>
+  <div class="doc-example" data-doc-play data-doc-custom='[{"label":"Pattern","type":"select","class":true,"options":[["","Snake"],["xz-loader--comet","Comet"],["xz-loader--dot","Dot"],["xz-loader--twin","Twin"],["xz-loader--pulse","Pulse"]]},{"label":"Large","type":"switch","class":"xz-loader--lg"},{"label":"Brand colour","type":"switch","class":"xz-loader--accent"},{"label":"Reverse","type":"switch","class":"xz-loader--reverse"}]'>
+    <span class="xz-loader" role="status" aria-label="Loading results"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+  </div>
   <div class="doc-example">
     <figure style="display: grid; justify-items: center; gap: var(--xz-space-2); margin: 0"><span class="xz-loader" role="status" aria-label="Loading results"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><figcaption class="xz-caption">snake</figcaption></figure>
     <figure style="display: grid; justify-items: center; gap: var(--xz-space-2); margin: 0"><span class="xz-loader xz-loader--comet" role="status" aria-label="Loading results"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><figcaption class="xz-caption">comet</figcaption></figure>

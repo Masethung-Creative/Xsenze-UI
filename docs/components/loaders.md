@@ -7,6 +7,10 @@ Nine cells that light up in a pattern while something loads, for tool screens wh
 > See also: Part of the [loaders family](https://xsenze-ui.vercel.app/docs/components/loading.html#loading--family): every loader side by side.
 
 ```html
+<span class="xz-loader" role="status" aria-label="Loading results"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+```
+
+```html
 <figure style="display: grid; justify-items: center; gap: var(--xz-space-2); margin: 0"><span class="xz-loader" role="status" aria-label="Loading results"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><figcaption class="xz-caption">snake</figcaption></figure>
 <figure style="display: grid; justify-items: center; gap: var(--xz-space-2); margin: 0"><span class="xz-loader xz-loader--comet" role="status" aria-label="Loading results"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><figcaption class="xz-caption">comet</figcaption></figure>
 <figure style="display: grid; justify-items: center; gap: var(--xz-space-2); margin: 0"><span class="xz-loader xz-loader--dot" role="status" aria-label="Loading results"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><figcaption class="xz-caption">dot</figcaption></figure>

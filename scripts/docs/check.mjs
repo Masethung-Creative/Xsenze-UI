@@ -73,7 +73,7 @@ const splitFiles = () => fs.readdirSync(r('docs')).filter((f) => f.endsWith('.sr
 });
 // Pages and files made from other files (scripts/docs/extras.mjs): the changelog page, the Markdown copies and llms.txt.
 const extraFiles = () => ['docs/changelog.html', 'docs/llms.txt', 'docs/llms-full.txt', ...fs.readdirSync(r('docs')).filter((f) => f.endsWith('.md')).map((f) => `docs/${f}`)];
-const generated = ['docs/site.generated.js', 'docs/search.generated.js', ...splitFiles(), ...extraFiles()];
+const generated = ['docs/site.generated.js', 'docs/search.generated.js', 'docs/browse.html', ...splitFiles(), ...extraFiles()];
 const before = generated.map((f) => (fs.existsSync(r(f)) ? fs.readFileSync(r(f), 'utf8').replace(/\r\n/g, '\n') : ''));
 await buildDocs();
 const after = new Set([...generated, ...splitFiles(), ...extraFiles()]);

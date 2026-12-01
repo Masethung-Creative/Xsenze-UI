@@ -6,6 +6,8 @@ export default {
     // markdown: the build also writes a Markdown copy of the page for docs/llms.txt (scripts/docs/extras.mjs).
     { file: 'getting-started.html', label: 'Get started', kind: 'guide', markdown: true },
     { file: 'parts.html', label: 'All parts', kind: 'guide' },
+    // Written by scripts/docs/parts.mjs: every part of the split pages as one grid, with search and filters.
+    { file: 'browse.html', label: 'Browse', kind: 'page' },
     // split: written once as <page>.src.html; the build makes an overview and one page per part (scripts/docs/parts.mjs).
     { file: 'foundations.html', label: 'Foundations', kind: 'guide', split: { lead: 'Each value is a token in <code class="xz-code">tokens/tokens.json</code> and a CSS variable with the <code class="xz-code">--xz-</code> prefix. Each topic has its own page, and every page reads the built tokens, so it always matches the code.' } },
     { file: 'theming.html', label: 'Theming', kind: 'guide', markdown: true },
@@ -20,6 +22,10 @@ export default {
     // Written by scripts/docs/extras.mjs from CHANGELOG.md.
     { file: 'changelog.html', label: 'Changelog', kind: 'guide' },
   ],
+  // The order of the areas on the Browse page and in the Library menu.
+  browse: ['components', 'forms', 'effects', 'tools', 'foundations'],
+  // Parts added since the last release, by area/part. They carry a "New" tag on the Browse page, in the side menu and on their page.
+  fresh: ['effects/lanyard', 'effects/dot-trail', 'effects/payment-card', 'effects/page-cover', 'effects/status-strip', 'effects/paper-texture'],
   // Which Foundations section documents each token, by name.
   tokens: [
     [/^(viz)-/, 'foundations.html#data-colours'],

@@ -4,6 +4,17 @@ Components › Messages. Page with live previews: https://xsenze-ui.vercel.app/d
 
 An alert is a message inside the page about that page's content. A banner runs across the top and applies to the whole product. For feedback on something the person just did, use a toast.
 
+```html
+<div class="xz-alert xz-alert--info" role="status">
+  <i data-xz-icon="info"></i>
+  <div class="xz-alert__body">
+    <p class="xz-alert__title">New batch dates are open</p>
+    <p class="xz-alert__text">December batches for all courses can now be booked.</p>
+  </div>
+  <button class="xz-alert__close" type="button" data-xz-dismiss aria-label="Dismiss"><i data-xz-icon="x" data-size="sm"></i></button>
+</div>
+```
+
 ## Every message in the kit
 
 - [Alert](https://xsenze-ui.vercel.app/docs/components/alerts.html#alerts--alerts)Components

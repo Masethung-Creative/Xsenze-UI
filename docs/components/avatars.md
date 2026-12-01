@@ -4,6 +4,10 @@ Components › Labels and status. Page with live previews: https://xsenze-ui.ver
 
 Use an avatar to represent a person or a team. Show a photo when there is one, and fall back to one or two initials.
 
+```html
+<span class="xz-avatar xz-avatar--lg" role="img" aria-label="Meera Iyer">MI</span>
+```
+
 ## Sizes
 
 ```html

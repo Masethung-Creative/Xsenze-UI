@@ -25,18 +25,28 @@
 <aside class="doc-toc" data-doc-toc></aside>
 <main id="main" class="doc-main">
 
+<div class="doc-part-top">
 <nav class="doc-crumbs" aria-label="Breadcrumb">
   <ol class="xz-breadcrumbs">
+    <li><a href="../browse.html">Browse</a></li>
     <li><a href="../components.html">Components</a></li>
     <li><a href="../components.html#family-loading">Loading</a></li>
     <li><span aria-current="page">Pixel loaders</span></li>
   </ol>
 </nav>
+<div class="doc-part-bar">
+  <button class="xz-btn xz-btn--sm" type="button" data-doc-ai="loaders.md"><i data-xz-icon="bot" data-size="sm"></i>Copy for AI</button>
+  <a class="xz-btn xz-btn--sm xz-btn--ghost" href="loaders.md"><i data-xz-icon="file-text" data-size="sm"></i>Markdown</a>
+</div>
+</div>
 
 <section class="doc-section" id="loaders" data-doc-file="tools">
   <h1>Pixel loaders</h1>
   <p>Nine cells that light up in a pattern while something loads, for tool screens where a spinner feels out of place. It is CSS only. With less motion, or the page's motion button off, the cells hold a still pattern. Give it <code class="xz-code">role="status"</code> and say what is loading in <code class="xz-code">aria-label</code>.</p>
   <p class="doc-family-note"><i data-xz-icon="layers" data-size="sm"></i><span>Part of the <a class="xz-link" href="loading.html#loading--family">loaders family</a>: every loader side by side.</span></p>
+  <div class="doc-example" data-doc-play data-doc-custom='[{"label":"Pattern","type":"select","class":true,"options":[["","Snake"],["xz-loader--comet","Comet"],["xz-loader--dot","Dot"],["xz-loader--twin","Twin"],["xz-loader--pulse","Pulse"]]},{"label":"Large","type":"switch","class":"xz-loader--lg"},{"label":"Brand colour","type":"switch","class":"xz-loader--accent"},{"label":"Reverse","type":"switch","class":"xz-loader--reverse"}]'>
+    <span class="xz-loader" role="status" aria-label="Loading results"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+  </div>
   <div class="doc-example">
     <figure style="display: grid; justify-items: center; gap: var(--xz-space-2); margin: 0"><span class="xz-loader" role="status" aria-label="Loading results"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><figcaption class="xz-caption">snake</figcaption></figure>
     <figure style="display: grid; justify-items: center; gap: var(--xz-space-2); margin: 0"><span class="xz-loader xz-loader--comet" role="status" aria-label="Loading results"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><figcaption class="xz-caption">comet</figcaption></figure>

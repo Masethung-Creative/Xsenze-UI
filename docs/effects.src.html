@@ -522,7 +522,7 @@
     </div>
   </template>
   <p>An ID card on a strap that hangs from the top of its box. Drag the card and it swings, and the strap stretches as you pull; let go and it settles on a spring, the card lagging a little behind the strap and light moving across its plastic as it leans. Click it, or press Enter, and it turns over to show its back: the strap twists above it as it spins, then unwinds with a little wobble. For a team page, an event pass or the "about" screen of a studio site.</p>
-  <div class="doc-example" data-layout="block">
+  <div class="doc-example" data-doc-custom='[{"label":"Name","type":"text","el":".xz-lanyard__name","text":true},{"label":"Role","type":"text","el":".xz-lanyard__role","text":true},{"label":"Strap","type":"text","el":".xz-lanyard__strap","text":true},{"label":"Line on the back","type":"text","el":".xz-lanyard__line","text":true},{"label":"Mark colour","type":"color","el":".xz-lanyard__mark","var":"color","value":"#f0a23b"}]' data-layout="block">
     <div data-xz-lanyard aria-label="Staff pass for Asha Raman" style="width: 100%">
       <div class="xz-lanyard__rig">
         <span class="xz-lanyard__strap" aria-hidden="true">Xsenze Studio · Xsenze Studio · Xsenze Studio</span>
@@ -637,7 +637,7 @@
     </div>
   </template>
   <p>A bank card that leans towards the pointer, with a soft glare that follows it, and turns over on a click, Enter or Space to show the signature strip and security code. The number is spaced in groups of four, or 4-6-5 for a 15-digit card. Buttons under it hide all but the last four digits, each digit rolling over, copy the number and turn the card over. For a wallet screen, saved cards in settings, or the top of a checkout.</p>
-  <div class="doc-example" data-layout="block">
+  <div class="doc-example" data-doc-custom='[{"label":"Card number","type":"text","el":"[data-xz-paycard-field=number]","text":true},{"label":"Card holder","type":"text","el":"[data-xz-paycard-field=name]","text":true},{"label":"Valid thru","type":"text","el":"[data-xz-paycard-field=expiry]","text":true},{"label":"Finish","type":"select","class":true,"options":[["","Graphite"],["xz-paycard--silver","Silver"],["xz-paycard--brand","Brand"]],"el":"[data-xz-paycard]"},{"label":"Width","type":"range","el":"[data-xz-paycard]","var":"--xz-paycard-width","min":16,"max":28,"step":1,"value":"24","unit":"rem"},{"label":"Corners","type":"range","el":"[data-xz-paycard]","var":"--xz-paycard-radius","min":0,"max":2,"step":0.25,"value":"1","unit":"rem"},{"label":"Lean","type":"range","el":"[data-xz-paycard]","attr":"data-xz-paycard-tilt","min":0,"max":30,"step":1,"value":"14","unit":"°"},{"label":"Buttons","type":"switch","el":".xz-paycard__actions","remove":true},{"label":"Number hidden","type":"switch","el":"[data-xz-paycard]","attr":"data-xz-paycard-hidden"}]' data-layout="block">
     <div style="display: grid; place-items: center; width: 100%; padding-block: var(--xz-space-6)">
       <div data-xz-paycard>
         <div class="xz-paycard__card" aria-label="Payment card ending 1881">
@@ -895,7 +895,7 @@
   </template>
   <p class="doc-family-note"><i data-xz-icon="layers" data-size="sm"></i><span>Text and numbers: see also the <a class="xz-link" href="components/odometer.html">odometer</a> and the <a class="xz-link" href="#scramble">text scramble</a>, and the <a class="xz-link" href="blocks.html#rotator">rotator</a>, <a class="xz-link" href="blocks.html#typewriter">typewriter</a> and <a class="xz-link" href="blocks.html#reveal">reveal</a> blocks.</span></p>
   <p>A big title with a thin bright edge and a wide soft glow in its own colour, like lettering on film. Add <code class="xz-code">data-xz-goo</code> and the title melts into view when it first comes on screen: it starts as a few soft blobs that run together into its letters over 1.2 s. Titles that come into view together follow each other a tenth of a second apart.</p>
-  <div class="doc-example" data-layout="block">
+  <div class="doc-example" data-doc-custom='[{"label":"Title","type":"text","el":"p.xz-glow:first-child","text":true},{"label":"Title colour","type":"color","el":"p.xz-glow:first-child","var":"color","value":"#f1da75"},{"label":"Background","type":"color","var":"background","value":"#1c1714"},{"label":"Melt in","type":"switch","el":".xz-glow","attr":"data-xz-goo"}]' data-layout="block">
     <div style="display: grid; gap: var(--xz-space-2); padding: var(--xz-space-8); background: #1c1714; border-radius: var(--xz-radius-lg)">
       <p class="xz-glow" data-xz-goo style="margin: 0; color: #f1da75; font-family: var(--xz-font-display); font-size: clamp(2.5rem, 7vw, 4.5rem); font-weight: var(--xz-font-weight-bold); line-height: 1; letter-spacing: -0.03em">Web &amp; motion</p>
       <p class="xz-glow" data-xz-goo style="margin: 0; color: #e0602f; font-family: var(--xz-font-display); font-size: clamp(1.75rem, 4vw, 2.5rem); font-weight: var(--xz-font-weight-bold); line-height: 1.1">Something complex? Let's make it clear.</p>
@@ -915,7 +915,7 @@
   <h2>Text scramble</h2>
   <p class="doc-family-note"><i data-xz-icon="layers" data-size="sm"></i><span>Text and numbers: see also the <a class="xz-link" href="#glow">glowing heading</a> and the <a class="xz-link" href="components/odometer.html">odometer</a>.</span></p>
   <p><code class="xz-code">data-xz-scramble</code> on a link or a short word shuffles its letters for a moment when the pointer or focus arrives, then settles back from the start; screen readers always hear the real word.</p>
-  <div class="doc-example">
+  <div class="doc-example" data-doc-custom='[{"label":"First link","type":"text","el":"li:first-child a","text":true},{"label":"Steps","type":"range","el":"[data-xz-scramble]","attr":"data-xz-scramble","min":4,"max":30,"step":1,"value":"12"}]'>
     <ul class="xz-prompts" aria-label="Contact">
       <li><a class="xz-link--prompt" href="#scramble" data-xz-scramble>LinkedIn</a></li>
       <li><a class="xz-link--prompt" href="#scramble" data-xz-scramble>Mail</a></li>

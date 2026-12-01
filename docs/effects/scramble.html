@@ -23,19 +23,26 @@
 <aside class="doc-toc" data-doc-toc></aside>
 <main id="main" class="doc-main">
 
+<div class="doc-part-top">
 <nav class="doc-crumbs" aria-label="Breadcrumb">
   <ol class="xz-breadcrumbs">
+    <li><a href="../browse.html">Browse</a></li>
     <li><a href="../effects.html">Effects</a></li>
     <li><a href="../effects.html#family-text">Text</a></li>
     <li><span aria-current="page">Text scramble</span></li>
   </ol>
 </nav>
+<div class="doc-part-bar">
+  <button class="xz-btn xz-btn--sm" type="button" data-doc-ai="scramble.md"><i data-xz-icon="bot" data-size="sm"></i>Copy for AI</button>
+  <a class="xz-btn xz-btn--sm xz-btn--ghost" href="scramble.md"><i data-xz-icon="file-text" data-size="sm"></i>Markdown</a>
+</div>
+</div>
 
 <section class="doc-section" id="scramble">
   <h1>Text scramble</h1>
   <p class="doc-family-note"><i data-xz-icon="layers" data-size="sm"></i><span>Text and numbers: see also the <a class="xz-link" href="glow.html">glowing heading</a> and the <a class="xz-link" href="../components/odometer.html">odometer</a>.</span></p>
   <p><code class="xz-code">data-xz-scramble</code> on a link or a short word shuffles its letters for a moment when the pointer or focus arrives, then settles back from the start; screen readers always hear the real word.</p>
-  <div class="doc-example">
+  <div class="doc-example" data-doc-custom='[{"label":"First link","type":"text","el":"li:first-child a","text":true},{"label":"Steps","type":"range","el":"[data-xz-scramble]","attr":"data-xz-scramble","min":4,"max":30,"step":1,"value":"12"}]'>
     <ul class="xz-prompts" aria-label="Contact">
       <li><a class="xz-link--prompt" href="#scramble" data-xz-scramble>LinkedIn</a></li>
       <li><a class="xz-link--prompt" href="#scramble" data-xz-scramble>Mail</a></li>

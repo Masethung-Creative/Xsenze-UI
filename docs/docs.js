@@ -21,16 +21,12 @@
     const s = sizes[td.dataset.docSize];
     if (s) td.textContent = (s.gzip / 1024).toFixed(1) + ' KB';
   }
-  // The reference pages share one "Docs" link in the header and a side menu inside the pages.
-  const docsPages = [
-    ['parts', 'All parts', 'parts.html'],
-    ['foundations', 'Foundations', 'foundations.html'],
+  // The docs share a side menu in two groups: the guides, and the areas whose parts the Browse page shows.
+  const guides = [
+    ['get-started', 'Get started', 'getting-started.html'],
     ['theming', 'Theming', 'theming.html'],
-    ['components', 'Components', 'components.html'],
-    ['forms', 'Forms', 'forms.html'],
-    ['tools', 'Tools', 'tools.html'],
-    ['effects', 'Effects', 'effects.html'],
     ['patterns', 'Guidelines', 'patterns.html'],
+    ['parts', 'A to Z', 'parts.html'],
     ['changelog', 'Changelog', 'changelog.html'],
   ];
   // Parts that moved to another page keep their old address: #id (or #id--sub) on the old page opens the new one.
@@ -58,10 +54,16 @@
   };
   goMoved();
   addEventListener('hashchange', goMoved);
-  const inDocs = docsPages.some(([key]) => key === page);
+  // The areas, in the Browse page's order, and their parts without the "Start here" notes.
+  const areas = (site.browse || Object.keys(splits)).filter((k) => splits[k]);
+  const families = (k) => splits[k].families.filter(([, id]) => id !== 'family-start-here');
+  const partCount = (k) => families(k).reduce((n, f) => n + f[2].length, 0);
+  const totalParts = areas.reduce((n, k) => n + partCount(k), 0);
+  const freshParts = areas.reduce((n, k) => n + families(k).reduce((m, f) => m + f[2].filter((x) => x[2]).length, 0), 0);
+  const inDocs = page === 'browse' || areas.includes(page) || guides.some(([key]) => key === page);
   const nav = [
+    ['library', 'Library', 'browse.html'],
     ['get-started', 'Get started', 'getting-started.html'],
-    ['docs', 'Docs', 'foundations.html', docsPages],
     ['blocks', 'Blocks', 'blocks.html'],
     ['templates', 'Templates', 'templates.html'],
     ['create', 'Create', 'create.html'],
@@ -85,8 +87,28 @@
     }),
   }));
 
-  const current = (key) => key === page || (key === 'docs' && inDocs);
-  const link = ([key, label, href]) => `<li><a class="xz-navbar__link" href="${base}${href}"${current(key) ? ' aria-current="page"' : ''}>${label}</a></li>`;
+  const current = (key) => key === page
+    || (key === 'library' && (page === 'browse' || page === 'parts' || areas.includes(page)))
+    || (key === 'get-started' && ['theming', 'patterns', 'changelog'].includes(page));
+  const count = (n) => `<span class="doc-count">${n}</span>`;
+  const browseHref = (q) => `${base}browse.html${q ? `?${q}` : ''}`;
+  // Library: a mega menu with every area and its families, each opening the Browse page with that filter.
+  const library = () => `<li><div class="xz-megamenu doc-library" data-xz-megamenu>
+      <button class="xz-navbar__link${current('library') ? ' is-current' : ''}" type="button">Library <i data-xz-icon="chevron-down" data-size="sm"></i></button>
+      <div class="xz-megamenu__panel"><div class="xz-megamenu__inner">
+        ${areas.map((k) => `<div><p class="xz-megamenu__heading"><a class="doc-library__area" href="${browseHref(`area=${k}`)}">${splits[k].label}${count(partCount(k))}</a></p><ul class="doc-library__list">${families(k).map(([label, id, parts]) => `<li><a class="doc-library__link" href="${browseHref(`family=${encodeURIComponent(`${k}:${id}`)}`)}">${label}${count(parts.length)}</a></li>`).join('')}</ul></div>`).join('')}
+        <div class="xz-megamenu__feature doc-library__feature">
+          <p class="xz-h5">Every part in one place</p>
+          <p class="xz-small xz-text-muted">${totalParts} parts with live previews, to search and filter${freshParts ? `, ${freshParts} of them new` : ''}.</p>
+          <a class="xz-btn xz-btn--primary xz-btn--sm" href="${browseHref()}"><i data-xz-icon="layers" data-size="sm"></i>Browse all</a>
+          <p class="xz-megamenu__heading doc-library__guides">Guides</p>
+          <ul class="doc-library__list">${guides.map(([, label, href]) => `<li><a class="doc-library__link" href="${base}${href}">${label}</a></li>`).join('')}</ul>
+        </div>
+      </div></div>
+    </div></li>`;
+  const link = ([key, label, href]) => key === 'library' && areas.length
+    ? library()
+    : `<li><a class="xz-navbar__link" href="${base}${href}"${current(key) ? ' aria-current="page"' : ''}>${label}</a></li>`;
   // In the phone menu the current page also lists its sections.
   // A split page lists its families on the overview, and the parts of the current family on a part's page.
   const partHref = (id) => `${base}${split.folder}/${id}.html`;
@@ -98,12 +120,11 @@
     : sections.map((s) => [`#${s.id}`, s.title]);
   const drawerSections = () => drawerItems.length ? `<ul class="xz-sidebar__nav doc-drawer__sections">${drawerItems.map(([href, title, here]) => `<li><a class="xz-sidebar__link" href="${href}"${here ? ' aria-current="page"' : ''}>${title}</a></li>`).join('')}</ul>` : '';
   const sideLink = ([key, label, href]) => `<li><a class="xz-sidebar__link" href="${base}${href}"${key === page ? ' aria-current="page"' : ''}>${label}</a>${key === page ? drawerSections() : ''}</li>`;
-  // Phone menu: the same order, with the Docs pages listed under their own heading.
-  const drawerNav = nav
-    .map(([key, label, href, children]) => children
-      ? `<li><div class="xz-sidebar__heading">${label}</div><ul class="xz-sidebar__nav">${children.map(sideLink).join('')}</ul></li>`
-      : sideLink([key, label, href]))
-    .join('');
+  // Phone menu: the library and the guides under their own headings, then the other pages.
+  const drawerGroup = (label, links) => `<li><div class="xz-sidebar__heading">${label}</div><ul class="xz-sidebar__nav">${links.map(sideLink).join('')}</ul></li>`;
+  const drawerNav = drawerGroup('Library', [['browse', 'Browse all', 'browse.html'], ...areas.map((k) => [k, splits[k].label, `${k}.html`])])
+    + drawerGroup('Guides', guides)
+    + nav.filter(([key]) => key !== 'library' && key !== 'get-started').map(sideLink).join('');
 
   const header = document.querySelector('[data-doc-header]');
   // Pages with parts that move by themselves get the kit's motion button, so anyone can pause them.
@@ -156,6 +177,7 @@
       comment ? `<span class="c">${comment}</span>` : tag ? `${lt}<span class="t">${tag}</span>` : `<span class="a">${attr}</span>=<span class="s">${value}</span>`,
     );
 
+  // The block's setSource(text) shows new code, for previews whose settings change it.
   function codeBlock(source, { plain } = {}) {
     const wrap = document.createElement('div');
     wrap.className = 'doc-code';
@@ -176,6 +198,10 @@
       setTimeout(() => (btn.textContent = 'Copy'), 1600);
     });
     wrap.append(pre, btn);
+    wrap.setSource = (text) => {
+      source = text;
+      code.innerHTML = plain ? escape(source) : highlight(source);
+    };
     return wrap;
   }
 
@@ -196,7 +222,7 @@
   let exampleId = 0;
   for (const ex of document.querySelectorAll('.doc-example')) {
     const id = `doc-ex-${++exampleId}`;
-    const source = dedent(ex.innerHTML);
+    let source = dedent(ex.innerHTML);
     const preview = document.createElement('div');
     preview.className = 'doc-example__preview';
     preview.append(...ex.childNodes);
@@ -211,10 +237,12 @@
       (wide ? radioSet(`${id}-width`, 'Screen width', Object.entries(WIDTHS).map(([k, [t, i]]) => [k, t, i]), 'desktop') : '') +
       radioSet(`${id}-theme`, 'Theme of this preview', [['light', 'Light', 'sun'], ['dark', 'Dark', 'moon']], pageTheme());
     foot.append(bar);
+    let codeWrap = null;
     if (ex.dataset.code !== 'off') {
       const details = document.createElement('details');
       details.className = 'doc-example__code';
-      details.append(document.createElement('summary'), codeBlock(source));
+      codeWrap = codeBlock(source);
+      details.append(document.createElement('summary'), codeWrap);
       if (ex.dataset.code === 'open') details.open = true;
       foot.append(details);
     } else foot.classList.add('doc-example__foot--bare');
@@ -282,6 +310,14 @@
         if (frame) frame.contentDocument.documentElement.dataset.theme = pageTheme();
       } catch {}
     }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    if (ex.dataset.docCustom) customize(ex, id, preview, {
+      written: source,
+      set(text) {
+        source = text;
+        codeWrap?.setSource(text);
+        if (frame) frame.srcdoc = frameDoc(text, theme(), ex.dataset.layout || 'row');
+      },
+    });
   }
   addEventListener('message', (e) => {
     const f = frames.find((x) => x.frame.contentWindow === e.source);
@@ -337,26 +373,235 @@
     });
   }
 
+  // ---- a part's page: its Markdown copy for AI tools, and the way back to the Browse results ----
+  for (const btn of document.querySelectorAll('[data-doc-ai]')) {
+    const label = btn.lastChild;
+    const say = (text) => {
+      label.textContent = text;
+      clearTimeout(btn._t);
+      btn._t = setTimeout(() => (label.textContent = 'Copy for AI'), 1800);
+    };
+    btn.addEventListener('click', async () => {
+      const url = btn.getAttribute('data-doc-ai');
+      const text = () => fetch(url).then((r) => {
+        if (!r.ok) throw new Error(r.statusText);
+        return r.text();
+      });
+      try {
+        // A clipboard item can wait for the file, so the copy still counts as part of the click.
+        if (window.ClipboardItem && navigator.clipboard?.write) await navigator.clipboard.write([new ClipboardItem({ 'text/plain': text().then((t) => new Blob([t], { type: 'text/plain' })) })]);
+        else await navigator.clipboard.writeText(await text());
+        say('Copied');
+      } catch {
+        location.href = url;
+      }
+    });
+  }
+  // Opened from the Browse page (?from=browse): Previous and Next step through those results, and a link goes back to them.
+  if (part && new URLSearchParams(location.search).get('from') === 'browse') {
+    let saved = null;
+    try {
+      saved = JSON.parse(sessionStorage.getItem('xz-browse'));
+    } catch {}
+    const back = saved?.url || `${base}browse.html`;
+    const crumb = document.querySelector('.doc-crumbs a[href$="browse.html"]');
+    if (crumb) crumb.href = back;
+    const pager = document.querySelector('.doc-pager');
+    const list = Array.isArray(saved?.list) ? saved.list : [];
+    const i = list.findIndex(([href]) => new URL(href, location.href).pathname === location.pathname);
+    if (pager) {
+      const step = (item, rel, word) => {
+        if (!item) return '<span></span>';
+        const [href, name, where] = item;
+        const a = document.createElement('a');
+        a.className = `doc-pager__link doc-pager__link--${rel}`;
+        a.rel = rel;
+        a.href = href;
+        a.innerHTML = `<span class="doc-pager__word">${word}</span><span class="doc-pager__name"></span><span class="doc-pager__family"></span>`;
+        a.querySelector('.doc-pager__name').textContent = name;
+        a.querySelector('.doc-pager__family').textContent = where;
+        return a.outerHTML;
+      };
+      if (i >= 0) pager.innerHTML = `${step(list[i - 1], 'prev', 'Previous')}${step(list[i + 1], 'next', 'Next')}`;
+      else for (const a of pager.querySelectorAll('a')) a.href += '?from=browse';
+      pager.classList.add('doc-pager--results');
+      pager.insertAdjacentHTML('afterbegin', `<a class="doc-pager__back" href="${back.replace(/"/g, '&quot;')}"><i data-xz-icon="arrow-left" data-size="sm"></i>Back to results${i >= 0 ? `<span class="doc-pager__family">${i + 1} of ${list.length}</span>` : ''}</a>`);
+    }
+  }
+
+  // ---- Customize: live settings beside a preview ----
+  // data-doc-custom='[...]' on a .doc-example lists its settings. Each one changes the example's markup: the preview
+  // draws again from the new markup (CSS variables change in place) and the code panel shows it, so what you copy is
+  // what you see. A setting left at its starting value leaves the markup as written. A setting is
+  //   { label, type: "text" | "range" | "select" | "switch" | "color", el: "selector in the example" (else its first element),
+  //     and what it changes: text: true | attr: "name" | var: "--name" (with unit) | class (a select's options are classes;
+  //     a switch's is one class) | remove: true (a switch that takes the element out),
+  //     value (when the markup does not say), min, max, step, unit, options: [[value, label], ...] }
+  function customize(ex, id, preview, { written, set }) {
+    let list;
+    try {
+      list = JSON.parse(ex.dataset.docCustom);
+    } catch {
+      return;
+    }
+    if (!Array.isArray(list) || !list.length) return;
+    const attrText = (v) => escape(String(v)).replace(/"/g, '&quot;');
+    const probe = document.createElement('template');
+    probe.innerHTML = written;
+    const first = (c, root) => (c.el ? root.querySelector(c.el) : root.firstElementChild);
+    const all = (c, root) => (c.el ? [...root.querySelectorAll(c.el)] : [root.firstElementChild].filter(Boolean));
+    // Where each setting starts: what the markup says, else its value.
+    const start = list.map((c) => {
+      const el = first(c, probe.content);
+      if (c.type === 'switch') return c.remove ? Boolean(el) : c.class ? Boolean(el?.classList.contains(c.class)) : c.attr ? Boolean(el?.hasAttribute(c.attr)) : Boolean(c.value);
+      if (c.text) return el ? el.textContent.trim() : String(c.value ?? '');
+      if (c.class) return (c.options.find(([o]) => o && o.split(' ').every((k) => el?.classList.contains(k))) || [''])[0];
+      if (c.attr && el?.getAttribute(c.attr)) return el.getAttribute(c.attr);
+      return String(c.value ?? '');
+    });
+    const apply = (el, c, v) => {
+      if (c.type === 'switch') {
+        if (c.remove) {
+          if (!v) el.remove();
+        } else if (c.class) el.classList.toggle(c.class, v);
+        else if (c.attr) v ? el.setAttribute(c.attr, c.on ?? '') : el.removeAttribute(c.attr);
+      } else if (c.text) el.textContent = v;
+      else if (c.var) {
+        // Written into the style attribute as text, so a colour stays as typed (#2a7de1, not rgb()).
+        const style = (el.getAttribute('style') || '').split(';').map((x) => x.trim()).filter((x) => x && !x.toLowerCase().startsWith(`${c.var.toLowerCase()}:`));
+        el.setAttribute('style', [...style, `${c.var}: ${v}${c.unit || ''}`].join('; ') + ';');
+      }
+      else if (c.class) {
+        for (const [o] of c.options) if (o) el.classList.remove(...o.split(' '));
+        if (v) el.classList.add(...v.split(' '));
+      } else if (c.attr) v === '' ? el.removeAttribute(c.attr) : el.setAttribute(c.attr, v);
+    };
+    const field = (c, i) => {
+      const cid = `${id}-set-${i}`;
+      const v = start[i];
+      const label = `<label class="xz-label" for="${cid}">${c.label}</label>`;
+      if (c.type === 'switch') return `<label class="xz-toggle doc-custom__switch"><input type="checkbox" role="switch" id="${cid}"${v ? ' checked' : ''}><span>${c.label}</span></label>`;
+      if (c.type === 'select') return `<div class="xz-field">${label}<select class="xz-select" id="${cid}">${c.options.map(([o, t]) => `<option value="${attrText(o)}"${o === v ? ' selected' : ''}>${t}</option>`).join('')}</select></div>`;
+      if (c.type === 'range') return `<div class="xz-field"><div class="doc-custom__row">${label}<output class="doc-custom__out" for="${cid}">${v}${c.unit || ''}</output></div><input class="doc-custom__range" type="range" id="${cid}" min="${c.min ?? 0}" max="${c.max ?? 100}" step="${c.step ?? 1}" value="${attrText(v)}"></div>`;
+      if (c.type === 'color') return `<div class="xz-field doc-custom__colour">${label}<input type="color" id="${cid}" value="${attrText(v)}"></div>`;
+      return `<div class="xz-field">${label}<input class="xz-input" type="text" id="${cid}" value="${attrText(v)}" autocomplete="off" spellcheck="false"></div>`;
+    };
+    const panel = document.createElement('div');
+    panel.className = 'doc-custom';
+    panel.setAttribute('role', 'group');
+    panel.setAttribute('aria-labelledby', `${id}-custom`);
+    panel.innerHTML = `<div class="doc-custom__head"><p class="doc-custom__title" id="${id}-custom"><i data-xz-icon="sliders-horizontal" data-size="sm"></i>Customize</p><button class="xz-btn xz-btn--ghost xz-btn--sm" type="button" data-doc-reset><i data-xz-icon="rotate-ccw" data-size="sm"></i>Reset</button></div><div class="doc-custom__fields">${list.map(field).join('')}</div>`;
+    preview.after(panel);
+    ex.classList.add('doc-example--custom');
+    const inputs = list.map((c, i) => panel.querySelector(`#${id}-set-${i}`));
+    const values = () => list.map((c, i) => (c.type === 'switch' ? inputs[i].checked : inputs[i].value));
+    const markup = (now) => {
+      const t = document.createElement('template');
+      t.innerHTML = written;
+      list.forEach((c, i) => {
+        if (now[i] !== start[i]) for (const el of all(c, t.content)) apply(el, c, now[i]);
+      });
+      // Attributes written without a value stay that way (the browser writes them as name="").
+      return t.innerHTML.replace(/\n[ \t]*(?=\n)/g, '').replace(/^\s*\n|\s+$/g, '').replace(/\s([a-z][\w-]*)=""/g, (m, name) => (bare.has(name) ? ` ${name}` : m));
+    };
+    const bare = new Set(list.filter((c) => c.type === 'switch' && c.attr && !c.on).map((c) => c.attr));
+    for (const [tag] of written.matchAll(/<[a-z][^>]*>/g)) for (const [, name] of tag.replace(/"[^"]*"|'[^']*'/g, '""').matchAll(/\s([a-z][\w-]*)(?=[\s/>])/g)) bare.add(name);
+    let timer = 0;
+    const redraw = (text) => {
+      preview.innerHTML = text;
+      window.Xsenze?.init?.(preview);
+    };
+    const update = (changed) => {
+      const now = values();
+      list.forEach((c, i) => {
+        const out = panel.querySelector(`output[for="${id}-set-${i}"]`);
+        if (out) out.textContent = `${now[i]}${c.unit || ''}`;
+      });
+      const text = markup(now);
+      set(text);
+      // A style changes in place, unless the preview is about to draw again anyway.
+      if (!timer && changed && changed.var && changed.type !== 'switch') {
+        for (const el of all(changed, preview)) apply(el, changed, now[list.indexOf(changed)]);
+        return;
+      }
+      clearTimeout(timer);
+      timer = 0;
+      if (changed === null) return redraw(text);
+      timer = setTimeout(() => {
+        timer = 0;
+        redraw(text);
+      }, 160);
+    };
+    panel.addEventListener('input', (e) => {
+      const i = inputs.indexOf(e.target);
+      if (i >= 0) update(list[i]);
+    });
+    panel.querySelector('[data-doc-reset]').addEventListener('click', () => {
+      list.forEach((c, i) => {
+        if (c.type === 'switch') inputs[i].checked = start[i];
+        else inputs[i].value = start[i];
+      });
+      update(null);
+    });
+  }
+
   // ---- side menu: a tree ----
-  // Docs pages: the page names, the current one opened to its sections. Other pages: their sections.
-  // Only the section you are reading opens to its sub-headings, so the menu stays short.
+  // Two groups: the guides, each opening to its sections when it is the page you are on, and the areas, each with
+  // its count and a button that opens it to its families and parts. The area you are in starts open, and so does
+  // any area opened before in this visit. Only the section you are reading opens to its sub-headings.
   const toc = document.querySelector('[data-doc-toc]');
   if (toc && (inDocs || sections.length)) {
     const subList = (s) => s.subs.length ? `<ul class="doc-tree__list doc-tree__list--sub" hidden>${s.subs.map((h) => `<li class="doc-tree__item"><a class="doc-tree__link" href="#${h.id}">${h.title}</a></li>`).join('')}</ul>` : '';
-    // A split page: every family and part, each part a page of its own; the one you are on opens to its sub-headings.
-    const tree = split
-      ? `<ul class="doc-tree__list">${split.families.map(([label, , parts]) => `<li class="doc-tree__family">${label}</li>${parts.map(([id, title]) => id === part && sections[0]
-        ? `<li class="doc-tree__item" data-id="${id}"><a class="doc-tree__link" href="#${id}">${title}</a>${subList(sections[0])}</li>`
-        : `<li class="doc-tree__item"><a class="doc-tree__link" href="${partHref(id)}">${title}</a></li>`).join('')}`).join('')}</ul>`
-      : sections.length
-      ? `<ul class="doc-tree__list">${sections.map((s) => `${s.family ? `<li class="doc-tree__family">${s.family}</li>` : ''}<li class="doc-tree__item" data-id="${s.id}"><a class="doc-tree__link" href="#${s.id}">${s.title}</a>${s.subs.length
-        ? `<ul class="doc-tree__list doc-tree__list--sub" hidden>${s.subs.map((h) => `<li class="doc-tree__item"><a class="doc-tree__link" href="#${h.id}">${h.title}</a></li>`).join('')}</ul>`
-        : ''}</li>`).join('')}</ul>`
+    const sectionTree = sections.length
+      ? `<ul class="doc-tree__list">${sections.map((s) => `${s.family ? `<li class="doc-tree__family">${s.family}</li>` : ''}<li class="doc-tree__item" data-id="${s.id}"><a class="doc-tree__link" href="#${s.id}">${s.title}</a>${subList(s)}</li>`).join('')}</ul>`
       : '';
-    const label = inDocs ? 'Docs' : 'On this page';
-    toc.innerHTML = `<nav aria-label="${label}"><div class="doc-toc__title">${label}</div>${inDocs
-      ? `<ul class="doc-tree">${docsPages.map(([key, name, href]) => `<li><a class="doc-tree__group" href="${base}${href}"${key === page ? ' aria-current="page"' : ''}>${name}</a>${key === page ? tree : ''}</li>`).join('')}</ul>`
-      : tree}</nav>`;
+    const newTag = '<span class="doc-tree__new">New</span>';
+    // An area: every family with its count, and each part a page of its own; the part you are on opens to its sub-headings.
+    const areaTree = (key, open) => {
+      const s = splits[key];
+      const here = key === page && split;
+      return `<ul class="doc-tree__list" id="doc-tree-${key}"${open ? '' : ' hidden'}>${s.families.map(([label, , parts]) => `<li class="doc-tree__family">${label}${count(parts.length)}</li>${parts.map(([id, title, fresh]) => here && id === part && sections[0]
+        ? `<li class="doc-tree__item" data-id="${id}"><a class="doc-tree__link" href="#${id}">${title}${fresh ? newTag : ''}</a>${subList(sections[0])}</li>`
+        : `<li class="doc-tree__item"><a class="doc-tree__link" href="${base}${s.folder}/${id}.html">${title}${fresh ? newTag : ''}</a></li>`).join('')}`).join('')}</ul>`;
+    };
+    if (inDocs) {
+      let opened = [];
+      try {
+        opened = JSON.parse(sessionStorage.getItem('xz-tree') || '[]');
+      } catch {}
+      const guide = ([key, name, href]) => `<li><a class="doc-tree__group" href="${base}${href}"${key === page ? ' aria-current="page"' : ''}>${name}</a>${key === page ? sectionTree : ''}</li>`;
+      const area = (key) => {
+        // The long source page of an area lists its own sections instead.
+        if (key === page && !split) return `<li><a class="doc-tree__group" href="${base}${key}.html" aria-current="page">${splits[key].label}${count(partCount(key))}</a>${sectionTree}</li>`;
+        const open = key === page || opened.includes(key);
+        return `<li class="doc-tree__area"><div class="doc-tree__head"><a class="doc-tree__group" href="${base}${key}.html"${key === page && !part ? ' aria-current="page"' : ''}>${splits[key].label}${count(partCount(key))}</a><button class="doc-tree__toggle" type="button" aria-expanded="${open}" aria-controls="doc-tree-${key}" aria-label="Parts in ${splits[key].label}"><i data-xz-icon="chevron-down" data-size="sm"></i></button></div>${areaTree(key, open)}</li>`;
+      };
+      toc.innerHTML = `<nav aria-label="Docs">
+        <div class="doc-toc__title">Guides</div>
+        <ul class="doc-tree">${guides.map(guide).join('')}</ul>
+        <div class="doc-toc__title">Browse</div>
+        <ul class="doc-tree"><li><a class="doc-tree__group" href="${base}browse.html"${page === 'browse' ? ' aria-current="page"' : ''}>All parts${count(totalParts)}${freshParts ? `<span class="doc-tree__new">${freshParts} new</span>` : ''}</a></li>${areas.map(area).join('')}</ul>
+      </nav>`;
+      toc.addEventListener('click', (e) => {
+        const btn = e.target.closest('.doc-tree__toggle');
+        if (!btn) return;
+        const open = btn.getAttribute('aria-expanded') !== 'true';
+        btn.setAttribute('aria-expanded', String(open));
+        document.getElementById(btn.getAttribute('aria-controls')).hidden = !open;
+        const key = btn.getAttribute('aria-controls').replace('doc-tree-', '');
+        opened = open ? [...new Set([...opened, key])] : opened.filter((k) => k !== key);
+        try {
+          sessionStorage.setItem('xz-tree', JSON.stringify(opened));
+        } catch {}
+      });
+      // The page you are on, in view in the menu.
+      const here = toc.querySelector('.doc-tree__link[aria-current], .doc-tree__item[data-id] > .doc-tree__link, .doc-tree__group[aria-current]');
+      if (here) requestAnimationFrame(() => {
+        const box = toc.getBoundingClientRect();
+        const r = here.getBoundingClientRect();
+        if (r.bottom > box.bottom - 48) toc.scrollTop += r.top - box.top - box.height / 3;
+      });
+    } else toc.innerHTML = `<nav aria-label="On this page"><div class="doc-toc__title">On this page</div>${sectionTree}</nav>`;
   }
 
   if (toc && sections.length) {

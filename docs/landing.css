@@ -53,3 +53,22 @@
 .lp-parts .xz-accordion__content { padding: 0 var(--xz-space-4) var(--xz-space-4); }
 
 .lp .doc-viewer { margin-bottom: var(--xz-space-6); }
+
+/* Families under the explore tiles: each area, then its families as chips that open the Browse page filtered. */
+.lp-families__title { margin: var(--xz-space-10) 0 var(--xz-space-4); }
+.lp-families { display: grid; gap: var(--xz-space-4); }
+.lp-families__area { display: grid; gap: var(--xz-space-2); }
+@media (min-width: 768px) { .lp-families__area { grid-template-columns: 10rem minmax(0, 1fr); align-items: baseline; } }
+.lp-families__name { display: flex; align-items: baseline; gap: var(--xz-space-2); color: var(--xz-text); font-family: var(--xz-font-display); font-weight: var(--xz-font-weight-semibold); text-decoration: none; }
+.lp-families__name:hover { color: var(--xz-accent-text); }
+.lp-families__name span, .lp-families__n { color: var(--xz-text-subtle); font-family: var(--xz-font-mono); font-size: 0.6875rem; font-weight: var(--xz-font-weight-regular); }
+.lp-families__list { display: flex; flex-wrap: wrap; gap: var(--xz-space-2); margin: 0; padding: 0; list-style: none; }
+.lp-families__list .xz-chip { gap: var(--xz-space-2); text-decoration: none; }
+
+/* Three steps */
+.lp-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: var(--xz-space-4); margin: 0; padding: 0; list-style: none; }
+.lp-steps > li { display: flex; flex-direction: column; align-items: flex-start; gap: var(--xz-space-3); padding: var(--xz-space-6); background: var(--xz-surface); border: 1px solid var(--xz-border); border-radius: var(--xz-radius-surface); }
+.lp-steps > li > p { margin: 0; color: var(--xz-text-muted); line-height: var(--xz-line-height-relaxed); }
+.lp-steps > li > a { margin-top: auto; }
+.lp-steps__n { color: var(--xz-accent-2-text); font-family: var(--xz-font-mono); font-size: var(--xz-font-size-sm); }
+.lp-steps__title { margin: 0; font-family: var(--xz-font-display); font-size: var(--xz-font-size-xl); }

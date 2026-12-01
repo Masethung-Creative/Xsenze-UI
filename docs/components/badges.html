@@ -25,17 +25,27 @@
 <aside class="doc-toc" data-doc-toc></aside>
 <main id="main" class="doc-main">
 
+<div class="doc-part-top">
 <nav class="doc-crumbs" aria-label="Breadcrumb">
   <ol class="xz-breadcrumbs">
+    <li><a href="../browse.html">Browse</a></li>
     <li><a href="../components.html">Components</a></li>
     <li><a href="../components.html#family-labels-and-status">Labels and status</a></li>
     <li><span aria-current="page">Badges, tags, chips</span></li>
   </ol>
 </nav>
+<div class="doc-part-bar">
+  <button class="xz-btn xz-btn--sm" type="button" data-doc-ai="badges.md"><i data-xz-icon="bot" data-size="sm"></i>Copy for AI</button>
+  <a class="xz-btn xz-btn--sm xz-btn--ghost" href="badges.md"><i data-xz-icon="file-text" data-size="sm"></i>Markdown</a>
+</div>
+</div>
 
 <section class="doc-section" id="badges">
   <h1>Badges, tags, chips</h1>
   <p>Three small labels with three different jobs. A <strong>badge</strong> shows status and cannot be clicked. A <strong>tag</strong> names a category. A <strong>chip</strong> is a control: it can be selected or removed.</p>
+  <div class="doc-example" data-doc-play data-doc-custom='[{"label":"Text","type":"text","text":true},{"label":"Colour","type":"select","class":true,"options":[["","Neutral"],["xz-badge--success","Success"],["xz-badge--warning","Warning"],["xz-badge--danger","Danger"],["xz-badge--info","Info"],["xz-badge--accent","Accent"],["xz-badge--highlight","Highlight"]]},{"label":"Dot","type":"switch","class":"xz-badge--dot"}]'>
+    <span class="xz-badge xz-badge--success">Paid</span>
+  </div>
   <h3 id="badges--family">Every status mark</h3>
   <div class="doc-example" data-layout="block" data-code="off">
     <ul class="doc-family" aria-label="Status marks">

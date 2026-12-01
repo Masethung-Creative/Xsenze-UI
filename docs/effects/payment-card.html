@@ -23,13 +23,21 @@
 <aside class="doc-toc" data-doc-toc></aside>
 <main id="main" class="doc-main">
 
+<div class="doc-part-top">
 <nav class="doc-crumbs" aria-label="Breadcrumb">
   <ol class="xz-breadcrumbs">
+    <li><a href="../browse.html">Browse</a></li>
     <li><a href="../effects.html">Effects</a></li>
     <li><a href="../effects.html#family-pointer-and-play">Pointer and play</a></li>
     <li><span aria-current="page">Payment card</span></li>
   </ol>
 </nav>
+<div class="doc-part-bar">
+  <span class="xz-badge xz-badge--accent">New</span>
+  <button class="xz-btn xz-btn--sm" type="button" data-doc-ai="payment-card.md"><i data-xz-icon="bot" data-size="sm"></i>Copy for AI</button>
+  <a class="xz-btn xz-btn--sm xz-btn--ghost" href="payment-card.md"><i data-xz-icon="file-text" data-size="sm"></i>Markdown</a>
+</div>
+</div>
 
 <section class="doc-section" id="payment-card">
   <h1>Payment card</h1>
@@ -53,7 +61,7 @@
     </div>
   </template>
   <p>A bank card that leans towards the pointer, with a soft glare that follows it, and turns over on a click, Enter or Space to show the signature strip and security code. The number is spaced in groups of four, or 4-6-5 for a 15-digit card. Buttons under it hide all but the last four digits, each digit rolling over, copy the number and turn the card over. For a wallet screen, saved cards in settings, or the top of a checkout.</p>
-  <div class="doc-example" data-layout="block">
+  <div class="doc-example" data-doc-custom='[{"label":"Card number","type":"text","el":"[data-xz-paycard-field=number]","text":true},{"label":"Card holder","type":"text","el":"[data-xz-paycard-field=name]","text":true},{"label":"Valid thru","type":"text","el":"[data-xz-paycard-field=expiry]","text":true},{"label":"Finish","type":"select","class":true,"options":[["","Graphite"],["xz-paycard--silver","Silver"],["xz-paycard--brand","Brand"]],"el":"[data-xz-paycard]"},{"label":"Width","type":"range","el":"[data-xz-paycard]","var":"--xz-paycard-width","min":16,"max":28,"step":1,"value":"24","unit":"rem"},{"label":"Corners","type":"range","el":"[data-xz-paycard]","var":"--xz-paycard-radius","min":0,"max":2,"step":0.25,"value":"1","unit":"rem"},{"label":"Lean","type":"range","el":"[data-xz-paycard]","attr":"data-xz-paycard-tilt","min":0,"max":30,"step":1,"value":"14","unit":"°"},{"label":"Buttons","type":"switch","el":".xz-paycard__actions","remove":true},{"label":"Number hidden","type":"switch","el":"[data-xz-paycard]","attr":"data-xz-paycard-hidden"}]' data-layout="block">
     <div style="display: grid; place-items: center; width: 100%; padding-block: var(--xz-space-6)">
       <div data-xz-paycard>
         <div class="xz-paycard__card" aria-label="Payment card ending 1881">

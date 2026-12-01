@@ -25,18 +25,28 @@
 <aside class="doc-toc" data-doc-toc></aside>
 <main id="main" class="doc-main">
 
+<div class="doc-part-top">
 <nav class="doc-crumbs" aria-label="Breadcrumb">
   <ol class="xz-breadcrumbs">
+    <li><a href="../browse.html">Browse</a></li>
     <li><a href="../components.html">Components</a></li>
     <li><a href="../components.html#family-labels-and-status">Labels and status</a></li>
     <li><span aria-current="page">Avatars</span></li>
   </ol>
 </nav>
+<div class="doc-part-bar">
+  <button class="xz-btn xz-btn--sm" type="button" data-doc-ai="avatars.md"><i data-xz-icon="bot" data-size="sm"></i>Copy for AI</button>
+  <a class="xz-btn xz-btn--sm xz-btn--ghost" href="avatars.md"><i data-xz-icon="file-text" data-size="sm"></i>Markdown</a>
+</div>
+</div>
 
 <section class="doc-section" id="avatars">
   <h1>Avatars</h1>
   <p>Use an avatar to represent a person or a team. Show a photo when there is one, and fall back to one or two initials.</p>
 
+  <div class="doc-example" data-doc-play data-doc-custom='[{"label":"Initials","type":"text","text":true},{"label":"Size","type":"select","class":true,"options":[["xz-avatar--xs","Extra small"],["xz-avatar--sm","Small"],["","Medium"],["xz-avatar--lg","Large"],["xz-avatar--xl","Extra large"]]},{"label":"Round","type":"switch","class":"xz-avatar--round"},{"label":"Brand colour","type":"switch","class":"xz-avatar--accent"}]'>
+    <span class="xz-avatar xz-avatar--lg" role="img" aria-label="Meera Iyer">MI</span>
+  </div>
   <h3 id="avatars--sizes">Sizes</h3>
   <div class="doc-example">
     <span class="xz-avatar xz-avatar--xs" aria-hidden="true">AK</span>

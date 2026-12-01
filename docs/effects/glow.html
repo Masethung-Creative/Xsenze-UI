@@ -23,13 +23,20 @@
 <aside class="doc-toc" data-doc-toc></aside>
 <main id="main" class="doc-main">
 
+<div class="doc-part-top">
 <nav class="doc-crumbs" aria-label="Breadcrumb">
   <ol class="xz-breadcrumbs">
+    <li><a href="../browse.html">Browse</a></li>
     <li><a href="../effects.html">Effects</a></li>
     <li><a href="../effects.html#family-text">Text</a></li>
     <li><span aria-current="page">Glowing heading</span></li>
   </ol>
 </nav>
+<div class="doc-part-bar">
+  <button class="xz-btn xz-btn--sm" type="button" data-doc-ai="glow.md"><i data-xz-icon="bot" data-size="sm"></i>Copy for AI</button>
+  <a class="xz-btn xz-btn--sm xz-btn--ghost" href="glow.md"><i data-xz-icon="file-text" data-size="sm"></i>Markdown</a>
+</div>
+</div>
 
 <section class="doc-section" id="glow">
   <h1>Glowing heading</h1>
@@ -41,7 +48,7 @@
   </template>
   <p class="doc-family-note"><i data-xz-icon="layers" data-size="sm"></i><span>Text and numbers: see also the <a class="xz-link" href="../components/odometer.html">odometer</a> and the <a class="xz-link" href="scramble.html">text scramble</a>, and the <a class="xz-link" href="../blocks.html#rotator">rotator</a>, <a class="xz-link" href="../blocks.html#typewriter">typewriter</a> and <a class="xz-link" href="../blocks.html#reveal">reveal</a> blocks.</span></p>
   <p>A big title with a thin bright edge and a wide soft glow in its own colour, like lettering on film. Add <code class="xz-code">data-xz-goo</code> and the title melts into view when it first comes on screen: it starts as a few soft blobs that run together into its letters over 1.2 s. Titles that come into view together follow each other a tenth of a second apart.</p>
-  <div class="doc-example" data-layout="block">
+  <div class="doc-example" data-doc-custom='[{"label":"Title","type":"text","el":"p.xz-glow:first-child","text":true},{"label":"Title colour","type":"color","el":"p.xz-glow:first-child","var":"color","value":"#f1da75"},{"label":"Background","type":"color","var":"background","value":"#1c1714"},{"label":"Melt in","type":"switch","el":".xz-glow","attr":"data-xz-goo"}]' data-layout="block">
     <div style="display: grid; gap: var(--xz-space-2); padding: var(--xz-space-8); background: #1c1714; border-radius: var(--xz-radius-lg)">
       <p class="xz-glow" data-xz-goo style="margin: 0; color: #f1da75; font-family: var(--xz-font-display); font-size: clamp(2.5rem, 7vw, 4.5rem); font-weight: var(--xz-font-weight-bold); line-height: 1; letter-spacing: -0.03em">Web &amp; motion</p>
       <p class="xz-glow" data-xz-goo style="margin: 0; color: #e0602f; font-family: var(--xz-font-display); font-size: clamp(1.75rem, 4vw, 2.5rem); font-weight: var(--xz-font-weight-bold); line-height: 1.1">Something complex? Let's make it clear.</p>
