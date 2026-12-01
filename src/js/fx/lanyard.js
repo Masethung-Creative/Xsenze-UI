@@ -33,9 +33,10 @@ export function initLanyards(root, H) {
       card.style.setProperty('--_y', `${clamp(w * 6, -18, 18).toFixed(2)}deg`);
       // The light on the plastic moves as the pass swings and leans.
       card.style.setProperty('--_g', clamp(t * 1.4 + r + w * 0.12, -1.5, 1.5).toFixed(3));
-      // The twisted strap narrows towards its foot and darkens where it turns away; the clip turns with it.
+      // The twisted strap narrows towards its foot, never thinner than its edge, and darkens where it turns away; the clip
+      // turns with it.
       const a = (q * Math.PI) / 180;
-      rig.style.setProperty('--_k', Math.max(0.14, Math.abs(Math.cos(a))).toFixed(3));
+      rig.style.setProperty('--_k', Math.max(0.3, Math.abs(Math.cos(a))).toFixed(3));
       rig.style.setProperty('--_d', Math.min(1, Math.abs(Math.sin(a)) * 1.2).toFixed(3));
       if (strap) {
         if (Math.abs(q) < 0.5) strap.style.clipPath = '';
@@ -43,7 +44,7 @@ export function initLanyards(root, H) {
           const side = [];
           for (let i = 0; i <= 8; i++) {
             const k = i / 8;
-            side.push([k * 100, 50 * Math.max(0.1, Math.abs(Math.cos(a * k * k)))]);
+            side.push([k * 100, 50 * Math.max(0.36, Math.abs(Math.cos(a * k * k)))]);
           }
           strap.style.clipPath = `polygon(${side.map(([y, h]) => `${(50 - h).toFixed(1)}% ${y}%`).concat(side.reverse().map(([y, h]) => `${(50 + h).toFixed(1)}% ${y}%`)).join(',')})`;
         }
