@@ -148,7 +148,8 @@ ${headFor(src, `${part.title} · ${label} · Xsenze UI Kit`, part.text.length > 
   </ol>
 </nav>
 <div class="doc-part-bar">
-${fresh.has(`${src.key}/${part.id}`) ? '  <span class="xz-badge xz-badge--accent">New</span>\n' : ''}  <button class="xz-btn xz-btn--sm" type="button" data-doc-ai="${part.id}.md"><i data-xz-icon="bot" data-size="sm"></i>Copy for AI</button>
+${fresh.has(`${src.key}/${part.id}`) ? '  <span class="xz-badge xz-badge--accent">New</span>\n' : ''}  <button class="xz-btn xz-btn--sm xz-btn--ghost" type="button" data-doc-save aria-pressed="false"><i data-xz-icon="star" data-size="sm"></i><span>Save</span></button>
+  <button class="xz-btn xz-btn--sm" type="button" data-doc-ai="${part.id}.md"><i data-xz-icon="bot" data-size="sm"></i>Copy for AI</button>
   <a class="xz-btn xz-btn--sm xz-btn--ghost" href="${part.id}.md"><i data-xz-icon="file-text" data-size="sm"></i>Markdown</a>
 </div>
 </div>
@@ -183,7 +184,7 @@ function tileBits(part) {
   const view = /<div class="doc-viewer" data-doc-viewer="(fragment|page)"([^>]*)>/.exec(part.block);
   if (view) {
     const a = (n) => (new RegExp(`${n}="([^"]+)"`).exec(view[2]) || [])[1];
-    const file = (a('data-template') || a('data-src') || '').replace(/^.*\/|\.html$/g, '');
+    const file = (a('data-template') || a('data-src') || '').replace(/^(?:\.\.\/)?templates\/|\.html$/g, '');
     const q = `t=${file}${view[1] === 'fragment' ? `&amp;s=${a('data-section')}` : ''}`;
     return { stage: `<div class="doc-tile__stage doc-tile__stage--frame"><iframe class="doc-tile__frame" src="section-frame.html?${q}" loading="lazy" tabindex="-1" title=""></iframe></div>`, code: '' };
   }
@@ -404,6 +405,13 @@ export function buildParts(config) {
     for (const p of src.parts) for (const s of p.subs) if (!s.id.startsWith(`${p.id}--`)) alias[s.id] = p.id;
     // A part is [id, title], or [id, title, 1] when it is new since the last release.
     data[key] = { folder: key, label: page.label, families: src.families.map((f) => [f.label, f.id, f.parts.map((p) => (fresh.has(`${key}/${p.id}`) ? [p.id, p.title, 1] : [p.id, p.title]))]), alias };
+    // Parts shown live from a template section, for the page builder: id → [template path under templates/, section].
+    const views = {};
+    for (const p of src.parts) {
+      const v = /<div class="doc-viewer" data-doc-viewer="fragment"[^>]*data-template="\.\.\/templates\/([^"]+)\.html" data-section="([^"]+)"/.exec(p.block);
+      if (v) views[p.id] = [v[1], v[2], p.blurb];
+    }
+    if (Object.keys(views).length) data[key].views = views;
   }
   if (config.pages.some((p) => p.file === 'browse.html')) {
     fs.writeFileSync(r('docs/browse.html'), browsePage(sources, config, fresh));

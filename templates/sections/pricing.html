@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Sections: pricing · Xsenze UI Kit</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../../dist/xsenze.min.css">
+<script src="../../dist/xsenze.min.js" defer></script>
+</head>
+<body>
+<!-- Section library: pricing.
+     Each part between its section comments has its own page in the docs, with a live preview and its code. -->
+
+<!-- section:pricing-1 -->
+<section class="xz-band" aria-labelledby="pricing-1-title">
+  <div class="xz-container">
+    <header class="xz-band__header">
+      <p class="xz-overline">Pricing</p>
+      <h2 class="xz-band__title" id="pricing-1-title">One price per student, <em>no surprises.</em></h2>
+      <p class="xz-band__lead">Every plan includes fee collection by UPI, GST invoices and support in English, Hindi and Tamil. Switch to yearly and save two months.</p>
+    </header>
+    <div class="xz-pricing" data-xz-pricing>
+      <div class="xz-segmented" role="radiogroup" aria-label="Billing period" style="justify-self: center">
+        <label><input type="radio" name="pr1-period" value="monthly" checked><span>Monthly</span></label>
+        <label><input type="radio" name="pr1-period" value="yearly"><span>Yearly <span class="xz-badge xz-badge--highlight">2 months free</span></span></label>
+      </div>
+      <div class="xz-pricing__plans">
+        <article class="xz-card xz-price-card">
+          <h3 class="xz-price-card__name">Starter</h3>
+          <div class="xz-price-card__price"><span class="xz-price-card__amount">₹0</span><span class="xz-price-card__period">free for ever</span></div>
+          <p class="xz-price-card__desc">For one teacher trying it with a single batch.</p>
+          <ul class="xz-price-card__features">
+            <li><i data-xz-icon="check" data-size="sm"></i>Up to 40 students</li>
+            <li><i data-xz-icon="check" data-size="sm"></i>Attendance and notes</li>
+            <li class="is-off"><i data-xz-icon="x" data-size="sm"></i>Fee collection</li>
+          </ul>
+          <a class="xz-btn xz-btn--block" href="#">Start free</a>
+        </article>
+        <article class="xz-card xz-price-card xz-price-card--featured">
+          <span class="xz-badge xz-badge--highlight">Most chosen</span>
+          <h3 class="xz-price-card__name">School</h3>
+          <div class="xz-price-card__price"><span class="xz-price-card__amount" data-monthly="₹18" data-yearly="₹15">₹18</span><span class="xz-price-card__period" data-monthly="per month" data-yearly="per month, billed yearly">per month</span></div>
+          <p class="xz-price-card__desc">Per student. For schools and coaching centres.</p>
+          <ul class="xz-price-card__features">
+            <li><i data-xz-icon="check" data-size="sm"></i>Unlimited batches</li>
+            <li><i data-xz-icon="check" data-size="sm"></i>UPI fees and GST invoices</li>
+            <li><i data-xz-icon="check" data-size="sm"></i>Parent app and SMS</li>
+          </ul>
+          <a class="xz-btn xz-btn--primary xz-btn--block" href="#">Choose School</a>
+        </article>
+        <article class="xz-card xz-price-card">
+          <h3 class="xz-price-card__name">Campus</h3>
+          <div class="xz-price-card__price"><span class="xz-price-card__amount" data-monthly="₹29" data-yearly="₹24">₹29</span><span class="xz-price-card__period" data-monthly="per month" data-yearly="per month, billed yearly">per month</span></div>
+          <p class="xz-price-card__desc">Per student. For colleges with many departments.</p>
+          <ul class="xz-price-card__features">
+            <li><i data-xz-icon="check" data-size="sm"></i>Everything in School</li>
+            <li><i data-xz-icon="check" data-size="sm"></i>Roles for each department</li>
+            <li><i data-xz-icon="check" data-size="sm"></i>Exams, results and transcripts</li>
+          </ul>
+          <a class="xz-btn xz-btn--block" href="#">Talk to us</a>
+        </article>
+      </div>
+      <p class="xz-small xz-text-muted xz-text-center">Prices are per student and include GST. Billed in rupees.</p>
+    </div>
+  </div>
+</section>
+<!-- /section:pricing-1 -->
+
+<!-- section:pricing-2 -->
+<section class="xz-band xz-band--muted" aria-labelledby="pricing-2-title">
+  <div class="xz-container">
+    <header class="xz-band__header">
+      <p class="xz-overline">Compare plans</p>
+      <h2 class="xz-band__title" id="pricing-2-title">Everything in each plan, <em>side by side.</em></h2>
+      <p class="xz-band__lead">Start on Starter and move up when you need fees and exams. Your records come with you.</p>
+    </header>
+    <div class="xz-table-wrap xz-table-wrap--scroll">
+      <table class="xz-table xz-table--sticky-first">
+        <caption class="xz-sr-only">What each plan includes</caption>
+        <thead>
+          <tr><th scope="col">Feature</th><th scope="col">Starter <span class="xz-text-muted">₹0</span></th><th scope="col">School <span class="xz-badge xz-badge--highlight">Most chosen</span></th><th scope="col">Campus</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row" class="xz-table__primary">Students</th><td>40</td><td>Unlimited</td><td>Unlimited</td></tr>
+          <tr><th scope="row" class="xz-table__primary">Batches and classes</th><td>1</td><td>Unlimited</td><td>Unlimited</td></tr>
+          <tr><th scope="row" class="xz-table__primary">Fee collection by UPI</th><td><span class="xz-text-subtle" aria-hidden="true">–</span><span class="xz-sr-only">Not included</span></td><td><i data-xz-icon="check" data-size="sm" aria-hidden="true"></i><span class="xz-sr-only">Included</span></td><td><i data-xz-icon="check" data-size="sm" aria-hidden="true"></i><span class="xz-sr-only">Included</span></td></tr>
+          <tr><th scope="row" class="xz-table__primary">GST invoices</th><td><span class="xz-text-subtle" aria-hidden="true">–</span><span class="xz-sr-only">Not included</span></td><td><i data-xz-icon="check" data-size="sm" aria-hidden="true"></i><span class="xz-sr-only">Included</span></td><td><i data-xz-icon="check" data-size="sm" aria-hidden="true"></i><span class="xz-sr-only">Included</span></td></tr>
+          <tr><th scope="row" class="xz-table__primary">Parent app</th><td><span class="xz-text-subtle" aria-hidden="true">–</span><span class="xz-sr-only">Not included</span></td><td><i data-xz-icon="check" data-size="sm" aria-hidden="true"></i><span class="xz-sr-only">Included</span></td><td><i data-xz-icon="check" data-size="sm" aria-hidden="true"></i><span class="xz-sr-only">Included</span></td></tr>
+          <tr><th scope="row" class="xz-table__primary">Exams and transcripts</th><td><span class="xz-text-subtle" aria-hidden="true">–</span><span class="xz-sr-only">Not included</span></td><td><span class="xz-text-subtle" aria-hidden="true">–</span><span class="xz-sr-only">Not included</span></td><td><i data-xz-icon="check" data-size="sm" aria-hidden="true"></i><span class="xz-sr-only">Included</span></td></tr>
+          <tr><th scope="row" class="xz-table__primary">Department roles</th><td><span class="xz-text-subtle" aria-hidden="true">–</span><span class="xz-sr-only">Not included</span></td><td><span class="xz-text-subtle" aria-hidden="true">–</span><span class="xz-sr-only">Not included</span></td><td><i data-xz-icon="check" data-size="sm" aria-hidden="true"></i><span class="xz-sr-only">Included</span></td></tr>
+          <tr><th scope="row" class="xz-table__primary">Support</th><td>Email</td><td>Email and chat</td><td>Named manager</td></tr>
+        </tbody>
+        <tfoot>
+          <tr><td></td><td><a class="xz-btn xz-btn--sm" href="#">Start free</a></td><td><a class="xz-btn xz-btn--primary xz-btn--sm" href="#">Choose School</a></td><td><a class="xz-btn xz-btn--sm" href="#">Talk to us</a></td></tr>
+        </tfoot>
+      </table>
+    </div>
+  </div>
+</section>
+<!-- /section:pricing-2 -->
+
+</body>
+</html>

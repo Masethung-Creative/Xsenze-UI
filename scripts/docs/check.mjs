@@ -17,6 +17,8 @@ const pages = [
   // Part pages written by scripts/docs/parts.mjs, one folder per split page.
   ...fs.readdirSync(r('docs'), { withFileTypes: true }).filter((d) => d.isDirectory() && d.name !== 'lab').flatMap((d) => fs.readdirSync(r('docs', d.name)).filter((f) => f.endsWith('.html')).map((f) => `docs/${d.name}/${f}`)),
   ...fs.readdirSync(r('templates')).filter((f) => f.endsWith('.html')).map((f) => `templates/${f}`),
+  // Section and screen libraries, one folder down.
+  ...fs.readdirSync(r('templates'), { withFileTypes: true }).filter((d) => d.isDirectory()).flatMap((d) => fs.readdirSync(r('templates', d.name)).filter((f) => f.endsWith('.html')).map((f) => `templates/${d.name}/${f}`)),
   'index.html',
 ];
 const problems = [];

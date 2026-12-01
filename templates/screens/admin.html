@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Screens: admin and data · Xsenze UI Kit</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../../dist/xsenze.min.css">
+<script src="../../dist/xsenze.min.js" defer></script>
+<script src="../../dist/xsenze-charts.min.js" defer></script>
+</head>
+<body>
+<!-- Screen library: admin and data screens.
+     Each part between its section comments has its own page in the docs, with a live preview and its code. -->
+
+<!-- section:api-keys -->
+<div class="xz-container" style="padding-block: var(--xz-space-8)">
+  <div class="xz-stack xz-gap-6">
+    <div class="xz-page-header">
+      <div><h1 class="xz-page-header__title">API keys</h1><p class="xz-page-header__text">For your own website or apps to read student and fee records.</p></div><div class="xz-page-header__actions"><button class="xz-btn xz-btn--primary" type="button"><i data-xz-icon="plus" data-size="sm"></i>New key</button></div>
+    </div>
+    <div class="xz-alert xz-alert--info" role="status"><i data-xz-icon="info"></i><div class="xz-alert__body"><p class="xz-alert__text">A key is shown in full only once, when you make it. Keep it on your server, never in a web page.</p></div></div>
+    <div class="xz-table-wrap"><table class="xz-table">
+      <caption class="xz-sr-only">Keys</caption>
+      <thead><tr><th scope="col">Name</th><th scope="col">Key</th><th scope="col">Can</th><th scope="col">Last used</th><th scope="col"><span class="xz-sr-only">Actions</span></th></tr></thead>
+      <tbody>
+        <tr><td class="xz-table__primary">School website</td><td><code class="xz-code">xz_live_····a91c</code></td><td><span class="xz-badge">Read</span></td><td>2 min ago</td><td><button class="xz-btn xz-btn--danger-outline xz-btn--sm" type="button">Revoke</button></td></tr>
+        <tr><td class="xz-table__primary">Accounts export</td><td><code class="xz-code">xz_live_····7f02</code></td><td><span class="xz-badge">Read</span> <span class="xz-badge xz-badge--warning">Write</span></td><td>Yesterday</td><td><button class="xz-btn xz-btn--danger-outline xz-btn--sm" type="button">Revoke</button></td></tr>
+      </tbody>
+    </table></div>
+    <h2 class="xz-h5" style="margin: 0">Webhooks</h2>
+    <ul class="xz-list xz-list--boxed" aria-label="Webhooks">
+      <li class="xz-list__item"><span class="xz-list__media"><i data-xz-icon="link"></i></span><div class="xz-list__body"><div class="xz-list__title"><code class="xz-code">https://school.example.com/hooks/fees</code></div><div class="xz-list__text">fee.paid, fee.refunded · <span class="xz-text-success">200 OK, 3 min ago</span></div></div><div class="xz-list__actions"><button class="xz-btn xz-btn--sm" type="button">Send a test</button></div></li>
+    </ul>
+  </div>
+</div>
+<!-- /section:api-keys -->
+
+<!-- section:monitoring -->
+<div class="xz-container" style="padding-block: var(--xz-space-8)">
+  <div class="xz-stack xz-gap-6" style="margin-inline: auto; max-width: 46rem">
+    <div class="xz-page-header">
+      <div><h1 class="xz-page-header__title">System status</h1><p class="xz-page-header__text">Checked every minute from Mumbai and Hyderabad</p></div>
+    </div>
+    <div class="xz-alert xz-alert--warning" role="status"><i data-xz-icon="triangle-alert"></i><div class="xz-alert__body"><p class="xz-alert__title">SMS delays on one network</p><p class="xz-alert__text">Messages to some numbers arrive up to 10 minutes late since 9:40 am. WhatsApp is not affected.</p></div></div>
+    <ul class="xz-list xz-list--boxed" aria-label="Services">
+      <li class="xz-list__item"><span class="xz-list__media"><i data-xz-icon="circle-check" class="xz-text-success"></i></span><div class="xz-list__body"><div class="xz-list__title">Web app and parent app</div><div class="xz-list__text">99.98% up in the last 90 days</div></div><div class="xz-list__actions"><span class="xz-badge xz-badge--dot xz-badge--success">Working</span></div></li>
+      <li class="xz-list__item"><span class="xz-list__media"><i data-xz-icon="circle-check" class="xz-text-success"></i></span><div class="xz-list__body"><div class="xz-list__title">UPI payments</div><div class="xz-list__text">99.95% up in the last 90 days</div></div><div class="xz-list__actions"><span class="xz-badge xz-badge--dot xz-badge--success">Working</span></div></li>
+      <li class="xz-list__item"><span class="xz-list__media"><i data-xz-icon="triangle-alert" class="xz-text-warning"></i></span><div class="xz-list__body"><div class="xz-list__title">SMS</div><div class="xz-list__text">99.71% up in the last 90 days</div></div><div class="xz-list__actions"><span class="xz-badge xz-badge--dot xz-badge--warning">Slow</span></div></li>
+      <li class="xz-list__item"><span class="xz-list__media"><i data-xz-icon="circle-check" class="xz-text-success"></i></span><div class="xz-list__body"><div class="xz-list__title">Report cards</div><div class="xz-list__text">100% up in the last 90 days</div></div><div class="xz-list__actions"><span class="xz-badge xz-badge--dot xz-badge--success">Working</span></div></li>
+    </ul>
+    <h2 class="xz-h5" style="margin: 0">Recent incidents</h2>
+    <ol class="xz-timeline xz-timeline--compact">
+      <li class="xz-timeline__item xz-timeline__item--warning">
+        <span class="xz-timeline__marker"><i data-xz-icon="triangle-alert" data-size="sm"></i></span>
+        <div class="xz-timeline__body"><p class="xz-timeline__title">SMS delays <time class="xz-timeline__time">Today</time></p><p class="xz-timeline__meta">Investigating with the provider.</p></div>
+      </li>
+      <li class="xz-timeline__item xz-timeline__item--success">
+        <span class="xz-timeline__marker"><i data-xz-icon="check" data-size="sm"></i></span>
+        <div class="xz-timeline__body"><p class="xz-timeline__title">Payments slow for 12 minutes <time class="xz-timeline__time">18 Nov</time></p><p class="xz-timeline__meta">A bank partner was slow; fixed at 7:52 pm.</p></div>
+      </li>
+    </ol>
+  </div>
+</div>
+<!-- /section:monitoring -->
+
+<!-- section:filters -->
+<div class="xz-container" style="padding-block: var(--xz-space-8)">
+  <div class="xz-stack xz-gap-6" style="margin-inline: auto; max-width: 52rem">
+    <div class="xz-page-header">
+      <div><h1 class="xz-page-header__title">Students</h1><p class="xz-page-header__text">1,240 students · 3 filters on</p></div>
+    </div>
+    <div class="xz-card"><div class="xz-card__body xz-stack xz-gap-3">
+      <div class="xz-row"><span class="xz-small xz-text-muted">Show students where</span></div>
+      <div class="xz-row xz-row--nowrap" style="flex-wrap: wrap"><select class="xz-select" aria-label="Field" style="width: auto"><option>Class</option></select><select class="xz-select" aria-label="Rule" style="width: auto"><option>is one of</option></select><span class="xz-chip">8A<button class="xz-chip__remove" type="button" aria-label="Remove 8A"><i data-xz-icon="x" data-size="xs"></i></button></span><span class="xz-chip">8B<button class="xz-chip__remove" type="button" aria-label="Remove 8B"><i data-xz-icon="x" data-size="xs"></i></button></span></div>
+      <div class="xz-row xz-row--nowrap" style="flex-wrap: wrap"><span class="xz-small xz-text-muted">and</span><select class="xz-select" aria-label="Field" style="width: auto"><option>Fee due</option></select><select class="xz-select" aria-label="Rule" style="width: auto"><option>more than</option></select><input class="xz-input" aria-label="Amount" value="₹5,000" style="width: 8rem"></div>
+      <div class="xz-row xz-row--nowrap" style="flex-wrap: wrap"><span class="xz-small xz-text-muted">and</span><select class="xz-select" aria-label="Field" style="width: auto"><option>Attendance</option></select><select class="xz-select" aria-label="Rule" style="width: auto"><option>below</option></select><input class="xz-input" aria-label="Percent" value="75%" style="width: 6rem"></div>
+      <div class="xz-row xz-row--between"><button class="xz-btn xz-btn--ghost xz-btn--sm" type="button"><i data-xz-icon="plus" data-size="sm"></i>Add a rule</button><div class="xz-row"><button class="xz-btn xz-btn--sm" type="button">Save as view</button><button class="xz-btn xz-btn--primary xz-btn--sm" type="button">Show 9 students</button></div></div>
+    </div></div>
+  </div>
+</div>
+<!-- /section:filters -->
+
+<!-- section:analytics -->
+<div class="xz-container" style="padding-block: var(--xz-space-8)">
+  <div class="xz-stack xz-gap-6">
+    <div class="xz-page-header">
+      <div><h1 class="xz-page-header__title">Fee report</h1><p class="xz-page-header__text">April to November 2026</p></div><div class="xz-page-header__actions"><div class="xz-segmented" role="radiogroup" aria-label="Period"><label><input type="radio" name="an-p"><span>Term</span></label><label><input type="radio" name="an-p" checked><span>Year</span></label></div></div>
+    </div>
+    <div class="xz-grid">
+      <div class="xz-stat xz-col-12 xz-col-md-4"><div class="xz-stat__label">Collected</div><div class="xz-stat__value">₹1.38 Cr</div><div class="xz-stat__trend xz-stat__trend--up"><i data-xz-icon="trending-up" data-size="sm"></i>14% on last year</div></div>
+      <div class="xz-stat xz-col-12 xz-col-md-4"><div class="xz-stat__label">Paid on time</div><div class="xz-stat__value">91%</div><div class="xz-stat__trend xz-stat__trend--up"><i data-xz-icon="trending-up" data-size="sm"></i>27 points</div></div>
+      <div class="xz-stat xz-col-12 xz-col-md-4"><div class="xz-stat__label">Still due</div><div class="xz-stat__value">₹9.6 L</div><div class="xz-stat__trend xz-stat__trend--down"><i data-xz-icon="trending-down" data-size="sm"></i>42% less</div></div>
+    </div>
+    <div class="xz-card"><div class="xz-card__body">
+      <figure class="xz-chart" data-xz-chart="bar" data-xz-chart-format="inr">
+        <figcaption>Fees by month</figcaption>
+        <table>
+          <thead><tr><th>Month</th><th>Collected</th><th>Due</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Apr</th><td>2410000</td><td>320000</td></tr>
+            <tr><th scope="row">May</th><td>980000</td><td>210000</td></tr>
+            <tr><th scope="row">Jun</th><td>2210000</td><td>260000</td></tr>
+            <tr><th scope="row">Jul</th><td>1640000</td><td>180000</td></tr>
+            <tr><th scope="row">Aug</th><td>1590000</td><td>150000</td></tr>
+            <tr><th scope="row">Sep</th><td>1720000</td><td>130000</td></tr>
+            <tr><th scope="row">Oct</th><td>1530000</td><td>110000</td></tr>
+            <tr><th scope="row">Nov</th><td>1740000</td><td>96000</td></tr>
+          </tbody>
+        </table>
+      </figure>
+    </div></div>
+  </div>
+</div>
+<!-- /section:analytics -->
+
+<!-- section:staff-roles -->
+<div class="xz-container" style="padding-block: var(--xz-space-8)">
+  <div class="xz-stack xz-gap-6">
+    <div class="xz-page-header">
+      <div><h1 class="xz-page-header__title">Staff and roles</h1><p class="xz-page-header__text">24 people · 3 invited</p></div><div class="xz-page-header__actions"><button class="xz-btn xz-btn--primary" type="button"><i data-xz-icon="mail" data-size="sm"></i>Invite</button></div>
+    </div>
+    <div class="xz-table-wrap"><table class="xz-table">
+      <caption class="xz-sr-only">Staff</caption>
+      <thead><tr><th scope="col">Name</th><th scope="col">Role</th><th scope="col">Status</th><th scope="col"><span class="xz-sr-only">Actions</span></th></tr></thead>
+      <tbody>
+        <tr><td class="xz-table__primary"><span class="xz-row xz-row--nowrap"><span class="xz-avatar xz-avatar--sm xz-avatar--round" aria-hidden="true">MI</span>Meera Iyer<br></span></td><td><select class="xz-select" aria-label="Role for Meera Iyer" style="width: auto"><option selected>Admin</option><option>Accounts</option><option>Teacher</option></select></td><td><span class="xz-badge xz-badge--success">Active</span></td><td><button class="xz-btn xz-btn--ghost xz-btn--icon xz-btn--sm" type="button" aria-label="More for Meera Iyer"><i data-xz-icon="ellipsis" data-size="sm"></i></button></td></tr>
+        <tr><td class="xz-table__primary"><span class="xz-row xz-row--nowrap"><span class="xz-avatar xz-avatar--sm xz-avatar--round" aria-hidden="true">RD</span>Rohan Deshmukh</span></td><td><select class="xz-select" aria-label="Role for Rohan Deshmukh" style="width: auto"><option>Admin</option><option selected>Accounts</option><option>Teacher</option></select></td><td><span class="xz-badge xz-badge--success">Active</span></td><td><button class="xz-btn xz-btn--ghost xz-btn--icon xz-btn--sm" type="button" aria-label="More for Rohan Deshmukh"><i data-xz-icon="ellipsis" data-size="sm"></i></button></td></tr>
+        <tr><td class="xz-table__primary"><span class="xz-row xz-row--nowrap"><span class="xz-avatar xz-avatar--sm xz-avatar--round" aria-hidden="true">TM</span>tara.menon@example.com</span></td><td><select class="xz-select" aria-label="Role for Tara Menon" style="width: auto"><option>Admin</option><option>Accounts</option><option selected>Teacher</option></select></td><td><span class="xz-badge xz-badge--warning">Invited</span></td><td><button class="xz-btn xz-btn--link xz-btn--sm" type="button">Resend</button></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</div>
+<!-- /section:staff-roles -->
+
+<!-- section:profile-form -->
+<div class="xz-container" style="padding-block: var(--xz-space-8)">
+  <div class="xz-stack xz-gap-6" style="margin-inline: auto; max-width: 40rem">
+    <div class="xz-page-header">
+      <div><h1 class="xz-page-header__title">Your profile</h1></div>
+    </div>
+    <form class="xz-card" action="#" method="post" data-xz-validate>
+      <div class="xz-card__body xz-stack xz-gap-4">
+        <div class="xz-row xz-row--nowrap"><span class="xz-avatar xz-avatar--xl xz-avatar--round xz-avatar--accent" aria-hidden="true">MI</span><div class="xz-row"><button class="xz-btn xz-btn--sm" type="button"><i data-xz-icon="upload" data-size="sm"></i>Change photo</button><button class="xz-btn xz-btn--ghost xz-btn--sm" type="button">Remove</button></div></div>
+        <div class="xz-grid"><div class="xz-field xz-col-12 xz-col-md-6"><label class="xz-label" for="pf-name">Full name</label><input class="xz-input" id="pf-name" name="name" value="Meera Iyer" autocomplete="name" required></div><div class="xz-field xz-col-12 xz-col-md-6"><label class="xz-label" for="pf-mobile">Mobile</label><div class="xz-input-group"><span class="xz-input-group__addon">+91</span><input class="xz-input" id="pf-mobile" name="mobile" type="tel" inputmode="numeric" value="9820012345" autocomplete="tel-national"></div></div></div>
+        <div class="xz-field"><label class="xz-label" for="pf-lang">Language for messages</label><select class="xz-select" id="pf-lang" name="language"><option>English</option><option selected>Marathi</option><option>Hindi</option></select></div>
+        <label class="xz-toggle"><input type="checkbox" role="switch" name="digest" checked><span>Email me a summary every morning</span></label>
+        <div class="xz-row xz-row--end"><button class="xz-btn" type="button">Cancel</button><button class="xz-btn xz-btn--primary" type="submit">Save</button></div>
+      </div>
+    </form>
+  </div>
+</div>
+<!-- /section:profile-form -->
+
+</body>
+</html>

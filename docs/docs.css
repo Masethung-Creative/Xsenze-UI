@@ -318,3 +318,47 @@ html { scroll-behavior: smooth; scroll-padding-top: calc(3.5rem + var(--xz-space
 .doc-facts dd { margin: 0; }
 .doc-included { display: flex; flex-wrap: wrap; gap: var(--xz-space-1) var(--xz-space-4); margin: 0; padding-inline-start: 1.25rem; }
 .doc-included li { padding-inline-end: var(--xz-space-2); }
+
+/* ---- Saved ---- */
+.doc-saved { display: grid; gap: var(--xz-space-4); }
+.doc-saved__list:empty { display: none; }
+.doc-saved__list .doc-tile { padding-top: var(--xz-space-2); }
+.doc-saved__empty[hidden], [data-doc-saved-clear][hidden] { display: none; }
+
+/* ---- Page builder: sections on the left, the page in the middle, its order on the right ---- */
+.doc--builder { display: flex; flex-direction: column; height: 100dvh; overflow: hidden; }
+.doc-builder { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr); min-height: 0; }
+.doc-builder__pick, .doc-builder__order { display: flex; flex-direction: column; gap: var(--xz-space-3); min-height: 0; padding: var(--xz-space-4); overflow-y: auto; background: var(--xz-surface); }
+.doc-builder__head { display: grid; gap: var(--xz-space-1); }
+.doc-builder__family { margin-top: var(--xz-space-3); }
+.doc-builder__family[hidden], .doc-builder__item[hidden] { display: none; }
+.doc-builder__family-title { margin: 0 0 var(--xz-space-2); color: var(--xz-text-subtle); font-family: var(--xz-font-mono); font-size: 0.6875rem; font-weight: var(--xz-font-weight-medium); letter-spacing: var(--xz-letter-spacing-wide); text-transform: uppercase; }
+.doc-builder__items, .doc-builder__list { display: grid; gap: var(--xz-space-2); margin: 0; padding: 0; list-style: none; }
+.doc-builder__item { display: flex; align-items: center; gap: var(--xz-space-3); padding: var(--xz-space-2) var(--xz-space-3); border: 1px solid var(--xz-border); background: var(--xz-bg); }
+.doc-builder__item-text { display: grid; flex: 1; min-width: 0; gap: 2px; }
+.doc-builder__item-name { color: var(--xz-text); font-weight: var(--xz-font-weight-semibold); font-size: var(--xz-font-size-sm); text-decoration: none; }
+.doc-builder__item-name:hover { color: var(--xz-accent-text); }
+.doc-builder__item-text > span { display: -webkit-box; overflow: hidden; color: var(--xz-text-muted); font-size: var(--xz-font-size-xs); -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.doc-builder__stage { display: flex; flex-direction: column; min-height: 60vh; min-width: 0; }
+.doc-builder__bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--xz-space-2); padding: var(--xz-space-2) var(--xz-space-3); border-bottom: 1px solid var(--xz-border); }
+.doc-builder__spacer { flex: 1; }
+.doc-builder__screen { position: relative; flex: 1; overflow: hidden; background-color: var(--xz-bg); background-image: radial-gradient(var(--xz-border) 1px, transparent 1px); background-size: 12px 12px; }
+.doc-builder__screen iframe { position: absolute; top: 0; left: 50%; border: 0; background: var(--xz-bg); translate: -50% 0; transform-origin: top center; box-shadow: 0 0 0 1px var(--xz-border); }
+.doc-builder__screen iframe[hidden], .doc-builder__empty[hidden] { display: none; }
+.doc-builder__empty { position: absolute; inset: 0; display: grid; place-content: center; }
+.doc-builder__row { display: flex; align-items: center; gap: var(--xz-space-2); padding: var(--xz-space-2); border: 1px solid var(--xz-border); background: var(--xz-bg); }
+.doc-builder__num { flex: none; width: 1.5rem; color: var(--xz-text-subtle); font-family: var(--xz-font-mono); font-size: var(--xz-font-size-xs); text-align: center; }
+.doc-builder__row-text { display: grid; flex: 1; min-width: 0; font-size: var(--xz-font-size-sm); }
+.doc-builder__row-text > span { color: var(--xz-text-muted); font-size: var(--xz-font-size-xs); }
+.doc-builder__row-actions { display: flex; flex: none; }
+.doc-builder [data-bd-note][hidden] { display: none; }
+@media (min-width: 64rem) {
+  .doc-builder { grid-template-columns: 19rem minmax(0, 1fr) 17rem; }
+  .doc-builder__pick { border-inline-end: 1px solid var(--xz-border); }
+  .doc-builder__order { border-inline-start: 1px solid var(--xz-border); }
+}
+@media (max-width: 63.99rem) {
+  .doc--builder { height: auto; overflow: visible; }
+  .doc-builder__pick { max-height: 50vh; border-bottom: 1px solid var(--xz-border); }
+  .doc-builder__stage { min-height: 70vh; }
+}

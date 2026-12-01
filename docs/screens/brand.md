@@ -1,8 +1,8 @@
 # Brand panel
 
-App screens › Settings. Page with live previews: https://xsenze-ui.vercel.app/docs/screens/brand.html
+App screens › Settings and admin. Page with live previews: https://xsenze-ui.vercel.app/docs/screens/brand.html
 
-A logo, a brand colour with its shades, and the institute's code and UPI id.
+A logo, a brand colour with its shades, and the institute code and UPI id.
 
 ```html
 <section class="xz-panel" aria-labelledby="st-brand">

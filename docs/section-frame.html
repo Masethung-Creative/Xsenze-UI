@@ -14,7 +14,7 @@
   const q = new URLSearchParams(location.search);
   const t = q.get('t') || '';
   const s = q.get('s') || '';
-  if (!/^[\w-]+$/.test(t) || (s && !/^[\w-]+$/.test(s))) return;
+  if (!/^[\w-]+(?:\/[\w-]+)?$/.test(t) || (s && !/^[\w-]+$/.test(s))) return;
   const url = new URL(`../templates/${t}.html`, location.href).href;
   let html;
   try {

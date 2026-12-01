@@ -261,6 +261,7 @@ Parts are plain HTML with `xz-` classes and `data-xz-` attributes; the script st
 
 - [Hero 1](https://xsenze-ui.vercel.app/docs/sections/hero-1.md): A hero on a dot field: an eyebrow line, a headline with a word that changes, two buttons, an install command with a copy button, and a flow of small cards that shows the product working.
 - [Hero 2](https://xsenze-ui.vercel.app/docs/sections/hero-2.md): A full-screen portrait built from small cubes on an old-TV screen, with a glitching headline, a short line and a hint to scroll.
+- [Hero 3](https://xsenze-ui.vercel.app/docs/sections/hero-3.md): A split hero for a school: a badge, the promise, two buttons and three facts beside a card for the next open day with its picture.
 
 ### Social proof and numbers
 
@@ -271,6 +272,53 @@ Parts are plain HTML with `xz-` classes and `data-xz-` attributes; the script st
 
 - [Features 1](https://xsenze-ui.vercel.app/docs/sections/features-1.md): Feature rows that alternate sides, each with a working demo: a command palette, a comparison and a ledger that play when they come on screen.
 - [Showcase 1](https://xsenze-ui.vercel.app/docs/sections/showcase-1.md): Tabs that open one group of cards at a time, with cards that tip slightly near the screen edges, for showing who a product is for.
+- [Features 2](https://xsenze-ui.vercel.app/docs/sections/features-2.md): Six modules in a grid, each with a round icon, a name and one line, for a quick tour of what is inside.
+- [Features 3](https://xsenze-ui.vercel.app/docs/sections/features-3.md): A split feature: a checklist of what gets done for you beside a small window with a live total and a progress bar.
+
+### Pricing
+
+- [Pricing 1](https://xsenze-ui.vercel.app/docs/sections/pricing-1.md): Three plans as cards with a monthly and yearly switch, the middle one marked as most chosen, with GST stated under them.
+- [Pricing 2](https://xsenze-ui.vercel.app/docs/sections/pricing-2.md): Every plan side by side in a table, with ticks and dashes that screen readers hear as words, and a button under each plan.
+
+### Questions
+
+- [FAQ 1](https://xsenze-ui.vercel.app/docs/sections/faq-1.md): Five questions and answers in an accordion, centred under a heading, the first one open.
+- [FAQ 2](https://xsenze-ui.vercel.app/docs/sections/faq-2.md): A heading and a contact card with a named person on one side, the questions on the other.
+
+### Numbers
+
+- [Stats 1](https://xsenze-ui.vercel.app/docs/sections/stats-1.md): Four big numbers on a muted band, each with what it counts, rising in turn as they come on screen.
+- [Stats 2](https://xsenze-ui.vercel.app/docs/sections/stats-2.md): Results beside their source: a short claim with facts on one side, progress bars with counts on the other.
+
+### Logos
+
+- [Logos 1](https://xsenze-ui.vercel.app/docs/sections/logos-1.md): Customer names in a quiet grid of eight, each with a small icon, under one line.
+- [Logos 2](https://xsenze-ui.vercel.app/docs/sections/logos-2.md): Two rows of names sliding in opposite directions, which pause for anyone who turns motion off.
+
+### Testimonials
+
+- [Testimonials 1](https://xsenze-ui.vercel.app/docs/sections/testimonials-1.md): Three quotes as cards, each with stars, the words and the person's name, role and school.
+- [Testimonials 2](https://xsenze-ui.vercel.app/docs/sections/testimonials-2.md): One large quote with the person under it and three facts that back it up.
+
+### Comparison
+
+- [Comparison 1](https://xsenze-ui.vercel.app/docs/sections/comparison-1.md): The old way and the new way, task by task, in a table with crosses and ticks.
+- [Comparison 2](https://xsenze-ui.vercel.app/docs/sections/comparison-2.md): Before and after as two cards of short points, the after card standing out.
+
+### How it works
+
+- [How it works 1](https://xsenze-ui.vercel.app/docs/sections/how-it-works-1.md): Three numbered steps in a row, each with an icon, a title and a sentence.
+- [How it works 2](https://xsenze-ui.vercel.app/docs/sections/how-it-works-2.md): A first week day by day as numbered steps, beside a short promise and a button.
+
+### Integrations
+
+- [Integrations 1](https://xsenze-ui.vercel.app/docs/sections/integrations-1.md): The tools it works with as a grid of tiles with icons.
+- [Integrations 2](https://xsenze-ui.vercel.app/docs/sections/integrations-2.md): Connections as a list with switches and a Connected badge on the ones in use.
+
+### Bento grids
+
+- [Bento 1](https://xsenze-ui.vercel.app/docs/sections/bento-1.md): Five feature cards of different widths, the large one with a number and a trend line, one card in dark.
+- [Bento 2](https://xsenze-ui.vercel.app/docs/sections/bento-2.md): A term in numbers as a mixed grid: stats, a progress bar, a quote and a checklist.
 
 ### Work and projects
 
@@ -282,18 +330,81 @@ Parts are plain HTML with `xz-` classes and `data-xz-` attributes; the script st
 
 - [About 1](https://xsenze-ui.vercel.app/docs/sections/about-1.md): A side note beside a photo drawn in ink dots: a label, a lead line, a short paragraph and a link.
 
+### Team
+
+- [Team 1](https://xsenze-ui.vercel.app/docs/sections/team-1.md): Four people as profile cards with initials, role, city and one line about each.
+- [Team 2](https://xsenze-ui.vercel.app/docs/sections/team-2.md): A short promise beside a list of the people a customer will talk to, with an email button for each.
+
+### Careers
+
+- [Careers 1](https://xsenze-ui.vercel.app/docs/sections/careers-1.md): Open roles as a list with team, type and place, and an Apply button on each.
+- [Careers 2](https://xsenze-ui.vercel.app/docs/sections/careers-2.md): Six things that come with the job, each with an icon, then a button to the open roles.
+
+### Timeline
+
+- [Timeline 1](https://xsenze-ui.vercel.app/docs/sections/timeline-1.md): A history in four years, each with an icon, a title and a sentence, for an about page.
+- [Timeline 2](https://xsenze-ui.vercel.app/docs/sections/timeline-2.md): Numbered steps with the finished ones ticked, such as an admission process, and a button to start.
+
+### Profile
+
+- [Profile 1](https://xsenze-ui.vercel.app/docs/sections/profile-1.md): A person as a profile card with a cover, initials, role, three numbers and two buttons.
+- [Profile 2](https://xsenze-ui.vercel.app/docs/sections/profile-2.md): A teacher's bio: a large avatar beside the name, what they teach and how, facts and topics as tags.
+
 ### Call to action and closing
 
 - [Call to action 1](https://xsenze-ui.vercel.app/docs/sections/cta-1.md): A dark band that opens out like a curtain as it scrolls in, on a dot field, with the main button, a second one and three short facts.
 - [Closing 1](https://xsenze-ui.vercel.app/docs/sections/closing-1.md): The last screen of a studio site: the whole photo in depth behind a glitching question, contact links that shuffle their letters, and the small print.
+- [Call to action 2](https://xsenze-ui.vercel.app/docs/sections/cta-2.md): A raised card across the band with one line, a sentence and two buttons, quieter than a full dark band.
+
+### Waitlist
+
+- [Waitlist 1](https://xsenze-ui.vercel.app/docs/sections/waitlist-1.md): A centred launch note on a fine dot field: a badge with the date, the promise, an email field and how many are waiting.
+- [Waitlist 2](https://xsenze-ui.vercel.app/docs/sections/waitlist-2.md): What early users get as a checklist, beside a short form for name, school and size.
+
+### Newsletter
+
+- [Newsletter 1](https://xsenze-ui.vercel.app/docs/sections/newsletter-1.md): One line and an email field with a button, in a ruled strip that fits between other sections.
+- [Newsletter 2](https://xsenze-ui.vercel.app/docs/sections/newsletter-2.md): A card where people choose topics with checkboxes before they give their email.
+
+### Banners
+
+- [Banner 1](https://xsenze-ui.vercel.app/docs/sections/banner-1.md): A one-line announcement across the top of the page with a link and a close button.
+- [Banner 2](https://xsenze-ui.vercel.app/docs/sections/banner-2.md): An event as a dark card: the date as a block, the name, the place and time, and a button to book.
+
+### Download
+
+- [Download 1](https://xsenze-ui.vercel.app/docs/sections/download-1.md): An app download block: the promise, Android and iPhone buttons, facts, and a card with a code to scan.
+- [Download 2](https://xsenze-ui.vercel.app/docs/sections/download-2.md): Files to download as a list with type and size, such as a prospectus and fee structure.
 
 ### Contact
 
 - [Contact 1](https://xsenze-ui.vercel.app/docs/sections/contact-1.md): A whole contact screen on paper colours in a film frame: the city and its live time, a face drawn in dots, big links and a short form.
+- [Contact 2](https://xsenze-ui.vercel.app/docs/sections/contact-2.md): Phone, email and address in a list beside a short enquiry form with a +91 mobile field and a class to choose.
+
+### Changelog
+
+- [Changelog 1](https://xsenze-ui.vercel.app/docs/sections/changelog-1.md): Releases on a timeline, each marked New, Better or Fixed, with a date and one sentence.
+- [Changelog 2](https://xsenze-ui.vercel.app/docs/sections/changelog-2.md): The latest three changes as cards with a badge, a date and a link to read more.
+
+### Blog
+
+- [Blog 1](https://xsenze-ui.vercel.app/docs/sections/blog-1.md): Three articles as picture cards with topic, title, reading time and date.
+- [Blog 2](https://xsenze-ui.vercel.app/docs/sections/blog-2.md): One featured article large, with a list of the next four beside it.
+
+### Shop
+
+- [Shop 1](https://xsenze-ui.vercel.app/docs/sections/shop-1.md): Products as cards with a stock badge, the price in rupees and an Add button, disabled when out of stock.
+- [Shop 2](https://xsenze-ui.vercel.app/docs/sections/shop-2.md): One product with its picture, rating, price with GST, a choice of class, how many, and an add button.
+
+### Gallery
+
+- [Gallery 1](https://xsenze-ui.vercel.app/docs/sections/gallery-1.md): A grid of pictures that open larger with their caption, moved between with the arrow keys.
+- [Gallery 2](https://xsenze-ui.vercel.app/docs/sections/gallery-2.md): Events as picture cards in a carousel, three at a time on wide screens and one on phones.
 
 ### Footer
 
 - [Footer 1](https://xsenze-ui.vercel.app/docs/sections/footer-1.md): Link columns, a big wordmark and a theme switch, for the foot of a product site.
+- [Footer 2](https://xsenze-ui.vercel.app/docs/sections/footer-2.md): One line of footer: the school's name, its affiliation number and four links.
 
 ### Error pages
 
@@ -309,11 +420,29 @@ Parts are plain HTML with `xz-` classes and `data-xz-` attributes; the script st
 - [Forgot password](https://xsenze-ui.vercel.app/docs/screens/forgot-password.md): One field and one button to send a reset link, with what happens next said plainly.
 - [One-time code](https://xsenze-ui.vercel.app/docs/screens/one-time-code.md): The six-digit code screen after sign-in or sign-up, with paste, a resend timer and a way back.
 
+### AI and assistant
+
+- [AI chat](https://xsenze-ui.vercel.app/docs/screens/ai-chat.md): An assistant that answers from the school's own records, with sources, copy and feedback on each reply, suggestions and a prompt box.
+- [Prompt bar](https://xsenze-ui.vercel.app/docs/screens/prompt-bar.md): The empty start of an assistant: a short welcome, a large prompt box with an attach button and three suggestions.
+- [Agent activity](https://xsenze-ui.vercel.app/docs/screens/agent-activity.md): A job the assistant is running, step by step: finished steps ticked, the current one spinning, the next one waiting, and a progress bar.
+- [Tool calls](https://xsenze-ui.vercel.app/docs/screens/tool-calls.md): What the assistant did to answer: each step as a card with its name, what it asked for and its result, done, waiting or failed.
+- [Approval](https://xsenze-ui.vercel.app/docs/screens/approval.md): The assistant asks before it acts: what it will send, to whom, the cost, whether it can be undone, and two clear buttons.
+- [Task plan](https://xsenze-ui.vercel.app/docs/screens/task-plan.md): A plan as a checklist with the steps done so far, a warning about something to check, and buttons to edit or continue.
+- [Usage](https://xsenze-ui.vercel.app/docs/screens/ai-usage.md): What the assistant cost this month: three numbers, the monthly limit as a bar with a warning, and use by person.
+
 ### App shell
 
 - [Dashboard](https://xsenze-ui.vercel.app/docs/screens/dashboard.md): A whole admin screen: a sidebar, a top bar with search and a user menu, numbers, charts, a table and recent activity, with a drawer for the menu on phones.
 - [Sidebar](https://xsenze-ui.vercel.app/docs/screens/sidebar.md): The app sidebar on its own: the product name, grouped links with counts and the signed-in person at the foot.
 - [Page header](https://xsenze-ui.vercel.app/docs/screens/page-header.md): The title row at the top of an app page: a title and a line under it, with the page's main actions on the right.
+
+### App basics
+
+- [Notifications](https://xsenze-ui.vercel.app/docs/screens/notifications.md): A full notifications page with filters, unread items marked, and Mark all as read.
+- [Onboarding](https://xsenze-ui.vercel.app/docs/screens/onboarding.md): A set-up checklist with progress: done steps ticked, the next one with a Start button.
+- [Upgrade prompt](https://xsenze-ui.vercel.app/docs/screens/upgrade.md): A card that explains what a higher plan adds, with the price on the button and a link to compare.
+- [Empty states](https://xsenze-ui.vercel.app/docs/screens/empty-states.md): Three empty screens side by side: nothing added yet, no search results, and all done.
+- [Feedback](https://xsenze-ui.vercel.app/docs/screens/feedback.md): A short feedback card: stars, chips for what stood out, an optional note and Send.
 
 ### Data
 
@@ -321,13 +450,34 @@ Parts are plain HTML with `xz-` classes and `data-xz-` attributes; the script st
 - [Charts](https://xsenze-ui.vercel.app/docs/screens/charts.md): A revenue chart, a course mix ring and an enrolments chart in cards, each drawn from a table inside it, so the numbers are still there without the script.
 - [Data table](https://xsenze-ui.vercel.app/docs/screens/data-table.md): Recent enrolments as one card: a toolbar with search and filters, a table that sorts, selects and pages, and a message when a search finds nothing.
 - [Progress and activity](https://xsenze-ui.vercel.app/docs/screens/progress-activity.md): Batch progress bars and a list of recent activity, for the narrow column beside a table.
+- [Report](https://xsenze-ui.vercel.app/docs/screens/analytics.md): A report with three numbers and their trend, a period switch and a bar chart drawn from a table.
+- [Filter builder](https://xsenze-ui.vercel.app/docs/screens/filters.md): Rules to narrow a list, joined by "and": a field, a rule and values as chips, with Add a rule and Save as view.
 
-### Settings
+### Workflows
+
+- [Kanban board](https://xsenze-ui.vercel.app/docs/screens/kanban.md): Applications in three columns by stage, each card with a tag, a person and a date, and an Add button per column.
+- [Wizard](https://xsenze-ui.vercel.app/docs/screens/wizard.md): A three-step form with the steps across the top and Back and Next under each part.
+- [Comments](https://xsenze-ui.vercel.app/docs/screens/comments.md): A thread of comments with a reply indented, likes, and a box to add one that mentions people.
+- [Scheduling](https://xsenze-ui.vercel.app/docs/screens/scheduling.md): A month of meetings beside free time slots for the chosen day and a button to book one.
+- [Billing](https://xsenze-ui.vercel.app/docs/screens/billing.md): The plan and what it costs this year, how it is paid, and invoices with their status and downloads.
+- [Help centre](https://xsenze-ui.vercel.app/docs/screens/help-centre.md): A help home: a search box, topics as tiles, popular articles and a card to reach a person.
+- [File manager](https://xsenze-ui.vercel.app/docs/screens/file-manager.md): Files in a folder with a breadcrumb, who added them, dates and sizes, and a drop area to upload more.
+
+### Settings and admin
 
 - [Settings](https://xsenze-ui.vercel.app/docs/screens/settings.md): A whole settings page in two columns of panels, with one save bar at the foot and a confirm before anything is deleted.
 - [Appearance panel](https://xsenze-ui.vercel.app/docs/screens/appearance.md): A settings panel with a theme choice in cells and rows of switches and fields, each with its label on the left.
 - [Formats panel](https://xsenze-ui.vercel.app/docs/screens/formats.md): Number and date formats chosen in cells: Indian lakh grouping or international, and day-first dates.
-- [Brand panel](https://xsenze-ui.vercel.app/docs/screens/brand.md): A logo, a brand colour with its shades, and the institute's code and UPI id.
+- [Brand panel](https://xsenze-ui.vercel.app/docs/screens/brand.md): A logo, a brand colour with its shades, and the institute code and UPI id.
+- [Profile form](https://xsenze-ui.vercel.app/docs/screens/profile-form.md): A person's own profile: photo, name, +91 mobile, message language and an email summary switch.
+- [Staff and roles](https://xsenze-ui.vercel.app/docs/screens/staff-roles.md): People in a table with a role to choose in each row, their status and an invite button.
+- [API keys](https://xsenze-ui.vercel.app/docs/screens/api-keys.md): Keys shown only by their last four characters with what each can do and when it was used, a Revoke button, and webhooks with a test button.
+- [System status](https://xsenze-ui.vercel.app/docs/screens/monitoring.md): Each service with its state and uptime, an alert for a current problem, and recent incidents.
+
+### Phone
+
+- [Phone home](https://xsenze-ui.vercel.app/docs/screens/phone-home.md): A parent app's home screen: a greeting, the fee due with a Pay button, today's list and a tab bar.
+- [Phone payment](https://xsenze-ui.vercel.app/docs/screens/phone-pay.md): A payment screen on a phone: what the fee is made of, the total, UPI or card as choice cards, and one big button.
 
 ### Tool screens
 

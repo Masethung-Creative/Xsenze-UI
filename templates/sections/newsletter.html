@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Sections: newsletter · Xsenze UI Kit</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../../dist/xsenze.min.css">
+<script src="../../dist/xsenze.min.js" defer></script>
+</head>
+<body>
+<!-- Section library: newsletter sign-ups.
+     Each part between its section comments has its own page in the docs, with a live preview and its code. -->
+
+<!-- section:newsletter-1 -->
+<section class="xz-band xz-band--tight xz-band--ruled" aria-labelledby="newsletter-1-title">
+  <div class="xz-container">
+    <div class="xz-row xz-row--between" style="align-items: center; gap: var(--xz-space-6)">
+      <div class="xz-stack xz-gap-2" style="flex: 1 1 22rem">
+        <h2 class="xz-h4" id="newsletter-1-title" style="margin: 0">One useful letter a month</h2>
+        <p class="xz-text-muted" style="margin: 0">Fee rules, exam dates and what other schools are trying. No sales mail.</p>
+      </div>
+      <form class="xz-row xz-row--nowrap" action="#" method="post" style="flex: 1 1 22rem">
+        <label class="xz-sr-only" for="nl1-email">Email</label>
+        <input class="xz-input" style="flex: 1; min-width: 0" id="nl1-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+        <button class="xz-btn xz-btn--primary" type="submit">Subscribe</button>
+      </form>
+    </div>
+  </div>
+</section>
+<!-- /section:newsletter-1 -->
+
+<!-- section:newsletter-2 -->
+<section class="xz-band xz-band--muted" aria-labelledby="newsletter-2-title">
+  <div class="xz-container xz-container--sm">
+    <form class="xz-card" action="#" method="post">
+      <div class="xz-card__body xz-stack xz-gap-4">
+        <i data-xz-icon="mail" data-size="lg" class="xz-text-accent"></i>
+        <h2 class="xz-h3" id="newsletter-2-title" style="margin: 0">Choose what we send you</h2>
+        <fieldset class="xz-fieldset xz-stack xz-gap-2" style="border: 0; padding: 0; margin: 0">
+          <legend class="xz-label">Topics</legend>
+          <label class="xz-check"><input type="checkbox" name="topics" value="fees" checked><span>Fees and GST</span></label>
+          <label class="xz-check"><input type="checkbox" name="topics" value="exams" checked><span>Exams and boards</span></label>
+          <label class="xz-check"><input type="checkbox" name="topics" value="product"><span>New features</span></label>
+        </fieldset>
+        <div class="xz-field"><label class="xz-label" for="nl2-email">Email</label><input class="xz-input" id="nl2-email" name="email" type="email" autocomplete="email" required></div>
+        <button class="xz-btn xz-btn--primary" type="submit">Subscribe</button>
+        <p class="xz-help" style="margin: 0">Once a month. Leave with one click from any letter.</p>
+      </div>
+    </form>
+  </div>
+</section>
+<!-- /section:newsletter-2 -->
+
+</body>
+</html>

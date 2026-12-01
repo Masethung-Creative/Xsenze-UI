@@ -28,8 +28,24 @@
     ['patterns', 'Guidelines', 'patterns.html'],
     ['parts', 'A to Z', 'parts.html'],
     ['ai', 'For AI tools', 'ai.html'],
+    ['builder', 'Page builder', 'builder.html'],
+    ['saved', 'Saved', 'saved.html'],
     ['changelog', 'Changelog', 'changelog.html'],
   ];
+  // Saved parts, kept in this browser (a star on each part's page; listed on saved.html).
+  const readSaved = () => {
+    try {
+      const list = JSON.parse(localStorage.getItem('xz-saved') || '[]');
+      return Array.isArray(list) ? list : [];
+    } catch {
+      return [];
+    }
+  };
+  const writeSaved = (list) => {
+    try {
+      localStorage.setItem('xz-saved', JSON.stringify(list));
+    } catch {}
+  };
   // Parts that moved to another page keep their old address: #id (or #id--sub) on the old page opens the new one.
   const moved = {"effects":{"prompt-link":"components","live-dot":"components","preloader":"components","odometer":"components","index-list":"components","index-menu":"components","voice-note":"components"},"tools":{"loaders":"components","readouts":"components","rail":"components","menu-bar":"components","before-after":"components","dual-list":"forms"},"components":{"inputs":"forms","select":"forms","search":"forms","validation":"forms","choices":"forms","segmented":"forms"},"foundations":{"effects":"foundations#effects--gradients"}};
   // Pages split into one page per part (scripts/docs/parts.mjs): their families and parts, for the side menu,
@@ -90,7 +106,8 @@
 
   const current = (key) => key === page
     || (key === 'library' && (page === 'browse' || page === 'parts' || areas.includes(page)))
-    || (key === 'get-started' && ['theming', 'patterns', 'changelog', 'ai'].includes(page));
+    || (key === 'get-started' && ['theming', 'patterns', 'changelog', 'ai', 'saved'].includes(page))
+    || (key === 'library' && page === 'builder');
   const count = (n) => `<span class="doc-count">${n}</span>`;
   const browseHref = (q) => `${base}browse.html${q ? `?${q}` : ''}`;
   // Library: a mega menu with every area and its families, each opening the Browse page with that filter.
@@ -102,6 +119,7 @@
           <p class="xz-h5">Every part in one place</p>
           <p class="xz-small xz-text-muted">${totalParts} parts with live previews, to search and filter${freshParts ? `, ${freshParts} of them new` : ''}.</p>
           <a class="xz-btn xz-btn--primary xz-btn--sm" href="${browseHref()}"><i data-xz-icon="layers" data-size="sm"></i>Browse all</a>
+          <a class="xz-btn xz-btn--sm" href="${base}builder.html"><i data-xz-icon="layout-grid" data-size="sm"></i>Page builder</a>
           <p class="xz-megamenu__heading doc-library__guides">Guides</p>
           <ul class="doc-library__list">${guides.map(([, label, href]) => `<li><a class="doc-library__link" href="${base}${href}">${label}</a></li>`).join('')}</ul>
         </div>
@@ -398,6 +416,52 @@
       }
     });
   }
+  // Save: a star beside a part's name keeps it in this browser.
+  for (const btn of document.querySelectorAll('[data-doc-save]')) {
+    const href = `${page}/${part}.html`;
+    const title = (document.querySelector('.doc-section > h1')?.textContent || part).trim();
+    const where = [...document.querySelectorAll('.doc-crumbs li')].slice(1, -1).map((li) => li.textContent.trim()).join(' · ');
+    const label = btn.querySelector('span');
+    const show = () => {
+      const on = readSaved().some((x) => x.href === href);
+      btn.setAttribute('aria-pressed', String(on));
+      label.textContent = on ? 'Saved' : 'Save';
+    };
+    btn.addEventListener('click', () => {
+      const list = readSaved();
+      writeSaved(list.some((x) => x.href === href) ? list.filter((x) => x.href !== href) : [{ href, title, where }, ...list]);
+      show();
+    });
+    show();
+  }
+  // The Saved page: every saved part as a card, with Remove.
+  const savedBox = document.querySelector('[data-doc-saved]');
+  if (savedBox) {
+    const ul = savedBox.querySelector('.doc-saved__list');
+    const out = savedBox.querySelector('[data-doc-saved-count]');
+    const clear = savedBox.querySelector('[data-doc-saved-clear]');
+    const none = savedBox.querySelector('.doc-saved__empty');
+    const text = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+    const draw = () => {
+      const list = readSaved().filter((x) => typeof x.href === 'string' && /^[\w-]+\/[\w-]+\.html$/.test(x.href));
+      ul.innerHTML = list.map((x) => `<li class="doc-tile"><a class="doc-tile__link" href="${base}${x.href}"><span class="doc-tile__name">${text(x.title)}</span></a><p class="doc-tile__where">${text(x.where || '')}</p><p class="doc-tile__actions"><button class="xz-btn xz-btn--ghost xz-btn--sm" type="button" data-unsave="${text(x.href)}"><i data-xz-icon="x" data-size="sm"></i>Remove</button></p></li>`).join('');
+      out.textContent = list.length ? `${list.length} saved` : 'Nothing saved yet';
+      none.hidden = list.length > 0;
+      clear.hidden = !list.length;
+      window.Xsenze?.init?.(ul);
+    };
+    savedBox.addEventListener('click', (e) => {
+      const un = e.target.closest('[data-unsave]');
+      if (un) writeSaved(readSaved().filter((x) => x.href !== un.dataset.unsave));
+      else if (e.target.closest('[data-doc-saved-clear]')) writeSaved([]);
+      else return;
+      draw();
+    });
+    // The kit may not have loaded yet; draw again once it has, for the icons.
+    draw();
+    addEventListener('load', draw);
+  }
+
   // Opened from the Browse page (?from=browse): Previous and Next step through those results, and a link goes back to them.
   if (part && new URLSearchParams(location.search).get('from') === 'browse') {
     let saved = null;
@@ -570,7 +634,8 @@
       try {
         opened = JSON.parse(sessionStorage.getItem('xz-tree') || '[]');
       } catch {}
-      const guide = ([key, name, href]) => `<li><a class="doc-tree__group" href="${base}${href}"${key === page ? ' aria-current="page"' : ''}>${name}</a>${key === page ? sectionTree : ''}</li>`;
+      const savedCount = readSaved().length;
+      const guide = ([key, name, href]) => `<li><a class="doc-tree__group" href="${base}${href}"${key === page ? ' aria-current="page"' : ''}>${name}${key === 'saved' && savedCount ? count(savedCount) : ''}</a>${key === page ? sectionTree : ''}</li>`;
       const area = (key) => {
         // The long source page of an area lists its own sections instead.
         if (key === page && !split) return `<li><a class="doc-tree__group" href="${base}${key}.html" aria-current="page">${splits[key].label}${count(partCount(key))}</a>${sectionTree}</li>`;

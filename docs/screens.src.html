@@ -27,7 +27,7 @@
 <header class="doc-hero">
   <p class="xz-overline">App screens</p>
   <h1 class="xz-h1">Screens and pieces for an app</h1>
-  <p class="xz-lead">Sign-in screens, the app shell, numbers, charts, tables and settings panels, each live from a working template. Use a whole screen as it is, or take one piece into your own app.</p>
+  <p class="xz-lead">Sign-in, AI assistant screens, the app shell, app basics, data, workflows, settings and admin, and phone screens, each live. Use a whole screen as it is, or take one piece into your own app.</p>
 </header>
 
 <!-- ================= FAMILY: SIGN IN AND ACCOUNTS ================= -->
@@ -68,6 +68,71 @@
   <p>From the <a class="xz-link" href="templates.html#auth">sign-in templates</a>. It needs only the main files and posts as a plain form.</p>
 </section>
 
+<!-- ================= FAMILY: AI AND ASSISTANT ================= -->
+<p class="doc-family-label" id="family-ai">AI and assistant</p>
+<!-- ================= AI CHAT ================= -->
+<section class="doc-section" id="ai-chat">
+  <h2>AI chat</h2>
+  <p>An assistant that answers from the school's own records, with sources, copy and feedback on each reply, suggestions and a prompt box.</p>
+  <div class="doc-viewer" data-doc-viewer="fragment" data-template="../templates/screens/ai.html" data-section="ai-chat" data-title="AI chat"></div>
+  <p class="doc-built"><strong>Built from</strong> <a class="xz-link" href="components/chat.html">chat and AI</a>, <a class="xz-link" href="components/badges.html">chips</a>.</p>
+  <p>From the <a class="xz-link" href="../templates/screens/ai.html">screen library</a>. It needs the main files and the <a class="xz-link" href="components/chat.html">apps file</a>.</p>
+</section>
+
+<!-- ================= PROMPT BAR ================= -->
+<section class="doc-section" id="prompt-bar">
+  <h2>Prompt bar</h2>
+  <p>The empty start of an assistant: a short welcome, a large prompt box with an attach button and three suggestions.</p>
+  <div class="doc-viewer" data-doc-viewer="fragment" data-template="../templates/screens/ai.html" data-section="prompt-bar" data-title="Prompt bar"></div>
+  <p class="doc-built"><strong>Built from</strong> <a class="xz-link" href="components/chat.html">prompt</a>, <a class="xz-link" href="components/badges.html">chips</a>.</p>
+  <p>From the <a class="xz-link" href="../templates/screens/ai.html">screen library</a>. It needs the main files and the <a class="xz-link" href="components/chat.html">apps file</a>.</p>
+</section>
+
+<!-- ================= AGENT ACTIVITY ================= -->
+<section class="doc-section" id="agent-activity">
+  <h2>Agent activity</h2>
+  <p>A job the assistant is running, step by step: finished steps ticked, the current one spinning, the next one waiting, and a progress bar.</p>
+  <div class="doc-viewer" data-doc-viewer="fragment" data-template="../templates/screens/ai.html" data-section="agent-activity" data-title="Agent activity"></div>
+  <p class="doc-built"><strong>Built from</strong> <a class="xz-link" href="components/timeline.html">timeline</a>, <a class="xz-link" href="components/loading.html">progress and spinner</a>.</p>
+  <p>From the <a class="xz-link" href="../templates/screens/ai.html">screen library</a>. It needs the main files.</p>
+</section>
+
+<!-- ================= TOOL CALLS ================= -->
+<section class="doc-section" id="tool-calls">
+  <h2>Tool calls</h2>
+  <p>What the assistant did to answer: each step as a card with its name, what it asked for and its result, done, waiting or failed.</p>
+  <div class="doc-viewer" data-doc-viewer="fragment" data-template="../templates/screens/ai.html" data-section="tool-calls" data-title="Tool calls"></div>
+  <p class="doc-built"><strong>Built from</strong> <a class="xz-link" href="components/cards.html">cards</a>, <a class="xz-link" href="components/badges.html">badges</a>.</p>
+  <p>From the <a class="xz-link" href="../templates/screens/ai.html">screen library</a>. It needs the main files.</p>
+</section>
+
+<!-- ================= APPROVAL ================= -->
+<section class="doc-section" id="approval">
+  <h2>Approval</h2>
+  <p>The assistant asks before it acts: what it will send, to whom, the cost, whether it can be undone, and two clear buttons.</p>
+  <div class="doc-viewer" data-doc-viewer="fragment" data-template="../templates/screens/ai.html" data-section="approval" data-title="Approval"></div>
+  <p class="doc-built"><strong>Built from</strong> <a class="xz-link" href="components/cards.html">card</a>, <a class="xz-link" href="forms/choices.html">checkbox</a>, <a class="xz-link" href="components/buttons.html">buttons</a>.</p>
+  <p>From the <a class="xz-link" href="../templates/screens/ai.html">screen library</a>. It needs the main files.</p>
+</section>
+
+<!-- ================= TASK PLAN ================= -->
+<section class="doc-section" id="task-plan">
+  <h2>Task plan</h2>
+  <p>A plan as a checklist with the steps done so far, a warning about something to check, and buttons to edit or continue.</p>
+  <div class="doc-viewer" data-doc-viewer="fragment" data-template="../templates/screens/ai.html" data-section="task-plan" data-title="Task plan"></div>
+  <p class="doc-built"><strong>Built from</strong> <a class="xz-link" href="components/alerts.html">alert</a>, <a class="xz-link" href="blocks.html#checklist">checklist</a>.</p>
+  <p>From the <a class="xz-link" href="../templates/screens/ai.html">screen library</a>. It needs the main files.</p>
+</section>
+
+<!-- ================= USAGE ================= -->
+<section class="doc-section" id="ai-usage">
+  <h2>Usage</h2>
+  <p>What the assistant cost this month: three numbers, the monthly limit as a bar with a warning, and use by person.</p>
+  <div class="doc-viewer" data-doc-viewer="fragment" data-template="../templates/screens/ai.html" data-section="ai-usage" data-title="Usage"></div>
+  <p class="doc-built"><strong>Built from</strong> <a class="xz-link" href="components/readouts.html">stats</a>, <a class="xz-link" href="components/loading.html">progress</a>, <a class="xz-link" href="components/table.html">table</a>.</p>
+  <p>From the <a class="xz-link" href="../templates/screens/ai.html">screen library</a>. It needs the main files.</p>
+</section>
+
 <!-- ================= FAMILY: APP SHELL ================= -->
 <p class="doc-family-label" id="family-shell">App shell</p>
 <!-- ================= DASHBOARD ================= -->
@@ -95,6 +160,53 @@
   <div class="doc-viewer" data-doc-viewer="fragment" data-template="../templates/dashboard.html" data-section="dash-header" data-title="Page header"></div>
   <p class="doc-built"><strong>Built from</strong> <a class="xz-link" href="components/buttons.html">buttons</a>.</p>
   <p>From the <a class="xz-link" href="templates.html#dashboard">dashboard template</a>. It needs the main files and the <a class="xz-link" href="components/charts.html">charts file</a> for its charts.</p>
+</section>
+
+<!-- ================= FAMILY: APP BASICS ================= -->
+<p class="doc-family-label" id="family-basics">App basics</p>
+<!-- ================= NOTIFICATIONS ================= -->
+<section class="doc-section" id="notifications">
+  <h2>Notifications</h2>
+  <p>A full notifications page with filters, unread items marked, and Mark all as read.</p>
+  <div class="doc-viewer" data-doc-viewer="fragment" data-template="../templates/screens/basics.html" data-section="notifications" data-title="Notifications"></div>
+  <p class="doc-built"><strong>Built from</strong> <a class="xz-link" href="components/notifications.html">notification centre</a>, <a class="xz-link" href="forms/segmented.html">segmented control</a>.</p>
+  <p>From the <a class="xz-link" href="../templates/screens/basics.html">screen library</a>. It needs the main files.</p>
+</section>
+
+<!-- ================= ONBOARDING ================= -->
+<section class="doc-section" id="onboarding">
+  <h2>Onboarding</h2>
+  <p>A set-up checklist with progress: done steps ticked, the next one with a Start button.</p>
+  <div class="doc-viewer" data-doc-viewer="fragment" data-template="../templates/screens/basics.html" data-section="onboarding" data-title="Onboarding"></div>
+  <p class="doc-built"><strong>Built from</strong> <a class="xz-link" href="components/list-rows.html">list rows</a>, <a class="xz-link" href="components/loading.html">progress</a>.</p>
+  <p>From the <a class="xz-link" href="../templates/screens/basics.html">screen library</a>. It needs the main files.</p>
+</section>
+
+<!-- ================= UPGRADE PROMPT ================= -->
+<section class="doc-section" id="upgrade">
+  <h2>Upgrade prompt</h2>
+  <p>A card that explains what a higher plan adds, with the price on the button and a link to compare.</p>
+  <div class="doc-viewer" data-doc-viewer="fragment" data-template="../templates/screens/basics.html" data-section="upgrade" data-title="Upgrade prompt"></div>
+  <p class="doc-built"><strong>Built from</strong> <a class="xz-link" href="components/cards.html">card</a>, <a class="xz-link" href="components/badges.html">badge</a>.</p>
+  <p>From the <a class="xz-link" href="../templates/screens/basics.html">screen library</a>. It needs the main files.</p>
+</section>
+
+<!-- ================= EMPTY STATES ================= -->
+<section class="doc-section" id="empty-states">
+  <h2>Empty states</h2>
+  <p>Three empty screens side by side: nothing added yet, no search results, and all done.</p>
+  <div class="doc-viewer" data-doc-viewer="fragment" data-template="../templates/screens/basics.html" data-section="empty-states" data-title="Empty states"></div>
+  <p class="doc-built"><strong>Built from</strong> <a class="xz-link" href="components/empty-states.html">empty states</a>.</p>
+  <p>From the <a class="xz-link" href="../templates/screens/basics.html">screen library</a>. It needs the main files.</p>
+</section>
+
+<!-- ================= FEEDBACK ================= -->
+<section class="doc-section" id="feedback">
+  <h2>Feedback</h2>
+  <p>A short feedback card: stars, chips for what stood out, an optional note and Send.</p>
+  <div class="doc-viewer" data-doc-viewer="fragment" data-template="../templates/screens/basics.html" data-section="feedback" data-title="Feedback"></div>
+  <p class="doc-built"><strong>Built from</strong> <a class="xz-link" href="forms/rating.html">rating</a>, <a class="xz-link" href="components/badges.html">chips</a>, <a class="xz-link" href="forms/inputs.html">text area</a>.</p>
+  <p>From the <a class="xz-link" href="../templates/screens/basics.html">screen library</a>. It needs the main files.</p>
 </section>
 
 <!-- ================= FAMILY: DATA ================= -->
@@ -135,8 +247,91 @@
   <p>From the <a class="xz-link" href="templates.html#dashboard">dashboard template</a>. It needs the main files and the <a class="xz-link" href="components/charts.html">charts file</a> for its charts.</p>
 </section>
 
-<!-- ================= FAMILY: SETTINGS ================= -->
-<p class="doc-family-label" id="family-settings">Settings</p>
+<!-- ================= REPORT ================= -->
+<section class="doc-section" id="analytics">
+  <h2>Report</h2>
+  <p>A report with three numbers and their trend, a period switch and a bar chart drawn from a table.</p>
+  <div class="doc-viewer" data-doc-viewer="fragment" data-template="../templates/screens/admin.html" data-section="analytics" data-title="Report"></div>
+  <p class="doc-built"><strong>Built from</strong> <a class="xz-link" href="components/readouts.html">stats</a>, <a class="xz-link" href="components/charts.html">bar chart</a>.</p>
+  <p>From the <a class="xz-link" href="../templates/screens/admin.html">screen library</a>. It needs the main files and the <a class="xz-link" href="components/charts.html">charts file</a>.</p>
+</section>
+
+<!-- ================= FILTER BUILDER ================= -->
+<section class="doc-section" id="filters">
+  <h2>Filter builder</h2>
+  <p>Rules to narrow a list, joined by "and": a field, a rule and values as chips, with Add a rule and Save as view.</p>
+  <div class="doc-viewer" data-doc-viewer="fragment" data-template="../templates/screens/admin.html" data-section="filters" data-title="Filter builder"></div>
+  <p class="doc-built"><strong>Built from</strong> <a class="xz-link" href="forms/select.html">select</a>, <a class="xz-link" href="components/badges.html">chips</a>, <a class="xz-link" href="forms/inputs.html">inputs</a>.</p>
+  <p>From the <a class="xz-link" href="../templates/screens/admin.html">screen library</a>. It needs the main files and the <a class="xz-link" href="components/charts.html">charts file</a>.</p>
+</section>
+
+<!-- ================= FAMILY: WORKFLOWS ================= -->
+<p class="doc-family-label" id="family-workflows">Workflows</p>
+<!-- ================= KANBAN BOARD ================= -->
+<section class="doc-section" id="kanban">
+  <h2>Kanban board</h2>
+  <p>Applications in three columns by stage, each card with a tag, a person and a date, and an Add button per column.</p>
+  <div class="doc-viewer" data-doc-viewer="fragment" data-template="../templates/screens/work.html" data-section="kanban" data-title="Kanban board"></div>
+  <p class="doc-built"><strong>Built from</strong> <a class="xz-link" href="components/cards.html">cards</a>, <a class="xz-link" href="components/badges.html">badges</a>, <a class="xz-link" href="components/avatars.html">avatars</a>.</p>
+  <p>From the <a class="xz-link" href="../templates/screens/work.html">screen library</a>. It needs the main files.</p>
+</section>
+
+<!-- ================= WIZARD ================= -->
+<section class="doc-section" id="wizard">
+  <h2>Wizard</h2>
+  <p>A three-step form with the steps across the top and Back and Next under each part.</p>
+  <div class="doc-viewer" data-doc-viewer="fragment" data-template="../templates/screens/work.html" data-section="wizard" data-title="Wizard"></div>
+  <p class="doc-built"><strong>Built from</strong> <a class="xz-link" href="components/wizard.html">wizard</a>, <a class="xz-link" href="forms/inputs.html">inputs</a>.</p>
+  <p>From the <a class="xz-link" href="../templates/screens/work.html">screen library</a>. It needs the main files.</p>
+</section>
+
+<!-- ================= COMMENTS ================= -->
+<section class="doc-section" id="comments">
+  <h2>Comments</h2>
+  <p>A thread of comments with a reply indented, likes, and a box to add one that mentions people.</p>
+  <div class="doc-viewer" data-doc-viewer="fragment" data-template="../templates/screens/work.html" data-section="comments" data-title="Comments"></div>
+  <p class="doc-built"><strong>Built from</strong> <a class="xz-link" href="components/avatars.html">avatars</a>, <a class="xz-link" href="forms/inputs.html">text area</a>.</p>
+  <p>From the <a class="xz-link" href="../templates/screens/work.html">screen library</a>. It needs the main files.</p>
+</section>
+
+<!-- ================= SCHEDULING ================= -->
+<section class="doc-section" id="scheduling">
+  <h2>Scheduling</h2>
+  <p>A month of meetings beside free time slots for the chosen day and a button to book one.</p>
+  <div class="doc-viewer" data-doc-viewer="fragment" data-template="../templates/screens/work.html" data-section="scheduling" data-title="Scheduling"></div>
+  <p class="doc-built"><strong>Built from</strong> <a class="xz-link" href="components/calendar.html">calendar</a>, <a class="xz-link" href="components/badges.html">chips</a>.</p>
+  <p>From the <a class="xz-link" href="../templates/screens/work.html">screen library</a>. It needs the main files.</p>
+</section>
+
+<!-- ================= BILLING ================= -->
+<section class="doc-section" id="billing">
+  <h2>Billing</h2>
+  <p>The plan and what it costs this year, how it is paid, and invoices with their status and downloads.</p>
+  <div class="doc-viewer" data-doc-viewer="fragment" data-template="../templates/screens/work.html" data-section="billing" data-title="Billing"></div>
+  <p class="doc-built"><strong>Built from</strong> <a class="xz-link" href="components/cards.html">cards</a>, <a class="xz-link" href="components/table.html">table</a>, <a class="xz-link" href="components/badges.html">badges</a>.</p>
+  <p>From the <a class="xz-link" href="../templates/screens/work.html">screen library</a>. It needs the main files.</p>
+</section>
+
+<!-- ================= HELP CENTRE ================= -->
+<section class="doc-section" id="help-centre">
+  <h2>Help centre</h2>
+  <p>A help home: a search box, topics as tiles, popular articles and a card to reach a person.</p>
+  <div class="doc-viewer" data-doc-viewer="fragment" data-template="../templates/screens/work.html" data-section="help-centre" data-title="Help centre"></div>
+  <p class="doc-built"><strong>Built from</strong> <a class="xz-link" href="blocks.html#tile">tiles</a>, <a class="xz-link" href="components/list-rows.html">list rows</a>, <a class="xz-link" href="forms/search.html">search</a>.</p>
+  <p>From the <a class="xz-link" href="../templates/screens/work.html">screen library</a>. It needs the main files.</p>
+</section>
+
+<!-- ================= FILE MANAGER ================= -->
+<section class="doc-section" id="file-manager">
+  <h2>File manager</h2>
+  <p>Files in a folder with a breadcrumb, who added them, dates and sizes, and a drop area to upload more.</p>
+  <div class="doc-viewer" data-doc-viewer="fragment" data-template="../templates/screens/work.html" data-section="file-manager" data-title="File manager"></div>
+  <p class="doc-built"><strong>Built from</strong> <a class="xz-link" href="components/table.html">table</a>, <a class="xz-link" href="forms/upload.html">file upload</a>, <a class="xz-link" href="components/wayfinding.html">breadcrumbs</a>.</p>
+  <p>From the <a class="xz-link" href="../templates/screens/work.html">screen library</a>. It needs the main files.</p>
+</section>
+
+<!-- ================= FAMILY: SETTINGS AND ADMIN ================= -->
+<p class="doc-family-label" id="family-settings">Settings and admin</p>
 <!-- ================= SETTINGS ================= -->
 <section class="doc-section" id="settings">
   <h2>Settings</h2>
@@ -167,10 +362,66 @@
 <!-- ================= BRAND PANEL ================= -->
 <section class="doc-section" id="brand">
   <h2>Brand panel</h2>
-  <p>A logo, a brand colour with its shades, and the institute's code and UPI id.</p>
+  <p>A logo, a brand colour with its shades, and the institute code and UPI id.</p>
   <div class="doc-viewer" data-doc-viewer="fragment" data-template="../templates/settings.html" data-section="settings-brand" data-title="Brand panel"></div>
   <p class="doc-built"><strong>Built from</strong> <a class="xz-link" href="tools/panel.html">panel</a>, <a class="xz-link" href="tools/colour.html">colour field and shades</a>.</p>
   <p>From the <a class="xz-link" href="templates.html#tool-screens">settings template</a>. It needs the <a class="xz-link" href="tools/add-tools.html">tools files</a> as well as the main files.</p>
+</section>
+
+<!-- ================= PROFILE FORM ================= -->
+<section class="doc-section" id="profile-form">
+  <h2>Profile form</h2>
+  <p>A person's own profile: photo, name, +91 mobile, message language and an email summary switch.</p>
+  <div class="doc-viewer" data-doc-viewer="fragment" data-template="../templates/screens/admin.html" data-section="profile-form" data-title="Profile form"></div>
+  <p class="doc-built"><strong>Built from</strong> <a class="xz-link" href="forms/inputs.html">inputs</a>, <a class="xz-link" href="forms/choices.html">switch</a>, <a class="xz-link" href="components/avatars.html">avatar</a>.</p>
+  <p>From the <a class="xz-link" href="../templates/screens/admin.html">screen library</a>. It needs the main files and the <a class="xz-link" href="components/charts.html">charts file</a>.</p>
+</section>
+
+<!-- ================= STAFF AND ROLES ================= -->
+<section class="doc-section" id="staff-roles">
+  <h2>Staff and roles</h2>
+  <p>People in a table with a role to choose in each row, their status and an invite button.</p>
+  <div class="doc-viewer" data-doc-viewer="fragment" data-template="../templates/screens/admin.html" data-section="staff-roles" data-title="Staff and roles"></div>
+  <p class="doc-built"><strong>Built from</strong> <a class="xz-link" href="components/table.html">table</a>, <a class="xz-link" href="forms/select.html">select</a>, <a class="xz-link" href="components/badges.html">badges</a>.</p>
+  <p>From the <a class="xz-link" href="../templates/screens/admin.html">screen library</a>. It needs the main files and the <a class="xz-link" href="components/charts.html">charts file</a>.</p>
+</section>
+
+<!-- ================= API KEYS ================= -->
+<section class="doc-section" id="api-keys">
+  <h2>API keys</h2>
+  <p>Keys shown only by their last four characters with what each can do and when it was used, a Revoke button, and webhooks with a test button.</p>
+  <div class="doc-viewer" data-doc-viewer="fragment" data-template="../templates/screens/admin.html" data-section="api-keys" data-title="API keys"></div>
+  <p class="doc-built"><strong>Built from</strong> <a class="xz-link" href="components/table.html">table</a>, <a class="xz-link" href="components/alerts.html">alert</a>, <a class="xz-link" href="components/list-rows.html">list rows</a>.</p>
+  <p>From the <a class="xz-link" href="../templates/screens/admin.html">screen library</a>. It needs the main files and the <a class="xz-link" href="components/charts.html">charts file</a>.</p>
+</section>
+
+<!-- ================= SYSTEM STATUS ================= -->
+<section class="doc-section" id="monitoring">
+  <h2>System status</h2>
+  <p>Each service with its state and uptime, an alert for a current problem, and recent incidents.</p>
+  <div class="doc-viewer" data-doc-viewer="fragment" data-template="../templates/screens/admin.html" data-section="monitoring" data-title="System status"></div>
+  <p class="doc-built"><strong>Built from</strong> <a class="xz-link" href="components/list-rows.html">list rows</a>, <a class="xz-link" href="components/alerts.html">alert</a>, <a class="xz-link" href="components/timeline.html">timeline</a>.</p>
+  <p>From the <a class="xz-link" href="../templates/screens/admin.html">screen library</a>. It needs the main files and the <a class="xz-link" href="components/charts.html">charts file</a>.</p>
+</section>
+
+<!-- ================= FAMILY: PHONE ================= -->
+<p class="doc-family-label" id="family-phone">Phone</p>
+<!-- ================= PHONE HOME ================= -->
+<section class="doc-section" id="phone-home">
+  <h2>Phone home</h2>
+  <p>A parent app's home screen: a greeting, the fee due with a Pay button, today's list and a tab bar.</p>
+  <div class="doc-viewer" data-doc-viewer="fragment" data-template="../templates/screens/mobile.html" data-section="phone-home" data-title="Phone home"></div>
+  <p class="doc-built"><strong>Built from</strong> <a class="xz-link" href="components/bottom-nav.html">bottom navigation</a>, <a class="xz-link" href="components/list-rows.html">list rows</a>, <a class="xz-link" href="components/cards.html">card</a>.</p>
+  <p>From the <a class="xz-link" href="../templates/screens/mobile.html">screen library</a>. It needs the main files.</p>
+</section>
+
+<!-- ================= PHONE PAYMENT ================= -->
+<section class="doc-section" id="phone-pay">
+  <h2>Phone payment</h2>
+  <p>A payment screen on a phone: what the fee is made of, the total, UPI or card as choice cards, and one big button.</p>
+  <div class="doc-viewer" data-doc-viewer="fragment" data-template="../templates/screens/mobile.html" data-section="phone-pay" data-title="Phone payment"></div>
+  <p class="doc-built"><strong>Built from</strong> <a class="xz-link" href="forms/choices.html">choice cards</a>, <a class="xz-link" href="components/buttons.html">buttons</a>.</p>
+  <p>From the <a class="xz-link" href="../templates/screens/mobile.html">screen library</a>. It needs the main files.</p>
 </section>
 
 <!-- ================= FAMILY: TOOL SCREENS ================= -->

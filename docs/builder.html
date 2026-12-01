@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Page builder · Xsenze UI Kit</title>
+<meta name="description" content="Pick website sections, put them in order, see the whole page live at any width and in light or dark, then download it as one HTML file.">
+<link rel="stylesheet" href="../dist/xsenze.css">
+<link rel="stylesheet" href="docs.css">
+<script src="site.generated.js" defer></script>
+<script src="docs.js" defer></script>
+<script src="../dist/xsenze.js" defer></script>
+<script src="builder.js" defer></script>
+</head>
+<body class="doc doc--builder" data-page="builder">
+<a class="xz-skip-link" href="#main">Skip to content</a>
+<header data-doc-header></header>
+<main id="main" class="doc-builder" data-doc-builder>
+
+  <aside class="doc-builder__pick" aria-labelledby="bd-pick-title">
+    <div class="doc-builder__head">
+      <h1 class="xz-h5" id="bd-pick-title" style="margin: 0">Page builder</h1>
+      <p class="xz-small xz-text-muted" style="margin: 0">Add sections, then put them in order.</p>
+    </div>
+    <div class="xz-input-group">
+      <i data-xz-icon="search" data-size="sm" class="xz-input-group__icon"></i>
+      <label class="xz-sr-only" for="bd-q">Find a section</label>
+      <input class="xz-input xz-input--sm" id="bd-q" type="search" placeholder="Find a section" autocomplete="off">
+    </div>
+    <div class="doc-builder__library" data-bd-library>
+      <p class="xz-small xz-text-muted">Loading sections…</p>
+    </div>
+  </aside>
+
+  <section class="doc-builder__stage" aria-labelledby="bd-stage-title">
+    <div class="doc-builder__bar">
+      <h2 class="xz-sr-only" id="bd-stage-title">Preview</h2>
+      <div class="xz-segmented" role="radiogroup" aria-label="Screen width">
+        <label data-xz-tooltip="Desktop"><input type="radio" name="bd-width" value="1280" checked aria-label="Desktop"><span><i data-xz-icon="monitor" data-size="sm"></i></span></label>
+        <label data-xz-tooltip="Tablet"><input type="radio" name="bd-width" value="768" aria-label="Tablet"><span><i data-xz-icon="tablet" data-size="sm"></i></span></label>
+        <label data-xz-tooltip="Phone"><input type="radio" name="bd-width" value="390" aria-label="Phone"><span><i data-xz-icon="smartphone" data-size="sm"></i></span></label>
+      </div>
+      <div class="xz-segmented" role="radiogroup" aria-label="Theme of the page">
+        <label data-xz-tooltip="Light"><input type="radio" name="bd-theme" value="light" checked aria-label="Light"><span><i data-xz-icon="sun" data-size="sm"></i></span></label>
+        <label data-xz-tooltip="Dark"><input type="radio" name="bd-theme" value="dark" aria-label="Dark"><span><i data-xz-icon="moon" data-size="sm"></i></span></label>
+      </div>
+      <span class="doc-builder__spacer"></span>
+      <button class="xz-btn xz-btn--sm" type="button" data-bd-copy disabled><i data-xz-icon="copy" data-size="sm"></i><span>Copy code</span></button>
+      <button class="xz-btn xz-btn--primary xz-btn--sm" type="button" data-bd-export disabled><i data-xz-icon="download" data-size="sm"></i>Download HTML</button>
+    </div>
+    <div class="doc-builder__screen" data-bd-screen>
+      <iframe title="Your page" data-bd-frame></iframe>
+      <div class="xz-empty doc-builder__empty" data-bd-empty>
+        <div class="xz-empty__icon"><i data-xz-icon="layers" data-size="lg"></i></div>
+        <h2 class="xz-empty__title">Start with a navigation bar and a hero</h2>
+        <p class="xz-empty__text">Press Add beside any section on the left. It joins the end of your page, and you can move it up or down.</p>
+        <div class="xz-empty__actions"><button class="xz-btn" type="button" data-bd-starter>Start from a sample page</button></div>
+      </div>
+    </div>
+  </section>
+
+  <aside class="doc-builder__order" aria-labelledby="bd-order-title">
+    <div class="doc-builder__head xz-row xz-row--between">
+      <h2 class="xz-h6" id="bd-order-title" style="margin: 0">Your page</h2>
+      <button class="xz-btn xz-btn--ghost xz-btn--sm" type="button" data-bd-clear disabled>Clear</button>
+    </div>
+    <ol class="doc-builder__list" data-bd-list aria-label="Sections in order"></ol>
+    <p class="xz-small xz-text-muted" data-bd-note>No sections yet.</p>
+    <p class="xz-small xz-text-muted">Your page is kept in this browser. The file links the kit's files from the CDN and the pictures from this site; change them to your own before you publish.</p>
+    <p class="xz-sr-only" role="status" data-bd-status></p>
+  </aside>
+
+</main>
+</body>
+</html>

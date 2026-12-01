@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Screens: phone · Xsenze UI Kit</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../../dist/xsenze.min.css">
+<script src="../../dist/xsenze.min.js" defer></script>
+</head>
+<body>
+<!-- Screen library: phone screens.
+     Each part between its section comments has its own page in the docs, with a live preview and its code. -->
+
+<!-- section:phone-home -->
+<div style="padding-block: var(--xz-space-8)">
+  <div style="width: 24rem; max-width: 100%; margin-inline: auto; border: 1px solid var(--xz-border-control); border-radius: 1.5rem; overflow: hidden; background: var(--xz-bg)">
+    <div class="xz-stack xz-gap-4" style="padding: var(--xz-space-5)">
+      <div class="xz-row xz-row--between"><div><span class="xz-small xz-text-muted">Good morning</span><h1 class="xz-h4" style="margin: 0">Riya's dashboard</h1></div><span class="xz-avatar xz-avatar--round" aria-hidden="true">RN</span></div>
+      <div class="xz-card xz-card--raised"><div class="xz-card__body xz-stack xz-gap-2"><span class="xz-overline">Fee due 10 Dec</span><span class="xz-h3" style="margin: 0">₹9,000</span><a class="xz-btn xz-btn--primary xz-btn--block" href="#">Pay by UPI</a></div></div>
+      <ul class="xz-list" aria-label="Today">
+        <li class="xz-list__item"><span class="xz-list__media"><i data-xz-icon="circle-check" class="xz-text-success"></i></span><div class="xz-list__body"><div class="xz-list__title">Present today</div><div class="xz-list__text">Marked at 8:05 am</div></div></li>
+        <li class="xz-list__item"><span class="xz-list__media"><i data-xz-icon="book-open"></i></span><div class="xz-list__body"><div class="xz-list__title">Homework: Maths</div><div class="xz-list__text">Exercise 4.2, due tomorrow</div></div></li>
+        <li class="xz-list__item"><span class="xz-list__media"><i data-xz-icon="calendar"></i></span><div class="xz-list__body"><div class="xz-list__title">Parent meeting</div><div class="xz-list__text">Saturday 13 Dec, 9:30 am</div></div></li>
+      </ul>
+    </div>
+    <nav class="xz-bottom-nav xz-bottom-nav--static" aria-label="Main">
+      <a class="xz-bottom-nav__item" href="#" aria-current="page"><i data-xz-icon="house"></i>Home</a>
+      <a class="xz-bottom-nav__item" href="#"><i data-xz-icon="wallet"></i>Fees</a>
+      <a class="xz-bottom-nav__item" href="#"><i data-xz-icon="calendar"></i>Diary</a>
+      <a class="xz-bottom-nav__item" href="#"><i data-xz-icon="bell"></i>Alerts<span class="xz-notify-count">2</span><span class="xz-sr-only">, 2 new</span></a>
+    </nav>
+  </div>
+</div>
+<!-- /section:phone-home -->
+
+<!-- section:phone-pay -->
+<div style="padding-block: var(--xz-space-8)">
+  <div style="width: 24rem; max-width: 100%; margin-inline: auto; border: 1px solid var(--xz-border-control); border-radius: 1.5rem; overflow: hidden; background: var(--xz-bg)">
+    <div class="xz-stack xz-gap-4" style="padding: var(--xz-space-5)">
+      <div class="xz-row xz-row--nowrap"><a class="xz-btn xz-btn--ghost xz-btn--icon xz-btn--sm" href="#" aria-label="Back"><i data-xz-icon="arrow-left" data-size="sm"></i></a><h1 class="xz-h5" style="margin: 0">Pay December fee</h1></div>
+      <dl class="xz-stack xz-gap-2" style="margin: 0">
+        <div class="xz-row xz-row--between"><dt class="xz-text-muted">Tuition</dt><dd class="xz-num" style="margin: 0">₹7,200</dd></div>
+        <div class="xz-row xz-row--between"><dt class="xz-text-muted">School bus</dt><dd class="xz-num" style="margin: 0">₹1,800</dd></div>
+        <div class="xz-row xz-row--between" style="padding-top: var(--xz-space-2); border-top: 1px solid var(--xz-border)"><dt><strong>Total</strong></dt><dd class="xz-num" style="margin: 0"><strong>₹9,000</strong></dd></div>
+      </dl>
+      <fieldset class="xz-fieldset xz-stack xz-gap-2" style="border: 0; padding: 0; margin: 0"><legend class="xz-label">Pay with</legend>
+        <label class="xz-radio xz-choice-card"><input type="radio" name="pp-method" value="upi" checked><span class="xz-choice-card__body"><span class="xz-choice-card__title">UPI app</span><span class="xz-choice-card__text">GPay, PhonePe, Paytm or BHIM</span></span></label>
+        <label class="xz-radio xz-choice-card"><input type="radio" name="pp-method" value="card"><span class="xz-choice-card__body"><span class="xz-choice-card__title">Card</span><span class="xz-choice-card__text">Debit or credit</span></span></label>
+      </fieldset>
+      <button class="xz-btn xz-btn--primary xz-btn--lg xz-btn--block" type="button">Pay ₹9,000</button>
+      <p class="xz-help xz-text-center" style="margin: 0"><i data-xz-icon="lock" data-size="sm"></i> Receipt and GST invoice by SMS</p>
+    </div>
+  </div>
+</div>
+<!-- /section:phone-pay -->
+
+</body>
+</html>

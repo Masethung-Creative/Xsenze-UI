@@ -1,6 +1,6 @@
 # Settings
 
-App screens › Settings. Page with live previews: https://xsenze-ui.vercel.app/docs/screens/settings.html
+App screens › Settings and admin. Page with live previews: https://xsenze-ui.vercel.app/docs/screens/settings.html
 
 A whole settings page in two columns of panels, with one save bar at the foot and a confirm before anything is deleted.
 

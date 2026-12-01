@@ -23,6 +23,9 @@ export default {
     { file: 'create.html', label: 'Create a theme', kind: 'page' },
     // The AI kit: a setup file, looks, briefs and recipes, written by hand in docs/ai/*.md.
     { file: 'ai.html', label: 'For AI tools', kind: 'guide' },
+    // Tools: a page builder made of the Sections, and the parts saved in this browser.
+    { file: 'builder.html', label: 'Page builder', kind: 'page' },
+    { file: 'saved.html', label: 'Saved', kind: 'page' },
     // Written by scripts/docs/extras.mjs from CHANGELOG.md.
     { file: 'changelog.html', label: 'Changelog', kind: 'guide' },
   ],

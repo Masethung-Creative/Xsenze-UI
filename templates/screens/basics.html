@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Screens: app basics · Xsenze UI Kit</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../../dist/xsenze.min.css">
+<script src="../../dist/xsenze.min.js" defer></script>
+</head>
+<body>
+<!-- Screen library: app basics.
+     Each part between its section comments has its own page in the docs, with a live preview and its code. -->
+
+<!-- section:notifications -->
+<div class="xz-container" style="padding-block: var(--xz-space-8)">
+  <div class="xz-stack xz-gap-6" style="margin-inline: auto; max-width: 40rem">
+    <div class="xz-page-header">
+      <div><h1 class="xz-page-header__title">Notifications</h1><p class="xz-page-header__text">3 unread</p></div><div class="xz-page-header__actions"><button class="xz-btn xz-btn--ghost" type="button"><i data-xz-icon="check-check" data-size="sm"></i>Mark all as read</button></div>
+    </div>
+    <div class="xz-segmented" role="radiogroup" aria-label="Show"><label><input type="radio" name="nt-show" checked><span>All</span></label><label><input type="radio" name="nt-show"><span>Fees</span></label><label><input type="radio" name="nt-show"><span>Mentions</span></label></div>
+    <div class="xz-card"><ul class="xz-notifications__list" style="margin: 0">
+      <li class="xz-notification is-unread"><a class="xz-notification__link" href="#"><span class="xz-avatar xz-avatar--sm xz-avatar--round" aria-hidden="true">RD</span><span class="xz-notification__body"><span class="xz-notification__text"><strong>Rohan Deshmukh</strong> approved the refund for Kabir Shah, ₹4,500</span><span class="xz-notification__time">5 min ago</span></span></a></li>
+      <li class="xz-notification is-unread"><a class="xz-notification__link" href="#"><span class="xz-avatar xz-avatar--sm xz-avatar--round" aria-hidden="true">SQ</span><span class="xz-notification__body"><span class="xz-notification__text"><strong>Sana Qureshi</strong> mentioned you in Term 1 results: "Can you check 9B?"</span><span class="xz-notification__time">1 h ago</span></span></a></li>
+      <li class="xz-notification is-unread"><a class="xz-notification__link" href="#"><span class="xz-avatar xz-avatar--sm xz-avatar--round" aria-hidden="true">₹</span><span class="xz-notification__body"><span class="xz-notification__text"><strong>42 payments</strong> arrived by UPI this morning, ₹3,78,000</span><span class="xz-notification__time">2 h ago</span></span></a></li>
+      <li class="xz-notification"><a class="xz-notification__link" href="#"><span class="xz-avatar xz-avatar--sm xz-avatar--round" aria-hidden="true">MI</span><span class="xz-notification__body"><span class="xz-notification__text"><strong>Meera Iyer</strong> added 12 students to Class 6C</span><span class="xz-notification__time">Yesterday</span></span></a></li>
+    </ul></div>
+  </div>
+</div>
+<!-- /section:notifications -->
+
+<!-- section:onboarding -->
+<div class="xz-container" style="padding-block: var(--xz-space-8)">
+  <div class="xz-stack xz-gap-6" style="margin-inline: auto; max-width: 40rem">
+    <div class="xz-page-header">
+      <div><h1 class="xz-page-header__title">Set up your school</h1><p class="xz-page-header__text">3 of 6 done · about 20 minutes left</p></div>
+    </div>
+    <div class="xz-progress xz-progress--success" role="progressbar" aria-label="Set-up" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"><div class="xz-progress__bar" style="width: 50%"></div></div>
+    <ul class="xz-list xz-list--boxed" aria-label="Set-up steps">
+      <li class="xz-list__item"><span class="xz-list__media"><i data-xz-icon="circle-check" class="xz-text-success"></i></span><div class="xz-list__body"><div class="xz-list__title">Add your school's details</div><div class="xz-list__text">Name, board, address and logo</div></div></li>
+      <li class="xz-list__item"><span class="xz-list__media"><i data-xz-icon="circle-check" class="xz-text-success"></i></span><div class="xz-list__body"><div class="xz-list__title">Bring in students</div><div class="xz-list__text">1,240 students from your spreadsheet</div></div></li>
+      <li class="xz-list__item"><span class="xz-list__media"><i data-xz-icon="circle-check" class="xz-text-success"></i></span><div class="xz-list__body"><div class="xz-list__title">Set fee heads</div><div class="xz-list__text">Tuition, transport and lab fees</div></div></li>
+      <li class="xz-list__item"><span class="xz-list__media"><i data-xz-icon="circle-dot" class="xz-text-accent"></i></span><div class="xz-list__body"><div class="xz-list__title">Connect your bank for UPI</div><div class="xz-list__text">Takes 5 minutes with a cancelled cheque</div></div><div class="xz-list__actions"><a class="xz-btn xz-btn--primary xz-btn--sm" href="#">Start</a></div></li>
+      <li class="xz-list__item"><span class="xz-list__media"><i data-xz-icon="circle-dot" class="xz-text-subtle"></i></span><div class="xz-list__body"><div class="xz-list__title">Invite your staff</div><div class="xz-list__text">Teachers mark attendance from their phones</div></div></li>
+      <li class="xz-list__item"><span class="xz-list__media"><i data-xz-icon="circle-dot" class="xz-text-subtle"></i></span><div class="xz-list__body"><div class="xz-list__title">Send the parent app link</div><div class="xz-list__text">One SMS to every family</div></div></li>
+    </ul>
+  </div>
+</div>
+<!-- /section:onboarding -->
+
+<!-- section:upgrade -->
+<div class="xz-container" style="padding-block: var(--xz-space-8)">
+  <div class="xz-stack xz-gap-6" style="margin-inline: auto; max-width: 28rem">
+    <article class="xz-card xz-card--raised">
+      <div class="xz-card__body xz-stack xz-gap-4" style="text-align: center; justify-items: center; padding: var(--xz-space-8)">
+        <span class="xz-avatar xz-avatar--lg xz-avatar--round xz-avatar--accent" aria-hidden="true"><i data-xz-icon="crown"></i></span>
+        <span class="xz-badge xz-badge--highlight">School plan</span>
+        <h1 class="xz-h3" style="margin: 0">Collect fees by UPI</h1>
+        <p class="xz-text-muted" style="margin: 0">Your Starter plan keeps attendance and notes. Move to School to send payment links, receipts and GST invoices.</p>
+        <ul class="xz-stack xz-gap-2" style="list-style: none; margin: 0; padding: 0; text-align: start">
+          <li class="xz-row xz-row--nowrap"><i data-xz-icon="check" data-size="sm" class="xz-text-success"></i>Payment links by SMS and WhatsApp</li>
+          <li class="xz-row xz-row--nowrap"><i data-xz-icon="check" data-size="sm" class="xz-text-success"></i>Receipts and GST invoices on their own</li>
+          <li class="xz-row xz-row--nowrap"><i data-xz-icon="check" data-size="sm" class="xz-text-success"></i>Instalments and late fees</li>
+        </ul>
+        <a class="xz-btn xz-btn--primary xz-btn--lg xz-btn--block" href="#">Move to School, ₹18 per student</a>
+        <a class="xz-link xz-small" href="#">Compare plans</a>
+      </div>
+    </article>
+  </div>
+</div>
+<!-- /section:upgrade -->
+
+<!-- section:empty-states -->
+<div class="xz-container" style="padding-block: var(--xz-space-8)">
+  <div class="xz-stack xz-gap-6">
+    <div class="xz-grid">
+      <div class="xz-card xz-col-12 xz-col-lg-4"><div class="xz-empty"><div class="xz-empty__icon"><i data-xz-icon="users" data-size="lg"></i></div><h2 class="xz-empty__title">No students yet</h2><p class="xz-empty__text">Bring in a spreadsheet or add students one by one.</p><div class="xz-empty__actions"><button class="xz-btn xz-btn--primary" type="button"><i data-xz-icon="upload" data-size="sm"></i>Import</button></div></div></div>
+      <div class="xz-card xz-col-12 xz-col-lg-4"><div class="xz-empty"><div class="xz-empty__icon"><i data-xz-icon="search" data-size="lg"></i></div><h2 class="xz-empty__title">No matches for "Kabir Sha"</h2><p class="xz-empty__text">Check the spelling, or search by admission number.</p><div class="xz-empty__actions"><button class="xz-btn" type="button">Clear search</button></div></div></div>
+      <div class="xz-card xz-col-12 xz-col-lg-4"><div class="xz-empty"><div class="xz-empty__icon"><i data-xz-icon="circle-check" data-size="lg"></i></div><h2 class="xz-empty__title">All fees are in</h2><p class="xz-empty__text">Nobody owes anything for November. Well done.</p></div></div>
+    </div>
+  </div>
+</div>
+<!-- /section:empty-states -->
+
+<!-- section:feedback -->
+<div class="xz-container" style="padding-block: var(--xz-space-8)">
+  <div class="xz-stack xz-gap-6" style="margin-inline: auto; max-width: 32rem">
+    <form class="xz-card" action="#" method="post">
+      <div class="xz-card__body xz-stack xz-gap-4">
+        <h1 class="xz-h4" style="margin: 0">How was the fee run this month?</h1>
+        <fieldset class="xz-rating"><legend class="xz-label">Your rating</legend>
+          <label><input type="radio" name="fb-rating" value="1"><span class="xz-sr-only">1 star</span><i data-xz-icon="star"></i></label>
+          <label><input type="radio" name="fb-rating" value="2"><span class="xz-sr-only">2 stars</span><i data-xz-icon="star"></i></label>
+          <label><input type="radio" name="fb-rating" value="3"><span class="xz-sr-only">3 stars</span><i data-xz-icon="star"></i></label>
+          <label><input type="radio" name="fb-rating" value="4" checked><span class="xz-sr-only">4 stars</span><i data-xz-icon="star"></i></label>
+          <label><input type="radio" name="fb-rating" value="5"><span class="xz-sr-only">5 stars</span><i data-xz-icon="star"></i></label>
+        </fieldset>
+        <div class="xz-field"><span class="xz-label" id="fb-what">What stood out?</span><div class="xz-row" role="group" aria-labelledby="fb-what"><button class="xz-chip" type="button" aria-pressed="true">Fast</button><button class="xz-chip" type="button" aria-pressed="false">Easy to check</button><button class="xz-chip" type="button" aria-pressed="true">Fewer calls</button><button class="xz-chip" type="button" aria-pressed="false">Confusing</button></div></div>
+        <div class="xz-field"><label class="xz-label" for="fb-note">Anything else? <span class="xz-label__optional">(optional)</span></label><textarea class="xz-textarea" id="fb-note" name="note" rows="3"></textarea></div>
+        <div class="xz-row xz-row--end"><button class="xz-btn xz-btn--ghost" type="button">Not now</button><button class="xz-btn xz-btn--primary" type="submit">Send</button></div>
+      </div>
+    </form>
+  </div>
+</div>
+<!-- /section:feedback -->
+
+</body>
+</html>

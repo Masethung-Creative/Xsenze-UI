@@ -1,6 +1,6 @@
 # Appearance panel
 
-App screens › Settings. Page with live previews: https://xsenze-ui.vercel.app/docs/screens/appearance.html
+App screens › Settings and admin. Page with live previews: https://xsenze-ui.vercel.app/docs/screens/appearance.html
 
 A settings panel with a theme choice in cells and rows of switches and fields, each with its label on the left.
 

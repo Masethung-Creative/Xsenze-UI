@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Screens: workflows · Xsenze UI Kit</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../../dist/xsenze.min.css">
+<script src="../../dist/xsenze.min.js" defer></script>
+</head>
+<body>
+<!-- Screen library: workflow screens.
+     Each part between its section comments has its own page in the docs, with a live preview and its code. -->
+
+<!-- section:kanban -->
+<div class="xz-container" style="padding-block: var(--xz-space-8)">
+  <div class="xz-stack xz-gap-6">
+    <div class="xz-page-header">
+      <div><h1 class="xz-page-header__title">Admissions 2026</h1><p class="xz-page-header__text">Applications by stage</p></div><div class="xz-page-header__actions"><button class="xz-btn xz-btn--primary" type="button"><i data-xz-icon="plus" data-size="sm"></i>New application</button></div>
+    </div>
+    <div class="xz-grid" style="align-items: start">
+      <section class="xz-card xz-card--muted xz-col-12 xz-col-md-4" aria-label="New">
+        <div class="xz-card__body xz-stack xz-gap-3">
+          <h2 class="xz-row xz-row--between xz-h6" style="margin: 0"><span>New</span><span class="xz-badge xz-badge--count">3</span></h2>
+          <ul class="xz-stack xz-gap-3" style="list-style: none; margin: 0; padding: 0">
+          <li class="xz-card"><div class="xz-card__body xz-stack xz-gap-2"><div class="xz-row xz-row--between"><span class="xz-badge xz-badge--info">Nursery to 1</span><span class="xz-avatar xz-avatar--xs xz-avatar--round" aria-hidden="true">NP</span></div><strong>Aarav Kulkarni</strong><span class="xz-small xz-text-muted">Class 1 · applied 30 Nov</span></div></li>
+          <li class="xz-card"><div class="xz-card__body xz-stack xz-gap-2"><div class="xz-row xz-row--between"><span class="xz-badge xz-badge--accent">Transfer</span><span class="xz-avatar xz-avatar--xs xz-avatar--round" aria-hidden="true">NP</span></div><strong>Diya Sharma</strong><span class="xz-small xz-text-muted">Class 6 · applied 29 Nov</span></div></li>
+          <li class="xz-card"><div class="xz-card__body xz-stack xz-gap-2"><div class="xz-row xz-row--between"><span class="xz-badge xz-badge--success">Sibling</span><span class="xz-avatar xz-avatar--xs xz-avatar--round" aria-hidden="true">FA</span></div><strong>Vihaan Joshi</strong><span class="xz-small xz-text-muted">Class 9 · applied 28 Nov</span></div></li>
+          </ul>
+          <button class="xz-btn xz-btn--ghost xz-btn--sm" type="button"><i data-xz-icon="plus" data-size="sm"></i>Add</button>
+        </div>
+      </section>
+      <section class="xz-card xz-card--muted xz-col-12 xz-col-md-4" aria-label="Test booked">
+        <div class="xz-card__body xz-stack xz-gap-3">
+          <h2 class="xz-row xz-row--between xz-h6" style="margin: 0"><span>Test booked</span><span class="xz-badge xz-badge--count">2</span></h2>
+          <ul class="xz-stack xz-gap-3" style="list-style: none; margin: 0; padding: 0">
+          <li class="xz-card"><div class="xz-card__body xz-stack xz-gap-2"><div class="xz-row xz-row--between"><span class="xz-badge xz-badge--warning">Test</span><span class="xz-avatar xz-avatar--xs xz-avatar--round" aria-hidden="true">FA</span></div><strong>Anika Reddy</strong><span class="xz-small xz-text-muted">Class 6 · test 13 Dec, 10 am</span></div></li>
+          <li class="xz-card"><div class="xz-card__body xz-stack xz-gap-2"><div class="xz-row xz-row--between"><span class="xz-badge xz-badge--warning">Test</span><span class="xz-avatar xz-avatar--xs xz-avatar--round" aria-hidden="true">NP</span></div><strong>Reyansh Gupta</strong><span class="xz-small xz-text-muted">Class 11 Science · test 13 Dec</span></div></li>
+          </ul>
+          <button class="xz-btn xz-btn--ghost xz-btn--sm" type="button"><i data-xz-icon="plus" data-size="sm"></i>Add</button>
+        </div>
+      </section>
+      <section class="xz-card xz-card--muted xz-col-12 xz-col-md-4" aria-label="Offer sent">
+        <div class="xz-card__body xz-stack xz-gap-3">
+          <h2 class="xz-row xz-row--between xz-h6" style="margin: 0"><span>Offer sent</span><span class="xz-badge xz-badge--count">1</span></h2>
+          <ul class="xz-stack xz-gap-3" style="list-style: none; margin: 0; padding: 0">
+          <li class="xz-card"><div class="xz-card__body xz-stack xz-gap-2"><div class="xz-row xz-row--between"><span class="xz-badge xz-badge--highlight">Awaiting fee</span><span class="xz-avatar xz-avatar--xs xz-avatar--round" aria-hidden="true">FA</span></div><strong>Myra Pillai</strong><span class="xz-small xz-text-muted">Class 2 · fee due 10 Dec</span></div></li>
+          </ul>
+          <button class="xz-btn xz-btn--ghost xz-btn--sm" type="button"><i data-xz-icon="plus" data-size="sm"></i>Add</button>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+<!-- /section:kanban -->
+
+<!-- section:wizard -->
+<div class="xz-container" style="padding-block: var(--xz-space-8)">
+  <div class="xz-stack xz-gap-6" style="margin-inline: auto; max-width: 40rem">
+    <div class="xz-page-header">
+      <div><h1 class="xz-page-header__title">New admission</h1><p class="xz-page-header__text">Three steps; you can go back at any time.</p></div>
+    </div>
+    <form class="xz-wizard" data-xz-wizard action="#">
+      <ol class="xz-wizard__steps"><li>Student</li><li>Class and fees</li><li>Confirm</li></ol>
+      <fieldset class="xz-wizard__panel xz-form">
+        <legend class="xz-wizard__title">Student details</legend>
+        <div class="xz-field"><label class="xz-label" for="wz2-name">Full name</label><input class="xz-input" id="wz2-name" name="name" autocomplete="name" required></div>
+        <div class="xz-field"><label class="xz-label" for="wz2-dob">Date of birth</label><input class="xz-input" id="wz2-dob" name="dob" type="date" required></div>
+      </fieldset>
+      <fieldset class="xz-wizard__panel xz-form">
+        <legend class="xz-wizard__title">Class and fees</legend>
+        <div class="xz-field"><label class="xz-label" for="wz2-class">Class</label><select class="xz-select" id="wz2-class" name="class" required><option value="">Choose a class</option><option>Class 1</option><option>Class 6</option><option>Class 9</option></select></div>
+        <label class="xz-check"><input type="checkbox" name="transport"><span>School bus, ₹1,800 a month</span></label>
+      </fieldset>
+      <fieldset class="xz-wizard__panel xz-form">
+        <legend class="xz-wizard__title">Confirm</legend>
+        <p>Check the details. The family gets an SMS with the fee link when you press Finish.</p>
+      </fieldset>
+    </form>
+  </div>
+</div>
+<!-- /section:wizard -->
+
+<!-- section:comments -->
+<div class="xz-container" style="padding-block: var(--xz-space-8)">
+  <div class="xz-stack xz-gap-6" style="margin-inline: auto; max-width: 44rem">
+    <div class="xz-page-header">
+      <div><h1 class="xz-page-header__title">Comments on: Term 1 results, Class 9B</h1></div>
+    </div>
+    <ul class="xz-stack xz-gap-5" style="list-style: none; margin: 0; padding: 0">
+      <li class="xz-row xz-row--nowrap" style="align-items: start"><span class="xz-avatar xz-avatar--sm xz-avatar--round" aria-hidden="true">SQ</span><div class="xz-stack xz-gap-1"><div><strong>Sana Qureshi</strong> <span class="xz-small xz-text-muted">2 h ago</span></div><p style="margin: 0">Science marks for roll 14 show 104. Can the subject teacher check?</p><div class="xz-row"><button class="xz-btn xz-btn--link xz-btn--sm" type="button">Reply</button><button class="xz-btn xz-btn--link xz-btn--sm" type="button"><i data-xz-icon="thumbs-up" data-size="sm"></i>2</button></div></div></li>
+      <li class="xz-row xz-row--nowrap" style="align-items: start; margin-inline-start: var(--xz-space-10)"><span class="xz-avatar xz-avatar--sm xz-avatar--round" aria-hidden="true">AK</span><div class="xz-stack xz-gap-1"><div><strong>Arjun Kulkarni</strong> <span class="xz-small xz-text-muted">1 h ago</span></div><p style="margin: 0">Typo on my side, it should be 64. Fixed now.</p><div class="xz-row"><button class="xz-btn xz-btn--link xz-btn--sm" type="button">Reply</button><button class="xz-btn xz-btn--link xz-btn--sm" type="button"><i data-xz-icon="thumbs-up" data-size="sm"></i>2</button></div></div></li>
+      <li class="xz-row xz-row--nowrap" style="align-items: start"><span class="xz-avatar xz-avatar--sm xz-avatar--round" aria-hidden="true">MI</span><div class="xz-stack xz-gap-1"><div><strong>Meera Iyer</strong> <span class="xz-small xz-text-muted">40 min ago</span></div><p style="margin: 0">Thanks. Report cards for 9B are ready to send after the principal signs.</p><div class="xz-row"><button class="xz-btn xz-btn--link xz-btn--sm" type="button">Reply</button><button class="xz-btn xz-btn--link xz-btn--sm" type="button"><i data-xz-icon="thumbs-up" data-size="sm"></i>2</button></div></div></li>
+    </ul>
+    <form class="xz-row xz-row--nowrap" action="#" method="post" style="align-items: start">
+      <span class="xz-avatar xz-avatar--sm xz-avatar--round xz-avatar--accent" aria-hidden="true">YO</span>
+      <div class="xz-field" style="flex: 1"><label class="xz-sr-only" for="cm-new">Add a comment</label><textarea class="xz-textarea" id="cm-new" name="comment" rows="2" placeholder="Add a comment. Type @ to mention someone."></textarea></div>
+      <button class="xz-btn xz-btn--primary" type="submit">Post</button>
+    </form>
+  </div>
+</div>
+<!-- /section:comments -->
+
+<!-- section:scheduling -->
+<div class="xz-container" style="padding-block: var(--xz-space-8)">
+  <div class="xz-stack xz-gap-6">
+    <div class="xz-page-header">
+      <div><h1 class="xz-page-header__title">Parent-teacher meetings</h1><p class="xz-page-header__text">Saturday 13 December · pick a free slot</p></div>
+    </div>
+    <div class="xz-grid" style="align-items: start">
+      <div class="xz-col-12 xz-col-lg-7">
+        <section class="xz-calendar-view" data-xz-calendar data-xz-month="2026-12" aria-label="December meetings">
+          <ol class="xz-calendar-view__events">
+            <li data-date="2026-12-06" data-time="10:00" data-color="info">Class 6 meetings</li>
+            <li data-date="2026-12-13" data-time="09:00" data-color="accent">Class 8 meetings</li>
+            <li data-date="2026-12-13" data-time="11:00" data-color="accent">Class 9 meetings</li>
+            <li data-date="2026-12-20" data-time="10:00" data-color="info">Class 10 meetings</li>
+          </ol>
+        </section>
+      </div>
+      <div class="xz-card xz-col-12 xz-col-lg-5"><div class="xz-card__body xz-stack xz-gap-3">
+        <h2 class="xz-h5" style="margin: 0">Free slots, 13 Dec</h2>
+        <div class="xz-row" role="group" aria-label="Times"><button class="xz-chip" type="button" aria-pressed="false">9:00</button><button class="xz-chip" type="button" aria-pressed="false" disabled>9:15</button><button class="xz-chip" type="button" aria-pressed="true">9:30</button><button class="xz-chip" type="button" aria-pressed="false">9:45</button><button class="xz-chip" type="button" aria-pressed="false">10:00</button></div>
+        <p class="xz-small xz-text-muted" style="margin: 0">15 minutes with Ms Sana Qureshi, class teacher of 8B, in Room 12.</p>
+        <button class="xz-btn xz-btn--primary" type="button">Book 9:30</button>
+      </div></div>
+    </div>
+  </div>
+</div>
+<!-- /section:scheduling -->
+
+<!-- section:billing -->
+<div class="xz-container" style="padding-block: var(--xz-space-8)">
+  <div class="xz-stack xz-gap-6">
+    <div class="xz-page-header">
+      <div><h1 class="xz-page-header__title">Billing</h1><p class="xz-page-header__text">School plan · 1,240 students · renews 1 April 2027</p></div><div class="xz-page-header__actions"><button class="xz-btn" type="button">Change plan</button></div>
+    </div>
+    <div class="xz-grid">
+      <div class="xz-card xz-col-12 xz-col-md-6"><div class="xz-card__body xz-stack xz-gap-2"><span class="xz-overline">This year</span><span class="xz-h3" style="margin: 0">₹2,67,840</span><span class="xz-small xz-text-muted">₹18 × 1,240 students × 12 months, GST included</span></div></div>
+      <div class="xz-card xz-col-12 xz-col-md-6"><div class="xz-card__body xz-stack xz-gap-2"><span class="xz-overline">Pays by</span><span class="xz-row xz-row--nowrap"><i data-xz-icon="building-2"></i><strong>NACH from HDFC Bank ·· 4821</strong></span><a class="xz-link xz-small" href="#">Change</a></div></div>
+    </div>
+    <div class="xz-table-wrap"><table class="xz-table">
+      <caption class="xz-sr-only">Invoices</caption>
+      <thead><tr><th scope="col">Invoice</th><th scope="col">Date</th><th scope="col" class="xz-table__num">Amount</th><th scope="col">Status</th><th scope="col"><span class="xz-sr-only">Download</span></th></tr></thead>
+      <tbody>
+        <tr><td class="xz-table__primary">INV-2026-11</td><td>1 Nov 2026</td><td class="xz-table__num">₹22,320</td><td><span class="xz-badge xz-badge--success">Paid</span></td><td><a class="xz-btn xz-btn--ghost xz-btn--icon xz-btn--sm" href="#" aria-label="Download INV-2026-11"><i data-xz-icon="download" data-size="sm"></i></a></td></tr>
+        <tr><td class="xz-table__primary">INV-2026-10</td><td>1 Oct 2026</td><td class="xz-table__num">₹22,320</td><td><span class="xz-badge xz-badge--success">Paid</span></td><td><a class="xz-btn xz-btn--ghost xz-btn--icon xz-btn--sm" href="#" aria-label="Download INV-2026-10"><i data-xz-icon="download" data-size="sm"></i></a></td></tr>
+        <tr><td class="xz-table__primary">INV-2026-12</td><td>1 Dec 2026</td><td class="xz-table__num">₹22,320</td><td><span class="xz-badge xz-badge--warning">Due 10 Dec</span></td><td><a class="xz-btn xz-btn--ghost xz-btn--icon xz-btn--sm" href="#" aria-label="Download INV-2026-12"><i data-xz-icon="download" data-size="sm"></i></a></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</div>
+<!-- /section:billing -->
+
+<!-- section:help-centre -->
+<div class="xz-container" style="padding-block: var(--xz-space-8)">
+  <div class="xz-stack xz-gap-6">
+    <div class="xz-stack xz-gap-4" style="text-align: center; justify-items: center">
+      <h1 class="xz-h2" style="margin: 0">How can we help?</h1>
+      <form class="xz-input-group" role="search" action="#" style="width: min(100%, 32rem)"><i data-xz-icon="search" data-size="sm" class="xz-input-group__icon"></i><label class="xz-sr-only" for="hc-q">Search help</label><input class="xz-input xz-input--lg" id="hc-q" type="search" name="q" placeholder="Search, for example: refund a fee"></form>
+    </div>
+    <div class="xz-tiles xz-tiles--4">
+      <a class="xz-tile" href="#"><i data-xz-icon="wallet"></i>Fees and refunds</a>
+      <a class="xz-tile" href="#"><i data-xz-icon="calendar"></i>Attendance</a>
+      <a class="xz-tile" href="#"><i data-xz-icon="award"></i>Exams and results</a>
+      <a class="xz-tile" href="#"><i data-xz-icon="smartphone"></i>Parent app</a>
+    </div>
+    <div class="xz-grid" style="align-items: start">
+      <ul class="xz-list xz-col-12 xz-col-lg-8" aria-label="Popular articles">
+        <li class="xz-list__item"><span class="xz-list__media"><i data-xz-icon="file-text"></i></span><div class="xz-list__body"><a class="xz-list__title xz-link xz-link--quiet" href="#">Refund a fee paid twice</a><div class="xz-list__text">Fees · 3 min</div></div></li>
+        <li class="xz-list__item"><span class="xz-list__media"><i data-xz-icon="file-text"></i></span><div class="xz-list__body"><a class="xz-list__title xz-link xz-link--quiet" href="#">Change a student's class mid-year</a><div class="xz-list__text">Students · 2 min</div></div></li>
+        <li class="xz-list__item"><span class="xz-list__media"><i data-xz-icon="file-text"></i></span><div class="xz-list__body"><a class="xz-list__title xz-link xz-link--quiet" href="#">Print report cards for one section</a><div class="xz-list__text">Exams · 4 min</div></div></li>
+      </ul>
+      <div class="xz-card xz-card--muted xz-col-12 xz-col-lg-4"><div class="xz-card__body xz-stack xz-gap-3"><strong>Still stuck?</strong><p class="xz-small xz-text-muted" style="margin: 0">Chat or call, Monday to Saturday, 9 am to 7 pm, in English, Hindi and Tamil.</p><a class="xz-btn xz-btn--primary" href="#"><i data-xz-icon="message-square" data-size="sm"></i>Start a chat</a><a class="xz-btn" href="tel:+919800000000"><i data-xz-icon="phone" data-size="sm"></i>Call support</a></div></div>
+    </div>
+  </div>
+</div>
+<!-- /section:help-centre -->
+
+<!-- section:file-manager -->
+<div class="xz-container" style="padding-block: var(--xz-space-8)">
+  <div class="xz-stack xz-gap-6">
+    <div class="xz-page-header">
+      <div><h1 class="xz-page-header__title">Files</h1></div><div class="xz-page-header__actions"><button class="xz-btn xz-btn--primary" type="button"><i data-xz-icon="upload" data-size="sm"></i>Upload</button></div>
+    </div>
+    <nav aria-label="Folder"><ol class="xz-breadcrumbs"><li><a href="#">All files</a></li><li><a href="#">Class 9</a></li><li><span aria-current="page">Science</span></li></ol></nav>
+    <div class="xz-table-wrap"><table class="xz-table">
+      <caption class="xz-sr-only">Files in Science</caption>
+      <thead><tr><th scope="col">Name</th><th scope="col">Added by</th><th scope="col">Date</th><th scope="col" class="xz-table__num">Size</th></tr></thead>
+      <tbody>
+        <tr><td class="xz-table__primary"><span class="xz-row xz-row--nowrap"><i data-xz-icon="folder" data-size="sm"></i><a class="xz-link xz-link--quiet" href="#">Lab manuals</a></span></td><td>Arjun Kulkarni</td><td>12 Nov 2026</td><td class="xz-table__num">8 files</td></tr>
+        <tr><td class="xz-table__primary"><span class="xz-row xz-row--nowrap"><i data-xz-icon="file-text" data-size="sm"></i>Chapter 4 notes.pdf</span></td><td>Arjun Kulkarni</td><td>28 Nov 2026</td><td class="xz-table__num">1.2 MB</td></tr>
+        <tr><td class="xz-table__primary"><span class="xz-row xz-row--nowrap"><i data-xz-icon="image" data-size="sm"></i>Field trip photos.zip</span></td><td>Sana Qureshi</td><td>30 Nov 2026</td><td class="xz-table__num">48 MB</td></tr>
+        <tr><td class="xz-table__primary"><span class="xz-row xz-row--nowrap"><i data-xz-icon="table-2" data-size="sm"></i>Marks, unit test 2.xlsx</span></td><td>Arjun Kulkarni</td><td>1 Dec 2026</td><td class="xz-table__num">64 KB</td></tr>
+      </tbody>
+    </table></div>
+    <div class="xz-dropzone" data-xz-dropzone><label class="xz-dropzone__area"><input class="xz-sr-only" type="file" name="files" multiple><i data-xz-icon="cloud-upload" data-size="lg"></i><span class="xz-dropzone__title">Drop files here or choose them</span><span class="xz-dropzone__hint">PDF, images and spreadsheets up to 50 MB</span></label><ul class="xz-dropzone__list"></ul></div>
+  </div>
+</div>
+<!-- /section:file-manager -->
+
+</body>
+</html>

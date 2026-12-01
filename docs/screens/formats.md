@@ -1,6 +1,6 @@
 # Formats panel
 
-App screens › Settings. Page with live previews: https://xsenze-ui.vercel.app/docs/screens/formats.html
+App screens › Settings and admin. Page with live previews: https://xsenze-ui.vercel.app/docs/screens/formats.html
 
 Number and date formats chosen in cells: Indian lakh grouping or international, and day-first dates.
 
