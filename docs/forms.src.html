@@ -552,7 +552,7 @@
   <h2>Segmented control</h2>
   <p>Two to five choices shown side by side, where one is always picked, such as a view or a time range. It is a group of radio buttons, so arrow keys move the choice and a form post sends the value. For switching panels of content, use tabs.</p>
   <p class="doc-family-note"><i data-xz-icon="layers" data-size="sm"></i><span>Part of the <a class="xz-link" href="#choices--family">choices family</a>: every choice control side by side.</span></p>
-  <div class="doc-example" data-layout="stack">
+  <div class="doc-example" data-doc-custom='[{"label":"Size","type":"select","el":"[aria-label=\"Time range\"]","class":true,"options":[["","Regular"],["xz-segmented--lg","Large"]]},{"label":"Full width","type":"switch","el":"[aria-label=\"Time range\"]","class":"xz-segmented--block"},{"label":"Last choice","type":"text","el":"[aria-label=\"Time range\"] label:last-child span","text":true}]' data-layout="stack">
     <div class="xz-segmented" role="radiogroup" aria-label="Time range">
       <label><input type="radio" name="seg-range" value="7d"><span>7 days</span></label>
       <label><input type="radio" name="seg-range" value="30d" checked><span>30 days</span></label>
@@ -587,7 +587,7 @@
   <p class="doc-family-note"><i data-xz-icon="layers" data-size="sm"></i><span>Dates: a month view with events is the <a class="xz-link" href="components/calendar.html">calendar</a> in Components.</span></p>
   <p>People can type a date as DD/MM/YYYY or pick it from the calendar. The hidden field holds the value as YYYY-MM-DD, which is what your server should read. The calendar always shows six weeks, so it keeps its size from month to month.</p>
   <p class="doc-family-note"><i data-xz-icon="layers" data-size="sm"></i><span>Part of the <a class="xz-link" href="#inputs--family">inputs family</a>: every input side by side.</span></p>
-  <div class="doc-example" data-layout="stack">
+  <div class="doc-example" data-doc-custom='[{"label":"Label","type":"text","el":".xz-label","text":true},{"label":"Earliest","type":"text","el":"[data-xz-datepicker]","attr":"data-xz-min"},{"label":"Latest","type":"text","el":"[data-xz-datepicker]","attr":"data-xz-max"},{"label":"Help","type":"text","el":".xz-help","text":true}]' data-layout="stack">
     <div class="xz-field" style="max-width: 20rem">
       <label class="xz-label" for="dp-start">Batch start date</label>
       <div class="xz-datepicker" data-xz-datepicker data-xz-min="2026-11-01" data-xz-max="2027-03-31">
@@ -654,7 +654,7 @@
 <section class="doc-section" id="time">
   <h2>Time picker</h2>
   <p>A list of times at a fixed step. People can also type a time such as 2:30 pm, 230pm or 14:30. The hidden field holds 24-hour HH:MM.</p>
-  <div class="doc-example" data-layout="stack">
+  <div class="doc-example" data-doc-custom='[{"label":"Label","type":"text","el":".xz-label","text":true},{"label":"Step","type":"select","el":"[data-xz-timepicker]","attr":"data-xz-step","options":[["15","15 minutes"],["30","30 minutes"],["60","1 hour"]]},{"label":"Earliest","type":"text","el":"[data-xz-timepicker]","attr":"data-xz-min"},{"label":"Latest","type":"text","el":"[data-xz-timepicker]","attr":"data-xz-max"}]' data-layout="stack">
     <div class="xz-field" style="max-width: 14rem">
       <label class="xz-label" for="tp-class">Class time</label>
       <div class="xz-timepicker" data-xz-timepicker data-xz-step="30" data-xz-min="08:00" data-xz-max="20:00">
@@ -843,7 +843,7 @@
       <li class="is-here"><div class="doc-family__sample" inert><span class="xz-file" style="width: 100%"><span class="xz-file__icon"><i data-xz-icon="file-text" data-size="sm"></i></span><span class="xz-file__body"><span class="xz-file__name">Receipt.pdf</span><span class="xz-file__meta">240 KB</span></span></span></div><a class="doc-family__name xz-link" href="#upload--file-card">File card</a><span class="doc-family__where">Forms</span></li>
     </ul>
   </div>
-  <div class="doc-example" data-layout="stack">
+  <div class="doc-example" data-doc-custom='[{"label":"Label","type":"text","el":"#dz-label","text":true},{"label":"Title","type":"text","el":".xz-dropzone__title","text":true},{"label":"Hint","type":"text","el":".xz-dropzone__hint","text":true},{"label":"Most files","type":"range","el":"[data-xz-dropzone]","attr":"data-xz-max-files","min":1,"max":10,"step":1,"value":"3"},{"label":"Biggest file","type":"range","el":"[data-xz-dropzone]","attr":"data-xz-max-size","min":1,"max":25,"step":1,"value":"5","unit":" MB"}]' data-layout="stack">
     <div class="xz-field">
       <span class="xz-label" id="dz-label">ID proof</span>
       <div class="xz-dropzone" data-xz-dropzone data-xz-max-size="5" data-xz-max-files="3">

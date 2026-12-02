@@ -38,7 +38,8 @@ export default {
   // Parts added since the last release, by area/part. They carry a "New" tag on the Browse page, in the side menu and on their page.
   fresh: ['effects/lanyard', 'effects/dot-trail', 'effects/payment-card', 'effects/page-cover', 'effects/status-strip', 'effects/paper-texture',
     'effects/aurora', 'effects/gridlines', 'effects/beams', 'effects/mesh', 'effects/stripes', 'effects/rings', 'effects/stars', 'effects/spotlight', 'effects/zoom', 'effects/wipe', 'effects/deck', 'effects/flip-card', 'effects/tilt', 'effects/magnet', 'effects/ring-cursor', 'effects/keycap', 'effects/shine', 'effects/words-letters', 'effects/marker', 'effects/browser', 'effects/phone',
-    'effects/fan', 'effects/slices', 'effects/drift', 'effects/orbit', 'effects/rise-depth', 'effects/picture-trail', 'effects/cursor-label'],
+    'effects/fan', 'effects/slices', 'effects/drift', 'effects/orbit', 'effects/rise-depth', 'effects/picture-trail', 'effects/cursor-label',
+    'effects/progress-line', 'effects/read-along', 'effects/unveil', 'effects/stacked-cards', 'effects/scroll-story', 'effects/side-scroll', 'effects/sound'],
   // Which Foundations section documents each token, by name.
   tokens: [
     [/^(viz)-/, 'foundations.html#data-colours'],

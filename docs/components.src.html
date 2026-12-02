@@ -907,7 +907,7 @@
   </div>
 
   <h3 id="rich-cards--profile-card">Profile card</h3>
-  <div class="doc-example">
+  <div class="doc-example" data-doc-custom='[{"label":"Name","type":"text","el":".xz-profile__name","text":true},{"label":"Role","type":"text","el":".xz-profile__role","text":true},{"label":"Initials","type":"text","el":".xz-avatar","text":true},{"label":"Numbers","type":"switch","el":".xz-profile__stats","remove":true},{"label":"Cover","type":"switch","el":".xz-profile__cover","remove":true}]'>
     <article class="xz-card xz-profile" style="width: 18rem">
       <div class="xz-profile__cover"></div>
       <span class="xz-avatar xz-avatar--xl xz-avatar--round xz-profile__avatar">AK</span>
@@ -1150,7 +1150,7 @@
   </div>
 
   <h3 id="list-rows--boxed">Boxed rows that open</h3>
-  <div class="doc-example" data-layout="stack">
+  <div class="doc-example" data-doc-custom='[{"label":"Style","type":"select","el":".xz-list","class":true,"options":[["","Plain"],["xz-list--boxed","Boxed"],["xz-list--framed","Framed"],["xz-list--muted","Muted"]]},{"label":"Small","type":"switch","el":".xz-list","class":"xz-list--sm"},{"label":"First name","type":"text","el":".xz-list__item:first-child .xz-list__title","text":true},{"label":"Pictures","type":"switch","el":".xz-list__media","remove":true}]' data-layout="stack">
     <ul class="xz-list xz-list--boxed" aria-label="Learners">
       <li class="xz-list__item">
         <span class="xz-list__media"><span class="xz-avatar xz-avatar--accent" aria-hidden="true">AI</span></span>
@@ -1458,7 +1458,7 @@
   </div>
 
   <h3 id="wayfinding--pagination">Pagination</h3>
-  <div class="doc-example" data-layout="block">
+  <div class="doc-example" data-doc-custom='[{"label":"Count","type":"text","el":".xz-pagination__info","text":true},{"label":"Show the count","type":"switch","el":".xz-pagination__info","remove":true}]' data-layout="block">
     <nav class="xz-pagination" aria-label="Pagination">
       <span class="xz-pagination__info">Showing 41 to 50 of 196</span>
       <button class="xz-pagination__item" type="button" aria-label="Previous page">←</button>
@@ -1669,7 +1669,7 @@
   <p>Keyboard: Tab moves into the list, Left and Right arrows move between tabs, Home and End jump to the first and last.</p>
 
   <h3 id="tabs--underline">Underline</h3>
-  <div class="doc-example" data-layout="block">
+  <div class="doc-example" data-doc-custom='[{"label":"Style","type":"select","el":".xz-tabs","class":true,"options":[["","Underline"],["xz-tabs--boxed","Boxed"]]},{"label":"First tab","type":"text","el":".xz-tabs__tab:first-child","text":true},{"label":"Count on Lessons","type":"switch","el":".xz-tabs__tab .xz-badge","remove":true},{"label":"Last tab off","type":"switch","el":".xz-tabs__tab:last-child","attr":"disabled"}]' data-layout="block">
     <div class="xz-tabs" data-xz-tabs>
       <div class="xz-tabs__list" aria-label="Course sections">
         <button class="xz-tabs__tab" aria-selected="true">Overview</button>
@@ -3073,7 +3073,7 @@
 <section class="doc-section" id="timeline">
   <h2>Timeline</h2>
   <p>What happened, in order: a learner's activity, an application's progress, an order's history. Each item has a marker, a title and a line of detail, and day headings group the items. It is CSS only.</p>
-  <div class="doc-example" data-layout="block">
+  <div class="doc-example" data-doc-custom='[{"label":"Size","type":"select","el":".xz-timeline","class":true,"options":[["","Regular"],["xz-timeline--compact","Compact"]]},{"label":"First event","type":"text","el":".xz-timeline__item:nth-child(2) .xz-timeline__title","text":true},{"label":"Its colour","type":"select","el":".xz-timeline__item:nth-child(2)","class":true,"options":[["xz-timeline__item--success","Success"],["xz-timeline__item--info","Info"],["xz-timeline__item--warning","Warning"],["xz-timeline__item--danger","Danger"],["xz-timeline__item--accent","Accent"],["","Plain"]]},{"label":"Day headings","type":"switch","el":".xz-timeline__day","remove":true}]' data-layout="block">
     <ol class="xz-timeline" style="max-width: 34rem">
       <li class="xz-timeline__day">Today</li>
       <li class="xz-timeline__item xz-timeline__item--success">

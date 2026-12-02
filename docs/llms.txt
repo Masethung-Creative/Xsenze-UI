@@ -258,6 +258,16 @@ Parts are plain HTML with `xz-` classes and `data-xz-` attributes; the script st
 - [Picture trail](https://xsenze-ui.vercel.app/docs/effects/picture-trail.md): The pointer leaves pictures behind it that pop in and fade, taken in turn from a list.
 - [Cursor label](https://xsenze-ui.vercel.app/docs/effects/cursor-label.md): A small label that follows the pointer over a link or a picture, such as View or Play, in place of the arrow.
 
+### Scroll and sound
+
+- [Reading line](https://xsenze-ui.vercel.app/docs/effects/progress-line.md): A thin line along the top of the page that fills as you read.
+- [Read along](https://xsenze-ui.vercel.app/docs/effects/read-along.md): A paragraph whose lines brighten from top to bottom as it moves up the screen, for one strong statement on a page.
+- [Unveil](https://xsenze-ui.vercel.app/docs/effects/unveil.md): A picture that opens out from a smaller window as it scrolls into view, for the first picture of a project or a campus.
+- [Stacked cards](https://xsenze-ui.vercel.app/docs/effects/stacked-cards.md): Cards that stick near the top one after another as the page scrolls, so they pile up like a stack of paper.
+- [Scroll story](https://xsenze-ui.vercel.app/docs/effects/scroll-story.md): Steps of text scroll past a picture that stays on screen and changes with the step in the middle.
+- [Side scroll](https://xsenze-ui.vercel.app/docs/effects/side-scroll.md): Scrolling down moves a row of cards sideways while the section stays on screen, for a set of projects or courses.
+- [Sound](https://xsenze-ui.vercel.app/docs/effects/sound.md): A short sound when a button is pressed, made in the browser with no audio file.
+
 ### Showcases
 
 - [Showcase](https://xsenze-ui.vercel.app/docs/effects/showcase.md): An index list beside a curved screen.

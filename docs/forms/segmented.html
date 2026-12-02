@@ -43,7 +43,7 @@
   <h1>Segmented control</h1>
   <p>Two to five choices shown side by side, where one is always picked, such as a view or a time range. It is a group of radio buttons, so arrow keys move the choice and a form post sends the value. For switching panels of content, use tabs.</p>
   <p class="doc-family-note"><i data-xz-icon="layers" data-size="sm"></i><span>Part of the <a class="xz-link" href="choices.html#choices--family">choices family</a>: every choice control side by side.</span></p>
-  <div class="doc-example" data-layout="stack">
+  <div class="doc-example" data-doc-custom='[{"label":"Size","type":"select","el":"[aria-label=\"Time range\"]","class":true,"options":[["","Regular"],["xz-segmented--lg","Large"]]},{"label":"Full width","type":"switch","el":"[aria-label=\"Time range\"]","class":"xz-segmented--block"},{"label":"Last choice","type":"text","el":"[aria-label=\"Time range\"] label:last-child span","text":true}]' data-layout="stack">
     <div class="xz-segmented" role="radiogroup" aria-label="Time range">
       <label><input type="radio" name="seg-range" value="7d"><span>7 days</span></label>
       <label><input type="radio" name="seg-range" value="30d" checked><span>30 days</span></label>

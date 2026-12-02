@@ -11,7 +11,7 @@ Built and in the [changelog](https://xsenze-ui.vercel.app/docs/changelog.html#un
 - A Browse page with every part in one grid, filters kept in the address, and Saved parts
 - Sections (66) and App screens (43), each live from a working template
 - A page builder that puts sections together and downloads the page
-- 28 more effects: backgrounds, galleries, pointer effects and cursors, depth, text in motion, and browser and phone frames
+- 35 more effects: backgrounds, galleries, pointer effects and cursors, depth, scroll stories and sound, text in motion, and browser and phone frames
 - Five templates made of sections: school, product, shop, careers, blog
 - An AI kit of 24 files: the Xsenze skill, looks, briefs and recipes
 - Customize panels on parts, these use cases, this roadmap and the licence page
@@ -20,7 +20,7 @@ Built and in the [changelog](https://xsenze-ui.vercel.app/docs/changelog.html#un
 
 - Customize panels on every part
 - Editing the words of a section in place in the page builder
-- More effects: page transitions, scroll stories and sound
+- More effects: page transitions between pages
 - Named styles and chart colours on the Create page
 - Right-to-left languages
 

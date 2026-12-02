@@ -819,3 +819,71 @@ button.xz-hud__chip:focus-visible { outline: 2px solid var(--xz-focus); outline-
 @media (forced-colors: active) {
   .xz-cursor-label { border: 1px solid CanvasText; }
 }
+
+/* ---- fx/scroll ---- */
+/* ---------- Scroll stories and sound ---------- */
+/* Reading line (xz-progress-line): a thin bar along the top that fills as the page, or the box it is in, scrolls. */
+.xz-progress-line { position: fixed; inset: 0 0 auto; z-index: 60; height: 3px; background: var(--xz-accent-2); transform-origin: 0 50%; transform: scaleX(var(--_p, 0)); pointer-events: none; }
+.xz-progress-line--box { position: sticky; top: 0; margin-block-end: -3px; }
+.xz-progress-line:dir(rtl) { transform-origin: 100% 50%; }
+@supports (animation-timeline: scroll()) {
+  .xz-progress-line { animation: xz-progress-line linear both; animation-timeline: scroll(nearest); }
+}
+@keyframes xz-progress-line { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* Read along (xz-readalong): a paragraph's lines brighten from top to bottom as it scrolls up the screen. */
+@supports (animation-timeline: view()) {
+  .xz-readalong { color: transparent; background: linear-gradient(var(--xz-text) 50%, color-mix(in srgb, var(--xz-text) 28%, transparent) 50%) 0 100% / 100% 200% no-repeat; -webkit-background-clip: text; background-clip: text; animation: xz-readalong linear both; animation-timeline: view(); animation-range: cover 15% cover 55%; }
+}
+@keyframes xz-readalong { to { background-position: 0 0; } }
+
+/* Unveil (xz-unveil): a picture opens out from a smaller window as it scrolls into view. */
+.xz-unveil { overflow: hidden; border-radius: var(--xz-radius-surface); }
+.xz-unveil > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+@supports (animation-timeline: view()) {
+  .xz-unveil { animation: xz-unveil linear both; animation-timeline: view(); animation-range: entry 10% cover 45%; }
+  .xz-unveil > img { animation: xz-unveil-img linear both; animation-timeline: view(); animation-range: entry 10% cover 45%; }
+}
+@keyframes xz-unveil { from { clip-path: inset(14% 22% round var(--xz-radius-surface)); } to { clip-path: inset(0 round var(--xz-radius-surface)); } }
+@keyframes xz-unveil-img { from { transform: scale(1.25); } }
+
+/* Stacked cards (xz-stackcards): each card sticks a little below the one before as the page scrolls. */
+.xz-stackcards { display: grid; gap: var(--xz-space-6); }
+.xz-stackcards > * { position: sticky; top: calc(var(--xz-stack-top, 1rem) + var(--i, 0) * var(--xz-stack-step, 3.25rem)); box-shadow: 0 -0.5rem 1.5rem rgb(0 0 0 / 0.12); }
+.xz-stackcards > :nth-child(2) { --i: 1; }
+.xz-stackcards > :nth-child(3) { --i: 2; }
+.xz-stackcards > :nth-child(4) { --i: 3; }
+.xz-stackcards > :nth-child(5) { --i: 4; }
+.xz-stackcards > :nth-child(6) { --i: 5; }
+
+/* Scroll story (data-xz-story): steps of text scroll past a picture that stays and changes with the step in view. */
+.xz-story { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--xz-space-8); align-items: start; }
+.xz-story__media { position: sticky; top: var(--xz-story-top, 1rem); display: grid; }
+.xz-story__frame { grid-area: 1 / 1; margin: 0; opacity: 0; transform: scale(0.97); transition: opacity 0.5s, transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.xz-story__frame.is-active, .xz-story:not(.is-live) .xz-story__frame:first-child { opacity: 1; transform: none; }
+.xz-story__steps { display: grid; gap: var(--xz-story-gap, 40vh); padding-block: 4rem var(--xz-story-gap, 40vh); }
+.xz-story__step { opacity: 0.35; transition: opacity 0.4s; }
+.xz-story__step.is-active, .xz-story:not(.is-live) .xz-story__step { opacity: 1; }
+@media (max-width: 48rem) {
+  .xz-story { grid-template-columns: minmax(0, 1fr); gap: var(--xz-space-4); }
+  .xz-story__media { z-index: 1; }
+  .xz-story__step { padding: var(--xz-space-4); background: var(--xz-surface); border: 1px solid var(--xz-border); border-radius: var(--xz-radius-surface); }
+}
+
+/* Side scroll (data-xz-hscroll): scrolling down moves a row of cards sideways while the section stays on screen.
+   Without the script, or with less motion, the row scrolls sideways on its own. */
+[data-xz-hscroll] .xz-hscroll__track { display: flex; gap: var(--xz-space-4); overflow-x: auto; }
+[data-xz-hscroll] .xz-hscroll__track > * { flex: none; }
+.xz-hscroll.is-pinned { height: var(--_h); }
+.xz-hscroll.is-pinned .xz-hscroll__pin { position: sticky; top: 0; display: grid; align-content: center; height: var(--_vh); overflow: hidden; }
+.xz-hscroll.is-pinned .xz-hscroll__track { overflow: visible; transform: translateX(var(--_x, 0)); will-change: transform; }
+
+/* Sound toggle (data-xz-sound-toggle): the button shows a speaker with or without sound. */
+[data-xz-sound-toggle][aria-pressed="false"] .xz-sound-on, [data-xz-sound-toggle][aria-pressed="true"] .xz-sound-off { display: none; }
+
+[data-xz-motion="off"] :is(.xz-readalong, .xz-unveil, .xz-unveil > img, .xz-story__frame, .xz-story__step) { animation: none; transition: none; }
+[data-xz-motion="off"] .xz-readalong { color: inherit; background: none; }
+@media (prefers-reduced-motion: reduce) {
+  :is(.xz-readalong, .xz-unveil, .xz-unveil > img, .xz-story__frame, .xz-story__step) { animation: none; transition: none; }
+  .xz-readalong { color: inherit; background: none; }
+}

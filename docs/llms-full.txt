@@ -799,7 +799,7 @@ Built and in the [changelog](https://xsenze-ui.vercel.app/docs/changelog.html#un
 - A Browse page with every part in one grid, filters kept in the address, and Saved parts
 - Sections (66) and App screens (43), each live from a working template
 - A page builder that puts sections together and downloads the page
-- 28 more effects: backgrounds, galleries, pointer effects and cursors, depth, text in motion, and browser and phone frames
+- 35 more effects: backgrounds, galleries, pointer effects and cursors, depth, scroll stories and sound, text in motion, and browser and phone frames
 - Five templates made of sections: school, product, shop, careers, blog
 - An AI kit of 24 files: the Xsenze skill, looks, briefs and recipes
 - Customize panels on parts, these use cases, this roadmap and the licence page
@@ -808,7 +808,7 @@ Built and in the [changelog](https://xsenze-ui.vercel.app/docs/changelog.html#un
 
 - Customize panels on every part
 - Editing the words of a section in place in the page builder
-- More effects: page transitions, scroll stories and sound
+- More effects: page transitions between pages
 - Named styles and chart colours on the Create page
 - Right-to-left languages
 
@@ -8620,6 +8620,197 @@ A small label that follows the pointer over a link or a picture, such as View or
 | `data-xz-cursor-label` | On a link or box, with the words to show. |
 
 The label repeats what the link already says, so it is hidden from screen readers. A mouse or pen only; with less motion the normal pointer stays.
+
+---
+
+# Reading line
+
+Effects › Scroll and sound. Page with live previews: https://xsenze-ui.vercel.app/docs/effects/progress-line.html
+
+
+A thin line along the top of the page that fills as you read. In a box that scrolls, `xz-progress-line--box` keeps it at the top of the box.
+
+```html
+<div data-xz-scroller style="width: 100%; height: 24rem; overflow-y: auto; border: 1px solid var(--xz-border); border-radius: var(--xz-radius-surface)">
+  <div class="xz-progress-line xz-progress-line--box"></div>
+  <article class="xz-prose" style="padding: var(--xz-space-6)"><h3>Admissions 2027</h3><p class="xz-body">Admissions for 2027 open on 5 January. Forms are online, and the office helps anyone who would rather fill one in on paper.</p><p class="xz-body">Admissions for 2027 open on 5 January. Forms are online, and the office helps anyone who would rather fill one in on paper.</p><p class="xz-body">Admissions for 2027 open on 5 January. Forms are online, and the office helps anyone who would rather fill one in on paper.</p><p class="xz-body">Admissions for 2027 open on 5 January. Forms are online, and the office helps anyone who would rather fill one in on paper.</p><p class="xz-body">Admissions for 2027 open on 5 January. Forms are online, and the office helps anyone who would rather fill one in on paper.</p><p class="xz-body">Admissions for 2027 open on 5 January. Forms are online, and the office helps anyone who would rather fill one in on paper.</p><p class="xz-body">Admissions for 2027 open on 5 January. Forms are online, and the office helps anyone who would rather fill one in on paper.</p></article>
+</div>
+```
+
+| Class or attribute | Use |
+| --- | --- |
+| `xz-progress-line` | An empty element anywhere in the page. It sits along the top of the window. |
+| `xz-progress-line--box` | Put first inside a box that scrolls, to show how far the box has scrolled. |
+
+Drawn by CSS where the browser can time animation to scrolling; elsewhere the script moves it.
+
+---
+
+# Read along
+
+Effects › Scroll and sound. Page with live previews: https://xsenze-ui.vercel.app/docs/effects/read-along.html
+
+
+A paragraph whose lines brighten from top to bottom as it moves up the screen, for one strong statement on a page.
+
+```html
+<div data-xz-scroller style="width: 100%; height: 24rem; overflow-y: auto; border: 1px solid var(--xz-border); border-radius: var(--xz-radius-surface)">
+  <div style="padding: 18rem var(--xz-space-6)"><p class="xz-h3 xz-readalong" style="margin: 0">We started with one classroom and twelve children. Today the school has nine hundred, and every one of them is still known by name.</p></div>
+</div>
+```
+
+| Class or attribute | Use |
+| --- | --- |
+| `xz-readalong` | On a paragraph or heading. |
+
+With less motion, or where the browser cannot time animation to scrolling, the text shows at full strength.
+
+---
+
+# Unveil
+
+Effects › Scroll and sound. Page with live previews: https://xsenze-ui.vercel.app/docs/effects/unveil.html
+
+
+A picture that opens out from a smaller window as it scrolls into view, for the first picture of a project or a campus.
+
+```html
+<div data-xz-scroller style="width: 100%; height: 24rem; overflow-y: auto; border: 1px solid var(--xz-border); border-radius: var(--xz-radius-surface)">
+  <div style="padding: 20rem var(--xz-space-6) 6rem"><div class="xz-unveil" style="aspect-ratio: 16 / 9"><img src="media/cover-campus.svg" alt=""></div></div>
+</div>
+```
+
+| Class or attribute | Use |
+| --- | --- |
+| `xz-unveil` | On a box with an `img` inside. Give it a shape with `aspect-ratio`. |
+
+With less motion, or where the browser cannot time animation to scrolling, the picture shows whole.
+
+---
+
+# Stacked cards
+
+Effects › Scroll and sound. Page with live previews: https://xsenze-ui.vercel.app/docs/effects/stacked-cards.html
+
+
+Cards that stick near the top one after another as the page scrolls, so they pile up like a stack of paper.
+
+```html
+<div data-xz-scroller style="width: 100%; height: 24rem; overflow-y: auto; border: 1px solid var(--xz-border); border-radius: var(--xz-radius-surface)">
+  <div class="xz-stackcards" style="padding: var(--xz-space-6) var(--xz-space-6) 16rem">
+    <article class="xz-card"><div class="xz-card__body" style="min-height: 9rem"><p class="xz-overline">Step 1</p><strong class="xz-h4">Fill the form</strong><p class="xz-small xz-text-muted">Online, in ten minutes, or on paper at the office.</p></div></article>
+    <article class="xz-card"><div class="xz-card__body" style="min-height: 9rem"><p class="xz-overline">Step 2</p><strong class="xz-h4">Visit the school</strong><p class="xz-small xz-text-muted">Any Saturday, 9 am to 1 pm. Bring your child along.</p></div></article>
+    <article class="xz-card"><div class="xz-card__body" style="min-height: 9rem"><p class="xz-overline">Step 3</p><strong class="xz-h4">Meet the teacher</strong><p class="xz-small xz-text-muted">A short, friendly talk; there is no test.</p></div></article>
+    <article class="xz-card"><div class="xz-card__body" style="min-height: 9rem"><p class="xz-overline">Step 4</p><strong class="xz-h4">Pay the fee</strong><p class="xz-small xz-text-muted">By UPI, card or in three instalments.</p></div></article>
+  </div>
+</div>
+```
+
+| Class or attribute | Use |
+| --- | --- |
+| `xz-stackcards` | On the list. Each child, up to six, is a card. |
+| `--xz-stack-top` | Where the first card sticks (1rem). |
+| `--xz-stack-step` | How much lower each next card sticks (3.25rem). |
+
+It needs no script and moves only as fast as the reader scrolls.
+
+---
+
+# Scroll story
+
+Effects › Scroll and sound. Page with live previews: https://xsenze-ui.vercel.app/docs/effects/scroll-story.html
+
+
+Steps of text scroll past a picture that stays on screen and changes with the step in the middle. On a phone the picture sits on top.
+
+```html
+<div data-xz-scroller style="width: 100%; height: 24rem; overflow-y: auto; border: 1px solid var(--xz-border); border-radius: var(--xz-radius-surface)">
+  <div data-xz-story style="padding-inline: var(--xz-space-6); --xz-story-gap: 12rem">
+    <div class="xz-story__media"><img src="media/cover-campus.svg" alt="" class="xz-story__frame" style="width: 100%; border-radius: var(--xz-radius-surface)"><img src="media/cover-design.svg" alt="" class="xz-story__frame" style="width: 100%; border-radius: var(--xz-radius-surface)"><img src="media/cover-analytics.svg" alt="" class="xz-story__frame" style="width: 100%; border-radius: var(--xz-radius-surface)"></div>
+    <ol class="xz-story__steps" style="list-style: none; margin: 0">
+      <li class="xz-story__step"><h3 class="xz-h4">The campus</h3><p class="xz-text-muted">Twelve acres on the edge of town, with two playgrounds and a garden each class looks after.</p></li>
+      <li class="xz-story__step"><h3 class="xz-h4">The studio</h3><p class="xz-text-muted">Art, design and music rooms, open on Saturdays to families as well.</p></li>
+      <li class="xz-story__step"><h3 class="xz-h4">The results</h3><p class="xz-text-muted">98% passed the board exams in 2026, and 41 children scored above 90.</p></li>
+    </ol>
+  </div>
+</div>
+```
+
+| Class or attribute | Use |
+| --- | --- |
+| `data-xz-story` | On the holder. |
+| `xz-story__media` | Holds the pictures, which stay on screen. |
+| `xz-story__frame` | Each picture, in the same order as the steps. |
+| `xz-story__steps` | The list of steps. |
+| `xz-story__step` | Each step. |
+| `--xz-story-gap` | Space between steps (40vh). |
+| `xz:story` | Event with `{ index }` of the step in view. |
+| `data-xz-scroller` | On a box that scrolls around the story, when it is not the page, as in this example. |
+
+Without the script every step is at full strength and the first picture shows. Pictures that are not showing are hidden from screen readers.
+
+---
+
+# Side scroll
+
+Effects › Scroll and sound. Page with live previews: https://xsenze-ui.vercel.app/docs/effects/side-scroll.html
+
+
+Scrolling down moves a row of cards sideways while the section stays on screen, for a set of projects or courses.
+
+```html
+<div data-xz-scroller style="width: 100%; height: 24rem; overflow-y: auto; border: 1px solid var(--xz-border); border-radius: var(--xz-radius-surface)">
+  <div style="padding: var(--xz-space-6)"><p class="xz-h4">Courses this term</p></div>
+  <section data-xz-hscroll aria-label="Courses">
+    <div class="xz-hscroll__pin" style="padding-inline: var(--xz-space-6)">
+      <div class="xz-hscroll__track">
+        <article class="xz-card" style="width: 15rem"><div class="xz-card__body"><p class="xz-overline">Class 6</p><strong class="xz-h5">Clay and colour</strong></div></article>
+        <article class="xz-card" style="width: 15rem"><div class="xz-card__body"><p class="xz-overline">Class 7</p><strong class="xz-h5">Robots with Scratch</strong></div></article>
+        <article class="xz-card" style="width: 15rem"><div class="xz-card__body"><p class="xz-overline">Class 8</p><strong class="xz-h5">Kitchen science</strong></div></article>
+        <article class="xz-card" style="width: 15rem"><div class="xz-card__body"><p class="xz-overline">Class 9</p><strong class="xz-h5">Public speaking</strong></div></article>
+        <article class="xz-card" style="width: 15rem"><div class="xz-card__body"><p class="xz-overline">Class 10</p><strong class="xz-h5">Money basics</strong></div></article>
+        <article class="xz-card" style="width: 15rem"><div class="xz-card__body"><p class="xz-overline">Class 11</p><strong class="xz-h5">Data stories</strong></div></article>
+      </div>
+    </div>
+  </section>
+  <div style="padding: var(--xz-space-6) var(--xz-space-6) 10rem"><p class="xz-text-muted">The rest of the page.</p></div>
+</div>
+```
+
+| Class or attribute | Use |
+| --- | --- |
+| `data-xz-hscroll` | On the section, with an `aria-label`. |
+| `xz-hscroll__pin` | Inside it, the part that stays on screen. |
+| `xz-hscroll__track` | Inside that, the row of cards. |
+| `data-xz-scroller` | On a box that scrolls around the section, when it is not the page, as in this example. |
+
+Without the script, or with less motion, the row scrolls sideways on its own and the page scrolls as usual.
+
+---
+
+# Sound
+
+Effects › Scroll and sound. Page with live previews: https://xsenze-ui.vercel.app/docs/effects/sound.html
+
+
+A short sound when a button is pressed, made in the browser with no audio file. Sound stays off until someone turns it on with a sound button, and the choice is kept on their device.
+
+```html
+<div class="xz-row xz-gap-2" style="flex-wrap: wrap">
+  <button class="xz-btn xz-btn--icon" type="button" data-xz-sound-toggle aria-pressed="false" aria-label="Sound"><span class="xz-sound-on"><i data-xz-icon="volume-2"></i></span><span class="xz-sound-off"><i data-xz-icon="volume-x"></i></span></button>
+  <button class="xz-btn" type="button" data-xz-sound="tick">Tick</button>
+  <button class="xz-btn" type="button" data-xz-sound="pop">Pop</button>
+  <button class="xz-btn xz-btn--primary" type="button" data-xz-sound="chime">Chime</button>
+</div>
+```
+
+| Class or attribute | Use |
+| --- | --- |
+| `data-xz-sound` | On a button or link: `tick`, `pop` or `chime`. |
+| `data-xz-sound-toggle` | On a button that turns sound on and off; it gets `aria-pressed`. |
+| `xz-sound-on, xz-sound-off` | Inside the toggle, what shows when sound is on or off. |
+
+Never the only feedback: a sound always goes with something the eye can see. It is quiet and short, and off by default.
 
 ---
 

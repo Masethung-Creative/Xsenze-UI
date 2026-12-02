@@ -25,6 +25,28 @@ var notifyMotion = () => {
   motionListeners.forEach((cb) => cb(on));
 };
 reducedQuery.addEventListener("change", notifyMotion);
+var store = {
+  get(key, fallback = null) {
+    try {
+      const v = localStorage.getItem(key);
+      return v === null ? fallback : JSON.parse(v);
+    } catch {
+      return fallback;
+    }
+  },
+  set(key, value) {
+    try {
+      localStorage.setItem(key, JSON.stringify(value));
+    } catch {
+    }
+  },
+  remove(key) {
+    try {
+      localStorage.removeItem(key);
+    } catch {
+    }
+  }
+};
 var isRtl = (el = document.documentElement) => getComputedStyle(el).direction === "rtl";
 
 // src/js/fx/dotimage.js
@@ -2364,7 +2386,7 @@ function initStrips(root, H) {
       scroll = motionOn2 ? scroll + (scrollGoal - scroll) * (1 - Math.exp(-7 * dt)) : scrollGoal;
       if (Math.abs(scrollGoal - scroll) < 0.1) scroll = scrollGoal;
       scrollVel = dt ? (scroll - before) / dt : 0;
-      const target = view === "strip" ? 1 : 0;
+      const target = view2 === "strip" ? 1 : 0;
       shown = motionOn2 ? shown + clamp2(target - shown, -dt / 0.6, dt / 0.6) : target;
       fade2 = motionOn2 ? fade2 + clamp2(fadeTo - fade2, -dt / 0.2, dt / 0.2) : fadeTo;
       if (fade2 === 0 && pending) {
@@ -2408,13 +2430,13 @@ function initStrips(root, H) {
       return { li, link, peek, show: 0, img: li.querySelector("img:not(.xz-strip__peek)"), title: ((_a = li.querySelector(".xz-strip__title")) == null ? void 0 : _a.textContent.trim()) || "", sub: ((_b = li.querySelector(".xz-strip__sub")) == null ? void 0 : _b.textContent.trim()) || "", kind: li.dataset.kind || "" };
     });
     let works = all;
-    let view = box.getAttribute("data-xz-strip") === "grid" ? "grid" : "strip";
+    let view2 = box.getAttribute("data-xz-strip") === "grid" ? "grid" : "strip";
     const filters = $$("[data-xz-filter]", box);
     const views = $$("[data-xz-view]", box);
     const press = (btns, attr, value) => btns.forEach((b) => b.setAttribute("aria-pressed", String(b.getAttribute(attr) === value)));
     let live = null;
     const setView = (v) => {
-      view = v;
+      view2 = v;
       box.classList.toggle("xz-strip--grid", v === "grid");
       press(views, "data-xz-view", v);
       live == null ? void 0 : live.view(v);
@@ -2429,7 +2451,7 @@ function initStrips(root, H) {
     };
     views.forEach((b) => b.addEventListener("click", () => setView(b.getAttribute("data-xz-view"))));
     filters.forEach((b) => b.addEventListener("click", () => setFilter(b.getAttribute("data-xz-filter"))));
-    setView(view);
+    setView(view2);
     if (!finePointer()) continue;
     const canvas = document.createElement("canvas");
     const gl = canvas.getContext("webgl2", { antialias: true, premultipliedAlpha: true });
@@ -2495,7 +2517,7 @@ function initStrips(root, H) {
     let scroll = 0;
     let scrollGoal = 0;
     let scrollVel = 0;
-    let shown = view === "strip" ? 1 : 0;
+    let shown = view2 === "strip" ? 1 : 0;
     let fade2 = 1;
     let fadeTo = 1;
     let pending = null;
@@ -2731,7 +2753,7 @@ function initStrips(root, H) {
     const cardAt = (cx, cy) => {
       const n = works.length;
       if (!n) return null;
-      if (view === "strip") {
+      if (view2 === "strip") {
         const s = STRIP[narrow ? "narrow" : "wide"];
         const base = Math.floor(offset);
         for (let i = -SLOTS; i <= SLOTS; i++) {
@@ -2766,7 +2788,7 @@ function initStrips(root, H) {
     canvas.addEventListener("pointerdown", (e) => {
       if (e.button !== 0) return;
       const [x, y] = local(e);
-      drag = { x, y, offset: goal, scroll: scrollGoal, moved: false, t: performance.now(), last: view === "strip" ? x : y, v: 0 };
+      drag = { x, y, offset: goal, scroll: scrollGoal, moved: false, t: performance.now(), last: view2 === "strip" ? x : y, v: 0 };
       canvas.setPointerCapture(e.pointerId);
       box.classList.add("is-dragging");
       request();
@@ -2776,19 +2798,19 @@ function initStrips(root, H) {
       aimX = x / W * 2 - 1;
       aimY = -(y / Hh * 2 - 1);
       if (drag) {
-        const d = view === "strip" ? x - drag.x : y - drag.y;
+        const d = view2 === "strip" ? x - drag.x : y - drag.y;
         if (Math.abs(d) > 5) drag.moved = true;
         const now = performance.now();
         const span = Math.max(now - drag.t, 1) / 1e3;
-        const pos = view === "strip" ? x : y;
+        const pos = view2 === "strip" ? x : y;
         drag.v = (pos - drag.last) / span;
         drag.t = now;
         drag.last = pos;
-        if (view === "strip") goal = drag.offset - d / (STRIP[narrow ? "narrow" : "wide"].pitch * rem);
+        if (view2 === "strip") goal = drag.offset - d / (STRIP[narrow ? "narrow" : "wide"].pitch * rem);
         else scrollGoal = drag.scroll - d;
       } else {
         const hit = cardAt(x, y);
-        hover = view === "grid" && hit ? hit.w : null;
+        hover = view2 === "grid" && hit ? hit.w : null;
         canvas.classList.toggle("is-pointing", Boolean(hit));
       }
       request();
@@ -2800,7 +2822,7 @@ function initStrips(root, H) {
       box.classList.remove("is-dragging");
       if (!d) return;
       if (d.moved) {
-        if (view === "strip") {
+        if (view2 === "strip") {
           goal -= clamp2(d.v / (STRIP[narrow ? "narrow" : "wide"].pitch * rem) * 0.2, -1, 1);
           anchor = d.offset;
           settle();
@@ -2811,7 +2833,7 @@ function initStrips(root, H) {
       const [x, y] = local(e);
       const hit = cardAt(x, y);
       if (!hit) return;
-      if (view === "strip" && Math.abs(hit.rel) >= 0.5) stepTo(Math.round(hit.rel));
+      if (view2 === "strip" && Math.abs(hit.rel) >= 0.5) stepTo(Math.round(hit.rel));
       else (_a = hit.w.link) == null ? void 0 : _a.click();
     });
     canvas.addEventListener("pointerleave", () => {
@@ -2823,7 +2845,7 @@ function initStrips(root, H) {
       "wheel",
       (e) => {
         const unit = e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? Hh : 1;
-        if (view === "strip") {
+        if (view2 === "strip") {
           if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
           e.preventDefault();
           const t = e.deltaX * unit;
@@ -2848,7 +2870,7 @@ function initStrips(root, H) {
     );
     box.addEventListener("keydown", (e) => {
       var _a;
-      if (view !== "strip" || !["ArrowLeft", "ArrowRight"].includes(e.key) || !list.contains(document.activeElement)) return;
+      if (view2 !== "strip" || !["ArrowLeft", "ArrowRight"].includes(e.key) || !list.contains(document.activeElement)) return;
       e.preventDefault();
       const n = works.length;
       const next = works[mod(mod(Math.round(goal), n) + (e.key === "ArrowRight" ? 1 : -1), n)];
@@ -2857,7 +2879,7 @@ function initStrips(root, H) {
     list.addEventListener("focusin", (e) => {
       const i = works.findIndex((w) => w.li.contains(e.target));
       if (i < 0) return;
-      if (view === "strip") goTo(i);
+      if (view2 === "strip") goTo(i);
       else {
         const G = gridLayout();
         scrollGoal = clamp2(Math.floor(i / G.cols) * G.pitch, 0, G.max);
@@ -3098,25 +3120,25 @@ var clock = (s) => {
 function initTalks(root) {
   for (const box of $$("[data-xz-talk]", root)) {
     if (ready(box, "Talk")) continue;
-    const audio = box.querySelector("audio");
+    const audio2 = box.querySelector("audio");
     const btn = box.querySelector(".xz-talk__face");
     const time = box.querySelector(".xz-talk__time");
-    if (!audio || !btn) continue;
+    if (!audio2 || !btn) continue;
     box.classList.add("xz-talk");
-    audio.controls = false;
+    audio2.controls = false;
     const name = btn.getAttribute("aria-label") || "Play";
     const show = () => {
-      const playing = !audio.paused && !audio.ended;
+      const playing = !audio2.paused && !audio2.ended;
       box.classList.toggle("is-playing", playing);
       btn.setAttribute("aria-pressed", String(playing));
       btn.setAttribute("aria-label", name);
-      const share = audio.duration ? audio.currentTime / audio.duration : 0;
+      const share = audio2.duration ? audio2.currentTime / audio2.duration : 0;
       box.style.setProperty("--xz-talk-progress", `${(share * 100).toFixed(2)}%`);
-      if (time) time.textContent = `${clock(audio.currentTime)} / ${clock(audio.duration)}`;
+      if (time) time.textContent = `${clock(audio2.currentTime)} / ${clock(audio2.duration)}`;
     };
-    btn.addEventListener("click", () => audio.paused ? audio.play().catch(() => {
-    }) : audio.pause());
-    for (const type of ["play", "pause", "ended", "timeupdate", "loadedmetadata", "durationchange"]) audio.addEventListener(type, show);
+    btn.addEventListener("click", () => audio2.paused ? audio2.play().catch(() => {
+    }) : audio2.pause());
+    for (const type of ["play", "pause", "ended", "timeupdate", "loadedmetadata", "durationchange"]) audio2.addEventListener(type, show);
     show();
   }
 }
@@ -4328,6 +4350,132 @@ function initGalleries(root, H) {
   }
 }
 
+// src/js/fx/scroll.js
+var scroller = (el) => {
+  var _a;
+  const marked = (_a = el.parentElement) == null ? void 0 : _a.closest("[data-xz-scroller]");
+  if (marked) return marked;
+  for (let p = el.parentElement; p && p !== document.body; p = p.parentElement) {
+    const o = getComputedStyle(p).overflowY;
+    if ((o === "auto" || o === "scroll") && p.scrollHeight > p.clientHeight) return p;
+  }
+  return null;
+};
+var view = (box) => box ? { top: box.getBoundingClientRect().top, h: box.clientHeight } : { top: 0, h: innerHeight };
+var onScroll = (box, fn) => {
+  let frame2 = 0;
+  const run = () => {
+    if (!frame2) frame2 = requestAnimationFrame(() => (frame2 = 0, fn()));
+  };
+  (box || window).addEventListener("scroll", run, { passive: true });
+  addEventListener("resize", run);
+  fn();
+};
+var audio = null;
+var TONES = { tick: [1400, 0.03, "square"], pop: [520, 0.08, "sine"], chime: [880, 0.35, "triangle"] };
+var play2 = (kind) => {
+  if (store.get("xz-sound") !== "on") return;
+  try {
+    audio || (audio = new (window.AudioContext || window.webkitAudioContext)());
+    const [hz, len, type] = TONES[kind] || TONES.tick;
+    const t = audio.currentTime;
+    const osc = audio.createOscillator();
+    const gain = audio.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(hz, t);
+    if (kind === "pop") osc.frequency.exponentialRampToValueAtTime(hz * 1.8, t + len);
+    gain.gain.setValueAtTime(1e-4, t);
+    gain.gain.exponentialRampToValueAtTime(0.12, t + 5e-3);
+    gain.gain.exponentialRampToValueAtTime(1e-4, t + len);
+    osc.connect(gain).connect(audio.destination);
+    osc.start(t);
+    osc.stop(t + len + 0.02);
+  } catch {
+  }
+};
+function initScrollFx(root, H) {
+  var _a;
+  if (!((_a = CSS.supports) == null ? void 0 : _a.call(CSS, "animation-timeline: scroll()"))) {
+    for (const line2 of $$(".xz-progress-line", root)) {
+      if (ready(line2, "ProgressLine")) continue;
+      const box = scroller(line2);
+      onScroll(box, () => {
+        const el = box || document.documentElement;
+        line2.style.setProperty("--_p", clamp(el.scrollTop / Math.max(1, el.scrollHeight - el.clientHeight)));
+      });
+    }
+  }
+  for (const story of $$("[data-xz-story]", root)) {
+    if (ready(story, "Story")) continue;
+    story.classList.add("xz-story", "is-live");
+    const steps = $$(".xz-story__step", story);
+    const frames = $$(".xz-story__frame", story);
+    let at2 = -1;
+    const set = (i) => {
+      if (i === at2) return;
+      at2 = i;
+      steps.forEach((s, n) => s.classList.toggle("is-active", n === i));
+      frames.forEach((f, n) => {
+        f.classList.toggle("is-active", n === Math.min(i, frames.length - 1));
+        f.setAttribute("aria-hidden", String(n !== Math.min(i, frames.length - 1)));
+      });
+      H.fire(story, "xz:story", { index: i });
+    };
+    const box = scroller(story);
+    onScroll(box, () => {
+      const { top, h } = view(box);
+      const mid = top + h / 2;
+      let best = 0;
+      steps.forEach((s, n) => {
+        if (s.getBoundingClientRect().top < mid) best = n;
+      });
+      set(best);
+    });
+  }
+  for (const sec of $$("[data-xz-hscroll]", root)) {
+    if (ready(sec, "HScroll")) continue;
+    const pin = sec.querySelector(".xz-hscroll__pin");
+    const track = sec.querySelector(".xz-hscroll__track");
+    if (!pin || !track) continue;
+    sec.classList.add("xz-hscroll");
+    const box = scroller(sec);
+    let span = 0;
+    const measure = () => {
+      const on = H.motionOn();
+      sec.classList.toggle("is-pinned", on);
+      if (!on) return;
+      const { h } = view(box);
+      span = Math.max(0, track.scrollWidth - pin.clientWidth);
+      sec.style.setProperty("--_vh", `${h}px`);
+      sec.style.setProperty("--_h", `${h + span}px`);
+    };
+    measure();
+    new ResizeObserver(measure).observe(pin);
+    H.onMotion(measure);
+    onScroll(box, () => {
+      if (!sec.classList.contains("is-pinned")) return;
+      const { top } = view(box);
+      const p = clamp((top - sec.getBoundingClientRect().top) / Math.max(1, span));
+      sec.style.setProperty("--_x", `${(getComputedStyle(sec).direction === "rtl" ? 1 : -1) * p * span}px`);
+    });
+  }
+  for (const t of $$("[data-xz-sound-toggle]", root)) {
+    if (ready(t, "SoundToggle")) continue;
+    const show = () => t.setAttribute("aria-pressed", String(store.get("xz-sound") === "on"));
+    show();
+    t.addEventListener("click", () => {
+      store.set("xz-sound", store.get("xz-sound") === "on" ? "off" : "on");
+      for (const other of document.querySelectorAll("[data-xz-sound-toggle]")) other.setAttribute("aria-pressed", String(store.get("xz-sound") === "on"));
+      play2("pop");
+    });
+    show();
+  }
+  for (const el of $$("[data-xz-sound]", root)) {
+    if (ready(el, "Sound")) continue;
+    el.addEventListener("click", () => play2(el.getAttribute("data-xz-sound")));
+  }
+}
+
 // src/js/fx/index.js
 var plugin = {
   name: "fx",
@@ -4360,6 +4508,7 @@ var plugin = {
     initPointerFx(root, helpers);
     initDecks(root, helpers);
     initGalleries(root, helpers);
+    initScrollFx(root, helpers);
   }
 };
 var index_default = plugin;
