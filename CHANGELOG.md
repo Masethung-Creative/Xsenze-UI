@@ -2,7 +2,9 @@
 
 This project follows semantic versioning.
 
-## Unreleased
+## 0.13.0 (2 Dec 2026)
+
+The docs become a library: a Browse page, Sections (66) and App screens (43), a page builder, Themes, Icons and a Background builder, Saved lists, an AI kit and the xsenze command. Effects grow from 26 to 78.
 
 - Effects: a hanging pass (`data-xz-lanyard`): an ID card on a strap that you drag and swing, which settles on a spring with the card lagging behind the strap. The strap stretches as you pull it, a ring and clasp hook through a hole in the holder, and light moves across the plastic as it swings. It turns over on a click, Enter or Space to show its back, and the strap twists above it as it spins, then unwinds with a little wobble. The arrow keys give it a push; with less motion it hangs still. A new family, Pointer and play, holds it and the dot trail.
 - Effects: a dot trail (`data-xz-dottrail`): the pointer leaves a ring of halftone dots that thins out and fades, on a section or the whole window, and a press or tap sends out a wave that runs out like a ripple on water to the far edges (`xz:burst`), which a hanging pass nearby swings away from. The trail follows a mouse or pen, the burst also a finger; both are off with less motion.

@@ -1,4 +1,4 @@
-/*! Xsenze UI Kit effects v0.12.0 | MIT */
+/*! Xsenze UI Kit effects v0.13.0 | MIT */
 
 // src/js/shared.js
 var $ = (sel, root = document) => root.querySelector(sel);

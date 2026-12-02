@@ -7,10 +7,10 @@ The tools pack is one stylesheet and one script. Load them after the kit's own f
 ## From the CDN
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.12.0/dist/xsenze.min.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.12.0/dist/xsenze-tools.min.css">
-<script src="https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.12.0/dist/xsenze.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.12.0/dist/xsenze-tools.min.js" defer></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.13.0/dist/xsenze.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.13.0/dist/xsenze-tools.min.css">
+<script src="https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.13.0/dist/xsenze.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.13.0/dist/xsenze-tools.min.js" defer></script>
 ```
 
 ## With npm
