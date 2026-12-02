@@ -44,7 +44,7 @@ export function buildCatalog(root, splits, urls, version, icons) {
     if ([...used].some((c) => fx.has(c)) || attrs(/data-xz-(?:words|letters|tilt|magnet|spotlight|cursor|deck|orbit|trail|story|hscroll|sound|dock|globe|statemap|ringline|hold|hints|voice|weight|countup|canvasbg|glitch|ripple|scene|beads|voxels|lanyard|dottrail|pagecover|hud|paycard|scramble|odometer)\b/)) out.push('fx');
     if ([...used].some((c) => tools.has(c))) out.push('tools');
     if (attrs(/data-xz-chart\b/)) out.push('charts');
-    if (attrs(/data-xz-(?:chat|prompt|quiz|calendar|tree|editor)\b/)) out.push('apps');
+    if (attrs(/data-xz-(?:chat|prompt|quiz|calendar|tree|editor|lesson|attendance)\b/)) out.push('apps');
     return out;
   };
   const cut = (tpl, sec) => {

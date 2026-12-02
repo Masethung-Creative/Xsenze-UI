@@ -1808,6 +1808,67 @@ span.xz-chip { cursor: default; }
 .xz-prompt .xz-dropzone__list:not(:empty) { margin-top: 0; }
 .xz-prompt .xz-dropzone__file { max-width: 16rem; gap: var(--xz-space-2); padding: 2px 2px 2px var(--xz-space-2); background: var(--xz-surface-2); }
 
+/* ---- learning ---- */
+/* ---------- Learning: course card, lesson player, attendance grid, leaderboard ---------- */
+/* Course card (xz-course on an xz-card): cover, level, title, trainer, facts, progress or price, and the action. */
+.xz-course { display: flex; flex-direction: column; overflow: hidden; }
+.xz-course > .xz-card__media { border-radius: 0; }
+.xz-course__body { display: grid; flex: 1; align-content: start; gap: var(--xz-space-2); padding: var(--xz-space-4); }
+.xz-course__title { margin: 0; font-family: var(--xz-font-display); font-size: var(--xz-font-size-md); font-weight: var(--xz-font-weight-semibold); line-height: 1.3; }
+.xz-course__title a { color: inherit; text-decoration: none; }
+.xz-course__title a::after { content: ""; position: absolute; inset: 0; }
+.xz-course { position: relative; }
+.xz-course__trainer { display: flex; align-items: center; gap: var(--xz-space-2); margin: 0; color: var(--xz-text-muted); font-size: var(--xz-font-size-sm); }
+.xz-course__facts { display: flex; flex-wrap: wrap; gap: var(--xz-space-1) var(--xz-space-3); margin: 0; padding: 0; list-style: none; color: var(--xz-text-muted); font-size: var(--xz-font-size-xs); }
+.xz-course__facts li { display: inline-flex; align-items: center; gap: var(--xz-space-1); }
+.xz-course__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--xz-space-2); padding: var(--xz-space-3) var(--xz-space-4); border-top: 1px solid var(--xz-border); }
+.xz-course__foot > .xz-btn, .xz-course__foot > a { position: relative; z-index: 1; }
+.xz-course__price { font-family: var(--xz-font-display); font-weight: var(--xz-font-weight-semibold); font-variant-numeric: tabular-nums; }
+.xz-course__price s { margin-inline-start: var(--xz-space-1); color: var(--xz-text-subtle); font-weight: var(--xz-font-weight-regular); }
+.xz-course__progress { display: grid; gap: var(--xz-space-1); font-size: var(--xz-font-size-xs); color: var(--xz-text-muted); }
+
+/* Lesson player (data-xz-lesson): the video beside the list of lessons, with notes and "Mark as done". */
+.xz-lesson { display: grid; grid-template-columns: minmax(0, 1fr) minmax(15rem, 20rem); gap: var(--xz-space-4); align-items: start; }
+.xz-lesson__main { display: grid; gap: var(--xz-space-3); min-width: 0; }
+.xz-lesson__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--xz-space-2); }
+.xz-lesson__title { margin: 0; font-family: var(--xz-font-display); font-size: var(--xz-font-size-lg); }
+.xz-lesson__side { display: grid; gap: var(--xz-space-2); padding: var(--xz-space-3); background: var(--xz-surface); border: 1px solid var(--xz-border); border-radius: var(--xz-radius-surface); }
+.xz-lesson__count { margin: 0; color: var(--xz-text-muted); font-size: var(--xz-font-size-xs); }
+.xz-lesson__list { display: grid; gap: 2px; max-height: 24rem; margin: 0; padding: 0; overflow-y: auto; list-style: none; counter-reset: xz-lesson; }
+.xz-lesson__list a { display: grid; grid-template-columns: 1.5rem minmax(0, 1fr) auto; align-items: center; gap: var(--xz-space-2); padding: var(--xz-space-2); border-radius: var(--xz-radius-control); color: var(--xz-text); font-size: var(--xz-font-size-sm); text-decoration: none; counter-increment: xz-lesson; }
+.xz-lesson__list a::before { content: counter(xz-lesson); display: grid; place-items: center; width: 1.5rem; height: 1.5rem; border: 1px solid var(--xz-border-control); border-radius: 50%; color: var(--xz-text-muted); font-size: var(--xz-font-size-xs); font-variant-numeric: tabular-nums; }
+.xz-lesson__list a:hover { background: var(--xz-surface-2); }
+.xz-lesson__list a[aria-current] { background: var(--xz-surface-2); font-weight: var(--xz-font-weight-semibold); }
+.xz-lesson__list a.is-done::before { content: "✓"; background: var(--xz-success); border-color: var(--xz-success); color: var(--xz-on-success, #fff); }
+.xz-lesson__time { color: var(--xz-text-subtle); font-size: var(--xz-font-size-xs); font-variant-numeric: tabular-nums; }
+@media (max-width: 56rem) { .xz-lesson { grid-template-columns: minmax(0, 1fr); } }
+
+/* Attendance grid (data-xz-attendance): students by dates; each cell is Present, Absent, Late or not marked. */
+.xz-attendance { font-variant-numeric: tabular-nums; }
+.xz-attendance td[data-date], .xz-attendance th[data-date] { width: 2.75rem; padding: var(--xz-space-1); text-align: center; }
+.xz-attendance__mark { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; margin-inline: auto; padding: 0; border: 1px solid var(--xz-border-control); border-radius: var(--xz-radius-control); background: var(--xz-surface); color: var(--xz-text-subtle); font: inherit; font-weight: var(--xz-font-weight-semibold); cursor: pointer; }
+.xz-attendance__mark:focus-visible { outline: 2px solid var(--xz-focus); outline-offset: 1px; }
+.xz-attendance__mark[data-value="P"] { background: var(--xz-success-soft); border-color: var(--xz-success-border); color: var(--xz-success-text); }
+.xz-attendance__mark[data-value="A"] { background: var(--xz-danger-soft); border-color: var(--xz-danger-border); color: var(--xz-danger-text); }
+.xz-attendance__mark[data-value="L"] { background: var(--xz-warning-soft); border-color: var(--xz-warning-border); color: var(--xz-warning-text); }
+.xz-attendance__total { white-space: nowrap; }
+.xz-attendance__legend { display: flex; flex-wrap: wrap; gap: var(--xz-space-3); margin: var(--xz-space-2) 0 0; color: var(--xz-text-muted); font-size: var(--xz-font-size-xs); }
+
+/* Leaderboard (xz-leaderboard): ranks, names, points as bars and the change since last time; the reader's row stands out. */
+.xz-leaderboard { display: grid; gap: var(--xz-space-1); margin: 0; padding: 0; list-style: none; }
+.xz-leaderboard__row { display: grid; grid-template-columns: 2rem auto minmax(0, 1fr) auto; align-items: center; gap: var(--xz-space-3); padding: var(--xz-space-2) var(--xz-space-3); border: 1px solid transparent; border-radius: var(--xz-radius-control); }
+.xz-leaderboard__rank { font-family: var(--xz-font-display); font-weight: var(--xz-font-weight-bold); font-variant-numeric: tabular-nums; text-align: center; }
+.xz-leaderboard__row:nth-child(-n + 3) .xz-leaderboard__rank { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: var(--xz-accent-2-soft, var(--xz-surface-2)); color: var(--xz-accent-2-text); }
+.xz-leaderboard__who { display: grid; gap: 2px; min-width: 0; }
+.xz-leaderboard__name { overflow: hidden; font-weight: var(--xz-font-weight-semibold); text-overflow: ellipsis; white-space: nowrap; }
+.xz-leaderboard__bar { height: 0.375rem; border-radius: 999px; background: var(--xz-surface-3); }
+.xz-leaderboard__bar > span { display: block; width: var(--xz-points, 0%); height: 100%; border-radius: inherit; background: var(--xz-accent); }
+.xz-leaderboard__points { font-family: var(--xz-font-display); font-weight: var(--xz-font-weight-semibold); font-variant-numeric: tabular-nums; text-align: end; }
+.xz-leaderboard__change { display: block; color: var(--xz-text-subtle); font-family: var(--xz-font-sans); font-size: var(--xz-font-size-xs); font-weight: var(--xz-font-weight-regular); }
+.xz-leaderboard__change.is-up { color: var(--xz-success-text); }
+.xz-leaderboard__change.is-down { color: var(--xz-danger-text); }
+.xz-leaderboard__row.is-you { background: var(--xz-accent-soft); border-color: var(--xz-accent-border); }
+
 /* ---- quiz ---- */
 /* Quiz and questionnaire (behaviour in xsenze-apps.js). Without the script every question shows. */
 .xz-quiz { display: grid; gap: var(--xz-space-5); max-width: 44rem; }
@@ -2114,6 +2175,8 @@ summary.xz-timeline__title::after { order: 2; }
 .xz-table { width: 100%; border-collapse: collapse; font-size: var(--xz-font-size-sm); text-align: start; }
 .xz-table caption { padding: var(--xz-space-3) var(--xz-space-4); text-align: start; color: var(--xz-text-muted); caption-side: bottom; }
 .xz-table th, .xz-table td { padding: var(--xz-space-3) var(--xz-space-4); border-bottom: 1px solid var(--xz-border); vertical-align: middle; }
+/* Header cells line up with the start of the text: browsers centre th unless told. Low weight, so the classes below still win. */
+.xz-table :where(th) { text-align: start; }
 .xz-table thead th { background: var(--xz-surface-2); color: var(--xz-text-muted); font-family: var(--xz-font-display); font-size: var(--xz-font-size-xs); font-weight: var(--xz-font-weight-semibold); letter-spacing: var(--xz-letter-spacing-label); text-transform: uppercase; white-space: nowrap; }
 .xz-table tbody tr:last-child > * { border-bottom: 0; }
 .xz-table tbody tr:hover { background: var(--xz-surface-2); }

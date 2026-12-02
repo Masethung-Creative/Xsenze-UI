@@ -3709,6 +3709,188 @@
   </script>
 </section>
 
+<!-- ================= FAMILY: LEARNING ================= -->
+<p class="doc-family-label" id="family-learning">Learning</p>
+<!-- ================= COURSE CARD ================= -->
+<section class="doc-section" id="course-card">
+  <h2>Course card</h2>
+  <p>A course in a catalogue or on a learner's dashboard: its cover and level, title, trainer, length and lessons, and either the learner's progress with Continue, or the price with Enrol. The whole card opens the course.</p>
+  <div class="doc-example" data-layout="block" data-doc-custom='[{"label":"Title","type":"text","el":".xz-course:first-child .xz-course__title a","text":true},{"label":"Level","type":"text","el":".xz-course:first-child .xz-card__media-badge","text":true}]'>
+    <div class="xz-grid xz-grid--auto" style="--xz-grid-min: 17rem; width: 100%">
+      <article class="xz-card xz-course">
+        <div class="xz-card__media"><img src="media/cover-analytics.svg" alt="" loading="lazy"><span class="xz-badge xz-card__media-badge">Beginner</span></div>
+        <div class="xz-course__body">
+          <h3 class="xz-course__title"><a href="#course-card">Data Analytics with Excel and Power BI</a></h3>
+          <p class="xz-course__trainer"><span class="xz-avatar xz-avatar--xs xz-avatar--round" aria-hidden="true">AK</span>Ananya Krishnan</p>
+          <ul class="xz-course__facts"><li><i data-xz-icon="clock" data-size="xs"></i>16 weeks</li><li><i data-xz-icon="book-open" data-size="xs"></i>42 lessons</li><li><i data-xz-icon="users" data-size="xs"></i>1,240 learners</li></ul>
+        </div>
+        <div class="xz-course__foot">
+          <div class="xz-course__progress" style="flex: 1"><span>64% done · Lesson 27 of 42</span><div class="xz-progress xz-progress--sm" role="progressbar" aria-label="Course progress" aria-valuenow="64" aria-valuemin="0" aria-valuemax="100" style="--xz-progress: 64%"><div class="xz-progress__bar"></div></div></div>
+          <a class="xz-btn xz-btn--primary xz-btn--sm" href="#course-card">Continue</a>
+        </div>
+      </article>
+      <article class="xz-card xz-course">
+        <div class="xz-card__media"><img src="media/cover-code.svg" alt="" loading="lazy"><span class="xz-badge xz-card__media-badge">Intermediate</span></div>
+        <div class="xz-course__body">
+          <h3 class="xz-course__title"><a href="#course-card">Full Stack Web, Batch B-21</a></h3>
+          <p class="xz-course__trainer"><span class="xz-avatar xz-avatar--xs xz-avatar--round" aria-hidden="true">RD</span>Rohan Deshmukh</p>
+          <ul class="xz-course__facts"><li><i data-xz-icon="clock" data-size="xs"></i>24 weeks</li><li><i data-xz-icon="book-open" data-size="xs"></i>68 lessons</li><li><i data-xz-icon="calendar" data-size="xs"></i>Starts 5 Jan</li></ul>
+        </div>
+        <div class="xz-course__foot">
+          <span class="xz-course__price">₹34,999<s>₹42,000</s></span>
+          <a class="xz-btn xz-btn--sm" href="#course-card">Enrol</a>
+        </div>
+      </article>
+    </div>
+  </div>
+  <div class="doc-table-wrap"><table class="doc-table">
+    <thead><tr><th>Class or attribute</th><th>Use</th></tr></thead>
+    <tbody>
+      <tr><td><code>xz-card xz-course</code></td><td>On the card.</td></tr>
+      <tr><td><code>xz-card__media</code></td><td>The cover, with the level in <code>xz-card__media-badge</code>.</td></tr>
+      <tr><td><code>xz-course__title</code></td><td>The title. Its link covers the whole card.</td></tr>
+      <tr><td><code>xz-course__trainer</code></td><td>The trainer, with a small avatar.</td></tr>
+      <tr><td><code>xz-course__facts</code></td><td>A list of facts with icons: length, lessons, learners, start date.</td></tr>
+      <tr><td><code>xz-course__foot</code></td><td>The foot: progress and Continue, or the price and Enrol.</td></tr>
+      <tr><td><code>xz-course__progress</code></td><td>Progress, with an <code>xz-progress</code> bar.</td></tr>
+      <tr><td><code>xz-course__price</code></td><td>The price, with an old price in <code>&lt;s&gt;</code>.</td></tr>
+    </tbody>
+  </table></div>
+  <p>CSS only. The buttons in the foot stay clickable above the card's link. Write the price with GST, and the start date of the next batch.</p>
+</section>
+
+<!-- ================= LESSON PLAYER ================= -->
+<section class="doc-section" id="lesson-player" data-doc-file="apps">
+  <h2>Lesson player</h2>
+  <p>A course's lessons beside the video: choose a lesson and it plays, mark it as done, and see how many are done. A lesson watched to the end counts as done and the next one is ready. Progress stays on the learner's device for each course.</p>
+  <p>Its behaviour lives in <code class="xz-code">xsenze-apps.min.js</code>, with the chat and the quiz: load it after the main script. Without it, each lesson in the list is a plain link to its own page.</p>
+  <div class="doc-example" data-layout="block" data-widths="on">
+    <div data-xz-lesson="docs-data-analytics" style="width: 100%">
+      <div class="xz-lesson__main">
+        <div data-xz-player data-xz-title="Lesson video">
+          <video preload="metadata" playsinline src="media/sample-video.webm"></video>
+        </div>
+        <div class="xz-lesson__head">
+          <h3 class="xz-lesson__title">Reading a sales chart</h3>
+          <button class="xz-btn xz-btn--sm" type="button" data-xz-lesson-done aria-pressed="false"><i data-xz-icon="check" data-size="sm"></i>Mark as done</button>
+        </div>
+        <div class="xz-field"><label class="xz-label" for="ls-notes">Your notes</label><textarea class="xz-textarea" id="ls-notes" rows="3" placeholder="Notes for this lesson"></textarea></div>
+      </div>
+      <nav class="xz-lesson__side" aria-label="Lessons in Data Analytics">
+        <p class="xz-lesson__count">0 of 5 done</p>
+        <ol class="xz-lesson__list">
+          <li><a href="#lesson-player" data-src="media/sample-video.webm" aria-current="true"><span class="xz-lesson__name">Reading a sales chart</span><span class="xz-lesson__time">4:12</span></a></li>
+          <li><a href="#lesson-player" data-src="media/sample-video.webm"><span class="xz-lesson__name">Cells, ranges and formulas</span><span class="xz-lesson__time">9:40</span></a></li>
+          <li><a href="#lesson-player" data-src="media/sample-video.webm"><span class="xz-lesson__name">Pivot tables</span><span class="xz-lesson__time">12:05</span></a></li>
+          <li><a href="#lesson-player" data-src="media/sample-video.webm"><span class="xz-lesson__name">Lookups</span><span class="xz-lesson__time">8:30</span></a></li>
+          <li><a href="#lesson-player" data-src="media/sample-video.webm"><span class="xz-lesson__name">Your first dashboard</span><span class="xz-lesson__time">15:20</span></a></li>
+        </ol>
+      </nav>
+    </div>
+  </div>
+  <div class="doc-table-wrap"><table class="doc-table">
+    <thead><tr><th>Class or attribute</th><th>Use</th></tr></thead>
+    <tbody>
+      <tr><td><code>data-xz-lesson</code></td><td>On the holder, with the course id, under which done lessons are kept.</td></tr>
+      <tr><td><code>xz-lesson__main</code></td><td>The player, the title, Mark as done and anything else, such as notes.</td></tr>
+      <tr><td><code>data-xz-player</code></td><td>The kit's video player, from the main script.</td></tr>
+      <tr><td><code>xz-lesson__title</code></td><td>Shows the chosen lesson's name.</td></tr>
+      <tr><td><code>data-xz-lesson-done</code></td><td>On the Mark as done button.</td></tr>
+      <tr><td><code>xz-lesson__side</code></td><td>The list of lessons, in a <code>nav</code> with an <code>aria-label</code>.</td></tr>
+      <tr><td><code>xz-lesson__count</code></td><td>Shows how many are done.</td></tr>
+      <tr><td><code>xz-lesson__list a</code></td><td>Each lesson: a link to its own page, with <code>data-src</code> for its video, <code>xz-lesson__name</code> and <code>xz-lesson__time</code>.</td></tr>
+      <tr><td><code>xz:lesson</code></td><td>Event with <code>{ index, done }</code> when a lesson is chosen or marked.</td></tr>
+    </tbody>
+  </table></div>
+  <p>Each lesson is announced with its name and, once ticked, "done". On a narrow screen the list goes under the video.</p>
+</section>
+
+<!-- ================= ATTENDANCE ================= -->
+<section class="doc-section" id="attendance" data-doc-file="apps">
+  <h2>Attendance grid</h2>
+  <p>A class's attendance for the week: each cell is Present, Absent, Late or not marked yet. Click a cell to go round them, or type P, A or L. The share present for each student updates as you mark, and the grid posts with a normal form.</p>
+  <p>Its behaviour lives in <code class="xz-code">xsenze-apps.min.js</code>, with the chat and the quiz: load it after the main script. Without it, the table shows the letters as they are.</p>
+  <div class="doc-example" data-layout="block" data-widths="on">
+    <div class="xz-table-wrap" style="width: 100%">
+      <table class="xz-table" data-xz-attendance>
+        <caption>Batch B-14, week of 1 December 2026</caption>
+        <thead><tr><th scope="col">Learner</th><th scope="col" data-date="2026-12-01">Mon 1</th><th scope="col" data-date="2026-12-02">Tue 2</th><th scope="col" data-date="2026-12-03">Wed 3</th><th scope="col" data-date="2026-12-04">Thu 4</th><th scope="col" data-date="2026-12-05">Fri 5</th><th scope="col" class="xz-table__num">Present</th></tr></thead>
+        <tbody>
+        <tr data-student="s1"><th scope="row">Ananya Iyer</th><td data-date="2026-12-01">P</td><td data-date="2026-12-02">P</td><td data-date="2026-12-03">L</td><td data-date="2026-12-04">P</td><td data-date="2026-12-05">P</td><td class="xz-table__num xz-attendance__total"></td></tr>
+        <tr data-student="s2"><th scope="row">Rohan Kulkarni</th><td data-date="2026-12-01">P</td><td data-date="2026-12-02">A</td><td data-date="2026-12-03">P</td><td data-date="2026-12-04">P</td><td data-date="2026-12-05">A</td><td class="xz-table__num xz-attendance__total"></td></tr>
+        <tr data-student="s3"><th scope="row">Meera Nair</th><td data-date="2026-12-01">P</td><td data-date="2026-12-02">P</td><td data-date="2026-12-03">P</td><td data-date="2026-12-04">P</td><td data-date="2026-12-05"></td><td class="xz-table__num xz-attendance__total"></td></tr>
+        <tr data-student="s4"><th scope="row">Arjun Mehta</th><td data-date="2026-12-01">L</td><td data-date="2026-12-02">P</td><td data-date="2026-12-03">A</td><td data-date="2026-12-04">P</td><td data-date="2026-12-05"></td><td class="xz-table__num xz-attendance__total"></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="xz-attendance__legend"><span><strong>P</strong> Present</span><span><strong>A</strong> Absent</span><span><strong>L</strong> Late</span><span>Arrow keys move between cells; Delete clears one.</span></p>
+  </div>
+  <div class="doc-table-wrap"><table class="doc-table">
+    <thead><tr><th>Class or attribute</th><th>Use</th></tr></thead>
+    <tbody>
+      <tr><td><code>data-xz-attendance</code></td><td>On a <code>table</code>.</td></tr>
+      <tr><td><code>th[data-date]</code></td><td>Each date in the head, with the date as YYYY-MM-DD.</td></tr>
+      <tr><td><code>tr[data-student]</code></td><td>Each student's row, with their id; the hidden fields are named <code>attendance[id][date]</code>.</td></tr>
+      <tr><td><code>td[data-date]</code></td><td>Each mark: P, A, L or empty. <code>data-name</code> gives the field another name.</td></tr>
+      <tr><td><code>xz-attendance__total</code></td><td>A cell at the end of the row for the share present (late counts as present).</td></tr>
+      <tr><td><code>xz:attendance</code></td><td>Event with <code>{ student, date, value }</code> on each change.</td></tr>
+    </tbody>
+  </table></div>
+  <p>The grid is one tab stop: arrow keys move inside it, Home and End go to the start and end of a row, and each cell is read as "Ananya Iyer, Mon 1: Present". Colour is never the only sign: every mark is a letter.</p>
+</section>
+
+<!-- ================= LEADERBOARD ================= -->
+<section class="doc-section" id="leaderboard">
+  <h2>Leaderboard</h2>
+  <p>A ranked list for a class or a quiz: the top three stand out, each row shows the points as a bar and the change since last week, and the learner's own row is marked.</p>
+  <div class="doc-example" data-layout="block" data-doc-custom='[{"label":"Your row","type":"switch","el":".xz-leaderboard__row:nth-child(4)","class":"is-you"},{"label":"First name","type":"text","el":".xz-leaderboard__row:first-child .xz-leaderboard__name","text":true}]'>
+    <ol class="xz-leaderboard" aria-label="Batch B-14, points this term" style="width: min(100%, 30rem)">
+      <li class="xz-leaderboard__row">
+        <span class="xz-leaderboard__rank">1</span>
+        <span class="xz-avatar xz-avatar--sm xz-avatar--round" aria-hidden="true">PN</span>
+        <span class="xz-leaderboard__who"><span class="xz-leaderboard__name">Priya Nair</span><span class="xz-leaderboard__bar" aria-hidden="true"><span style="--xz-points: 98%"></span></span></span>
+        <span class="xz-leaderboard__points">980<span class="xz-leaderboard__change is-up">▲ 2<span class="xz-sr-only"> places up</span></span></span>
+      </li>
+      <li class="xz-leaderboard__row">
+        <span class="xz-leaderboard__rank">2</span>
+        <span class="xz-avatar xz-avatar--sm xz-avatar--round" aria-hidden="true">AM</span>
+        <span class="xz-leaderboard__who"><span class="xz-leaderboard__name">Arjun Mehta</span><span class="xz-leaderboard__bar" aria-hidden="true"><span style="--xz-points: 94%"></span></span></span>
+        <span class="xz-leaderboard__points">940<span class="xz-leaderboard__change">No change<span class="xz-sr-only"></span></span></span>
+      </li>
+      <li class="xz-leaderboard__row">
+        <span class="xz-leaderboard__rank">3</span>
+        <span class="xz-avatar xz-avatar--sm xz-avatar--round" aria-hidden="true">AI</span>
+        <span class="xz-leaderboard__who"><span class="xz-leaderboard__name">Ananya Iyer</span><span class="xz-leaderboard__bar" aria-hidden="true"><span style="--xz-points: 91%"></span></span></span>
+        <span class="xz-leaderboard__points">910<span class="xz-leaderboard__change is-down">▼ 1<span class="xz-sr-only"> places down</span></span></span>
+      </li>
+      <li class="xz-leaderboard__row is-you" aria-current="true">
+        <span class="xz-leaderboard__rank">4</span>
+        <span class="xz-avatar xz-avatar--sm xz-avatar--round" aria-hidden="true">RK</span>
+        <span class="xz-leaderboard__who"><span class="xz-leaderboard__name">Rohan Kulkarni (you)</span><span class="xz-leaderboard__bar" aria-hidden="true"><span style="--xz-points: 87%"></span></span></span>
+        <span class="xz-leaderboard__points">870<span class="xz-leaderboard__change is-up">▲ 3<span class="xz-sr-only"> places up</span></span></span>
+      </li>
+      <li class="xz-leaderboard__row">
+        <span class="xz-leaderboard__rank">5</span>
+        <span class="xz-avatar xz-avatar--sm xz-avatar--round" aria-hidden="true">MI</span>
+        <span class="xz-leaderboard__who"><span class="xz-leaderboard__name">Meera Iyer</span><span class="xz-leaderboard__bar" aria-hidden="true"><span style="--xz-points: 82%"></span></span></span>
+        <span class="xz-leaderboard__points">820<span class="xz-leaderboard__change is-down">▼ 2<span class="xz-sr-only"> places down</span></span></span>
+      </li>
+    </ol>
+  </div>
+  <div class="doc-table-wrap"><table class="doc-table">
+    <thead><tr><th>Class or attribute</th><th>Use</th></tr></thead>
+    <tbody>
+      <tr><td><code>xz-leaderboard</code></td><td>On an <code>ol</code>, with an <code>aria-label</code>.</td></tr>
+      <tr><td><code>xz-leaderboard__row</code></td><td>Each row. <code>is-you</code> and <code>aria-current="true"</code> mark the learner's own.</td></tr>
+      <tr><td><code>xz-leaderboard__rank</code></td><td>The place; the first three get a ring.</td></tr>
+      <tr><td><code>xz-leaderboard__name</code></td><td>The name; long names are cut with an ellipsis.</td></tr>
+      <tr><td><code>xz-leaderboard__bar</code></td><td>The bar, with <code>--xz-points</code> as a share of the top score.</td></tr>
+      <tr><td><code>xz-leaderboard__points</code></td><td>The points, with <code>xz-leaderboard__change</code> under them: <code>is-up</code> or <code>is-down</code>.</td></tr>
+    </tbody>
+  </table></div>
+  <p>CSS only. Say what the points are for and over what time, and keep the change in words for screen readers, as above.</p>
+</section>
+
 </main>
 </div>
 <footer data-doc-footer></footer>

@@ -9,14 +9,15 @@ Page: https://xsenze-ui.vercel.app/docs/roadmap.html
 Built and in the [changelog](https://xsenze-ui.vercel.app/docs/changelog.html#unreleased), coming in the next version:
 
 - Room in the main script: the calendar month view, tree view and rich text editor moved into the optional apps file, so the main script went from 47.2 KB to 43.2 KB
+- Learning pieces: course card, lesson player, attendance grid and leaderboard
 
 ## Next
 
-- Learning pieces: course card, lesson player, attendance grid, leaderboard
+- App screens that use the learning pieces: a course page, a teacher's attendance day and a class leaderboard
+- Swipe actions, action sheets and pull to refresh on phones
 
 ## Later
 
-- Swipe actions, action sheets and pull to refresh on phones
 - Publishing to the npm registry, and Tailwind and SCSS token exports
 - Bundled Noto Sans for Indian scripts, and text expansion rules
 - Visual regression tests and a browser support table

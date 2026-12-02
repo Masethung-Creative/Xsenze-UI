@@ -133,6 +133,13 @@ Parts are plain HTML with `xz-` classes and `data-xz-` attributes; the script st
 - [Chat and AI](https://xsenze-ui.vercel.app/docs/components/chat.md): A message list and a prompt box, for a help desk, a mentor chat or an AI assistant. (Apps file)
 - [Quiz and questionnaire](https://xsenze-ui.vercel.app/docs/components/quiz.md): A test or a survey, one question at a time, with a count, a progress bar, Flag for review and a review grid before submitting. (Apps file)
 
+### Learning
+
+- [Course card](https://xsenze-ui.vercel.app/docs/components/course-card.md): A course in a catalogue or on a learner's dashboard: its cover and level, title, trainer, length and lessons, and either the learner's progress with Continue, or the price with Enrol.
+- [Lesson player](https://xsenze-ui.vercel.app/docs/components/lesson-player.md): A course's lessons beside the video: choose a lesson and it plays, mark it as done, and see how many are done. (Apps file)
+- [Attendance grid](https://xsenze-ui.vercel.app/docs/components/attendance.md): A class's attendance for the week: each cell is Present, Absent, Late or not marked yet. (Apps file)
+- [Leaderboard](https://xsenze-ui.vercel.app/docs/components/leaderboard.md): A ranked list for a class or a quiz: the top three stand out, each row shows the points as a bar and the change since last week, and the learner's own row is marked.
+
 ## Forms
 
 ### Fields
