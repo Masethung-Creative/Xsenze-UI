@@ -28,6 +28,7 @@ export default {
     // Ready themes drawn with the Create page's maths, and every icon with search by meaning.
     { file: 'themes.html', label: 'Themes', kind: 'page' },
     { file: 'icons.html', label: 'Icons', kind: 'page' },
+    { file: 'backgrounds.html', label: 'Background builder', kind: 'page' },
     // The AI kit: a setup file, looks, briefs and recipes, written by hand in docs/ai/*.md.
     { file: 'ai.html', label: 'For AI tools', kind: 'guide' },
     // Tools: a page builder made of the Sections, and the parts saved in this browser.

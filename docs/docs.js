@@ -32,6 +32,7 @@
     ['use-cases', 'Use cases', 'use-cases.html'],
     ['ai', 'For AI tools', 'ai.html'],
     ['builder', 'Page builder', 'builder.html'],
+    ['backgrounds', 'Background builder', 'backgrounds.html'],
     ['saved', 'Saved', 'saved.html'],
     ['changelog', 'Changelog', 'changelog.html'],
     ['roadmap', 'Roadmap', 'roadmap.html'],

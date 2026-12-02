@@ -6,7 +6,7 @@
 //     listen. Hidden where it cannot. Event: xz:voice { text }.
 //   data-xz-weight: letters grow heavier near the pointer (with a variable font).
 //   data-xz-countup: a number counts up to the value written in it when it comes on screen.
-//   data-xz-canvasbg="waves | lines | dots": a moving background drawn behind the box's content.
+//   data-xz-canvasbg="waves | lines | dots": a moving background drawn behind the box's content; --xz-bg-pace sets its speed.
 import { $$, ready, clamp, finePointer } from '../shared.js';
 
 export function initMore(root, H) {
@@ -191,6 +191,7 @@ export function initMore(root, H) {
     let h = 0;
     let ink = '#888';
     let glow = '#f60';
+    let pace = 1;
     const size = () => {
       const dpr = Math.min(2, devicePixelRatio || 1);
       w = box.clientWidth;
@@ -201,10 +202,11 @@ export function initMore(root, H) {
       const cs = getComputedStyle(box);
       ink = cs.color;
       glow = cs.getPropertyValue('--xz-accent-2').trim() || glow;
+      pace = parseFloat(cs.getPropertyValue('--xz-bg-pace')) || 1;
     };
     const draw = (t) => {
       ctx.clearRect(0, 0, w, h);
-      const s = t / 1000;
+      const s = t / 1000 / pace;
       if (kind === 'dots') {
         const gap = 22;
         for (let x = gap / 2; x < w; x += gap)

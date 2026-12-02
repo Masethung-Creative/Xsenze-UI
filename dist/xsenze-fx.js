@@ -4962,6 +4962,7 @@ gl_FragColor=vec4(mix(c,mix(uPaper,uInk,on*d*.72),m),1.);}`;
       let h = 0;
       let ink = "#888";
       let glow = "#f60";
+      let pace = 1;
       const size = () => {
         const dpr = Math.min(2, devicePixelRatio || 1);
         w = box.clientWidth;
@@ -4972,10 +4973,11 @@ gl_FragColor=vec4(mix(c,mix(uPaper,uInk,on*d*.72),m),1.);}`;
         const cs = getComputedStyle(box);
         ink = cs.color;
         glow = cs.getPropertyValue("--xz-accent-2").trim() || glow;
+        pace = parseFloat(cs.getPropertyValue("--xz-bg-pace")) || 1;
       };
       const draw = (t) => {
         ctx.clearRect(0, 0, w, h);
-        const s = t / 1e3;
+        const s = t / 1e3 / pace;
         if (kind === "dots") {
           const gap = 22;
           for (let x = gap / 2; x < w; x += gap)

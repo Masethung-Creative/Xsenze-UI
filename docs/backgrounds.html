@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Background builder · Xsenze UI Kit</title>
+<meta name="description" content="Pick one of the kit's backgrounds, set its colours, pace and size, see it behind a hero in light or dark, and copy the section.">
+<link rel="stylesheet" href="../dist/xsenze.css">
+<link rel="stylesheet" href="../dist/xsenze-fx.css">
+<link rel="stylesheet" href="docs.css">
+<script src="site.generated.js" defer></script>
+<script src="docs.js" defer></script>
+<script src="backgrounds.js" defer></script>
+<script src="../dist/xsenze.js" defer></script>
+<script src="../dist/xsenze-fx.js" defer></script>
+</head>
+<body class="doc" data-page="backgrounds">
+<a class="xz-skip-link" href="#main">Skip to content</a>
+<header data-doc-header></header>
+<div class="doc-layout">
+<aside class="doc-toc" data-doc-toc></aside>
+<main id="main" class="doc-main">
+
+<header class="doc-hero">
+  <p class="xz-overline">Background builder</p>
+  <h1 class="xz-h1">Tune a background, then copy it</h1>
+  <p class="xz-lead">Pick one of the kit's <a class="xz-link" href="effects.html#family-backgrounds">backgrounds</a>, set its colours, pace and size, and see it behind a hero in light or dark. The code is the whole section, ready to paste.</p>
+</header>
+
+<section class="doc-section" id="build" data-doc-bgbuilder>
+  <h2>Build</h2>
+  <div class="doc-bgbuilder">
+    <form class="doc-bgbuilder__panel" aria-label="Background settings" onsubmit="return false">
+      <fieldset class="xz-fieldset"><legend>Background</legend><div class="doc-bgkinds" data-bg-kinds></div></fieldset>
+      <div class="xz-field" data-bg-when="colours"><span class="xz-label">Colours</span>
+        <div class="xz-row xz-gap-2">
+          <input type="color" data-bg-set="a" aria-label="First colour">
+          <input type="color" data-bg-set="b" aria-label="Second colour">
+          <input type="color" data-bg-set="c" aria-label="Third colour">
+        </div>
+      </div>
+      <div class="xz-field" data-bg-when="glow"><label class="xz-label" for="bg-glow">Glow colour</label><input type="color" id="bg-glow" data-bg-set="glow"></div>
+      <div class="xz-field" data-bg-when="pace"><div class="xz-row xz-row--between"><label class="xz-label" for="bg-pace">Pace</label><output for="bg-pace" data-bg-out="pace"></output></div><input class="xz-slider" id="bg-pace" type="range" min="0.25" max="3" step="0.25" data-bg-set="pace"><p class="xz-help">1× is the kit's pace; 2× takes twice as long.</p></div>
+      <div class="xz-field" data-bg-when="grid"><div class="xz-row xz-row--between"><label class="xz-label" for="bg-grid">Grid size</label><output for="bg-grid" data-bg-out="grid"></output></div><input class="xz-slider" id="bg-grid" type="range" min="1" max="5" step="0.5" data-bg-set="grid"></div>
+      <label class="xz-toggle" data-bg-when="pan"><input type="checkbox" role="switch" data-bg-set="pan"><span>Moves slowly</span></label>
+      <div class="xz-field"><label class="xz-label" for="bg-title">Heading</label><input class="xz-input" id="bg-title" type="text" data-bg-set="title"></div>
+      <fieldset class="xz-fieldset"><legend>Theme</legend>
+        <div class="xz-segmented" role="radiogroup" aria-label="Theme of the preview">
+          <label><input type="radio" name="bg-theme" value="light" data-bg-set="theme"><span><i data-xz-icon="sun" data-size="sm"></i>Light</span></label>
+          <label><input type="radio" name="bg-theme" value="dark" data-bg-set="theme"><span><i data-xz-icon="moon" data-size="sm"></i>Dark</span></label>
+        </div>
+      </fieldset>
+      <p class="xz-help" data-bg-note hidden>Stars are made for a dark band; on a light page they barely show.</p>
+      <div class="xz-row xz-gap-2" style="flex-wrap: wrap">
+        <button class="xz-btn xz-btn--primary" type="button" data-bg-copy><i data-xz-icon="copy" data-size="sm"></i><span>Copy code</span></button>
+        <button class="xz-btn xz-btn--ghost" type="button" data-bg-reset><i data-xz-icon="rotate-ccw" data-size="sm"></i>Start again</button>
+      </div>
+      <p class="xz-sr-only" role="status" data-bg-status></p>
+    </form>
+    <div class="doc-bgbuilder__stage">
+      <div class="doc-bgbuilder__preview" data-bg-preview></div>
+      <label class="xz-label" for="bg-code">Code</label>
+      <textarea class="xz-textarea doc-bgbuilder__code" id="bg-code" rows="12" readonly spellcheck="false" data-bg-code></textarea>
+    </div>
+  </div>
+</section>
+
+</main>
+</div>
+<footer data-doc-footer></footer>
+</body>
+</html>

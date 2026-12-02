@@ -49,6 +49,14 @@
 .xz-device__screen { position: relative; overflow: hidden; aspect-ratio: 9 / 19.5; background: var(--xz-bg); border-radius: calc(var(--xz-device-width) * 0.12); }
 .xz-device__screen > img { display: block; width: 100%; height: 100%; object-fit: cover; }
 
+/* --xz-bg-pace slows (2 is half speed) or speeds up (0.5) any of the moving backgrounds. */
+.xz-aurora::before { animation-duration: calc(18s * var(--xz-bg-pace, 1)); }
+.xz-gridlines--pan::before { animation-duration: calc(30s * var(--xz-bg-pace, 1)); }
+.xz-beams::before { animation-duration: calc(14s * var(--xz-bg-pace, 1)); }
+.xz-stripes { animation-duration: calc(1.2s * var(--xz-bg-pace, 1)); }
+.xz-rings::before { animation-duration: calc(6s * var(--xz-bg-pace, 1)); }
+.xz-stars::before { animation-duration: calc(4s * var(--xz-bg-pace, 1)); }
+
 [data-xz-motion="off"] :is(.xz-aurora, .xz-gridlines, .xz-beams, .xz-rings, .xz-stars)::before, [data-xz-motion="off"] .xz-stripes { animation: none; }
 @media (prefers-reduced-motion: reduce) { :is(.xz-aurora, .xz-gridlines, .xz-beams, .xz-rings, .xz-stars)::before, .xz-stripes { animation: none; } }
 @media (forced-colors: active) { :is(.xz-aurora, .xz-gridlines, .xz-beams, .xz-mesh, .xz-rings, .xz-stars)::before { display: none; } }
