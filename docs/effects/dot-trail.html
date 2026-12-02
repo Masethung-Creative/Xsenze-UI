@@ -44,7 +44,7 @@
   <h1>Dot trail</h1>
   <p class="doc-family-note"><i data-xz-icon="layers" data-size="sm"></i><span>Part of the dot family: the <a class="xz-link" href="../blocks.html#dotfield">dot field</a> drifts on its own, the <a class="xz-link" href="dot-picture.html">dot-matrix picture</a> draws a photo; this one follows the pointer.</span></p>
   <p>The pointer leaves a ring of halftone dots behind it that thins out and fades in about a second, and a press or tap sends out a wave: a ring of dots that runs out like a ripple on water to the far edges of the box, thinning as it goes. Put <code class="xz-code">data-xz-dottrail</code> on a section, or on <code class="xz-code">&lt;body&gt;</code> for the whole window. The dots sit behind the content and never catch the pointer.</p>
-  <div class="doc-example" data-layout="block">
+  <div class="doc-example" data-doc-custom='[{"label":"Gap between dots","type":"range","el":"[data-xz-dottrail]","min":6,"max":30,"step":1,"value":"14","unit":"px","attr":"data-xz-dottrail"},{"label":"Words","type":"text","el":"p","text":true}]' data-layout="block">
     <div class="xz-texture xz-texture--halftone" data-xz-dottrail style="display: grid; place-items: center; width: 100%; min-height: 18rem; padding: var(--xz-space-6); background: var(--xz-surface); border-radius: var(--xz-radius-lg); text-align: center">
       <p class="xz-h3" style="margin: 0">Move the pointer here, or press</p>
     </div>

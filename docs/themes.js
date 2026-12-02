@@ -4,21 +4,8 @@
   const box = document.querySelector('[data-doc-themes]');
   const T = window.XZ_THEME;
   if (!box || !T) return;
-  // name, one line, preset (base.colour.heading.body.corners.icons), and the AI kit look it suits.
-  const THEMES = [
-    ['xsenze', 'Xsenze', 'Black and white with square-ish corners: the kit as it ships.', 'grey.mono.grotesk.grotesk.4.regular'],
-    ['ember', 'Ember', 'The kit with an orange main colour, for a brand that wants warmth.', 'grey.orange.grotesk.grotesk.4.regular'],
-    ['friendly-school', 'Friendly school', 'Warm greys, coral and soft corners, for a school talking to parents.', 'warm.coral.grotesk.system.12.regular', 'friendly-school'],
-    ['calm-campus', 'Calm campus', 'Cool greys, blue and light icons, for a college or learning platform.', 'cool.blue.system.system.8.thin', 'calm-campus'],
-    ['clinic', 'Clinic', 'Green on cool greys with rounded corners, for health and care.', 'cool.green.system.system.12.regular'],
-    ['ledger', 'Ledger', 'Blue, square corners and figures in mono, for money and records.', 'grey.blue.mono.system.0.thin', 'ledger-clean'],
-    ['night-launch', 'Night launch', 'Violet with pill buttons, made for dark launch pages.', 'cool.violet.grotesk.grotesk.pill.regular', 'night-launch'],
-    ['terminal', 'Terminal', 'Green in mono with square corners and heavy icons, for developer tools.', 'grey.green.mono.mono.0.bold', 'dark-console'],
-    ['paper-ink', 'Paper and ink', 'Warm greys in black and white with square corners, for print-like pages.', 'warm.mono.grotesk.system.0.thin', 'paper-and-ink'],
-    ['bright-retail', 'Bright retail', 'Orange with pill buttons and bold icons, for a shop.', 'warm.orange.system.system.pill.bold', 'bright-retail'],
-    ['studio', 'Studio', 'Violet with mono headings and thin icons, for a design studio.', 'grey.violet.mono.grotesk.4.thin', 'studio-paper'],
-    ['coral-pop', 'Coral pop', 'Coral on cool greys with pills and bold icons, for an app launch.', 'cool.coral.grotesk.grotesk.pill.bold'],
-  ];
+  // The twelve ready themes live with the theme maths in create.js, so the Create page offers the same ones.
+  const THEMES = T.READY;
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   const style = document.createElement('style');
   document.head.append(style);

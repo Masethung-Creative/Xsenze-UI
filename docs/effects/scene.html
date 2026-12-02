@@ -43,7 +43,7 @@
   <h1>2.5D scene</h1>
   <p>Flat photos and words on layers at different depths, seen through one camera. The scene turns a little towards the pointer, so near layers move more than far ones. With <code class="xz-code">data-xz-scene="scroll"</code> the section grows tall, the view stays on screen, and the camera moves forward through the layers as the page scrolls: near layers pass by and fade, far ones come closer. It is the light, no-model stand-in for a 3D scene.</p>
   <p>Each layer gets a depth in <code class="xz-code">data-xz-z</code>: 0 is the screen, negative numbers are further back. A far layer is scaled up so that, at rest, it fills the same space as a near one.</p>
-  <div class="doc-example" data-layout="block">
+  <div class="doc-example" data-doc-custom='[{"label":"Height","type":"range","el":"[data-xz-scene]","min":20,"max":40,"step":1,"value":"30","unit":"rem","var":"--xz-scene-height"}]' data-layout="block">
     <div data-xz-scene style="--xz-scene-height: 30rem; width: 100%">
       <div class="xz-scene__view">
         <div class="xz-scene__stage">

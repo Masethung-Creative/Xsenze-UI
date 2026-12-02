@@ -44,7 +44,7 @@
 <section class="doc-section" id="scroll-area">
   <h1>Scroll area</h1>
   <p>A box with its own thin scrollbar, for a long list inside a card, a menu or a side panel, so the page around it stays put. Name it with <code class="xz-code">aria-label</code>: the script makes it a region and lets keyboard users reach it with Tab when it scrolls, then scroll it with the arrow keys. <code class="xz-code">xz-scroll--fade</code> softens the edges that have more to scroll to, and <code class="xz-code">xz-scroll--x</code> scrolls sideways.</p>
-  <div class="doc-example" data-layout="block">
+  <div class="doc-example" data-doc-custom='[{"label":"Height","type":"range","el":".xz-scroll","min":8,"max":20,"step":1,"value":"13","unit":"rem","var":"--xz-scroll-height"},{"label":"Fade at the edges","type":"switch","el":".xz-scroll","class":"xz-scroll--fade"}]' data-layout="block">
     <div class="xz-card" style="max-width: 22rem">
       <div class="xz-card__header"><span class="xz-card__title">Batch B-14</span><span class="xz-badge">32 learners</span></div>
       <div class="xz-scroll xz-scroll--fade" aria-label="Learners in Batch B-14" style="--xz-scroll-height: 13rem">

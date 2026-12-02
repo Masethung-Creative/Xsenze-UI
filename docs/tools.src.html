@@ -303,7 +303,7 @@
 
   <h3 id="panel--rows">Rows and cells</h3>
   <p>Any child after the first gets a hairline above it. Put rows side by side in <code class="xz-code">xz-panel__cells</code>; on phones they stack.</p>
-  <div class="doc-example">
+  <div class="doc-example" data-doc-custom='[{"label":"Title","type":"text","el":"#pn-appearance","text":true}]'>
     <section class="xz-panel" aria-labelledby="pn-appearance" style="flex: 1 1 19rem; max-width: 26rem">
       <header class="xz-panel__head">
         <i data-xz-icon="sliders-horizontal" data-size="sm"></i>
@@ -479,7 +479,7 @@
 <section class="doc-section" id="split-view">
   <h2>Split view</h2>
   <p>Two panes with a handle between them: a list and its detail, a question and its answer, a form and its preview. Drag the handle, or focus it and use the arrow keys; Shift moves further, Home and End go to the limits, and Enter folds the first pane away and back. A name remembers the size on this device. On phones the panes stack.</p>
-  <div class="doc-example" data-layout="block">
+  <div class="doc-example" data-doc-custom='[{"label":"Where it divides","type":"range","el":".xz-split","min":20,"max":60,"step":1,"value":"34","unit":"%","var":"--xz-split"}]' data-layout="block">
     <div class="xz-split" data-xz-split="docs-lessons" data-xz-label="Resize the lesson list" style="--xz-split: 34%; height: 17rem; border: 1px solid var(--xz-border); border-radius: var(--xz-radius-surface)">
       <nav class="xz-split__pane" aria-label="Lessons">
         <ul class="xz-sidebar__nav" style="padding-block: var(--xz-space-2)">
@@ -528,7 +528,7 @@
 
   <h3 id="measure--lines">Measure lines</h3>
   <p>Width and height lines around a box. Set the box's shape with <code class="xz-code">--xz-ratio</code>.</p>
-  <div class="doc-example">
+  <div class="doc-example" data-doc-custom='[{"label":"Width","type":"range","el":".xz-measure","min":12,"max":24,"step":0.5,"value":"17","unit":"rem","var":"--xz-measure-width"},{"label":"Name","type":"text","el":".xz-measure__box strong","text":true}]'>
     <figure class="xz-measure xz-measure--fit" style="--xz-measure-width: 17rem">
       <span class="xz-measure__x">85.6 mm</span>
       <span class="xz-measure__y"><span>54 mm</span></span>
@@ -615,7 +615,7 @@
   <h3 id="colour--field">Colour field</h3>
   <p class="doc-family-note"><i data-xz-icon="layers" data-size="sm"></i><span>Part of the <a class="xz-link" href="forms/inputs.html#inputs--family">inputs family</a>: every input side by side.</span></p>
   <p>A swatch that opens the system picker, a box that takes any CSS colour (hex, <code class="xz-code">rgb()</code>, <code class="xz-code">hsl()</code>, <code class="xz-code">oklch()</code> or a name) and, in browsers that have one, an eyedropper. Set the value it writes with <code class="xz-code">data-xz-color="oklch"</code>.</p>
-  <div class="doc-example">
+  <div class="doc-example" data-doc-custom='[{"label":"First label","type":"text","el":"label[for=\"cf-brand\"]","text":true}]'>
     <div class="xz-field" style="flex: 1 1 16rem; max-width: 20rem">
       <label class="xz-label" for="cf-brand">Brand colour</label>
       <div class="xz-colorfield" data-xz-color id="cf-brand-wrap"><input type="color" value="#ff6300" aria-label="Pick the brand colour"><input class="xz-input" id="cf-brand" name="brand" value="#FF6300" spellcheck="false" autocomplete="off"></div>
@@ -689,7 +689,7 @@
 
   <h3 id="maths--text">Maths in text</h3>
   <p>The area of a circle is <span data-xz-math>pi r^2</span>, and its roots are</p>
-  <div class="doc-example" data-layout="stack">
+  <div class="doc-example" data-doc-custom='[{"label":"Formula","type":"text","el":"[data-xz-math]","text":true}]' data-layout="stack">
     <p class="xz-math--block" data-xz-math>x = (-b ± sqrt(b^2 - 4ac))/(2a)</p>
   </div>
   <div class="doc-table-wrap"><table class="doc-table">
@@ -745,7 +745,7 @@
 
   <h3 id="text-tools--code">Code block</h3>
   <p>Code with its language and a copy button. <code class="xz-code">--lines</code> numbers the lines; <code class="xz-code">is-marked</code> picks one out.</p>
-  <div class="doc-example" data-layout="stack">
+  <div class="doc-example" data-doc-custom='[{"label":"Language label","type":"text","el":".xz-codeblock__lang","text":true}]' data-layout="stack">
     <figure class="xz-codeblock" style="max-width: 36rem">
       <figcaption class="xz-codeblock__bar"><span class="xz-codeblock__lang">python</span><button class="xz-btn xz-btn--ghost xz-btn--sm" type="button" data-xz-copy-target="#cb-average"><i data-xz-icon="copy" data-size="sm"></i>Copy</button></figcaption>
       <pre class="xz-codeblock__pre" tabindex="0"><code id="cb-average">marks = [72, 85, 64, 91]

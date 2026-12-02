@@ -31,9 +31,35 @@
     pill: { label: 'Pill', control: '9999px', surface: '16px' },
   };
   const ICONS = { thin: { label: 'Thin', width: 1.5 }, regular: { label: 'Regular', width: 1.75 }, bold: { label: 'Bold', width: 2.25 } };
-  const OPTIONS = { base: BASES, theme: THEMES, heading: FONTS, body: FONTS, radius: RADII, icon: ICONS };
-  const ORDER = ['base', 'theme', 'heading', 'body', 'radius', 'icon'];
-  const DEFAULTS = { base: 'grey', theme: 'mono', heading: 'grotesk', body: 'grotesk', radius: '4', icon: 'regular', mode: 'dark' };
+  // Chart colours: the eight data colours (--xz-viz-1 to -8). "kit" keeps the kit's own; "brand" turns the main colour
+  // round the colour wheel; the rest are fixed sets. Each is darkened (light) or lightened (dark) until every colour
+  // reaches 3:1 against the surface, the contrast that marks and lines need.
+  const CHARTS = {
+    kit: { label: 'Kit colours', colors: ['#db5200', '#2563eb', '#16a34a', '#9333ea', '#0891b2', '#db2777'] },
+    brand: { label: 'From the main colour', colors: null },
+    cool: { label: 'Cool', colors: ['#2563eb', '#0d9488', '#7c3aed', '#0891b2', '#4f46e5', '#059669', '#0284c7', '#64748b'] },
+    warm: { label: 'Warm', colors: ['#dc2626', '#ea580c', '#d97706', '#db2777', '#b45309', '#e11d48', '#c2410c', '#78716c'] },
+    earth: { label: 'Earth', colors: ['#8a5a2b', '#5f7a3a', '#3f6e7a', '#a0522d', '#7a4e6b', '#2f6b4f', '#6b5b3e', '#8c8c7a'] },
+    mono: { label: 'Greys and one colour', colors: null },
+  };
+  const OPTIONS = { base: BASES, theme: THEMES, heading: FONTS, body: FONTS, radius: RADII, icon: ICONS, chart: CHARTS };
+  const ORDER = ['base', 'theme', 'heading', 'body', 'radius', 'icon', 'chart'];
+  const DEFAULTS = { base: 'grey', theme: 'mono', heading: 'grotesk', body: 'grotesk', radius: '4', icon: 'regular', chart: 'kit', mode: 'dark' };
+  // Ready themes, the same twelve as the Themes page: id, name, line, preset and the AI kit look that suits it.
+  const READY = [
+    ['xsenze', 'Xsenze', 'Black and white with square-ish corners: the kit as it ships.', 'grey.mono.grotesk.grotesk.4.regular'],
+    ['ember', 'Ember', 'The kit with an orange main colour, for a brand that wants warmth.', 'grey.orange.grotesk.grotesk.4.regular'],
+    ['friendly-school', 'Friendly school', 'Warm greys, coral and soft corners, for a school talking to parents.', 'warm.coral.grotesk.system.12.regular.warm', 'friendly-school'],
+    ['calm-campus', 'Calm campus', 'Cool greys, blue and light icons, for a college or learning platform.', 'cool.blue.system.system.8.thin.cool', 'calm-campus'],
+    ['clinic', 'Clinic', 'Green on cool greys with rounded corners, for health and care.', 'cool.green.system.system.12.regular.cool'],
+    ['ledger', 'Ledger', 'Blue, square corners and figures in mono, for money and records.', 'grey.blue.mono.system.0.thin.mono', 'ledger-clean'],
+    ['night-launch', 'Night launch', 'Violet with pill buttons, made for dark launch pages.', 'cool.violet.grotesk.grotesk.pill.regular.brand', 'night-launch'],
+    ['terminal', 'Terminal', 'Green in mono with square corners and heavy icons, for developer tools.', 'grey.green.mono.mono.0.bold.brand', 'dark-console'],
+    ['paper-ink', 'Paper and ink', 'Warm greys in black and white with square corners, for print-like pages.', 'warm.mono.grotesk.system.0.thin.earth', 'paper-and-ink'],
+    ['bright-retail', 'Bright retail', 'Orange with pill buttons and bold icons, for a shop.', 'warm.orange.system.system.pill.bold.warm', 'bright-retail'],
+    ['studio', 'Studio', 'Violet with mono headings and thin icons, for a design studio.', 'grey.violet.mono.grotesk.4.thin.brand', 'studio-paper'],
+    ['coral-pop', 'Coral pop', 'Coral on cool greys with pills and bold icons, for an app launch.', 'cool.coral.grotesk.grotesk.pill.bold.warm'],
+  ];
   // Presets made before 0.6.0 name the old heading font; they now open with the kit's shipped heading font.
   const ALIASES = { satoshi: 'grotesk', jakarta: 'grotesk' };
 
@@ -65,6 +91,46 @@
   /** First candidate that reaches `min` against every background, else the last one. */
   const pick = (candidates, backgrounds, min) => candidates.find((c) => backgrounds.every((bg) => ratio(c, bg) >= min)) || candidates[candidates.length - 1];
 
+  // ---------- chart colours ----------
+  const toHsl = (c) => {
+    const [r, g, b] = parse(c).slice(0, 3).map((v) => v / 255);
+    const max = Math.max(r, g, b);
+    const min = Math.min(r, g, b);
+    const l = (max + min) / 2;
+    if (max === min) return [0, 0, l];
+    const d = max - min;
+    const s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+    const h = max === r ? (g - b) / d + (g < b ? 6 : 0) : max === g ? (b - r) / d + 2 : (r - g) / d + 4;
+    return [h * 60, s, l];
+  };
+  const fromHsl = (h, s, l) => {
+    const k = (n) => (n + h / 30) % 12;
+    const a = s * Math.min(l, 1 - l);
+    const f = (n) => l - a * Math.max(-1, Math.min(k(n) - 3, 9 - k(n), 1));
+    return '#' + [f(0), f(8), f(4)].map((v) => hex(v * 255)).join('');
+  };
+  /** Moves a colour towards black (light theme) or white (dark theme) until it reaches 3:1 on the surface. */
+  const fit = (c, surface, light) => {
+    for (let t = 0; t <= 1; t += 0.06) {
+      const m = mix(c, light ? '#000000' : '#ffffff', t);
+      if (ratio(m, surface) >= 3) return m;
+    }
+    return light ? '#000000' : '#ffffff';
+  };
+  function chartColours(state, mode, surface) {
+    const n = BASES[state.base].ramp;
+    const c = THEMES[state.theme].ramp;
+    let list = CHARTS[state.chart]?.colors;
+    if (state.chart === 'brand') {
+      const [h, s] = toHsl(c ? c[500] : '#ff6300');
+      list = [0, 150, 40, 210, 280, 90, 320, 180].map((turn, i) => fromHsl((h + turn) % 360, Math.max(0.45, Math.min(0.85, s)), i % 2 ? 0.42 : 0.5));
+    } else if (state.chart === 'mono') {
+      list = [c ? c[500] : '#ff6300', n[800], n[500], n[950], n[600], n[400], n[700], n[300]];
+    }
+    const light = mode === 'light';
+    return list.map((x) => fit(x, surface, light));
+  }
+
   // ---------- theme tokens for one mode ----------
   function tokens(state, mode) {
     const n = BASES[state.base].ramp;
@@ -95,6 +161,7 @@
       const softOnSurface = '#' + over(parse(t['accent-soft']), parse(t.surface)).slice(0, 3).map(hex).join('');
       t['accent-text'] = pick([c[400], c[300], c[200]], [t.surface, t['surface-2'], t.bg, softOnSurface], 4.5);
     }
+    if (state.chart && state.chart !== 'kit') chartColours(state, mode, t.surface).forEach((v, i) => (t[`viz-${i + 1}`] = v));
     return t;
   }
 
@@ -124,12 +191,14 @@
   ];
   const failures = (state) => ['light', 'dark'].flatMap((mode) => {
     const t = tokens(state, mode);
-    return CHECKS.filter(([fg, bg, min]) => ratio(t[fg], t[bg]) < min).map(([fg, bg, min, label]) => `${label}, ${mode} (${ratio(t[fg], t[bg]).toFixed(2)}, needs ${min})`);
+    const viz = Object.keys(t).filter((k) => k.startsWith('viz-')).map((k) => [k, 'surface', 3, `Chart colour ${k.slice(4)}`]);
+    return [...CHECKS, ...viz].filter(([fg, bg, min]) => ratio(t[fg], t[bg]) < min).map(([fg, bg, min, label]) => `${label}, ${mode} (${ratio(t[fg], t[bg]).toFixed(2)}, needs ${min})`);
   });
 
   // ---------- export ----------
   const block = (selector, vars, head = '') => `${selector} {\n${head}${Object.entries(vars).map(([k, v]) => `  --xz-${k}: ${v};`).join('\n')}\n}`;
-  const presetOf = (state) => ORDER.map((k) => state[k]).join('.');
+  // The chart part is left off when it is the kit's own, so older six-part codes and links still mean the same.
+  const presetOf = (state) => ORDER.filter((k) => k !== 'chart' || (state.chart && state.chart !== 'kit')).map((k) => state[k] || DEFAULTS[k]).join('.');
   function css(state) {
     return [
       `/* Xsenze UI Kit theme. Preset: ${presetOf(state)}\n   Load this file after xsenze.css. */`,
@@ -144,6 +213,7 @@
   // ---------- state ----------
   function fromPreset(code) {
     const parts = String(code || '').trim().toLowerCase().split('.').map((p) => ALIASES[p] || p);
+    if (parts.length === ORDER.length - 1) parts.push('kit');
     if (parts.length !== ORDER.length) return null;
     const out = {};
     for (const [i, key] of ORDER.entries()) {
@@ -153,7 +223,7 @@
     return out;
   }
   // The theme maths, for the Themes page (docs/themes.js), which loads this file without the Create page around it.
-  window.XZ_THEME = { BASES, THEMES, FONTS, RADII, ICONS, tokens, shared, extras, block, css, json, failures, fromPreset, presetOf };
+  window.XZ_THEME = { BASES, THEMES, FONTS, RADII, ICONS, CHARTS, READY, tokens, shared, extras, block, css, json, failures, fromPreset, presetOf };
   if (!preview) return;
 
   const hash = new URLSearchParams(location.hash.slice(1));
@@ -189,6 +259,7 @@
     body: { name: 'Body font', options: FONTS, tall: true, face: (k, o) => `<span class="cr-sym-font" style="font-family:${esc(o.stack)}">Aa</span><span class="cr-tile__name" style="font-family:${esc(o.stack)}">${FONT_NAMES[k]}</span>` },
     radius: { name: 'Corners', options: RADII, face: (k) => `<span class="cr-sym-corner" style="border-top-left-radius:${k === 'pill' ? '1.25rem' : k + 'px'}"></span>` },
     icon: { name: 'Icon weight', options: ICONS, face: (k, o) => `<span class="cr-sym-icon" style="--cr-w:${o.width}"><i data-xz-icon="star"></i></span>` },
+    chart: { name: 'Chart colours', options: CHARTS, face: (k) => `<span class="cr-sym-chart" data-cr-chart="${k}"><i></i><i></i><i></i><i></i></span>` },
   };
 
   for (const row of $$('[data-cr-opt]')) {
@@ -243,6 +314,58 @@
     render();
   };
 
+  // ---------- named styles: the ready themes and the ones saved in this browser ----------
+  const readStyles = () => {
+    try {
+      const v = JSON.parse(localStorage.getItem('xz-create-styles') || '[]');
+      return Array.isArray(v) ? v.filter((x) => x && typeof x.name === 'string' && fromPreset(x.preset)) : [];
+    } catch {
+      return [];
+    }
+  };
+  const writeStyles = (v) => {
+    try {
+      localStorage.setItem('xz-create-styles', JSON.stringify(v));
+    } catch {}
+  };
+  const styleSelect = $('[data-cr-style]');
+  const drawStyles = () => {
+    if (!styleSelect) return;
+    const mine = readStyles();
+    const now = presetOf(state);
+    const at = mine.findIndex((x) => x.preset === now);
+    const ready = READY.find((r) => presetOf(fromPreset(r[3])) === now);
+    styleSelect.innerHTML = `<option value="">${at < 0 && !ready ? 'Your own mix' : 'Pick a style'}</option>${mine.length ? `<optgroup label="Your styles">${mine.map((x, i) => `<option value="mine:${i}">${esc(x.name)}</option>`).join('')}</optgroup>` : ''}<optgroup label="Ready themes">${READY.map((r) => `<option value="ready:${r[0]}">${esc(r[1])}</option>`).join('')}</optgroup>`;
+    styleSelect.value = at >= 0 ? `mine:${at}` : ready ? `ready:${ready[0]}` : '';
+    $('[data-cr-action="style-delete"]').hidden = at < 0;
+  };
+  styleSelect?.addEventListener('change', () => {
+    const [kind, key] = styleSelect.value.split(':');
+    const preset = kind === 'mine' ? readStyles()[Number(key)]?.preset : READY.find((r) => r[0] === key)?.[3];
+    const next = preset && fromPreset(preset);
+    if (next) change(next);
+  });
+  const styleForm = $('[data-cr-style-form]');
+  const keepStyle = () => {
+    const name = styleForm.querySelector('input').value.trim().slice(0, 40);
+    if (!name) return styleForm.querySelector('input').focus();
+    const mine = readStyles().filter((x) => x.name.toLowerCase() !== name.toLowerCase());
+    writeStyles([...mine, { name, preset: presetOf(state) }]);
+    styleForm.hidden = true;
+    drawStyles();
+    window.Xsenze?.toast({ title: 'Style saved', message: `${name} is in Named styles, in this browser.`, duration: 2500 });
+    styleSelect.focus();
+  };
+  styleForm?.querySelector('input').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      keepStyle();
+    } else if (e.key === 'Escape') {
+      e.preventDefault();
+      actions['style-cancel']();
+    }
+  });
+
   function render() {
     const scope = '.cr-preview';
     preview.dataset.theme = state.mode;
@@ -256,6 +379,13 @@
       const n = BASES[state.base].ramp;
       dot.style.background = THEMES[k].ramp ? tokens({ ...state, theme: k }, state.mode).accent : `linear-gradient(135deg, ${n[900]} 50%, ${n[50]} 50%)`;
     }
+    // Each chart tile shows its first four colours as they come out for this theme and mode.
+    for (const sym of $$('[data-cr-chart]')) {
+      const t = tokens({ ...state, chart: sym.dataset.crChart }, state.mode);
+      const kit = window.XZ_DOCS?.tokens?.[state.mode] || {};
+      [...sym.children].forEach((i, n) => (i.style.background = t[`viz-${n + 1}`] || kit[`viz-${n + 1}`] || CHARTS.kit.colors[n]));
+    }
+    drawStyles();
     for (const btn of $$('[data-cr-lock]')) {
       const on = locks.has(btn.dataset.crLock);
       if (btn.getAttribute('aria-pressed') !== String(on)) {
@@ -324,6 +454,26 @@
       window.Xsenze?.toast({ title: 'Nothing new to shuffle', message: 'Unlock another setting and try again.' });
     },
     reset: () => change({ ...DEFAULTS }),
+    'style-save': () => {
+      styleForm.hidden = false;
+      const input = styleForm.querySelector('input');
+      input.value = '';
+      input.focus();
+    },
+    'style-keep': () => keepStyle(),
+    'style-cancel': () => {
+      styleForm.hidden = true;
+      $('[data-cr-action="style-save"]').focus();
+    },
+    'style-delete': async () => {
+      const mine = readStyles();
+      const at = mine.findIndex((x) => x.preset === presetOf(state));
+      if (at < 0) return;
+      const yes = window.Xsenze?.confirm ? await window.Xsenze.confirm({ title: `Delete ${mine[at].name}?`, message: 'The style goes from this browser. The theme on screen stays as it is.', confirm: 'Delete style', danger: true }) : true;
+      if (!yes) return;
+      writeStyles(mine.filter((_, i) => i !== at));
+      drawStyles();
+    },
     undo,
     redo,
     'copy-link': () => copy(location.href, 'The link to this theme is on your clipboard.'),

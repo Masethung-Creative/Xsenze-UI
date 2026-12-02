@@ -2,6 +2,13 @@
 
 This project follows semantic versioning.
 
+## Unreleased
+
+- Docs: Customize panels on 69 more examples, 126 in all: every part where a setting is worth changing, across Components, Forms, Effects and Tools, from navigation bars, menus, dialogs, tables, the calendar and the carousel to backgrounds, old-TV screens, picture effects, text in motion, the state map and the split view. The parts left without one (command palette, validation, rating, dot picture, wipe, unveil, sound, paper texture and page cover) have nothing to set that the example does not already show.
+
+- Create page: chart colours, a seventh setting that sets the eight data colours (`--xz-viz-1` to `-8`) in both themes: the kit's own, from the main colour, cool, warm, earth, or greys and one colour. Each colour is darkened or lightened until it reaches 3:1 on the surface, and the contrast report checks them. The preview gains a chart, and the code includes the colours. Preset codes take a seventh part for it, left off when it is the kit's own, so older codes and links still work.
+- Create page: named styles. Pick one of the twelve ready themes from a list, or save the theme on screen under a name and pick it again later; saved styles stay in this browser and can be deleted. The Themes page and the Create page now share one list of ready themes, and some of them now set chart colours too.
+
 ## 0.13.0 (2 Dec 2026)
 
 The docs become a library: a Browse page, Sections (66) and App screens (43), a page builder, Themes, Icons and a Background builder, Saved lists, an AI kit and the xsenze command. Effects grow from 26 to 78.

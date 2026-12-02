@@ -40,10 +40,25 @@
         <div class="cr-opt" data-cr-opt="body"></div>
         <div class="cr-opt" data-cr-opt="radius"></div>
         <div class="cr-opt" data-cr-opt="icon"></div>
+        <div class="cr-opt" data-cr-opt="chart"></div>
       </div>
 
       <div class="cr-panel__foot">
         <div class="cr-panel__status" data-cr-status role="status"></div>
+        <div class="cr-preset">
+          <label class="cr-preset__label" for="cr-style">Named styles</label>
+          <div class="cr-styles">
+            <select class="xz-select xz-select--sm" id="cr-style" data-cr-style></select>
+            <button class="xz-btn xz-btn--sm" type="button" data-cr-action="style-save" data-xz-tooltip="Keep this theme under a name"><i data-xz-icon="save" data-size="sm"></i>Save</button>
+            <button class="xz-btn xz-btn--ghost xz-btn--icon xz-btn--sm" type="button" data-cr-action="style-delete" aria-label="Delete this style" data-xz-tooltip="Delete this style" hidden><i data-xz-icon="trash-2" data-size="sm"></i></button>
+          </div>
+          <div class="cr-styles cr-styles__save" data-cr-style-form hidden>
+            <label class="xz-sr-only" for="cr-style-name">Name of the style</label>
+            <input class="xz-input xz-input--sm" id="cr-style-name" type="text" maxlength="40" placeholder="Name this style" autocomplete="off">
+            <button class="xz-btn xz-btn--primary xz-btn--sm" type="button" data-cr-action="style-keep">Save</button>
+            <button class="xz-btn xz-btn--ghost xz-btn--sm" type="button" data-cr-action="style-cancel">Cancel</button>
+          </div>
+        </div>
         <div class="cr-preset">
           <label class="cr-preset__label" for="cr-preset">Preset code</label>
           <div class="xz-input-group xz-input-group--action">
@@ -182,6 +197,16 @@
       <div class="xz-tabs__panel"><p class="xz-small xz-text-muted">12 lessons, about 40 minutes each.</p></div>
       <div class="xz-tabs__panel"><p class="xz-small xz-text-muted">184 learners joined this month.</p></div>
     </div>
+  </section>
+
+  <section class="fp-section">
+    <h2 class="xz-h3">Charts</h2>
+    <figure class="cr-chart" aria-label="Fees collected by month, in lakh, for six branches">
+      <div class="cr-chart__bars" aria-hidden="true">
+        <span style="--v: 62%; background: var(--xz-viz-1)"></span><span style="--v: 48%; background: var(--xz-viz-2)"></span><span style="--v: 80%; background: var(--xz-viz-3)"></span><span style="--v: 35%; background: var(--xz-viz-4)"></span><span style="--v: 70%; background: var(--xz-viz-5)"></span><span style="--v: 55%; background: var(--xz-viz-6)"></span><span style="--v: 42%; background: var(--xz-viz-7)"></span><span style="--v: 66%; background: var(--xz-viz-8)"></span>
+      </div>
+      <figcaption class="cr-chart__legend"><span style="--c: var(--xz-viz-1)">Pune</span><span style="--c: var(--xz-viz-2)">Nashik</span><span style="--c: var(--xz-viz-3)">Nagpur</span><span style="--c: var(--xz-viz-4)">Thane</span><span style="--c: var(--xz-viz-5)">Kolhapur</span><span style="--c: var(--xz-viz-6)">Satara</span><span style="--c: var(--xz-viz-7)">Solapur</span><span style="--c: var(--xz-viz-8)">Latur</span></figcaption>
+    </figure>
   </section>
 
   <section class="fp-section">

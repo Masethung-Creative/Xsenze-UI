@@ -43,7 +43,7 @@
   <h1>Roll-away pictures</h1>
   <p class="doc-family-note"><i data-xz-icon="layers" data-size="sm"></i><span>The same roll as the <a class="xz-link" href="strip.html">project strip</a>'s grid view, for ordinary pictures in a page.</span></p>
   <p>As the page scrolls, each picture curls back over a fold line near the top of the window, like paper going round a drum, darkening and fading as it turns, instead of sliding out under a fixed header. Scroll the page past the pictures below to see it; the <a class="xz-link" href="../templates.html#template-project">project page</a> uses it for its picture column.</p>
-  <div class="doc-example" data-layout="block">
+  <div class="doc-example" data-doc-custom='[{"label":"Fold, from the top","type":"range","el":"[data-xz-roll]","min":0,"max":300,"step":10,"value":"120","unit":"px","attr":"data-xz-fold"}]' data-layout="block">
     <div data-xz-roll data-xz-fold="120" style="display: grid; gap: var(--xz-space-3); width: 100%; max-width: 40rem">
       <figure style="margin: 0; overflow: hidden; border-radius: var(--xz-radius-md)"><img src="../assets/photos/apartment.jpg" alt="A living room with a brick wall" style="display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover"></figure>
       <figure style="margin: 0; overflow: hidden; border-radius: var(--xz-radius-md)"><img src="../assets/photos/lantern-alley.jpg" alt="Paper lanterns over a narrow lane" style="display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover"></figure>

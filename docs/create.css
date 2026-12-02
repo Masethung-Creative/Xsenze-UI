@@ -102,3 +102,20 @@
 /* ---- code dialog ---- */
 .cr-code { max-height: 22rem; margin: var(--xz-space-3) 0; padding: var(--xz-space-4); overflow: auto; background: var(--xz-neutral-950); color: var(--xz-neutral-200); border: 1px solid var(--xz-border); border-radius: var(--xz-radius-control); font-family: var(--xz-font-mono); font-size: 0.8125rem; line-height: 1.6; tab-size: 2; }
 .cr-code__actions { display: flex; flex-wrap: wrap; gap: var(--xz-space-2); }
+
+/* Chart colours: a tile shows four of the set; the preview has bars and a legend in all eight. */
+.cr-sym-chart { display: grid; grid-template-columns: repeat(4, 0.4rem); align-items: end; gap: 2px; height: 1.125rem; }
+.cr-sym-chart i { display: block; border-radius: 1px; }
+.cr-sym-chart i:nth-child(1) { height: 60%; }
+.cr-sym-chart i:nth-child(2) { height: 100%; }
+.cr-sym-chart i:nth-child(3) { height: 40%; }
+.cr-sym-chart i:nth-child(4) { height: 80%; }
+.cr-chart { margin: 0; padding: var(--xz-space-4); background: var(--xz-surface); border: 1px solid var(--xz-border); border-radius: var(--xz-radius-surface); }
+.cr-chart__bars { display: grid; grid-template-columns: repeat(8, 1fr); align-items: end; gap: var(--xz-space-2); height: 9rem; border-bottom: 1px solid var(--xz-border-strong); }
+.cr-chart__bars span { height: var(--v); border-radius: 3px 3px 0 0; }
+.cr-chart__legend { display: flex; flex-wrap: wrap; gap: var(--xz-space-2) var(--xz-space-4); margin-top: var(--xz-space-3); color: var(--xz-text-muted); font-size: var(--xz-font-size-xs); }
+.cr-chart__legend span::before { content: ""; display: inline-block; width: 0.6rem; height: 0.6rem; margin-inline-end: 0.35rem; border-radius: 2px; background: var(--c); }
+/* Named styles */
+.cr-styles { display: flex; gap: var(--xz-space-1); }
+.cr-styles .xz-select, .cr-styles .xz-input { flex: 1; min-width: 0; }
+.cr-styles[hidden] { display: none; }

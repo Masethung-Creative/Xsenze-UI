@@ -151,7 +151,7 @@
   <p>Links take people somewhere; they are underlined so they do not depend on colour. Dividers separate groups of content when spacing alone is not enough.</p>
 
   <h3 id="links--links">Links</h3>
-  <div class="doc-example" data-layout="stack">
+  <div class="doc-example" data-doc-custom='[{"label":"Link words","type":"text","el":".xz-body:not(.xz-text-muted) .xz-link","text":true},{"label":"Style","type":"select","el":".xz-body:not(.xz-text-muted) .xz-link","options":[["","Underlined"],["xz-link--quiet","Quiet"],["xz-link--standalone","Standalone"]],"class":true}]' data-layout="stack">
     <p class="xz-body">Read the <a class="xz-link" href="#links">refund policy</a> before you cancel a batch.</p>
     <p class="xz-body xz-text-muted">Need help? <a class="xz-link xz-link--quiet" href="#links">Contact support</a>, Monday to Saturday.</p>
     <p><a class="xz-link xz-link--standalone" href="#links">View all courses <i data-xz-icon="arrow-right" data-size="sm"></i></a></p>
@@ -491,7 +491,7 @@
   <h2>Notification centre</h2>
   <p>A bell button with an unread count that opens a list of recent updates. Opening an update marks it read. The count is read out with the button's name, such as "Notifications, 2 unread".</p>
   <p class="doc-family-note"><i data-xz-icon="layers" data-size="sm"></i><span>Part of the <a class="xz-link" href="#alerts--family">messages family</a>: every message side by side.</span></p>
-  <div class="doc-example">
+  <div class="doc-example" data-doc-custom='[{"label":"Title","type":"text","el":".xz-popover__title","text":true},{"label":"Mark all as read","type":"switch","el":"[data-xz-mark-all]","remove":true}]'>
     <div class="xz-popover" data-xz-popover="end" data-xz-notifications>
       <button class="xz-btn xz-btn--ghost xz-btn--icon" type="button" aria-label="Notifications"><i data-xz-icon="bell"></i></button>
       <div class="xz-popover__panel xz-notifications">
@@ -1265,7 +1265,7 @@
 
   <h3 id="navigation--top-navbar">Top navbar</h3>
   <p>The navbar sticks to the top of the page. <code class="xz-code">xz-navbar--static</code> turns that off, as in this example. Below 768px the links hide; put them in a left drawer opened by a menu button.</p>
-  <div class="doc-example" data-layout="block" data-flush>
+  <div class="doc-example" data-doc-custom='[{"label":"Name","type":"text","el":".xz-logo","text":true},{"label":"Open page","type":"text","el":".xz-navbar__link[aria-current]","text":true}]' data-layout="block" data-flush>
     <header class="xz-navbar xz-navbar--static">
       <a class="xz-logo" href="#navigation">Xsenze</a>
       <nav aria-label="Example main">
@@ -1499,7 +1499,7 @@
   <h2>Bottom navigation</h2>
   <p>Three to five top-level places for a phone app, fixed to the bottom of the screen where thumbs reach. It hides from 768px, where the sidebar or navbar takes over. Add <code class="xz-code">xz-has-bottom-nav</code> to the body so content is not hidden under it.</p>
   <p class="doc-family-note"><i data-xz-icon="layers" data-size="sm"></i><span>Part of the <a class="xz-link" href="#navigation--family">navigation family</a>: every way to move around.</span></p>
-  <div class="doc-example">
+  <div class="doc-example" data-doc-custom='[{"label":"Count on Alerts","type":"switch","el":".xz-bottom-nav__item :is(.xz-notify-count, .xz-sr-only)","remove":true}]'>
     <div style="width: 22rem; max-width: 100%; border: 1px solid var(--xz-border-control); border-radius: var(--xz-radius-surface); overflow: hidden; background: var(--xz-bg)">
       <div style="height: 8rem; padding: var(--xz-space-4)" class="xz-small xz-text-muted">Page content</div>
       <nav class="xz-bottom-nav xz-bottom-nav--static" aria-label="Main">
@@ -1527,7 +1527,7 @@
   <h2>Mega menu</h2>
   <p>A navigation bar item that opens a wide panel of grouped links, for sites with many sections. It opens on click, not hover, so it works the same with a mouse, a keyboard and a touch screen. On phones, put the same links in the menu drawer instead. Shown from 768px.</p>
   <p class="doc-family-note"><i data-xz-icon="layers" data-size="sm"></i><span>Part of the <a class="xz-link" href="#navigation--family">navigation family</a>: every way to move around.</span></p>
-  <div class="doc-example" data-layout="block" data-flush>
+  <div class="doc-example" data-doc-custom='[{"label":"Name","type":"text","el":".xz-logo","text":true}]' data-layout="block" data-flush>
     <header class="xz-navbar xz-navbar--static">
       <span class="xz-logo">Xsenze Academy</span>
       <ul class="xz-navbar__nav">
@@ -1799,7 +1799,7 @@
 <section class="doc-section" id="scroll-area">
   <h2>Scroll area</h2>
   <p>A box with its own thin scrollbar, for a long list inside a card, a menu or a side panel, so the page around it stays put. Name it with <code class="xz-code">aria-label</code>: the script makes it a region and lets keyboard users reach it with Tab when it scrolls, then scroll it with the arrow keys. <code class="xz-code">xz-scroll--fade</code> softens the edges that have more to scroll to, and <code class="xz-code">xz-scroll--x</code> scrolls sideways.</p>
-  <div class="doc-example" data-layout="block">
+  <div class="doc-example" data-doc-custom='[{"label":"Height","type":"range","el":".xz-scroll","min":8,"max":20,"step":1,"value":"13","unit":"rem","var":"--xz-scroll-height"},{"label":"Fade at the edges","type":"switch","el":".xz-scroll","class":"xz-scroll--fade"}]' data-layout="block">
     <div class="xz-card" style="max-width: 22rem">
       <div class="xz-card__header"><span class="xz-card__title">Batch B-14</span><span class="xz-badge">32 learners</span></div>
       <div class="xz-scroll xz-scroll--fade" aria-label="Learners in Batch B-14" style="--xz-scroll-height: 13rem">
@@ -1855,7 +1855,7 @@
   </ul>
   <p>Keyboard: Enter or the Down arrow opens the menu, arrows move between items, Escape closes it and returns focus to the button.</p>
 
-  <div class="doc-example">
+  <div class="doc-example" data-doc-custom='[{"label":"Opens from the end","type":"switch","el":".xz-menu","class":"xz-menu--end"},{"label":"Delete","type":"switch","el":".xz-menu__separator, li:has(\u003e .xz-menu__item--danger)","remove":true}]'>
     <div class="xz-menu" data-xz-menu>
       <button class="xz-btn" type="button">Actions<i data-xz-icon="chevron-down" data-size="sm"></i></button>
       <ul class="xz-menu__list">
@@ -1898,7 +1898,7 @@
   <h2>Context menu</h2>
   <p>Actions for one item, opened with a right click, a long press on touch screens, or the Menu key (Shift+F10) from the keyboard. Every action in it must also be reachable another way, such as a row's actions button, because many people never right click.</p>
   <p class="doc-family-note"><i data-xz-icon="layers" data-size="sm"></i><span>Part of the <a class="xz-link" href="#menu--family">menus family</a>: every menu side by side.</span></p>
-  <div class="doc-example" data-layout="stack">
+  <div class="doc-example" data-doc-custom='[{"label":"File name","type":"text","el":".xz-card strong","text":true}]' data-layout="stack">
     <div class="xz-card xz-context-target" data-xz-context-menu="#ctx-file" id="ctx-demo" aria-label="Fee receipt, November 2026. Right click or press Shift+F10 for actions.">
       <div class="xz-card__body xz-row">
         <i data-xz-icon="file-text"></i>
@@ -2107,7 +2107,7 @@
   <p>Modals and drawers are native <code class="xz-code">dialog</code> elements: focus is kept inside, Escape closes them, and focus returns to the button that opened them.</p>
 
   <h3 id="overlays--modal">Modal</h3>
-  <div class="doc-example">
+  <div class="doc-example" data-doc-custom='[{"label":"Main button","type":"text","el":"[data-xz-open=\"#ov-modal\"]","text":true},{"label":"Its dialog","type":"select","el":"#ov-modal","options":[["","Medium"],["xz-modal--sm","Small"],["xz-modal--lg","Large"]],"class":true}]'>
     <button class="xz-btn" type="button" data-xz-open="#ov-modal-sm">Small</button>
     <button class="xz-btn xz-btn--primary" type="button" data-xz-open="#ov-modal">Invite a trainer</button>
     <button class="xz-btn" type="button" data-xz-open="#ov-modal-lg">Large</button>
@@ -2330,7 +2330,7 @@
   <h2>Bottom sheet</h2>
   <p>A panel that slides up from the bottom of the screen. On phones it is easier to reach than a modal. Drag the handle down, press Escape, or tap outside to close it. On wide screens it sits in the middle at up to 40rem wide.</p>
   <p class="doc-family-note"><i data-xz-icon="layers" data-size="sm"></i><span>Part of the <a class="xz-link" href="#overlays--family">overlays family</a>: every overlay side by side.</span></p>
-  <div class="doc-example">
+  <div class="doc-example" data-doc-custom='[{"label":"Title","type":"text","el":".xz-sheet__title","text":true}]'>
     <button class="xz-btn" type="button" data-xz-open="#sheet-filters"><i data-xz-icon="sliders-horizontal" data-size="sm"></i>Filters</button>
     <dialog class="xz-sheet" id="sheet-filters" aria-labelledby="sheet-filters-title">
       <button class="xz-sheet__handle" type="button" aria-label="Close"></button>
@@ -2374,7 +2374,7 @@
   <h2>Popover</h2>
   <p>A small panel that opens from a button and holds a few controls or details. Unlike a tooltip it can hold links and fields; unlike a modal it does not block the page. It closes on Escape, a click outside, or when focus leaves it.</p>
   <p class="doc-family-note"><i data-xz-icon="layers" data-size="sm"></i><span>Part of the <a class="xz-link" href="#overlays--family">overlays family</a>: every overlay side by side.</span></p>
-  <div class="doc-example">
+  <div class="doc-example" data-doc-custom='[{"label":"Title","type":"text","el":".xz-popover__title","text":true}]'>
     <div class="xz-popover" data-xz-popover>
       <button class="xz-btn" type="button"><i data-xz-icon="filter" data-size="sm"></i>Filter</button>
       <div class="xz-popover__panel">
@@ -2417,7 +2417,7 @@
   <p>A preview of what a link leads to: a learner, a course, an invoice. It opens when the pointer rests on the link for half a second, or when the link gets keyboard focus, and it stays open while the pointer moves onto it. Esc closes it.</p>
   <p class="doc-family-note"><i data-xz-icon="layers" data-size="sm"></i><span>Part of the <a class="xz-link" href="#overlays--family">overlays family</a>: every overlay side by side.</span></p>
   <p>The card is extra detail only. On touch screens a tap follows the link, so the page behind the link must show everything the card does, and the card must never hold the only way to do something.</p>
-  <div class="doc-example">
+  <div class="doc-example" data-doc-custom='[{"label":"Link","type":"text","el":".xz-hovercard \u003e a","text":true},{"label":"Card title","type":"text","el":".xz-hovercard__title","text":true}]'>
     <span class="xz-hovercard" data-xz-hovercard>
       <a class="xz-link" href="#hover-card">Data Analytics, Batch B-14</a>
       <span class="xz-hovercard__panel">
@@ -2502,7 +2502,7 @@
 
   <h3 id="table--sorting-search-pagination-and-row-actions">Sorting, search, pagination and row actions</h3>
   <p>Add <code class="xz-code">data-xz-table</code> and the script handles the rest. Sorting reads <code class="xz-code">data-value</code> when a cell has one, so "₹1,24,999" sorts as 124999 and "15 Nov 2026" sorts as a date.</p>
-  <div class="doc-example" data-layout="block">
+  <div class="doc-example" data-doc-custom='[{"label":"Stripes","type":"switch","el":".xz-table","class":"xz-table--striped"},{"label":"Compact","type":"switch","el":".xz-table","class":"xz-table--compact"},{"label":"Header stays on screen","type":"switch","el":".xz-table","class":"xz-table--sticky"}]' data-layout="block">
     <div class="xz-table-toolbar">
       <div class="xz-input-group" style="max-width: 20rem">
         <i data-xz-icon="search" data-size="sm" class="xz-input-group__icon"></i>
@@ -3034,7 +3034,7 @@
 <section class="doc-section" id="calendar">
   <h2>Calendar</h2>
   <p>A month of events: classes, tests, fee dates and holidays. Write the events as a list and the script draws the month from it. Picking a day lists its events under the grid. Every month shows six weeks at the same height, so moving between months or days never moves the page. On phones the month shows as an agenda, and without the script the list itself reads as one.</p>
-  <div class="doc-example" data-layout="block">
+  <div class="doc-example" data-doc-custom='[{"label":"Month","type":"select","el":"[data-xz-calendar]","options":[["2026-10","October 2026"],["2026-11","November 2026"],["2026-12","December 2026"]],"attr":"data-xz-month"}]' data-layout="block">
     <section class="xz-calendar-view" data-xz-calendar data-xz-month="2026-11" aria-label="Batch B-14 schedule" id="calendar-demo">
       <ol class="xz-calendar-view__events">
         <li data-date="2026-11-02" data-time="18:30" data-color="info"><a href="#calendar">Live class: Pivot tables</a></li>
@@ -3154,7 +3154,7 @@
 <section class="doc-section" id="tree-view">
   <h2>Tree view</h2>
   <p>Folders that open and close: course modules and lessons, departments and teams, files. Write nested lists; the script adds the arrows and the keys people know from file managers. Without it every level shows.</p>
-  <div class="doc-example" data-layout="block">
+  <div class="doc-example" data-doc-custom='[{"label":"Counts","type":"switch","el":".xz-tree__meta","remove":true}]' data-layout="block">
     <ul class="xz-tree" data-xz-tree="docs-modules" aria-label="Course modules" style="max-width: 24rem">
       <li><span><i data-xz-icon="folder" data-size="sm"></i>Module 1: Spreadsheets<span class="xz-tree__meta">3 lessons</span></span>
         <ul>
@@ -3199,7 +3199,7 @@
 <section class="doc-section" id="carousel">
   <h2>Carousel</h2>
   <p>A row of cards that scrolls sideways, with arrows and dots. Swipe, the arrow keys and a trackpad work as normal scrolling. It never moves by itself, so nobody misses a slide while reading. Use it for optional browsing; never hide the only copy of important content in slide 4.</p>
-  <div class="doc-example" data-layout="block">
+  <div class="doc-example" data-doc-custom='[{"label":"Cards in view","type":"select","el":".xz-carousel","options":[["xz-carousel--3","Three"],["xz-carousel--2","Two"],["","One"]],"class":true}]' data-layout="block">
     <section class="xz-carousel xz-carousel--3" data-xz-carousel aria-label="Upcoming batches">
       <ul class="xz-carousel__track">
         <li><article class="xz-card"><div class="xz-card__media"><img src="media/cover-analytics.svg" alt="" width="800" height="450" loading="lazy"></div><div class="xz-card__body"><h4 class="xz-card__title">Data Analytics, B-15</h4><p class="xz-small xz-text-muted">Starts 1 Dec · 12 seats left</p></div></article></li>
@@ -3225,7 +3225,7 @@
 <section class="doc-section" id="lightbox">
   <h2>Gallery and lightbox</h2>
   <p>Thumbnails that open a full-screen viewer. Use the arrows, the Left and Right keys, or a swipe to move between pictures. Without the script, each thumbnail is a plain link to the full picture.</p>
-  <div class="doc-example" data-layout="block">
+  <div class="doc-example" data-doc-custom='[{"label":"First caption","type":"text","el":"[data-caption=\"Main campus, Bengaluru\"]","attr":"data-caption"}]' data-layout="block">
     <div class="xz-gallery" data-xz-lightbox>
       <a href="media/cover-campus.svg" data-caption="Main campus, Bengaluru"><img src="media/cover-campus.svg" alt="Campus building" loading="lazy"></a>
       <a href="media/cover-analytics.svg" data-caption="Analytics lab with 40 seats"><img src="media/cover-analytics.svg" alt="Analytics lab" loading="lazy"></a>
@@ -3250,7 +3250,7 @@
   <p>Kit controls over the browser's own player: play, time, seek, volume, speed, captions and full screen. Write a normal <code class="xz-code">video</code> or <code class="xz-code">audio</code> element with <code class="xz-code">controls</code>; the script swaps in the kit controls, and without it the browser's controls still work.</p>
   <p>Keyboard, with focus anywhere in the player: Space or K plays and pauses, Left and Right jump 5 seconds, M mutes, F goes full screen.</p>
   <h3 id="player--video">Video</h3>
-  <div class="doc-example" data-layout="block">
+  <div class="doc-example" data-doc-custom='[{"label":"Title","type":"text","el":"[data-xz-player]","attr":"data-xz-title"}]' data-layout="block">
     <div data-xz-player data-xz-title="Lesson 1, Reading a sales chart" data-xz-resume="docs-lesson-1" style="max-width: 40rem">
       <video controls preload="metadata" playsinline>
         <source src="media/sample-video.webm" type="video/webm">
@@ -3335,7 +3335,7 @@
 <section class="doc-section" id="wizard">
   <h2>Wizard</h2>
   <p>A long form split into short steps. Next checks the fields on the current step before moving on, finished steps can be opened again from the step list, and Enter in a field goes to the next step instead of sending the form early. Every step takes the height of the tallest one, so the buttons stay in place. It is still one form, so the server receives every field in one post.</p>
-  <div class="doc-example" data-layout="block">
+  <div class="doc-example" data-doc-custom='[{"label":"First step","type":"text","el":".xz-wizard__steps li:first-child","text":true},{"label":"Second step","type":"text","el":".xz-wizard__steps li:nth-child(2)","text":true},{"label":"Third step","type":"text","el":".xz-wizard__steps li:nth-child(3)","text":true}]' data-layout="block">
     <form class="xz-wizard" data-xz-wizard id="wizard-demo" action="#wizard">
       <ol class="xz-wizard__steps">
         <li>Learner</li>

@@ -44,7 +44,7 @@
 <section class="doc-section" id="wizard">
   <h1>Wizard</h1>
   <p>A long form split into short steps. Next checks the fields on the current step before moving on, finished steps can be opened again from the step list, and Enter in a field goes to the next step instead of sending the form early. Every step takes the height of the tallest one, so the buttons stay in place. It is still one form, so the server receives every field in one post.</p>
-  <div class="doc-example" data-layout="block">
+  <div class="doc-example" data-doc-custom='[{"label":"First step","type":"text","el":".xz-wizard__steps li:first-child","text":true},{"label":"Second step","type":"text","el":".xz-wizard__steps li:nth-child(2)","text":true},{"label":"Third step","type":"text","el":".xz-wizard__steps li:nth-child(3)","text":true}]' data-layout="block">
     <form class="xz-wizard" data-xz-wizard id="wizard-demo" action="#wizard">
       <ol class="xz-wizard__steps">
         <li>Learner</li>

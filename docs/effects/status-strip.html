@@ -44,7 +44,7 @@
   <h1>Status strip</h1>
   <p class="doc-family-note"><i data-xz-icon="layers" data-size="sm"></i><span>Numbers to read at a glance: see also the <a class="xz-link" href="../components/readouts.html">readouts</a>, the <a class="xz-link" href="../components/live-dot.html">live dot</a> and the <a class="xz-link" href="../components/overlays.html#overlays--live-toast">live toast</a>.</span></p>
   <p>A row of small mono chips in <code class="xz-code">KEY::value</code> form along the top of a page: the time where you are, the frame rate, how many people are on the site, what is playing, when you are next free. A chip can also be a switch. On a narrow screen the chips wrap.</p>
-  <div class="doc-example" data-layout="block">
+  <div class="doc-example" data-doc-custom='[{"label":"City","type":"text","el":".xz-hud__chip:first-child .xz-hud__key","text":true}]' data-layout="block">
     <div data-xz-hud aria-label="Studio status" id="hud-demo">
       <span class="xz-hud__chip"><span class="xz-hud__key">Pune</span> <time class="xz-hud__value" data-xz-hud-value="clock" data-zone="Asia/Kolkata" data-zone-name="IST">10:30 IST</time></span>
       <span class="xz-hud__chip" aria-hidden="true"><span class="xz-hud__key">FPS</span><span class="xz-hud__value" data-xz-hud-value="fps">60</span></span>

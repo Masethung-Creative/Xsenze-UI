@@ -814,13 +814,14 @@ Page: https://xsenze-ui.vercel.app/docs/roadmap.html
 
 ## Now
 
-Version 0.13.0 is out. Nothing new is waiting yet; the next steps are below, and every change lands in the [changelog](https://xsenze-ui.vercel.app/docs/changelog.html) first.
+Built and in the [changelog](https://xsenze-ui.vercel.app/docs/changelog.html#unreleased), coming in the next version:
+
+- Customize panels on every part where a setting is worth changing: 126 in all
+- Chart colours and named styles on the Create page
 
 ## Next
 
-- Customize panels on every part
 - More effects: page transitions between pages
-- Named styles and chart colours on the Create page
 - Right-to-left languages
 
 ## Later
