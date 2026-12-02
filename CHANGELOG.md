@@ -2,6 +2,12 @@
 
 This project follows semantic versioning.
 
+## Unreleased
+
+- **Change to check when you upgrade:** the calendar month view (`data-xz-calendar`), the tree view (`data-xz-tree`) and the rich text editor (`data-xz-editor`) moved from the main script into the optional apps file, with the chat and the quiz. Pages that use them now load `xsenze-apps.min.js` after `xsenze.min.js`. Their markup and stylesheet are unchanged, and without the apps file they still read as a list of events, nested lists and a plain text box. `Xsenze.sanitize` stays in the main script.
+- The main script is 4 KB smaller: 43.2 KB gzipped, down from 47.2 KB, under its 48 KB limit. The apps file grows to 10.3 KB, and its limit rises from 7 KB to 12 KB.
+- The `xsenze` command knows that these three parts need the apps file, and the docs mark them "Apps file". The Forms pages load the apps file for the editor's preview, and the work screens template loads it.
+
 ## 0.14.0 (3 Dec 2026)
 
 Right-to-left languages with Urdu and Arabic fonts, page transitions, chart colours and named styles on the Create page, and Customize panels on every part where a setting is worth changing.

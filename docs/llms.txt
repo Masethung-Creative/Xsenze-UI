@@ -115,9 +115,9 @@ Parts are plain HTML with `xz-` classes and `data-xz-` attributes; the script st
 
 - [Table](https://xsenze-ui.vercel.app/docs/components/table.md): Use a table to compare rows of the same kind of data.
 - [Charts](https://xsenze-ui.vercel.app/docs/components/charts.md): Bar, line, area, donut, pie, radar and radial charts, drawn from a table in the page. (Charts file)
-- [Calendar](https://xsenze-ui.vercel.app/docs/components/calendar.md): A month of events: classes, tests, fee dates and holidays.
+- [Calendar](https://xsenze-ui.vercel.app/docs/components/calendar.md): It lives in xsenze-apps.min.js, with the chat and the quiz: load it after the main script on the pages that use it. (Apps file)
 - [Timeline](https://xsenze-ui.vercel.app/docs/components/timeline.md): What happened, in order: a learner's activity, an application's progress, an order's history.
-- [Tree view](https://xsenze-ui.vercel.app/docs/components/tree-view.md): Folders that open and close: course modules and lessons, departments and teams, files.
+- [Tree view](https://xsenze-ui.vercel.app/docs/components/tree-view.md): It lives in xsenze-apps.min.js, with the chat and the quiz: load it after the main script on the pages that use it. (Apps file)
 
 ### Media
 
@@ -162,7 +162,7 @@ Parts are plain HTML with `xz-` classes and `data-xz-` attributes; the script st
 
 - [One-time code](https://xsenze-ui.vercel.app/docs/forms/otp.md): One box per digit.
 - [Tag input](https://xsenze-ui.vercel.app/docs/forms/tags.md): Type a word and press Enter or comma to add it.
-- [Rich text editor](https://xsenze-ui.vercel.app/docs/forms/editor.md): A small editor for descriptions and notes: bold, italic, underline, a heading, lists and links.
+- [Rich text editor](https://xsenze-ui.vercel.app/docs/forms/editor.md): It lives in xsenze-apps.min.js, with the chat and the quiz: load it after the main script on the pages that use it. (Apps file)
 
 ### Files
 

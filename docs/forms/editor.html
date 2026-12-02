@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:,">
 <title>Rich text editor · Forms · Xsenze UI Kit</title>
-<meta name="description" content="A small editor for descriptions and notes: bold, italic, underline, a heading, lists and links. The hidden textarea holds clean HTML with only those tags.…">
+<meta name="description" content="It lives in xsenze-apps.min.js, with the chat and the quiz: load it after the main script on the pages that use it. Without it, the markup still works as a…">
 <link rel="stylesheet" href="../../dist/xsenze.css">
 <link rel="stylesheet" href="../../dist/xsenze-tools.css">
 <link rel="stylesheet" href="../docs.css">
@@ -15,6 +15,7 @@
 <script src="../docs.js" defer></script>
 <script src="../../dist/xsenze.js" defer></script>
 <script src="../../dist/xsenze-tools.js" defer></script>
+<script src="../../dist/xsenze-apps.js" defer></script>
 </head>
 <body class="doc doc--part" data-page="forms" data-part="editor" data-base="../">
 <a class="xz-skip-link" href="#main">Skip to content</a>
@@ -39,8 +40,9 @@
 </div>
 </div>
 
-<section class="doc-section" id="editor">
+<section class="doc-section" id="editor" data-doc-file="apps">
   <h1>Rich text editor</h1>
+  <p>It lives in <code class="xz-code">xsenze-apps.min.js</code>, with the chat and the quiz: load it after the main script on the pages that use it. Without it, the markup still works as a plain text box.</p>
   <p>A small editor for descriptions and notes: bold, italic, underline, a heading, lists and links. The hidden textarea holds clean HTML with only those tags. Pasted text comes in as plain text.</p>
   <div class="doc-example" data-doc-custom='[{"label":"Label","type":"text","el":"#ed-label","text":true}]' data-layout="block">
     <div class="xz-field">

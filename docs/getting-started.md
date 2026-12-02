@@ -46,7 +46,7 @@ The files are served from the kit's GitHub repository by jsDelivr, a free public
 <!-- Only on pages with charts -->
 <script src="https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-charts.min.js" defer></script>
 
-<!-- Only on pages with a chat or a quiz -->
+<!-- Only on pages with a chat, a quiz, the calendar month view, the tree view or the rich text editor -->
 <script src="https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-apps.min.js" defer></script>
 
 <!-- Only on pages with tools: panels, split views, colour and maths -->
@@ -240,7 +240,7 @@ The markup comes from the same templates as these docs, with pictures linked fro
 | `xsenze.min.js` | Behaviours and icons for pages loaded with a script tag. Adds the global `Xsenze`. |
 | `xsenze.esm.js` | The same as an ES module, for bundlers. |
 | `xsenze-charts.min.js` | Charts. Optional: load it after the main script, only on pages with charts. `xsenze-charts.esm.js` is the module version. |
-| `xsenze-apps.min.js` | Chat and quiz. Optional: load it after the main script, only on pages that use them. `xsenze-apps.esm.js` is the module version. |
+| `xsenze-apps.min.js` | Chat, quiz, calendar month view, tree view and rich text editor. Optional: load it after the main script, only on pages that use them. `xsenze-apps.esm.js` is the module version. |
 | `xsenze-tools.min.css`, `xsenze-tools.min.js` | The [tools](https://xsenze-ui.vercel.app/docs/tools.html): panels, split view, menu bar, dual list, readouts, colour and maths. Optional: load both after the main files, only on pages that use them. `xsenze-tools.css` and `xsenze-tools.esm.js` are the readable and module versions. |
 | `tokens/tokens.css` | CSS variables only, with no component styles. For projects that only want the tokens. |
 | `tokens/tokens.json` | Flat values for each theme. For scripts, emails and native apps. |

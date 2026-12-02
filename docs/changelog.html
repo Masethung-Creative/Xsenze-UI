@@ -25,6 +25,16 @@
   <p class="xz-lead">Newest first. The kit follows semantic versioning: a new minor version adds parts, and a patch version only fixes them. Each version is a tag on GitHub, so the CDN address with that version never changes.</p>
 </header>
 
+<section class="doc-section" id="unreleased">
+  <h2>Unreleased</h2>
+  <p class="doc-release__date">Not released yet</p>
+  <ul class="doc-changes">
+    <li><strong>Change to check when you upgrade:</strong> the calendar month view (<code class="xz-code">data-xz-calendar</code>), the tree view (<code class="xz-code">data-xz-tree</code>) and the rich text editor (<code class="xz-code">data-xz-editor</code>) moved from the main script into the optional apps file, with the chat and the quiz. Pages that use them now load <code class="xz-code">xsenze-apps.min.js</code> after <code class="xz-code">xsenze.min.js</code>. Their markup and stylesheet are unchanged, and without the apps file they still read as a list of events, nested lists and a plain text box. <code class="xz-code">Xsenze.sanitize</code> stays in the main script.</li>
+    <li>The main script is 4 KB smaller: 43.2 KB gzipped, down from 47.2 KB, under its 48 KB limit. The apps file grows to 10.3 KB, and its limit rises from 7 KB to 12 KB.</li>
+    <li>The <code class="xz-code">xsenze</code> command knows that these three parts need the apps file, and the docs mark them "Apps file". The Forms pages load the apps file for the editor's preview, and the work screens template loads it.</li>
+  </ul>
+</section>
+
 <section class="doc-section" id="v0-14-0">
   <h2>Version 0.14.0</h2>
   <p class="doc-release__date">3 Dec 2026</p>

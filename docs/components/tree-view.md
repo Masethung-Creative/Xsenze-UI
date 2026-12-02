@@ -1,6 +1,8 @@
 # Tree view
 
-Components › Data. Page with live previews: https://xsenze-ui.vercel.app/docs/components/tree-view.html
+Components › Data. Needs xsenze-apps.min.js as well as the main files. Page with live previews: https://xsenze-ui.vercel.app/docs/components/tree-view.html
+
+It lives in `xsenze-apps.min.js`, with the chat and the quiz: load it after the main script on the pages that use it. Without it, the markup still works as nested lists, all open.
 
 Folders that open and close: course modules and lessons, departments and teams, files. Write nested lists; the script adds the arrows and the keys people know from file managers. Without it every level shows.
 

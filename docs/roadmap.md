@@ -6,11 +6,12 @@ Page: https://xsenze-ui.vercel.app/docs/roadmap.html
 
 ## Now
 
-Version 0.14.0 is out. Nothing new is waiting yet; the next steps are below, and every change lands in the [changelog](https://xsenze-ui.vercel.app/docs/changelog.html) first.
+Built and in the [changelog](https://xsenze-ui.vercel.app/docs/changelog.html#unreleased), coming in the next version:
+
+- Room in the main script: the calendar month view, tree view and rich text editor moved into the optional apps file, so the main script went from 47.2 KB to 43.2 KB
 
 ## Next
 
-- Room in the main script: rarely used parts, such as the rich text editor, move into optional files
 - Learning pieces: course card, lesson player, attendance grid, leaderboard
 
 ## Later

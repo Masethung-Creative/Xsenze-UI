@@ -45,6 +45,12 @@ var store = {
     }
   }
 };
+var isRtl = (el = document.documentElement) => getComputedStyle(el).direction === "rtl";
+function dirKey(e, el) {
+  if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return null;
+  const forward = e.key === "ArrowRight";
+  return forward !== isRtl(el) ? "next" : "prev";
+}
 var composing = (e) => e.isComposing || e.keyCode === 229;
 
 // src/js/apps/chat.js
@@ -532,12 +538,386 @@ function setup(form) {
   form.xzQuiz = { go: show, review: showReview, submit: () => finish("submit"), answers: values, score: () => mode === "practice" ? score() : null };
 }
 
+// src/js/dates.js
+var pad = (n) => String(n).padStart(2, "0");
+var toIso = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+var fromIso = (s) => {
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s || "");
+  return m ? new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3])) : null;
+};
+var addDays = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+var DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+function monthDays(year, month, weekStart = 1) {
+  const first = new Date(year, month, 1);
+  const lead = (first.getDay() - weekStart + 7) % 7;
+  const start = addDays(first, -lead);
+  return Array.from({ length: 42 }, (_, i) => addDays(start, i));
+}
+
+// src/js/calendar.js
+var COLORS = ["success", "warning", "danger", "info", "accent"];
+var colorOf = (c) => !c ? "var(--xz-accent-2)" : COLORS.includes(c) ? c === "accent" ? "var(--xz-accent-2)" : `var(--xz-${c})` : /^viz-\d$/.test(c) ? `var(--xz-${c})` : c;
+function initCalendars(root, { icon = () => "" } = {}) {
+  for (const el of $$("[data-xz-calendar]", root)) {
+    if (ready(el, "Calendar")) continue;
+    setup2(el, icon);
+  }
+}
+function setup2(el, icon) {
+  var _a;
+  el.classList.add("xz-calendar-view", "is-ready");
+  const id = nextId("cal");
+  const weekStart = Number((_a = el.getAttribute("data-xz-week-start")) != null ? _a : 1);
+  const url = el.getAttribute("data-xz-calendar-url");
+  const source = el.querySelector(".xz-calendar-view__events");
+  const read = (li) => {
+    const time = li.querySelector("time[datetime]");
+    const date = li.getAttribute("data-date") || (time == null ? void 0 : time.getAttribute("datetime"));
+    const link = li.querySelector("a[href]");
+    return { title: (li.querySelector("[data-title]") || link || li).textContent.trim(), date: date == null ? void 0 : date.slice(0, 10), end: (li.getAttribute("data-end") || "").slice(0, 10) || null, time: li.getAttribute("data-time") || "", href: (link == null ? void 0 : link.getAttribute("href")) || "", color: li.getAttribute("data-color") || "" };
+  };
+  let events = source ? $$(":scope > li", source).map(read).filter((e) => e.date) : [];
+  const today = /* @__PURE__ */ new Date();
+  const start = fromIso(el.getAttribute("data-xz-month") ? `${el.getAttribute("data-xz-month")}-01` : "") || new Date(today.getFullYear(), today.getMonth(), 1);
+  const state = { year: start.getFullYear(), month: start.getMonth(), focus: null, selected: null, remote: [] };
+  const all = () => [...events, ...state.remote];
+  const on = (iso) => all().filter((e) => e.end ? e.date <= iso && iso <= e.end : e.date === iso).sort((a, b) => (a.time || "").localeCompare(b.time || ""));
+  const label = (d) => `${d.getDate()} ${MONTHS[d.getMonth()]} ${d.getFullYear()}, ${DAYS[d.getDay()]}`;
+  const eventHtml = (e) => {
+    const name = e.href ? `<a href="${esc(e.href)}">${esc(e.title)}</a>` : esc(e.title);
+    return `<li style="--_c:${esc(colorOf(e.color))}">${e.time ? `<span class="xz-calendar-view__time">${esc(e.time)}</span>` : ""}${name}</li>`;
+  };
+  el.insertAdjacentHTML(
+    "afterbegin",
+    `<div class="xz-calendar-view__head">
+      <h3 class="xz-calendar-view__title" id="${id}-title" aria-live="polite"></h3>
+      <div class="xz-calendar-view__nav">
+        <button type="button" class="xz-btn xz-btn--sm" data-cal="today">Today</button>
+        <button type="button" class="xz-btn xz-btn--ghost xz-btn--icon xz-btn--sm" data-cal="prev" aria-label="Previous month">${icon("chevron-left", { size: "sm" })}</button>
+        <button type="button" class="xz-btn xz-btn--ghost xz-btn--icon xz-btn--sm" data-cal="next" aria-label="Next month">${icon("chevron-right", { size: "sm" })}</button>
+      </div>
+    </div>
+    <table class="xz-calendar-view__grid" role="grid" aria-labelledby="${id}-title"></table>
+    <div class="xz-calendar-view__agenda"></div>
+    <div class="xz-calendar-view__day" aria-live="polite"></div>`
+  );
+  const title = el.querySelector(".xz-calendar-view__title");
+  const grid = el.querySelector(".xz-calendar-view__grid");
+  const agenda = el.querySelector(".xz-calendar-view__agenda");
+  const dayBox = el.querySelector(".xz-calendar-view__day");
+  const draw = () => {
+    const days = monthDays(state.year, state.month, weekStart);
+    const first = new Date(state.year, state.month, 1);
+    const last = new Date(state.year, state.month + 1, 0);
+    if (!state.focus || state.focus.getMonth() !== state.month || state.focus.getFullYear() !== state.year) state.focus = state.selected && state.selected.getMonth() === state.month && state.selected.getFullYear() === state.year ? state.selected : today.getMonth() === state.month && today.getFullYear() === state.year ? new Date(today.getFullYear(), today.getMonth(), today.getDate()) : first;
+    title.textContent = `${MONTHS[state.month]} ${state.year}`;
+    const head = Array.from({ length: 7 }, (_, i) => DAYS[(weekStart + i) % 7]);
+    let rows = "";
+    for (let w = 0; w < days.length; w += 7) {
+      rows += "<tr>";
+      for (const d of days.slice(w, w + 7)) {
+        const iso = toIso(d);
+        const list = on(iso);
+        const outside = d.getMonth() !== state.month;
+        const isToday = toIso(today) === iso;
+        const sel = state.selected && toIso(state.selected) === iso;
+        const chips = list.slice(0, 3).map((e) => `<li style="--_c:${esc(colorOf(e.color))}">${esc(e.title)}</li>`).join("") + (list.length > 3 ? `<li class="is-more">+${list.length - 3} more</li>` : "");
+        rows += `<td role="gridcell" aria-selected="${Boolean(sel)}" class="${outside ? "is-outside" : ""}${isToday ? " is-today" : ""}"><button type="button" class="xz-calendar-view__date" data-date="${iso}" tabindex="${toIso(state.focus) === iso ? 0 : -1}" aria-label="${label(d)}${list.length ? `, ${list.length} event${list.length === 1 ? "" : "s"}` : ""}"${isToday ? ' aria-current="date"' : ""}><span class="xz-calendar-view__num">${d.getDate()}</span></button>${list.length ? `<ul class="xz-calendar-view__chips" aria-hidden="true">${chips}</ul>` : ""}</td>`;
+      }
+      rows += "</tr>";
+    }
+    grid.innerHTML = `<thead><tr>${head.map((n) => `<th scope="col" abbr="${n}">${n.slice(0, 3)}</th>`).join("")}</tr></thead><tbody>${rows}</tbody>`;
+    let html = "";
+    for (let d = first; d <= last; d = addDays(d, 1)) {
+      const list = on(toIso(d));
+      if (list.length) html += `<h4 class="xz-calendar-view__agenda-day">${DAYS[d.getDay()]}, ${d.getDate()} ${MONTHS[d.getMonth()]}</h4><ul class="xz-calendar-view__list">${list.map(eventHtml).join("")}</ul>`;
+    }
+    agenda.innerHTML = html || '<p class="xz-calendar-view__empty">No events this month.</p>';
+    showDay();
+  };
+  const showDay = () => {
+    const d = state.selected;
+    dayBox.hidden = false;
+    if (!d) return dayBox.innerHTML = '<p class="xz-calendar-view__empty">Pick a day to see its events.</p>';
+    const list = on(toIso(d));
+    dayBox.innerHTML = `<h4 class="xz-calendar-view__agenda-day">${DAYS[d.getDay()]}, ${d.getDate()} ${MONTHS[d.getMonth()]}</h4>${list.length ? `<ul class="xz-calendar-view__list">${list.map(eventHtml).join("")}</ul>` : '<p class="xz-calendar-view__empty">No events on this day.</p>'}`;
+  };
+  const load = async () => {
+    const from = toIso(monthDays(state.year, state.month, weekStart)[0]);
+    const days = monthDays(state.year, state.month, weekStart);
+    const to = toIso(days[days.length - 1]);
+    fire(el, "xz:month", { month: `${state.year}-${String(state.month + 1).padStart(2, "0")}`, start: from, end: to });
+    if (!url) return;
+    try {
+      const res = await fetch(url.replace("{start}", from).replace("{end}", to), { headers: { Accept: "application/json" } });
+      const data = res.ok ? await res.json() : [];
+      state.remote = (Array.isArray(data) ? data : []).map((e) => ({ title: String(e.title || ""), date: String(e.date || "").slice(0, 10), end: e.end ? String(e.end).slice(0, 10) : null, time: e.time || "", href: e.href || "", color: e.color || "" }));
+      draw();
+    } catch {
+    }
+  };
+  const go = (year, month) => {
+    const d = new Date(year, month, 1);
+    state.year = d.getFullYear();
+    state.month = d.getMonth();
+    state.focus = null;
+    draw();
+    load();
+  };
+  const select = (d) => {
+    var _a2;
+    const iso = toIso(d);
+    if (!fire(el, "xz:day", { date: iso, events: on(iso) }, true)) return;
+    state.selected = d;
+    for (const td of grid.querySelectorAll("td")) td.setAttribute("aria-selected", String(((_a2 = td.querySelector("button")) == null ? void 0 : _a2.dataset.date) === iso));
+    showDay();
+  };
+  const focusDay = (d) => {
+    var _a2;
+    if (d.getMonth() !== state.month || d.getFullYear() !== state.year) {
+      state.year = d.getFullYear();
+      state.month = d.getMonth();
+      state.focus = d;
+      draw();
+      load();
+    } else state.focus = d;
+    for (const b of grid.querySelectorAll("button")) b.tabIndex = b.dataset.date === toIso(d) ? 0 : -1;
+    (_a2 = grid.querySelector(`button[data-date="${toIso(d)}"]`)) == null ? void 0 : _a2.focus();
+  };
+  el.addEventListener("click", (e) => {
+    var _a2;
+    const nav = (_a2 = e.target.closest("[data-cal]")) == null ? void 0 : _a2.dataset.cal;
+    if (nav === "prev") return go(state.year, state.month - 1);
+    if (nav === "next") return go(state.year, state.month + 1);
+    if (nav === "today") {
+      go(today.getFullYear(), today.getMonth());
+      return select(new Date(today.getFullYear(), today.getMonth(), today.getDate()));
+    }
+    const day = e.target.closest(".xz-calendar-view__date");
+    if (day) {
+      const d = fromIso(day.dataset.date);
+      if (d.getMonth() !== state.month) focusDay(d);
+      select(d);
+    }
+  });
+  grid.addEventListener("keydown", (e) => {
+    const b = e.target.closest(".xz-calendar-view__date");
+    if (!b) return;
+    const d = fromIso(b.dataset.date);
+    const dir = dirKey(e, el);
+    const week = (d.getDay() - weekStart + 7) % 7;
+    const next = dir === "next" ? addDays(d, 1) : dir === "prev" ? addDays(d, -1) : { ArrowDown: addDays(d, 7), ArrowUp: addDays(d, -7), Home: addDays(d, -week), End: addDays(d, 6 - week), PageDown: new Date(d.getFullYear(), d.getMonth() + 1, Math.min(d.getDate(), 28)), PageUp: new Date(d.getFullYear(), d.getMonth() - 1, Math.min(d.getDate(), 28)) }[e.key];
+    if (!next) return;
+    e.preventDefault();
+    focusDay(next);
+  });
+  el.xzCalendar = {
+    go: (month) => {
+      const d = month instanceof Date ? month : fromIso(`${month}-01`);
+      if (d) go(d.getFullYear(), d.getMonth());
+    },
+    select: (date) => {
+      const d = date instanceof Date ? date : fromIso(date);
+      if (d) {
+        focusDay(d);
+        select(d);
+      }
+    },
+    setEvents: (list) => {
+      events = (list || []).map((e) => ({ title: String(e.title || ""), date: String(e.date || "").slice(0, 10), end: e.end ? String(e.end).slice(0, 10) : null, time: e.time || "", href: e.href || "", color: e.color || "" }));
+      draw();
+    },
+    month: () => `${state.year}-${String(state.month + 1).padStart(2, "0")}`
+  };
+  draw();
+  load();
+}
+
+// src/js/tree.js
+function initTrees(root, { icon = () => "" } = {}) {
+  for (const tree of $$("ul[data-xz-tree]", root)) {
+    if (ready(tree, "Tree")) continue;
+    setup3(tree, icon);
+  }
+}
+function setup3(tree, icon) {
+  const name = tree.getAttribute("data-xz-tree");
+  const key = name ? `xz-tree:${name}` : "";
+  const saved = new Set(key ? store.get(key, []) : []);
+  tree.classList.add("xz-tree");
+  tree.setAttribute("role", "tree");
+  const items = [];
+  const walk = (ul, level, parent) => {
+    for (const li of ul.children) {
+      if (li.tagName !== "LI") continue;
+      li.setAttribute("role", "none");
+      let label = li.firstElementChild;
+      if (!label || label.tagName === "UL") {
+        label = document.createElement("span");
+        li.prepend(label);
+      }
+      const group = li.querySelector(":scope > ul");
+      const item = { li, label, group, parent, level, path: parent ? `${parent.path}/${label.textContent.trim()}` : label.textContent.trim() };
+      items.push(item);
+      label.setAttribute("role", "treeitem");
+      label.setAttribute("aria-level", String(level));
+      label.tabIndex = -1;
+      label.insertAdjacentHTML("afterbegin", `<span class="xz-tree__toggle${group ? "" : " xz-tree__toggle--leaf"}" aria-hidden="true">${group ? icon("chevron-right", { size: "xs" }) : ""}</span>`);
+      if (group) {
+        group.id || (group.id = nextId("tree"));
+        group.setAttribute("role", "group");
+        label.setAttribute("aria-owns", group.id);
+        walk(group, level + 1, item);
+      }
+    }
+  };
+  walk(tree, 1, null);
+  const byLabel = new Map(items.map((it) => [it.label, it]));
+  const isOpen = (it) => it.label.getAttribute("aria-expanded") === "true";
+  const setOpen = (it, open, quiet) => {
+    if (!it.group) return;
+    it.label.setAttribute("aria-expanded", String(open));
+    it.group.hidden = !open;
+    if (open) saved.add(it.path);
+    else saved.delete(it.path);
+    if (key) store.set(key, [...saved]);
+    if (!quiet) fire(tree, "xz:toggle", { item: it.label, open });
+  };
+  for (const it of items) if (it.group) setOpen(it, saved.has(it.path) || it.li.hasAttribute("data-open"), true);
+  const current = items.find((it) => it.label.getAttribute("aria-current") === "page" || it.label.getAttribute("aria-selected") === "true");
+  for (let p = current == null ? void 0 : current.parent; p; p = p.parent) setOpen(p, true, true);
+  const visible = () => items.filter((it) => !it.label.closest('[role="group"][hidden]'));
+  let active = current || items[0];
+  const focus = (it) => {
+    if (!it) return;
+    if (active) active.label.tabIndex = -1;
+    active = it;
+    it.label.tabIndex = 0;
+    it.label.focus();
+  };
+  if (active) active.label.tabIndex = 0;
+  const activate = (it, e) => {
+    if (it.group && it.label.tagName !== "A") setOpen(it, !isOpen(it));
+    if (!fire(tree, "xz:select", { item: it.label, label: it.label.textContent.trim() }, true)) e == null ? void 0 : e.preventDefault();
+  };
+  tree.addEventListener("click", (e) => {
+    const label = e.target.closest('[role="treeitem"]');
+    const it = label && byLabel.get(label);
+    if (!it) return;
+    if (e.target.closest(".xz-tree__toggle") && it.group) {
+      e.preventDefault();
+      setOpen(it, !isOpen(it));
+    } else activate(it, e);
+    focus(it);
+  });
+  tree.addEventListener("keydown", (e) => {
+    const it = byLabel.get(e.target.closest('[role="treeitem"]'));
+    if (!it) return;
+    const list = visible();
+    const i = list.indexOf(it);
+    const dir = dirKey(e, tree);
+    let handled = true;
+    if (e.key === "ArrowDown") focus(list[i + 1]);
+    else if (e.key === "ArrowUp") focus(list[i - 1]);
+    else if (e.key === "Home") focus(list[0]);
+    else if (e.key === "End") focus(list[list.length - 1]);
+    else if (dir === "next") {
+      if (it.group && !isOpen(it)) setOpen(it, true);
+      else if (it.group) focus(items.find((x) => x.parent === it));
+    } else if (dir === "prev") {
+      if (it.group && isOpen(it)) setOpen(it, false);
+      else focus(it.parent);
+    } else if (e.key === "Enter" || e.key === " ") {
+      if (it.label.tagName === "A" && e.key === "Enter") return;
+      activate(it, e);
+    } else if (e.key === "*") {
+      for (const x of items) if (x.parent === it.parent && x.group) setOpen(x, true);
+    } else if (e.key.length === 1 && /\S/.test(e.key) && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      const ch = e.key.toLowerCase();
+      const after = [...list.slice(i + 1), ...list.slice(0, i + 1)];
+      focus(after.find((x) => x.label.textContent.trim().toLowerCase().startsWith(ch)));
+    } else handled = false;
+    if (handled) e.preventDefault();
+  });
+  tree.xzTree = {
+    open: (label) => byLabel.get(label) && setOpen(byLabel.get(label), true),
+    close: (label) => byLabel.get(label) && setOpen(byLabel.get(label), false),
+    expandAll: () => items.forEach((it) => setOpen(it, true, true)),
+    collapseAll: () => items.forEach((it) => setOpen(it, false, true))
+  };
+}
+
+// src/js/apps/editor.js
+var SAFE_LINK = /^(https?:|mailto:)/i;
+function initEditors(root, H3) {
+  for (const el of $$("[data-xz-editor]", root)) {
+    if (ready(el, "Editor")) continue;
+    const content = el.querySelector(".xz-editor__content");
+    const field = el.querySelector("textarea");
+    const counter = el.querySelector("[data-xz-editor-count]");
+    if (!content) continue;
+    if ((field == null ? void 0 : field.value.trim()) && !content.innerHTML.trim()) content.innerHTML = H3.sanitize(field.value);
+    const buttons = $$("[data-xz-cmd]", el);
+    const exec = (cmd, arg) => document.execCommand(cmd, false, arg);
+    const block = () => String(document.queryCommandValue("formatBlock") || "").toLowerCase().replace(/[<>]/g, "");
+    const inside = () => {
+      const sel = document.getSelection();
+      return sel && sel.rangeCount && content.contains(sel.anchorNode);
+    };
+    const state = () => {
+      for (const btn of buttons) {
+        const cmd = btn.dataset.xzCmd;
+        if (cmd === "h3" || cmd === "quote" || cmd === "code") btn.setAttribute("aria-pressed", String(inside() && block() === { h3: "h3", quote: "blockquote", code: "pre" }[cmd]));
+        else if (["bold", "italic", "underline", "insertUnorderedList", "insertOrderedList"].includes(cmd)) btn.setAttribute("aria-pressed", String(inside() && document.queryCommandState(cmd)));
+      }
+    };
+    const sync = () => {
+      const empty = !content.textContent.trim() && !content.querySelector("li");
+      if (field) field.value = empty ? "" : H3.sanitize(content.innerHTML);
+      if (counter) counter.textContent = `${content.textContent.trim().length} characters`;
+      H3.fire(el, "xz:editor", { html: field ? field.value : H3.sanitize(content.innerHTML) });
+    };
+    el.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-xz-cmd]");
+      if (!btn) return;
+      const cmd = btn.dataset.xzCmd;
+      content.focus();
+      if (cmd === "link") {
+        const url = window.prompt("Link address", "https://");
+        if (url && SAFE_LINK.test(url.trim())) exec("createLink", url.trim());
+      } else if (cmd === "h3" || cmd === "quote" || cmd === "code") {
+        const tag = { h3: "h3", quote: "blockquote", code: "pre" }[cmd];
+        exec("formatBlock", block() === tag ? "p" : tag);
+      } else exec(cmd);
+      sync();
+      state();
+    });
+    content.addEventListener("focus", () => exec("defaultParagraphSeparator", "p"));
+    content.addEventListener("input", sync);
+    content.addEventListener("blur", () => {
+      if (!content.textContent.trim() && !content.querySelector("li")) content.innerHTML = "";
+      sync();
+    });
+    content.addEventListener("paste", (e) => {
+      e.preventDefault();
+      exec("insertText", e.clipboardData.getData("text/plain"));
+    });
+    for (const type of ["keyup", "mouseup", "focus"]) content.addEventListener(type, state);
+    sync();
+    state();
+  }
+}
+
 // src/js/apps/index.js
 var plugin = {
   name: "apps",
   init(root, helpers) {
     initChats(root, helpers);
     initQuizzes(root, helpers);
+    initCalendars(root, helpers);
+    initTrees(root, helpers);
+    initEditors(root, helpers);
   }
 };
 var index_default = plugin;

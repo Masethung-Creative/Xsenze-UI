@@ -61,7 +61,7 @@ The files are served from the kit's GitHub repository by jsDelivr, a free public
 <!-- Only on pages with charts -->
 <script src="https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-charts.min.js" defer></script>
 
-<!-- Only on pages with a chat or a quiz -->
+<!-- Only on pages with a chat, a quiz, the calendar month view, the tree view or the rich text editor -->
 <script src="https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-apps.min.js" defer></script>
 
 <!-- Only on pages with tools: panels, split views, colour and maths -->
@@ -255,7 +255,7 @@ The markup comes from the same templates as these docs, with pictures linked fro
 | `xsenze.min.js` | Behaviours and icons for pages loaded with a script tag. Adds the global `Xsenze`. |
 | `xsenze.esm.js` | The same as an ES module, for bundlers. |
 | `xsenze-charts.min.js` | Charts. Optional: load it after the main script, only on pages with charts. `xsenze-charts.esm.js` is the module version. |
-| `xsenze-apps.min.js` | Chat and quiz. Optional: load it after the main script, only on pages that use them. `xsenze-apps.esm.js` is the module version. |
+| `xsenze-apps.min.js` | Chat, quiz, calendar month view, tree view and rich text editor. Optional: load it after the main script, only on pages that use them. `xsenze-apps.esm.js` is the module version. |
 | `xsenze-tools.min.css`, `xsenze-tools.min.js` | The [tools](https://xsenze-ui.vercel.app/docs/tools.html): panels, split view, menu bar, dual list, readouts, colour and maths. Optional: load both after the main files, only on pages that use them. `xsenze-tools.css` and `xsenze-tools.esm.js` are the readable and module versions. |
 | `tokens/tokens.css` | CSS variables only, with no component styles. For projects that only want the tokens. |
 | `tokens/tokens.json` | Flat values for each theme. For scripts, emails and native apps. |
@@ -868,11 +868,12 @@ Page: https://xsenze-ui.vercel.app/docs/roadmap.html
 
 ## Now
 
-Version 0.14.0 is out. Nothing new is waiting yet; the next steps are below, and every change lands in the [changelog](https://xsenze-ui.vercel.app/docs/changelog.html) first.
+Built and in the [changelog](https://xsenze-ui.vercel.app/docs/changelog.html#unreleased), coming in the next version:
+
+- Room in the main script: the calendar month view, tree view and rich text editor moved into the optional apps file, so the main script went from 47.2 KB to 43.2 KB
 
 ## Next
 
-- Room in the main script: rarely used parts, such as the rich text editor, move into optional files
 - Learning pieces: course card, lesson player, attendance grid, leaderboard
 
 ## Later
@@ -4578,8 +4579,10 @@ Two small pieces in the main file, for stat cards and table cells. They need no 
 
 # Calendar
 
-Components › Data. Page with live previews: https://xsenze-ui.vercel.app/docs/components/calendar.html
+Components › Data. Needs xsenze-apps.min.js as well as the main files. Page with live previews: https://xsenze-ui.vercel.app/docs/components/calendar.html
 
+
+It lives in `xsenze-apps.min.js`, with the chat and the quiz: load it after the main script on the pages that use it. Without it, the markup still works as a list of events by date.
 
 A month of events: classes, tests, fee dates and holidays. Write the events as a list and the script draws the month from it. Picking a day lists its events under the grid. Every month shows six weeks at the same height, so moving between months or days never moves the page. On phones the month shows as an agenda, and without the script the list itself reads as one.
 
@@ -4704,8 +4707,10 @@ What a job or an assistant did, step by step: what it read, what it checked, wha
 
 # Tree view
 
-Components › Data. Page with live previews: https://xsenze-ui.vercel.app/docs/components/tree-view.html
+Components › Data. Needs xsenze-apps.min.js as well as the main files. Page with live previews: https://xsenze-ui.vercel.app/docs/components/tree-view.html
 
+
+It lives in `xsenze-apps.min.js`, with the chat and the quiz: load it after the main script on the pages that use it. Without it, the markup still works as nested lists, all open.
 
 Folders that open and close: course modules and lessons, departments and teams, files. Write nested lists; the script adds the arrows and the keys people know from file managers. Without it every level shows.
 
@@ -5995,8 +6000,10 @@ Type a word and press Enter or comma to add it. Backspace in an empty field remo
 
 # Rich text editor
 
-Forms › Text entry. Page with live previews: https://xsenze-ui.vercel.app/docs/forms/editor.html
+Forms › Text entry. Needs xsenze-apps.min.js as well as the main files. Page with live previews: https://xsenze-ui.vercel.app/docs/forms/editor.html
 
+
+It lives in `xsenze-apps.min.js`, with the chat and the quiz: load it after the main script on the pages that use it. Without it, the markup still works as a plain text box.
 
 A small editor for descriptions and notes: bold, italic, underline, a heading, lists and links. The hidden textarea holds clean HTML with only those tags. Pasted text comes in as plain text.
 

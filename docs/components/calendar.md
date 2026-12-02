@@ -1,6 +1,8 @@
 # Calendar
 
-Components › Data. Page with live previews: https://xsenze-ui.vercel.app/docs/components/calendar.html
+Components › Data. Needs xsenze-apps.min.js as well as the main files. Page with live previews: https://xsenze-ui.vercel.app/docs/components/calendar.html
+
+It lives in `xsenze-apps.min.js`, with the chat and the quiz: load it after the main script on the pages that use it. Without it, the markup still works as a list of events by date.
 
 A month of events: classes, tests, fee dates and holidays. Write the events as a list and the script draws the month from it. Picking a day lists its events under the grid. Every month shows six weeks at the same height, so moving between months or days never moves the page. On phones the month shows as an agenda, and without the script the list itself reads as one.
 

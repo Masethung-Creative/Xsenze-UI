@@ -13,6 +13,7 @@
 <script src="docs.js" defer></script>
 <script src="../dist/xsenze.js" defer></script>
 <script src="../dist/xsenze-tools.js" defer></script>
+<script src="../dist/xsenze-apps.js" defer></script>
 </head>
 <body class="doc" data-page="forms" data-doc-source>
 <a class="xz-skip-link" href="#main">Skip to content</a>
@@ -796,8 +797,9 @@
 </section>
 
 <!-- ================= RICH TEXT EDITOR ================= -->
-<section class="doc-section" id="editor">
+<section class="doc-section" id="editor" data-doc-file="apps">
   <h2>Rich text editor</h2>
+  <p>It lives in <code class="xz-code">xsenze-apps.min.js</code>, with the chat and the quiz: load it after the main script on the pages that use it. Without it, the markup still works as a plain text box.</p>
   <p>A small editor for descriptions and notes: bold, italic, underline, a heading, lists and links. The hidden textarea holds clean HTML with only those tags. Pasted text comes in as plain text.</p>
   <div class="doc-example" data-doc-custom='[{"label":"Label","type":"text","el":"#ed-label","text":true}]' data-layout="block">
     <div class="xz-field">

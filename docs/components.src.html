@@ -3031,8 +3031,9 @@
 </section>
 
 <!-- ================= CALENDAR ================= -->
-<section class="doc-section" id="calendar">
+<section class="doc-section" id="calendar" data-doc-file="apps">
   <h2>Calendar</h2>
+  <p>It lives in <code class="xz-code">xsenze-apps.min.js</code>, with the chat and the quiz: load it after the main script on the pages that use it. Without it, the markup still works as a list of events by date.</p>
   <p>A month of events: classes, tests, fee dates and holidays. Write the events as a list and the script draws the month from it. Picking a day lists its events under the grid. Every month shows six weeks at the same height, so moving between months or days never moves the page. On phones the month shows as an agenda, and without the script the list itself reads as one.</p>
   <div class="doc-example" data-doc-custom='[{"label":"Month","type":"select","el":"[data-xz-calendar]","options":[["2026-10","October 2026"],["2026-11","November 2026"],["2026-12","December 2026"]],"attr":"data-xz-month"}]' data-layout="block">
     <section class="xz-calendar-view" data-xz-calendar data-xz-month="2026-11" aria-label="Batch B-14 schedule" id="calendar-demo">
@@ -3151,8 +3152,9 @@
 </section>
 
 <!-- ================= TREE VIEW ================= -->
-<section class="doc-section" id="tree-view">
+<section class="doc-section" id="tree-view" data-doc-file="apps">
   <h2>Tree view</h2>
+  <p>It lives in <code class="xz-code">xsenze-apps.min.js</code>, with the chat and the quiz: load it after the main script on the pages that use it. Without it, the markup still works as nested lists, all open.</p>
   <p>Folders that open and close: course modules and lessons, departments and teams, files. Write nested lists; the script adds the arrows and the keys people know from file managers. Without it every level shows.</p>
   <div class="doc-example" data-doc-custom='[{"label":"Counts","type":"switch","el":".xz-tree__meta","remove":true}]' data-layout="block">
     <ul class="xz-tree" data-xz-tree="docs-modules" aria-label="Course modules" style="max-width: 24rem">
