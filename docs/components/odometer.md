@@ -12,7 +12,7 @@ A number that rolls into place like a meter when it comes into view: every digit
   <div><dt class="xz-overline">Roles in one person</dt><dd style="margin: 0; font-family: var(--xz-font-display); font-size: 3.5rem; font-weight: var(--xz-font-weight-bold); line-height: 1.1; color: var(--xz-accent-text)"><span data-xz-odometer>3</span></dd></div>
   <div><dt class="xz-overline">Years in design</dt><dd style="margin: 0; font-family: var(--xz-font-display); font-size: 3.5rem; font-weight: var(--xz-font-weight-bold); line-height: 1.1; color: var(--xz-accent-text)"><span data-xz-odometer>7+</span></dd></div>
 </dl>
-<button class="xz-btn xz-btn--secondary xz-btn--sm" type="button" id="odometer-replay" style="align-self: start">Roll again</button>
+<button class="xz-btn xz-btn--sm" type="button" id="odometer-replay" style="align-self: start">Roll again</button>
 ```
 
 | Attribute or method | Use |

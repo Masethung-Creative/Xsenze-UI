@@ -225,6 +225,26 @@ createApp(App).use(router).mount('#app');
 router.afterEach(() => nextTick(() => Xsenze.init()));
 ```
 
+## The xsenze command
+
+Installed with npm, the kit brings a small command that puts its sections, screens and whole pages into your project, and checks a page for common mistakes. It works offline and needs nothing else.
+
+```text
+npx xsenze list sections pricing
+npx xsenze page school --out admissions.html
+npx xsenze add hero-3 faq-1 --into admissions.html
+npx xsenze check admissions.html
+```
+
+| Command | What it does |
+| --- | --- |
+| `xsenze list [sections\|screens\|pages] [words]` | Lists everything, or searches it, with a line about each and the optional files it needs. |
+| `xsenze add <name>… [--into page.html]` | Prints the markup of one or more sections or screens. With `--into`, puts them before the page's `</main>` (or `</body>`) and adds any of the kit's files the page does not load yet. |
+| `xsenze page <name> [--out file.html] [--force]` | Writes a whole template as a new page. It never replaces a file unless you add `--force`. |
+| `xsenze check <page.html>…` | Finds class names the kit does not have (and suggests the right one), unknown icons, pictures without alt text, fields without labels, buttons and links without words, ids used twice or missing, inline colours below AA contrast, and kit files the page uses but does not load. It ends with an error code when it finds errors, so it can run in CI. |
+
+The markup comes from the same templates as these docs, with pictures linked from this site and the kit's files from the CDN. Change the words and pictures to your own before you publish.
+
 ## What is in dist
 
 | File | Use it for |
@@ -891,7 +911,8 @@ SOFTWARE.
 | Space Grotesk | SIL Open Font License 1.1 | Headings and body text; in `dist/fonts` |
 | JetBrains Mono | SIL Open Font License 1.1 | Code; in `dist/fonts` |
 | Icons | ISC | Drawn from Lucide, built into the main script |
-| Sample pictures, sound and video | MIT | Made for these docs, in `docs/media` |
+| Drawings, sound and video samples | MIT | Made for these docs, in `docs/media` and `docs/assets/audio` |
+| Photos | Public domain (CC0 1.0) | From Wikimedia Commons, listed with their sources in `docs/assets/photos/CREDITS.md` |
 
 Satoshi is an optional font that the kit can use but never ships: its licence does not allow passing the file on. A project with its own copy links `dist/xsenze-satoshi.css` and adds the font file itself.
 
@@ -2551,7 +2572,7 @@ A number that rolls into place like a meter when it comes into view: every digit
   <div><dt class="xz-overline">Roles in one person</dt><dd style="margin: 0; font-family: var(--xz-font-display); font-size: 3.5rem; font-weight: var(--xz-font-weight-bold); line-height: 1.1; color: var(--xz-accent-text)"><span data-xz-odometer>3</span></dd></div>
   <div><dt class="xz-overline">Years in design</dt><dd style="margin: 0; font-family: var(--xz-font-display); font-size: 3.5rem; font-weight: var(--xz-font-weight-bold); line-height: 1.1; color: var(--xz-accent-text)"><span data-xz-odometer>7+</span></dd></div>
 </dl>
-<button class="xz-btn xz-btn--secondary xz-btn--sm" type="button" id="odometer-replay" style="align-self: start">Roll again</button>
+<button class="xz-btn xz-btn--sm" type="button" id="odometer-replay" style="align-self: start">Roll again</button>
 ```
 
 | Attribute or method | Use |
@@ -14652,7 +14673,7 @@ A thread of comments with a reply indented, likes, and a box to add one that men
     <div class="xz-page-header">
       <div><h1 class="xz-page-header__title">Comments on: Term 1 results, Class 9B</h1></div>
     </div>
-    <ul class="xz-stack xz-gap-5" style="list-style: none; margin: 0; padding: 0">
+    <ul class="xz-stack xz-gap-4" style="list-style: none; margin: 0; padding: 0">
       <li class="xz-row xz-row--nowrap" style="align-items: start"><span class="xz-avatar xz-avatar--sm xz-avatar--round" aria-hidden="true">SQ</span><div class="xz-stack xz-gap-1"><div><strong>Sana Qureshi</strong> <span class="xz-small xz-text-muted">2 h ago</span></div><p style="margin: 0">Science marks for roll 14 show 104. Can the subject teacher check?</p><div class="xz-row"><button class="xz-btn xz-btn--link xz-btn--sm" type="button">Reply</button><button class="xz-btn xz-btn--link xz-btn--sm" type="button"><i data-xz-icon="thumbs-up" data-size="sm"></i>2</button></div></div></li>
       <li class="xz-row xz-row--nowrap" style="align-items: start; margin-inline-start: var(--xz-space-10)"><span class="xz-avatar xz-avatar--sm xz-avatar--round" aria-hidden="true">AK</span><div class="xz-stack xz-gap-1"><div><strong>Arjun Kulkarni</strong> <span class="xz-small xz-text-muted">1 h ago</span></div><p style="margin: 0">Typo on my side, it should be 64. Fixed now.</p><div class="xz-row"><button class="xz-btn xz-btn--link xz-btn--sm" type="button">Reply</button><button class="xz-btn xz-btn--link xz-btn--sm" type="button"><i data-xz-icon="thumbs-up" data-size="sm"></i>2</button></div></div></li>
       <li class="xz-row xz-row--nowrap" style="align-items: start"><span class="xz-avatar xz-avatar--sm xz-avatar--round" aria-hidden="true">MI</span><div class="xz-stack xz-gap-1"><div><strong>Meera Iyer</strong> <span class="xz-small xz-text-muted">40 min ago</span></div><p style="margin: 0">Thanks. Report cards for 9B are ready to send after the principal signs.</p><div class="xz-row"><button class="xz-btn xz-btn--link xz-btn--sm" type="button">Reply</button><button class="xz-btn xz-btn--link xz-btn--sm" type="button"><i data-xz-icon="thumbs-up" data-size="sm"></i>2</button></div></div></li>

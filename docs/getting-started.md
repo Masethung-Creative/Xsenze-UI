@@ -210,6 +210,26 @@ createApp(App).use(router).mount('#app');
 router.afterEach(() => nextTick(() => Xsenze.init()));
 ```
 
+## The xsenze command
+
+Installed with npm, the kit brings a small command that puts its sections, screens and whole pages into your project, and checks a page for common mistakes. It works offline and needs nothing else.
+
+```text
+npx xsenze list sections pricing
+npx xsenze page school --out admissions.html
+npx xsenze add hero-3 faq-1 --into admissions.html
+npx xsenze check admissions.html
+```
+
+| Command | What it does |
+| --- | --- |
+| `xsenze list [sections\|screens\|pages] [words]` | Lists everything, or searches it, with a line about each and the optional files it needs. |
+| `xsenze add <name>… [--into page.html]` | Prints the markup of one or more sections or screens. With `--into`, puts them before the page's `</main>` (or `</body>`) and adds any of the kit's files the page does not load yet. |
+| `xsenze page <name> [--out file.html] [--force]` | Writes a whole template as a new page. It never replaces a file unless you add `--force`. |
+| `xsenze check <page.html>…` | Finds class names the kit does not have (and suggests the right one), unknown icons, pictures without alt text, fields without labels, buttons and links without words, ids used twice or missing, inline colours below AA contrast, and kit files the page uses but does not load. It ends with an error code when it finds errors, so it can run in CI. |
+
+The markup comes from the same templates as these docs, with pictures linked from this site and the kit's files from the CDN. Change the words and pictures to your own before you publish.
+
 ## What is in dist
 
 | File | Use it for |

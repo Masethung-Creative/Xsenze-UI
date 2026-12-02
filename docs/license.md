@@ -50,7 +50,8 @@ SOFTWARE.
 | Space Grotesk | SIL Open Font License 1.1 | Headings and body text; in `dist/fonts` |
 | JetBrains Mono | SIL Open Font License 1.1 | Code; in `dist/fonts` |
 | Icons | ISC | Drawn from Lucide, built into the main script |
-| Sample pictures, sound and video | MIT | Made for these docs, in `docs/media` |
+| Drawings, sound and video samples | MIT | Made for these docs, in `docs/media` and `docs/assets/audio` |
+| Photos | Public domain (CC0 1.0) | From Wikimedia Commons, listed with their sources in `docs/assets/photos/CREDITS.md` |
 
 Satoshi is an optional font that the kit can use but never ships: its licence does not allow passing the file on. A project with its own copy links `dist/xsenze-satoshi.css` and adds the font file itself.
 

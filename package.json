@@ -11,8 +11,12 @@
   "type": "module",
   "main": "dist/xsenze.js",
   "style": "dist/xsenze.css",
+  "bin": {
+    "xsenze": "bin/xsenze.mjs"
+  },
   "files": [
     "dist",
+    "bin",
     "!dist/fonts/Satoshi-Variable.woff2",
     "!dist/fonts/Satoshi-FFL.txt",
     "tokens",
