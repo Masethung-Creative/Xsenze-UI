@@ -887,3 +887,69 @@ button.xz-hud__chip:focus-visible { outline: 2px solid var(--xz-focus); outline-
   :is(.xz-readalong, .xz-unveil, .xz-unveil > img, .xz-story__frame, .xz-story__step) { animation: none; transition: none; }
   .xz-readalong { color: inherit; background: none; }
 }
+
+/* ---- fx/parts ---- */
+/* ---------- More parts: dock, globe, state map, link preview, announcement pill, ring timeline ---------- */
+/* Dock (data-xz-dock): a row of icon links that grow as the pointer passes. Each link has a name for its tooltip. */
+.xz-dock { display: inline-flex; align-items: flex-end; gap: var(--xz-space-2); height: calc(var(--xz-dock-size, 3rem) + var(--xz-space-4)); padding: var(--xz-space-2); margin: 0; list-style: none; background: color-mix(in srgb, var(--xz-surface) 80%, transparent); border: 1px solid var(--xz-border); border-radius: calc(var(--xz-radius-surface) + 0.5rem); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+.xz-dock__item { position: relative; display: grid; place-items: center; width: calc(var(--xz-dock-size, 3rem) * var(--_s, 1)); height: calc(var(--xz-dock-size, 3rem) * var(--_s, 1)); border-radius: calc(var(--xz-radius-surface) + 0.25rem); background: var(--xz-surface-2); color: var(--xz-text); text-decoration: none; transition: width 0.15s, height 0.15s; }
+.xz-dock__item .xz-icon { width: 45%; height: 45%; }
+.xz-dock__item:focus-visible { outline: 2px solid var(--xz-focus); outline-offset: 2px; --_s: 1.35; }
+.xz-dock__item[aria-current]::after { content: ""; position: absolute; bottom: -0.45rem; width: 4px; height: 4px; border-radius: 50%; background: var(--xz-text); }
+.xz-dock__sep { align-self: stretch; width: 1px; margin-inline: var(--xz-space-1); background: var(--xz-border); }
+
+/* Globe (data-xz-globe): a dotted sphere that turns, with pins for places. The list of places is the text version. */
+.xz-globe { position: relative; display: grid; justify-items: center; gap: var(--xz-space-3); color: var(--xz-text); }
+.xz-globe canvas { width: var(--xz-globe-size, 18rem); max-width: 100%; aspect-ratio: 1; touch-action: pan-y; cursor: grab; }
+.xz-globe.is-dragging canvas { cursor: grabbing; }
+.xz-globe__places { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--xz-space-2); margin: 0; padding: 0; list-style: none; font-size: var(--xz-font-size-sm); color: var(--xz-text-muted); }
+.xz-globe__places li::before { content: ""; display: inline-block; width: 0.5rem; height: 0.5rem; margin-inline-end: 0.35rem; border-radius: 50%; background: var(--xz-accent-2); }
+
+/* State map (data-xz-statemap): India's states and union territories as tiles in roughly their places, shaded by
+   a value. Built from a table, which stays as the text version. */
+.xz-statemap { display: grid; gap: var(--xz-space-3); }
+.xz-statemap__grid { display: grid; grid-template-columns: repeat(var(--_cols, 9), minmax(0, 1fr)); gap: 3px; max-width: var(--xz-statemap-width, 30rem); }
+.xz-statemap__tile { display: grid; place-items: center; aspect-ratio: 1; padding: 0; border: 0; border-radius: 3px; background: color-mix(in srgb, var(--xz-accent-2) calc(var(--_v, 0) * 100%), var(--xz-surface-2)); color: var(--_ink, var(--xz-text)); font: var(--xz-font-weight-semibold) clamp(0.5rem, 1.6vw, 0.6875rem) / 1 var(--xz-font-mono); cursor: default; }
+.xz-statemap__tile.is-empty { background: var(--xz-surface-2); color: var(--xz-text-subtle); }
+.xz-statemap__tile:is(:hover, :focus-visible) { outline: 2px solid var(--xz-text); outline-offset: 1px; position: relative; z-index: 1; }
+.xz-statemap__readout { min-height: 1.5em; margin: 0; font-size: var(--xz-font-size-sm); }
+.xz-statemap__legend { display: flex; align-items: center; gap: var(--xz-space-2); font-size: var(--xz-font-size-xs); color: var(--xz-text-muted); }
+.xz-statemap__legend i { width: 6rem; height: 0.5rem; border-radius: 999px; background: linear-gradient(90deg, var(--xz-surface-2), var(--xz-accent-2)); }
+.xz-statemap.is-live > table { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Link preview: a hover card with a picture, a title, a line and the address. */
+.xz-linkpreview { width: 18rem; padding: 0; overflow: hidden; }
+.xz-linkpreview > img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.xz-linkpreview__body { display: grid; gap: var(--xz-space-1); padding: var(--xz-space-3); }
+.xz-linkpreview__url { color: var(--xz-text-subtle); font-family: var(--xz-font-mono); font-size: var(--xz-font-size-xs); }
+
+/* Announcement pill (xz-announce): the small link above a hero title, with a tag, words and an arrow. */
+.xz-announce { position: relative; display: inline-flex; align-items: center; gap: var(--xz-space-2); max-width: 100%; padding: 0.25rem 0.75rem 0.25rem 0.25rem; border: 1px solid var(--xz-border); border-radius: 999px; background: var(--xz-surface); color: var(--xz-text); font-size: var(--xz-font-size-sm); text-decoration: none; transition: border-color 0.2s; }
+.xz-announce:hover { border-color: var(--xz-border-strong); }
+.xz-announce:focus-visible { outline: 2px solid var(--xz-focus); outline-offset: 2px; }
+.xz-announce__tag { padding: 0.15rem 0.5rem; border-radius: 999px; background: var(--xz-accent); color: var(--xz-on-accent); font-size: var(--xz-font-size-xs); font-weight: var(--xz-font-weight-semibold); }
+.xz-announce__text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.xz-announce .xz-icon { flex: none; transition: transform 0.2s; }
+.xz-announce:hover .xz-icon { transform: translateX(3px); }
+.xz-announce--glow { border-color: transparent; background: linear-gradient(var(--xz-surface), var(--xz-surface)) padding-box, conic-gradient(from var(--_a, 0deg), var(--xz-border), var(--xz-accent-2), var(--xz-border) 40%) border-box; animation: xz-announce-turn 4s linear infinite; }
+@property --_a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@keyframes xz-announce-turn { to { --_a: 360deg; } }
+
+/* Ring timeline (data-xz-ringline): steps around a circle; the chosen one shows its words in the middle.
+   Without the script, or on a narrow screen, an ordered list. */
+.xz-ringline { --_size: var(--xz-ring-size, 22rem); }
+.xz-ringline.is-live { position: relative; width: min(100%, var(--_size)); aspect-ratio: 1; margin-inline: auto; }
+.xz-ringline.is-live::before { content: ""; position: absolute; inset: 9%; border: 1px dashed var(--xz-border-strong); border-radius: 50%; opacity: 0.4; }
+.xz-ringline.is-live .xz-ringline__steps { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; }
+.xz-ringline.is-live .xz-ringline__step { position: absolute; top: calc(50% - 41% * cos(var(--_t))); left: calc(50% + 41% * sin(var(--_t))); translate: -50% -50%; }
+.xz-ringline__dot { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; padding: 0; border: 1px solid var(--xz-border-strong); border-radius: 50%; background: var(--xz-surface); color: var(--xz-text); font: inherit; font-size: var(--xz-font-size-xs); font-weight: var(--xz-font-weight-semibold); cursor: pointer; transition: transform 0.25s, background 0.2s; }
+.xz-ringline__dot[aria-selected="true"] { background: var(--xz-accent); color: var(--xz-on-accent); border-color: var(--xz-accent); transform: scale(1.15); }
+.xz-ringline__dot:focus-visible { outline: 2px solid var(--xz-focus); outline-offset: 3px; }
+.xz-ringline.is-live .xz-ringline__body { display: none; }
+.xz-ringline__centre { position: absolute; inset: 24%; display: grid; place-content: center; gap: var(--xz-space-1); text-align: center; }
+.xz-ringline__centre :is(h3, h4, p) { margin: 0; }
+
+[data-xz-motion="off"] :is(.xz-dock__item, .xz-announce--glow, .xz-announce .xz-icon, .xz-ringline__dot) { animation: none; transition: none; }
+@media (prefers-reduced-motion: reduce) {
+  :is(.xz-dock__item, .xz-announce--glow, .xz-announce .xz-icon, .xz-ringline__dot) { animation: none; transition: none; }
+}

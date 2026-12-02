@@ -1453,6 +1453,174 @@
   <p>Never the only feedback: a sound always goes with something the eye can see. It is quiet and short, and off by default.</p>
 </section>
 
+<!-- ================= FAMILY: PARTS FOR PAGES ================= -->
+<p class="doc-family-label" id="family-parts-for-pages">Parts for pages</p>
+<!-- ================= ANNOUNCEMENT PILL ================= -->
+<section class="doc-section" id="announce">
+  <h2>Announcement pill</h2>
+  <p>The small link above a hero title that points to news: a tag, a few words and an arrow. <code class="xz-code">xz-announce--glow</code> sends a light around its edge.</p>
+  <div class="doc-example" data-layout="block" data-doc-custom='[{"label":"Tag","type":"text","el":".xz-announce:first-child .xz-announce__tag","text":true},{"label":"Words","type":"text","el":".xz-announce:first-child .xz-announce__text","text":true},{"label":"Glow","type":"switch","el":".xz-announce:first-child","class":"xz-announce--glow"}]'>
+    <div class="xz-stack xz-gap-3" style="align-items: center; width: 100%">
+      <a class="xz-announce" href="#announce"><span class="xz-announce__tag">New</span><span class="xz-announce__text">Admissions for 2027 are open</span><i data-xz-icon="arrow-right" data-size="sm"></i></a>
+      <a class="xz-announce xz-announce--glow" href="#announce"><span class="xz-announce__tag">Live</span><span class="xz-announce__text">Results for Class 10 are out</span><i data-xz-icon="arrow-right" data-size="sm"></i></a>
+    </div>
+  </div>
+  <div class="doc-table-wrap"><table class="doc-table">
+    <thead><tr><th>Class or attribute</th><th>Use</th></tr></thead>
+    <tbody>
+      <tr><td><code>xz-announce</code></td><td>On a link.</td></tr>
+      <tr><td><code>xz-announce__tag</code></td><td>The short tag at the start.</td></tr>
+      <tr><td><code>xz-announce__text</code></td><td>The words; they cut off with an ellipsis on a narrow screen.</td></tr>
+      <tr><td><code>xz-announce--glow</code></td><td>A light that runs around the edge.</td></tr>
+    </tbody>
+  </table></div>
+  <p>CSS only. The glow stands still with less motion.</p>
+</section>
+
+<!-- ================= LINK PREVIEW ================= -->
+<section class="doc-section" id="link-preview">
+  <h2>Link preview</h2>
+  <p>A <a class="xz-link" href="components/hover-card.html">hover card</a> that shows what a link opens: a picture, a title, a line and the address. It opens after the pointer rests on the link, or on keyboard focus.</p>
+  <div class="doc-example" data-layout="block">
+    <p class="xz-body">Read about the <span class="xz-hovercard" data-xz-hovercard><a class="xz-link" href="#link-preview">annual science fair</a><span class="xz-hovercard__panel xz-linkpreview"><img src="media/cover-analytics.svg" alt=""><span class="xz-linkpreview__body"><strong>Science fair 2026</strong><span class="xz-small xz-text-muted">Forty projects, from water filters to a solar oven.</span><span class="xz-linkpreview__url">sunrise.school/news/science-fair</span></span></span></span> before you visit.</p>
+  </div>
+  <div class="doc-table-wrap"><table class="doc-table">
+    <thead><tr><th>Class or attribute</th><th>Use</th></tr></thead>
+    <tbody>
+      <tr><td><code>xz-linkpreview</code></td><td>On the hover card's panel.</td></tr>
+      <tr><td><code>xz-linkpreview__body</code></td><td>Holds the title, line and address under the picture.</td></tr>
+      <tr><td><code>xz-linkpreview__url</code></td><td>The address, in small mono.</td></tr>
+    </tbody>
+  </table></div>
+  <p>The preview repeats what the page behind the link says, so nothing is lost on touch screens, where a tap simply follows the link.</p>
+</section>
+
+<!-- ================= DOCK ================= -->
+<section class="doc-section" id="dock">
+  <h2>Dock</h2>
+  <p>A row of icon links that grow as the pointer passes along them, for an app launcher or the foot of a portfolio.</p>
+  <div class="doc-example" data-layout="block" data-doc-custom='[{"label":"Size","type":"range","el":"[data-xz-dock]","var":"--xz-dock-size","min":2.25,"max":4,"step":0.25,"value":"3","unit":"rem"}]'>
+    <ul data-xz-dock aria-label="Apps">
+      <li><a class="xz-dock__item" href="#dock" aria-label="Home" data-xz-tooltip="Home" aria-current="page"><i data-xz-icon="house"></i></a></li>
+      <li><a class="xz-dock__item" href="#dock" aria-label="Courses" data-xz-tooltip="Courses"><i data-xz-icon="graduation-cap"></i></a></li>
+      <li><a class="xz-dock__item" href="#dock" aria-label="Timetable" data-xz-tooltip="Timetable"><i data-xz-icon="calendar"></i></a></li>
+      <li><a class="xz-dock__item" href="#dock" aria-label="Messages" data-xz-tooltip="Messages"><i data-xz-icon="message-square"></i></a></li>
+      <li><a class="xz-dock__item" href="#dock" aria-label="Fees" data-xz-tooltip="Fees"><i data-xz-icon="indian-rupee"></i></a></li>
+      <li class="xz-dock__sep" aria-hidden="true"></li>
+      <li><a class="xz-dock__item" href="#dock" aria-label="Settings" data-xz-tooltip="Settings"><i data-xz-icon="settings"></i></a></li>
+    </ul>
+  </div>
+  <div class="doc-table-wrap"><table class="doc-table">
+    <thead><tr><th>Class or attribute</th><th>Use</th></tr></thead>
+    <tbody>
+      <tr><td><code>data-xz-dock</code></td><td>On the list, with an <code>aria-label</code>.</td></tr>
+      <tr><td><code>xz-dock__item</code></td><td>Each link, with an <code>aria-label</code> and a tooltip of the same name.</td></tr>
+      <tr><td><code>xz-dock__sep</code></td><td>A line between groups.</td></tr>
+      <tr><td><code>aria-current</code></td><td>Marks the open app with a dot.</td></tr>
+      <tr><td><code>--xz-dock-size</code></td><td>Size of each icon at rest (3rem).</td></tr>
+    </tbody>
+  </table></div>
+  <p>A mouse or pen makes them grow; touch and less motion leave them still. Keyboard focus grows the focused one.</p>
+</section>
+
+<!-- ================= RING TIMELINE ================= -->
+<section class="doc-section" id="ring-timeline">
+  <h2>Ring timeline</h2>
+  <p>Steps placed around a circle, such as a school year or a process that repeats. The chosen step shows its words in the middle; the arrow keys move between steps. With too little room it goes back to a list.</p>
+  <div class="doc-example" data-layout="block" data-doc-custom='[{"label":"Size","type":"range","el":"[data-xz-ringline]","var":"--xz-ring-size","min":16,"max":30,"step":1,"value":"22","unit":"rem"}]'>
+    <div data-xz-ringline style="width: 100%">
+      <ol>
+        <li data-label="Jan"><h4>Applications</h4><p class="xz-small xz-text-muted">Forms open online and at the office.</p></li>
+        <li data-label="Feb"><h4>Visits</h4><p class="xz-small xz-text-muted">Families see the school on Saturdays.</p></li>
+        <li data-label="Mar"><h4>Offers</h4><p class="xz-small xz-text-muted">Letters go out by email and SMS.</p></li>
+        <li data-label="Apr"><h4>Fees</h4><p class="xz-small xz-text-muted">Pay the first term to keep the seat.</p></li>
+        <li data-label="Jun"><h4>First day</h4><p class="xz-small xz-text-muted">Classes start on 9 June.</p></li>
+      </ol>
+    </div>
+  </div>
+  <div class="doc-table-wrap"><table class="doc-table">
+    <thead><tr><th>Class or attribute</th><th>Use</th></tr></thead>
+    <tbody>
+      <tr><td><code>data-xz-ringline</code></td><td>On the holder of an ordered list, three steps or more.</td></tr>
+      <tr><td><code>data-label</code></td><td>On each step: the short label in its circle (its number if left out).</td></tr>
+      <tr><td><code>--xz-ring-size</code></td><td>Width of the circle (22rem).</td></tr>
+    </tbody>
+  </table></div>
+  <p>Without the script it is a plain ordered list. The steps work as tabs, and the words in the middle are announced when they change.</p>
+</section>
+
+<!-- ================= FAMILY: MAPS AND GLOBES ================= -->
+<p class="doc-family-label" id="family-maps-and-globes">Maps and globes</p>
+<!-- ================= GLOBE ================= -->
+<section class="doc-section" id="globe">
+  <h2>Globe</h2>
+  <p>A sphere of dots that turns slowly, with a pin for each place, for "where our students are" or where the offices are. Drag it to turn it.</p>
+  <div class="doc-example" data-layout="block" data-doc-custom='[{"label":"Size","type":"range","el":"[data-xz-globe]","var":"--xz-globe-size","min":12,"max":26,"step":1,"value":"18","unit":"rem"}]'>
+    <div data-xz-globe style="width: 100%">
+      <ul class="xz-globe__places" aria-label="Where our alumni work">
+        <li data-lat="12.97" data-lon="77.59">Bengaluru</li>
+        <li data-lat="18.52" data-lon="73.86">Pune</li>
+        <li data-lat="22.57" data-lon="88.36">Kolkata</li>
+        <li data-lat="25.2" data-lon="55.27">Dubai</li>
+        <li data-lat="1.35" data-lon="103.82">Singapore</li>
+        <li data-lat="51.51" data-lon="-0.13">London</li>
+      </ul>
+    </div>
+  </div>
+  <div class="doc-table-wrap"><table class="doc-table">
+    <thead><tr><th>Class or attribute</th><th>Use</th></tr></thead>
+    <tbody>
+      <tr><td><code>data-xz-globe</code></td><td>On the holder.</td></tr>
+      <tr><td><code>xz-globe__places</code></td><td>The list of places, which stays under the globe as its text version.</td></tr>
+      <tr><td><code>data-lat, data-lon</code></td><td>On each place: latitude and longitude in degrees.</td></tr>
+      <tr><td><code>--xz-globe-size</code></td><td>Width of the globe (18rem).</td></tr>
+    </tbody>
+  </table></div>
+  <p>The globe is a picture for the eye only; the list says the same thing. It turns only while on screen, and stands still with less motion.</p>
+</section>
+
+<!-- ================= STATE MAP ================= -->
+<section class="doc-section" id="state-map">
+  <h2>State map</h2>
+  <p>India's states and union territories as tiles in roughly their places, shaded by a number, for learners, branches or sales by state. Pointing at a tile names it and its figure.</p>
+  <div class="doc-example" data-layout="block">
+    <div data-xz-statemap=" learners" style="width: 100%">
+      <table class="xz-table">
+        <caption>Learners by state, 2026</caption>
+        <thead><tr><th scope="col">State</th><th scope="col" class="xz-table__num">Learners</th></tr></thead>
+        <tbody>
+          <tr data-state="KA"><th scope="row">Karnataka</th><td class="xz-table__num">1,240</td></tr>
+          <tr data-state="MH"><th scope="row">Maharashtra</th><td class="xz-table__num">980</td></tr>
+          <tr data-state="TN"><th scope="row">Tamil Nadu</th><td class="xz-table__num">760</td></tr>
+          <tr data-state="TG"><th scope="row">Telangana</th><td class="xz-table__num">640</td></tr>
+          <tr data-state="KL"><th scope="row">Kerala</th><td class="xz-table__num">410</td></tr>
+          <tr data-state="DL"><th scope="row">Delhi</th><td class="xz-table__num">520</td></tr>
+          <tr data-state="UP"><th scope="row">Uttar Pradesh</th><td class="xz-table__num">330</td></tr>
+          <tr data-state="WB"><th scope="row">West Bengal</th><td class="xz-table__num">290</td></tr>
+          <tr data-state="GJ"><th scope="row">Gujarat</th><td class="xz-table__num">260</td></tr>
+          <tr data-state="RJ"><th scope="row">Rajasthan</th><td class="xz-table__num">120</td></tr>
+          <tr data-state="AP"><th scope="row">Andhra Pradesh</th><td class="xz-table__num">450</td></tr>
+          <tr data-state="OD"><th scope="row">Odisha</th><td class="xz-table__num">90</td></tr>
+          <tr data-state="AS"><th scope="row">Assam</th><td class="xz-table__num">60</td></tr>
+          <tr data-state="PB"><th scope="row">Punjab</th><td class="xz-table__num">140</td></tr>
+          <tr data-state="HR"><th scope="row">Haryana</th><td class="xz-table__num">210</td></tr>
+          <tr data-state="MP"><th scope="row">Madhya Pradesh</th><td class="xz-table__num">170</td></tr>
+          <tr data-state="BR"><th scope="row">Bihar</th><td class="xz-table__num">80</td></tr>
+          <tr data-state="GA"><th scope="row">Goa</th><td class="xz-table__num">40</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="doc-table-wrap"><table class="doc-table">
+    <thead><tr><th>Class or attribute</th><th>Use</th></tr></thead>
+    <tbody>
+      <tr><td><code>data-xz-statemap</code></td><td>On the holder of a table. Its value is a unit shown after each figure, such as " learners".</td></tr>
+      <tr><td><code>tr[data-state]</code></td><td>Each row, with the two-letter code of its state or union territory (KA, MH, DL and so on). The number is in the last cell.</td></tr>
+    </tbody>
+  </table></div>
+  <p>Built from the table, which stays for screen readers, and a Show as a table button brings it back for everyone. Tiles with no row stay grey. The tiles are drawn in the kit, with no map service and no download.</p>
+</section>
+
 <!-- ================= FAMILY: SHOWCASES ================= -->
 <p class="doc-family-label" id="family-showcases">Showcases</p>
 <!-- ================= SHOWCASE ================= -->

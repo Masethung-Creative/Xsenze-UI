@@ -2,7 +2,8 @@
 // bead trail, voxel pictures, ink brush, tape and film, sway, text scramble, odometer, goo reveal, project strip, photo and dots, roll-away pictures, voice note, hanging pass, dot trail, page cover, status strip, payment card,
 // backgrounds and mockups (CSS), words and letters in motion, marker, wipe, deck, spotlight, tilt, magnet and ring cursor,
 // fan, slices, drift and rise in depth (CSS), orbit, picture trail and cursor label,
-// reading line, read along, unveil and stacked cards (CSS), scroll story, side scroll and sound.
+// reading line, read along, unveil and stacked cards (CSS), scroll story, side scroll and sound,
+// announcement pill and link preview (CSS), dock, globe, state map and ring timeline.
 // Browser: load dist/xsenze-fx.min.css after the kit's stylesheet and dist/xsenze-fx.min.js after its script.
 // Bundlers: import Xsenze from 'xsenze-ui'; import 'xsenze-ui/fx.css'; import fx from 'xsenze-ui/fx'; Xsenze.use(fx);
 import { initDotImages } from './dotimage.js';
@@ -34,6 +35,7 @@ import { initPointerFx } from './pointerfx.js';
 import { initDecks } from './deck.js';
 import { initGalleries } from './gallery.js';
 import { initScrollFx } from './scroll.js';
+import { initParts } from './parts.js';
 
 const plugin = {
   name: 'fx',
@@ -68,6 +70,7 @@ const plugin = {
     initDecks(root, helpers);
     initGalleries(root, helpers);
     initScrollFx(root, helpers);
+    initParts(root, helpers);
   },
 };
 

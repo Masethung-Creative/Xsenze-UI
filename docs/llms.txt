@@ -268,6 +268,18 @@ Parts are plain HTML with `xz-` classes and `data-xz-` attributes; the script st
 - [Side scroll](https://xsenze-ui.vercel.app/docs/effects/side-scroll.md): Scrolling down moves a row of cards sideways while the section stays on screen, for a set of projects or courses.
 - [Sound](https://xsenze-ui.vercel.app/docs/effects/sound.md): A short sound when a button is pressed, made in the browser with no audio file.
 
+### Parts for pages
+
+- [Announcement pill](https://xsenze-ui.vercel.app/docs/effects/announce.md): The small link above a hero title that points to news: a tag, a few words and an arrow.
+- [Link preview](https://xsenze-ui.vercel.app/docs/effects/link-preview.md): A hover card that shows what a link opens: a picture, a title, a line and the address.
+- [Dock](https://xsenze-ui.vercel.app/docs/effects/dock.md): A row of icon links that grow as the pointer passes along them, for an app launcher or the foot of a portfolio.
+- [Ring timeline](https://xsenze-ui.vercel.app/docs/effects/ring-timeline.md): Steps placed around a circle, such as a school year or a process that repeats.
+
+### Maps and globes
+
+- [Globe](https://xsenze-ui.vercel.app/docs/effects/globe.md): A sphere of dots that turns slowly, with a pin for each place, for "where our students are" or where the offices are.
+- [State map](https://xsenze-ui.vercel.app/docs/effects/state-map.md): India's states and union territories as tiles in roughly their places, shaded by a number, for learners, branches or sales by state.
+
 ### Showcases
 
 - [Showcase](https://xsenze-ui.vercel.app/docs/effects/showcase.md): An index list beside a curved screen.

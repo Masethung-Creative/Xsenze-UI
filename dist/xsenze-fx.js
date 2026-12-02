@@ -1781,7 +1781,7 @@ gl_FragColor=vec4(mix(c,u,m),1.);}`;
         const moved = pointer && at2 && (pointer[0] - at2[0]) ** 2 + (pointer[1] - at2[1]) ** 2 > 25e-4;
         if (!moved && pointer && !at2) at2 = pointer.slice();
         if (!pointer) at2 = null;
-        if (!live && !moved) return false;
+        if (!live2 && !moved) return false;
         let any = false;
         if (dt > 0) {
           const fade2 = dt / Math.max(num("data-xz-trail", 2), 0.05);
@@ -1818,7 +1818,7 @@ gl_FragColor=vec4(mix(c,u,m),1.);}`;
           }
           at2 = pointer.slice();
         }
-        live = any;
+        live2 = any;
         for (let i = 0; i < brush.length; i++) bytes[i] = Math.min(brush[i], 1) * 255;
         gl.bindTexture(gl.TEXTURE_2D, brushTex);
         gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
@@ -1892,7 +1892,7 @@ gl_FragColor=vec4(mix(c,u,m),1.);}`;
       let rows = 1;
       let brush = new Float32Array(0);
       let bytes = new Uint8Array(0);
-      let live = false;
+      let live2 = false;
       let at2 = null;
       let pointer = null;
       let touch = false;
@@ -1917,7 +1917,7 @@ gl_FragColor=vec4(mix(c,u,m),1.);}`;
           gl.bindTexture(gl.TEXTURE_2D, brushTex);
           gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
           gl.texImage2D(gl.TEXTURE_2D, 0, gl.LUMINANCE, COLS, rows, 0, gl.LUMINANCE, gl.UNSIGNED_BYTE, bytes);
-          live = false;
+          live2 = false;
           at2 = null;
         }
         dirty = true;
@@ -1975,7 +1975,7 @@ gl_FragColor=vec4(mix(c,u,m),1.);}`;
         if (on) return request();
         brush.fill(0);
         bytes.fill(0);
-        live = false;
+        live2 = false;
         pointer = at2 = null;
         gl.bindTexture(gl.TEXTURE_2D, brushTex);
         gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, COLS, rows, gl.LUMINANCE, gl.UNSIGNED_BYTE, bytes);
@@ -2459,12 +2459,12 @@ o=vec4(r.r,g.g,k.b,max(max(r.a,g.a),k.a));}`;
       const filters = $$("[data-xz-filter]", box);
       const views = $$("[data-xz-view]", box);
       const press = (btns, attr, value) => btns.forEach((b) => b.setAttribute("aria-pressed", String(b.getAttribute(attr) === value)));
-      let live = null;
+      let live2 = null;
       const setView = (v) => {
         view2 = v;
         box.classList.toggle("xz-strip--grid", v === "grid");
         press(views, "data-xz-view", v);
-        live == null ? void 0 : live.view(v);
+        live2 == null ? void 0 : live2.view(v);
       };
       const setFilter = (k) => {
         press(filters, "data-xz-filter", k);
@@ -2472,7 +2472,7 @@ o=vec4(r.r,g.g,k.b,max(max(r.a,g.a),k.a));}`;
         if (!next.length) return;
         for (const w of all) w.li.hidden = !next.includes(w);
         works = next;
-        live == null ? void 0 : live.filter(next);
+        live2 == null ? void 0 : live2.filter(next);
       };
       views.forEach((b) => b.addEventListener("click", () => setView(b.getAttribute("data-xz-view"))));
       filters.forEach((b) => b.addEventListener("click", () => setFilter(b.getAttribute("data-xz-filter"))));
@@ -2757,7 +2757,7 @@ o=vec4(r.r,g.g,k.b,max(max(r.a,g.a),k.a));}`;
       const request = () => {
         if (!frame2) frame2 = requestAnimationFrame(step);
       };
-      live = {
+      live2 = {
         view: () => request(),
         filter: (next) => {
           pending = () => {
@@ -4085,11 +4085,11 @@ gl_FragColor=vec4(mix(c,mix(uPaper,uInk,on*d*.72),m),1.);}`;
     return { x: (e.clientX - b.left) / b.width, y: (e.clientY - b.top) / b.height };
   };
   function initPointerFx(root, H) {
-    const live = (e) => e.pointerType !== "touch" && finePointer() && H.motionOn();
+    const live2 = (e) => e.pointerType !== "touch" && finePointer() && H.motionOn();
     for (const el of $$("[data-xz-spotlight]", root)) {
       if (ready(el, "Spotlight")) continue;
       el.addEventListener("pointermove", (e) => {
-        if (!live(e)) return;
+        if (!live2(e)) return;
         const p = at(e, el);
         el.style.setProperty("--xz-spot-x", `${(p.x * 100).toFixed(1)}%`);
         el.style.setProperty("--xz-spot-y", `${(p.y * 100).toFixed(1)}%`);
@@ -4103,7 +4103,7 @@ gl_FragColor=vec4(mix(c,mix(uPaper,uInk,on*d*.72),m),1.);}`;
         for (const [k, v] of [["--_rx", "0deg"], ["--_ry", "0deg"], ["--_g", "0"]]) el.style.setProperty(k, v);
       };
       el.addEventListener("pointermove", (e) => {
-        if (!live(e)) return;
+        if (!live2(e)) return;
         const p = at(e, el);
         el.classList.add("is-over");
         el.style.setProperty("--_rx", `${((0.5 - p.y) * most * 1.6).toFixed(2)}deg`);
@@ -4123,7 +4123,7 @@ gl_FragColor=vec4(mix(c,mix(uPaper,uInk,on*d*.72),m),1.);}`;
         el.style.setProperty("--_my", "0px");
       };
       el.addEventListener("pointermove", (e) => {
-        if (!live(e)) return;
+        if (!live2(e)) return;
         const p = at(e, el);
         el.style.setProperty("--_mx", `${(clamp(p.x, 0, 1) - 0.5) * 2 * pull}px`);
         el.style.setProperty("--_my", `${(clamp(p.y, 0, 1) - 0.5) * 2 * pull}px`);
@@ -4143,7 +4143,7 @@ gl_FragColor=vec4(mix(c,mix(uPaper,uInk,on*d*.72),m),1.);}`;
         frame2 = Math.abs(x - rx) + Math.abs(y - ry) > 0.3 ? requestAnimationFrame(step) : 0;
       };
       area.addEventListener("pointermove", (e) => {
-        if (!live(e)) return ring.classList.remove("is-on");
+        if (!live2(e)) return ring.classList.remove("is-on");
         x = e.clientX;
         y = e.clientY;
         ring.classList.add("is-on");
@@ -4501,6 +4501,289 @@ gl_FragColor=vec4(mix(c,mix(uPaper,uInk,on*d*.72),m),1.);}`;
     }
   }
 
+  // src/js/fx/parts.js
+  var STATES = {
+    JK: ["Jammu and Kashmir", 0, 2],
+    LA: ["Ladakh", 0, 3],
+    CH: ["Chandigarh", 1, 0],
+    PB: ["Punjab", 1, 1],
+    HP: ["Himachal Pradesh", 1, 2],
+    UK: ["Uttarakhand", 1, 3],
+    HR: ["Haryana", 2, 1],
+    DL: ["Delhi", 2, 2],
+    UP: ["Uttar Pradesh", 2, 3],
+    BR: ["Bihar", 2, 4],
+    SK: ["Sikkim", 2, 5],
+    AR: ["Arunachal Pradesh", 2, 7],
+    RJ: ["Rajasthan", 3, 1],
+    MP: ["Madhya Pradesh", 3, 2],
+    CG: ["Chhattisgarh", 3, 3],
+    JH: ["Jharkhand", 3, 4],
+    WB: ["West Bengal", 3, 5],
+    AS: ["Assam", 3, 6],
+    NL: ["Nagaland", 3, 7],
+    DN: ["Dadra and Nagar Haveli and Daman and Diu", 4, 0],
+    GJ: ["Gujarat", 4, 1],
+    MH: ["Maharashtra", 4, 2],
+    OD: ["Odisha", 4, 4],
+    ML: ["Meghalaya", 4, 6],
+    MN: ["Manipur", 4, 7],
+    GA: ["Goa", 5, 1],
+    KA: ["Karnataka", 5, 2],
+    TG: ["Telangana", 5, 3],
+    AP: ["Andhra Pradesh", 5, 4],
+    TR: ["Tripura", 5, 6],
+    MZ: ["Mizoram", 5, 7],
+    LD: ["Lakshadweep", 6, 0],
+    KL: ["Kerala", 6, 2],
+    TN: ["Tamil Nadu", 6, 3],
+    PY: ["Puducherry", 6, 4],
+    AN: ["Andaman and Nicobar Islands", 6, 6]
+  };
+  var live = (e, H) => e.pointerType !== "touch" && finePointer() && H.motionOn();
+  function initParts(root, H) {
+    var _a;
+    for (const dock of $$("[data-xz-dock]", root)) {
+      if (ready(dock, "Dock")) continue;
+      dock.classList.add("xz-dock");
+      const items = $$(".xz-dock__item", dock);
+      const rest = () => items.forEach((i) => i.style.removeProperty("--_s"));
+      dock.addEventListener("pointermove", (e) => {
+        var _a2;
+        if (!live(e, H)) return;
+        const reach = ((_a2 = items[0]) == null ? void 0 : _a2.offsetWidth) * 2.5 || 120;
+        for (const i of items) {
+          const b = i.getBoundingClientRect();
+          const d = Math.abs(e.clientX - (b.left + b.width / 2));
+          i.style.setProperty("--_s", (1 + 0.6 * clamp(1 - d / reach)).toFixed(3));
+        }
+      });
+      dock.addEventListener("pointerleave", rest);
+      H.onMotion((on) => on || rest());
+    }
+    for (const box of $$("[data-xz-globe]", root)) {
+      if (ready(box, "Globe")) continue;
+      box.classList.add("xz-globe");
+      const canvas = document.createElement("canvas");
+      canvas.setAttribute("aria-hidden", "true");
+      box.prepend(canvas);
+      const ctx = canvas.getContext("2d");
+      const pins = $$("li[data-lat][data-lon]", box).map((li) => {
+        const la = parseFloat(li.dataset.lat) * Math.PI / 180;
+        const lo = parseFloat(li.dataset.lon) * Math.PI / 180;
+        return [Math.cos(la) * Math.sin(lo), Math.sin(la), Math.cos(la) * Math.cos(lo)];
+      });
+      const N = 900;
+      const dots = Array.from({ length: N }, (_, i) => {
+        const y = 1 - 2 * (i + 0.5) / N;
+        const r = Math.sqrt(1 - y * y);
+        const t = i * Math.PI * (3 - Math.sqrt(5));
+        return [Math.cos(t) * r, y, Math.sin(t) * r];
+      });
+      const start = pins.length ? Math.atan2(pins[0][0], pins[0][2]) : 0;
+      let turn = -start;
+      const tilt = -0.35;
+      let ink = "#888";
+      let pinInk = "#f60";
+      const colours = () => {
+        const cs = getComputedStyle(box);
+        ink = cs.color;
+        pinInk = cs.getPropertyValue("--xz-accent-2").trim() || pinInk;
+      };
+      const project = ([x, y, z]) => {
+        const cx = x * Math.cos(turn) + z * Math.sin(turn);
+        const cz = -x * Math.sin(turn) + z * Math.cos(turn);
+        const yy = y * Math.cos(tilt) - cz * Math.sin(tilt);
+        const zz = y * Math.sin(tilt) + cz * Math.cos(tilt);
+        return [cx, yy, zz];
+      };
+      let size = 0;
+      const draw = () => {
+        const w = canvas.clientWidth;
+        const dpr = Math.min(2, devicePixelRatio || 1);
+        if (Math.round(w * dpr) !== canvas.width) {
+          canvas.width = canvas.height = Math.round(w * dpr);
+          size = w;
+        }
+        const r = size / 2 * 0.92;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, size, size);
+        ctx.fillStyle = ink;
+        for (const d of dots) {
+          const [x, y, z] = project(d);
+          if (z < -0.15) continue;
+          ctx.globalAlpha = 0.12 + 0.55 * clamp((z + 0.15) / 1.15);
+          ctx.beginPath();
+          ctx.arc(size / 2 + x * r, size / 2 - y * r, 1.1 + z * 0.5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+        ctx.fillStyle = pinInk;
+        ctx.strokeStyle = pinInk;
+        for (const p of pins) {
+          const [x, y, z] = project(p);
+          if (z < 0) continue;
+          const px = size / 2 + x * r;
+          const py = size / 2 - y * r;
+          ctx.beginPath();
+          ctx.arc(px, py, 3.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.globalAlpha = 0.35;
+          ctx.beginPath();
+          ctx.arc(px, py, 8, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.globalAlpha = 1;
+        }
+      };
+      let on = false;
+      let frame2 = 0;
+      let last = 0;
+      const loop = (t) => {
+        frame2 = 0;
+        if (!on || !H.motionOn() || box.classList.contains("is-dragging")) return;
+        turn += Math.min(50, t - (last || t)) * 12e-5;
+        last = t;
+        draw();
+        frame2 = requestAnimationFrame(loop);
+      };
+      const run = () => {
+        last = 0;
+        if (!frame2) frame2 = requestAnimationFrame(loop);
+      };
+      H.watch(box, (v) => {
+        on = v;
+        if (v) {
+          colours();
+          draw();
+          run();
+        }
+      });
+      H.onMotion(() => (draw(), run()));
+      new MutationObserver(() => (colours(), draw())).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+      let grab = null;
+      canvas.addEventListener("pointerdown", (e) => {
+        grab = { x: e.clientX, turn };
+        canvas.setPointerCapture(e.pointerId);
+        box.classList.add("is-dragging");
+      });
+      canvas.addEventListener("pointermove", (e) => {
+        if (!grab) return;
+        turn = grab.turn + (e.clientX - grab.x) * 0.01;
+        draw();
+      });
+      const drop = () => {
+        grab = null;
+        box.classList.remove("is-dragging");
+        run();
+      };
+      canvas.addEventListener("pointerup", drop);
+      canvas.addEventListener("pointercancel", drop);
+      new ResizeObserver(draw).observe(canvas);
+    }
+    for (const map of $$("[data-xz-statemap]", root)) {
+      if (ready(map, "StateMap")) continue;
+      const table = map.querySelector("table");
+      if (!table) continue;
+      const values = {};
+      for (const tr of $$("tr[data-state]", table)) {
+        const v = parseFloat(tr.lastElementChild.textContent.replace(/[^\d.-]/g, ""));
+        if (!Number.isNaN(v)) values[tr.dataset.state.toUpperCase()] = { v, text: tr.lastElementChild.textContent.trim(), name: (_a = tr.querySelector("th")) == null ? void 0 : _a.textContent.trim() };
+      }
+      const nums = Object.values(values).map((x) => x.v);
+      const lo = Math.min(...nums);
+      const hi = Math.max(...nums);
+      const unit = map.getAttribute("data-xz-statemap") || "";
+      const grid = document.createElement("div");
+      grid.className = "xz-statemap__grid";
+      grid.setAttribute("aria-hidden", "true");
+      grid.style.setProperty("--_cols", 8);
+      grid.innerHTML = Object.entries(STATES).map(([code, [name, row, col]]) => {
+        const x = values[code];
+        const share = x ? hi === lo ? 1 : 0.15 + 0.85 * ((x.v - lo) / (hi - lo)) : 0;
+        return `<span class="xz-statemap__tile${x ? "" : " is-empty"}" data-code="${code}" style="grid-area: ${row + 1} / ${col + 1}; --_v: ${share.toFixed(3)}${share > 0.55 ? "; --_ink: var(--xz-on-accent-2, #111)" : ""}" title="${name}${x ? `: ${x.text}${unit}` : ""}">${code}</span>`;
+      }).join("");
+      const readout = Object.assign(document.createElement("p"), { className: "xz-statemap__readout" });
+      readout.setAttribute("aria-hidden", "true");
+      const legend = document.createElement("div");
+      legend.className = "xz-statemap__legend";
+      legend.setAttribute("aria-hidden", "true");
+      legend.innerHTML = `<span>${lo.toLocaleString("en-IN")}${unit}</span><i></i><span>${hi.toLocaleString("en-IN")}${unit}</span>`;
+      const toggle = Object.assign(document.createElement("button"), { type: "button", className: "xz-btn xz-btn--ghost xz-btn--sm", textContent: "Show as a table" });
+      toggle.setAttribute("aria-pressed", "false");
+      map.classList.add("xz-statemap", "is-live");
+      map.prepend(grid, readout, legend, toggle);
+      grid.addEventListener("pointerover", (e) => {
+        const t = e.target.closest(".xz-statemap__tile");
+        if (!t) return;
+        const x = values[t.dataset.code];
+        readout.textContent = `${STATES[t.dataset.code][0]}: ${x ? x.text + unit : "no figure"}`;
+      });
+      grid.addEventListener("pointerleave", () => readout.textContent = "");
+      toggle.addEventListener("click", () => {
+        const table2 = map.classList.toggle("is-live");
+        toggle.setAttribute("aria-pressed", String(!table2));
+      });
+    }
+    for (const ring of $$("[data-xz-ringline]", root)) {
+      if (ready(ring, "Ringline")) continue;
+      const list = ring.querySelector("ol, ul");
+      const steps = list ? [...list.children] : [];
+      if (steps.length < 3) continue;
+      ring.classList.add("xz-ringline");
+      list.classList.add("xz-ringline__steps");
+      const centre = Object.assign(document.createElement("div"), { className: "xz-ringline__centre" });
+      centre.setAttribute("role", "tabpanel");
+      centre.setAttribute("aria-live", "polite");
+      const dots = steps.map((li, i) => {
+        var _a2;
+        li.classList.add("xz-ringline__step");
+        li.style.setProperty("--_t", `${360 / steps.length * i}deg`);
+        const body = document.createElement("div");
+        body.className = "xz-ringline__body";
+        body.append(...li.childNodes);
+        const dot = Object.assign(document.createElement("button"), { type: "button", className: "xz-ringline__dot", textContent: li.dataset.label || String(i + 1) });
+        dot.setAttribute("role", "tab");
+        dot.setAttribute("aria-label", ((_a2 = body.querySelector("h1, h2, h3, h4, h5, h6, strong")) == null ? void 0 : _a2.textContent.trim()) || `Step ${i + 1}`);
+        li.append(dot, body);
+        return dot;
+      });
+      ring.append(centre);
+      const pick = (n, focus) => {
+        dots.forEach((d, i) => {
+          d.setAttribute("aria-selected", String(i === n));
+          d.tabIndex = i === n ? 0 : -1;
+        });
+        centre.innerHTML = steps[n].querySelector(".xz-ringline__body").innerHTML;
+        if (focus) dots[n].focus();
+      };
+      list.addEventListener("click", (e) => {
+        const d = e.target.closest(".xz-ringline__dot");
+        if (d) pick(dots.indexOf(d));
+      });
+      list.addEventListener("keydown", (e) => {
+        const at2 = dots.indexOf(document.activeElement);
+        if (at2 < 0) return;
+        const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+        if (step) pick((at2 + step + dots.length) % dots.length, true);
+        else if (e.key === "Home") pick(0, true);
+        else if (e.key === "End") pick(dots.length - 1, true);
+        else return;
+        e.preventDefault();
+      });
+      const fit = () => {
+        const wide = ring.parentElement.clientWidth >= 280;
+        ring.classList.toggle("is-live", wide);
+        list.setAttribute("role", wide ? "tablist" : "list");
+        steps.forEach((li) => li.setAttribute("role", wide ? "presentation" : "listitem"));
+        dots.forEach((d) => d.hidden = !wide);
+        centre.hidden = !wide;
+      };
+      pick(0);
+      fit();
+      new ResizeObserver(fit).observe(ring.parentElement);
+    }
+  }
+
   // src/js/fx/index.js
   var plugin = {
     name: "fx",
@@ -4534,6 +4817,7 @@ gl_FragColor=vec4(mix(c,mix(uPaper,uInk,on*d*.72),m),1.);}`;
       initDecks(root, helpers);
       initGalleries(root, helpers);
       initScrollFx(root, helpers);
+      initParts(root, helpers);
     }
   };
   var index_default = plugin;
