@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-xz-transition="slide">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Courses · Page transitions demo</title>
+<meta name="description" content="A three-page demo of the kit's page transitions.">
+<link rel="stylesheet" href="../../dist/xsenze.css">
+<link rel="stylesheet" href="../../dist/xsenze-transitions.css">
+<!-- Shows the new page once its main content is in, so the transition never reveals half a page. -->
+<link rel="expect" href="#main" blocking="render">
+<script>
+  // The kind of transition picked below, kept while you move between the three pages.
+  try { document.documentElement.dataset.xzTransition = sessionStorage.getItem('xz-demo-transition') || 'slide'; } catch {}
+  // Back and Forward in the browser: Slide goes the other way when you go back.
+  addEventListener('pagereveal', (e) => {
+    const a = window.navigation?.activation;
+    if (e.viewTransition && a?.navigationType === 'traverse' && a.from && a.entry.index < a.from.index) e.viewTransition.types.add('back');
+  });
+</script>
+<script src="../../dist/xsenze.js" defer></script>
+</head>
+<body>
+<a class="xz-skip-link" href="#main">Skip to content</a>
+<header class="xz-navbar xz-navbar--static">
+  <a class="xz-logo" href="index.html">Sunrise School</a>
+  <nav aria-label="Main"><ul class="xz-navbar__nav">
+    <li><a class="xz-navbar__link" href="index.html">Home</a></li>
+    <li><a class="xz-navbar__link" href="courses.html" aria-current="page">Courses</a></li>
+  </ul></nav>
+</header>
+<main id="main" class="xz-container" style="padding-block: var(--xz-space-10)">
+  <h1 class="xz-h2">Courses after school</h1>
+  <p class="xz-text-muted">Open Data club: its photo and title move to their place on the next page.</p>
+  <div class="xz-grid xz-grid--auto" style="--xz-grid-min: 15rem; margin-top: var(--xz-space-6)">
+    <a class="xz-card" href="course.html" style="color: inherit; text-decoration: none">
+      <img src="../../docs/media/cover-analytics.svg" alt="" style="display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; view-transition-name: course-photo">
+      <div class="xz-card__body"><h2 class="xz-h5" style="margin: 0; view-transition-name: course-title">Data club</h2><p class="xz-small xz-text-muted" style="margin: 0">Class 8 to 10 · Saturdays</p></div>
+    </a>
+    <div class="xz-card">
+      <img src="../../docs/media/cover-design.svg" alt="" style="display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover">
+      <div class="xz-card__body"><h2 class="xz-h5" style="margin: 0">Design studio</h2><p class="xz-small xz-text-muted" style="margin: 0">Class 6 to 9 · Fridays</p></div>
+    </div>
+    <div class="xz-card">
+      <img src="../../docs/media/cover-code.svg" alt="" style="display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover">
+      <div class="xz-card__body"><h2 class="xz-h5" style="margin: 0">Code club</h2><p class="xz-small xz-text-muted" style="margin: 0">Class 7 to 12 · Wednesdays</p></div>
+    </div>
+  </div>
+  <footer class="xz-card" style="margin-top: var(--xz-space-10)">
+    <div class="xz-card__body xz-stack xz-gap-3">
+      <p class="xz-overline" style="margin: 0">Page transitions demo</p>
+      <p class="xz-small xz-text-muted" style="margin: 0">Pick a kind, then follow a link or use Back. It works in browsers with view transitions (Chrome, Edge and Safari); others change page as usual, and so does anyone who asks for less motion.</p>
+      <div class="xz-segmented" role="radiogroup" aria-label="Kind of transition" data-demo-kind>
+        <label><input type="radio" name="kind" value="fade"><span>Fade</span></label>
+        <label><input type="radio" name="kind" value="slide"><span>Slide</span></label>
+        <label><input type="radio" name="kind" value="rise"><span>Rise</span></label>
+        <label><input type="radio" name="kind" value="zoom"><span>Zoom</span></label>
+      </div>
+    </div>
+  </footer>
+</main>
+<script>
+  // The demo's picker: it sets data-xz-transition on <html> and keeps the choice for the next page.
+  const kind = document.documentElement.dataset.xzTransition;
+  for (const r of document.querySelectorAll('[data-demo-kind] input')) {
+    r.checked = r.value === kind;
+    r.addEventListener('change', () => {
+      document.documentElement.dataset.xzTransition = r.value;
+      try { sessionStorage.setItem('xz-demo-transition', r.value); } catch {}
+    });
+  }
+</script>
+</body>
+</html>

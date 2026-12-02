@@ -45,7 +45,7 @@ export default {
     'effects/fan', 'effects/slices', 'effects/drift', 'effects/orbit', 'effects/rise-depth', 'effects/picture-trail', 'effects/cursor-label',
     'effects/progress-line', 'effects/read-along', 'effects/unveil', 'effects/stacked-cards', 'effects/scroll-story', 'effects/side-scroll', 'effects/sound',
     'effects/announce', 'effects/link-preview', 'effects/dock', 'effects/ring-timeline', 'effects/globe', 'effects/state-map',
-    'effects/canvas-backgrounds', 'effects/special-buttons', 'effects/hold-confirm', 'effects/border-light', 'effects/glow-search', 'effects/voice-input', 'effects/thinking', 'effects/gradient-text', 'effects/highlight', 'effects/weight', 'effects/count-up'],
+    'effects/page-transitions', 'effects/canvas-backgrounds', 'effects/special-buttons', 'effects/hold-confirm', 'effects/border-light', 'effects/glow-search', 'effects/voice-input', 'effects/thinking', 'effects/gradient-text', 'effects/highlight', 'effects/weight', 'effects/count-up'],
   // Which Foundations section documents each token, by name.
   tokens: [
     [/^(viz)-/, 'foundations.html#data-colours'],

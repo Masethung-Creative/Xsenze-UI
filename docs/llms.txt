@@ -323,6 +323,7 @@ Parts are plain HTML with `xz-` classes and `data-xz-` attributes; the script st
 - [Paper texture](https://xsenze-ui.vercel.app/docs/effects/paper-texture.md): A faint grain behind any box, like printed paper, with fold lines or fine halftone dots on top if you like.
 - [Small print](https://xsenze-ui.vercel.app/docs/effects/small-print.md): Three short lines along the bottom of a footer or a full-screen section: one at the start, one in the centre, one at the end.
 - [Page cover](https://xsenze-ui.vercel.app/docs/effects/page-cover.md): When someone follows a link to another page of your site, a thin line runs along the bottom and a cover wipes up over the page.
+- [Page transitions](https://xsenze-ui.vercel.app/docs/effects/page-transitions.md): When someone follows a link to another page of your site, the browser animates the change: the old page goes and the new one arrives.
 - [Status strip](https://xsenze-ui.vercel.app/docs/effects/status-strip.md): A row of small mono chips in KEY::value form along the top of a page: the time where you are, the frame rate, how many people are on the site, what is playing, when you are next free.
 - [Closing section](https://xsenze-ui.vercel.app/docs/effects/closing.md): The last screen of a page: a full-height photo that boils into beads under the pointer and drifts with it, water at the bottom, a big title in corner marks that glitches now and then, a short line, links whose letters scramble on hover, and small print.
 

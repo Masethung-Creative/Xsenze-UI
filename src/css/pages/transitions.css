@@ -1,0 +1,47 @@
+/* Page transitions: when someone follows a link to another page of the same site, the old page goes and the new one
+   arrives with a short animation, drawn by the browser (cross-document view transitions). Both pages load this file;
+   the new page's <html data-xz-transition="…"> picks the kind: fade, slide, rise or zoom. Browsers without view
+   transitions, and people who ask for less motion, simply change page as before.
+   Give one element on both pages the same view-transition-name (a photo on a list and on its detail page, say) and it
+   moves from one place to the other. For Slide to go the other way on Back, see the line for <head> in the docs. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+}
+html { --xz-page-time: 0.32s; --xz-page-ease: cubic-bezier(0.2, 0.7, 0.2, 1); }
+::view-transition-group(*) { animation-duration: var(--xz-page-time); animation-timing-function: var(--xz-page-ease); }
+
+/* Fade: the old page fades out as the new one fades in. */
+html[data-xz-transition="fade"]::view-transition-old(root), html[data-xz-transition="fade"]::view-transition-new(root) { animation-duration: var(--xz-page-time); }
+
+/* Slide: the new page comes in from the end side and the old one leaves to the start side; Back goes the other way. */
+html[data-xz-transition="slide"]::view-transition-old(root) { animation: var(--xz-page-time) var(--xz-page-ease) both xz-page-out-start; }
+html[data-xz-transition="slide"]::view-transition-new(root) { animation: var(--xz-page-time) var(--xz-page-ease) both xz-page-in-end; }
+html[data-xz-transition="slide"]:active-view-transition-type(back)::view-transition-old(root) { animation-name: xz-page-out-end; }
+html[data-xz-transition="slide"]:active-view-transition-type(back)::view-transition-new(root) { animation-name: xz-page-in-start; }
+html[dir="rtl"][data-xz-transition="slide"]::view-transition-old(root) { animation-name: xz-page-out-end; }
+html[dir="rtl"][data-xz-transition="slide"]::view-transition-new(root) { animation-name: xz-page-in-start; }
+html[dir="rtl"][data-xz-transition="slide"]:active-view-transition-type(back)::view-transition-old(root) { animation-name: xz-page-out-start; }
+html[dir="rtl"][data-xz-transition="slide"]:active-view-transition-type(back)::view-transition-new(root) { animation-name: xz-page-in-end; }
+
+/* Rise: the new page comes up a little as it fades in. */
+html[data-xz-transition="rise"]::view-transition-old(root) { animation: var(--xz-page-time) var(--xz-page-ease) both xz-page-fade-out; }
+html[data-xz-transition="rise"]::view-transition-new(root) { animation: var(--xz-page-time) var(--xz-page-ease) both xz-page-rise; }
+
+/* Zoom: the old page sinks back as the new one grows into place. */
+html[data-xz-transition="zoom"]::view-transition-old(root) { animation: var(--xz-page-time) var(--xz-page-ease) both xz-page-sink; }
+html[data-xz-transition="zoom"]::view-transition-new(root) { animation: var(--xz-page-time) var(--xz-page-ease) both xz-page-grow; }
+
+/* Less motion, asked for in the system or with the kit's motion button (data-xz-motion="off"): the page changes at once. */
+html[data-xz-motion="off"]::view-transition-group(*), html[data-xz-motion="off"]::view-transition-old(*), html[data-xz-motion="off"]::view-transition-new(*) { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
+
+@keyframes xz-page-out-start { to { opacity: 0; transform: translateX(-12%); } }
+@keyframes xz-page-out-end { to { opacity: 0; transform: translateX(12%); } }
+@keyframes xz-page-in-end { from { opacity: 0; transform: translateX(12%); } }
+@keyframes xz-page-in-start { from { opacity: 0; transform: translateX(-12%); } }
+@keyframes xz-page-fade-out { to { opacity: 0; } }
+@keyframes xz-page-rise { from { opacity: 0; transform: translateY(1.5rem); } }
+@keyframes xz-page-sink { to { opacity: 0; transform: scale(0.96); } }
+@keyframes xz-page-grow { from { opacity: 0; transform: scale(1.04); } }

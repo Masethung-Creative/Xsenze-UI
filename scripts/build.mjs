@@ -135,6 +135,13 @@ const fxFiles = fs.readdirSync(r('src/css/fx')).filter((f) => f.endsWith('.css')
 const fxCss = `/*! Xsenze UI Kit effects v${pkg.version} | MIT */\n/* Load after xsenze.css. */\n${fxFiles.map((f) => `/* ---- fx/${f.replace(/^\d+-|\.css$/g, '')} ---- */\n${read('src/css/fx/' + f).trim()}\n`).join('\n')}`;
 write('dist/xsenze-fx.css', fxCss);
 write('dist/xsenze-fx.min.css', (await transform(fxCss, { loader: 'css', minify: true })).code);
+// Page transitions: an optional stylesheet that pages load to animate the change from one page to the next.
+const pagesCss = `/*! Xsenze UI Kit page transitions v${pkg.version} | MIT */
+/* Load on every page that should animate, after xsenze.css, and pick the kind with <html data-xz-transition="fade|slide|rise|zoom">. */
+${read('src/css/pages/transitions.css').trim()}
+`;
+write('dist/xsenze-transitions.css', pagesCss);
+write('dist/xsenze-transitions.min.css', (await transform(pagesCss, { loader: 'css', minify: true })).code);
 write('dist/xsenze-satoshi.css',`${banner}\n/* Optional: switches headings to Satoshi. Load after xsenze.css, and put your own licensed copy of Satoshi-Variable.woff2 in fonts/. Without this file, headings use Space Grotesk. */\n${satoshiCss}`);
 
 // ---------- icons ----------
@@ -206,9 +213,9 @@ const docsInfo = await buildDocs();
 // 0.11.0: the optional effects pack (fx CSS 5 KB; fx script 8 KB, with the bead trail's particle physics).
 // 0.12.0: the voxel relief and portrait (WebGL points and their physics) take the fx script limit to 16 KB, with the tape layer and the dust's world-space physics and noise. The ink brush, film frame, odometer and goo reveal take it to 20 KB, and the fx stylesheet to 6 KB. The project strip (WebGL 2 lens, spring and roll-away grid) takes the script to 26 KB; the photo and dots split, voice note and paper colours take the script to 28 KB and the stylesheet to 7 KB; hover previews, the dots' push and roll-away pictures take the script to 30 KB.
 // 0.13.0: the hanging pass (spring physics), dot trail, page cover, status strip and payment card take the fx script to 35 KB, and with the paper texture's grain, the pass's drawn clip and the card's faces the fx stylesheet to 10 KB.
-const budget = { 'dist/xsenze.min.css': 31, 'dist/xsenze.min.js': 48, 'dist/xsenze-charts.min.js': 12, 'dist/xsenze-apps.min.js': 7, 'dist/xsenze-tools.min.css': 10, 'dist/xsenze-tools.min.js': 20, 'dist/xsenze-fx.min.css': 18, 'dist/xsenze-fx.min.js': 46 };
+const budget = { 'dist/xsenze.min.css': 31, 'dist/xsenze.min.js': 48, 'dist/xsenze-charts.min.js': 12, 'dist/xsenze-apps.min.js': 7, 'dist/xsenze-tools.min.css': 10, 'dist/xsenze-tools.min.js': 20, 'dist/xsenze-fx.min.css': 18, 'dist/xsenze-fx.min.js': 46, 'dist/xsenze-transitions.min.css': 2 };
 const kb = (p) => (fs.statSync(r(p)).size / 1024).toFixed(1).padStart(6) + ' KB  ' + p + (budget[p] ? `  (${(size(p).gzip / 1024).toFixed(1)} KB gzipped, limit ${budget[p]} KB)` : '');
-console.log(['dist/xsenze.min.css', 'dist/xsenze.min.js', 'dist/xsenze-charts.min.js', 'dist/xsenze-apps.min.js', 'dist/xsenze-tools.min.css', 'dist/xsenze-tools.min.js', 'dist/xsenze-fx.min.css', 'dist/xsenze-fx.min.js', 'dist/tokens/tokens.css', 'dist/tokens/tokens.json'].map(kb).join('\n'));
+console.log(['dist/xsenze.min.css', 'dist/xsenze.min.js', 'dist/xsenze-charts.min.js', 'dist/xsenze-apps.min.js', 'dist/xsenze-tools.min.css', 'dist/xsenze-tools.min.js', 'dist/xsenze-fx.min.css', 'dist/xsenze-fx.min.js', 'dist/xsenze-transitions.min.css', 'dist/tokens/tokens.css', 'dist/tokens/tokens.json'].map(kb).join('\n'));
 console.log(`${core.length} core tokens, ${themeVars('light').length} theme tokens x 2 themes, ${iconNames.length} icons, ${docsInfo.items} docs search entries`);
 const over = Object.entries(budget).filter(([p, limit]) => size(p).gzip / 1024 > limit);
 for (const [p, limit] of over) console.warn(`Size budget: ${p} is over ${limit} KB gzipped.`);

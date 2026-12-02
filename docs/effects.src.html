@@ -2219,6 +2219,57 @@
   <p>Links that open another site, a new tab, a download or a place on the same page are left alone, and so are clicks with Ctrl, ⌘ or Shift. If the next page does not open within four seconds, the cover lifts again. With less motion nothing is covered. The cover is hidden from screen readers, which simply hear the new page.</p>
 </section>
 
+<!-- ================= PAGE TRANSITIONS ================= -->
+<section class="doc-section" id="page-transitions">
+  <h2>Page transitions</h2>
+  <p>When someone follows a link to another page of your site, the browser animates the change: the old page goes and the new one arrives. A photo or a title that is on both pages can move from its place on one to its place on the other. It needs no script, only one small stylesheet on each page, and pages change as usual in browsers without it or for anyone who asks for less motion.</p>
+  <p class="doc-family-note"><i data-xz-icon="layers" data-size="sm"></i><span>The <a class="xz-link" href="#page-cover">page cover</a> joins pages with a cover that wipes over them, in every browser, using the effects script; this one uses the browser's own view transitions, in Chrome, Edge and Safari.</span></p>
+  <div class="doc-example" data-layout="block">
+    <div class="xz-card" style="max-width: 32rem; margin-inline: auto">
+      <div class="xz-card__body xz-stack xz-gap-3">
+        <p class="xz-overline" style="margin: 0">Three linked pages</p>
+        <p style="margin: 0">A small school site: Home, Courses, and one course whose photo and title move into place. Pick Fade, Slide, Rise or Zoom at the foot of each page, then follow the links and use Back.</p>
+        <p style="margin: 0"><a class="xz-btn xz-btn--primary" href="../templates/transitions/index.html" target="_blank" rel="noopener"><i data-xz-icon="external-link" data-size="sm"></i>Open the demo</a></p>
+      </div>
+    </div>
+  </div>
+  <h3 id="page-transitions--add">Add it to a site</h3>
+  <p>Load <code class="xz-code">xsenze-transitions.min.css</code> on every page that should animate, and pick the kind on <code class="xz-code">&lt;html&gt;</code>. Both pages of a change need the stylesheet. Put the stylesheets before any script in <code class="xz-code">&lt;head&gt;</code>, and add the <code class="xz-code">expect</code> line after them, pointing at your main content: without it, some changes are skipped when the new page is slow to arrive.</p>
+  <textarea class="doc-snippet" data-lang="html" hidden>
+    <html lang="en" data-xz-transition="slide">
+    <head>
+      <link rel="stylesheet" href="__XZ_CDN__/xsenze.min.css">
+      <link rel="stylesheet" href="__XZ_CDN__/xsenze-transitions.min.css">
+      <!-- After the stylesheets: shows the new page once its main content is in -->
+      <link rel="expect" href="#main" blocking="render">
+      <!-- Optional: Slide goes the other way when someone goes Back -->
+      <script>
+        addEventListener('pagereveal', (e) => {
+          const a = window.navigation?.activation;
+          if (e.viewTransition && a?.navigationType === 'traverse' && a.from && a.entry.index < a.from.index) e.viewTransition.types.add('back');
+        });
+      </script>
+    </head>
+  </textarea>
+  <p>To move one element from page to page, give it the same <code class="xz-code">view-transition-name</code> on both, once per page:</p>
+  <textarea class="doc-snippet" data-lang="html" hidden>
+    <!-- courses.html -->
+    <img src="data-club.jpg" alt="" style="view-transition-name: course-photo">
+    <!-- course.html -->
+    <img src="data-club.jpg" alt="The Data club at work" style="view-transition-name: course-photo">
+  </textarea>
+  <div class="doc-table-wrap"><table class="doc-table">
+    <thead><tr><th>Attribute or property</th><th>Use</th></tr></thead>
+    <tbody>
+      <tr><td><code>data-xz-transition</code></td><td>On <code>&lt;html&gt;</code>: <code>fade</code>, <code>slide</code> (from the end side; the other way on Back and in right-to-left pages), <code>rise</code> or <code>zoom</code>. Without it, pages cross-fade.</td></tr>
+      <tr><td><code>view-transition-name</code></td><td>On an element that is on both pages, with the same name, used once per page: it moves between its two places.</td></tr>
+      <tr><td><code>--xz-page-time</code></td><td>On <code>&lt;html&gt;</code>: how long the change takes (0.32s).</td></tr>
+      <tr><td><code>data-xz-motion="off"</code></td><td>Set by the kit's motion button: no animation.</td></tr>
+    </tbody>
+  </table></div>
+  <p>It works only between pages of the same site. The file is about half a kilobyte, gzipped. Keep the change short: people move between pages often, and a slow change makes a site feel slow.</p>
+</section>
+
 <!-- ================= STATUS STRIP ================= -->
 <section class="doc-section" id="status-strip">
   <h2>Status strip</h2>

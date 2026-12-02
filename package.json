@@ -36,6 +36,7 @@
     "./tools.css": "./dist/xsenze-tools.css",
     "./fx": "./dist/xsenze-fx.esm.js",
     "./fx.css": "./dist/xsenze-fx.css",
+    "./transitions.css": "./dist/xsenze-transitions.css",
     "./dist/*": "./dist/*"
   },
   "scripts": {

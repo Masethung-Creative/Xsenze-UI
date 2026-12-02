@@ -11,14 +11,15 @@ Built and in the [changelog](https://xsenze-ui.vercel.app/docs/changelog.html#un
 - Customize panels on every part where a setting is worth changing: 126 in all
 - Chart colours and named styles on the Create page
 - Right-to-left languages such as Urdu and Arabic, with a direction switch on every preview
+- Page transitions between the pages of a site, in one small optional stylesheet
 
 ## Next
 
-- More effects: page transitions between pages
+- Room in the main script: rarely used parts, such as the rich text editor, move into optional files
+- Learning pieces: course card, lesson player, attendance grid, leaderboard
 
 ## Later
 
-- Learning pieces: course card, lesson player, attendance grid, leaderboard
 - Swipe actions, action sheets and pull to refresh on phones
 - Publishing to the npm registry, and Tailwind and SCSS token exports
 - Bundled Noto Sans for Indian scripts, and text expansion rules
