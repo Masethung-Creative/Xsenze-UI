@@ -1,0 +1,54 @@
+/* ---------- Backgrounds: put one class on a section (or a box inside it, absolutely placed) and keep the text on top.
+   Every one is drawn in CSS from the theme's own colours, holds still with less motion, and steps back for forced colours. ---------- */
+:is(.xz-aurora, .xz-gridlines, .xz-beams, .xz-mesh, .xz-stripes, .xz-rings, .xz-stars) { position: relative; isolation: isolate; overflow: hidden; }
+:is(.xz-aurora, .xz-gridlines, .xz-beams, .xz-mesh, .xz-rings, .xz-stars)::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+
+/* Aurora: soft colour clouds that drift. --xz-aurora-a, -b and -c set the colours. */
+.xz-aurora { --xz-aurora-a: var(--xz-viz-1); --xz-aurora-b: var(--xz-viz-3); --xz-aurora-c: var(--xz-accent-2); }
+.xz-aurora::before { inset: -25%; background: radial-gradient(35% 45% at 20% 30%, color-mix(in srgb, var(--xz-aurora-a) 55%, transparent), transparent 70%), radial-gradient(30% 40% at 75% 25%, color-mix(in srgb, var(--xz-aurora-b) 50%, transparent), transparent 70%), radial-gradient(40% 45% at 55% 80%, color-mix(in srgb, var(--xz-aurora-c) 45%, transparent), transparent 70%); filter: blur(40px) saturate(1.2); opacity: 0.55; animation: xz-aurora 18s ease-in-out infinite alternate; }
+@keyframes xz-aurora { 50% { transform: translate(4%, -3%) rotate(6deg) scale(1.05); } 100% { transform: translate(-4%, 3%) rotate(-4deg) scale(1); } }
+
+/* Grid lines: a fine grid that fades out from the middle. --dots gives dots instead; --pan moves it slowly. */
+.xz-gridlines { --xz-grid-size: 2.5rem; --xz-grid-ink: color-mix(in srgb, var(--xz-text) 12%, transparent); }
+.xz-gridlines::before { background-image: linear-gradient(var(--xz-grid-ink) 1px, transparent 1px), linear-gradient(90deg, var(--xz-grid-ink) 1px, transparent 1px); background-size: var(--xz-grid-size) var(--xz-grid-size); background-position: center; mask-image: radial-gradient(70% 60% at 50% 45%, #000 30%, transparent 100%); }
+.xz-gridlines--dots::before { background-image: radial-gradient(var(--xz-grid-ink) 1.5px, transparent 1.6px); background-size: calc(var(--xz-grid-size) / 2) calc(var(--xz-grid-size) / 2); }
+.xz-gridlines--pan::before { animation: xz-grid-pan 30s linear infinite; }
+@keyframes xz-grid-pan { to { background-position: var(--xz-grid-size) var(--xz-grid-size); } }
+
+/* Beams: slanted bands of light that sweep across. */
+.xz-beams::before { inset: -50% -10%; background: repeating-linear-gradient(105deg, transparent 0 8%, color-mix(in srgb, var(--xz-accent-2) 14%, transparent) 10% 11%, transparent 14% 24%); mask-image: linear-gradient(to bottom, #000, transparent 85%); animation: xz-beams 14s linear infinite; }
+@keyframes xz-beams { to { transform: translateX(24%); } }
+
+/* Mesh: a still blend of the accent colours, for a calm hero or card. */
+.xz-mesh::before { background: radial-gradient(60% 80% at 0% 0%, color-mix(in srgb, var(--xz-accent-2) 28%, transparent), transparent 60%), radial-gradient(50% 70% at 100% 20%, color-mix(in srgb, var(--xz-viz-1) 24%, transparent), transparent 60%), radial-gradient(60% 70% at 60% 100%, color-mix(in srgb, var(--xz-viz-5) 22%, transparent), transparent 60%); }
+
+/* Stripes: diagonal stripes that move, for a banner that is waiting or a "busy" bar. */
+.xz-stripes { background-image: repeating-linear-gradient(-45deg, color-mix(in srgb, currentColor 10%, transparent) 0 0.6rem, transparent 0.6rem 1.2rem); background-size: 1.7rem 1.7rem; animation: xz-stripes 1.2s linear infinite; }
+@keyframes xz-stripes { to { background-position: 1.7rem 0; } }
+
+/* Rings: circles that spread out from the middle, like a signal. */
+.xz-rings::before { background: repeating-radial-gradient(circle at 50% 50%, transparent 0 3.4rem, color-mix(in srgb, var(--xz-accent-2) 30%, transparent) 3.5rem 3.6rem); mask-image: radial-gradient(circle, #000 20%, transparent 70%); animation: xz-rings 6s linear infinite; }
+@keyframes xz-rings { from { transform: scale(0.9); opacity: 1; } to { transform: scale(1.25); opacity: 0.4; } }
+
+/* Stars: points of light that twinkle, for a dark band. */
+.xz-stars::before { background-image: radial-gradient(1px 1px at 12% 18%, var(--xz-text), transparent), radial-gradient(1px 1px at 33% 72%, var(--xz-text), transparent), radial-gradient(1.5px 1.5px at 58% 34%, var(--xz-text), transparent), radial-gradient(1px 1px at 76% 64%, var(--xz-text), transparent), radial-gradient(1.5px 1.5px at 88% 22%, var(--xz-text), transparent), radial-gradient(1px 1px at 22% 88%, var(--xz-text), transparent), radial-gradient(1px 1px at 47% 8%, var(--xz-text), transparent), radial-gradient(1px 1px at 67% 92%, var(--xz-text), transparent); background-size: 22rem 18rem; opacity: 0.55; animation: xz-stars 4s ease-in-out infinite alternate; }
+@keyframes xz-stars { to { opacity: 0.2; } }
+
+/* Spotlight: a soft light that follows the pointer over the box (data-xz-spotlight; the script sets --xz-spot-x and -y). */
+[data-xz-spotlight] { --xz-spot-x: 50%; --xz-spot-y: 30%; --xz-spot-size: 24rem; position: relative; isolation: isolate; background-image: radial-gradient(var(--xz-spot-size) circle at var(--xz-spot-x) var(--xz-spot-y), color-mix(in srgb, var(--xz-accent-2) 16%, transparent), transparent 70%); }
+
+/* ---------- Mockups: a browser window with its address, and a phone around a screen. ---------- */
+.xz-browser { overflow: hidden; background: var(--xz-surface); border: 1px solid var(--xz-border-control); border-radius: var(--xz-radius-surface); box-shadow: var(--xz-shadow-lg); }
+.xz-browser__bar { display: flex; align-items: center; gap: var(--xz-space-3); padding: var(--xz-space-2) var(--xz-space-3); background: var(--xz-surface-2); border-bottom: 1px solid var(--xz-border); }
+.xz-browser__bar::before { content: ""; flex: none; width: 2.6rem; height: 0.6rem; background: radial-gradient(circle at 0.3rem 50%, var(--xz-danger) 0.28rem, transparent 0.3rem), radial-gradient(circle at 1.3rem 50%, var(--xz-warning) 0.28rem, transparent 0.3rem), radial-gradient(circle at 2.3rem 50%, var(--xz-success) 0.28rem, transparent 0.3rem); }
+.xz-browser__url { flex: 1; min-width: 0; overflow: hidden; padding: 0.2rem var(--xz-space-3); color: var(--xz-text-muted); background: var(--xz-bg); border-radius: var(--xz-radius-full, 999px); font-family: var(--xz-font-mono); font-size: var(--xz-font-size-xs); text-align: center; text-overflow: ellipsis; white-space: nowrap; }
+.xz-browser__body { position: relative; }
+.xz-browser__body > img { display: block; width: 100%; height: auto; }
+.xz-device { --xz-device-width: 17rem; position: relative; width: var(--xz-device-width); padding: calc(var(--xz-device-width) * 0.04); background: #111; border-radius: calc(var(--xz-device-width) * 0.16); box-shadow: inset 0 0 0 2px #333, var(--xz-shadow-lg); }
+.xz-device::before { content: ""; position: absolute; top: calc(var(--xz-device-width) * 0.06); left: 50%; z-index: 1; width: 28%; height: calc(var(--xz-device-width) * 0.07); background: #111; border-radius: 999px; translate: -50% 0; }
+.xz-device__screen { position: relative; overflow: hidden; aspect-ratio: 9 / 19.5; background: var(--xz-bg); border-radius: calc(var(--xz-device-width) * 0.12); }
+.xz-device__screen > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+[data-xz-motion="off"] :is(.xz-aurora, .xz-gridlines, .xz-beams, .xz-rings, .xz-stars)::before, [data-xz-motion="off"] .xz-stripes { animation: none; }
+@media (prefers-reduced-motion: reduce) { :is(.xz-aurora, .xz-gridlines, .xz-beams, .xz-rings, .xz-stars)::before, .xz-stripes { animation: none; } }
+@media (forced-colors: active) { :is(.xz-aurora, .xz-gridlines, .xz-beams, .xz-mesh, .xz-rings, .xz-stars)::before { display: none; } }

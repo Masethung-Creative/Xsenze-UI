@@ -529,7 +529,7 @@
   <p class="doc-family-note"><i data-xz-icon="layers" data-size="sm"></i><span>Part of the <a class="xz-link" href="#alerts--family">messages family</a>: every message side by side.</span></p>
 
   <h3 id="empty-states--first-use">First use</h3>
-  <div class="doc-example" data-layout="block">
+  <div class="doc-example" data-doc-custom='[{"label":"Title","type":"text","el":".xz-empty__title","text":true},{"label":"Text","type":"text","el":".xz-empty__text","text":true},{"label":"Icon","type":"select","el":".xz-empty__icon \u003e i","attr":"data-xz-icon","options":[["graduation-cap","Cap"],["inbox","Inbox"],["folder-open","Folder"],["search","Search"],["bell","Bell"],["file-text","File"]]},{"label":"Second button","type":"switch","el":".xz-empty__actions .xz-btn--ghost","remove":true}]' data-layout="block">
     <div class="xz-empty">
       <div class="xz-empty__icon"><i data-xz-icon="graduation-cap" data-size="lg"></i></div>
       <h4 class="xz-empty__title">No courses yet</h4>
@@ -609,7 +609,7 @@
 
   <h3 id="loading--progress-bar">Progress bar</h3>
   <p>Set the value twice: <code class="xz-code">aria-valuenow</code> for assistive technology and <code class="xz-code">--xz-progress</code> for the bar.</p>
-  <div class="doc-example" data-layout="stack">
+  <div class="doc-example" data-doc-custom='[{"label":"Label","type":"text","el":"#pg-course","text":true},{"label":"Done","type":"range","el":"div \u003e .xz-progress","var":"--xz-progress","min":0,"max":100,"step":1,"value":"64","unit":"%"},{"label":"Size","type":"select","el":"div \u003e .xz-progress","class":true,"options":[["xz-progress--sm","Small"],["","Medium"],["xz-progress--lg","Large"]]},{"label":"Colour","type":"select","el":"div \u003e .xz-progress","class":true,"options":[["","Brand"],["xz-progress--success","Success"],["xz-progress--warning","Warning"],["xz-progress--danger","Danger"]]}]' data-layout="stack">
     <div>
       <div class="xz-progress-label"><span id="pg-course">Course progress</span><span class="xz-num">64%</span></div>
       <div class="xz-progress" role="progressbar" aria-labelledby="pg-course" aria-valuenow="64" aria-valuemin="0" aria-valuemax="100" style="--xz-progress: 64%">
@@ -649,7 +649,7 @@
 
   <h3 id="loading--shimmer">Shimmer text</h3>
   <p>A light sweeps along a line of text while the work goes on, so people can read what is happening: "Checking the timetable", "Matching bank credits". Put it in a <code class="xz-code">role="status"</code> region. It stands still with less motion or the motion button off.</p>
-  <div class="doc-example">
+  <div class="doc-example" data-doc-custom='[{"label":"Text","type":"text","el":".xz-shimmer","text":true}]'>
     <p class="xz-shimmer" role="status">Checking the timetable for Batch B-14…</p>
   </div>
 
@@ -779,7 +779,7 @@
   </div>
 
   <h3 id="cards--basic">Basic</h3>
-  <div class="doc-example" data-layout="stack">
+  <div class="doc-example" data-doc-custom='[{"label":"Title","type":"text","el":".xz-card__title","text":true},{"label":"Subtitle","type":"text","el":".xz-card__subtitle","text":true},{"label":"Style","type":"select","el":".xz-card","class":true,"options":[["","Default"],["xz-card--muted","Muted"],["xz-card--raised","Raised"]]},{"label":"Lifts on hover","type":"switch","el":".xz-card","class":"xz-card--interactive"},{"label":"Badge","type":"switch","el":".xz-card__header \u003e .xz-badge","remove":true},{"label":"Buttons","type":"switch","el":".xz-card__footer","remove":true}]' data-layout="stack">
     <article class="xz-card">
       <header class="xz-card__header">
         <div>
@@ -1717,7 +1717,7 @@
   <p>Use an accordion for content people scan and open selectively, such as FAQs, and a collapsible for one section that shows and hides, such as "Show 4 more lessons". Both are built on the native <code class="xz-code">details</code> element, so they work without script and browser find-in-page can open them. Where the browser can, they open and close with a smooth change of height.</p>
 
   <h3 id="accordion--independent-items">Independent items</h3>
-  <div class="doc-example" data-layout="block">
+  <div class="doc-example" data-doc-custom='[{"label":"First question","type":"text","el":".xz-accordion__item:first-child .xz-accordion__trigger","text":true},{"label":"First answer","type":"text","el":".xz-accordion__item:first-child .xz-accordion__content","text":true},{"label":"First one open","type":"switch","el":".xz-accordion__item:first-child","attr":"open"},{"label":"One open at a time","type":"switch","el":".xz-accordion__item","attr":"name","on":"faq"}]' data-layout="block">
     <div class="xz-accordion">
       <details class="xz-accordion__item" open>
         <summary class="xz-accordion__trigger">How do I pay the course fee?</summary>
@@ -2471,7 +2471,7 @@
   <p>Use a tooltip to name an icon button or add a short hint. It shows on hover and on keyboard focus, and Escape hides it. Never put essential information or links in a tooltip: touch users may not see it.</p>
   <p class="doc-family-note"><i data-xz-icon="layers" data-size="sm"></i><span>Part of the <a class="xz-link" href="#overlays--family">overlays family</a>: every overlay side by side.</span></p>
 
-  <div class="doc-example">
+  <div class="doc-example" data-doc-custom='[{"label":"Tip","type":"text","el":"button:not(.xz-btn--icon)","attr":"data-xz-tooltip"},{"label":"Button","type":"text","el":"button:not(.xz-btn--icon)","text":true},{"label":"Place","type":"select","el":"button:not(.xz-btn--icon)","attr":"data-xz-tooltip-place","options":[["","Above"],["bottom","Below"],["end","Beside"]]}]'>
     <button class="xz-btn xz-btn--icon" type="button" aria-label="Download invoice" data-xz-tooltip="Download invoice"><i data-xz-icon="download"></i></button>
     <button class="xz-btn xz-btn--icon" type="button" aria-label="Print" data-xz-tooltip="Print" data-xz-tooltip-place="bottom"><i data-xz-icon="printer"></i></button>
     <button class="xz-btn" type="button" data-xz-tooltip="Sends a payment link by SMS and email">Send reminder</button>

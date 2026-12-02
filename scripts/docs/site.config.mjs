@@ -20,6 +20,10 @@ export default {
     { file: 'patterns.html', label: 'Guidelines', kind: 'guide', markdown: true },
     { file: 'blocks.html', label: 'Blocks', kind: 'components' },
     { file: 'templates.html', label: 'Templates', kind: 'guide' },
+    // What to start from for each kind of site or app, the plan, and the licence.
+    { file: 'use-cases.html', label: 'Use cases', kind: 'guide', markdown: true },
+    { file: 'roadmap.html', label: 'Roadmap', kind: 'guide', markdown: true },
+    { file: 'license.html', label: 'Licence', kind: 'guide', markdown: true },
     { file: 'create.html', label: 'Create a theme', kind: 'page' },
     // The AI kit: a setup file, looks, briefs and recipes, written by hand in docs/ai/*.md.
     { file: 'ai.html', label: 'For AI tools', kind: 'guide' },
@@ -32,7 +36,9 @@ export default {
   // The order of the areas on the Browse page and in the Library menu.
   browse: ['components', 'forms', 'sections', 'screens', 'effects', 'tools', 'foundations'],
   // Parts added since the last release, by area/part. They carry a "New" tag on the Browse page, in the side menu and on their page.
-  fresh: ['effects/lanyard', 'effects/dot-trail', 'effects/payment-card', 'effects/page-cover', 'effects/status-strip', 'effects/paper-texture'],
+  fresh: ['effects/lanyard', 'effects/dot-trail', 'effects/payment-card', 'effects/page-cover', 'effects/status-strip', 'effects/paper-texture',
+    'effects/aurora', 'effects/gridlines', 'effects/beams', 'effects/mesh', 'effects/stripes', 'effects/rings', 'effects/stars', 'effects/spotlight', 'effects/zoom', 'effects/wipe', 'effects/deck', 'effects/flip-card', 'effects/tilt', 'effects/magnet', 'effects/ring-cursor', 'effects/keycap', 'effects/shine', 'effects/words-letters', 'effects/marker', 'effects/browser', 'effects/phone',
+    'effects/fan', 'effects/slices', 'effects/drift', 'effects/orbit', 'effects/rise-depth', 'effects/picture-trail', 'effects/cursor-label'],
   // Which Foundations section documents each token, by name.
   tokens: [
     [/^(viz)-/, 'foundations.html#data-colours'],

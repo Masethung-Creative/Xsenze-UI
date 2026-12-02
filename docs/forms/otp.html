@@ -42,7 +42,7 @@
 <section class="doc-section" id="otp">
   <h1>One-time code</h1>
   <p>One box per digit. Typing moves to the next box, Backspace moves back, and a pasted or auto-filled code fills every box. The hidden field holds the full code.</p>
-  <div class="doc-example" data-layout="stack">
+  <div class="doc-example" data-doc-custom='[{"label":"Label","type":"text","el":"#otp-label","text":true},{"label":"Help","type":"switch","el":".xz-help","remove":true}]' data-layout="stack">
     <div class="xz-field">
       <span class="xz-label" id="otp-label">Enter the 6-digit code sent to +91 98765 43210</span>
       <div class="xz-otp" data-xz-otp role="group" aria-labelledby="otp-label">

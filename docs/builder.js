@@ -1,7 +1,8 @@
 // Page builder (docs/builder.html): add website sections from the Sections area, put them in order, see the page
 // live at any width in light or dark, then copy it or download it as one HTML file. The sections come straight from
 // the template files (templates/**/*.html, between their <!-- section:NAME --> comments), so the page is always made
-// of the same markup as the docs. The page you build is kept in this browser.
+// of the same markup as the docs. With "Edit words" on, any heading, paragraph, link or button in the preview can be
+// typed over; the new words go into the copied and downloaded page. The page you build is kept in this browser.
 (() => {
   const box = document.querySelector('[data-doc-builder]');
   if (!box) return;
@@ -18,6 +19,7 @@
   const copyBtn = $('[data-bd-copy]');
   const exportBtn = $('[data-bd-export]');
   const clearBtn = $('[data-bd-clear]');
+  const editBox = $('[data-bd-edit]');
   const say = (t) => {
     status.textContent = '';
     setTimeout(() => (status.textContent = t), 30);
@@ -43,14 +45,48 @@
   }
 
   // ---- your page, kept in this browser ----
+  // order: the sections' keys; words: for each of them, the words typed over its text ({ index: text }).
   let order = [];
+  let words = [];
   try {
-    order = JSON.parse(localStorage.getItem('xz-builder') || '[]').filter((k) => byKey.has(k));
+    const saved = JSON.parse(localStorage.getItem('xz-builder') || '[]');
+    const typed = JSON.parse(localStorage.getItem('xz-builder-words') || '[]');
+    saved.forEach((k, n) => {
+      if (!byKey.has(k)) return;
+      order.push(k);
+      words.push(typed[n] && typeof typed[n] === 'object' ? typed[n] : {});
+    });
   } catch {}
   const keep = () => {
     try {
       localStorage.setItem('xz-builder', JSON.stringify(order));
+      localStorage.setItem('xz-builder-words', JSON.stringify(words));
     } catch {}
+  };
+
+  // ---- words that can be typed over ----
+  // The same walk over a section's markup always finds the same elements in the same order, so an edit is kept as
+  // the element's number. An element counts when it holds text and, besides that, at most icons.
+  const TEXT = 'h1,h2,h3,h4,h5,h6,p,li,a,button,span,strong,em,small,b,dt,dd,th,td,figcaption,blockquote,cite,label,summary,time,div';
+  const ICON = (el) => el.matches('i[data-xz-icon], svg, .xz-icon, br');
+  const own = (el) => [...el.childNodes].filter((n) => n.nodeType === 3).map((n) => n.nodeValue).join('').replace(/\s+/g, ' ').trim();
+  const textual = (el) => el.matches(TEXT) && !el.closest('script, style, template, textarea, select, svg, code, pre') && [...el.children].every(ICON) && own(el) !== '';
+  const setOwn = (el, text) => {
+    const nodes = [...el.childNodes].filter((n) => n.nodeType === 3);
+    const first = nodes.find((n) => n.nodeValue.trim()) || nodes[0];
+    for (const n of nodes) if (n !== first) n.nodeValue = /^\s/.test(n.nodeValue) && n.nextSibling ? ' ' : '';
+    first.nodeValue = first.nodeValue.replace(/\S[\s\S]*\S|\S/, text.replace(/\$/g, '$$$$'));
+  };
+  // Puts a section's typed words in; for the preview, also numbers each element that can be typed over.
+  const reword = (html, typed, at) => {
+    if (at < 0 && !Object.keys(typed).length) return html;
+    const t = document.createElement('template');
+    t.innerHTML = html;
+    [...t.content.querySelectorAll('*')].filter(textual).forEach((el, n) => {
+      if (typed[n] != null) setOwn(el, typed[n]);
+      if (at >= 0) el.setAttribute('data-bd-t', `${at}.${n}`);
+    });
+    return t.innerHTML;
   };
 
   // ---- the list of sections to add ----
@@ -86,7 +122,7 @@
       .replace(new RegExp(here.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&'), 'g'), urls.site || here);
   };
 
-  const compose = async () => {
+  const compose = async (preview = false) => {
     const chosen = order.map((k) => byKey.get(k));
     const files = await Promise.all(chosen.map((i) => fetchTpl(i.tpl)));
     const heads = new Set();
@@ -99,7 +135,7 @@
       for (const tag of head.match(/<link[^>]+rel="stylesheet"[^>]*>|<script[^>]+src="[^"]+"[^>]*><\/script>/g) || []) heads.add(absolute(` ${tag}`, base).trim());
       for (const s of head.match(/<style>[\s\S]*?<\/style>/g) || []) styles.add(s);
       const m = new RegExp(`<!-- section:${item.sec} -->\\n([\\s\\S]*?)\\n<!-- /section:${item.sec} -->`).exec(text);
-      bodies.push(`<!-- ${item.title} -->\n${absolute(m ? m[1] : '', base)}`);
+      bodies.push(`<!-- ${item.title} -->\n${absolute(reword(m ? m[1] : '', words[n] || {}, preview ? n : -1), base)}`);
     });
     // Stylesheets before scripts, each once.
     const tags = [...heads].sort((a, b) => a.startsWith('<script') - b.startsWith('<script'));
@@ -138,7 +174,7 @@ ${body}
     if (!has) return;
     let parts;
     try {
-      parts = await compose();
+      parts = await compose(true);
     } catch {
       say('A section did not load. Check your connection and try again.');
       return;
@@ -156,10 +192,62 @@ ${body}
       try {
         frame.contentDocument.documentElement.dataset.theme = theme;
         frame.contentWindow.scrollTo(0, top);
+        wire(frame.contentDocument);
       } catch {}
     };
     fit();
   };
+
+  // ---- typing over the words in the preview ----
+  let editing = false;
+  const wire = (doc) => {
+    if (doc.documentElement.dataset.bdWired) return;
+    doc.documentElement.dataset.bdWired = '1';
+    const style = doc.createElement('style');
+    style.textContent = 'html[data-bd-edit] [data-bd-t]{outline:1px dashed color-mix(in srgb,currentColor 40%,transparent);outline-offset:2px;cursor:text}html[data-bd-edit] [data-bd-t]:hover,html[data-bd-edit] [data-bd-t]:focus{outline:2px solid #ff6300;outline-offset:2px}';
+    doc.head.append(style);
+    // While editing, a click puts the caret in the words instead of opening, sending or toggling anything.
+    doc.addEventListener('click', (e) => {
+      if (!editing) return;
+      const el = e.target.closest('[data-bd-t]');
+      e.preventDefault();
+      e.stopPropagation();
+      if (el && el.isContentEditable) el.focus();
+    }, true);
+    doc.addEventListener('keydown', (e) => {
+      if (!editing || !e.target.closest?.('[data-bd-t]')) return;
+      e.stopPropagation();
+      if (e.key === 'Enter' || e.key === 'Escape') {
+        e.preventDefault();
+        e.target.blur();
+      }
+    }, true);
+    doc.addEventListener('focusout', (e) => {
+      const el = e.target.closest?.('[data-bd-t]');
+      if (!el || !editing) return;
+      const [at, n] = el.dataset.bdT.split('.').map(Number);
+      const text = own(el);
+      if (!words[at] || !text) return;
+      words[at][n] = text;
+      keep();
+      renderList();
+    });
+    setEditing(editing, doc);
+  };
+  const setEditing = (on, doc = frame.contentDocument) => {
+    editing = on;
+    if (!doc) return;
+    doc.documentElement.toggleAttribute('data-bd-edit', on);
+    for (const el of doc.querySelectorAll('[data-bd-t]')) {
+      // Only elements that still hold just text and icons once the kit has started them.
+      if (on && [...el.children].every(ICON)) el.setAttribute('contenteditable', 'plaintext-only');
+      else el.removeAttribute('contenteditable');
+    }
+  };
+  editBox?.addEventListener('change', () => {
+    setEditing(editBox.checked);
+    say(editBox.checked ? 'Edit words is on. Click any heading, paragraph, link or button in the preview and type.' : 'Edit words is off.');
+  });
 
   // ---- the order list ----
   const renderList = () => {
@@ -167,7 +255,9 @@ ${body}
     list.innerHTML = order
       .map((k, n) => {
         const i = byKey.get(k);
-        return `<li class="doc-builder__row"><span class="doc-builder__num">${n + 1}</span><span class="doc-builder__row-text"><strong>${esc(i.title)}</strong><span>${esc(i.family)}</span></span><span class="doc-builder__row-actions"><button class="xz-btn xz-btn--ghost xz-btn--icon xz-btn--sm" type="button" data-move="-1" data-at="${n}" aria-label="Move ${esc(i.title)} up"${n === 0 ? ' disabled' : ''}><i data-xz-icon="arrow-up" data-size="sm"></i></button><button class="xz-btn xz-btn--ghost xz-btn--icon xz-btn--sm" type="button" data-move="1" data-at="${n}" aria-label="Move ${esc(i.title)} down"${n === order.length - 1 ? ' disabled' : ''}><i data-xz-icon="arrow-down" data-size="sm"></i></button><button class="xz-btn xz-btn--ghost xz-btn--icon xz-btn--sm" type="button" data-remove="${n}" aria-label="Remove ${esc(i.title)}"><i data-xz-icon="x" data-size="sm"></i></button></span></li>`;
+        const typed = Object.keys(words[n] || {}).length;
+        const reset = typed ? `<button class="xz-btn xz-btn--ghost xz-btn--icon xz-btn--sm" type="button" data-reset="${n}" aria-label="Put back the words of ${esc(i.title)}" data-xz-tooltip="Put back the words"><i data-xz-icon="rotate-ccw" data-size="sm"></i></button>` : '';
+        return `<li class="doc-builder__row"><span class="doc-builder__num">${n + 1}</span><span class="doc-builder__row-text"><strong>${esc(i.title)}</strong><span>${esc(i.family)}${typed ? ` · ${typed} ${typed === 1 ? 'edit' : 'edits'}` : ''}</span></span><span class="doc-builder__row-actions">${reset}<button class="xz-btn xz-btn--ghost xz-btn--icon xz-btn--sm" type="button" data-move="-1" data-at="${n}" aria-label="Move ${esc(i.title)} up"${n === 0 ? ' disabled' : ''}><i data-xz-icon="arrow-up" data-size="sm"></i></button><button class="xz-btn xz-btn--ghost xz-btn--icon xz-btn--sm" type="button" data-move="1" data-at="${n}" aria-label="Move ${esc(i.title)} down"${n === order.length - 1 ? ' disabled' : ''}><i data-xz-icon="arrow-down" data-size="sm"></i></button><button class="xz-btn xz-btn--ghost xz-btn--icon xz-btn--sm" type="button" data-remove="${n}" aria-label="Remove ${esc(i.title)}"><i data-xz-icon="x" data-size="sm"></i></button></span></li>`;
       })
       .join('');
     window.Xsenze?.init?.(list);
@@ -183,6 +273,7 @@ ${body}
     const add = e.target.closest('[data-add]');
     if (add) {
       order.push(add.dataset.add);
+      words.push({});
       return changed(`${byKey.get(add.dataset.add).title} added as section ${order.length}.`);
     }
     const move = e.target.closest('[data-move]');
@@ -191,6 +282,7 @@ ${body}
       const to = at + Number(move.dataset.move);
       if (to < 0 || to >= order.length) return;
       [order[at], order[to]] = [order[to], order[at]];
+      [words[at], words[to]] = [words[to], words[at]];
       changed(`${byKey.get(order[to]).title} is now section ${to + 1}.`);
       list.querySelector(`[data-at="${to}"][data-move="${move.dataset.move}"]:not([disabled])`)?.focus() || list.querySelector(`[data-at="${to}"]`)?.focus();
       return;
@@ -198,14 +290,22 @@ ${body}
     const remove = e.target.closest('[data-remove]');
     if (remove) {
       const [k] = order.splice(Number(remove.dataset.remove), 1);
+      words.splice(Number(remove.dataset.remove), 1);
       return changed(`${byKey.get(k).title} removed.`);
+    }
+    const reset = e.target.closest('[data-reset]');
+    if (reset) {
+      words[Number(reset.dataset.reset)] = {};
+      return changed(`The words of ${byKey.get(order[Number(reset.dataset.reset)]).title} are back as they were.`);
     }
     if (e.target.closest('[data-bd-clear]')) {
       order = [];
+      words = [];
       return changed('The page is empty.');
     }
     if (e.target.closest('[data-bd-starter]')) {
       order = ['navigation-1', 'hero-3', 'logos-2', 'features-2', 'how-it-works-1', 'pricing-1', 'testimonials-1', 'faq-1', 'cta-1', 'footer-1'].map((id) => `sections/${id}`).filter((k) => byKey.has(k));
+      words = order.map(() => ({}));
       return changed('A sample page of ten sections is ready.');
     }
     const copy = e.target.closest('[data-bd-copy]');

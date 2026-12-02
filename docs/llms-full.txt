@@ -701,6 +701,206 @@ Add `data-xz-format` to an element and the kit formats its value when the page l
 
 ---
 
+# Use cases: What people build with it
+
+Pick the kind of site or app you are making. Each one lists the template to start from, the sections and app screens that suit it, and the AI kit files that describe it to a coding tool.
+
+Page: https://xsenze-ui.vercel.app/docs/use-cases.html
+
+## Schools
+
+A school's own website for parents, and the office screens behind it: admissions, fees, the timetable and certificates.
+
+- **Start from:** [School website](https://xsenze-ui.vercel.app/docs/templates.html#template-school), [School shop](https://xsenze-ui.vercel.app/docs/templates.html#template-shop), [Certificate maker](https://xsenze-ui.vercel.app/docs/templates.html#template-certificate)
+- **Sections:** [Hero 3](https://xsenze-ui.vercel.app/docs/sections/hero-3.html), [Stats 2](https://xsenze-ui.vercel.app/docs/sections/stats-2.html), [Timeline 2](https://xsenze-ui.vercel.app/docs/sections/timeline-2.html), [Gallery 1](https://xsenze-ui.vercel.app/docs/sections/gallery-1.html), [Contact 2](https://xsenze-ui.vercel.app/docs/sections/contact-2.html)
+- **App screens:** [Dashboard](https://xsenze-ui.vercel.app/docs/screens/dashboard.html), [Scheduling](https://xsenze-ui.vercel.app/docs/screens/scheduling.html), [Billing](https://xsenze-ui.vercel.app/docs/screens/billing.html), [Certificate](https://xsenze-ui.vercel.app/docs/screens/certificate.html)
+- **Parts:** [Calendar](https://xsenze-ui.vercel.app/docs/components/calendar.html), [Timeline](https://xsenze-ui.vercel.app/docs/components/timeline.html), [Date picker](https://xsenze-ui.vercel.app/docs/forms/date.html), [Table](https://xsenze-ui.vercel.app/docs/components/table.html)
+- **AI kit:** [School website brief](https://xsenze-ui.vercel.app/docs/ai/school-website.md), [Friendly school look](https://xsenze-ui.vercel.app/docs/ai/friendly-school.md), [Calm campus look](https://xsenze-ui.vercel.app/docs/ai/calm-campus.md)
+
+## Colleges and coaching
+
+Course pages that bring in applications, fees in rupees with instalments, faculty, results and the questions students ask before they join.
+
+- **Start from:** [Landing page](https://xsenze-ui.vercel.app/docs/templates.html#template-landing), [Careers page](https://xsenze-ui.vercel.app/docs/templates.html#template-careers), [Sign up](https://xsenze-ui.vercel.app/docs/templates.html#template-signup)
+- **Sections:** [Pricing 2](https://xsenze-ui.vercel.app/docs/sections/pricing-2.html), [Team 1](https://xsenze-ui.vercel.app/docs/sections/team-1.html), [FAQ 1](https://xsenze-ui.vercel.app/docs/sections/faq-1.html), [Testimonials 1](https://xsenze-ui.vercel.app/docs/sections/testimonials-1.html)
+- **App screens:** [Onboarding](https://xsenze-ui.vercel.app/docs/screens/onboarding.html), [Data table](https://xsenze-ui.vercel.app/docs/screens/data-table.html), [Profile form](https://xsenze-ui.vercel.app/docs/screens/profile-form.html)
+- **AI kit:** [College site brief](https://xsenze-ui.vercel.app/docs/ai/college-site.md), [Coaching institute brief](https://xsenze-ui.vercel.app/docs/ai/coaching-institute.md), [College home recipe](https://xsenze-ui.vercel.app/docs/ai/college-home.md)
+
+## Learning platforms
+
+Courses, lessons, practice tests and an assistant that answers from the course: everything a learner touches between joining and the certificate.
+
+- **Start from:** [Dashboard](https://xsenze-ui.vercel.app/docs/templates.html#template-dashboard), [Certificate maker](https://xsenze-ui.vercel.app/docs/templates.html#template-certificate), [One-time code](https://xsenze-ui.vercel.app/docs/templates.html#template-verify)
+- **App screens:** [Progress and activity](https://xsenze-ui.vercel.app/docs/screens/progress-activity.html), [AI chat](https://xsenze-ui.vercel.app/docs/screens/ai-chat.html), [Task plan](https://xsenze-ui.vercel.app/docs/screens/task-plan.html), [Notifications](https://xsenze-ui.vercel.app/docs/screens/notifications.html)
+- **Parts:** [Quiz](https://xsenze-ui.vercel.app/docs/components/quiz.html), [Chat](https://xsenze-ui.vercel.app/docs/components/chat.html), [Video and audio player](https://xsenze-ui.vercel.app/docs/components/player.html), [Tree view](https://xsenze-ui.vercel.app/docs/components/tree-view.html), [Wizard](https://xsenze-ui.vercel.app/docs/components/wizard.html)
+- **Tools:** [Maths view, answer box and keypad](https://xsenze-ui.vercel.app/docs/tools.html)
+
+## Office and admin apps
+
+The working screens of an ERP, CRM or school office: lists with filters, approvals, money, people and their roles, and the settings behind them.
+
+- **Start from:** [Dashboard](https://xsenze-ui.vercel.app/docs/templates.html#template-dashboard), [Settings](https://xsenze-ui.vercel.app/docs/templates.html#template-settings), [Sign in](https://xsenze-ui.vercel.app/docs/templates.html#template-login)
+- **App screens:** [Data table](https://xsenze-ui.vercel.app/docs/screens/data-table.html), [Filters](https://xsenze-ui.vercel.app/docs/screens/filters.html), [Approval](https://xsenze-ui.vercel.app/docs/screens/approval.html), [Billing](https://xsenze-ui.vercel.app/docs/screens/billing.html), [Staff and roles](https://xsenze-ui.vercel.app/docs/screens/staff-roles.html), [Analytics](https://xsenze-ui.vercel.app/docs/screens/analytics.html), [Kanban](https://xsenze-ui.vercel.app/docs/screens/kanban.html), [File manager](https://xsenze-ui.vercel.app/docs/screens/file-manager.html)
+- **Parts:** [Table](https://xsenze-ui.vercel.app/docs/components/table.html), [Charts](https://xsenze-ui.vercel.app/docs/components/charts.html), [Command palette](https://xsenze-ui.vercel.app/docs/components/command-palette.html), [Dual list](https://xsenze-ui.vercel.app/docs/forms/dual-list.html)
+- **AI kit:** [Admin app recipe](https://xsenze-ui.vercel.app/docs/ai/admin-app.md), [Dark console look](https://xsenze-ui.vercel.app/docs/ai/dark-console.md), [Ledger clean look](https://xsenze-ui.vercel.app/docs/ai/ledger-clean.md), [Help desk recipe](https://xsenze-ui.vercel.app/docs/ai/help-desk.md), [Sign-in flow recipe](https://xsenze-ui.vercel.app/docs/ai/sign-in-flow.md)
+
+## Product and software sites
+
+A product's public pages: what it does, who uses it, what it costs, what changed, and a place to start.
+
+- **Start from:** [Product site](https://xsenze-ui.vercel.app/docs/templates.html#template-product), [Landing page](https://xsenze-ui.vercel.app/docs/templates.html#template-landing), [Blog and news](https://xsenze-ui.vercel.app/docs/templates.html#template-blog), [Careers page](https://xsenze-ui.vercel.app/docs/templates.html#template-careers)
+- **Sections:** [Hero 1](https://xsenze-ui.vercel.app/docs/sections/hero-1.html), [Pricing 1](https://xsenze-ui.vercel.app/docs/sections/pricing-1.html), [Comparison 1](https://xsenze-ui.vercel.app/docs/sections/comparison-1.html), [Integrations 1](https://xsenze-ui.vercel.app/docs/sections/integrations-1.html), [Changelog 1](https://xsenze-ui.vercel.app/docs/sections/changelog-1.html), [Waitlist 1](https://xsenze-ui.vercel.app/docs/sections/waitlist-1.html), [Download 1](https://xsenze-ui.vercel.app/docs/sections/download-1.html)
+- **Effects:** [Aurora](https://xsenze-ui.vercel.app/docs/effects/aurora.html), [Light beams](https://xsenze-ui.vercel.app/docs/effects/beams.html), [Words and letters](https://xsenze-ui.vercel.app/docs/effects/words-letters.html), [Browser frame](https://xsenze-ui.vercel.app/docs/effects/browser.html), [Phone frame](https://xsenze-ui.vercel.app/docs/effects/phone.html)
+- **AI kit:** [Software product brief](https://xsenze-ui.vercel.app/docs/ai/saas-product.md), [Product site recipe](https://xsenze-ui.vercel.app/docs/ai/product-site.md), [App launch brief](https://xsenze-ui.vercel.app/docs/ai/app-launch.md), [Night launch look](https://xsenze-ui.vercel.app/docs/ai/night-launch.md)
+
+## Shops
+
+A small shop's catalogue, one product with its options, and paying on a phone.
+
+- **Start from:** [School shop](https://xsenze-ui.vercel.app/docs/templates.html#template-shop)
+- **Sections:** [Shop 1](https://xsenze-ui.vercel.app/docs/sections/shop-1.html), [Shop 2](https://xsenze-ui.vercel.app/docs/sections/shop-2.html), [Newsletter 1](https://xsenze-ui.vercel.app/docs/sections/newsletter-1.html)
+- **App screens:** [Pay on a phone](https://xsenze-ui.vercel.app/docs/screens/phone-pay.html), [Phone home](https://xsenze-ui.vercel.app/docs/screens/phone-home.html)
+- **AI kit:** [Local shop brief](https://xsenze-ui.vercel.app/docs/ai/local-shop.md), [Bright retail look](https://xsenze-ui.vercel.app/docs/ai/bright-retail.md)
+
+## Studios and portfolios
+
+Work that moves: a designer's, a film studio's or a photographer's pages, with projects, an about page and a way to get in touch.
+
+- **Start from:** [Portfolio](https://xsenze-ui.vercel.app/docs/templates.html#template-portfolio), [About](https://xsenze-ui.vercel.app/docs/templates.html#template-about), [Project](https://xsenze-ui.vercel.app/docs/templates.html#template-project), [Contact](https://xsenze-ui.vercel.app/docs/templates.html#template-contact)
+- **Sections:** [Work 1](https://xsenze-ui.vercel.app/docs/sections/work-1.html), [Studio 1](https://xsenze-ui.vercel.app/docs/sections/studio-1.html), [Showcase 1](https://xsenze-ui.vercel.app/docs/sections/showcase-1.html), [Closing 1](https://xsenze-ui.vercel.app/docs/sections/closing-1.html)
+- **Effects:** [Showcase](https://xsenze-ui.vercel.app/docs/effects/showcase.html), [2.5D scene](https://xsenze-ui.vercel.app/docs/effects/scene.html), [Project strip](https://xsenze-ui.vercel.app/docs/effects/strip.html), [Old-TV screen](https://xsenze-ui.vercel.app/docs/effects/crt.html), [Deck of cards](https://xsenze-ui.vercel.app/docs/effects/deck.html)
+- **AI kit:** [Portfolio brief](https://xsenze-ui.vercel.app/docs/ai/portfolio.md), [Studio site recipe](https://xsenze-ui.vercel.app/docs/ai/studio-site.md), [Studio paper look](https://xsenze-ui.vercel.app/docs/ai/studio-paper.md), [Paper and ink look](https://xsenze-ui.vercel.app/docs/ai/paper-and-ink.md)
+
+## Clinics, services and events
+
+Booking a visit or a seat: the times, the people, the place, the price, and a short form.
+
+- **Sections:** [Banner 2](https://xsenze-ui.vercel.app/docs/sections/banner-2.html), [Team 1](https://xsenze-ui.vercel.app/docs/sections/team-1.html), [Timeline 1](https://xsenze-ui.vercel.app/docs/sections/timeline-1.html), [FAQ 1](https://xsenze-ui.vercel.app/docs/sections/faq-1.html), [Contact 2](https://xsenze-ui.vercel.app/docs/sections/contact-2.html)
+- **App screens:** [Scheduling](https://xsenze-ui.vercel.app/docs/screens/scheduling.html), [Feedback](https://xsenze-ui.vercel.app/docs/screens/feedback.html), [Help centre](https://xsenze-ui.vercel.app/docs/screens/help-centre.html)
+- **Parts:** [Calendar](https://xsenze-ui.vercel.app/docs/components/calendar.html), [Time picker](https://xsenze-ui.vercel.app/docs/forms/time.html), [One-time code](https://xsenze-ui.vercel.app/docs/forms/otp.html)
+- **AI kit:** [Clinic brief](https://xsenze-ui.vercel.app/docs/ai/clinic.md), [Event page brief](https://xsenze-ui.vercel.app/docs/ai/event-page.md)
+
+## Something else
+
+Every part works on its own, so a page for any job starts the same way: pick sections on the [Browse](https://xsenze-ui.vercel.app/docs/browse.html) page or in the [page builder](https://xsenze-ui.vercel.app/docs/builder.html), then give your coding tool the [Xsenze skill](https://xsenze-ui.vercel.app/docs/ai.html) and a short brief in your own words.
+
+---
+
+# Roadmap: What comes next
+
+The plan, newest first. A version adds parts when a group of them is ready; nothing here has a fixed date.
+
+Page: https://xsenze-ui.vercel.app/docs/roadmap.html
+
+## Now
+
+Built and in the [changelog](https://xsenze-ui.vercel.app/docs/changelog.html#unreleased), coming in the next version:
+
+- A Browse page with every part in one grid, filters kept in the address, and Saved parts
+- Sections (66) and App screens (43), each live from a working template
+- A page builder that puts sections together and downloads the page
+- 28 more effects: backgrounds, galleries, pointer effects and cursors, depth, text in motion, and browser and phone frames
+- Five templates made of sections: school, product, shop, careers, blog
+- An AI kit of 24 files: the Xsenze skill, looks, briefs and recipes
+- Customize panels on parts, these use cases, this roadmap and the licence page
+
+## Next
+
+- Customize panels on every part
+- Editing the words of a section in place in the page builder
+- More effects: page transitions, scroll stories and sound
+- Named styles and chart colours on the Create page
+- Right-to-left languages
+
+## Later
+
+- Learning pieces: course card, lesson player, attendance grid, leaderboard
+- Swipe actions, action sheets and pull to refresh on phones
+- Publishing to the npm registry, and Tailwind and SCSS token exports
+- Bundled Noto Sans for Indian scripts, and text expansion rules
+- Visual regression tests and a browser support table
+
+## Done
+
+1. [Version 0.12.0](https://xsenze-ui.vercel.app/docs/changelog.html#v0-12-0)More effects: voxel pictures, tape, ink brush, film, a glowing heading, goo reveal, odometer, a project strip, a voice note and paper colours; about, project and contact pages for the portfolio.
+2. [Version 0.11.0](https://xsenze-ui.vercel.app/docs/changelog.html#v0-11-0)The effects pack: an old-TV screen, dot pictures, glitch, water, beads, sway, text scramble, a showcase, a 2.5D scene, side notes and a closing section.
+3. [Version 0.10.0](https://xsenze-ui.vercel.app/docs/changelog.html#v0-10-0)An A to Z page of every part, and the pieces a complete interface kit needs: toggle button, scroll area, alert dialog, file card, steps, radar and radial charts.
+4. [Version 0.9.0](https://xsenze-ui.vercel.app/docs/changelog.html#v0-9-0)A live preview for every part, with light and dark and phone, tablet and desktop widths; parts listed by family.
+5. [Version 0.8.0](https://xsenze-ui.vercel.app/docs/changelog.html#v0-8-0)The tools pack: panels, split view, menu bar, dual list, readouts, colour tools, maths view and code block; settings and certificate templates.
+6. [Version 0.7.0](https://xsenze-ui.vercel.app/docs/changelog.html#v0-7-0)Calendar, hover card, timeline and tree view; chat and quiz in an optional file; the docs home page.
+7. [Version 0.6.0](https://xsenze-ui.vercel.app/docs/changelog.html#v0-6-0)Landing blocks, a stronger data table, charts, the command palette, CDN links and docs search.
+8. [Version 0.5.0](https://xsenze-ui.vercel.app/docs/changelog.html#v0-5-0)Cards, menus, segmented control, popover, bottom sheet, notifications, wizard, carousel, lightbox and a media player.
+9. [Version 0.4.0](https://xsenze-ui.vercel.app/docs/changelog.html#v0-4-0)Motion and data colours, date and time pickers, file upload, slider, rating, one-time code, rich text, and the Create page.
+10. Versions 0.1.0 to 0.3.0Tokens, light and dark themes, forms, buttons, tables, navigation, dialogs, and the sign-in and dashboard templates.
+
+## Ask for something
+
+Open an issue on [GitHub](https://github.com/Masethung-Creative/Xsenze-UI/issues) with the screen you are building and what is missing. Parts that many people need move up the list.
+
+---
+
+# Licence: Free to use, change and ship
+
+MIT for the kit, open licences for the fonts and icons that come with it. Here is what that means in practice.
+
+Page: https://xsenze-ui.vercel.app/docs/license.html
+
+## The kit: MIT
+
+The CSS, the scripts, the tokens, the templates, the sections and the docs are under the MIT licence.
+
+**You can**
+
+- Use it in your own and your clients' projects, paid or free
+- Change it, and ship your changed copy
+- Use it in a product you sell, including a template or a theme
+
+**You must**
+
+- Keep the copyright and licence notice in copies of the kit's files (the built files keep it at the top)
+- Accept that it comes without a warranty
+
+```text
+MIT License
+
+Copyright (c) 2026 Xsenze
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+## What ships with it
+
+| Part | Licence | Note |
+| --- | --- | --- |
+| Space Grotesk | SIL Open Font License 1.1 | Headings and body text; in `dist/fonts` |
+| JetBrains Mono | SIL Open Font License 1.1 | Code; in `dist/fonts` |
+| Icons | ISC | Drawn from Lucide, built into the main script |
+| Sample pictures, sound and video | MIT | Made for these docs, in `docs/media` |
+
+Satoshi is an optional font that the kit can use but never ships: its licence does not allow passing the file on. A project with its own copy links `dist/xsenze-satoshi.css` and adds the font file itself.
+
+## Your own words and pictures
+
+The names, numbers and people in the templates and sections are made up, to show the parts with real-looking content. Replace them with your own before you publish, and use photos you have the right to use.
+
+---
+
 # Colour
 
 Foundations › Colour. Page with live previews: https://xsenze-ui.vercel.app/docs/foundations/colour.html
@@ -7248,6 +7448,201 @@ The pack adds no colours or fonts of its own. Words, lines and marks use `--xz-t
 
 ---
 
+# Aurora
+
+Effects › Backgrounds. Page with live previews: https://xsenze-ui.vercel.app/docs/effects/aurora.html
+
+
+Soft clouds of colour that drift slowly behind a section, for a hero or a launch.
+
+```html
+<section class="xz-aurora" style="display: grid; place-items: center; min-height: 16rem; padding: var(--xz-space-8); border-radius: var(--xz-radius-surface); background-color: var(--xz-bg); text-align: center">
+  <div class="xz-stack xz-gap-3" style="justify-items: center; max-width: 30rem">
+    <h3 class="xz-h2" style="margin: 0">Admissions are open</h3>
+    <p class="xz-text-muted" style="margin: 0">Clouds of colour drift behind the words, slowly enough to read over.</p>
+  </div>
+</section>
+```
+
+| Class or attribute | Use |
+| --- | --- |
+| `xz-aurora` | On the section. Its content sits on top. |
+| `--xz-aurora-a`, `-b`, `-c` | The three colours. They start as two chart colours and the second accent. |
+
+It is drawn in CSS from the theme's colours, so it suits light and dark, holds still with less motion and steps back in forced colours. Keep text on top of it in a box with its own background if the words must stay crisp.
+
+---
+
+# Grid lines
+
+Effects › Backgrounds. Page with live previews: https://xsenze-ui.vercel.app/docs/effects/gridlines.html
+
+
+A fine grid that fades out from the middle, for a technical or tidy look behind a heading.
+
+```html
+<section class="xz-gridlines" style="display: grid; place-items: center; min-height: 16rem; padding: var(--xz-space-8); border-radius: var(--xz-radius-surface); background-color: var(--xz-bg); text-align: center">
+  <div class="xz-stack xz-gap-3" style="justify-items: center; max-width: 30rem">
+    <h3 class="xz-h2" style="margin: 0">Built on a grid</h3>
+    <p class="xz-text-muted" style="margin: 0">Lines fade towards the edges, so the middle stays clear for the words.</p>
+  </div>
+</section>
+```
+
+| Class or attribute | Use |
+| --- | --- |
+| `xz-gridlines` | Lines. |
+| `xz-gridlines--dots` | Dots instead of lines. |
+| `xz-gridlines--pan` | The grid moves slowly. |
+| `--xz-grid-size`, `--xz-grid-ink` | Square size (2.5rem) and colour. |
+
+It is drawn in CSS from the theme's colours, so it suits light and dark, holds still with less motion and steps back in forced colours. Keep text on top of it in a box with its own background if the words must stay crisp.
+
+---
+
+# Light beams
+
+Effects › Backgrounds. Page with live previews: https://xsenze-ui.vercel.app/docs/effects/beams.html
+
+
+Slanted bands of light that sweep across a section, slowly, from one side.
+
+```html
+<section class="xz-beams" style="display: grid; place-items: center; min-height: 16rem; padding: var(--xz-space-8); border-radius: var(--xz-radius-surface); background-color: var(--xz-bg); text-align: center">
+  <div class="xz-stack xz-gap-3" style="justify-items: center; max-width: 30rem">
+    <h3 class="xz-h2" style="margin: 0">Light from the side</h3>
+    <p class="xz-text-muted" style="margin: 0">Bands of the second accent colour pass across and fade towards the foot.</p>
+  </div>
+</section>
+```
+
+| Class or attribute | Use |
+| --- | --- |
+| `xz-beams` | On the section. |
+
+It is drawn in CSS from the theme's colours, so it suits light and dark, holds still with less motion and steps back in forced colours. Keep text on top of it in a box with its own background if the words must stay crisp.
+
+---
+
+# Mesh
+
+Effects › Backgrounds. Page with live previews: https://xsenze-ui.vercel.app/docs/effects/mesh.html
+
+
+A still blend of the accent colours in three soft corners, for a calm card or hero that does not move.
+
+```html
+<section class="xz-mesh" style="display: grid; place-items: center; min-height: 16rem; padding: var(--xz-space-8); border-radius: var(--xz-radius-surface); background-color: var(--xz-bg); text-align: center">
+  <div class="xz-stack xz-gap-3" style="justify-items: center; max-width: 30rem">
+    <h3 class="xz-h2" style="margin: 0">A quiet colour wash</h3>
+    <p class="xz-text-muted" style="margin: 0">Three soft patches of colour, standing still.</p>
+  </div>
+</section>
+```
+
+| Class or attribute | Use |
+| --- | --- |
+| `xz-mesh` | On the section or card. |
+
+It is drawn in CSS from the theme's colours, so it suits light and dark, holds still with less motion and steps back in forced colours. Keep text on top of it in a box with its own background if the words must stay crisp.
+
+---
+
+# Moving stripes
+
+Effects › Backgrounds. Page with live previews: https://xsenze-ui.vercel.app/docs/effects/stripes.html
+
+
+Diagonal stripes in the text colour that move along, for a banner that is waiting or a bar that is busy.
+
+```html
+<div class="xz-stack xz-gap-4" style="width: 100%">
+  <div class="xz-stripes" style="padding: var(--xz-space-4); border: 1px solid var(--xz-border); border-radius: var(--xz-radius-control)"><strong>Importing 1,240 students…</strong></div>
+  <div class="xz-progress"><div class="xz-progress__bar xz-stripes" style="width: 60%; color: var(--xz-on-accent)"></div></div>
+</div>
+```
+
+| Class or attribute | Use |
+| --- | --- |
+| `xz-stripes` | On the box or bar. The stripes take the text colour; set `color` to change them. |
+
+With less motion the stripes stand still.
+
+---
+
+# Rings
+
+Effects › Backgrounds. Page with live previews: https://xsenze-ui.vercel.app/docs/effects/rings.html
+
+
+Circles that spread out from the middle, like a signal, behind a single big number or a call to action.
+
+```html
+<section class="xz-rings" style="display: grid; place-items: center; min-height: 16rem; padding: var(--xz-space-8); border-radius: var(--xz-radius-surface); background-color: var(--xz-bg); text-align: center">
+  <div class="xz-stack xz-gap-3" style="justify-items: center; max-width: 30rem">
+    <h3 class="xz-h2" style="margin: 0">Live in 22 states</h3>
+    <p class="xz-text-muted" style="margin: 0">Rings spread from the middle and fade.</p>
+  </div>
+</section>
+```
+
+| Class or attribute | Use |
+| --- | --- |
+| `xz-rings` | On the section. |
+
+It is drawn in CSS from the theme's colours, so it suits light and dark, holds still with less motion and steps back in forced colours. Keep text on top of it in a box with its own background if the words must stay crisp.
+
+---
+
+# Stars
+
+Effects › Backgrounds. Page with live previews: https://xsenze-ui.vercel.app/docs/effects/stars.html
+
+
+Small points of light that twinkle, for a dark band or a night scene.
+
+```html
+<section class="xz-stars" data-theme="dark" style="display: grid; place-items: center; min-height: 16rem; padding: var(--xz-space-8); border-radius: var(--xz-radius-surface); background-color: var(--xz-bg); text-align: center; color: var(--xz-text)">
+  <div class="xz-stack xz-gap-3" style="justify-items: center; max-width: 30rem">
+    <h3 class="xz-h2" style="margin: 0">After the bell</h3>
+    <p class="xz-text-muted" style="margin: 0">Points of light twinkle across a dark band.</p>
+  </div>
+</section>
+```
+
+| Class or attribute | Use |
+| --- | --- |
+| `xz-stars` | On the section. Best with `data-theme="dark"`. |
+
+It is drawn in CSS from the theme's colours, so it suits light and dark, holds still with less motion and steps back in forced colours. Keep text on top of it in a box with its own background if the words must stay crisp.
+
+---
+
+# Spotlight
+
+Effects › Backgrounds. Page with live previews: https://xsenze-ui.vercel.app/docs/effects/spotlight.html
+
+
+A soft light follows the pointer over a section or card, so the area under the mouse glows a little.
+
+```html
+<section class="xz-gridlines" data-xz-spotlight="" style="display: grid; place-items: center; min-height: 16rem; padding: var(--xz-space-8); border-radius: var(--xz-radius-surface); background-color: var(--xz-bg); text-align: center">
+  <div class="xz-stack xz-gap-3" style="justify-items: center; max-width: 30rem">
+    <h3 class="xz-h2" style="margin: 0">Move the pointer here</h3>
+    <p class="xz-text-muted" style="margin: 0">A soft light follows it across the box.</p>
+  </div>
+</section>
+```
+
+| Class or attribute | Use |
+| --- | --- |
+| `data-xz-spotlight` | On the box. Needs the effects script. |
+| `--xz-spot-size` | The light's size (24rem). |
+
+It follows a mouse or pen, not a finger, and stands still with less motion.
+
+---
+
 # Old-TV screen
 
 Effects › Pictures. Page with live previews: https://xsenze-ui.vercel.app/docs/effects/crt.html
@@ -7479,6 +7874,231 @@ Each layer gets a depth in `data-xz-z`: 0 is the screen, negative numbers are fu
 | `data-xz-travel` | How far the camera moves in the scroll version, in pixels. | 600 |
 
 The turn follows a mouse or pen, never touch. With less motion the scene is flat and still, and every layer stays readable.
+
+---
+
+# Hover zoom
+
+Effects › Pictures and cards. Page with live previews: https://xsenze-ui.vercel.app/docs/effects/zoom.html
+
+
+A picture that grows a little inside its frame on hover or focus, with its caption sliding up, for a gallery of links.
+
+```html
+<div class="xz-grid" style="width: 100%">
+  <a class="xz-zoom xz-col-12 xz-col-md-6" href="#zoom" style="aspect-ratio: 16 / 10"><img src="media/cover-campus.svg" alt=""><span class="xz-zoom__caption"><strong>Main campus</strong><br><span class="xz-small">Bengaluru · 1,200 students</span></span></a>
+  <a class="xz-zoom xz-col-12 xz-col-md-6" href="#zoom" style="aspect-ratio: 16 / 10"><img src="media/cover-design.svg" alt=""><span class="xz-zoom__caption"><strong>Design studio</strong><br><span class="xz-small">Open every Saturday</span></span></a>
+</div>
+```
+
+| Class or attribute | Use |
+| --- | --- |
+| `xz-zoom` | On a link or box with an `img` inside. Give it a shape with `aspect-ratio`. |
+| `xz-zoom__caption` | The caption that slides up over a dark fade. |
+
+CSS only. With less motion the picture stays still and the caption shows.
+
+---
+
+# Wipe
+
+Effects › Pictures and cards. Page with live previews: https://xsenze-ui.vercel.app/docs/effects/wipe.html
+
+
+A picture uncovered from one side when it comes on screen, for a calm, editorial entrance.
+
+```html
+<img class="xz-wipe" src="media/cover-analytics.svg" alt="The analytics lab" width="800" height="450" style="width: 100%; max-width: 36rem; height: auto; border-radius: var(--xz-radius-surface)">
+```
+
+| Class or attribute | Use |
+| --- | --- |
+| `xz-wipe` | On an image or box. Without the effects script, or with less motion, it simply shows. |
+
+---
+
+# Deck
+
+Effects › Pictures and cards. Page with live previews: https://xsenze-ui.vercel.app/docs/effects/deck.html
+
+
+Cards in a pile: a click, Enter or the right arrow sends the top card to the back, and the left arrow brings the last one back. For quotes, tips or a short story.
+
+```html
+<div data-xz-deck aria-label="What parents say" style="width: min(100%, 22rem); margin-inline: auto">
+  <figure class="xz-card" style="margin: 0"><div class="xz-card__body xz-stack xz-gap-2"><blockquote style="margin: 0">"I see dues and homework on one screen."</blockquote><figcaption class="xz-small xz-text-muted">Parent, Class 6</figcaption></div></figure>
+  <figure class="xz-card" style="margin: 0"><div class="xz-card__body xz-stack xz-gap-2"><blockquote style="margin: 0">"Fee day has no queue any more."</blockquote><figcaption class="xz-small xz-text-muted">Principal, Pune</figcaption></div></figure>
+  <figure class="xz-card" style="margin: 0"><div class="xz-card__body xz-stack xz-gap-2"><blockquote style="margin: 0">"Results went out in one evening."</blockquote><figcaption class="xz-small xz-text-muted">Registrar, Bhopal</figcaption></div></figure>
+</div>
+```
+
+| Class or attribute | Use |
+| --- | --- |
+| `data-xz-deck` | On the pile, with an `aria-label`. Each child is a card. |
+| `--xz-deck-turn` | How much each card below is turned (2deg). |
+| `xz:deck` | Event with `{ index }` of the card now on top. |
+
+Only the top card is read by screen readers, and the new top card is announced. With less motion the cards change at once.
+
+---
+
+# Flip card
+
+Effects › Pictures and cards. Page with live previews: https://xsenze-ui.vercel.app/docs/effects/flip-card.html
+
+
+A card with a back that turns over on hover or keyboard focus, for a fact and its answer, or a person and their bio.
+
+```html
+<div class="xz-flipcard" style="width: min(100%, 18rem)">
+  <div class="xz-flipcard__inner">
+    <div class="xz-card"><div class="xz-card__body xz-stack xz-gap-2" style="min-height: 10rem; justify-content: center; text-align: center"><span class="xz-overline">Did you know?</span><strong class="xz-h4">How many fees are paid on time?</strong></div></div>
+    <div class="xz-card xz-flipcard__back"><div class="xz-card__body xz-stack xz-gap-2" style="min-height: 10rem; justify-content: center; text-align: center"><strong class="xz-h2">91%</strong><span class="xz-small xz-text-muted">after a term of reminders, up from 64%</span></div></div>
+  </div>
+</div>
+```
+
+| Class or attribute | Use |
+| --- | --- |
+| `xz-flipcard` | The holder. |
+| `xz-flipcard__inner` | Holds the two sides, the front first. |
+| `xz-flipcard__back` | The back. |
+| `is-turned` | Keeps it turned, for a click or a button. |
+
+If the back holds something to press, put a link or button on the front too, so the card can be reached by keyboard. With less motion it turns at once.
+
+---
+
+# Fan
+
+Effects › Pictures and cards. Page with live previews: https://xsenze-ui.vercel.app/docs/effects/fan.html
+
+
+Up to five pictures or cards in a neat pile that spread out into a fan on hover or keyboard focus, for a team, a set of courses or the best of a portfolio.
+
+```html
+<div class="xz-fan" style="width: 100%">
+  <a href="#fan" aria-label="Campus"><img src="media/cover-campus.svg" alt=""></a>
+  <a href="#fan" aria-label="Design studio"><img src="media/cover-design.svg" alt=""></a>
+  <a href="#fan" aria-label="Fees and finance"><img src="media/cover-finance.svg" alt=""></a>
+  <a href="#fan" aria-label="Reports"><img src="media/cover-analytics.svg" alt=""></a>
+  <a href="#fan" aria-label="Code club"><img src="media/cover-code.svg" alt=""></a>
+</div>
+```
+
+| Class or attribute | Use |
+| --- | --- |
+| `xz-fan` | On the holder. Each child, up to five, is a picture or a card. |
+| `is-open` | Keeps it spread. |
+| `--xz-fan-width` | Width of each child (9rem, less on a phone). |
+| `--xz-fan-spread` | How far apart they spread, as a share of a width (48%). |
+
+With less motion the pile spreads at once.
+
+---
+
+# Slices
+
+Effects › Pictures and cards. Page with live previews: https://xsenze-ui.vercel.app/docs/effects/slices.html
+
+
+A row of tall picture slices; the one under the pointer or keyboard focus opens wide and shows its caption. On a phone the slices stack, and the open one grows taller.
+
+```html
+<div class="xz-slices" style="width: 100%">
+  <a class="xz-slices__item is-open" href="#slices"><img src="media/cover-campus.svg" alt=""><span class="xz-slices__caption"><strong>Campus</strong><br><span class="xz-small">Twelve acres, two playgrounds</span></span></a>
+  <a class="xz-slices__item" href="#slices"><img src="media/cover-design.svg" alt=""><span class="xz-slices__caption"><strong>Studio</strong><br><span class="xz-small">Art and design, Class 6 up</span></span></a>
+  <a class="xz-slices__item" href="#slices"><img src="media/cover-analytics.svg" alt=""><span class="xz-slices__caption"><strong>Labs</strong><br><span class="xz-small">Science and computers</span></span></a>
+  <a class="xz-slices__item" href="#slices"><img src="media/cover-finance.svg" alt=""><span class="xz-slices__caption"><strong>Office</strong><br><span class="xz-small">Fees, forms and transport</span></span></a>
+</div>
+```
+
+| Class or attribute | Use |
+| --- | --- |
+| `xz-slices` | On the row. |
+| `xz-slices__item` | Each slice, a link or a box with an `img`. |
+| `xz-slices__caption` | Words shown when the slice is open. |
+| `is-open` | The slice open while none has the pointer or focus. |
+| `--xz-slices-height` | Height of the row (22rem). |
+
+Each slice is a link, so it opens with Tab as well as the pointer. With less motion it opens at once.
+
+---
+
+# Drift
+
+Effects › Pictures and cards. Page with live previews: https://xsenze-ui.vercel.app/docs/effects/drift.html
+
+
+Columns of pictures that move slowly up and then down, each the other way to its neighbour, and stop under the pointer. A quiet background for a hero or a gallery page.
+
+```html
+<div class="xz-drift" style="width: 100%">
+  <div class="xz-drift__col"><img src="media/cover-campus.svg" alt=""><img src="media/cover-design.svg" alt=""><img src="media/cover-finance.svg" alt=""></div>
+  <div class="xz-drift__col"><img src="media/cover-analytics.svg" alt=""><img src="media/cover-code.svg" alt=""><img src="media/cover-campus.svg" alt=""></div>
+  <div class="xz-drift__col"><img src="media/cover-finance.svg" alt=""><img src="media/cover-design.svg" alt=""><img src="media/cover-analytics.svg" alt=""></div>
+</div>
+```
+
+| Class or attribute | Use |
+| --- | --- |
+| `xz-drift` | On the holder, with a fixed height. |
+| `xz-drift__col` | Each column; its children are pictures or cards. |
+| `--xz-drift-height` | Height of the holder (26rem). |
+| `--xz-drift-time` | Time for one way (36s). |
+
+Columns stand still with less motion, and while the pointer or focus is inside.
+
+---
+
+# Orbit
+
+Effects › Pictures and cards. Page with live previews: https://xsenze-ui.vercel.app/docs/effects/orbit.html
+
+
+Cards on a ring that turns to bring one to the front. The arrow keys, the buttons under it, a drag or a click on a side card turn it. For a few highlights that each deserve a look.
+
+```html
+<div data-xz-orbit aria-label="What is on this term" style="width: 100%">
+  <figure class="xz-card" style="margin: 0; overflow: hidden"><img src="media/cover-campus.svg" alt="" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover"><figcaption class="xz-card__body"><strong>Campus tours</strong><br><span class="xz-small xz-text-muted">Every Saturday</span></figcaption></figure>
+  <figure class="xz-card" style="margin: 0; overflow: hidden"><img src="media/cover-design.svg" alt="" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover"><figcaption class="xz-card__body"><strong>Design club</strong><br><span class="xz-small xz-text-muted">Class 6 to 10</span></figcaption></figure>
+  <figure class="xz-card" style="margin: 0; overflow: hidden"><img src="media/cover-finance.svg" alt="" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover"><figcaption class="xz-card__body"><strong>Fee plans</strong><br><span class="xz-small xz-text-muted">Three instalments</span></figcaption></figure>
+  <figure class="xz-card" style="margin: 0; overflow: hidden"><img src="media/cover-analytics.svg" alt="" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover"><figcaption class="xz-card__body"><strong>Results</strong><br><span class="xz-small xz-text-muted">Board 2026</span></figcaption></figure>
+  <figure class="xz-card" style="margin: 0; overflow: hidden"><img src="media/cover-code.svg" alt="" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover"><figcaption class="xz-card__body"><strong>Code club</strong><br><span class="xz-small xz-text-muted">After school</span></figcaption></figure>
+  <figure class="xz-card" style="margin: 0; overflow: hidden"><img src="media/cover-campus.svg" alt="" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover"><figcaption class="xz-card__body"><strong>Sports day</strong><br><span class="xz-small xz-text-muted">14 January</span></figcaption></figure>
+</div>
+```
+
+| Class or attribute | Use |
+| --- | --- |
+| `data-xz-orbit` | On the holder, with an `aria-label`. Each child, three or more, is a card. |
+| `--xz-orbit-card` | Width of each card (12rem). The ring grows to fit them. |
+| `xz:orbit` | Event with `{ index }` of the card now in front. |
+
+Only the front card is read by screen readers and can take focus, and the new one is announced. Without the script the cards sit in a row that scrolls sideways. With less motion the ring turns at once.
+
+---
+
+# Rise in depth
+
+Effects › Pictures and cards. Page with live previews: https://xsenze-ui.vercel.app/docs/effects/rise-depth.html
+
+
+A box that tips up out of the page as it scrolls into view, driven by the scroll itself, with no script. Browsers without scroll timing show it still.
+
+```html
+<div class="xz-grid xz-grid--auto" style="width: 100%; --xz-grid-min: 12rem">
+  <article class="xz-card xz-rise3d"><div class="xz-card__body"><p class="xz-overline">Step 1</p><strong class="xz-h4">Fill the form</strong></div></article>
+  <article class="xz-card xz-rise3d"><div class="xz-card__body"><p class="xz-overline">Step 2</p><strong class="xz-h4">Visit the school</strong></div></article>
+  <article class="xz-card xz-rise3d"><div class="xz-card__body"><p class="xz-overline">Step 3</p><strong class="xz-h4">Pay the fee</strong></div></article>
+</div>
+```
+
+| Class or attribute | Use |
+| --- | --- |
+| `xz-rise3d` | On each box that should rise. |
+
+Scroll the page to see it. With less motion the boxes stay still.
 
 ---
 
@@ -7873,6 +8493,136 @@ Give the card `data-xz-paycard-for` with the form's id. It finds the form's card
 
 ---
 
+# Tilt
+
+Effects › Pointer and play. Page with live previews: https://xsenze-ui.vercel.app/docs/effects/tilt.html
+
+
+Any card that leans towards the pointer, with a glare where the pointer is, like holding it in your hand.
+
+```html
+<article class="xz-card" data-xz-tilt style="width: min(100%, 20rem)"><div class="xz-card__body xz-stack xz-gap-2"><span class="xz-overline">New batch</span><strong class="xz-h4">Data Analytics, B-15</strong><span class="xz-small xz-text-muted">Starts 1 Dec · ₹24,999</span></div></article>
+```
+
+| Class or attribute | Use |
+| --- | --- |
+| `data-xz-tilt` | On the box. A number sets the most it leans, in degrees (10). |
+
+It follows a mouse or pen, not a finger, and stays flat with less motion. For a bank card with a back, use the payment card.
+
+---
+
+# Magnet
+
+Effects › Pointer and play. Page with live previews: https://xsenze-ui.vercel.app/docs/effects/magnet.html
+
+
+A button or link that leans towards the pointer as it comes near, for one main action on a page.
+
+```html
+<a class="xz-btn xz-btn--primary xz-btn--lg" href="#magnet" data-xz-magnet="10">Book a visit</a>
+```
+
+| Class or attribute | Use |
+| --- | --- |
+| `data-xz-magnet` | On the button or link. A number sets how far it moves, in pixels (8). |
+
+Use it on one thing at most. It stays put for touch and with less motion.
+
+---
+
+# Ring cursor
+
+Effects › Pointer and play. Page with live previews: https://xsenze-ui.vercel.app/docs/effects/ring-cursor.html
+
+
+A ring that follows the pointer over a section and grows over links and buttons, for a portfolio or a showcase.
+
+```html
+<section data-xz-cursor style="display: grid; place-items: center; gap: var(--xz-space-4); min-height: 14rem; padding: var(--xz-space-6); border: 1px dashed var(--xz-border-control); border-radius: var(--xz-radius-surface)">
+  <p class="xz-text-muted" style="margin: 0">Move the pointer here, then over the button.</p>
+  <a class="xz-btn" href="#ring-cursor">See the work</a>
+</section>
+```
+
+| Class or attribute | Use |
+| --- | --- |
+| `data-xz-cursor` | On a section, or on `body` for the whole page. |
+
+The normal pointer stays, so nobody loses it; the ring follows a little behind. It does not show for touch or with less motion.
+
+---
+
+# Keycap
+
+Effects › Pointer and play. Page with live previews: https://xsenze-ui.vercel.app/docs/effects/keycap.html
+
+
+A key that presses down, for keyboard shortcuts in a guide, or a toggle that should feel physical.
+
+```html
+<div class="xz-row" style="justify-content: center">
+  <button class="xz-keycap" type="button">Ctrl</button>
+  <button class="xz-keycap" type="button">K</button>
+  <button class="xz-keycap" type="button" aria-pressed="true">Caps</button>
+</div>
+```
+
+| Class or attribute | Use |
+| --- | --- |
+| `xz-keycap` | On a button or `kbd`. It presses down while pressed. |
+| `aria-pressed="true"` | Keeps a button down, for a switch. |
+
+CSS only.
+
+---
+
+# Picture trail
+
+Effects › Pointer and play. Page with live previews: https://xsenze-ui.vercel.app/docs/effects/picture-trail.html
+
+
+The pointer leaves pictures behind it that pop in and fade, taken in turn from a list. For a studio or event hero where the work is the point.
+
+```html
+<div data-xz-trail="90" style="width: 100%; min-height: 20rem; display: grid; place-items: center; text-align: center; border: 1px solid var(--xz-border); border-radius: var(--xz-radius-surface)">
+  <template><img src="media/cover-campus.svg" alt=""><img src="media/cover-design.svg" alt=""><img src="media/cover-finance.svg" alt=""><img src="media/cover-analytics.svg" alt=""><img src="media/cover-code.svg" alt=""></template>
+  <div><p class="xz-overline">Annual show</p><p class="xz-h2" style="margin: 0">Move the pointer here</p></div>
+</div>
+```
+
+| Class or attribute | Use |
+| --- | --- |
+| `data-xz-trail` | On the area. A number sets the distance between pictures in pixels (90). |
+| `template` | Inside the area, with the pictures to use. |
+| `--xz-trail-size` | Width of each picture (9rem). |
+
+The pictures are decoration and hidden from screen readers. A mouse or pen only; nothing appears on touch or with less motion.
+
+---
+
+# Cursor label
+
+Effects › Pointer and play. Page with live previews: https://xsenze-ui.vercel.app/docs/effects/cursor-label.html
+
+
+A small label that follows the pointer over a link or a picture, such as View or Play, in place of the arrow.
+
+```html
+<div class="xz-grid" style="width: 100%">
+  <a class="xz-zoom xz-col-12 xz-col-md-6" href="#cursor-label" data-xz-cursor-label="View" style="aspect-ratio: 16 / 10"><img src="media/cover-design.svg" alt=""><span class="xz-zoom__caption"><strong>Design studio</strong></span></a>
+  <a class="xz-zoom xz-col-12 xz-col-md-6" href="#cursor-label" data-xz-cursor-label="Play" style="aspect-ratio: 16 / 10"><img src="media/cover-analytics.svg" alt=""><span class="xz-zoom__caption"><strong>Results film</strong></span></a>
+</div>
+```
+
+| Class or attribute | Use |
+| --- | --- |
+| `data-xz-cursor-label` | On a link or box, with the words to show. |
+
+The label repeats what the link already says, so it is hidden from screen readers. A mouse or pen only; with less motion the normal pointer stays.
+
+---
+
 # Showcase
 
 Effects › Showcases. Page with live previews: https://xsenze-ui.vercel.app/docs/effects/showcase.html
@@ -7966,6 +8716,54 @@ It needs WebGL 2 and a mouse or pen. On touch screens, without WebGL 2 or withou
 
 ---
 
+# Browser frame
+
+Effects › Mockups. Page with live previews: https://xsenze-ui.vercel.app/docs/effects/browser.html
+
+
+A browser window with its address, around a screenshot or a live part, to show a product the way people will see it.
+
+```html
+<div class="xz-browser" style="width: min(100%, 36rem)">
+  <div class="xz-browser__bar"><span class="xz-browser__url">school.example.com/fees</span></div>
+  <div class="xz-browser__body"><img src="media/cover-finance.svg" alt="The fees screen" width="800" height="450"></div>
+</div>
+```
+
+| Class or attribute | Use |
+| --- | --- |
+| `xz-browser` | The window. |
+| `xz-browser__bar` | The top bar with its three dots. |
+| `xz-browser__url` | The address. |
+| `xz-browser__body` | Holds a picture or live markup. |
+
+CSS only.
+
+---
+
+# Phone frame
+
+Effects › Mockups. Page with live previews: https://xsenze-ui.vercel.app/docs/effects/phone.html
+
+
+A phone around a screen, for an app's page or a screenshot of a mobile view.
+
+```html
+<div class="xz-device" style="margin-inline: auto">
+  <div class="xz-device__screen"><img src="media/cover-campus.svg" alt="The parent app home screen"></div>
+</div>
+```
+
+| Class or attribute | Use |
+| --- | --- |
+| `xz-device` | The phone. |
+| `xz-device__screen` | The screen, 9 by 19.5. Put a picture or live markup inside. |
+| `--xz-device-width` | The phone's width (17rem). |
+
+CSS only.
+
+---
+
 # Glowing heading
 
 Effects › Text. Page with live previews: https://xsenze-ui.vercel.app/docs/effects/glow.html
@@ -8011,6 +8809,69 @@ Effects › Text. Page with live previews: https://xsenze-ui.vercel.app/docs/eff
 | `data-xz-scramble` | Letters shuffle on hover and focus. A number sets how many steps it takes. | Length + 4 |
 
 It follows a mouse or pen and keyboard focus, and stands still with less motion.
+
+---
+
+# Shine
+
+Effects › Text. Page with live previews: https://xsenze-ui.vercel.app/docs/effects/shine.html
+
+
+A band of light that runs across a heading now and then, to draw the eye to one line.
+
+```html
+<p class="xz-shine xz-h1" style="margin: 0">Admissions open</p>
+```
+
+| Class or attribute | Use |
+| --- | --- |
+| `xz-shine` | On a heading or short line of text. |
+
+With less motion, or in forced colours, the text shows plainly.
+
+---
+
+# Words and letters
+
+Effects › Text. Page with live previews: https://xsenze-ui.vercel.app/docs/effects/words-letters.html
+
+
+A heading whose words or letters arrive in turn when it comes on screen: rising, or coming into focus from a blur. Letters can also bob under the pointer.
+
+```html
+<div class="xz-stack xz-gap-4" style="text-align: center">
+  <h3 class="xz-h2" style="margin: 0" data-xz-words>Every child is known by name</h3>
+  <h3 class="xz-h2" style="margin: 0" data-xz-letters="blur">Results day</h3>
+  <a class="xz-h3 xz-link xz-link--quiet" href="#words-letters" data-xz-letters="wave">Hover over me</a>
+</div>
+```
+
+| Class or attribute | Use |
+| --- | --- |
+| `data-xz-words` | Splits into words. `"blur"` brings them into focus instead of rising. |
+| `data-xz-letters` | Splits into letters: `"rise"`, `"blur"` or `"wave"` (bob under the pointer). |
+| `--xz-words-step` | The time between pieces (45ms). |
+
+Screen readers hear the whole line, read from the `aria-label` the script adds. Keep it to short headings. With less motion the text shows at once.
+
+---
+
+# Marker
+
+Effects › Text. Page with live previews: https://xsenze-ui.vercel.app/docs/effects/marker.html
+
+
+A highlighter stroke that draws itself under a few words when they come on screen.
+
+```html
+<p class="xz-h3" style="margin: 0">Fees are paid <span class="xz-marker">before the due date</span>, not after.</p>
+```
+
+| Class or attribute | Use |
+| --- | --- |
+| `xz-marker` | On a `span` around the words. Without the effects script it shows drawn. |
+
+Use it once on a page, for the words that matter most.
 
 ---
 

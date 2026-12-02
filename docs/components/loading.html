@@ -70,7 +70,7 @@
 
   <h3 id="loading--progress-bar">Progress bar</h3>
   <p>Set the value twice: <code class="xz-code">aria-valuenow</code> for assistive technology and <code class="xz-code">--xz-progress</code> for the bar.</p>
-  <div class="doc-example" data-layout="stack">
+  <div class="doc-example" data-doc-custom='[{"label":"Label","type":"text","el":"#pg-course","text":true},{"label":"Done","type":"range","el":"div \u003e .xz-progress","var":"--xz-progress","min":0,"max":100,"step":1,"value":"64","unit":"%"},{"label":"Size","type":"select","el":"div \u003e .xz-progress","class":true,"options":[["xz-progress--sm","Small"],["","Medium"],["xz-progress--lg","Large"]]},{"label":"Colour","type":"select","el":"div \u003e .xz-progress","class":true,"options":[["","Brand"],["xz-progress--success","Success"],["xz-progress--warning","Warning"],["xz-progress--danger","Danger"]]}]' data-layout="stack">
     <div>
       <div class="xz-progress-label"><span id="pg-course">Course progress</span><span class="xz-num">64%</span></div>
       <div class="xz-progress" role="progressbar" aria-labelledby="pg-course" aria-valuenow="64" aria-valuemin="0" aria-valuemax="100" style="--xz-progress: 64%">
@@ -110,7 +110,7 @@
 
   <h3 id="loading--shimmer">Shimmer text</h3>
   <p>A light sweeps along a line of text while the work goes on, so people can read what is happening: "Checking the timetable", "Matching bank credits". Put it in a <code class="xz-code">role="status"</code> region. It stands still with less motion or the motion button off.</p>
-  <div class="doc-example">
+  <div class="doc-example" data-doc-custom='[{"label":"Text","type":"text","el":".xz-shimmer","text":true}]'>
     <p class="xz-shimmer" role="status">Checking the timetable for Batch B-14…</p>
   </div>
 

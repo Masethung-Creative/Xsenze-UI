@@ -154,6 +154,9 @@ html { scroll-behavior: smooth; scroll-padding-top: calc(3.5rem + var(--xz-space
 .doc-release__date { margin-top: calc(-1 * var(--xz-space-2)); color: var(--xz-text-muted); font-family: var(--xz-font-mono); font-size: var(--xz-font-size-sm); }
 .doc-changes { display: grid; gap: var(--xz-space-3); padding-inline-start: var(--xz-space-5); line-height: var(--xz-line-height-relaxed); }
 .doc-changes ul { display: grid; gap: var(--xz-space-2); margin-top: var(--xz-space-2); padding-inline-start: var(--xz-space-5); }
+.doc-uses { display: grid; gap: var(--xz-space-2); margin: var(--xz-space-4) 0 0; padding: 0; list-style: none; }
+.doc-uses > li { padding: var(--xz-space-3) var(--xz-space-4); background: var(--xz-surface); border: 1px solid var(--xz-border); line-height: var(--xz-line-height-relaxed); }
+.doc-uses strong { display: inline-block; min-width: 7.5rem; font-family: var(--xz-font-mono); font-size: var(--xz-font-size-xs); letter-spacing: var(--xz-letter-spacing-wide); text-transform: uppercase; color: var(--xz-text-subtle); }
 /* The code button sits over the preview's corner, above the link that covers the tile. */
 .doc-tile__peek { position: absolute; top: var(--xz-space-2); right: var(--xz-space-2); z-index: 1; background: var(--xz-surface); }
 .doc-peek .doc-code { margin: 0; }

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Sunrise School Shop</title>
+<meta name="description" content="A school shop: products with stock and prices, one product with its options, a newsletter and a footer.">
+<link rel="stylesheet" href="../dist/xsenze.min.css">
+<script src="../dist/xsenze.min.js" defer></script>
+</head>
+<body>
+<!-- School shop: a page made of sections from the section library. Every section here also has its own page in docs/sections, with its code. -->
+<a class="xz-skip-link" href="#main">Skip to content</a>
+<!-- section:shop-navigation -->
+<header class="xz-navbar">
+  <a class="xz-logo" href="#">Sunrise School Shop</a>
+  <nav aria-label="Main"><ul class="xz-navbar__nav"><li><a class="xz-navbar__link" href="#">Uniforms</a></li><li><a class="xz-navbar__link" href="#">Books</a></li><li><a class="xz-navbar__link" href="#">Stationery</a></li><li><a class="xz-navbar__link" href="#">Orders</a></li></ul></nav>
+  <span class="xz-navbar__spacer"></span>
+  <div class="xz-navbar__actions">
+    <button class="xz-btn xz-btn--ghost xz-btn--icon" type="button" data-xz-theme-toggle aria-label="Switch between light and dark theme"><i data-xz-icon="moon"></i></button>
+    <a class="xz-btn xz-btn--primary" href="#">Your order</a>
+  </div>
+</header>
+<!-- /section:shop-navigation -->
+<main id="main">
+<!-- section:shop-1 -->
+<section class="xz-band" aria-labelledby="shop-1-title">
+  <div class="xz-container">
+    <header class="xz-band__header">
+      <p class="xz-overline">School shop</p>
+      <h2 class="xz-band__title" id="shop-1-title">Uniforms and books, <em>delivered to class.</em></h2>
+      <p class="xz-band__lead">Order by Thursday and it reaches your child's class on Monday. Pay with the term fees or by UPI.</p>
+    </header>
+    <div class="xz-grid xz-grid--auto" style="--xz-grid-min: 14rem">
+      <article class="xz-card">
+        <div class="xz-card__media"><img src="../docs/media/cover-design.svg" alt="" width="800" height="450" loading="lazy"><span class="xz-badge xz-badge--success xz-card__media-badge">In stock</span></div>
+        <div class="xz-card__body xz-stack xz-gap-3">
+          <h3 class="xz-card__title">School diary 2026</h3>
+          <div class="xz-row xz-row--between"><strong class="xz-h5" style="margin: 0">₹180</strong><button class="xz-btn xz-btn--sm xz-btn--primary" type="button"><i data-xz-icon="plus" data-size="sm"></i>Add</button></div>
+        </div>
+      </article>
+      <article class="xz-card">
+        <div class="xz-card__media"><img src="../docs/media/cover-code.svg" alt="" width="800" height="450" loading="lazy"><span class="xz-badge xz-badge--warning xz-card__media-badge">Few left</span></div>
+        <div class="xz-card__body xz-stack xz-gap-3">
+          <h3 class="xz-card__title">Science lab coat</h3>
+          <div class="xz-row xz-row--between"><strong class="xz-h5" style="margin: 0">₹420</strong><button class="xz-btn xz-btn--sm xz-btn--primary" type="button"><i data-xz-icon="plus" data-size="sm"></i>Add</button></div>
+        </div>
+      </article>
+      <article class="xz-card">
+        <div class="xz-card__media"><img src="../docs/media/cover-campus.svg" alt="" width="800" height="450" loading="lazy"><span class="xz-badge xz-badge--success xz-card__media-badge">In stock</span></div>
+        <div class="xz-card__body xz-stack xz-gap-3">
+          <h3 class="xz-card__title">Sports T-shirt, house colours</h3>
+          <div class="xz-row xz-row--between"><strong class="xz-h5" style="margin: 0">₹350</strong><button class="xz-btn xz-btn--sm xz-btn--primary" type="button"><i data-xz-icon="plus" data-size="sm"></i>Add</button></div>
+        </div>
+      </article>
+      <article class="xz-card">
+        <div class="xz-card__media"><img src="../docs/media/cover-finance.svg" alt="" width="800" height="450" loading="lazy"><span class="xz-badge xz-badge--danger xz-card__media-badge">Out of stock</span></div>
+        <div class="xz-card__body xz-stack xz-gap-3">
+          <h3 class="xz-card__title">Geometry box</h3>
+          <div class="xz-row xz-row--between"><strong class="xz-h5" style="margin: 0">₹120</strong><button class="xz-btn xz-btn--sm" type="button" disabled><i data-xz-icon="plus" data-size="sm"></i>Add</button></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+<!-- /section:shop-1 -->
+<!-- section:shop-2 -->
+<section class="xz-band" aria-labelledby="shop-2-title">
+  <div class="xz-container">
+    <div class="xz-grid" style="align-items: start">
+      <div class="xz-col-12 xz-col-lg-7"><img src="../docs/media/cover-design.svg" alt="The 2026 school diary, open on a week of homework" width="800" height="450" style="width: 100%; height: auto; border-radius: var(--xz-radius-surface); border: 1px solid var(--xz-border)"></div>
+      <form class="xz-col-12 xz-col-lg-5 xz-stack xz-gap-4" action="#" method="post">
+        <p class="xz-overline">Stationery</p>
+        <h2 class="xz-h2" id="shop-2-title" style="margin: 0">School diary 2026</h2>
+        <div class="xz-row"><span class="xz-rating xz-rating--static" role="img" aria-label="Rated 4 out of 5"><i data-xz-icon="star" class="is-on"></i><i data-xz-icon="star" class="is-on"></i><i data-xz-icon="star" class="is-on"></i><i data-xz-icon="star" class="is-on"></i><i data-xz-icon="star"></i></span><span class="xz-small xz-text-muted">4.0 from 86 parents</span></div>
+        <p class="xz-h3" style="margin: 0">₹180 <span class="xz-small xz-text-muted">incl. GST</span></p>
+        <fieldset class="xz-fieldset" style="border: 0; padding: 0; margin: 0">
+          <legend class="xz-label">Class</legend>
+          <div class="xz-segmented" role="radiogroup" aria-label="Class">
+            <label><input type="radio" name="sh2-class" value="1-5" checked><span>1 to 5</span></label>
+            <label><input type="radio" name="sh2-class" value="6-8"><span>6 to 8</span></label>
+            <label><input type="radio" name="sh2-class" value="9-12"><span>9 to 12</span></label>
+          </div>
+        </fieldset>
+        <div class="xz-field"><label class="xz-label" for="sh2-qty">How many</label><div class="xz-stepper" data-xz-stepper><button class="xz-stepper__btn" type="button" data-xz-step="-1" aria-label="One fewer"><i data-xz-icon="minus" data-size="sm"></i></button><input class="xz-input" id="sh2-qty" name="qty" type="number" min="1" max="5" value="1" inputmode="numeric"><button class="xz-stepper__btn" type="button" data-xz-step="1" aria-label="One more"><i data-xz-icon="plus" data-size="sm"></i></button></div></div>
+        <button class="xz-btn xz-btn--primary xz-btn--lg xz-btn--block" type="submit">Add to order</button>
+        <p class="xz-help" style="margin: 0"><i data-xz-icon="package" data-size="sm"></i> Delivered to the classroom on Monday.</p>
+      </form>
+    </div>
+  </div>
+</section>
+<!-- /section:shop-2 -->
+<!-- section:newsletter-1 -->
+<section class="xz-band xz-band--tight xz-band--ruled" aria-labelledby="newsletter-1-title">
+  <div class="xz-container">
+    <div class="xz-row xz-row--between" style="align-items: center; gap: var(--xz-space-6)">
+      <div class="xz-stack xz-gap-2" style="flex: 1 1 22rem">
+        <h2 class="xz-h4" id="newsletter-1-title" style="margin: 0">One useful letter a month</h2>
+        <p class="xz-text-muted" style="margin: 0">Fee rules, exam dates and what other schools are trying. No sales mail.</p>
+      </div>
+      <form class="xz-row xz-row--nowrap" action="#" method="post" style="flex: 1 1 22rem">
+        <label class="xz-sr-only" for="nl1-email">Email</label>
+        <input class="xz-input" style="flex: 1; min-width: 0" id="nl1-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+        <button class="xz-btn xz-btn--primary" type="submit">Subscribe</button>
+      </form>
+    </div>
+  </div>
+</section>
+<!-- /section:newsletter-1 -->
+</main>
+<!-- section:footer-2 -->
+<footer class="xz-footer xz-footer--simple">
+  <div class="xz-container">
+    <div class="xz-footer__bottom">
+      <span>© 2026 Sunrise Public School, Pune. Affiliated to CBSE, no. 1130000.</span>
+      <span><a class="xz-link xz-link--quiet" href="#">Fees</a> · <a class="xz-link xz-link--quiet" href="#">Admissions</a> · <a class="xz-link xz-link--quiet" href="#">Privacy</a> · <a class="xz-link xz-link--quiet" href="#">Contact</a></span>
+    </div>
+  </div>
+</footer>
+<!-- /section:footer-2 -->
+</body>
+</html>

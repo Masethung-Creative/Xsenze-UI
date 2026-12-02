@@ -46,7 +46,7 @@
   <p>Use an accordion for content people scan and open selectively, such as FAQs, and a collapsible for one section that shows and hides, such as "Show 4 more lessons". Both are built on the native <code class="xz-code">details</code> element, so they work without script and browser find-in-page can open them. Where the browser can, they open and close with a smooth change of height.</p>
 
   <h3 id="accordion--independent-items">Independent items</h3>
-  <div class="doc-example" data-layout="block">
+  <div class="doc-example" data-doc-custom='[{"label":"First question","type":"text","el":".xz-accordion__item:first-child .xz-accordion__trigger","text":true},{"label":"First answer","type":"text","el":".xz-accordion__item:first-child .xz-accordion__content","text":true},{"label":"First one open","type":"switch","el":".xz-accordion__item:first-child","attr":"open"},{"label":"One open at a time","type":"switch","el":".xz-accordion__item","attr":"name","on":"faq"}]' data-layout="block">
     <div class="xz-accordion">
       <details class="xz-accordion__item" open>
         <summary class="xz-accordion__trigger">How do I pay the course fee?</summary>

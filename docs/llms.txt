@@ -16,6 +16,9 @@ Parts are plain HTML with `xz-` classes and `data-xz-` attributes; the script st
 - [Get started](https://xsenze-ui.vercel.app/docs/getting-started.md): Two files give you everything: one stylesheet and one script. Link them from the CDN, install them with npm, or copy them into your project. There is no build step for HTML and PHP projects.
 - [Theming](https://xsenze-ui.vercel.app/docs/theming.md): Every colour, corner and font in the kit comes from a CSS variable. Choose light or dark, theme one part of a page, or set your own brand colours, and every component follows.
 - [Guidelines](https://xsenze-ui.vercel.app/docs/patterns.md): The rules that make screens built with the kit behave the same way, read the same way and work for everyone.
+- [Use cases](https://xsenze-ui.vercel.app/docs/use-cases.md): Pick the kind of site or app you are making. Each one lists the template to start from, the sections and app screens that suit it, and the AI kit files that describe it to a coding tool.
+- [Roadmap](https://xsenze-ui.vercel.app/docs/roadmap.md): The plan, newest first. A version adds parts when a group of them is ready; nothing here has a fixed date.
+- [Licence](https://xsenze-ui.vercel.app/docs/license.md): MIT for the kit, open licences for the fonts and icons that come with it. Here is what that means in practice.
 
 ## Foundations
 
@@ -203,6 +206,17 @@ Parts are plain HTML with `xz-` classes and `data-xz-` attributes; the script st
 - [Inventory](https://xsenze-ui.vercel.app/docs/effects/inventory.md): Every effect planned for this pack, and where each one is.
 - [Add the effects file](https://xsenze-ui.vercel.app/docs/effects/add-effects.md): The pack is one stylesheet and one script.
 
+### Backgrounds
+
+- [Aurora](https://xsenze-ui.vercel.app/docs/effects/aurora.md): Soft clouds of colour that drift slowly behind a section, for a hero or a launch.
+- [Grid lines](https://xsenze-ui.vercel.app/docs/effects/gridlines.md): A fine grid that fades out from the middle, for a technical or tidy look behind a heading.
+- [Light beams](https://xsenze-ui.vercel.app/docs/effects/beams.md): Slanted bands of light that sweep across a section, slowly, from one side.
+- [Mesh](https://xsenze-ui.vercel.app/docs/effects/mesh.md): A still blend of the accent colours in three soft corners, for a calm card or hero that does not move.
+- [Moving stripes](https://xsenze-ui.vercel.app/docs/effects/stripes.md): Diagonal stripes in the text colour that move along, for a banner that is waiting or a bar that is busy.
+- [Rings](https://xsenze-ui.vercel.app/docs/effects/rings.md): Circles that spread out from the middle, like a signal, behind a single big number or a call to action.
+- [Stars](https://xsenze-ui.vercel.app/docs/effects/stars.md): Small points of light that twinkle, for a dark band or a night scene.
+- [Spotlight](https://xsenze-ui.vercel.app/docs/effects/spotlight.md): A soft light follows the pointer over a section or card, so the area under the mouse glows a little.
+
 ### Pictures
 
 - [Old-TV screen](https://xsenze-ui.vercel.app/docs/effects/crt.md): Lays scan lines, dark corners and moving grain over a picture, a video or a whole section, so it looks like it plays on an old television.
@@ -212,6 +226,18 @@ Parts are plain HTML with `xz-` classes and `data-xz-` attributes; the script st
 - [Water reflection](https://xsenze-ui.vercel.app/docs/effects/water.md): The bottom of a photo becomes water: it mirrors the part above it, a little darker, and ripples.
 - [Roll-away pictures](https://xsenze-ui.vercel.app/docs/effects/roll.md): As the page scrolls, each picture curls back over a fold line near the top of the window, like paper going round a drum, darkening and fading as it turns, instead of sliding out under a fixed header.
 - [2.5D scene](https://xsenze-ui.vercel.app/docs/effects/scene.md): Flat photos and words on layers at different depths, seen through one camera.
+
+### Pictures and cards
+
+- [Hover zoom](https://xsenze-ui.vercel.app/docs/effects/zoom.md): A picture that grows a little inside its frame on hover or focus, with its caption sliding up, for a gallery of links.
+- [Wipe](https://xsenze-ui.vercel.app/docs/effects/wipe.md): A picture uncovered from one side when it comes on screen, for a calm, editorial entrance.
+- [Deck](https://xsenze-ui.vercel.app/docs/effects/deck.md): Cards in a pile: a click, Enter or the right arrow sends the top card to the back, and the left arrow brings the last one back.
+- [Flip card](https://xsenze-ui.vercel.app/docs/effects/flip-card.md): A card with a back that turns over on hover or keyboard focus, for a fact and its answer, or a person and their bio.
+- [Fan](https://xsenze-ui.vercel.app/docs/effects/fan.md): Up to five pictures or cards in a neat pile that spread out into a fan on hover or keyboard focus, for a team, a set of courses or the best of a portfolio.
+- [Slices](https://xsenze-ui.vercel.app/docs/effects/slices.md): A row of tall picture slices; the one under the pointer or keyboard focus opens wide and shows its caption.
+- [Drift](https://xsenze-ui.vercel.app/docs/effects/drift.md): Columns of pictures that move slowly up and then down, each the other way to its neighbour, and stop under the pointer.
+- [Orbit](https://xsenze-ui.vercel.app/docs/effects/orbit.md): Cards on a ring that turns to bring one to the front.
+- [Rise in depth](https://xsenze-ui.vercel.app/docs/effects/rise-depth.md): A box that tips up out of the page as it scrolls into view, driven by the scroll itself, with no script.
 
 ### Pointer photo
 
@@ -225,16 +251,30 @@ Parts are plain HTML with `xz-` classes and `data-xz-` attributes; the script st
 - [Hanging pass](https://xsenze-ui.vercel.app/docs/effects/lanyard.md): An ID card on a strap that hangs from the top of its box.
 - [Dot trail](https://xsenze-ui.vercel.app/docs/effects/dot-trail.md): The pointer leaves a ring of halftone dots behind it that thins out and fades in about a second, and a press or tap sends out a wave: a ring of dots that runs out like a ripple on water to the far edges of the box, thinning as it goes.
 - [Payment card](https://xsenze-ui.vercel.app/docs/effects/payment-card.md): A bank card that leans towards the pointer, with a soft glare that follows it, and turns over on a click, Enter or Space to show the signature strip and security code.
+- [Tilt](https://xsenze-ui.vercel.app/docs/effects/tilt.md): Any card that leans towards the pointer, with a glare where the pointer is, like holding it in your hand.
+- [Magnet](https://xsenze-ui.vercel.app/docs/effects/magnet.md): A button or link that leans towards the pointer as it comes near, for one main action on a page.
+- [Ring cursor](https://xsenze-ui.vercel.app/docs/effects/ring-cursor.md): A ring that follows the pointer over a section and grows over links and buttons, for a portfolio or a showcase.
+- [Keycap](https://xsenze-ui.vercel.app/docs/effects/keycap.md): A key that presses down, for keyboard shortcuts in a guide, or a toggle that should feel physical.
+- [Picture trail](https://xsenze-ui.vercel.app/docs/effects/picture-trail.md): The pointer leaves pictures behind it that pop in and fade, taken in turn from a list.
+- [Cursor label](https://xsenze-ui.vercel.app/docs/effects/cursor-label.md): A small label that follows the pointer over a link or a picture, such as View or Play, in place of the arrow.
 
 ### Showcases
 
 - [Showcase](https://xsenze-ui.vercel.app/docs/effects/showcase.md): An index list beside a curved screen.
 - [Project strip](https://xsenze-ui.vercel.app/docs/effects/strip.md): A list of projects in two views.
 
+### Mockups
+
+- [Browser frame](https://xsenze-ui.vercel.app/docs/effects/browser.md): A browser window with its address, around a screenshot or a live part, to show a product the way people will see it.
+- [Phone frame](https://xsenze-ui.vercel.app/docs/effects/phone.md): A phone around a screen, for an app's page or a screenshot of a mobile view.
+
 ### Text
 
 - [Glowing heading](https://xsenze-ui.vercel.app/docs/effects/glow.md): A big title with a thin bright edge and a wide soft glow in its own colour, like lettering on film.
 - [Text scramble](https://xsenze-ui.vercel.app/docs/effects/scramble.md): data-xz-scramble on a link or a short word shuffles its letters for a moment when the pointer or focus arrives, then settles back from the start; screen readers always hear the real word.
+- [Shine](https://xsenze-ui.vercel.app/docs/effects/shine.md): A band of light that runs across a heading now and then, to draw the eye to one line.
+- [Words and letters](https://xsenze-ui.vercel.app/docs/effects/words-letters.md): A heading whose words or letters arrive in turn when it comes on screen: rising, or coming into focus from a blur.
+- [Marker](https://xsenze-ui.vercel.app/docs/effects/marker.md): A highlighter stroke that draws itself under a few words when they come on screen.
 
 ### Notes and marks
 
@@ -494,6 +534,7 @@ Parts are plain HTML with `xz-` classes and `data-xz-` attributes; the script st
 Setup, looks, briefs and recipes to give a coding tool, listed on https://xsenze-ui.vercel.app/docs/ai.html
 
 - [Recipe: Admin app home](https://xsenze-ui.vercel.app/docs/ai/admin-app.md): The home screen of an admin app from six pieces of App screens, in the dashboard template's layout.
+- [Brief: App launch](https://xsenze-ui.vercel.app/docs/ai/app-launch.md): A page for a new app that turns a visitor into an install or a waitlist sign-up.
 - [Look: Bright retail](https://xsenze-ui.vercel.app/docs/ai/bright-retail.md): Bright, friendly pages for a local shop or a product: rounded corners, a confident brand colour, big pictures and prices in rupees.
 - [Look: Calm campus](https://xsenze-ui.vercel.app/docs/ai/calm-campus.md): Light, quiet pages for colleges, schools and institutes: lots of white, one brand colour, clear numbers and no showy motion.
 - [Brief: Clinic](https://xsenze-ui.vercel.app/docs/ai/clinic.md): A clinic or doctor's page where a patient books a visit in under a minute: timings, doctors, fees and the address.
@@ -501,11 +542,19 @@ Setup, looks, briefs and recipes to give a coding tool, listed on https://xsenze
 - [Recipe: College home page](https://xsenze-ui.vercel.app/docs/ai/college-home.md): A college home page assembled from seven sections in this order, each linked to its Markdown copy.
 - [Brief: College site](https://xsenze-ui.vercel.app/docs/ai/college-site.md): A college or institute home page that answers what parents and students check first: courses, fees, dates, results and how to apply.
 - [Look: Dark console](https://xsenze-ui.vercel.app/docs/ai/dark-console.md): Dark, precise screens for tools and products for developers: near-black, hairlines, mono labels and the real product as the picture.
+- [Brief: Event page](https://xsenze-ui.vercel.app/docs/ai/event-page.md): A page for one event that fills the seats: what, when, where, who is speaking, and a booking form.
+- [Look: Friendly school](https://xsenze-ui.vercel.app/docs/ai/friendly-school.md): Warm, open pages for a school's own site: real photos, short sentences, rounded cards, and the next date always in view.
+- [Recipe: Help desk app](https://xsenze-ui.vercel.app/docs/ai/help-desk.md): The help side of an app from five App screens: help centre, AI chat, notifications, feedback and system status.
+- [Look: Ledger clean](https://xsenze-ui.vercel.app/docs/ai/ledger-clean.md): Plain, exact pages for money and records: tables first, numbers in tabular figures, ticks and dashes, and no decoration.
 - [Brief: Local shop](https://xsenze-ui.vercel.app/docs/ai/local-shop.md): A page for a local shop or café: what it sells, prices, where it is and when it is open, with ordering on WhatsApp.
+- [Look: Night launch](https://xsenze-ui.vercel.app/docs/ai/night-launch.md): A dark launch page with light that moves: aurora or beams behind the hero, a shine on one line, and words that arrive in turn.
 - [Look: Paper and ink](https://xsenze-ui.vercel.app/docs/ai/paper-and-ink.md): Warm cream paper and dark brown ink for about, story and contact pages: big serif-free headings, dotted pictures and short notes.
 - [Brief: Portfolio](https://xsenze-ui.vercel.app/docs/ai/portfolio.md): A personal or studio portfolio one busy reader can judge in a minute: a clear line about the work, a few projects with the role in each, and one way to get in touch.
+- [Recipe: Product site](https://xsenze-ui.vercel.app/docs/ai/product-site.md): A full product page from twelve sections in this order, the same as the product site template.
 - [Brief: SaaS product](https://xsenze-ui.vercel.app/docs/ai/saas-product.md): A product page for a software service that turns a visitor into a sign-up: the problem, the product working, the price and one main button.
+- [Brief: School website](https://xsenze-ui.vercel.app/docs/ai/school-website.md): A school's own site that brings parents to an open day and an application: admissions, results, the steps, the campus and how to reach the office.
 - [Recipe: Sign-in flow](https://xsenze-ui.vercel.app/docs/ai/sign-in-flow.md): The four sign-in screens in the order a person meets them, with the links between them.
+- [Look: Studio paper](https://xsenze-ui.vercel.app/docs/ai/studio-paper.md): A studio site that mixes dark pictures with paper pages: voxel and dot pictures, glitching titles, a side note and a closing screen.
 - [Recipe: Studio site](https://xsenze-ui.vercel.app/docs/ai/studio-site.md): A one-page studio or personal portfolio from seven sections, the same order as the portfolio template.
 - [Xsenze skill](https://xsenze-ui.vercel.app/docs/ai/xsenze-skill.md): Teaches an AI coding tool to build with the Xsenze UI Kit correctly on the first try: the files, the class and attribute names, tokens, themes and the checks to run.
 

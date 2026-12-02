@@ -1,0 +1,74 @@
+/* ---------- Galleries and depth ---------- */
+/* Fan: up to five pictures or cards in a pile that spread into a fan on hover or focus. */
+.xz-fan { --n: 3; display: grid; justify-items: center; padding-block: var(--xz-space-6); }
+.xz-fan:has(> :nth-child(4)) { --n: 4; }
+.xz-fan:has(> :nth-child(5)) { --n: 5; }
+.xz-fan > * { --_o: calc(var(--i, 0) - (var(--n) - 1) / 2); grid-area: 1 / 1; width: var(--xz-fan-width, min(9rem, 24vw)); transform-origin: 50% 120%; transform: translateX(calc(var(--_o) * 6%)) rotate(calc(var(--_o) * 3deg)); transition: transform 0.6s cubic-bezier(0.3, 1.25, 0.5, 1); box-shadow: var(--xz-shadow-md); border-radius: var(--xz-radius-surface); }
+.xz-fan > * { overflow: hidden; }
+.xz-fan > img, .xz-fan > :not(img) > img:only-child { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.xz-fan > :nth-child(2) { --i: 1; }
+.xz-fan > :nth-child(3) { --i: 2; }
+.xz-fan > :nth-child(4) { --i: 3; }
+.xz-fan > :nth-child(5) { --i: 4; }
+.xz-fan:is(:hover, :focus-within, .is-open) > * { transform: translateX(calc(var(--_o) * var(--xz-fan-spread, 48%))) translateY(calc(var(--_o) * var(--_o) * 5%)) rotate(calc(var(--_o) * 7deg)); }
+.xz-fan > :is(:hover, :focus-visible) { z-index: 1; }
+
+/* Slices: a row of pictures; the one under the pointer or focus opens wide and shows its caption. */
+.xz-slices { display: flex; gap: var(--xz-space-2); height: var(--xz-slices-height, 22rem); }
+.xz-slices__item { position: relative; display: block; flex: 1 1 0; min-width: 0; overflow: hidden; border-radius: var(--xz-radius-surface); color: #fff; text-decoration: none; transition: flex-grow 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.xz-slices__item > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.xz-slices__caption { position: absolute; inset: auto 0 0; padding: var(--xz-space-6) var(--xz-space-4) var(--xz-space-4); background: linear-gradient(transparent, rgb(0 0 0 / 0.72)); opacity: 0; transform: translateY(0.75rem); transition: opacity 0.4s, transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.xz-slices__item:is(:hover, :focus-visible, :focus-within), .xz-slices:not(:has(> :hover, > :focus-within)) > .is-open { flex-grow: 4; }
+.xz-slices__item:is(:hover, :focus-visible, :focus-within) .xz-slices__caption, .xz-slices:not(:has(> :hover, > :focus-within)) > .is-open .xz-slices__caption { opacity: 1; transform: none; transition-delay: 0.15s; }
+@media (max-width: 40rem) {
+  .xz-slices { flex-direction: column; height: auto; }
+  .xz-slices__item { flex: none; height: 5rem; transition: height 0.5s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .xz-slices__item:is(:hover, :focus-visible, :focus-within), .xz-slices:not(:has(> :hover, > :focus-within)) > .is-open { height: 14rem; }
+}
+
+/* Drift: columns of pictures that move slowly up and down, each the other way to its neighbour; still on hover. */
+.xz-drift { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: var(--xz-space-3); height: var(--xz-drift-height, 26rem); overflow: hidden; -webkit-mask: linear-gradient(transparent, #000 12%, #000 88%, transparent); mask: linear-gradient(transparent, #000 12%, #000 88%, transparent); }
+.xz-drift__col { display: grid; align-content: start; gap: var(--xz-space-3); animation: xz-drift var(--xz-drift-time, 36s) ease-in-out infinite alternate; }
+.xz-drift__col:nth-child(even) { animation-direction: alternate-reverse; }
+.xz-drift__col > * { margin: 0; border-radius: var(--xz-radius-surface); }
+.xz-drift__col > img { display: block; width: 100%; }
+.xz-drift:is(:hover, :focus-within) .xz-drift__col { animation-play-state: paused; }
+@keyframes xz-drift { from { transform: translateY(0); } to { transform: translateY(calc(-100% + var(--xz-drift-height, 26rem))); } }
+
+/* Orbit (data-xz-orbit): cards on a ring that turns to bring one to the front. Without the script, a row. */
+[data-xz-orbit]:not(.xz-orbit) { display: flex; gap: var(--xz-space-3); overflow-x: auto; }
+.xz-orbit { position: relative; display: grid; justify-items: center; gap: var(--xz-space-4); padding-block: var(--xz-space-4); overflow-x: clip; perspective: 70rem; outline: none; }
+.xz-orbit__ring > * { width: 100%; box-sizing: border-box; }
+.xz-orbit__ring { position: relative; display: grid; width: var(--xz-orbit-card, 12rem); transform-style: preserve-3d; transform: translateZ(calc(var(--_r, 20rem) * -1)) rotateY(calc(var(--_turn, 0) * -1deg)); transition: transform 0.8s cubic-bezier(0.25, 1, 0.35, 1); }
+.xz-orbit.is-dragging .xz-orbit__ring { transition: none; }
+.xz-orbit__ring > * { grid-area: 1 / 1; margin: 0; transform: rotateY(calc(var(--i) * 1deg)) translateZ(var(--_r, 20rem)); backface-visibility: hidden; -webkit-backface-visibility: hidden; transition: opacity 0.5s, filter 0.5s; }
+.xz-orbit__ring > :not(.is-front) { opacity: 0.55; filter: saturate(0.6); }
+.xz-orbit__bar { display: flex; gap: var(--xz-space-2); }
+.xz-orbit:focus-visible .xz-orbit__ring > .is-front { outline: 2px solid var(--xz-focus); outline-offset: 4px; }
+
+/* Picture trail (data-xz-trail): the pointer leaves pictures behind it that pop in and fade. */
+.xz-trail { position: relative; overflow: hidden; }
+.xz-trail__pic { position: absolute; z-index: 0; width: var(--xz-trail-size, 9rem); aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--xz-radius-surface); box-shadow: var(--xz-shadow-md); pointer-events: none; translate: -50% -50%; animation: xz-trail-in 0.35s cubic-bezier(0.3, 1.4, 0.5, 1) both; }
+.xz-trail__pic.is-out { animation: xz-trail-out 0.5s ease-in both; }
+.xz-trail > :not(.xz-trail__pic):not(template) { position: relative; z-index: 1; }
+@keyframes xz-trail-in { from { opacity: 0; scale: 0.4; rotate: var(--_spin, 0deg); } }
+@keyframes xz-trail-out { to { opacity: 0; scale: 0.6; translate: -50% -10%; } }
+
+/* Cursor label (data-xz-cursor-label): a small label follows the pointer over a link or picture. */
+.xz-cursor-label { position: fixed; top: 0; left: 0; z-index: 9999; padding: 0.4rem 0.8rem; border-radius: 999px; background: var(--xz-text); color: var(--xz-bg); font-family: var(--xz-font-mono); font-size: var(--xz-font-size-xs); letter-spacing: var(--xz-letter-spacing-wide); text-transform: uppercase; white-space: nowrap; pointer-events: none; opacity: 0; scale: 0.4; translate: -50% -50%; transition: opacity 0.2s, scale 0.3s cubic-bezier(0.3, 1.4, 0.5, 1); }
+.xz-cursor-label.is-on { opacity: 1; scale: 1; }
+.is-cursor-labelled, .is-cursor-labelled * { cursor: none; }
+
+/* Rise in depth: a box tips up out of the page as it scrolls into view. Still where scroll timing is not supported. */
+@supports (animation-timeline: view()) {
+  .xz-rise3d { animation: xz-rise3d linear both; animation-timeline: view(); animation-range: entry 0% cover 30%; }
+}
+@keyframes xz-rise3d { from { opacity: 0; transform: perspective(60rem) rotateX(32deg) translateY(3rem) scale(0.92); } }
+
+[data-xz-motion="off"] :is(.xz-fan > *, .xz-slices__item, .xz-slices__caption, .xz-drift__col, .xz-orbit__ring, .xz-trail__pic, .xz-rise3d) { animation: none; transition: none; }
+@media (prefers-reduced-motion: reduce) {
+  :is(.xz-fan > *, .xz-slices__item, .xz-slices__caption, .xz-drift__col, .xz-orbit__ring, .xz-trail__pic, .xz-rise3d) { animation: none; transition: none; }
+}
+@media (forced-colors: active) {
+  .xz-cursor-label { border: 1px solid CanvasText; }
+}

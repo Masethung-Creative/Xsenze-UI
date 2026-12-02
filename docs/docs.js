@@ -27,10 +27,13 @@
     ['theming', 'Theming', 'theming.html'],
     ['patterns', 'Guidelines', 'patterns.html'],
     ['parts', 'A to Z', 'parts.html'],
+    ['use-cases', 'Use cases', 'use-cases.html'],
     ['ai', 'For AI tools', 'ai.html'],
     ['builder', 'Page builder', 'builder.html'],
     ['saved', 'Saved', 'saved.html'],
     ['changelog', 'Changelog', 'changelog.html'],
+    ['roadmap', 'Roadmap', 'roadmap.html'],
+    ['license', 'Licence', 'license.html'],
   ];
   // Saved parts, kept in this browser (a star on each part's page; listed on saved.html).
   const readSaved = () => {
@@ -180,7 +183,7 @@
   const footer = document.querySelector('[data-doc-footer]');
   if (footer) {
     footer.className = 'xz-footer xz-footer--simple';
-    footer.innerHTML = `<div class="xz-footer__bottom"><span>Xsenze UI Kit v${version}. MIT licence.</span><span>Built in India. Formats: ₹, lakh and crore, DD/MM/YYYY.</span></div>`;
+    footer.innerHTML = `<div class="xz-footer__bottom"><span>Xsenze UI Kit v${version}. <a class="xz-link xz-link--quiet" href="${base}license.html">MIT licence</a> · <a class="xz-link xz-link--quiet" href="${base}roadmap.html">Roadmap</a> · <a class="xz-link xz-link--quiet" href="${base}changelog.html">Changelog</a></span><span>Built in India. Formats: ₹, lakh and crore, DD/MM/YYYY.</span></div>`;
   }
 
   // ---- examples: keep the written markup as a code panel ----

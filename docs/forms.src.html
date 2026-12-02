@@ -56,7 +56,7 @@
   </ul>
 
   <h3 id="inputs--text">Text</h3>
-  <div class="doc-example" data-layout="stack">
+  <div class="doc-example" data-doc-custom='[{"label":"Label","type":"text","el":".xz-label","text":true},{"label":"Placeholder","type":"text","el":".xz-input","attr":"placeholder"},{"label":"Help","type":"text","el":".xz-help","text":true},{"label":"Size","type":"select","el":".xz-input","class":true,"options":[["xz-input--sm","Small"],["","Medium"],["xz-input--lg","Large"]]},{"label":"Shows an error","type":"switch","el":".xz-input","attr":"aria-invalid","on":"true"},{"label":"Disabled","type":"switch","el":".xz-input","attr":"disabled"}]' data-layout="stack">
     <div class="xz-field">
       <label class="xz-label" for="in-name">Full name</label>
       <input class="xz-input" id="in-name" type="text" placeholder="As on your Aadhaar card" autocomplete="name" aria-describedby="in-name-help">
@@ -244,7 +244,7 @@
   <p class="doc-family-note"><i data-xz-icon="layers" data-size="sm"></i><span>Part of the <a class="xz-link" href="#inputs--family">inputs family</a>: every input side by side.</span></p>
 
   <h3 id="select--native-select">Native select</h3>
-  <div class="doc-example" data-layout="stack">
+  <div class="doc-example" data-doc-custom='[{"label":"Label","type":"text","el":".xz-label","text":true},{"label":"Size","type":"select","el":".xz-select","class":true,"options":[["xz-select--sm","Small"],["","Medium"],["xz-select--lg","Large"]]},{"label":"Shows an error","type":"switch","el":".xz-select","attr":"aria-invalid","on":"true"},{"label":"Disabled","type":"switch","el":".xz-select","attr":"disabled"}]' data-layout="stack">
     <div class="xz-field">
       <label class="xz-label" for="sel-role">Role</label>
       <select class="xz-select" id="sel-role">
@@ -496,7 +496,7 @@
   </div>
 
   <h3 id="choices--toggle">Toggle</h3>
-  <div class="doc-example" data-layout="stack">
+  <div class="doc-example" data-doc-custom='[{"label":"Label","type":"text","el":"[name=\"tg-a\"] + span","text":true},{"label":"On","type":"switch","el":"[name=\"tg-a\"]","attr":"checked"},{"label":"Disabled","type":"switch","el":"[name=\"tg-a\"]","attr":"disabled"}]' data-layout="stack">
     <label class="xz-toggle"><input type="checkbox" role="switch" name="tg-a"><span>Dark theme</span></label>
     <label class="xz-toggle"><input type="checkbox" role="switch" name="tg-b" checked><span>Attendance reminders</span></label>
     <label class="xz-toggle">
@@ -690,7 +690,7 @@
       <li><div class="doc-family__sample" inert><input class="xz-slider xz-slider--fader" type="range" value="30" style="width: 8rem; --xz-fader-track: linear-gradient(to right, #db2777, #db5200, #ca8a04, #16a34a, #0891b2, #2563eb, #9333ea)"></div><a class="doc-family__name xz-link" href="tools/colour.html#colour--picker">Colour fader</a><span class="doc-family__where">Tools</span></li>
     </ul>
   </div>
-  <div class="doc-example" data-layout="stack">
+  <div class="doc-example" data-doc-custom='[{"label":"Label","type":"text","el":"label[for=\"sl-pass\"]","text":true},{"label":"Value","type":"range","el":"#sl-pass","attr":"value","min":0,"max":100,"step":5,"value":"60"},{"label":"Unit","type":"select","el":"#sl-pass","attr":"data-xz-suffix","options":[["%","Per cent"],[" marks","Marks"],["","None"]]},{"label":"Scale under it","type":"switch","el":".xz-slider-scale","remove":true},{"label":"Disabled","type":"switch","el":"#sl-pass","attr":"disabled"}]' data-layout="stack">
     <div class="xz-field" style="max-width: 24rem">
       <div class="xz-slider-head">
         <label class="xz-label" for="sl-pass">Pass mark</label>
@@ -721,7 +721,7 @@
       <li><div class="doc-family__sample" inert><div class="xz-stepper xz-numfield xz-numfield--big" style="width: 10rem; min-height: 4.5rem"><button class="xz-stepper__btn" type="button" style="width: 2.5rem"><i data-xz-icon="minus"></i></button><span class="xz-numfield__box"><input class="xz-numfield__input" type="number" value="25" style="font-size: var(--xz-font-size-2xl)"><span class="xz-numfield__unit">questions</span></span><button class="xz-stepper__btn" type="button" style="width: 2.5rem"><i data-xz-icon="plus"></i></button></div></div><a class="doc-family__name xz-link" href="tools/panel.html#panel--number">Big number field</a><span class="doc-family__where">Tools</span></li>
     </ul>
   </div>
-  <div class="doc-example">
+  <div class="doc-example" data-doc-custom='[{"label":"Label","type":"text","el":".xz-label","text":true},{"label":"Starts at","type":"range","el":"#st-seats","attr":"value","min":1,"max":10,"step":1,"value":"2"},{"label":"Most","type":"range","el":"#st-seats","attr":"max","min":2,"max":20,"step":1,"value":"10"}]'>
     <div class="xz-field">
       <label class="xz-label" for="st-seats">Seats</label>
       <div class="xz-stepper" data-xz-stepper>
@@ -761,7 +761,7 @@
 <section class="doc-section" id="otp">
   <h2>One-time code</h2>
   <p>One box per digit. Typing moves to the next box, Backspace moves back, and a pasted or auto-filled code fills every box. The hidden field holds the full code.</p>
-  <div class="doc-example" data-layout="stack">
+  <div class="doc-example" data-doc-custom='[{"label":"Label","type":"text","el":"#otp-label","text":true},{"label":"Help","type":"switch","el":".xz-help","remove":true}]' data-layout="stack">
     <div class="xz-field">
       <span class="xz-label" id="otp-label">Enter the 6-digit code sent to +91 98765 43210</span>
       <div class="xz-otp" data-xz-otp role="group" aria-labelledby="otp-label">
@@ -783,7 +783,7 @@
 <section class="doc-section" id="tags">
   <h2>Tag input</h2>
   <p>Type a word and press Enter or comma to add it. Backspace in an empty field removes the last tag. The hidden field holds the tags separated by commas.</p>
-  <div class="doc-example" data-layout="stack">
+  <div class="doc-example" data-doc-custom='[{"label":"Label","type":"text","el":".xz-label","text":true},{"label":"Tags to start with","type":"text","el":"input[type=\"hidden\"]","attr":"value"},{"label":"Most tags","type":"range","el":"[data-xz-tag-input]","attr":"data-xz-max","min":2,"max":10,"step":1,"value":"6"},{"label":"Help","type":"text","el":".xz-help","text":true}]' data-layout="stack">
     <div class="xz-field" style="max-width: 28rem">
       <label class="xz-label" for="tg-skills">Skills covered</label>
       <div class="xz-tag-input" data-xz-tag-input data-xz-max="6">

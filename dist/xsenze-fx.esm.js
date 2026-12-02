@@ -25,6 +25,7 @@ var notifyMotion = () => {
   motionListeners.forEach((cb) => cb(on));
 };
 reducedQuery.addEventListener("change", notifyMotion);
+var isRtl = (el = document.documentElement) => getComputedStyle(el).direction === "rtl";
 
 // src/js/fx/dotimage.js
 var TAU = Math.PI * 2;
@@ -1730,9 +1731,9 @@ var texture = (gl) => {
 function initInks(root, H) {
   for (const box of $$("[data-xz-ink]", root)) {
     let paint = function(dt) {
-      const moved = pointer && at && (pointer[0] - at[0]) ** 2 + (pointer[1] - at[1]) ** 2 > 25e-4;
-      if (!moved && pointer && !at) at = pointer.slice();
-      if (!pointer) at = null;
+      const moved = pointer && at2 && (pointer[0] - at2[0]) ** 2 + (pointer[1] - at2[1]) ** 2 > 25e-4;
+      if (!moved && pointer && !at2) at2 = pointer.slice();
+      if (!pointer) at2 = null;
       if (!live && !moved) return false;
       let any = false;
       if (dt > 0) {
@@ -1748,7 +1749,7 @@ function initInks(root, H) {
         const px = num("data-xz-radius", 0);
         const r = Math.max(1, px ? px / cell : 0.3 * rows / 2);
         const soft = Math.max(r * Math.min(Math.max(num("data-xz-softness", 0.6), 0.05), 1), 1);
-        const [ax, ay] = at;
+        const [ax, ay] = at2;
         const [bx, by] = pointer;
         const mx = bx - ax;
         const my = by - ay;
@@ -1768,7 +1769,7 @@ function initInks(root, H) {
             if (v > 0) any = true;
           }
         }
-        at = pointer.slice();
+        at2 = pointer.slice();
       }
       live = any;
       for (let i = 0; i < brush.length; i++) bytes[i] = Math.min(brush[i], 1) * 255;
@@ -1845,7 +1846,7 @@ function initInks(root, H) {
     let brush = new Float32Array(0);
     let bytes = new Uint8Array(0);
     let live = false;
-    let at = null;
+    let at2 = null;
     let pointer = null;
     let touch = false;
     let loaded = false;
@@ -1870,7 +1871,7 @@ function initInks(root, H) {
         gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
         gl.texImage2D(gl.TEXTURE_2D, 0, gl.LUMINANCE, COLS, rows, 0, gl.LUMINANCE, gl.UNSIGNED_BYTE, bytes);
         live = false;
-        at = null;
+        at2 = null;
       }
       dirty = true;
       return true;
@@ -1928,7 +1929,7 @@ function initInks(root, H) {
       brush.fill(0);
       bytes.fill(0);
       live = false;
-      pointer = at = null;
+      pointer = at2 = null;
       gl.bindTexture(gl.TEXTURE_2D, brushTex);
       gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, COLS, rows, gl.LUMINANCE, gl.UNSIGNED_BYTE, bytes);
       dirty = true;
@@ -2968,9 +2969,9 @@ function initSplits(root, H) {
     let lastNow = 0;
     const draw = (now) => {
       const raw = parseFloat(box.getAttribute("data-xz-split"));
-      const at = Math.min(Math.max(Number.isFinite(raw) ? raw : 0.4, 0), 1);
+      const at2 = Math.min(Math.max(Number.isFinite(raw) ? raw : 0.4, 0), 1);
       const t = sweep < 0 ? 0 : ease2(sweep);
-      const rest = at * W;
+      const rest = at2 * W;
       gl.viewport(0, 0, canvas.width, canvas.height);
       gl.useProgram(prog);
       const a = W / Hh;
@@ -3949,8 +3950,8 @@ function initPayCards(root, H) {
       const inNum = input("cc-number"), inName = input("cc-name"), inExp = input("cc-exp"), inCvc = input("cc-csc");
       const onNum = (e) => {
         var _a;
-        const at = (_a = inNum.selectionStart) != null ? _a : inNum.value.length;
-        let before = inNum.value.slice(0, at).replace(/\D/g, "").length;
+        const at2 = (_a = inNum.selectionStart) != null ? _a : inNum.value.length;
+        let before = inNum.value.slice(0, at2).replace(/\D/g, "").length;
         let d = inNum.value.replace(/\D/g, "");
         if ((e == null ? void 0 : e.inputType) === "deleteContentBackward" && d === digits && before > 0) {
           d = d.slice(0, before - 1) + d.slice(before);
@@ -3994,6 +3995,339 @@ function initPayCards(root, H) {
   }
 }
 
+// src/js/fx/splittext.js
+function initSplitText(root, H) {
+  for (const el of $$("[data-xz-words], [data-xz-letters]", root)) {
+    if (ready(el, "Split")) continue;
+    const letters = el.hasAttribute("data-xz-letters");
+    const kind = el.getAttribute(letters ? "data-xz-letters" : "data-xz-words") || "rise";
+    const text = el.textContent.replace(/\s+/g, " ").trim();
+    if (!text) continue;
+    if (!el.hasAttribute("aria-label")) el.setAttribute("aria-label", text);
+    let i = 0;
+    const unit = (t) => `<span class="xz-words__unit" aria-hidden="true" style="--i: ${i++}">${t.replace(/&/g, "&amp;").replace(/</g, "&lt;")}</span>`;
+    el.innerHTML = letters ? text.split(" ").map((w) => `<span style="display: inline-block; white-space: nowrap">${[...w].map(unit).join("")}</span>`).join(" ") : text.split(" ").map(unit).join(" ");
+    el.classList.add("xz-words", `xz-words--${kind}`);
+    if (kind === "wave") continue;
+    if (!H.motionOn()) {
+      el.classList.add("is-in");
+      continue;
+    }
+    el.classList.add("is-waiting");
+    const io = H.watch(el, (on) => {
+      if (!on) return;
+      el.classList.remove("is-waiting");
+      el.classList.add("is-in");
+      io == null ? void 0 : io.disconnect();
+    }, { threshold: 0.3 });
+  }
+  for (const el of $$(".xz-marker, .xz-wipe", root)) {
+    if (ready(el, "Onscreen") || !H.motionOn()) continue;
+    el.classList.add("is-waiting");
+    const io = H.watch(el, (on) => {
+      if (!on) return;
+      el.classList.remove("is-waiting");
+      io == null ? void 0 : io.disconnect();
+    }, { threshold: 0.4 });
+  }
+}
+
+// src/js/fx/pointerfx.js
+var at = (e, el) => {
+  const b = el.getBoundingClientRect();
+  return { x: (e.clientX - b.left) / b.width, y: (e.clientY - b.top) / b.height };
+};
+function initPointerFx(root, H) {
+  const live = (e) => e.pointerType !== "touch" && finePointer() && H.motionOn();
+  for (const el of $$("[data-xz-spotlight]", root)) {
+    if (ready(el, "Spotlight")) continue;
+    el.addEventListener("pointermove", (e) => {
+      if (!live(e)) return;
+      const p = at(e, el);
+      el.style.setProperty("--xz-spot-x", `${(p.x * 100).toFixed(1)}%`);
+      el.style.setProperty("--xz-spot-y", `${(p.y * 100).toFixed(1)}%`);
+    });
+  }
+  for (const el of $$("[data-xz-tilt]", root)) {
+    if (ready(el, "Tilt")) continue;
+    const most = parseFloat(el.getAttribute("data-xz-tilt")) || 10;
+    const rest = () => {
+      el.classList.remove("is-over");
+      for (const [k, v] of [["--_rx", "0deg"], ["--_ry", "0deg"], ["--_g", "0"]]) el.style.setProperty(k, v);
+    };
+    el.addEventListener("pointermove", (e) => {
+      if (!live(e)) return;
+      const p = at(e, el);
+      el.classList.add("is-over");
+      el.style.setProperty("--_rx", `${((0.5 - p.y) * most * 1.6).toFixed(2)}deg`);
+      el.style.setProperty("--_ry", `${((p.x - 0.5) * most * 2).toFixed(2)}deg`);
+      el.style.setProperty("--_gx", `${(p.x * 100).toFixed(1)}%`);
+      el.style.setProperty("--_gy", `${(p.y * 100).toFixed(1)}%`);
+      el.style.setProperty("--_g", "1");
+    });
+    el.addEventListener("pointerleave", rest);
+    H.onMotion((on) => on || rest());
+  }
+  for (const el of $$("[data-xz-magnet]", root)) {
+    if (ready(el, "Magnet")) continue;
+    const pull = parseFloat(el.getAttribute("data-xz-magnet")) || 8;
+    const rest = () => {
+      el.style.setProperty("--_mx", "0px");
+      el.style.setProperty("--_my", "0px");
+    };
+    el.addEventListener("pointermove", (e) => {
+      if (!live(e)) return;
+      const p = at(e, el);
+      el.style.setProperty("--_mx", `${(clamp(p.x, 0, 1) - 0.5) * 2 * pull}px`);
+      el.style.setProperty("--_my", `${(clamp(p.y, 0, 1) - 0.5) * 2 * pull}px`);
+    });
+    el.addEventListener("pointerleave", rest);
+  }
+  for (const area of $$("[data-xz-cursor]", root)) {
+    if (ready(area, "Cursor")) continue;
+    const ring = Object.assign(document.createElement("span"), { className: "xz-cursor-ring" });
+    ring.setAttribute("aria-hidden", "true");
+    document.body.append(ring);
+    let x = 0, y = 0, rx = 0, ry = 0, frame2 = 0;
+    const step = () => {
+      rx += (x - rx) * 0.25;
+      ry += (y - ry) * 0.25;
+      ring.style.transform = `translate(${rx}px, ${ry}px)`;
+      frame2 = Math.abs(x - rx) + Math.abs(y - ry) > 0.3 ? requestAnimationFrame(step) : 0;
+    };
+    area.addEventListener("pointermove", (e) => {
+      if (!live(e)) return ring.classList.remove("is-on");
+      x = e.clientX;
+      y = e.clientY;
+      ring.classList.add("is-on");
+      ring.classList.toggle("is-big", Boolean(e.target.closest('a, button, [role="button"], input, select, textarea, label')));
+      if (!frame2) frame2 = requestAnimationFrame(step);
+    });
+    area.addEventListener("pointerleave", () => ring.classList.remove("is-on"));
+  }
+}
+
+// src/js/fx/deck.js
+function initDecks(root, H) {
+  for (const deck of $$("[data-xz-deck]", root)) {
+    if (ready(deck, "Deck")) continue;
+    const cards = [...deck.children];
+    if (cards.length < 2) continue;
+    deck.classList.add("xz-deck");
+    if (!deck.hasAttribute("tabindex")) deck.tabIndex = 0;
+    if (!deck.getAttribute("role")) deck.setAttribute("role", "group");
+    if (!deck.hasAttribute("aria-roledescription")) deck.setAttribute("aria-roledescription", "pile of cards");
+    const say = Object.assign(document.createElement("span"), { className: "xz-sr-only" });
+    say.setAttribute("role", "status");
+    deck.after(say);
+    let order = cards.slice();
+    const lay = () => order.forEach((c, d) => {
+      c.style.setProperty("--d", d);
+      c.dataset.d = d;
+      c.setAttribute("aria-hidden", String(d > 0));
+      if (d > 0) c.setAttribute("inert", "");
+      else c.removeAttribute("inert");
+    });
+    const turn = (back) => {
+      if (back) order.unshift(order.pop());
+      else {
+        const top = order[0];
+        if (H.motionOn()) {
+          top.classList.add("is-leaving");
+          setTimeout(() => top.classList.remove("is-leaving"), 300);
+        }
+        order.push(order.shift());
+      }
+      lay();
+      const index = cards.indexOf(order[0]);
+      say.textContent = `Card ${index + 1} of ${cards.length}`;
+      H.fire(deck, "xz:deck", { index });
+    };
+    deck.addEventListener("click", (e) => {
+      if (!e.target.closest("a, button, input, select, textarea")) turn(false);
+    });
+    deck.addEventListener("keydown", (e) => {
+      if (e.target !== deck) return;
+      if (["Enter", " ", "ArrowRight"].includes(e.key)) turn(false);
+      else if (e.key === "ArrowLeft") turn(true);
+      else return;
+      e.preventDefault();
+    });
+    lay();
+  }
+}
+
+// src/js/fx/gallery.js
+function initGalleries(root, H) {
+  var _a, _b, _c;
+  for (const box of $$("[data-xz-orbit]", root)) {
+    if (ready(box, "Orbit")) continue;
+    const cards = [...box.children];
+    if (cards.length < 3) continue;
+    const n = cards.length;
+    const step = 360 / n;
+    box.classList.add("xz-orbit");
+    if (!box.hasAttribute("tabindex")) box.tabIndex = 0;
+    if (!box.getAttribute("role")) box.setAttribute("role", "group");
+    if (!box.hasAttribute("aria-roledescription")) box.setAttribute("aria-roledescription", "carousel");
+    const ring = Object.assign(document.createElement("div"), { className: "xz-orbit__ring" });
+    ring.append(...cards);
+    cards.forEach((c, i) => c.style.setProperty("--i", i * step));
+    const bar = Object.assign(document.createElement("div"), { className: "xz-orbit__bar" });
+    const button = (dir, label, icon) => `<button class="xz-btn xz-btn--icon xz-btn--sm" type="button" data-dir="${dir}" aria-label="${label}"><i data-xz-icon="${icon}" data-size="sm"></i></button>`;
+    bar.innerHTML = button(-1, "Previous card", "arrow-left") + button(1, "Next card", "arrow-right");
+    const say = Object.assign(document.createElement("span"), { className: "xz-sr-only" });
+    say.setAttribute("role", "status");
+    box.append(ring, bar, say);
+    (_b = (_a = window.Xsenze) == null ? void 0 : _a.init) == null ? void 0 : _b.call(_a, bar);
+    let turn = 0;
+    let index = 0;
+    const size = () => {
+      const w = cards[0].offsetWidth || 192;
+      box.style.setProperty("--_r", `${Math.round(w / 2 / Math.tan(Math.PI / n) + w * 0.15)}px`);
+    };
+    const show = (announce) => {
+      ring.style.setProperty("--_turn", turn);
+      index = (Math.round(turn / step) % n + n) % n;
+      cards.forEach((c, i) => {
+        const front = i === index;
+        c.classList.toggle("is-front", front);
+        c.setAttribute("aria-hidden", String(!front));
+        if (front) c.removeAttribute("inert");
+        else c.setAttribute("inert", "");
+      });
+      if (announce) {
+        say.textContent = `Card ${index + 1} of ${n}`;
+        H.fire(box, "xz:orbit", { index });
+      }
+    };
+    const go = (by) => {
+      turn = Math.round(turn / step) * step + by * step;
+      show(true);
+    };
+    bar.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-dir]");
+      if (b) go(Number(b.dataset.dir));
+    });
+    box.addEventListener("keydown", (e) => {
+      if (e.target !== box) return;
+      const back = isRtl(box) ? "ArrowRight" : "ArrowLeft";
+      const fwd = isRtl(box) ? "ArrowLeft" : "ArrowRight";
+      if (e.key === fwd) go(1);
+      else if (e.key === back) go(-1);
+      else return;
+      e.preventDefault();
+    });
+    let start = null;
+    ring.addEventListener("pointerdown", (e) => {
+      if (e.button) return;
+      start = { x: e.clientX, turn, moved: false };
+    });
+    addEventListener("pointermove", (e) => {
+      var _a2;
+      if (!start) return;
+      const dx = e.clientX - start.x;
+      if (!start.moved && Math.abs(dx) < 6) return;
+      if (!start.moved) (_a2 = ring.setPointerCapture) == null ? void 0 : _a2.call(ring, e.pointerId);
+      start.moved = true;
+      box.classList.add("is-dragging");
+      turn = start.turn - dx * 0.35;
+      ring.style.setProperty("--_turn", turn);
+    });
+    addEventListener("pointerup", (e) => {
+      var _a2, _b2;
+      if (!start) return;
+      const { moved } = start;
+      start = null;
+      box.classList.remove("is-dragging");
+      if (moved) return go(0);
+      const card = (_b2 = (_a2 = e.target).closest) == null ? void 0 : _b2.call(_a2, ".xz-orbit__ring > *");
+      if (card && !card.classList.contains("is-front")) {
+        let by = cards.indexOf(card) - index;
+        if (by > n / 2) by -= n;
+        if (by < -n / 2) by += n;
+        go(by);
+      }
+    });
+    ring.addEventListener("click", (e) => {
+      if (box.classList.contains("is-dragging")) e.preventDefault();
+    });
+    size();
+    show(false);
+    new ResizeObserver(size).observe(cards[0]);
+  }
+  for (const area of $$("[data-xz-trail]", root)) {
+    if (ready(area, "Trail")) continue;
+    const pics = [...((_c = area.querySelector("template")) == null ? void 0 : _c.content.querySelectorAll("img")) || []];
+    if (!pics.length) continue;
+    area.classList.add("xz-trail");
+    const gap = parseFloat(area.getAttribute("data-xz-trail")) || 90;
+    let last = null;
+    let next = 0;
+    const alive = [];
+    area.addEventListener("pointermove", (e) => {
+      if (e.pointerType === "touch" || !finePointer() || !H.motionOn()) return;
+      const b = area.getBoundingClientRect();
+      const x2 = e.clientX - b.left;
+      const y2 = e.clientY - b.top;
+      if (last && Math.hypot(x2 - last.x, y2 - last.y) < gap) return;
+      last = { x: x2, y: y2 };
+      const pic = pics[next++ % pics.length].cloneNode();
+      pic.className = "xz-trail__pic";
+      pic.alt = "";
+      pic.setAttribute("aria-hidden", "true");
+      pic.style.left = `${x2}px`;
+      pic.style.top = `${y2}px`;
+      pic.style.setProperty("--_spin", `${(Math.random() * 16 - 8).toFixed(1)}deg`);
+      area.append(pic);
+      alive.push(pic);
+      const out = (p) => {
+        p.classList.add("is-out");
+        setTimeout(() => p.remove(), 500);
+      };
+      setTimeout(() => alive.includes(pic) && (alive.splice(alive.indexOf(pic), 1), out(pic)), 700);
+      if (alive.length > 7) out(alive.shift());
+    });
+    area.addEventListener("pointerleave", () => last = null);
+  }
+  const labelled = $$("[data-xz-cursor-label]", root).filter((el) => !ready(el, "CursorLabel"));
+  if (!labelled.length) return;
+  let pill = document.querySelector(".xz-cursor-label");
+  if (!pill) {
+    pill = Object.assign(document.createElement("span"), { className: "xz-cursor-label" });
+    pill.setAttribute("aria-hidden", "true");
+    document.body.append(pill);
+  }
+  let x = 0, y = 0, px = 0, py = 0, frame2 = 0;
+  const follow = () => {
+    px += (x - px) * 0.3;
+    py += (y - py) * 0.3;
+    pill.style.transform = `translate(${px}px, ${py}px)`;
+    frame2 = Math.abs(x - px) + Math.abs(y - py) > 0.3 ? requestAnimationFrame(follow) : 0;
+  };
+  for (const el of labelled) {
+    el.addEventListener("pointerenter", (e) => {
+      if (e.pointerType === "touch" || !finePointer() || !H.motionOn()) return;
+      pill.textContent = el.getAttribute("data-xz-cursor-label") || "View";
+      px = x = e.clientX;
+      py = y = e.clientY;
+      pill.style.transform = `translate(${px}px, ${py}px)`;
+      pill.classList.add("is-on");
+      el.classList.add("is-cursor-labelled");
+    });
+    el.addEventListener("pointermove", (e) => {
+      if (!el.classList.contains("is-cursor-labelled")) return;
+      x = e.clientX;
+      y = e.clientY;
+      if (!frame2) frame2 = requestAnimationFrame(follow);
+    });
+    el.addEventListener("pointerleave", () => {
+      pill.classList.remove("is-on");
+      el.classList.remove("is-cursor-labelled");
+    });
+  }
+}
+
 // src/js/fx/index.js
 var plugin = {
   name: "fx",
@@ -4022,6 +4356,10 @@ var plugin = {
     initPageCovers(root, helpers);
     initHuds(root, helpers);
     initPayCards(root, helpers);
+    initSplitText(root, helpers);
+    initPointerFx(root, helpers);
+    initDecks(root, helpers);
+    initGalleries(root, helpers);
   }
 };
 var index_default = plugin;
