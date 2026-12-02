@@ -2,7 +2,7 @@
 
 Foundations › Pictures and brand. Page with live previews: https://xsenze-ui.vercel.app/docs/foundations/icons.html
 
-Icons are line icons on a 24px grid with a 1.75px stroke and square ends. They take the colour of the text around them. Select an icon to copy its markup.
+Icons are line icons on a 24px grid with a 1.75px stroke and square ends. They take the colour of the text around them. Select an icon to copy its markup, or search them by meaning on the [Icons](https://xsenze-ui.vercel.app/docs/icons.html) page.
 
 ## Sizes
 

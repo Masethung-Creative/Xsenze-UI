@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Icons · Xsenze UI Kit</title>
+<meta name="description" content="Every icon in the Xsenze UI Kit, found by name or by meaning, to copy as markup or SVG.">
+<link rel="stylesheet" href="../dist/xsenze.css">
+<link rel="stylesheet" href="docs.css">
+<script src="data.generated.js" defer></script>
+<script src="site.generated.js" defer></script>
+<script src="docs.js" defer></script>
+<script src="icons.js" defer></script>
+<script src="../dist/xsenze.js" defer></script>
+</head>
+<body class="doc" data-page="icons">
+<a class="xz-skip-link" href="#main">Skip to content</a>
+<header data-doc-header></header>
+<div class="doc-layout">
+<aside class="doc-toc" data-doc-toc></aside>
+<main id="main" class="doc-main">
+
+<header class="doc-hero">
+  <p class="xz-overline">Icons</p>
+  <h1 class="xz-h1">Find an icon by what it means</h1>
+  <p class="xz-lead">Every icon in the kit, built into the main script. Search by name or meaning (try <em>money</em>, <em>exam</em> or <em>sign out</em>), pick one, and copy its markup or its SVG.</p>
+</header>
+
+<section class="doc-section" id="all" data-doc-icons>
+  <h2>All icons</h2>
+  <div class="doc-iconbar">
+    <div class="xz-input-group">
+      <i data-xz-icon="search" data-size="sm" class="xz-input-group__icon"></i>
+      <label class="xz-sr-only" for="ic-q">Find an icon</label>
+      <input class="xz-input" id="ic-q" type="search" placeholder="Find an icon: money, exam, sign out…" autocomplete="off">
+    </div>
+    <div class="xz-segmented" role="radiogroup" aria-label="Size to copy">
+      <label><input type="radio" name="ic-size" value="xs"><span>XS</span></label>
+      <label><input type="radio" name="ic-size" value="sm"><span>S</span></label>
+      <label><input type="radio" name="ic-size" value="" checked><span>M</span></label>
+      <label><input type="radio" name="ic-size" value="lg"><span>L</span></label>
+      <label><input type="radio" name="ic-size" value="xl"><span>XL</span></label>
+    </div>
+  </div>
+  <p class="xz-small xz-text-muted" role="status" data-icons-count></p>
+  <ul class="doc-iconlist" data-icons-grid aria-label="Icons"></ul>
+  <div class="doc-icondetail" data-icons-detail hidden>
+    <span data-icons-big aria-hidden="true"></span>
+    <code class="doc-icondetail__name" data-icons-name></code>
+    <button class="xz-btn xz-btn--primary xz-btn--sm" type="button" data-icons-copy="markup"><i data-xz-icon="copy" data-size="sm"></i><span>Copy markup</span></button>
+    <button class="xz-btn xz-btn--sm" type="button" data-icons-copy="svg"><i data-xz-icon="code" data-size="sm"></i><span>Copy SVG</span></button>
+  </div>
+  <p class="xz-sr-only" role="status" data-icons-status></p>
+</section>
+
+<section class="doc-section" id="use">
+  <h2>Use an icon</h2>
+  <p>Write an empty <code class="xz-code">i</code> element with the icon's name; the kit's script draws it in the colour of the text around it. An icon next to words needs nothing more. An icon on its own, such as in an icon button, needs a label on its button.</p>
+  <textarea class="doc-snippet" data-lang="html" hidden>
+    <button class="xz-btn" type="button"><i data-xz-icon="download" data-size="sm"></i>Download receipt</button>
+    <button class="xz-btn xz-btn--icon" type="button" aria-label="Print"><i data-xz-icon="printer"></i></button>
+  </textarea>
+  <p>Sizes and stroke are set in <a class="xz-link" href="foundations/icons.html">Foundations</a>. With a script of your own, <code class="xz-code">Xsenze.icon('wallet', { size: 'sm' })</code> returns the SVG as text.</p>
+</section>
+
+</main>
+</div>
+<footer data-doc-footer></footer>
+</body>
+</html>

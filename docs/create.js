@@ -1,8 +1,8 @@
 // Create page: builds a theme from a few choices, previews it live and exports it as CSS or JSON.
+// Also shares its theme maths as window.XZ_THEME, for the Themes page.
 // Runs before the kit script, so the kit initialises the icons and tabs it adds.
 (() => {
   const preview = document.querySelector('[data-cr-preview]');
-  if (!preview) return;
 
   // ---------- options ----------
   const BASES = {
@@ -152,6 +152,10 @@
     }
     return out;
   }
+  // The theme maths, for the Themes page (docs/themes.js), which loads this file without the Create page around it.
+  window.XZ_THEME = { BASES, THEMES, FONTS, RADII, ICONS, tokens, shared, extras, block, css, json, failures, fromPreset, presetOf };
+  if (!preview) return;
+
   const hash = new URLSearchParams(location.hash.slice(1));
   let saved = {};
   try {

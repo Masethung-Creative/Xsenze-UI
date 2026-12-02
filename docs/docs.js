@@ -25,6 +25,8 @@
   const guides = [
     ['get-started', 'Get started', 'getting-started.html'],
     ['theming', 'Theming', 'theming.html'],
+    ['themes', 'Themes', 'themes.html'],
+    ['icons', 'Icons', 'icons.html'],
     ['patterns', 'Guidelines', 'patterns.html'],
     ['parts', 'A to Z', 'parts.html'],
     ['use-cases', 'Use cases', 'use-cases.html'],

@@ -365,3 +365,23 @@ html { scroll-behavior: smooth; scroll-padding-top: calc(3.5rem + var(--xz-space
   .doc-builder__pick { max-height: 50vh; border-bottom: 1px solid var(--xz-border); }
   .doc-builder__stage { min-height: 70vh; }
 }
+
+/* Themes page: one card per ready theme, its preview drawn with the theme's own tokens. */
+.doc-themes { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: var(--xz-space-4); margin: var(--xz-space-4) 0 0; padding: 0; list-style: none; }
+.doc-theme { display: flex; flex-direction: column; border: 1px solid var(--xz-border); background: var(--xz-surface); }
+.doc-theme__preview { padding: var(--xz-space-4); background: var(--xz-bg); color: var(--xz-text); font-family: var(--xz-font-sans); border-bottom: 1px solid var(--xz-border); }
+.doc-theme__info { display: grid; gap: var(--xz-space-2); padding: var(--xz-space-4); }
+.doc-theme__name { margin: 0; font-size: var(--xz-font-size-lg); }
+.doc-theme__line, .doc-theme__meta { margin: 0; color: var(--xz-text-muted); font-size: var(--xz-font-size-sm); }
+.doc-theme__actions { display: flex; flex-wrap: wrap; gap: var(--xz-space-2); margin-top: var(--xz-space-1); }
+/* Icons page */
+.doc-iconbar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--xz-space-3); margin: var(--xz-space-4) 0; }
+.doc-iconbar .xz-input-group { flex: 1 1 16rem; }
+.doc-iconlist { display: grid; grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr)); gap: var(--xz-space-2); margin: 0; padding: 0; list-style: none; }
+.doc-iconlist li[hidden] { display: none; }
+.doc-iconlist button { display: flex; width: 100%; height: 100%; flex-direction: column; align-items: center; gap: var(--xz-space-2); padding: var(--xz-space-5) var(--xz-space-2) var(--xz-space-3); background: var(--xz-surface); border: 1px solid var(--xz-border); color: var(--xz-text); font-family: var(--xz-font-mono); font-size: 0.6875rem; cursor: pointer; }
+.doc-iconlist button:hover, .doc-iconlist button[aria-pressed="true"] { background: var(--xz-surface-2); }
+.doc-iconlist button:focus-visible { outline: 2px solid var(--xz-focus); outline-offset: -2px; }
+.doc-icondetail { position: sticky; bottom: var(--xz-space-4); display: flex; flex-wrap: wrap; align-items: center; gap: var(--xz-space-3); margin-top: var(--xz-space-4); padding: var(--xz-space-3) var(--xz-space-4); background: var(--xz-surface); border: 1px solid var(--xz-border-strong); box-shadow: var(--xz-shadow-lg); }
+.doc-icondetail[hidden] { display: none; }
+.doc-icondetail__name { flex: 1 1 10rem; font-family: var(--xz-font-mono); font-size: var(--xz-font-size-sm); }

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Themes · Xsenze UI Kit</title>
+<meta name="description" content="Twelve ready themes for the Xsenze UI Kit, each checked for AA contrast in light and dark, to copy in one paste or open on the Create page.">
+<link rel="stylesheet" href="../dist/xsenze.css">
+<link rel="stylesheet" href="docs.css">
+<script src="site.generated.js" defer></script>
+<script src="docs.js" defer></script>
+<script src="create.js" defer></script>
+<script src="themes.js" defer></script>
+<script src="../dist/xsenze.js" defer></script>
+</head>
+<body class="doc" data-page="themes">
+<a class="xz-skip-link" href="#main">Skip to content</a>
+<header data-doc-header></header>
+<div class="doc-layout">
+<aside class="doc-toc" data-doc-toc></aside>
+<main id="main" class="doc-main">
+
+<header class="doc-hero">
+  <p class="xz-overline">Themes</p>
+  <h1 class="xz-h1">Re-skin the whole kit in one paste</h1>
+  <p class="xz-lead">Twelve ready themes, each a set of colours, fonts, corners and icon weight for light and dark. Copy one into a stylesheet that loads after <code class="xz-code">xsenze.css</code>, or open it on the <a class="xz-link" href="create.html">Create page</a> to change it.</p>
+</header>
+
+<section class="doc-section" id="gallery">
+  <h2>Gallery</h2>
+  <div class="doc-browse__bar">
+    <p class="doc-browse__count">12 themes, each checked for AA contrast in both modes</p>
+    <div class="xz-segmented" role="radiogroup" aria-label="Show the themes in">
+      <label><input type="radio" name="th-mode" value="light" checked><span><i data-xz-icon="sun" data-size="sm"></i>Light</span></label>
+      <label><input type="radio" name="th-mode" value="dark"><span><i data-xz-icon="moon" data-size="sm"></i>Dark</span></label>
+    </div>
+  </div>
+  <ul class="doc-themes" data-doc-themes></ul>
+  <p class="xz-sr-only" role="status" data-themes-status></p>
+</section>
+
+<section class="doc-section" id="use">
+  <h2>Use a theme</h2>
+  <p>A theme is plain CSS: the kit's tokens with new values, for light under <code class="xz-code">[data-theme="light"]</code> and for dark under <code class="xz-code">[data-theme="dark"]</code>. Load it after the kit's stylesheet.</p>
+  <textarea class="doc-snippet" data-lang="html" hidden>
+    <link rel="stylesheet" href="__XZ_CDN__/xsenze.min.css">
+    <link rel="stylesheet" href="xsenze-theme-ledger.css">
+    <script src="__XZ_CDN__/xsenze.min.js" defer></script>
+  </textarea>
+  <p>To theme only part of a page, put the theme's values on a class instead of <code class="xz-code">:root</code>, as <a class="xz-link" href="theming.html#part">Theming</a> shows.</p>
+</section>
+
+</main>
+</div>
+<footer data-doc-footer></footer>
+</body>
+</html>
