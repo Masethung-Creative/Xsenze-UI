@@ -2,11 +2,11 @@
 
 > A CSS and JavaScript kit with no dependencies for building web screens in plain HTML, PHP or any framework: components, form fields, data tables, charts, tools and effects, in light and dark themes, with WCAG 2.2 AA contrast and Indian formats (₹, lakh and crore, day-first dates).
 
-Version 0.13.0. Add the main files from the CDN:
+Version 0.14.0. Add the main files from the CDN:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.13.0/dist/xsenze.min.css">
-<script src="https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.13.0/dist/xsenze.min.js" defer></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css">
+<script src="https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js" defer></script>
 ```
 
 Parts are plain HTML with `xz-` classes and `data-xz-` attributes; the script starts them when the page loads (call `Xsenze.init(root)` after adding markup later). Some parts need an optional pair of files as well, named in their entry: `xsenze-tools`, `xsenze-fx`, `xsenze-charts` or `xsenze-apps`. Each link below is a Markdown copy of the part's page, with its markup and settings.

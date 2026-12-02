@@ -2,11 +2,11 @@
 
 > A CSS and JavaScript kit with no dependencies for building web screens in plain HTML, PHP or any framework: components, form fields, data tables, charts, tools and effects, in light and dark themes, with WCAG 2.2 AA contrast and Indian formats (₹, lakh and crore, day-first dates).
 
-Version 0.13.0. Add the main files from the CDN:
+Version 0.14.0. Add the main files from the CDN:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.13.0/dist/xsenze.min.css">
-<script src="https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.13.0/dist/xsenze.min.js" defer></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css">
+<script src="https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js" defer></script>
 ```
 
 Parts are plain HTML with `xz-` classes and `data-xz-` attributes; the script starts them when the page loads (call `Xsenze.init(root)` after adding markup later). Some parts need an optional pair of files as well, named in their entry: `xsenze-tools`, `xsenze-fx`, `xsenze-charts` or `xsenze-apps`. Each link below is a Markdown copy of the part's page, with its markup and settings.
@@ -30,8 +30,8 @@ Add two tags to your page. They load the kit from a free CDN, so there is nothin
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>My page</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.13.0/dist/xsenze.min.css">
-  <script src="https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.13.0/dist/xsenze.min.js" defer></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css">
+  <script src="https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js" defer></script>
 </head>
 <body>
   <main class="xz-container">
@@ -55,18 +55,18 @@ Pick one. All three give you the same files.
 The files are served from the kit's GitHub repository by jsDelivr, a free public CDN. It sends the headers that fonts need, so nothing else is required.
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.13.0/dist/xsenze.min.css">
-<script src="https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.13.0/dist/xsenze.min.js" defer></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css">
+<script src="https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js" defer></script>
 
 <!-- Only on pages with charts -->
-<script src="https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.13.0/dist/xsenze-charts.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-charts.min.js" defer></script>
 
 <!-- Only on pages with a chat or a quiz -->
-<script src="https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.13.0/dist/xsenze-apps.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-apps.min.js" defer></script>
 
 <!-- Only on pages with tools: panels, split views, colour and maths -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.13.0/dist/xsenze-tools.min.css">
-<script src="https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.13.0/dist/xsenze-tools.min.js" defer></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-tools.min.css">
+<script src="https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-tools.min.js" defer></script>
 ```
 
 The fonts come with the stylesheet: Space Grotesk for headings and text, and JetBrains Mono for code. Nothing else to add.
@@ -76,7 +76,7 @@ The fonts come with the stylesheet: Space Grotesk for headings and text, and Jet
 Install the kit straight from its GitHub release. Your imports use the package name `xsenze-ui`.
 
 ```text
-npm install github:Masethung-Creative/Xsenze-UI#v0.13.0
+npm install github:Masethung-Creative/Xsenze-UI#v0.14.0
 ```
 
 ```text
@@ -146,8 +146,8 @@ Put the tags in your shared header file. The version is in the CDN address, so b
 
 ```html
 <!-- partials/head.php -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.13.0/dist/xsenze.min.css">
-<script src="https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.13.0/dist/xsenze.min.js" defer></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css">
+<script src="https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js" defer></script>
 ```
 
 Format money and dates on the server the same way the kit does in the browser:
@@ -168,8 +168,8 @@ Add the tags to your main Blade layout. With Livewire, start components again af
 
 ```html
 <!-- resources/views/layouts/app.blade.php -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.13.0/dist/xsenze.min.css">
-<script src="https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.13.0/dist/xsenze.min.js" defer></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css">
+<script src="https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js" defer></script>
 
 <!-- With Livewire: -->
 <script>
@@ -183,7 +183,7 @@ Load the files from your theme's `functions.php`.
 
 ```text
 add_action('wp_enqueue_scripts', function () {
-  $cdn = 'https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.13.0/dist';
+  $cdn = 'https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist';
   wp_enqueue_style('xsenze', "$cdn/xsenze.min.css", [], null);
   wp_enqueue_script('xsenze', "$cdn/xsenze.min.js", [], null, ['strategy' => 'defer']);
 });
@@ -868,12 +868,7 @@ Page: https://xsenze-ui.vercel.app/docs/roadmap.html
 
 ## Now
 
-Built and in the [changelog](https://xsenze-ui.vercel.app/docs/changelog.html#unreleased), coming in the next version:
-
-- Customize panels on every part where a setting is worth changing: 126 in all
-- Chart colours and named styles on the Create page
-- Right-to-left languages such as Urdu and Arabic, with a direction switch on every preview
-- Page transitions between the pages of a site, in one small optional stylesheet
+Version 0.14.0 is out. Nothing new is waiting yet; the next steps are below, and every change lands in the [changelog](https://xsenze-ui.vercel.app/docs/changelog.html) first.
 
 ## Next
 
@@ -889,17 +884,18 @@ Built and in the [changelog](https://xsenze-ui.vercel.app/docs/changelog.html#un
 
 ## Done
 
-1. [Version 0.13.0](https://xsenze-ui.vercel.app/docs/changelog.html#v0-13-0)A library: Browse with family guides and Saved lists, 66 sections and 43 app screens, a page builder, Themes, Icons, a Background builder, an AI kit, effects from 26 to 78, and the xsenze command.
-2. [Version 0.12.0](https://xsenze-ui.vercel.app/docs/changelog.html#v0-12-0)More effects: voxel pictures, tape, ink brush, film, a glowing heading, goo reveal, odometer, a project strip, a voice note and paper colours; about, project and contact pages for the portfolio.
-3. [Version 0.11.0](https://xsenze-ui.vercel.app/docs/changelog.html#v0-11-0)The effects pack: an old-TV screen, dot pictures, glitch, water, beads, sway, text scramble, a showcase, a 2.5D scene, side notes and a closing section.
-4. [Version 0.10.0](https://xsenze-ui.vercel.app/docs/changelog.html#v0-10-0)An A to Z page of every part, and the pieces a complete interface kit needs: toggle button, scroll area, alert dialog, file card, steps, radar and radial charts.
-5. [Version 0.9.0](https://xsenze-ui.vercel.app/docs/changelog.html#v0-9-0)A live preview for every part, with light and dark and phone, tablet and desktop widths; parts listed by family.
-6. [Version 0.8.0](https://xsenze-ui.vercel.app/docs/changelog.html#v0-8-0)The tools pack: panels, split view, menu bar, dual list, readouts, colour tools, maths view and code block; settings and certificate templates.
-7. [Version 0.7.0](https://xsenze-ui.vercel.app/docs/changelog.html#v0-7-0)Calendar, hover card, timeline and tree view; chat and quiz in an optional file; the docs home page.
-8. [Version 0.6.0](https://xsenze-ui.vercel.app/docs/changelog.html#v0-6-0)Landing blocks, a stronger data table, charts, the command palette, CDN links and docs search.
-9. [Version 0.5.0](https://xsenze-ui.vercel.app/docs/changelog.html#v0-5-0)Cards, menus, segmented control, popover, bottom sheet, notifications, wizard, carousel, lightbox and a media player.
-10. [Version 0.4.0](https://xsenze-ui.vercel.app/docs/changelog.html#v0-4-0)Motion and data colours, date and time pickers, file upload, slider, rating, one-time code, rich text, and the Create page.
-11. Versions 0.1.0 to 0.3.0Tokens, light and dark themes, forms, buttons, tables, navigation, dialogs, and the sign-in and dashboard templates.
+1. [Version 0.14.0](https://xsenze-ui.vercel.app/docs/changelog.html#v0-14-0)Right-to-left pages with Urdu and Arabic fonts, page transitions, chart colours and named styles on the Create page, and Customize panels on 126 parts.
+2. [Version 0.13.0](https://xsenze-ui.vercel.app/docs/changelog.html#v0-13-0)A library: Browse with family guides and Saved lists, 66 sections and 43 app screens, a page builder, Themes, Icons, a Background builder, an AI kit, effects from 26 to 78, and the xsenze command.
+3. [Version 0.12.0](https://xsenze-ui.vercel.app/docs/changelog.html#v0-12-0)More effects: voxel pictures, tape, ink brush, film, a glowing heading, goo reveal, odometer, a project strip, a voice note and paper colours; about, project and contact pages for the portfolio.
+4. [Version 0.11.0](https://xsenze-ui.vercel.app/docs/changelog.html#v0-11-0)The effects pack: an old-TV screen, dot pictures, glitch, water, beads, sway, text scramble, a showcase, a 2.5D scene, side notes and a closing section.
+5. [Version 0.10.0](https://xsenze-ui.vercel.app/docs/changelog.html#v0-10-0)An A to Z page of every part, and the pieces a complete interface kit needs: toggle button, scroll area, alert dialog, file card, steps, radar and radial charts.
+6. [Version 0.9.0](https://xsenze-ui.vercel.app/docs/changelog.html#v0-9-0)A live preview for every part, with light and dark and phone, tablet and desktop widths; parts listed by family.
+7. [Version 0.8.0](https://xsenze-ui.vercel.app/docs/changelog.html#v0-8-0)The tools pack: panels, split view, menu bar, dual list, readouts, colour tools, maths view and code block; settings and certificate templates.
+8. [Version 0.7.0](https://xsenze-ui.vercel.app/docs/changelog.html#v0-7-0)Calendar, hover card, timeline and tree view; chat and quiz in an optional file; the docs home page.
+9. [Version 0.6.0](https://xsenze-ui.vercel.app/docs/changelog.html#v0-6-0)Landing blocks, a stronger data table, charts, the command palette, CDN links and docs search.
+10. [Version 0.5.0](https://xsenze-ui.vercel.app/docs/changelog.html#v0-5-0)Cards, menus, segmented control, popover, bottom sheet, notifications, wizard, carousel, lightbox and a media player.
+11. [Version 0.4.0](https://xsenze-ui.vercel.app/docs/changelog.html#v0-4-0)Motion and data colours, date and time pickers, file upload, slider, rating, one-time code, rich text, and the Create page.
+12. Versions 0.1.0 to 0.3.0Tokens, light and dark themes, forms, buttons, tables, navigation, dialogs, and the sign-in and dashboard templates.
 
 ## Ask for something
 
@@ -6280,10 +6276,10 @@ The tools pack is one stylesheet and one script. Load them after the kit's own f
 ## From the CDN
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.13.0/dist/xsenze.min.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.13.0/dist/xsenze-tools.min.css">
-<script src="https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.13.0/dist/xsenze.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.13.0/dist/xsenze-tools.min.js" defer></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-tools.min.css">
+<script src="https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-tools.min.js" defer></script>
 ```
 
 ## With npm
@@ -7473,10 +7469,10 @@ The pack is one stylesheet and one script. Load them after the kit's own files, 
 ## From the CDN
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.13.0/dist/xsenze.min.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.13.0/dist/xsenze-fx.min.css">
-<script src="https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.13.0/dist/xsenze.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.13.0/dist/xsenze-fx.min.js" defer></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-fx.min.css">
+<script src="https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-fx.min.js" defer></script>
 ```
 
 ## With npm
@@ -9762,8 +9758,8 @@ Load `xsenze-transitions.min.css` on every page that should animate, and pick th
 ```html
 <html lang="en" data-xz-transition="slide">
 <head>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.13.0/dist/xsenze.min.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.13.0/dist/xsenze-transitions.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-transitions.min.css">
   <!-- After the stylesheets: shows the new page once its main content is in -->
   <link rel="expect" href="#main" blocking="render">
   <!-- Optional: Slide goes the other way when someone goes Back -->

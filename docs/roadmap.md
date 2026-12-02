@@ -6,12 +6,7 @@ Page: https://xsenze-ui.vercel.app/docs/roadmap.html
 
 ## Now
 
-Built and in the [changelog](https://xsenze-ui.vercel.app/docs/changelog.html#unreleased), coming in the next version:
-
-- Customize panels on every part where a setting is worth changing: 126 in all
-- Chart colours and named styles on the Create page
-- Right-to-left languages such as Urdu and Arabic, with a direction switch on every preview
-- Page transitions between the pages of a site, in one small optional stylesheet
+Version 0.14.0 is out. Nothing new is waiting yet; the next steps are below, and every change lands in the [changelog](https://xsenze-ui.vercel.app/docs/changelog.html) first.
 
 ## Next
 
@@ -27,17 +22,18 @@ Built and in the [changelog](https://xsenze-ui.vercel.app/docs/changelog.html#un
 
 ## Done
 
-1. [Version 0.13.0](https://xsenze-ui.vercel.app/docs/changelog.html#v0-13-0)A library: Browse with family guides and Saved lists, 66 sections and 43 app screens, a page builder, Themes, Icons, a Background builder, an AI kit, effects from 26 to 78, and the xsenze command.
-2. [Version 0.12.0](https://xsenze-ui.vercel.app/docs/changelog.html#v0-12-0)More effects: voxel pictures, tape, ink brush, film, a glowing heading, goo reveal, odometer, a project strip, a voice note and paper colours; about, project and contact pages for the portfolio.
-3. [Version 0.11.0](https://xsenze-ui.vercel.app/docs/changelog.html#v0-11-0)The effects pack: an old-TV screen, dot pictures, glitch, water, beads, sway, text scramble, a showcase, a 2.5D scene, side notes and a closing section.
-4. [Version 0.10.0](https://xsenze-ui.vercel.app/docs/changelog.html#v0-10-0)An A to Z page of every part, and the pieces a complete interface kit needs: toggle button, scroll area, alert dialog, file card, steps, radar and radial charts.
-5. [Version 0.9.0](https://xsenze-ui.vercel.app/docs/changelog.html#v0-9-0)A live preview for every part, with light and dark and phone, tablet and desktop widths; parts listed by family.
-6. [Version 0.8.0](https://xsenze-ui.vercel.app/docs/changelog.html#v0-8-0)The tools pack: panels, split view, menu bar, dual list, readouts, colour tools, maths view and code block; settings and certificate templates.
-7. [Version 0.7.0](https://xsenze-ui.vercel.app/docs/changelog.html#v0-7-0)Calendar, hover card, timeline and tree view; chat and quiz in an optional file; the docs home page.
-8. [Version 0.6.0](https://xsenze-ui.vercel.app/docs/changelog.html#v0-6-0)Landing blocks, a stronger data table, charts, the command palette, CDN links and docs search.
-9. [Version 0.5.0](https://xsenze-ui.vercel.app/docs/changelog.html#v0-5-0)Cards, menus, segmented control, popover, bottom sheet, notifications, wizard, carousel, lightbox and a media player.
-10. [Version 0.4.0](https://xsenze-ui.vercel.app/docs/changelog.html#v0-4-0)Motion and data colours, date and time pickers, file upload, slider, rating, one-time code, rich text, and the Create page.
-11. Versions 0.1.0 to 0.3.0Tokens, light and dark themes, forms, buttons, tables, navigation, dialogs, and the sign-in and dashboard templates.
+1. [Version 0.14.0](https://xsenze-ui.vercel.app/docs/changelog.html#v0-14-0)Right-to-left pages with Urdu and Arabic fonts, page transitions, chart colours and named styles on the Create page, and Customize panels on 126 parts.
+2. [Version 0.13.0](https://xsenze-ui.vercel.app/docs/changelog.html#v0-13-0)A library: Browse with family guides and Saved lists, 66 sections and 43 app screens, a page builder, Themes, Icons, a Background builder, an AI kit, effects from 26 to 78, and the xsenze command.
+3. [Version 0.12.0](https://xsenze-ui.vercel.app/docs/changelog.html#v0-12-0)More effects: voxel pictures, tape, ink brush, film, a glowing heading, goo reveal, odometer, a project strip, a voice note and paper colours; about, project and contact pages for the portfolio.
+4. [Version 0.11.0](https://xsenze-ui.vercel.app/docs/changelog.html#v0-11-0)The effects pack: an old-TV screen, dot pictures, glitch, water, beads, sway, text scramble, a showcase, a 2.5D scene, side notes and a closing section.
+5. [Version 0.10.0](https://xsenze-ui.vercel.app/docs/changelog.html#v0-10-0)An A to Z page of every part, and the pieces a complete interface kit needs: toggle button, scroll area, alert dialog, file card, steps, radar and radial charts.
+6. [Version 0.9.0](https://xsenze-ui.vercel.app/docs/changelog.html#v0-9-0)A live preview for every part, with light and dark and phone, tablet and desktop widths; parts listed by family.
+7. [Version 0.8.0](https://xsenze-ui.vercel.app/docs/changelog.html#v0-8-0)The tools pack: panels, split view, menu bar, dual list, readouts, colour tools, maths view and code block; settings and certificate templates.
+8. [Version 0.7.0](https://xsenze-ui.vercel.app/docs/changelog.html#v0-7-0)Calendar, hover card, timeline and tree view; chat and quiz in an optional file; the docs home page.
+9. [Version 0.6.0](https://xsenze-ui.vercel.app/docs/changelog.html#v0-6-0)Landing blocks, a stronger data table, charts, the command palette, CDN links and docs search.
+10. [Version 0.5.0](https://xsenze-ui.vercel.app/docs/changelog.html#v0-5-0)Cards, menus, segmented control, popover, bottom sheet, notifications, wizard, carousel, lightbox and a media player.
+11. [Version 0.4.0](https://xsenze-ui.vercel.app/docs/changelog.html#v0-4-0)Motion and data colours, date and time pickers, file upload, slider, rating, one-time code, rich text, and the Create page.
+12. Versions 0.1.0 to 0.3.0Tokens, light and dark themes, forms, buttons, tables, navigation, dialogs, and the sign-in and dashboard templates.
 
 ## Ask for something
 

@@ -1,4 +1,4 @@
-/*! Xsenze UI Kit charts v0.13.0 | MIT */
+/*! Xsenze UI Kit charts v0.14.0 | MIT */
 
 // src/js/format.js
 var LOCALE = "en-IN";

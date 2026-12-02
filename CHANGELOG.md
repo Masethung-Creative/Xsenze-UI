@@ -2,7 +2,9 @@
 
 This project follows semantic versioning.
 
-## Unreleased
+## 0.14.0 (3 Dec 2026)
+
+Right-to-left languages with Urdu and Arabic fonts, page transitions, chart colours and named styles on the Create page, and Customize panels on every part where a setting is worth changing.
 
 - Docs: Customize panels on 69 more examples, 126 in all: every part where a setting is worth changing, across Components, Forms, Effects and Tools, from navigation bars, menus, dialogs, tables, the calendar and the carousel to backgrounds, old-TV screens, picture effects, text in motion, the state map and the split view. The parts left without one (command palette, validation, rating, dot picture, wipe, unveil, sound, paper texture and page cover) have nothing to set that the example does not already show.
 
