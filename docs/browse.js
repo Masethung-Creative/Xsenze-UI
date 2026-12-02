@@ -62,6 +62,43 @@
     } catch {}
   };
 
+  // ---- about a family: what it is for, which to pick, questions and the families near it (docs/families.js) ----
+  const about = document.createElement('section');
+  about.className = 'doc-browse__about';
+  about.setAttribute('aria-live', 'polite');
+  grid.before(about);
+  const site = window.XZ_SITE || {};
+  const familyName = (key) => {
+    const [area, id] = key.split(':');
+    const f = site.parts?.[area]?.families.find((x) => x[1] === id);
+    return f ? { name: f[0], area: site.parts[area].label || area, n: f[2].length } : null;
+  };
+  const FILES = {
+    effects: 'The main pair, xsenze.min.css and xsenze.min.js, and the effects pair, xsenze-fx.min.css and xsenze-fx.min.js, after them.',
+    tools: 'The main pair, xsenze.min.css and xsenze.min.js, and the tools pair, xsenze-tools.min.css and xsenze-tools.min.js, after them.',
+  };
+  const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const showAbout = () => {
+    const info = state.family && window.XZ_FAMILIES?.[state.family];
+    const fam = state.family && familyName(state.family);
+    about.hidden = !(info && fam);
+    if (about.hidden) return (about.innerHTML = '');
+    const [line, pick, related] = info;
+    const area = state.family.split(':')[0];
+    const files = FILES[area] || 'Only the main pair, xsenze.min.css and xsenze.min.js. A badge on a part says when it needs an optional file as well, such as the charts file.';
+    const qa = [
+      ['Which one should I pick?', pick],
+      ['Which files does it need?', files],
+      ['How do I add one?', 'Open a part, check it in light and dark and at each width, then press Copy code, or Copy for AI to hand it to a coding tool. It is plain HTML, so it works in PHP, any framework or a static page.'],
+    ];
+    const near = related.map((k) => [k, familyName(k)]).filter(([, f]) => f);
+    about.innerHTML = `<p class="xz-overline">${esc(fam.area)} · ${fam.n} ${fam.n === 1 ? 'part' : 'parts'}</p>
+      <h2 class="doc-browse__about-title">${esc(fam.name)}</h2>
+      <p class="doc-browse__about-line">${esc(line)}</p>
+      <div class="xz-accordion">${qa.map(([q, a]) => `<details class="xz-accordion__item"><summary class="xz-accordion__trigger">${esc(q)}</summary><div class="xz-accordion__content">${esc(a)}</div></details>`).join('')}</div>
+      ${near.length ? `<p class="doc-browse__about-near"><span>Near it:</span> ${near.map(([k, f]) => `<button class="xz-chip" type="button" data-family="${esc(k)}">${esc(f.name)} <small>${esc(f.area)}</small></button>`).join(' ')}</p>` : ''}`;
+  };
+
   const press = (chips, on) => chips.forEach((c) => c.setAttribute('aria-pressed', String(on(c))));
   const rank = {
     kind: (a, b) => order.get(a) - order.get(b),
@@ -101,6 +138,7 @@
     const query = p.toString();
     history.replaceState(history.state, '', `${location.pathname}${query ? `?${query}` : ''}`);
     remember(shown);
+    showAbout();
   };
 
   box.addEventListener('click', (e) => {
@@ -110,7 +148,10 @@
       Object.assign(state, { area: '', family: '', q: '', fresh: false });
       q.value = '';
     } else if (chip.hasAttribute('data-new')) state.fresh = !state.fresh;
-    else if (chip.hasAttribute('data-family')) state.family = chip.dataset.family;
+    else if (chip.hasAttribute('data-family')) {
+      state.family = chip.dataset.family;
+      if (state.family) state.area = state.family.split(':')[0];
+    }
     else {
       state.area = chip.dataset.area;
       state.family = '';

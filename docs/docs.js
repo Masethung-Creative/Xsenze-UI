@@ -440,33 +440,7 @@
     });
     show();
   }
-  // The Saved page: every saved part as a card, with Remove.
-  const savedBox = document.querySelector('[data-doc-saved]');
-  if (savedBox) {
-    const ul = savedBox.querySelector('.doc-saved__list');
-    const out = savedBox.querySelector('[data-doc-saved-count]');
-    const clear = savedBox.querySelector('[data-doc-saved-clear]');
-    const none = savedBox.querySelector('.doc-saved__empty');
-    const text = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;');
-    const draw = () => {
-      const list = readSaved().filter((x) => typeof x.href === 'string' && /^[\w-]+\/[\w-]+\.html$/.test(x.href));
-      ul.innerHTML = list.map((x) => `<li class="doc-tile"><a class="doc-tile__link" href="${base}${x.href}"><span class="doc-tile__name">${text(x.title)}</span></a><p class="doc-tile__where">${text(x.where || '')}</p><p class="doc-tile__actions"><button class="xz-btn xz-btn--ghost xz-btn--sm" type="button" data-unsave="${text(x.href)}"><i data-xz-icon="x" data-size="sm"></i>Remove</button></p></li>`).join('');
-      out.textContent = list.length ? `${list.length} saved` : 'Nothing saved yet';
-      none.hidden = list.length > 0;
-      clear.hidden = !list.length;
-      window.Xsenze?.init?.(ul);
-    };
-    savedBox.addEventListener('click', (e) => {
-      const un = e.target.closest('[data-unsave]');
-      if (un) writeSaved(readSaved().filter((x) => x.href !== un.dataset.unsave));
-      else if (e.target.closest('[data-doc-saved-clear]')) writeSaved([]);
-      else return;
-      draw();
-    });
-    // The kit may not have loaded yet; draw again once it has, for the icons.
-    draw();
-    addEventListener('load', draw);
-  }
+  // The Saved page, with its lists and shared links, is drawn by saved.js.
 
   // Opened from the Browse page (?from=browse): Previous and Next step through those results, and a link goes back to them.
   if (part && new URLSearchParams(location.search).get('from') === 'browse') {

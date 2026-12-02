@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="docs.css">
 <script src="site.generated.js" defer></script>
 <script src="docs.js" defer></script>
+<script src="saved.js" defer></script>
 <script src="../dist/xsenze.js" defer></script>
 </head>
 <body class="doc" data-page="saved">
@@ -21,10 +22,14 @@
 <header class="doc-hero">
   <p class="xz-overline">Saved</p>
   <h1 class="xz-h1">Your shortlist</h1>
-  <p class="xz-lead">Press Save on any part, section or screen and it waits here. The list is kept in this browser only, with nothing sent anywhere.</p>
+  <p class="xz-lead">Press Save on any part, section or screen and it waits here. Sort them into lists, and share a list as a link. Everything is kept in this browser; a shared link carries only the list.</p>
 </header>
 
 <div class="doc-saved" data-doc-saved>
+  <section class="doc-saved__shared" data-saved-shared hidden aria-label="A list shared with you"></section>
+  <div class="doc-saved__chips" data-saved-lists role="group" aria-label="Lists"></div>
+  <div class="doc-saved__tools" data-saved-tools></div>
+  <p class="xz-sr-only" role="status" data-saved-status></p>
   <div class="doc-browse__bar">
     <p class="doc-browse__count" role="status" data-doc-saved-count>Nothing saved yet</p>
     <button class="xz-btn xz-btn--ghost xz-btn--sm" type="button" data-doc-saved-clear hidden><i data-xz-icon="trash-2" data-size="sm"></i>Clear all</button>
