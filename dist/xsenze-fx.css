@@ -953,3 +953,75 @@ button.xz-hud__chip:focus-visible { outline: 2px solid var(--xz-focus); outline-
 @media (prefers-reduced-motion: reduce) {
   :is(.xz-dock__item, .xz-announce--glow, .xz-announce .xz-icon, .xz-ringline__dot) { animation: none; transition: none; }
 }
+
+/* ---- fx/more ---- */
+/* ---------- Buttons, fields, text and backgrounds with a little more life ---------- */
+/* Special buttons, added to a kit button. */
+.xz-btn--shimmer { position: relative; overflow: hidden; isolation: isolate; }
+.xz-btn--shimmer::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(110deg, transparent 35%, rgb(255 255 255 / 0.35) 50%, transparent 65%) -150% 0 / 250% 100% no-repeat; animation: xz-btn-shimmer 3.2s ease-in-out infinite; }
+@keyframes xz-btn-shimmer { 0%, 40% { background-position: 150% 0; } 100% { background-position: -150% 0; } }
+.xz-btn--glow { border-color: transparent; background: linear-gradient(var(--xz-surface), var(--xz-surface)) padding-box, conic-gradient(from var(--_a, 0deg), var(--xz-border), var(--xz-accent-2), var(--xz-border) 35%) border-box; animation: xz-announce-turn 3.5s linear infinite; }
+.xz-btn--glow:hover { box-shadow: 0 0 1.25rem color-mix(in srgb, var(--xz-accent-2) 35%, transparent); }
+.xz-btn--fill { position: relative; overflow: hidden; isolation: isolate; transition: color 0.35s; }
+.xz-btn--fill::before { content: ""; position: absolute; inset: -40% -10%; z-index: -1; background: var(--xz-accent); border-radius: 45% 50% 0 0; transform: translateY(105%); transition: transform 0.55s cubic-bezier(0.3, 0.9, 0.3, 1); }
+.xz-btn--fill:is(:hover, :focus-visible) { color: var(--xz-on-accent); }
+.xz-btn--fill:is(:hover, :focus-visible)::before { transform: translateY(0); }
+.xz-btn--slide { gap: 0; }
+.xz-btn--slide .xz-icon:last-child { width: 0; margin-inline-start: 0; opacity: 0; transform: translateX(-0.5rem); transition: width 0.25s, margin 0.25s, opacity 0.25s, transform 0.25s; }
+.xz-btn--slide:is(:hover, :focus-visible) .xz-icon:last-child { width: 1rem; margin-inline-start: var(--xz-space-2); opacity: 1; transform: none; }
+/* Hold to confirm (data-xz-hold): the fill grows while the button is held. */
+.xz-btn[data-xz-hold] { position: relative; overflow: hidden; isolation: isolate; }
+.xz-btn[data-xz-hold]::before { content: ""; position: absolute; inset: 0; z-index: -1; background: color-mix(in srgb, currentColor 22%, transparent); transform-origin: 0 50%; transform: scaleX(var(--_hold, 0)); }
+.xz-btn[data-xz-hold].is-holding::before { transition: transform var(--_time, 1.2s) linear; transform: scaleX(1); }
+.xz-btn[data-xz-hold].is-done::before { transform: scaleX(1); }
+
+/* Border light (xz-borderlight): a light that runs round the edge of a card or a field. */
+.xz-borderlight { border: 1px solid transparent; background: linear-gradient(var(--_fill, var(--xz-surface)), var(--_fill, var(--xz-surface))) padding-box, conic-gradient(from var(--_a, 0deg), transparent 0 70%, var(--xz-accent-2) 85%, transparent) border-box, linear-gradient(var(--xz-border), var(--xz-border)) border-box; animation: xz-announce-turn var(--xz-light-time, 4s) linear infinite; }
+.xz-borderlight--focus { animation-play-state: paused; background: linear-gradient(var(--_fill, var(--xz-surface)), var(--_fill, var(--xz-surface))) padding-box, linear-gradient(var(--xz-border), var(--xz-border)) border-box; }
+.xz-borderlight--focus:focus-within { animation-play-state: running; background: linear-gradient(var(--_fill, var(--xz-surface)), var(--_fill, var(--xz-surface))) padding-box, conic-gradient(from var(--_a, 0deg), transparent 0 60%, var(--xz-accent-2) 80%, transparent) border-box, linear-gradient(var(--xz-border-strong), var(--xz-border-strong)) border-box; }
+
+/* Glowing search (xz-searchglow): a soft light around the search box while it has focus. */
+.xz-searchglow { position: relative; border-radius: var(--xz-radius-control); transition: box-shadow 0.3s; }
+.xz-searchglow:focus-within { box-shadow: 0 0 0 1px var(--xz-accent-2), 0 0 1.5rem color-mix(in srgb, var(--xz-accent-2) 35%, transparent); }
+.xz-searchglow .xz-input { transition: border-color 0.3s; }
+
+/* Voice input (data-xz-voice): a microphone button with a sound wave while it listens. */
+.xz-voice { display: inline-flex; align-items: center; gap: var(--xz-space-2); }
+.xz-voice__wave { display: none; align-items: center; gap: 2px; height: 1.25rem; }
+.xz-voice__wave i { width: 3px; height: 30%; border-radius: 2px; background: currentColor; animation: xz-voice 0.9s ease-in-out infinite; }
+.xz-voice__wave i:nth-child(2) { animation-delay: 0.15s; }
+.xz-voice__wave i:nth-child(3) { animation-delay: 0.3s; }
+.xz-voice__wave i:nth-child(4) { animation-delay: 0.45s; }
+.xz-voice__wave i:nth-child(5) { animation-delay: 0.6s; }
+.xz-voice.is-listening .xz-voice__wave { display: inline-flex; }
+.xz-voice.is-listening [data-xz-voice] { color: var(--xz-danger-text); }
+@keyframes xz-voice { 50% { height: 100%; } }
+
+/* Thinking (xz-thinking): an assistant working on an answer, with a turning mark and words that shimmer. */
+.xz-thinking { display: inline-flex; align-items: center; gap: var(--xz-space-2); color: var(--xz-text-muted); font-size: var(--xz-font-size-sm); }
+.xz-thinking::before { content: ""; width: 1rem; height: 1rem; border-radius: 50%; background: conic-gradient(var(--xz-accent-2), transparent 70%); -webkit-mask: radial-gradient(circle, transparent 40%, #000 42%); mask: radial-gradient(circle, transparent 40%, #000 42%); animation: xz-spin 1s linear infinite; }
+.xz-thinking__text { color: transparent; background: linear-gradient(100deg, var(--xz-text-muted) 40%, var(--xz-text) 50%, var(--xz-text-muted) 60%) 0 0 / 250% 100%; -webkit-background-clip: text; background-clip: text; animation: xz-shine 2.2s linear infinite; }
+@keyframes xz-spin { to { transform: rotate(360deg); } }
+
+/* Text: gradient words, a highlight that sweeps in on hover, and letters that grow heavier near the pointer. */
+.xz-gradtext { color: transparent; background: linear-gradient(90deg, var(--xz-accent-2), var(--xz-text) 55%, var(--xz-accent-2)) 0 0 / 200% 100%; -webkit-background-clip: text; background-clip: text; }
+.xz-gradtext--move { animation: xz-gradtext 6s linear infinite; }
+@keyframes xz-gradtext { to { background-position: 200% 0; } }
+.xz-hilite { background: linear-gradient(color-mix(in srgb, var(--xz-accent-2) 35%, transparent), color-mix(in srgb, var(--xz-accent-2) 35%, transparent)) 0 85% / 0% 40% no-repeat; transition: background-size 0.45s cubic-bezier(0.3, 0.9, 0.3, 1); }
+:is(.xz-hilite:hover, a:hover .xz-hilite, .xz-hilite:focus-visible, .xz-hilite.is-on) { background-size: 100% 40%; }
+.xz-weight__unit { display: inline-block; font-variation-settings: "wght" var(--_w, 400); font-weight: var(--_w, 400); transition: font-variation-settings 0.12s, font-weight 0.12s; white-space: pre; }
+
+/* Count-up (data-xz-countup): a number counts up to its value when it comes on screen. */
+.xz-countup__shown { font-variant-numeric: tabular-nums; }
+
+/* Canvas backgrounds (data-xz-canvasbg="waves | lines | dots"): drawn behind the box's content. */
+.xz-canvasbg { position: relative; isolation: isolate; overflow: hidden; }
+.xz-canvasbg > canvas { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }
+
+[data-xz-motion="off"] :is(.xz-btn--glow, .xz-btn--slide .xz-icon, .xz-borderlight, .xz-voice__wave i, .xz-thinking__text, .xz-gradtext--move, .xz-hilite, .xz-weight__unit), [data-xz-motion="off"] .xz-btn--shimmer::after, [data-xz-motion="off"] .xz-btn--fill::before, [data-xz-motion="off"] .xz-thinking::before { animation: none; transition: none; }
+@media (prefers-reduced-motion: reduce) {
+  :is(.xz-btn--glow, .xz-btn--slide .xz-icon, .xz-borderlight, .xz-voice__wave i, .xz-thinking__text, .xz-gradtext--move, .xz-hilite, .xz-weight__unit), .xz-btn--shimmer::after, .xz-btn--fill::before, .xz-thinking::before { animation: none; transition: none; }
+}
+@media (forced-colors: active) {
+  .xz-gradtext, .xz-thinking__text { color: CanvasText; background: none; }
+}

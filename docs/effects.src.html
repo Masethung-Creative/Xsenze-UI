@@ -360,6 +360,26 @@
   <p>It follows a mouse or pen, not a finger, and stands still with less motion.</p>
 </section>
 
+<!-- ================= CANVAS BACKGROUNDS ================= -->
+<section class="doc-section" id="canvas-backgrounds">
+  <h2>Canvas backgrounds</h2>
+  <p>Light moving backgrounds drawn on a canvas behind a box: soft waves, flowing lines or a surface of dots. They use the text colour and the brand orange, so they suit both themes.</p>
+  <div class="doc-example" data-layout="block" data-doc-custom='[{"label":"First kind","type":"select","el":"[data-xz-canvasbg]","attr":"data-xz-canvasbg","options":[["waves","Waves"],["lines","Flowing lines"],["dots","Dotted surface"]]}]'>
+    <div class="xz-grid" style="width: 100%">
+      <div class="xz-col-12 xz-col-md-4" data-xz-canvasbg="waves" style="min-height: 12rem; display: grid; place-items: end start; padding: var(--xz-space-4); border: 1px solid var(--xz-border); border-radius: var(--xz-radius-surface)"><strong>Waves</strong></div>
+      <div class="xz-col-12 xz-col-md-4" data-xz-canvasbg="lines" style="min-height: 12rem; display: grid; place-items: end start; padding: var(--xz-space-4); border: 1px solid var(--xz-border); border-radius: var(--xz-radius-surface)"><strong>Flowing lines</strong></div>
+      <div class="xz-col-12 xz-col-md-4" data-xz-canvasbg="dots" style="min-height: 12rem; display: grid; place-items: end start; padding: var(--xz-space-4); border: 1px solid var(--xz-border); border-radius: var(--xz-radius-surface)"><strong>Dotted surface</strong></div>
+    </div>
+  </div>
+  <div class="doc-table-wrap"><table class="doc-table">
+    <thead><tr><th>Class or attribute</th><th>Use</th></tr></thead>
+    <tbody>
+      <tr><td><code>data-xz-canvasbg</code></td><td>On the box: <code>waves</code>, <code>lines</code> or <code>dots</code>. Its content stays on top.</td></tr>
+    </tbody>
+  </table></div>
+  <p>They draw only while on screen. With less motion they show one still frame.</p>
+</section>
+
 <!-- ================= FAMILY: PICTURES ================= -->
 <p class="doc-family-label" id="family-pictures">Pictures</p>
 <!-- ================= OLD-TV SCREEN ================= -->
@@ -1621,6 +1641,135 @@
   <p>Built from the table, which stays for screen readers, and a Show as a table button brings it back for everyone. Tiles with no row stay grey. The tiles are drawn in the kit, with no map service and no download.</p>
 </section>
 
+<!-- ================= FAMILY: BUTTONS AND FIELDS ================= -->
+<p class="doc-family-label" id="family-buttons-and-fields">Buttons and fields</p>
+<!-- ================= SPECIAL BUTTONS ================= -->
+<section class="doc-section" id="special-buttons">
+  <h2>Special buttons</h2>
+  <p>Kit buttons with one extra touch, for the one action a page is about: a shimmer that passes now and then, a light running round the edge, a fill that rises on hover, or an arrow that slides in.</p>
+  <div class="doc-example" data-layout="block" data-doc-custom='[{"label":"First button","type":"select","el":".xz-btn:first-child","class":true,"options":[["xz-btn--shimmer","Shimmer"],["xz-btn--glow","Glow"],["xz-btn--fill","Fill"],["","Plain"]]},{"label":"Words","type":"text","el":".xz-btn:first-child","text":true}]'>
+    <div class="xz-row xz-gap-3" style="flex-wrap: wrap; justify-content: center">
+      <button class="xz-btn xz-btn--primary xz-btn--shimmer" type="button">Apply now</button>
+      <button class="xz-btn xz-btn--glow" type="button"><i data-xz-icon="zap" data-size="sm"></i>Try it free</button>
+      <button class="xz-btn xz-btn--fill" type="button">Book a visit</button>
+      <a class="xz-btn xz-btn--ghost xz-btn--slide" href="#special-buttons">See all courses<i data-xz-icon="arrow-right" data-size="sm"></i></a>
+    </div>
+  </div>
+  <div class="doc-table-wrap"><table class="doc-table">
+    <thead><tr><th>Class or attribute</th><th>Use</th></tr></thead>
+    <tbody>
+      <tr><td><code>xz-btn--shimmer</code></td><td>A band of light crosses the button every few seconds. Best on a primary button.</td></tr>
+      <tr><td><code>xz-btn--glow</code></td><td>A light runs round the edge, and a glow on hover.</td></tr>
+      <tr><td><code>xz-btn--fill</code></td><td>The brand colour rises from the bottom on hover or focus.</td></tr>
+      <tr><td><code>xz-btn--slide</code></td><td>The last icon slides in on hover or focus.</td></tr>
+    </tbody>
+  </table></div>
+  <p>One of these per screen is plenty. All stand still with less motion, and keep the normal button's focus ring and contrast.</p>
+</section>
+
+<!-- ================= HOLD TO CONFIRM ================= -->
+<section class="doc-section" id="hold-confirm">
+  <h2>Hold to confirm</h2>
+  <p>A button that acts only after it is held down, for something hard to undo, such as cancelling a batch. The fill shows how long is left. Enter or Space can be held the same way.</p>
+  <div class="doc-example" data-layout="block" data-doc-custom='[{"label":"Hold for","type":"range","el":"[data-xz-hold]","attr":"data-xz-hold","min":600,"max":3000,"step":100,"value":"1500","unit":" ms"}]'>
+    <button class="xz-btn xz-btn--danger" type="button" data-xz-hold="1500"><i data-xz-icon="trash-2" data-size="sm"></i>Hold to cancel the batch</button>
+  </div>
+  <div class="doc-table-wrap"><table class="doc-table">
+    <thead><tr><th>Class or attribute</th><th>Use</th></tr></thead>
+    <tbody>
+      <tr><td><code>data-xz-hold</code></td><td>On a button: how long to hold, in milliseconds (1200).</td></tr>
+      <tr><td><code>xz:hold</code></td><td>Event when the hold is done; a normal click follows.</td></tr>
+    </tbody>
+  </table></div>
+  <p>Say "Hold to …" in the words, so people know what to do. A short press does nothing. For a choice that also needs words, use a confirm dialog instead.</p>
+</section>
+
+<!-- ================= BORDER LIGHT ================= -->
+<section class="doc-section" id="border-light">
+  <h2>Border light</h2>
+  <p>A light that runs round the edge of a card or a field. <code class="xz-code">xz-borderlight--focus</code> runs it only while the field inside has focus.</p>
+  <div class="doc-example" data-layout="block" data-doc-custom='[{"label":"One turn","type":"range","el":".xz-borderlight","var":"--xz-light-time","min":1.5,"max":10,"step":0.5,"value":"4","unit":"s"}]'>
+    <div class="xz-grid" style="width: 100%">
+      <article class="xz-card xz-col-12 xz-col-md-6 xz-borderlight"><div class="xz-card__body"><p class="xz-overline">Featured</p><strong class="xz-h4">Data Analytics, Batch B-15</strong><p class="xz-small xz-text-muted">Starts 5 January · 12 seats left</p></div></article>
+      <div class="xz-field xz-col-12 xz-col-md-6"><label class="xz-label" for="bl-mail">Email for updates</label><div class="xz-borderlight xz-borderlight--focus" style="border-radius: var(--xz-radius-control)"><input class="xz-input" id="bl-mail" type="email" placeholder="you@example.com" style="border-color: transparent"></div></div>
+    </div>
+  </div>
+  <div class="doc-table-wrap"><table class="doc-table">
+    <thead><tr><th>Class or attribute</th><th>Use</th></tr></thead>
+    <tbody>
+      <tr><td><code>xz-borderlight</code></td><td>On a card or a box around a field.</td></tr>
+      <tr><td><code>xz-borderlight--focus</code></td><td>Runs the light only while something inside has focus.</td></tr>
+      <tr><td><code>--xz-light-time</code></td><td>Time for one turn (4s).</td></tr>
+    </tbody>
+  </table></div>
+  <p>CSS only. It stands still with less motion.</p>
+</section>
+
+<!-- ================= GLOWING SEARCH ================= -->
+<section class="doc-section" id="glow-search">
+  <h2>Glowing search</h2>
+  <p>A search box that lights up softly while it has focus, and types out examples of what to search for while it is empty.</p>
+  <div class="doc-example" data-layout="block" data-doc-custom='[{"label":"Examples","type":"text","el":"#gs-q","attr":"data-xz-hints"}]'>
+    <form class="xz-searchglow" role="search" action="#glow-search" style="width: min(100%, 28rem)">
+      <div class="xz-input-group">
+        <i data-xz-icon="search" data-size="sm" class="xz-input-group__icon"></i>
+        <label class="xz-sr-only" for="gs-q">Search the school site</label>
+        <input class="xz-input" id="gs-q" type="search" placeholder="Search for " data-xz-hints="fees for Class 6|bus routes|the exam timetable|holiday list">
+      </div>
+    </form>
+  </div>
+  <div class="doc-table-wrap"><table class="doc-table">
+    <thead><tr><th>Class or attribute</th><th>Use</th></tr></thead>
+    <tbody>
+      <tr><td><code>xz-searchglow</code></td><td>On the form or box around the search field.</td></tr>
+      <tr><td><code>data-xz-hints</code></td><td>On the input: examples separated by <code>|</code>. They are typed after its placeholder.</td></tr>
+    </tbody>
+  </table></div>
+  <p>The examples only change the placeholder, and stop while the field has focus or text. With less motion the placeholder stays still.</p>
+</section>
+
+<!-- ================= VOICE INPUT ================= -->
+<section class="doc-section" id="voice-input">
+  <h2>Voice input</h2>
+  <p>A microphone button beside a field that writes what is said into it, with a sound wave while it listens. It shows only where the browser can listen, and Indian English is the default.</p>
+  <div class="doc-example" data-layout="block">
+    <div class="xz-field" style="width: min(100%, 28rem)">
+      <label class="xz-label" for="vi-q">Ask the help desk</label>
+      <div class="xz-row xz-gap-2 xz-voice">
+        <input class="xz-input" id="vi-q" type="text" placeholder="Type or speak your question">
+        <button class="xz-btn xz-btn--icon" type="button" data-xz-voice="#vi-q" aria-label="Speak your question"><i data-xz-icon="mic"></i></button>
+      </div>
+    </div>
+  </div>
+  <div class="doc-table-wrap"><table class="doc-table">
+    <thead><tr><th>Class or attribute</th><th>Use</th></tr></thead>
+    <tbody>
+      <tr><td><code>xz-voice</code></td><td>On the row that holds the field and the button.</td></tr>
+      <tr><td><code>data-xz-voice</code></td><td>On the button: a selector for the field to fill.</td></tr>
+      <tr><td><code>lang</code></td><td>On the button, to listen in another language, such as <code>hi-IN</code>.</td></tr>
+      <tr><td><code>xz:voice</code></td><td>Event with <code>{ text }</code> when a phrase is finished.</td></tr>
+    </tbody>
+  </table></div>
+  <p>The browser asks before it uses the microphone. Typing always works; the button is an extra.</p>
+</section>
+
+<!-- ================= THINKING ================= -->
+<section class="doc-section" id="thinking">
+  <h2>Thinking</h2>
+  <p>What an assistant shows while it works on an answer: a turning mark and words that shimmer. Put it where the answer will appear.</p>
+  <div class="doc-example" data-layout="block" data-doc-custom='[{"label":"Words","type":"text","el":".xz-thinking__text","text":true}]'>
+    <p class="xz-thinking" role="status"><span class="xz-thinking__text">Checking the fee records for Class 6…</span></p>
+  </div>
+  <div class="doc-table-wrap"><table class="doc-table">
+    <thead><tr><th>Class or attribute</th><th>Use</th></tr></thead>
+    <tbody>
+      <tr><td><code>xz-thinking</code></td><td>On the line, with <code>role="status"</code> so the words are read once.</td></tr>
+      <tr><td><code>xz-thinking__text</code></td><td>The words, which shimmer.</td></tr>
+    </tbody>
+  </table></div>
+  <p>Say what is happening, not just "Loading". With less motion both stand still.</p>
+</section>
+
 <!-- ================= FAMILY: SHOWCASES ================= -->
 <p class="doc-family-label" id="family-showcases">Showcases</p>
 <!-- ================= SHOWCASE ================= -->
@@ -1853,6 +2002,77 @@
     </tbody>
   </table></div>
   <p>Use it once on a page, for the words that matter most.</p>
+</section>
+
+<!-- ================= GRADIENT TEXT ================= -->
+<section class="doc-section" id="gradient-text">
+  <h2>Gradient text</h2>
+  <p>Words in a band of the brand orange and the text colour, for one word in a heading. <code class="xz-code">xz-gradtext--move</code> lets the band drift.</p>
+  <div class="doc-example" data-layout="block" data-doc-custom='[{"label":"Moves","type":"switch","el":".xz-gradtext","class":"xz-gradtext--move"},{"label":"Words","type":"text","el":".xz-gradtext","text":true}]'>
+    <h3 class="xz-h1" style="margin: 0">Every child <span class="xz-gradtext xz-gradtext--move">known by name</span></h3>
+  </div>
+  <div class="doc-table-wrap"><table class="doc-table">
+    <thead><tr><th>Class or attribute</th><th>Use</th></tr></thead>
+    <tbody>
+      <tr><td><code>xz-gradtext</code></td><td>On a few words.</td></tr>
+      <tr><td><code>xz-gradtext--move</code></td><td>The band drifts slowly.</td></tr>
+    </tbody>
+  </table></div>
+  <p>Keep it to a few large words, so they stay easy to read. In high contrast mode the words take the plain text colour.</p>
+</section>
+
+<!-- ================= HIGHLIGHT ================= -->
+<section class="doc-section" id="highlight">
+  <h2>Highlight</h2>
+  <p>A marker stroke that sweeps under words when the pointer is on them or their link, or when the script adds <code class="xz-code">is-on</code>.</p>
+  <div class="doc-example" data-layout="block">
+    <p class="xz-h3" style="margin: 0">Fees are <a href="#highlight" style="color: inherit; text-decoration: none"><span class="xz-hilite">paid in three parts</span></a>, with no extra charge.</p>
+  </div>
+  <div class="doc-table-wrap"><table class="doc-table">
+    <thead><tr><th>Class or attribute</th><th>Use</th></tr></thead>
+    <tbody>
+      <tr><td><code>xz-hilite</code></td><td>On the words.</td></tr>
+      <tr><td><code>is-on</code></td><td>Shows the stroke without a hover.</td></tr>
+    </tbody>
+  </table></div>
+  <p>CSS only. With less motion the stroke appears at once.</p>
+</section>
+
+<!-- ================= WEIGHT NEAR THE POINTER ================= -->
+<section class="doc-section" id="weight">
+  <h2>Weight near the pointer</h2>
+  <p>Letters that grow heavier as the pointer comes near, for a large, short heading. It needs a font with a weight axis, such as the kit's Space Grotesk.</p>
+  <div class="doc-example" data-layout="block">
+    <p class="xz-h1" data-xz-weight="300 700" style="margin: 0">Open day</p>
+  </div>
+  <div class="doc-table-wrap"><table class="doc-table">
+    <thead><tr><th>Class or attribute</th><th>Use</th></tr></thead>
+    <tbody>
+      <tr><td><code>data-xz-weight</code></td><td>On the heading: the lightest and heaviest weight (300 700).</td></tr>
+    </tbody>
+  </table></div>
+  <p>The heading is read as a whole. A mouse or pen only; touch and less motion leave it as it is.</p>
+</section>
+
+<!-- ================= COUNT-UP ================= -->
+<section class="doc-section" id="count-up">
+  <h2>Count-up</h2>
+  <p>A number that counts up to its value when it comes on screen, in Indian grouping. The real number is in the markup, so it reads right without the script.</p>
+  <div class="doc-example" data-layout="block">
+    <dl class="xz-row xz-gap-6" style="flex-wrap: wrap; margin: 0">
+      <div><dt class="xz-small xz-text-muted">Students</dt><dd class="xz-h2" style="margin: 0" data-xz-countup>1,240</dd></div>
+      <div><dt class="xz-small xz-text-muted">Fees collected</dt><dd class="xz-h2" style="margin: 0" data-xz-countup>₹12,50,000</dd></div>
+      <div><dt class="xz-small xz-text-muted">Pass rate</dt><dd class="xz-h2" style="margin: 0" data-xz-countup>98.4%</dd></div>
+      <div><dt class="xz-small xz-text-muted">Founded</dt><dd class="xz-h2" style="margin: 0" data-xz-countup>1998</dd></div>
+    </dl>
+  </div>
+  <div class="doc-table-wrap"><table class="doc-table">
+    <thead><tr><th>Class or attribute</th><th>Use</th></tr></thead>
+    <tbody>
+      <tr><td><code>data-xz-countup</code></td><td>On the element holding the number: how long to count, in milliseconds (1400).</td></tr>
+    </tbody>
+  </table></div>
+  <p>Screen readers read the final number once. With less motion the number shows at once.</p>
 </section>
 
 <!-- ================= FAMILY: NOTES AND MARKS ================= -->

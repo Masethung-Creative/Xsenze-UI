@@ -7643,6 +7643,29 @@ It follows a mouse or pen, not a finger, and stands still with less motion.
 
 ---
 
+# Canvas backgrounds
+
+Effects › Backgrounds. Page with live previews: https://xsenze-ui.vercel.app/docs/effects/canvas-backgrounds.html
+
+
+Light moving backgrounds drawn on a canvas behind a box: soft waves, flowing lines or a surface of dots. They use the text colour and the brand orange, so they suit both themes.
+
+```html
+<div class="xz-grid" style="width: 100%">
+  <div class="xz-col-12 xz-col-md-4" data-xz-canvasbg="waves" style="min-height: 12rem; display: grid; place-items: end start; padding: var(--xz-space-4); border: 1px solid var(--xz-border); border-radius: var(--xz-radius-surface)"><strong>Waves</strong></div>
+  <div class="xz-col-12 xz-col-md-4" data-xz-canvasbg="lines" style="min-height: 12rem; display: grid; place-items: end start; padding: var(--xz-space-4); border: 1px solid var(--xz-border); border-radius: var(--xz-radius-surface)"><strong>Flowing lines</strong></div>
+  <div class="xz-col-12 xz-col-md-4" data-xz-canvasbg="dots" style="min-height: 12rem; display: grid; place-items: end start; padding: var(--xz-space-4); border: 1px solid var(--xz-border); border-radius: var(--xz-radius-surface)"><strong>Dotted surface</strong></div>
+</div>
+```
+
+| Class or attribute | Use |
+| --- | --- |
+| `data-xz-canvasbg` | On the box: `waves`, `lines` or `dots`. Its content stays on top. |
+
+They draw only while on screen. With less motion they show one still frame.
+
+---
+
 # Old-TV screen
 
 Effects › Pictures. Page with live previews: https://xsenze-ui.vercel.app/docs/effects/crt.html
@@ -8996,6 +9019,151 @@ Built from the table, which stays for screen readers, and a Show as a table butt
 
 ---
 
+# Special buttons
+
+Effects › Buttons and fields. Page with live previews: https://xsenze-ui.vercel.app/docs/effects/special-buttons.html
+
+
+Kit buttons with one extra touch, for the one action a page is about: a shimmer that passes now and then, a light running round the edge, a fill that rises on hover, or an arrow that slides in.
+
+```html
+<div class="xz-row xz-gap-3" style="flex-wrap: wrap; justify-content: center">
+  <button class="xz-btn xz-btn--primary xz-btn--shimmer" type="button">Apply now</button>
+  <button class="xz-btn xz-btn--glow" type="button"><i data-xz-icon="zap" data-size="sm"></i>Try it free</button>
+  <button class="xz-btn xz-btn--fill" type="button">Book a visit</button>
+  <a class="xz-btn xz-btn--ghost xz-btn--slide" href="#special-buttons">See all courses<i data-xz-icon="arrow-right" data-size="sm"></i></a>
+</div>
+```
+
+| Class or attribute | Use |
+| --- | --- |
+| `xz-btn--shimmer` | A band of light crosses the button every few seconds. Best on a primary button. |
+| `xz-btn--glow` | A light runs round the edge, and a glow on hover. |
+| `xz-btn--fill` | The brand colour rises from the bottom on hover or focus. |
+| `xz-btn--slide` | The last icon slides in on hover or focus. |
+
+One of these per screen is plenty. All stand still with less motion, and keep the normal button's focus ring and contrast.
+
+---
+
+# Hold to confirm
+
+Effects › Buttons and fields. Page with live previews: https://xsenze-ui.vercel.app/docs/effects/hold-confirm.html
+
+
+A button that acts only after it is held down, for something hard to undo, such as cancelling a batch. The fill shows how long is left. Enter or Space can be held the same way.
+
+```html
+<button class="xz-btn xz-btn--danger" type="button" data-xz-hold="1500"><i data-xz-icon="trash-2" data-size="sm"></i>Hold to cancel the batch</button>
+```
+
+| Class or attribute | Use |
+| --- | --- |
+| `data-xz-hold` | On a button: how long to hold, in milliseconds (1200). |
+| `xz:hold` | Event when the hold is done; a normal click follows. |
+
+Say "Hold to …" in the words, so people know what to do. A short press does nothing. For a choice that also needs words, use a confirm dialog instead.
+
+---
+
+# Border light
+
+Effects › Buttons and fields. Page with live previews: https://xsenze-ui.vercel.app/docs/effects/border-light.html
+
+
+A light that runs round the edge of a card or a field. `xz-borderlight--focus` runs it only while the field inside has focus.
+
+```html
+<div class="xz-grid" style="width: 100%">
+  <article class="xz-card xz-col-12 xz-col-md-6 xz-borderlight"><div class="xz-card__body"><p class="xz-overline">Featured</p><strong class="xz-h4">Data Analytics, Batch B-15</strong><p class="xz-small xz-text-muted">Starts 5 January · 12 seats left</p></div></article>
+  <div class="xz-field xz-col-12 xz-col-md-6"><label class="xz-label" for="bl-mail">Email for updates</label><div class="xz-borderlight xz-borderlight--focus" style="border-radius: var(--xz-radius-control)"><input class="xz-input" id="bl-mail" type="email" placeholder="you@example.com" style="border-color: transparent"></div></div>
+</div>
+```
+
+| Class or attribute | Use |
+| --- | --- |
+| `xz-borderlight` | On a card or a box around a field. |
+| `xz-borderlight--focus` | Runs the light only while something inside has focus. |
+| `--xz-light-time` | Time for one turn (4s). |
+
+CSS only. It stands still with less motion.
+
+---
+
+# Glowing search
+
+Effects › Buttons and fields. Page with live previews: https://xsenze-ui.vercel.app/docs/effects/glow-search.html
+
+
+A search box that lights up softly while it has focus, and types out examples of what to search for while it is empty.
+
+```html
+<form class="xz-searchglow" role="search" action="#glow-search" style="width: min(100%, 28rem)">
+  <div class="xz-input-group">
+    <i data-xz-icon="search" data-size="sm" class="xz-input-group__icon"></i>
+    <label class="xz-sr-only" for="gs-q">Search the school site</label>
+    <input class="xz-input" id="gs-q" type="search" placeholder="Search for " data-xz-hints="fees for Class 6|bus routes|the exam timetable|holiday list">
+  </div>
+</form>
+```
+
+| Class or attribute | Use |
+| --- | --- |
+| `xz-searchglow` | On the form or box around the search field. |
+| `data-xz-hints` | On the input: examples separated by `\|`. They are typed after its placeholder. |
+
+The examples only change the placeholder, and stop while the field has focus or text. With less motion the placeholder stays still.
+
+---
+
+# Voice input
+
+Effects › Buttons and fields. Page with live previews: https://xsenze-ui.vercel.app/docs/effects/voice-input.html
+
+
+A microphone button beside a field that writes what is said into it, with a sound wave while it listens. It shows only where the browser can listen, and Indian English is the default.
+
+```html
+<div class="xz-field" style="width: min(100%, 28rem)">
+  <label class="xz-label" for="vi-q">Ask the help desk</label>
+  <div class="xz-row xz-gap-2 xz-voice">
+    <input class="xz-input" id="vi-q" type="text" placeholder="Type or speak your question">
+    <button class="xz-btn xz-btn--icon" type="button" data-xz-voice="#vi-q" aria-label="Speak your question"><i data-xz-icon="mic"></i></button>
+  </div>
+</div>
+```
+
+| Class or attribute | Use |
+| --- | --- |
+| `xz-voice` | On the row that holds the field and the button. |
+| `data-xz-voice` | On the button: a selector for the field to fill. |
+| `lang` | On the button, to listen in another language, such as `hi-IN`. |
+| `xz:voice` | Event with `{ text }` when a phrase is finished. |
+
+The browser asks before it uses the microphone. Typing always works; the button is an extra.
+
+---
+
+# Thinking
+
+Effects › Buttons and fields. Page with live previews: https://xsenze-ui.vercel.app/docs/effects/thinking.html
+
+
+What an assistant shows while it works on an answer: a turning mark and words that shimmer. Put it where the answer will appear.
+
+```html
+<p class="xz-thinking" role="status"><span class="xz-thinking__text">Checking the fee records for Class 6…</span></p>
+```
+
+| Class or attribute | Use |
+| --- | --- |
+| `xz-thinking` | On the line, with `role="status"` so the words are read once. |
+| `xz-thinking__text` | The words, which shimmer. |
+
+Say what is happening, not just "Loading". With less motion both stand still.
+
+---
+
 # Showcase
 
 Effects › Showcases. Page with live previews: https://xsenze-ui.vercel.app/docs/effects/showcase.html
@@ -9245,6 +9413,89 @@ A highlighter stroke that draws itself under a few words when they come on scree
 | `xz-marker` | On a `span` around the words. Without the effects script it shows drawn. |
 
 Use it once on a page, for the words that matter most.
+
+---
+
+# Gradient text
+
+Effects › Text. Page with live previews: https://xsenze-ui.vercel.app/docs/effects/gradient-text.html
+
+
+Words in a band of the brand orange and the text colour, for one word in a heading. `xz-gradtext--move` lets the band drift.
+
+```html
+<h3 class="xz-h1" style="margin: 0">Every child <span class="xz-gradtext xz-gradtext--move">known by name</span></h3>
+```
+
+| Class or attribute | Use |
+| --- | --- |
+| `xz-gradtext` | On a few words. |
+| `xz-gradtext--move` | The band drifts slowly. |
+
+Keep it to a few large words, so they stay easy to read. In high contrast mode the words take the plain text colour.
+
+---
+
+# Highlight
+
+Effects › Text. Page with live previews: https://xsenze-ui.vercel.app/docs/effects/highlight.html
+
+
+A marker stroke that sweeps under words when the pointer is on them or their link, or when the script adds `is-on`.
+
+```html
+<p class="xz-h3" style="margin: 0">Fees are <a href="#highlight" style="color: inherit; text-decoration: none"><span class="xz-hilite">paid in three parts</span></a>, with no extra charge.</p>
+```
+
+| Class or attribute | Use |
+| --- | --- |
+| `xz-hilite` | On the words. |
+| `is-on` | Shows the stroke without a hover. |
+
+CSS only. With less motion the stroke appears at once.
+
+---
+
+# Weight near the pointer
+
+Effects › Text. Page with live previews: https://xsenze-ui.vercel.app/docs/effects/weight.html
+
+
+Letters that grow heavier as the pointer comes near, for a large, short heading. It needs a font with a weight axis, such as the kit's Space Grotesk.
+
+```html
+<p class="xz-h1" data-xz-weight="300 700" style="margin: 0">Open day</p>
+```
+
+| Class or attribute | Use |
+| --- | --- |
+| `data-xz-weight` | On the heading: the lightest and heaviest weight (300 700). |
+
+The heading is read as a whole. A mouse or pen only; touch and less motion leave it as it is.
+
+---
+
+# Count-up
+
+Effects › Text. Page with live previews: https://xsenze-ui.vercel.app/docs/effects/count-up.html
+
+
+A number that counts up to its value when it comes on screen, in Indian grouping. The real number is in the markup, so it reads right without the script.
+
+```html
+<dl class="xz-row xz-gap-6" style="flex-wrap: wrap; margin: 0">
+  <div><dt class="xz-small xz-text-muted">Students</dt><dd class="xz-h2" style="margin: 0" data-xz-countup>1,240</dd></div>
+  <div><dt class="xz-small xz-text-muted">Fees collected</dt><dd class="xz-h2" style="margin: 0" data-xz-countup>₹12,50,000</dd></div>
+  <div><dt class="xz-small xz-text-muted">Pass rate</dt><dd class="xz-h2" style="margin: 0" data-xz-countup>98.4%</dd></div>
+  <div><dt class="xz-small xz-text-muted">Founded</dt><dd class="xz-h2" style="margin: 0" data-xz-countup>1998</dd></div>
+</dl>
+```
+
+| Class or attribute | Use |
+| --- | --- |
+| `data-xz-countup` | On the element holding the number: how long to count, in milliseconds (1400). |
+
+Screen readers read the final number once. With less motion the number shows at once.
 
 ---
 

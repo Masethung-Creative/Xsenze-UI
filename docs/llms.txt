@@ -216,6 +216,7 @@ Parts are plain HTML with `xz-` classes and `data-xz-` attributes; the script st
 - [Rings](https://xsenze-ui.vercel.app/docs/effects/rings.md): Circles that spread out from the middle, like a signal, behind a single big number or a call to action.
 - [Stars](https://xsenze-ui.vercel.app/docs/effects/stars.md): Small points of light that twinkle, for a dark band or a night scene.
 - [Spotlight](https://xsenze-ui.vercel.app/docs/effects/spotlight.md): A soft light follows the pointer over a section or card, so the area under the mouse glows a little.
+- [Canvas backgrounds](https://xsenze-ui.vercel.app/docs/effects/canvas-backgrounds.md): Light moving backgrounds drawn on a canvas behind a box: soft waves, flowing lines or a surface of dots.
 
 ### Pictures
 
@@ -280,6 +281,15 @@ Parts are plain HTML with `xz-` classes and `data-xz-` attributes; the script st
 - [Globe](https://xsenze-ui.vercel.app/docs/effects/globe.md): A sphere of dots that turns slowly, with a pin for each place, for "where our students are" or where the offices are.
 - [State map](https://xsenze-ui.vercel.app/docs/effects/state-map.md): India's states and union territories as tiles in roughly their places, shaded by a number, for learners, branches or sales by state.
 
+### Buttons and fields
+
+- [Special buttons](https://xsenze-ui.vercel.app/docs/effects/special-buttons.md): Kit buttons with one extra touch, for the one action a page is about: a shimmer that passes now and then, a light running round the edge, a fill that rises on hover, or an arrow that slides in.
+- [Hold to confirm](https://xsenze-ui.vercel.app/docs/effects/hold-confirm.md): A button that acts only after it is held down, for something hard to undo, such as cancelling a batch.
+- [Border light](https://xsenze-ui.vercel.app/docs/effects/border-light.md): A light that runs round the edge of a card or a field.
+- [Glowing search](https://xsenze-ui.vercel.app/docs/effects/glow-search.md): A search box that lights up softly while it has focus, and types out examples of what to search for while it is empty.
+- [Voice input](https://xsenze-ui.vercel.app/docs/effects/voice-input.md): A microphone button beside a field that writes what is said into it, with a sound wave while it listens.
+- [Thinking](https://xsenze-ui.vercel.app/docs/effects/thinking.md): What an assistant shows while it works on an answer: a turning mark and words that shimmer.
+
 ### Showcases
 
 - [Showcase](https://xsenze-ui.vercel.app/docs/effects/showcase.md): An index list beside a curved screen.
@@ -297,6 +307,10 @@ Parts are plain HTML with `xz-` classes and `data-xz-` attributes; the script st
 - [Shine](https://xsenze-ui.vercel.app/docs/effects/shine.md): A band of light that runs across a heading now and then, to draw the eye to one line.
 - [Words and letters](https://xsenze-ui.vercel.app/docs/effects/words-letters.md): A heading whose words or letters arrive in turn when it comes on screen: rising, or coming into focus from a blur.
 - [Marker](https://xsenze-ui.vercel.app/docs/effects/marker.md): A highlighter stroke that draws itself under a few words when they come on screen.
+- [Gradient text](https://xsenze-ui.vercel.app/docs/effects/gradient-text.md): Words in a band of the brand orange and the text colour, for one word in a heading.
+- [Highlight](https://xsenze-ui.vercel.app/docs/effects/highlight.md): A marker stroke that sweeps under words when the pointer is on them or their link, or when the script adds is-on.
+- [Weight near the pointer](https://xsenze-ui.vercel.app/docs/effects/weight.md): Letters that grow heavier as the pointer comes near, for a large, short heading.
+- [Count-up](https://xsenze-ui.vercel.app/docs/effects/count-up.md): A number that counts up to its value when it comes on screen, in Indian grouping.
 
 ### Notes and marks
 

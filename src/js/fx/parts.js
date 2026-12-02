@@ -138,7 +138,9 @@ export function initParts(root, H) {
       }
     });
     H.onMotion(() => (draw(), run()));
-    new MutationObserver(() => (colours(), draw())).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    const themed = new MutationObserver(() => (colours(), draw()));
+    themed.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    if (box.parentElement?.closest('[data-theme]')) themed.observe(box.parentElement.closest('[data-theme]'), { attributes: true, attributeFilter: ['data-theme'] });
     let grab = null;
     canvas.addEventListener('pointerdown', (e) => {
       grab = { x: e.clientX, turn };
