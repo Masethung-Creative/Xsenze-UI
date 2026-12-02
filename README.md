@@ -3,7 +3,8 @@
 Design tokens, CSS components and small behaviours for Xsenze products. It works in plain HTML, PHP and any framework, and has no run-time dependencies.
 
 - Black and white on pure grey neutrals, with one orange (`#ff6300`) for highlights and the logo; 4px corners, 1px borders
-- Space Grotesk for headings, buttons, numbers and body text; JetBrains Mono for code. Both are under the SIL Open Font License and ship with the kit
+- Space Grotesk for headings, buttons, numbers and body text; JetBrains Mono for code; Noto Sans Arabic and Noto Nastaliq Urdu for Urdu and Arabic letters, fetched only when a page shows them. All are under the SIL Open Font License and ship with the kit
+- Right-to-left pages (`dir="rtl"`) for Urdu and Arabic
 - Satoshi is optional: its licence (ITF Free Font License) does not allow passing the file on, so it is never in this repository or the npm package. A project with its own copy links `dist/xsenze-satoshi.css` after the main stylesheet and puts `Satoshi-Variable.woff2` in `fonts/`
 - Light and dark themes
 - WCAG 2.2 AA contrast, tested by a script on every build

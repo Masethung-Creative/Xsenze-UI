@@ -14,7 +14,7 @@ function reset(panel) {
 
 /**
  * Places a panel under its anchor, or above it when there is no room below.
- * `align: 'end'` lines up the right edges instead of the left edges.
+ * `align: 'start'` lines up the start edges (left, or right in right-to-left text); `'end'` the end edges.
  */
 export function place(panel, anchor, { align = 'start', gap = 4 } = {}) {
   const a = anchor.getBoundingClientRect();
@@ -22,7 +22,8 @@ export function place(panel, anchor, { align = 'start', gap = 4 } = {}) {
   const p = reset(panel);
   const below = a.bottom + gap;
   const top = below + p.height <= vh - 8 || a.top - gap - p.height < 8 ? below : a.top - gap - p.height;
-  const left = align === 'end' ? a.right - p.width : a.left;
+  const rtl = getComputedStyle(anchor).direction === 'rtl';
+  const left = (align === 'end') !== rtl ? a.right - p.width : a.left;
   panel.style.left = `${Math.max(8, Math.min(left, vw - p.width - 8))}px`;
   panel.style.top = `${Math.max(8, top)}px`;
 }

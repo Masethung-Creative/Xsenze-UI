@@ -404,7 +404,7 @@
 .xz-strip.is-dragging .xz-strip__canvas { cursor: grabbing; }
 .xz-strip__canvas.is-pointing { cursor: pointer; }
 .xz-strip.is-live .xz-strip__list { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.xz-strip__caption { position: absolute; left: 0; right: 0; display: grid; margin: 0; text-align: center; pointer-events: none; transition: opacity 0.2s ease; }
+.xz-strip__caption { position: absolute; inset-inline-start: 0; inset-inline-end: 0; display: grid; margin: 0; text-align: center; pointer-events: none; transition: opacity 0.2s ease; }
 .xz-strip__caption-title { font-weight: var(--xz-font-weight-medium); font-size: var(--xz-font-size-lg); }
 .xz-strip__caption-sub { color: color-mix(in srgb, currentColor 60%, transparent); font-size: var(--xz-font-size-sm); }
 .xz-strip--grid .xz-strip__caption { display: none; }
@@ -452,7 +452,7 @@
 .xz-talk__face { position: relative; flex: none; width: var(--xz-talk-size); height: var(--xz-talk-size); padding: 0.4rem; color: inherit; background: conic-gradient(currentColor var(--xz-talk-progress), color-mix(in srgb, currentColor 18%, transparent) 0); border: 0; border-radius: 50%; cursor: pointer; }
 .xz-talk__face img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
 .xz-talk__face:focus-visible { outline: 2px solid var(--xz-focus, currentColor); outline-offset: 3px; }
-.xz-talk__play { position: absolute; right: 2%; bottom: 2%; display: grid; place-items: center; width: 32%; height: 32%; color: var(--xz-paper-ink, #1f1a16); background: var(--xz-paper-bg, #f4ede4); border-radius: 50%; box-shadow: 0 2px 8px rgb(0 0 0 / 0.25); }
+.xz-talk__play { position: absolute; inset-inline-end: 2%; bottom: 2%; display: grid; place-items: center; width: 32%; height: 32%; color: var(--xz-paper-ink, #1f1a16); background: var(--xz-paper-bg, #f4ede4); border-radius: 50%; box-shadow: 0 2px 8px rgb(0 0 0 / 0.25); }
 .xz-talk__play > :last-child, .xz-talk.is-playing .xz-talk__play > :first-child { display: none; }
 .xz-talk.is-playing .xz-talk__play > :last-child { display: inline-flex; }
 .xz-talk__label { display: grid; gap: var(--xz-space-1); margin: 0; font-weight: var(--xz-font-weight-medium); }

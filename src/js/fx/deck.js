@@ -1,7 +1,7 @@
 // Deck: cards in a pile (data-xz-deck). A click on the pile, Enter, Space or the right arrow sends the top card to the
 // back; the left arrow brings the last one to the top. Each card's place is --d (0 is the top), and the cards below the
 // top are hidden from screen readers. Event: xz:deck { index }. Instant with less motion.
-import { $$, ready } from '../shared.js';
+import { $$, ready, dirKey } from '../shared.js';
 
 export function initDecks(root, H) {
   for (const deck of $$('[data-xz-deck]', root)) {
@@ -44,8 +44,9 @@ export function initDecks(root, H) {
     });
     deck.addEventListener('keydown', (e) => {
       if (e.target !== deck) return;
-      if (['Enter', ' ', 'ArrowRight'].includes(e.key)) turn(false);
-      else if (e.key === 'ArrowLeft') turn(true);
+      const d = dirKey(e, deck);
+      if (e.key === 'Enter' || e.key === ' ' || d === 'next') turn(false);
+      else if (d === 'prev') turn(true);
       else return;
       e.preventDefault();
     });

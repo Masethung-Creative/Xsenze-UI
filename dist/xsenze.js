@@ -130,7 +130,8 @@ var Xsenze = (() => {
     const p = reset(panel);
     const below = a.bottom + gap;
     const top = below + p.height <= vh - 8 || a.top - gap - p.height < 8 ? below : a.top - gap - p.height;
-    const left = align === "end" ? a.right - p.width : a.left;
+    const rtl = getComputedStyle(anchor).direction === "rtl";
+    const left = align === "end" !== rtl ? a.right - p.width : a.left;
     panel.style.left = `${Math.max(8, Math.min(left, vw - p.width - 8))}px`;
     panel.style.top = `${Math.max(8, top)}px`;
   }
@@ -140,6 +141,100 @@ var Xsenze = (() => {
     panel.style.left = `${Math.max(8, Math.min(x, vw - p.width - 8))}px`;
     const top = y + p.height > vh - 8 ? y - p.height : y;
     panel.style.top = `${Math.max(8, Math.min(top, vh - p.height - 8))}px`;
+  }
+
+  // src/js/shared.js
+  var $$ = (sel, root2 = document) => Array.from(root2.querySelectorAll(sel));
+  var ready = (el, key) => {
+    const k = `xz${key}Ready`;
+    if (el.dataset[k]) return true;
+    el.dataset[k] = "1";
+    return false;
+  };
+  var fire = (el, type, detail, cancelable = false) => el.dispatchEvent(new CustomEvent(type, { bubbles: true, cancelable, detail }));
+  var esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  var clamp = (v, min = 0, max = 1) => Math.min(max, Math.max(min, v));
+  var uid = 0;
+  var nextId = (p) => `xz-${p}-s${++uid}`;
+  var query = (q) => typeof matchMedia === "function" ? matchMedia(q) : { matches: false, addEventListener() {
+  } };
+  var reducedQuery = query("(prefers-reduced-motion: reduce)");
+  var fineQuery = query("(pointer: fine)");
+  var motionOn = () => !reducedQuery.matches && document.documentElement.getAttribute("data-xz-motion") !== "off";
+  var finePointer = () => fineQuery.matches;
+  var motionListeners = /* @__PURE__ */ new Set();
+  var onMotion = (cb) => motionListeners.add(cb);
+  var notifyMotion = () => {
+    const on = motionOn();
+    motionListeners.forEach((cb) => cb(on));
+  };
+  reducedQuery.addEventListener("change", notifyMotion);
+  function watch(el, cb, options = {}) {
+    if (typeof IntersectionObserver !== "function") {
+      cb(true);
+      return null;
+    }
+    const io2 = new IntersectionObserver((entries) => entries.forEach((e) => cb(e.isIntersecting, e)), options);
+    io2.observe(el);
+    return io2;
+  }
+  function perFrame(fn) {
+    let frame = 0;
+    return () => {
+      if (!frame) frame = requestAnimationFrame(() => (frame = 0, fn()));
+    };
+  }
+  var store = {
+    get(key, fallback = null) {
+      try {
+        const v = localStorage.getItem(key);
+        return v === null ? fallback : JSON.parse(v);
+      } catch {
+        return fallback;
+      }
+    },
+    set(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch {
+      }
+    },
+    remove(key) {
+      try {
+        localStorage.removeItem(key);
+      } catch {
+      }
+    }
+  };
+  var isRtl = (el = document.documentElement) => getComputedStyle(el).direction === "rtl";
+  function dirKey(e, el) {
+    if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return null;
+    const forward = e.key === "ArrowRight";
+    return forward !== isRtl(el) ? "next" : "prev";
+  }
+  var composing = (e) => e.isComposing || e.keyCode === 229;
+  var typing = (t) => Boolean(t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)));
+  function parseShortcut(s) {
+    if (!s || s === "none") return null;
+    const parts = String(s).toLowerCase().split("+").map((p) => p.trim()).filter(Boolean);
+    const key = parts.pop();
+    const has = (m) => parts.includes(m);
+    return { key, mod: has("mod"), ctrl: has("ctrl"), meta: has("meta") || has("cmd"), alt: has("alt"), shift: has("shift") };
+  }
+  function matchShortcut(e, sc) {
+    if (!sc || !e.key || e.key.toLowerCase() !== sc.key) return false;
+    if (e.altKey !== sc.alt || e.shiftKey !== sc.shift) return false;
+    if (sc.mod) return e.ctrlKey !== e.metaKey;
+    return e.ctrlKey === sc.ctrl && e.metaKey === sc.meta;
+  }
+  function ariaShortcut(s) {
+    const sc = typeof s === "string" ? parseShortcut(s) : s;
+    if (!sc) return "";
+    const key = sc.key.length === 1 ? sc.key.toUpperCase() : sc.key[0].toUpperCase() + sc.key.slice(1);
+    const extra2 = [sc.alt && "Alt", sc.shift && "Shift"].filter(Boolean);
+    const join = (m) => [...m, ...extra2, key].join("+");
+    if (sc.mod) return `${join(["Control"])} ${join(["Meta"])}`;
+    return join([sc.ctrl && "Control", sc.meta && "Meta"].filter(Boolean));
   }
 
   // src/js/dates.js
@@ -169,19 +264,19 @@ var Xsenze = (() => {
   }
 
   // src/js/forms-advanced.js
-  var $$ = (sel, root2 = document) => Array.from(root2.querySelectorAll(sel));
-  var ready = (el) => {
+  var $$2 = (sel, root2 = document) => Array.from(root2.querySelectorAll(sel));
+  var ready2 = (el) => {
     if (el.dataset.xzReady) return true;
     el.dataset.xzReady = "1";
     return false;
   };
-  var fire = (el, type, detail) => el.dispatchEvent(new CustomEvent(type, { bubbles: true, detail }));
+  var fire2 = (el, type, detail) => el.dispatchEvent(new CustomEvent(type, { bubbles: true, detail }));
   var changed = (el) => {
     el.dispatchEvent(new Event("input", { bubbles: true }));
     el.dispatchEvent(new Event("change", { bubbles: true }));
   };
-  var esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
-  var uid = 0;
+  var esc2 = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  var uid2 = 0;
   var openPanel = null;
   var globalBound = false;
   function bindGlobal() {
@@ -194,8 +289,8 @@ var Xsenze = (() => {
     document.addEventListener("scroll", (e) => openPanel && !openPanel.el.contains(e.target) && openPanel.close(), true);
   }
   function initSliders(root2) {
-    for (const el of $$('input[type="range"].xz-slider', root2)) {
-      if (ready(el)) continue;
+    for (const el of $$2('input[type="range"].xz-slider', root2)) {
+      if (ready2(el)) continue;
       const out = el.id ? document.querySelector(`output[for="${el.id}"]`) : null;
       const paint = () => {
         const min = Number(el.min || 0);
@@ -208,11 +303,11 @@ var Xsenze = (() => {
     }
   }
   function initSteppers(root2) {
-    for (const el of $$("[data-xz-stepper]", root2)) {
-      if (ready(el)) continue;
+    for (const el of $$2("[data-xz-stepper]", root2)) {
+      if (ready2(el)) continue;
       const input = el.querySelector("input");
       if (!input) continue;
-      const buttons = $$("[data-xz-step]", el);
+      const buttons = $$2("[data-xz-step]", el);
       const sync = () => {
         const value = Number(input.value);
         for (const btn of buttons) {
@@ -233,15 +328,15 @@ var Xsenze = (() => {
     }
   }
   function initOtps(root2) {
-    for (const el of $$("[data-xz-otp]", root2)) {
-      if (ready(el)) continue;
-      const cells = $$(".xz-otp__cell", el);
+    for (const el of $$2("[data-xz-otp]", root2)) {
+      if (ready2(el)) continue;
+      const cells = $$2(".xz-otp__cell", el);
       const hidden = el.querySelector('input[type="hidden"]');
       for (const c of cells) c.maxLength = cells.length;
       const sync = () => {
         const value = cells.map((c) => c.value).join("");
         if (hidden) hidden.value = value;
-        if (value.length === cells.length) fire(el, "xz:otp-complete", { value });
+        if (value.length === cells.length) fire2(el, "xz:otp-complete", { value });
       };
       const spread = (text, from) => {
         const digits = text.replace(/\D/g, "").slice(0, cells.length - from).split("");
@@ -281,8 +376,8 @@ var Xsenze = (() => {
     }
   }
   function initTagInputs(root2, icon4) {
-    for (const el of $$("[data-xz-tag-input]", root2)) {
-      if (ready(el)) continue;
+    for (const el of $$2("[data-xz-tag-input]", root2)) {
+      if (ready2(el)) continue;
       const field = el.querySelector(".xz-tag-input__field");
       const hidden = el.querySelector('input[type="hidden"]');
       if (!field) continue;
@@ -297,9 +392,9 @@ var Xsenze = (() => {
       const max = Number(el.dataset.xzMax) || Infinity;
       let tags = ((hidden == null ? void 0 : hidden.value) || "").split(",").map((s) => s.trim()).filter(Boolean);
       const render = () => {
-        list.innerHTML = tags.map((t, i) => `<li><span class="xz-chip">${esc(t)}<button type="button" class="xz-chip__remove" data-index="${i}" aria-label="Remove ${esc(t)}">${icon4("x", { size: "xs" })}</button></span></li>`).join("");
+        list.innerHTML = tags.map((t, i) => `<li><span class="xz-chip">${esc2(t)}<button type="button" class="xz-chip__remove" data-index="${i}" aria-label="Remove ${esc2(t)}">${icon4("x", { size: "xs" })}</button></span></li>`).join("");
         if (hidden) hidden.value = tags.join(",");
-        fire(el, "xz:tags", { tags: [...tags] });
+        fire2(el, "xz:tags", { tags: [...tags] });
       };
       const add = (raw) => {
         for (const part of raw.split(",")) {
@@ -352,8 +447,8 @@ var Xsenze = (() => {
   }
   var fileSize = (bytes) => bytes < 1024 * 1024 ? `${Math.max(1, Math.round(bytes / 1024))} KB` : `${(bytes / 1024 / 1024).toFixed(1)} MB`;
   function initDropzones(root2, icon4) {
-    for (const el of $$("[data-xz-dropzone]", root2)) {
-      if (ready(el)) continue;
+    for (const el of $$2("[data-xz-dropzone]", root2)) {
+      if (ready2(el)) continue;
       const input = el.querySelector('input[type="file"]');
       if (!input) continue;
       let list = el.querySelector(".xz-dropzone__list");
@@ -373,14 +468,14 @@ var Xsenze = (() => {
         return !rules.length || rules.some((r) => r.startsWith(".") ? name.endsWith(r) : r.endsWith("/*") ? type.startsWith(r.slice(0, -1)) : type === r);
       };
       const render = () => {
-        list.innerHTML = files.map((f, i) => `<li class="xz-dropzone__file">${icon4("file-text", { size: "sm" })}<span class="xz-dropzone__name">${esc(f.name)}</span><span class="xz-dropzone__meta">${fileSize(f.size)}</span><button type="button" class="xz-btn xz-btn--ghost xz-btn--icon xz-btn--sm" data-index="${i}" aria-label="Remove ${esc(f.name)}">${icon4("x", { size: "sm" })}</button></li>`).join("") + rejected.map(([f, why]) => `<li class="xz-dropzone__file is-error">${icon4("circle-alert", { size: "sm" })}<span class="xz-dropzone__name">${esc(f.name)}</span><span class="xz-dropzone__meta">${esc(why)}</span></li>`).join("");
+        list.innerHTML = files.map((f, i) => `<li class="xz-dropzone__file">${icon4("file-text", { size: "sm" })}<span class="xz-dropzone__name">${esc2(f.name)}</span><span class="xz-dropzone__meta">${fileSize(f.size)}</span><button type="button" class="xz-btn xz-btn--ghost xz-btn--icon xz-btn--sm" data-index="${i}" aria-label="Remove ${esc2(f.name)}">${icon4("x", { size: "sm" })}</button></li>`).join("") + rejected.map(([f, why]) => `<li class="xz-dropzone__file is-error">${icon4("circle-alert", { size: "sm" })}<span class="xz-dropzone__name">${esc2(f.name)}</span><span class="xz-dropzone__meta">${esc2(why)}</span></li>`).join("");
       };
       const commit = () => {
         const dt = new DataTransfer();
         for (const f of files) dt.items.add(f);
         input.files = dt.files;
         render();
-        fire(el, "xz:files", { files: [...files], rejected: rejected.map(([f, why]) => ({ file: f, reason: why })) });
+        fire2(el, "xz:files", { files: [...files], rejected: rejected.map(([f, why]) => ({ file: f, reason: why })) });
       };
       const take = (incoming) => {
         rejected = [];
@@ -426,14 +521,14 @@ var Xsenze = (() => {
   }
   function initDatepickers(root2, icon4) {
     var _a, _b, _c;
-    for (const el of $$("[data-xz-datepicker]", root2)) {
-      if (ready(el)) continue;
+    for (const el of $$2("[data-xz-datepicker]", root2)) {
+      if (ready2(el)) continue;
       const range = el.dataset.xzDatepicker === "range";
       const many = el.dataset.xzDatepicker === "multiple";
       const inline = el.hasAttribute("data-xz-inline");
       const input = el.querySelector('input:not([type="hidden"])');
       const trigger = el.querySelector("button");
-      const hidden = $$('input[type="hidden"]', el);
+      const hidden = $$2('input[type="hidden"]', el);
       if (!input && !inline) continue;
       const picks = new Set(many ? (((_a = hidden[0]) == null ? void 0 : _a.value) || "").split(",").map((s) => s.trim()).filter((s) => fromIso(s)) : []);
       const min = fromIso(el.dataset.xzMin);
@@ -462,13 +557,13 @@ var Xsenze = (() => {
           const list = [...picks].sort();
           if (hidden[0]) hidden[0].value = list.join(",");
           if (input) input.value = list.length === 1 ? showDate(fromIso(list[0])) : list.length ? `${list.length} dates` : "";
-          return fire(el, "xz:date", { dates: list });
+          return fire2(el, "xz:date", { dates: list });
         }
         if (input) input.value = start ? showDate(start) + (range && end ? ` \u2013 ${showDate(end)}` : "") : "";
         if (hidden[0]) hidden[0].value = start ? toIso(start) : "";
         if (range && hidden[1]) hidden[1].value = end ? toIso(end) : "";
         input == null ? void 0 : input.removeAttribute("aria-invalid");
-        fire(el, "xz:date", { start: start ? toIso(start) : "", end: end ? toIso(end) : "" });
+        fire2(el, "xz:date", { start: start ? toIso(start) : "", end: end ? toIso(end) : "" });
       };
       const draw = () => {
         const first = new Date(cursor.getFullYear(), cursor.getMonth(), 1);
@@ -593,7 +688,8 @@ var Xsenze = (() => {
         }
         if (!e.target.closest("[data-date]")) return;
         const dow = (cursor.getDay() - weekStart + 7) % 7;
-        const next = { ArrowLeft: addDays(cursor, -1), ArrowRight: addDays(cursor, 1), ArrowUp: addDays(cursor, -7), ArrowDown: addDays(cursor, 7), Home: addDays(cursor, -dow), End: addDays(cursor, 6 - dow), PageUp: new Date(cursor.getFullYear(), cursor.getMonth() - 1, cursor.getDate()), PageDown: new Date(cursor.getFullYear(), cursor.getMonth() + 1, cursor.getDate()) }[e.key];
+        const d = dirKey(e, panel);
+        const next = { ArrowLeft: addDays(cursor, d === "next" ? 1 : -1), ArrowRight: addDays(cursor, d === "next" ? 1 : -1), ArrowUp: addDays(cursor, -7), ArrowDown: addDays(cursor, 7), Home: addDays(cursor, -dow), End: addDays(cursor, 6 - dow), PageUp: new Date(cursor.getFullYear(), cursor.getMonth() - 1, cursor.getDate()), PageDown: new Date(cursor.getFullYear(), cursor.getMonth() + 1, cursor.getDate()) }[e.key];
         if (!next) return;
         e.preventDefault();
         cursor = clamp2(next);
@@ -627,8 +723,8 @@ var Xsenze = (() => {
   }
   function initTimepickers(root2) {
     var _a, _b;
-    for (const el of $$("[data-xz-timepicker]", root2)) {
-      if (ready(el)) continue;
+    for (const el of $$2("[data-xz-timepicker]", root2)) {
+      if (ready2(el)) continue;
       const input = el.querySelector('input:not([type="hidden"])');
       const trigger = el.querySelector("button");
       const hidden = el.querySelector('input[type="hidden"]');
@@ -642,7 +738,7 @@ var Xsenze = (() => {
       let active = -1;
       const list = document.createElement("ul");
       list.className = "xz-picker xz-timelist";
-      list.id = `xz-time-${++uid}`;
+      list.id = `xz-time-${++uid2}`;
       list.hidden = true;
       list.setAttribute("role", "listbox");
       list.setAttribute("aria-label", "Times");
@@ -669,7 +765,7 @@ var Xsenze = (() => {
         input.value = value === null ? "" : showTime(value);
         if (hidden) hidden.value = value === null ? "" : toHm(value);
         input.removeAttribute("aria-invalid");
-        fire(el, "xz:time", { value: value === null ? "" : toHm(value) });
+        fire2(el, "xz:time", { value: value === null ? "" : toHm(value) });
       };
       const api = {
         el,
@@ -771,14 +867,14 @@ var Xsenze = (() => {
     return tpl.innerHTML.trim();
   }
   function initEditors(root2) {
-    for (const el of $$("[data-xz-editor]", root2)) {
-      if (ready(el)) continue;
+    for (const el of $$2("[data-xz-editor]", root2)) {
+      if (ready2(el)) continue;
       const content = el.querySelector(".xz-editor__content");
       const field = el.querySelector("textarea");
       const counter = el.querySelector("[data-xz-editor-count]");
       if (!content) continue;
       if ((field == null ? void 0 : field.value.trim()) && !content.innerHTML.trim()) content.innerHTML = sanitize(field.value);
-      const buttons = $$("[data-xz-cmd]", el);
+      const buttons = $$2("[data-xz-cmd]", el);
       const exec = (cmd, arg) => document.execCommand(cmd, false, arg);
       const block = () => String(document.queryCommandValue("formatBlock") || "").toLowerCase().replace(/[<>]/g, "");
       const inside = () => {
@@ -796,7 +892,7 @@ var Xsenze = (() => {
         const empty = !content.textContent.trim() && !content.querySelector("li");
         if (field) field.value = empty ? "" : sanitize(content.innerHTML);
         if (counter) counter.textContent = `${content.textContent.trim().length} characters`;
-        fire(el, "xz:editor", { html: field ? field.value : sanitize(content.innerHTML) });
+        fire2(el, "xz:editor", { html: field ? field.value : sanitize(content.innerHTML) });
       };
       el.addEventListener("click", (e) => {
         const btn = e.target.closest("[data-xz-cmd]");
@@ -838,100 +934,6 @@ var Xsenze = (() => {
     initDatepickers(root2, icon4);
     initTimepickers(root2);
     initEditors(root2);
-  }
-
-  // src/js/shared.js
-  var $$2 = (sel, root2 = document) => Array.from(root2.querySelectorAll(sel));
-  var ready2 = (el, key) => {
-    const k = `xz${key}Ready`;
-    if (el.dataset[k]) return true;
-    el.dataset[k] = "1";
-    return false;
-  };
-  var fire2 = (el, type, detail, cancelable = false) => el.dispatchEvent(new CustomEvent(type, { bubbles: true, cancelable, detail }));
-  var esc2 = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
-  var clamp = (v, min = 0, max = 1) => Math.min(max, Math.max(min, v));
-  var uid2 = 0;
-  var nextId = (p) => `xz-${p}-s${++uid2}`;
-  var query = (q) => typeof matchMedia === "function" ? matchMedia(q) : { matches: false, addEventListener() {
-  } };
-  var reducedQuery = query("(prefers-reduced-motion: reduce)");
-  var fineQuery = query("(pointer: fine)");
-  var motionOn = () => !reducedQuery.matches && document.documentElement.getAttribute("data-xz-motion") !== "off";
-  var finePointer = () => fineQuery.matches;
-  var motionListeners = /* @__PURE__ */ new Set();
-  var onMotion = (cb) => motionListeners.add(cb);
-  var notifyMotion = () => {
-    const on = motionOn();
-    motionListeners.forEach((cb) => cb(on));
-  };
-  reducedQuery.addEventListener("change", notifyMotion);
-  function watch(el, cb, options = {}) {
-    if (typeof IntersectionObserver !== "function") {
-      cb(true);
-      return null;
-    }
-    const io2 = new IntersectionObserver((entries) => entries.forEach((e) => cb(e.isIntersecting, e)), options);
-    io2.observe(el);
-    return io2;
-  }
-  function perFrame(fn) {
-    let frame = 0;
-    return () => {
-      if (!frame) frame = requestAnimationFrame(() => (frame = 0, fn()));
-    };
-  }
-  var store = {
-    get(key, fallback = null) {
-      try {
-        const v = localStorage.getItem(key);
-        return v === null ? fallback : JSON.parse(v);
-      } catch {
-        return fallback;
-      }
-    },
-    set(key, value) {
-      try {
-        localStorage.setItem(key, JSON.stringify(value));
-      } catch {
-      }
-    },
-    remove(key) {
-      try {
-        localStorage.removeItem(key);
-      } catch {
-      }
-    }
-  };
-  var isRtl = (el = document.documentElement) => getComputedStyle(el).direction === "rtl";
-  function dirKey(e, el) {
-    if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return null;
-    const forward = e.key === "ArrowRight";
-    return forward !== isRtl(el) ? "next" : "prev";
-  }
-  var composing = (e) => e.isComposing || e.keyCode === 229;
-  var typing = (t) => Boolean(t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)));
-  function parseShortcut(s) {
-    if (!s || s === "none") return null;
-    const parts = String(s).toLowerCase().split("+").map((p) => p.trim()).filter(Boolean);
-    const key = parts.pop();
-    const has = (m) => parts.includes(m);
-    return { key, mod: has("mod"), ctrl: has("ctrl"), meta: has("meta") || has("cmd"), alt: has("alt"), shift: has("shift") };
-  }
-  function matchShortcut(e, sc) {
-    if (!sc || !e.key || e.key.toLowerCase() !== sc.key) return false;
-    if (e.altKey !== sc.alt || e.shiftKey !== sc.shift) return false;
-    if (sc.mod) return e.ctrlKey !== e.metaKey;
-    return e.ctrlKey === sc.ctrl && e.metaKey === sc.meta;
-  }
-  function ariaShortcut(s) {
-    const sc = typeof s === "string" ? parseShortcut(s) : s;
-    if (!sc) return "";
-    const key = sc.key.length === 1 ? sc.key.toUpperCase() : sc.key[0].toUpperCase() + sc.key.slice(1);
-    const extra2 = [sc.alt && "Alt", sc.shift && "Shift"].filter(Boolean);
-    const join = (m) => [...m, ...extra2, key].join("+");
-    if (sc.mod) return `${join(["Control"])} ${join(["Meta"])}`;
-    return join([sc.ctrl && "Control", sc.meta && "Meta"].filter(Boolean));
   }
 
   // src/js/floating.js
@@ -981,7 +983,7 @@ var Xsenze = (() => {
       wrapper.classList.remove("is-open");
       releaseFloating(panel);
       if (refocus) trigger.focus();
-      fire2(wrapper, "xz:close");
+      fire(wrapper, "xz:close");
     };
     const open = () => {
       openFloating({ panel, trigger, close });
@@ -990,7 +992,7 @@ var Xsenze = (() => {
       wrapper.classList.add("is-open");
       position();
       if (focusPanel) (panel.querySelector("[autofocus]") || panel).focus({ preventScroll: true });
-      fire2(wrapper, "xz:open");
+      fire(wrapper, "xz:open");
     };
     trigger.addEventListener("click", () => panel.hidden ? open() : close(false));
     panel.addEventListener("focusout", (e) => {
@@ -1056,7 +1058,7 @@ var Xsenze = (() => {
       const i = lower.indexOf(t);
       if (i >= 0) ranges.push([i, i + t.length]);
     }
-    if (!ranges.length) return esc2(text);
+    if (!ranges.length) return esc(text);
     ranges.sort((a, b) => a[0] - b[0]);
     const merged = [ranges[0]];
     for (const r of ranges.slice(1)) {
@@ -1067,10 +1069,10 @@ var Xsenze = (() => {
     let html = "";
     let at = 0;
     for (const [s, e] of merged) {
-      html += esc2(text.slice(at, s)) + "<mark>" + esc2(text.slice(s, e)) + "</mark>";
+      html += esc(text.slice(at, s)) + "<mark>" + esc(text.slice(s, e)) + "</mark>";
       at = e;
     }
-    return html + esc2(text.slice(at));
+    return html + esc(text.slice(at));
   }
   function recentList(key, { max = 5, same = (a, b) => a === b } = {}) {
     return {
@@ -1676,8 +1678,8 @@ var Xsenze = (() => {
     prev.addEventListener("click", () => show2(at - 1));
     next.addEventListener("click", () => show2(at + 1));
     dlg.addEventListener("keydown", (e) => {
-      if (e.key === "ArrowLeft") show2(at - 1);
-      if (e.key === "ArrowRight") show2(at + 1);
+      const d = dirKey(e, dlg);
+      if (d) show2(at + (d === "next" ? 1 : -1));
     });
     dlg.addEventListener("click", (e) => {
       if (e.target === dlg || e.target.classList.contains("xz-lightbox__figure")) dlg.close();
@@ -1953,7 +1955,7 @@ var Xsenze = (() => {
   var slug = (s) => s.toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   var collator = typeof Intl !== "undefined" ? new Intl.Collator("en-IN", { numeric: true, sensitivity: "base" }) : { compare: (a, b) => a < b ? -1 : a > b ? 1 : 0 };
   function initTables(root2, { icon: icon4 = () => "", init: init2 } = {}) {
-    for (const table of $$2("table[data-xz-table]", root2)) {
+    for (const table of $$("table[data-xz-table]", root2)) {
       if (table.xzReady || !table.tBodies[0] || !table.tHead) continue;
       table.xzReady = true;
       bindGlobal2();
@@ -1965,7 +1967,7 @@ var Xsenze = (() => {
     const heads = Array.from(table.tHead.rows[0].cells);
     const name = table.getAttribute("data-xz-table") || table.id || "";
     const ref = table.id ? `#${table.id}` : null;
-    const linked = (attr) => ref ? $$2(`[${attr}]`).filter((el) => el.getAttribute(attr) === ref) : [];
+    const linked = (attr) => ref ? $$(`[${attr}]`).filter((el) => el.getAttribute(attr) === ref) : [];
     const pageSize = Number(table.getAttribute("data-xz-page-size")) || 0;
     const pager = find(table.getAttribute("data-xz-pagination"));
     const searchEl = find(table.getAttribute("data-xz-search"));
@@ -2012,7 +2014,7 @@ var Xsenze = (() => {
       var _a, _b;
       if ((_a = row.box) == null ? void 0 : _a.checked) selected.add(row);
       row.tr.classList.toggle("is-selected", selected.has(row));
-      const btns = $$2("[data-xz-expand]", row.tr);
+      const btns = $$("[data-xz-expand]", row.tr);
       if (row.detail) {
         (_b = row.detail).id || (_b.id = nextId("detail"));
         const open = btns.some((b) => b.getAttribute("aria-expanded") === "true");
@@ -2080,8 +2082,8 @@ var Xsenze = (() => {
       else hiddenKeys.add(key);
       if (colStore) store.set(colStore, [...hiddenKeys]);
       applyColumns();
-      for (const box2 of $$2(`input[data-xz-column-key="${key}"]`)) box2.checked = show2;
-      fire2(table, "xz:columns", { hidden: [...hiddenKeys] });
+      for (const box2 of $$(`input[data-xz-column-key="${key}"]`)) box2.checked = show2;
+      fire(table, "xz:columns", { hidden: [...hiddenKeys] });
     };
     let observer = null;
     const filtersNow = () => Object.fromEntries([...state.filters].filter(([, v]) => v.size).map(([k, v]) => [k, [...v]]));
@@ -2104,7 +2106,7 @@ var Xsenze = (() => {
       (_a = table.closest(".xz-table-wrap")) == null ? void 0 : _a.toggleAttribute("hidden", Boolean(empty) && total === 0);
       if (pager) renderPager(pager, { page: state.page, pages, total, from, count: shown.length, go: (p) => (state.page = p, update2()) });
       syncSelection();
-      fire2(table, "xz:table", { total, page: state.page, pages, query: state.query, filters: filtersNow(), sort: state.sort >= 0 ? { key: cols[state.sort].key, dir: state.dir === 1 ? "ascending" : "descending" } : null, selected: selected.size });
+      fire(table, "xz:table", { total, page: state.page, pages, query: state.query, filters: filtersNow(), sort: state.sort >= 0 ? { key: cols[state.sort].key, dir: state.dir === 1 ? "ascending" : "descending" } : null, selected: selected.size });
     };
     const refilter = () => {
       state.page = 1;
@@ -2140,7 +2142,7 @@ var Xsenze = (() => {
       refilter();
     };
     const filterEls = linked("data-xz-filter");
-    const pressedValues = (el) => $$2('button[aria-pressed="true"]', el).map((b) => b.value || b.textContent.trim());
+    const pressedValues = (el) => $$('button[aria-pressed="true"]', el).map((b) => b.value || b.textContent.trim());
     for (const el of filterEls) {
       const key = el.getAttribute("data-xz-column");
       const c = byKey(key);
@@ -2150,7 +2152,7 @@ var Xsenze = (() => {
       }
       if (el.tagName === "SELECT") {
         if (el.getAttribute("data-xz-options") === "auto") {
-          const have = new Set($$2("option", el).map((o) => o.value.toLowerCase()));
+          const have = new Set($$("option", el).map((o) => o.value.toLowerCase()));
           const values = [...new Set(rows.map((r) => raw(r, c)).filter(Boolean))].sort(collator.compare);
           for (const v of values) if (!have.has(v.toLowerCase())) el.append(new Option(v, v));
         }
@@ -2164,7 +2166,7 @@ var Xsenze = (() => {
       const form = el.form || el.closest("form");
       if (form && !form.xzLiveFilter) {
         form.xzLiveFilter = true;
-        for (const b of $$2("[data-xz-filter-submit]", form)) b.hidden = true;
+        for (const b of $$("[data-xz-filter-submit]", form)) b.hidden = true;
         if (form.querySelector("[data-xz-filter-submit]")) form.addEventListener("submit", (e) => e.preventDefault());
       }
     }
@@ -2172,7 +2174,7 @@ var Xsenze = (() => {
       btn.addEventListener("click", () => {
         for (const el of filterEls) {
           if (el.tagName === "SELECT") el.value = "";
-          else $$2("button[aria-pressed]", el).forEach((b) => b.setAttribute("aria-pressed", "false"));
+          else $$("button[aria-pressed]", el).forEach((b) => b.setAttribute("aria-pressed", "false"));
         }
         state.filters.clear();
         if (searchEl) searchEl.value = "";
@@ -2221,7 +2223,7 @@ var Xsenze = (() => {
     const changed2 = () => {
       syncSelection();
       say(selected.size ? `${selected.size} row${selected.size === 1 ? "" : "s"} selected` : "No rows selected");
-      fire2(table, "xz:selection", { count: selected.size, rows: [...selected].map((r) => r.tr), ids: ids(), all: list.length > 0 && list.every((r) => !r.box || selected.has(r)) });
+      fire(table, "xz:selection", { count: selected.size, rows: [...selected].map((r) => r.tr), ids: ids(), all: list.length > 0 && list.every((r) => !r.box || selected.has(r)) });
     };
     selectAll == null ? void 0 : selectAll.addEventListener("change", () => {
       for (const r of shown) setRow(r, selectAll.checked);
@@ -2241,15 +2243,15 @@ var Xsenze = (() => {
         if (e.target.closest("[data-xz-bulk-clear]")) return select("none");
         if (e.target.closest("[data-xz-bulk-all]")) return select("all");
         const act = e.target.closest("[data-xz-bulk-action]");
-        if (act && !fire2(table, "xz:bulk", { action: act.getAttribute("data-xz-bulk-action"), rows: [...selected].map((r) => r.tr), ids: ids() }, true)) e.preventDefault();
+        if (act && !fire(table, "xz:bulk", { action: act.getAttribute("data-xz-bulk-action"), rows: [...selected].map((r) => r.tr), ids: ids() }, true)) e.preventDefault();
       });
     }
     const expand = (row, open = Boolean(((_a) => (_a = row.detail) == null ? void 0 : _a.hidden)())) => {
       if (!row.detail) return;
       row.detail.hidden = !open;
       row.tr.classList.toggle("is-expanded", open);
-      for (const b of $$2("[data-xz-expand]", row.tr)) b.setAttribute("aria-expanded", String(open));
-      fire2(table, "xz:expand", { row: row.tr, open });
+      for (const b of $$("[data-xz-expand]", row.tr)) b.setAttribute("aria-expanded", String(open));
+      fire(table, "xz:expand", { row: row.tr, open });
     };
     tbody.addEventListener("click", (e) => {
       const box2 = e.target.closest("input[data-xz-select]");
@@ -2440,12 +2442,12 @@ var Xsenze = (() => {
     if (helpers2.icon) icon2 = helpers2.icon;
     if (helpers2.openDialog) openDialog = helpers2.openDialog;
     if (helpers2.closeDialog) closeDialog = helpers2.closeDialog;
-    for (const dlg of $$2("dialog[data-xz-command]", root2)) if (!dlg.xzCommand) build(dlg);
+    for (const dlg of $$("dialog[data-xz-command]", root2)) if (!dlg.xzCommand) build(dlg);
     if (!bound2 && typeof document !== "undefined") {
       bound2 = true;
       document.addEventListener("keydown", (e) => {
         var _a;
-        for (const dlg of $$2("dialog[data-xz-command]")) {
+        for (const dlg of $$("dialog[data-xz-command]")) {
           const sc = (_a = dlg.xzCommand) == null ? void 0 : _a.shortcut;
           if (!sc || !matchShortcut(e, sc)) continue;
           if (dlg.open) {
@@ -2467,7 +2469,7 @@ var Xsenze = (() => {
     if (!dlg.hasAttribute("aria-label") && !dlg.hasAttribute("aria-labelledby")) dlg.setAttribute("aria-label", "Command menu");
     const listId = nextId("command");
     const source2 = dlg.querySelector(".xz-command-palette__source");
-    const sourceItems = source2 ? $$2(":scope > li", source2).map(fromLi) : [];
+    const sourceItems = source2 ? $$(":scope > li", source2).map(fromLi) : [];
     let input = dlg.querySelector(".xz-command-palette__input");
     const head = document.createElement("div");
     head.className = "xz-command-palette__search";
@@ -2505,7 +2507,7 @@ var Xsenze = (() => {
     const searchUrl = dlg.getAttribute("data-xz-command-search");
     const state = { items: sourceItems, providers: [], recent: dlg.getAttribute("data-xz-recent") || "", opener: null, resolve: null, shown: [], active: -1, remote: [], pending: null, timer: 0, announce: 0, chosen: null };
     if (shortcut) {
-      for (const t of $$2(`[data-xz-open="#${dlg.id}"]`)) if (dlg.id && !t.hasAttribute("aria-keyshortcuts")) t.setAttribute("aria-keyshortcuts", ariaShortcut(shortcut));
+      for (const t of $$(`[data-xz-open="#${dlg.id}"]`)) if (dlg.id && !t.hasAttribute("aria-keyshortcuts")) t.setAttribute("aria-keyshortcuts", ariaShortcut(shortcut));
     }
     const recent = () => recentList(state.recent ? `xz-command-recent:${state.recent}` : "", { max: 5, same: (a, b) => keyOf(a) === keyOf(b) });
     const allItems = () => {
@@ -2570,12 +2572,12 @@ var Xsenze = (() => {
       let n = 0;
       list.innerHTML = groups.map((g, gi) => {
         const gid = `${listId}-g${gi}`;
-        const head2 = g.name ? `<div class="xz-command-palette__group" id="${gid}" role="presentation">${esc2(g.name)}</div>` : "";
+        const head2 = g.name ? `<div class="xz-command-palette__group" id="${gid}" role="presentation">${esc(g.name)}</div>` : "";
         const opts = g.items.map((it) => {
           const i = n++;
           const lead = it.icon ? icon2(it.icon, { size: "sm" }) : "";
-          const label = it.kind === "query" ? esc2(it.label) : highlight(it.label, terms);
-          return `<div role="option" id="${listId}-${i}" class="xz-command-palette__option" data-index="${i}" aria-selected="false">${lead}<span class="xz-command-palette__label">${label}</span>${it.meta ? `<span class="xz-command-palette__meta">${esc2(it.meta)}</span>` : ""}${it.kbd ? `<kbd class="xz-kbd" aria-hidden="true">${esc2(it.kbd)}</kbd>` : ""}</div>`;
+          const label = it.kind === "query" ? esc(it.label) : highlight(it.label, terms);
+          return `<div role="option" id="${listId}-${i}" class="xz-command-palette__option" data-index="${i}" aria-selected="false">${lead}<span class="xz-command-palette__label">${label}</span>${it.meta ? `<span class="xz-command-palette__meta">${esc(it.meta)}</span>` : ""}${it.kbd ? `<kbd class="xz-kbd" aria-hidden="true">${esc(it.kbd)}</kbd>` : ""}</div>`;
         }).join("");
         return `<div role="group"${g.name ? ` aria-labelledby="${gid}"` : ' aria-label="More"'}>${head2}${opts}</div>`;
       }).join("");
@@ -2617,7 +2619,7 @@ var Xsenze = (() => {
     const choose = (item, { newTab = false } = {}) => {
       if (!item) return;
       const q = input.value.trim();
-      const ok = fire2(dlg, "xz:command", { item, query: q, action: item.action || null }, true);
+      const ok = fire(dlg, "xz:command", { item, query: q, action: item.action || null }, true);
       if (item.kind !== "query") recent().add({ id: item.id || "", label: item.label, group: item.group || "", href: item.href || "", icon: item.icon || "", action: item.action || "", meta: item.meta || "" });
       state.chosen = item;
       closeDialog(dlg);
@@ -2664,7 +2666,7 @@ var Xsenze = (() => {
       state.opener = null;
       input.value = "";
       state.remote = [];
-      fire2(dlg, "xz:close");
+      fire(dlg, "xz:close");
       if ((back == null ? void 0 : back.isConnected) && typeof back.focus === "function") back.focus({ preventScroll: true });
     });
     const open = (opts = {}) => {
@@ -2688,7 +2690,7 @@ var Xsenze = (() => {
         if (input.value) askRemote();
         openDialog(dlg);
         input.focus();
-        fire2(dlg, "xz:open");
+        fire(dlg, "xz:open");
       });
     };
     if (dlg.id) {
@@ -2742,7 +2744,7 @@ var Xsenze = (() => {
       return dlg.xzCommand.open(target2 || {});
     },
     close() {
-      for (const d of $$2("dialog[data-xz-command][open]")) closeDialog(d);
+      for (const d of $$("dialog[data-xz-command][open]")) closeDialog(d);
     },
     /** Add items (an array) or a provider function (query, { signal }) => items to a palette. Returns a function that removes them. */
     register(itemsOrProvider, { palette } = {}) {
@@ -2762,7 +2764,7 @@ var Xsenze = (() => {
 
   // src/js/sparkline.js
   function initSparklines(root2) {
-    for (const el of $$2("[data-xz-sparkline]", root2)) {
+    for (const el of $$("[data-xz-sparkline]", root2)) {
       const values = el.getAttribute("data-xz-sparkline").split(/[\s,]+/).filter(Boolean).map(Number).filter(Number.isFinite);
       if (values.length < 2) continue;
       const w = 100;
@@ -2783,8 +2785,8 @@ var Xsenze = (() => {
   var COLORS = ["success", "warning", "danger", "info", "accent"];
   var colorOf = (c) => !c ? "var(--xz-accent-2)" : COLORS.includes(c) ? c === "accent" ? "var(--xz-accent-2)" : `var(--xz-${c})` : /^viz-\d$/.test(c) ? `var(--xz-${c})` : c;
   function initCalendars(root2, { icon: icon4 = () => "" } = {}) {
-    for (const el of $$2("[data-xz-calendar]", root2)) {
-      if (ready2(el, "Calendar")) continue;
+    for (const el of $$("[data-xz-calendar]", root2)) {
+      if (ready(el, "Calendar")) continue;
       setup2(el, icon4);
     }
   }
@@ -2801,7 +2803,7 @@ var Xsenze = (() => {
       const link = li.querySelector("a[href]");
       return { title: (li.querySelector("[data-title]") || link || li).textContent.trim(), date: date2 == null ? void 0 : date2.slice(0, 10), end: (li.getAttribute("data-end") || "").slice(0, 10) || null, time: li.getAttribute("data-time") || "", href: (link == null ? void 0 : link.getAttribute("href")) || "", color: li.getAttribute("data-color") || "" };
     };
-    let events = source2 ? $$2(":scope > li", source2).map(read).filter((e) => e.date) : [];
+    let events = source2 ? $$(":scope > li", source2).map(read).filter((e) => e.date) : [];
     const today = /* @__PURE__ */ new Date();
     const start = fromIso(el.getAttribute("data-xz-month") ? `${el.getAttribute("data-xz-month")}-01` : "") || new Date(today.getFullYear(), today.getMonth(), 1);
     const state = { year: start.getFullYear(), month: start.getMonth(), focus: null, selected: null, remote: [] };
@@ -2809,8 +2811,8 @@ var Xsenze = (() => {
     const on = (iso) => all().filter((e) => e.end ? e.date <= iso && iso <= e.end : e.date === iso).sort((a, b) => (a.time || "").localeCompare(b.time || ""));
     const label = (d) => `${d.getDate()} ${MONTHS[d.getMonth()]} ${d.getFullYear()}, ${DAYS[d.getDay()]}`;
     const eventHtml = (e) => {
-      const name = e.href ? `<a href="${esc2(e.href)}">${esc2(e.title)}</a>` : esc2(e.title);
-      return `<li style="--_c:${esc2(colorOf(e.color))}">${e.time ? `<span class="xz-calendar-view__time">${esc2(e.time)}</span>` : ""}${name}</li>`;
+      const name = e.href ? `<a href="${esc(e.href)}">${esc(e.title)}</a>` : esc(e.title);
+      return `<li style="--_c:${esc(colorOf(e.color))}">${e.time ? `<span class="xz-calendar-view__time">${esc(e.time)}</span>` : ""}${name}</li>`;
     };
     el.insertAdjacentHTML(
       "afterbegin",
@@ -2846,7 +2848,7 @@ var Xsenze = (() => {
           const outside = d.getMonth() !== state.month;
           const isToday = toIso(today) === iso;
           const sel = state.selected && toIso(state.selected) === iso;
-          const chips = list.slice(0, 3).map((e) => `<li style="--_c:${esc2(colorOf(e.color))}">${esc2(e.title)}</li>`).join("") + (list.length > 3 ? `<li class="is-more">+${list.length - 3} more</li>` : "");
+          const chips = list.slice(0, 3).map((e) => `<li style="--_c:${esc(colorOf(e.color))}">${esc(e.title)}</li>`).join("") + (list.length > 3 ? `<li class="is-more">+${list.length - 3} more</li>` : "");
           rows += `<td role="gridcell" aria-selected="${Boolean(sel)}" class="${outside ? "is-outside" : ""}${isToday ? " is-today" : ""}"><button type="button" class="xz-calendar-view__date" data-date="${iso}" tabindex="${toIso(state.focus) === iso ? 0 : -1}" aria-label="${label(d)}${list.length ? `, ${list.length} event${list.length === 1 ? "" : "s"}` : ""}"${isToday ? ' aria-current="date"' : ""}><span class="xz-calendar-view__num">${d.getDate()}</span></button>${list.length ? `<ul class="xz-calendar-view__chips" aria-hidden="true">${chips}</ul>` : ""}</td>`;
         }
         rows += "</tr>";
@@ -2871,7 +2873,7 @@ var Xsenze = (() => {
       const from = toIso(monthDays(state.year, state.month, weekStart)[0]);
       const days = monthDays(state.year, state.month, weekStart);
       const to = toIso(days[days.length - 1]);
-      fire2(el, "xz:month", { month: `${state.year}-${String(state.month + 1).padStart(2, "0")}`, start: from, end: to });
+      fire(el, "xz:month", { month: `${state.year}-${String(state.month + 1).padStart(2, "0")}`, start: from, end: to });
       if (!url) return;
       try {
         const res = await fetch(url.replace("{start}", from).replace("{end}", to), { headers: { Accept: "application/json" } });
@@ -2892,7 +2894,7 @@ var Xsenze = (() => {
     const select = (d) => {
       var _a2;
       const iso = toIso(d);
-      if (!fire2(el, "xz:day", { date: iso, events: on(iso) }, true)) return;
+      if (!fire(el, "xz:day", { date: iso, events: on(iso) }, true)) return;
       state.selected = d;
       for (const td of grid.querySelectorAll("td")) td.setAttribute("aria-selected", String(((_a2 = td.querySelector("button")) == null ? void 0 : _a2.dataset.date) === iso));
       showDay();
@@ -2960,8 +2962,8 @@ var Xsenze = (() => {
 
   // src/js/hovercard.js
   function initHovercards(root2) {
-    for (const wrap of $$2("[data-xz-hovercard]", root2)) {
-      if (ready2(wrap, "Hovercard")) continue;
+    for (const wrap of $$("[data-xz-hovercard]", root2)) {
+      if (ready(wrap, "Hovercard")) continue;
       const trigger = wrap.querySelector(":scope > a, :scope > button, :scope > [data-xz-hovercard-trigger]");
       if (!trigger) continue;
       bindGlobal2();
@@ -2974,7 +2976,7 @@ var Xsenze = (() => {
           panel = document.createElement("div");
           panel.className = "xz-hovercard__panel";
           panel.append(tpl.content.cloneNode(true));
-          for (const el of $$2("[data-xz-field]", panel)) {
+          for (const el of $$("[data-xz-field]", panel)) {
             const v = wrap.dataset[el.getAttribute("data-xz-field")];
             if (v != null) el.textContent = v;
           }
@@ -2995,7 +2997,7 @@ var Xsenze = (() => {
         panel.hidden = true;
         wrap.classList.remove("is-open");
         releaseFloating(panel);
-        fire2(wrap, "xz:close");
+        fire(wrap, "xz:close");
       };
       const open = () => {
         clearTimeout(timer);
@@ -3004,7 +3006,7 @@ var Xsenze = (() => {
         panel.hidden = false;
         wrap.classList.add("is-open");
         place(panel, trigger, { gap: 8 });
-        fire2(wrap, "xz:open");
+        fire(wrap, "xz:open");
       };
       const later = (fn, ms) => {
         clearTimeout(timer);
@@ -3032,8 +3034,8 @@ var Xsenze = (() => {
 
   // src/js/tree.js
   function initTrees(root2, { icon: icon4 = () => "" } = {}) {
-    for (const tree of $$2("ul[data-xz-tree]", root2)) {
-      if (ready2(tree, "Tree")) continue;
+    for (const tree of $$("ul[data-xz-tree]", root2)) {
+      if (ready(tree, "Tree")) continue;
       setup3(tree, icon4);
     }
   }
@@ -3078,7 +3080,7 @@ var Xsenze = (() => {
       if (open) saved.add(it.path);
       else saved.delete(it.path);
       if (key) store.set(key, [...saved]);
-      if (!quiet) fire2(tree, "xz:toggle", { item: it.label, open });
+      if (!quiet) fire(tree, "xz:toggle", { item: it.label, open });
     };
     for (const it of items) if (it.group) setOpen(it, saved.has(it.path) || it.li.hasAttribute("data-open"), true);
     const current2 = items.find((it) => it.label.getAttribute("aria-current") === "page" || it.label.getAttribute("aria-selected") === "true");
@@ -3095,7 +3097,7 @@ var Xsenze = (() => {
     if (active) active.label.tabIndex = 0;
     const activate = (it, e) => {
       if (it.group && it.label.tagName !== "A") setOpen(it, !isOpen(it));
-      if (!fire2(tree, "xz:select", { item: it.label, label: it.label.textContent.trim() }, true)) e == null ? void 0 : e.preventDefault();
+      if (!fire(tree, "xz:select", { item: it.label, label: it.label.textContent.trim() }, true)) e == null ? void 0 : e.preventDefault();
     };
     tree.addEventListener("click", (e) => {
       const label = e.target.closest('[role="treeitem"]');
@@ -3147,8 +3149,8 @@ var Xsenze = (() => {
   // src/js/layout.js
   var H = {};
   function initScrollAreas(root2) {
-    for (const el of $$2(".xz-scroll, [data-xz-scroll]", root2)) {
-      if (ready2(el, "Scroll")) continue;
+    for (const el of $$(".xz-scroll, [data-xz-scroll]", root2)) {
+      if (ready(el, "Scroll")) continue;
       el.classList.add("xz-scroll");
       if (el.hasAttribute("aria-label") && !el.hasAttribute("role")) el.setAttribute("role", "region");
       const across = () => el.classList.contains("xz-scroll--x");
@@ -3175,13 +3177,13 @@ var Xsenze = (() => {
   };
   function setSidebar(bar, rail, save) {
     bar.classList.toggle("xz-sidebar--rail", rail);
-    for (const btn of $$2("[data-xz-sidebar-toggle]")) {
+    for (const btn of $$("[data-xz-sidebar-toggle]")) {
       if (target(btn) !== bar) continue;
       btn.setAttribute("aria-expanded", String(!rail));
       btn.setAttribute("aria-label", rail ? "Expand the menu" : "Collapse the menu");
       if (btn.hasAttribute("data-xz-tooltip")) btn.setAttribute("data-xz-tooltip", rail ? "Expand the menu" : "Collapse the menu");
     }
-    for (const link of $$2(".xz-sidebar__link", bar)) {
+    for (const link of $$(".xz-sidebar__link", bar)) {
       if (rail && !link.hasAttribute("data-xz-tooltip")) {
         link.setAttribute("data-xz-tooltip", link.textContent.trim());
         link.setAttribute("data-xz-tooltip-place", "end");
@@ -3192,11 +3194,11 @@ var Xsenze = (() => {
     }
     const name = bar.getAttribute("data-xz-sidebar");
     if (save && name) store.set(`xz-sidebar:${name}`, rail ? "rail" : "full");
-    if (save) fire2(bar, "xz:sidebar", { collapsed: rail });
+    if (save) fire(bar, "xz:sidebar", { collapsed: rail });
   }
   function initSidebars(root2) {
-    for (const btn of $$2("[data-xz-sidebar-toggle]", root2)) {
-      if (ready2(btn, "Sidebar")) continue;
+    for (const btn of $$("[data-xz-sidebar-toggle]", root2)) {
+      if (ready(btn, "Sidebar")) continue;
       const bar = target(btn);
       if (!bar) continue;
       btn.setAttribute("aria-controls", bar.id || (bar.id = nextId("sidebar")));
@@ -3204,7 +3206,7 @@ var Xsenze = (() => {
       const saved = name ? store.get(`xz-sidebar:${name}`) : null;
       setSidebar(bar, saved ? saved === "rail" : bar.classList.contains("xz-sidebar--rail"), false);
       btn.addEventListener("click", () => setSidebar(bar, !bar.classList.contains("xz-sidebar--rail"), true));
-      if (ready2(bar, "SidebarGroups")) continue;
+      if (ready(bar, "SidebarGroups")) continue;
       bar.addEventListener("click", (e) => {
         const summary = e.target.closest(".xz-sidebar__group > summary");
         if (!summary || !bar.classList.contains("xz-sidebar--rail")) return;
@@ -3227,7 +3229,7 @@ var Xsenze = (() => {
       dlg.setAttribute("aria-labelledby", titleId);
       dlg.setAttribute("aria-describedby", `${titleId}-text`);
       const icon4 = o.danger ? ((_a = H.icon) == null ? void 0 : _a.call(H, "triangle-alert")) || "" : "";
-      dlg.innerHTML = `<div class="xz-modal__body">${icon4 ? `<span class="xz-modal__icon">${icon4}</span>` : ""}<h2 class="xz-modal__title" id="${titleId}">${esc2(o.title || "Are you sure?")}</h2><p id="${titleId}-text">${esc2(o.message || "")}</p></div><div class="xz-modal__footer"><button class="xz-btn" type="button" value="">${esc2(o.cancel || "Cancel")}</button><button class="xz-btn ${o.danger ? "xz-btn--danger" : "xz-btn--primary"}" type="button" value="ok">${esc2(o.confirm || "Continue")}</button></div>`;
+      dlg.innerHTML = `<div class="xz-modal__body">${icon4 ? `<span class="xz-modal__icon">${icon4}</span>` : ""}<h2 class="xz-modal__title" id="${titleId}">${esc(o.title || "Are you sure?")}</h2><p id="${titleId}-text">${esc(o.message || "")}</p></div><div class="xz-modal__footer"><button class="xz-btn" type="button" value="">${esc(o.cancel || "Cancel")}</button><button class="xz-btn ${o.danger ? "xz-btn--danger" : "xz-btn--primary"}" type="button" value="ok">${esc(o.confirm || "Continue")}</button></div>`;
       const done = (yes) => {
         var _a2;
         dlg.close();
@@ -3298,7 +3300,7 @@ var Xsenze = (() => {
   };
   function syncMotionButtons() {
     const off = root().getAttribute("data-xz-motion") === "off";
-    for (const btn of $$2("[data-xz-motion-toggle]")) {
+    for (const btn of $$("[data-xz-motion-toggle]")) {
       btn.classList.add("xz-motion-toggle");
       btn.setAttribute("aria-pressed", String(off));
       if (!btn.hasAttribute("aria-label") && !btn.textContent.trim()) btn.setAttribute("aria-label", "Pause animations");
@@ -3318,26 +3320,26 @@ var Xsenze = (() => {
     waiting.delete(el);
     io == null ? void 0 : io.unobserve(el);
     el.classList.remove("is-pending");
-    if (!motionOn()) return fire2(el, "xz:reveal");
+    if (!motionOn()) return fire(el, "xz:reveal");
     el.classList.add("is-revealing");
     el.addEventListener(
       "animationend",
       () => {
         el.classList.remove("is-revealing");
-        fire2(el, "xz:reveal");
+        fire(el, "xz:reveal");
       },
       { once: true }
     );
   }
   function initReveal(root2) {
-    for (const group of $$2("[data-xz-stagger]", root2)) {
+    for (const group of $$("[data-xz-stagger]", root2)) {
       const step = group.getAttribute("data-xz-stagger");
-      $$2("[data-xz-reveal]", group).filter((el) => el.closest("[data-xz-stagger]") === group).forEach((el, i) => {
+      $$("[data-xz-reveal]", group).filter((el) => el.closest("[data-xz-stagger]") === group).forEach((el, i) => {
         if (!el.style.getPropertyValue("--xz-i")) el.style.setProperty("--xz-i", String(i));
         if (step) el.style.setProperty("--xz-stagger", `${parseInt(step, 10) || 80}ms`);
       });
     }
-    const items = $$2("[data-xz-reveal]", root2).filter((el) => el.getAttribute("data-xz-reveal") !== "load" && !ready2(el, "Reveal"));
+    const items = $$("[data-xz-reveal]", root2).filter((el) => el.getAttribute("data-xz-reveal") !== "load" && !ready(el, "Reveal"));
     if (!items.length || !motionOn() || typeof IntersectionObserver !== "function") return;
     io || (io = new IntersectionObserver(
       (entries) => entries.forEach((e) => e.isIntersecting && show(e.target)),
@@ -3363,9 +3365,9 @@ var Xsenze = (() => {
   };
   function initRotators(root2) {
     var _a;
-    for (const rot of $$2("[data-xz-rotator]", root2)) {
-      if (ready2(rot, "Rotator")) continue;
-      const items = $$2(":scope > .xz-rotator__item", rot);
+    for (const rot of $$("[data-xz-rotator]", root2)) {
+      if (ready(rot, "Rotator")) continue;
+      const items = $$(":scope > .xz-rotator__item", rot);
       if (items.length < 2) continue;
       const words = items.map((el) => el.textContent.trim());
       const win = document.createElement("span");
@@ -3408,7 +3410,7 @@ var Xsenze = (() => {
         index = Math.min(i, words.length);
         place2(false);
         const n = index % words.length;
-        fire2(rot, "xz:rotate", { index: n, word: words[n] });
+        fire(rot, "xz:rotate", { index: n, word: words[n] });
       };
       const next = () => {
         settle();
@@ -3457,8 +3459,8 @@ var Xsenze = (() => {
     return out;
   }
   function initTypewriters(root2) {
-    for (const el of $$2("[data-xz-typewriter]", root2)) {
-      if (ready2(el, "Type") || !motionOn()) continue;
+    for (const el of $$("[data-xz-typewriter]", root2)) {
+      if (ready(el, "Type") || !motionOn()) continue;
       const speed = Math.max(10, parseInt(el.getAttribute("data-speed"), 10) || 40);
       const keepCaret = el.getAttribute("data-caret") === "keep";
       const visual = document.createElement("span");
@@ -3481,7 +3483,7 @@ var Xsenze = (() => {
         nodes.forEach((n, i) => n.data = texts[i]);
         if (!keepCaret) cursor.remove();
         el.classList.add("is-typed");
-        fire2(el, "xz:typed");
+        fire(el, "xz:typed");
       };
       const play = () => {
         if (started2) return;
@@ -3513,9 +3515,9 @@ var Xsenze = (() => {
 
   // src/blocks/motion/sequence.js
   function initSequences(root2) {
-    for (const seq of $$2("[data-xz-sequence]", root2)) {
-      if (ready2(seq, "Sequence")) continue;
-      const steps = $$2("[data-xz-step]", seq).filter((s) => s.closest("[data-xz-sequence]") === seq);
+    for (const seq of $$("[data-xz-sequence]", root2)) {
+      if (ready(seq, "Sequence")) continue;
+      const steps = $$("[data-xz-step]", seq).filter((s) => s.closest("[data-xz-sequence]") === seq);
       steps.forEach((s, i) => s.style.setProperty("--xz-i", String(i)));
       const gap = parseInt(seq.getAttribute("data-xz-sequence"), 10) || 160;
       const hold = seq.hasAttribute("data-xz-loop") ? parseInt(seq.getAttribute("data-xz-loop"), 10) || 4e3 : 0;
@@ -3548,13 +3550,13 @@ var Xsenze = (() => {
           t += parseInt(s.getAttribute("data-xz-step"), 10) || 0;
           later(() => {
             s.classList.add("is-in");
-            fire2(seq, "xz:sequence", { index: i, done: false });
+            fire(seq, "xz:sequence", { index: i, done: false });
           }, t);
           t += gap;
         });
         later(() => {
           seq.classList.add("is-done");
-          fire2(seq, "xz:sequence", { index: steps.length - 1, done: true });
+          fire(seq, "xz:sequence", { index: steps.length - 1, done: true });
           if (hold) later(() => visible && play(), hold);
         }, t + 200);
       };
@@ -3576,8 +3578,8 @@ var Xsenze = (() => {
 
   // src/blocks/motion/dotfield.js
   function initDotfields(root2) {
-    for (const field of $$2(".xz-dotfield", root2)) {
-      if (ready2(field, "Dots")) continue;
+    for (const field of $$(".xz-dotfield", root2)) {
+      if (ready(field, "Dots")) continue;
       field.setAttribute("aria-hidden", "true");
       const host = field.parentElement;
       if (!host) continue;
@@ -3603,8 +3605,8 @@ var Xsenze = (() => {
 
   // src/blocks/motion/layers.js
   function initLayers(root2) {
-    for (const box2 of $$2("[data-xz-layers]", root2)) {
-      if (ready2(box2, "Layers")) continue;
+    for (const box2 of $$("[data-xz-layers]", root2)) {
+      if (ready(box2, "Layers")) continue;
       const count = clamp(parseInt(box2.getAttribute("data-xz-layers"), 10) || 5, 2, 12);
       const face = box2.querySelector(".xz-layers__face");
       const stack = document.createElement("div");
@@ -3647,12 +3649,12 @@ var Xsenze = (() => {
   // src/blocks/motion/depth.js
   function initDepth(root2) {
     var _a;
-    for (const box2 of $$2("[data-xz-depth]", root2)) {
-      if (ready2(box2, "Depth")) continue;
+    for (const box2 of $$("[data-xz-depth]", root2)) {
+      if (ready(box2, "Depth")) continue;
       const media = matchMedia("(min-width: 1024px) and (pointer: fine)");
       const strength = clamp(parseFloat(box2.getAttribute("data-xz-depth")) || 1, 0.2, 2);
       const items = () => {
-        const marked = $$2("[data-xz-depth-item]", box2);
+        const marked = $$("[data-xz-depth-item]", box2);
         return marked.length ? marked : Array.from(box2.children);
       };
       let list = [];
@@ -3700,8 +3702,8 @@ var Xsenze = (() => {
 
   // src/blocks/motion/curtain.js
   function initCurtains(root2) {
-    for (const band of $$2("[data-xz-curtain]", root2)) {
-      if (ready2(band, "Curtain")) continue;
+    for (const band of $$("[data-xz-curtain]", root2)) {
+      if (ready(band, "Curtain")) continue;
       const update2 = () => {
         if (!motionOn()) return band.style.setProperty("--xz-curtain", "1");
         const top = band.getBoundingClientRect().top;
@@ -3718,8 +3720,8 @@ var Xsenze = (() => {
 
   // src/blocks/navigation/navbar.js
   function initNavbars(root2) {
-    for (const nav of $$2("[data-xz-navbar]", root2)) {
-      if (ready2(nav, "Navbar")) continue;
+    for (const nav of $$("[data-xz-navbar]", root2)) {
+      if (ready(nav, "Navbar")) continue;
       const adapt = nav.getAttribute("data-xz-navbar") === "adapt";
       const update2 = () => {
         nav.classList.toggle("is-scrolled", scrollY > 8);
@@ -3747,8 +3749,8 @@ var Xsenze = (() => {
   };
   var bound3 = false;
   function initScrollProgress(root2) {
-    for (const bar of $$2("[data-xz-scroll-progress]", root2)) {
-      if (ready2(bar, "Progress")) continue;
+    for (const bar of $$("[data-xz-scroll-progress]", root2)) {
+      if (ready(bar, "Progress")) continue;
       bar.classList.add("xz-scroll-progress");
       bar.setAttribute("aria-hidden", "true");
       bars.add(bar);
@@ -3765,12 +3767,12 @@ var Xsenze = (() => {
   // src/blocks/navigation/tabs-expand.js
   var widths = { md: 768, lg: 1024, xl: 1280 };
   function initTabsExpand(root2) {
-    for (const tabs of $$2("[data-xz-tabs][data-xz-tabs-expand]", root2)) {
-      if (ready2(tabs, "Expand")) continue;
+    for (const tabs of $$("[data-xz-tabs][data-xz-tabs-expand]", root2)) {
+      if (ready(tabs, "Expand")) continue;
       const at = widths[tabs.getAttribute("data-xz-tabs-expand")] || widths.lg;
       const media = matchMedia(`(min-width: ${at}px)`);
-      const tabEls = $$2(":scope > .xz-tabs__list .xz-tabs__tab", tabs);
-      const panels = $$2(":scope > .xz-tabs__panel", tabs);
+      const tabEls = $$(":scope > .xz-tabs__list .xz-tabs__tab", tabs);
+      const panels = $$(":scope > .xz-tabs__panel", tabs);
       const sync = () => {
         const wide = media.matches;
         tabs.classList.toggle("is-expanded", wide);
@@ -3797,8 +3799,8 @@ var Xsenze = (() => {
   // src/blocks/content/marquee.js
   function initMarquees(root2) {
     var _a;
-    for (const box2 of $$2(".xz-marquee", root2)) {
-      if (ready2(box2, "Marquee")) continue;
+    for (const box2 of $$(".xz-marquee", root2)) {
+      if (ready(box2, "Marquee")) continue;
       const track = box2.querySelector(".xz-marquee__track");
       if (!track || !track.children.length) continue;
       for (const item of Array.from(track.children)) {
@@ -3861,8 +3863,8 @@ var Xsenze = (() => {
     return { text: "value" in target2 && typeof target2.value === "string" ? target2.value : target2.textContent.trim(), target: target2 };
   }
   function initCopy(root2, { icon: icon4 }) {
-    for (const btn of $$2("[data-xz-copy]", root2)) {
-      if (ready2(btn, "Copy")) continue;
+    for (const btn of $$("[data-xz-copy]", root2)) {
+      if (ready(btn, "Copy")) continue;
       const wrap = Object.assign(document.createElement("span"), { className: "xz-copy" });
       const idle = Object.assign(document.createElement("span"), { className: "xz-copy__idle" });
       const done = Object.assign(document.createElement("span"), { className: "xz-copy__done" });
@@ -3886,7 +3888,7 @@ var Xsenze = (() => {
           announce("Could not copy. Select the text and press Ctrl+C.");
           if (target2) getSelection().selectAllChildren(target2);
         }
-        fire2(btn, "xz:copy", { text, ok });
+        fire(btn, "xz:copy", { text, ok });
       });
     }
   }
@@ -3895,11 +3897,11 @@ var Xsenze = (() => {
   var NS = "http://www.w3.org/2000/svg";
   function initFlows(root2) {
     var _a;
-    for (const flow of $$2("[data-xz-flow]", root2)) {
-      if (ready2(flow, "Flow")) continue;
+    for (const flow of $$("[data-xz-flow]", root2)) {
+      if (ready(flow, "Flow")) continue;
       const source2 = flow.querySelector(".xz-flow__source");
       const hub = flow.querySelector(".xz-flow__hub");
-      const targets = $$2("[data-xz-flow-target]", flow);
+      const targets = $$("[data-xz-flow-target]", flow);
       if (!source2 || !hub || !targets.length) continue;
       const svg = document.createElementNS(NS, "svg");
       svg.setAttribute("class", "xz-flow__lines");
@@ -3978,7 +3980,7 @@ var Xsenze = (() => {
         if (i === active) return;
         active = i;
         paint();
-        if (i >= 0) fire2(flow, "xz:route", { index: i, target: targets[i] });
+        if (i >= 0) fire(flow, "xz:route", { index: i, target: targets[i] });
       };
       const stop = () => {
         clearInterval(timer);
@@ -4048,10 +4050,11 @@ var Xsenze = (() => {
   var $$4 = (sel, root2 = document) => Array.from(root2.querySelectorAll(sel));
   var uid4 = 0;
   var id = (prefix) => `xz-${prefix}-${++uid4}`;
+  var ALONG = /^(arrow-(left|right|up-right)|chevrons?-(left|right)|undo-2|redo-2|log-(in|out)|external-link|send|panel-left)$/;
   function icon3(name, { size, label } = {}) {
     const body = icons_generated_default[name];
     if (!body) return "";
-    const cls = "xz-icon" + (size ? ` xz-icon--${size}` : "");
+    const cls = "xz-icon" + (size ? ` xz-icon--${size}` : "") + (ALONG.test(name) ? " xz-icon--dir" : "");
     const a11y = label ? `role="img" aria-label="${label}"` : 'aria-hidden="true"';
     return `<svg class="${cls}" viewBox="0 0 24 24" ${a11y} focusable="false">${body}</svg>`;
   }
@@ -4198,7 +4201,8 @@ var Xsenze = (() => {
       list.addEventListener("keydown", (e) => {
         const enabled = tabEls.filter((t) => !t.disabled);
         const i = enabled.indexOf(document.activeElement);
-        const next = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: enabled.length - 1 }[e.key];
+        const d = dirKey(e, list);
+        const next = d ? i + (d === "next" ? 1 : -1) : { Home: 0, End: enabled.length - 1 }[e.key];
         if (next === void 0 || i < 0) return;
         e.preventDefault();
         select(enabled[(next + enabled.length) % enabled.length], true);
@@ -4551,7 +4555,7 @@ var Xsenze = (() => {
       if (pressed && !pressed.disabled) {
         if (pressed.matches(".xz-chip, [data-xz-toggle]")) pressed.setAttribute("aria-pressed", String(pressed.getAttribute("aria-pressed") !== "true"));
         else for (const b of pressed.parentElement.children) b.setAttribute("aria-pressed", String(b === pressed));
-        fire2(pressed, "xz:press", { pressed: pressed.getAttribute("aria-pressed") === "true" });
+        fire(pressed, "xz:press", { pressed: pressed.getAttribute("aria-pressed") === "true" });
       }
       if (!t.closest("[data-xz-menu]")) closeMenus();
     });
@@ -4575,7 +4579,7 @@ var Xsenze = (() => {
   }
   var plugins = [];
   var started = false;
-  var helpers = { icon: icon3, format: format_exports, place, placeAt, fire: fire2, esc: esc2, nextId, store, watch, perFrame, motionOn, onMotion, isRtl, dirKey, ready: ready2, sanitize, copy, toast, openDialog: openDialog2, closeDialog: closeDialog2, init };
+  var helpers = { icon: icon3, format: format_exports, place, placeAt, fire, esc, nextId, store, watch, perFrame, motionOn, onMotion, isRtl, dirKey, ready, sanitize, copy, toast, openDialog: openDialog2, closeDialog: closeDialog2, init };
   function use(plugin) {
     var _a;
     if (!plugin || plugins.includes(plugin)) return Xsenze;

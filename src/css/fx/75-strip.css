@@ -23,7 +23,7 @@
 .xz-strip.is-dragging .xz-strip__canvas { cursor: grabbing; }
 .xz-strip__canvas.is-pointing { cursor: pointer; }
 .xz-strip.is-live .xz-strip__list { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.xz-strip__caption { position: absolute; left: 0; right: 0; display: grid; margin: 0; text-align: center; pointer-events: none; transition: opacity 0.2s ease; }
+.xz-strip__caption { position: absolute; inset-inline-start: 0; inset-inline-end: 0; display: grid; margin: 0; text-align: center; pointer-events: none; transition: opacity 0.2s ease; }
 .xz-strip__caption-title { font-weight: var(--xz-font-weight-medium); font-size: var(--xz-font-size-lg); }
 .xz-strip__caption-sub { color: color-mix(in srgb, currentColor 60%, transparent); font-size: var(--xz-font-size-sm); }
 .xz-strip--grid .xz-strip__caption { display: none; }

@@ -4,7 +4,7 @@
 import { place, placeAt } from './place.js';
 import { openFloating, releaseFloating, bindGlobal, floating } from './floating.js';
 import { termsOf, ranked, highlight, recentList, fetchItems } from './listbox.js';
-import { parseShortcut, matchShortcut, typing } from './shared.js';
+import { parseShortcut, matchShortcut, typing, dirKey } from './shared.js';
 
 const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
 const ready = (el) => {
@@ -616,8 +616,8 @@ function lightbox() {
   prev.addEventListener('click', () => show(at - 1));
   next.addEventListener('click', () => show(at + 1));
   dlg.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowLeft') show(at - 1);
-    if (e.key === 'ArrowRight') show(at + 1);
+    const d = dirKey(e, dlg);
+    if (d) show(at + (d === 'next' ? 1 : -1));
   });
   // A click on the empty space around the picture closes the viewer.
   dlg.addEventListener('click', (e) => {

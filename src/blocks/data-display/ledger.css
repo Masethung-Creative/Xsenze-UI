@@ -11,8 +11,8 @@
   content: "";
   position: absolute;
   top: 50%;
-  left: -2px;
-  right: -2px;
+  inset-inline-start: -2px;
+  inset-inline-end: -2px;
   height: 1.5px;
   background: var(--xz-accent-2);
   transform-origin: left center;

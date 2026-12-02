@@ -236,7 +236,7 @@ label.xz-panel__row:has(input:disabled) { color: var(--xz-disabled-text); cursor
 }
 [dir="rtl"] .xz-menu__item[aria-haspopup="menu"]::after { transform: scaleX(-1); }
 .xz-menu__item[aria-expanded="true"] { background: var(--xz-surface-2); }
-.xz-menu__item .xz-menu__shortcut { margin-left: 0; margin-inline-start: auto; padding-left: 0; padding-inline-start: var(--xz-space-6); }
+.xz-menu__item .xz-menu__shortcut { margin-inline-start: auto; padding-inline-start: var(--xz-space-6); }
 .xz-menu__item[aria-haspopup="menu"] .xz-menu__shortcut { display: none; }
 .xz-menu__item[aria-disabled="true"] { color: var(--xz-disabled-text); cursor: not-allowed; background: transparent; }
 .xz-menu__group { margin: 0; padding: 0; list-style: none; }

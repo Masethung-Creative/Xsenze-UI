@@ -139,6 +139,60 @@ Keep a fallback in each font stack, and keep Noto Sans in the body stack if your
 
 For a page or section in cream paper and dark brown ink, such as an about page beside a dark portfolio, set `data-xz-palette="paper"`. The kit's colour tokens follow, so components inside take the paper look. It is part of the effects pack: see [Paper colours](https://xsenze-ui.vercel.app/docs/effects/paper.html).
 
+## Right-to-left languages
+
+For Urdu, Arabic, Sindhi or Kashmiri, set the direction on the page, or on any part of it. The kit's spacing, borders and positions follow the direction of the text, so a whole screen turns round without a second stylesheet.
+
+```html
+<html lang="ur" dir="rtl">
+```
+
+Every preview in these docs has a direction switch beside light and dark, to see any part right to left. This form is written right to left. Its markup is the same as for English: Previous still has the left arrow and Next the right one, and the kit turns them round.
+
+```html
+<form class="xz-card" dir="rtl" lang="ur" action="#rtl" style="max-width: 26rem; margin-inline: auto">
+  <div class="xz-card__body xz-stack xz-gap-4">
+    <div class="xz-row xz-row--between"><strong class="xz-h4" style="margin: 0">داخلہ فارم</strong><span class="xz-badge xz-badge--success">کھلا ہے</span></div>
+    <div class="xz-field">
+      <label class="xz-label" for="rtl-name">طالب علم کا نام</label>
+      <input class="xz-input" id="rtl-name" type="text" autocomplete="name">
+    </div>
+    <div class="xz-field">
+      <label class="xz-label" for="rtl-phone">موبائل نمبر</label>
+      <div class="xz-input-group">
+        <i data-xz-icon="phone" data-size="sm" class="xz-input-group__icon"></i>
+        <input class="xz-input" id="rtl-phone" type="tel" dir="ltr" inputmode="tel" placeholder="+91 98765 43210">
+      </div>
+    </div>
+    <div class="xz-row xz-row--between">
+      <button class="xz-btn" type="button"><i data-xz-icon="arrow-left" data-size="sm"></i>پچھلا</button>
+      <button class="xz-btn xz-btn--primary" type="submit">اگلا<i data-xz-icon="arrow-right" data-size="sm"></i></button>
+    </div>
+  </div>
+</form>
+```
+
+### What turns round, and what does not
+
+| Part | Right to left |
+| --- | --- |
+| Layout, spacing and borders | Mirrored: the kit uses start and end, not left and right. |
+| Arrows, chevrons, undo, sign in and out | Mirrored, so "next" still points forward in the line of text. |
+| Arrow keys in tabs, menus, carousels, calendars and date pickers | Mirrored: the key that points forward moves forward. |
+| Menus, pickers, drawers and toasts | Open from the start or end side of the text, so they change sides. |
+| One-time codes, phone numbers and code | Stay left to right. Give a phone or number field `dir="ltr"`, as above. |
+| Play, pause and media controls | Stay as they are, as on every player. |
+
+### Fonts for Urdu and Arabic
+
+The kit ships Noto Sans Arabic for Urdu, Arabic, Sindhi and Kashmiri letters, in the same font list as Space Grotesk. A browser downloads it only when a page shows those letters, so English and Hindi pages never fetch it.
+
+For Urdu in Nastaliq, the hanging style of books and newspapers, add `xz-nastaliq` to the page or a part of it; the kit ships Noto Nastaliq Urdu for it. Nastaliq letters reach far above and below the line, so lines get more room. Use it for headings and reading text; dense forms read better in the default letters. Try the switch on the form above.
+
+```html
+<html lang="ur" dir="rtl" class="xz-nastaliq">
+```
+
 ## Theme tokens
 
 Every theme token with its light and dark value, read from the built tokens. Swatches of each one are in [Foundations: Colour](https://xsenze-ui.vercel.app/docs/foundations/colour.html#colour--theme-tokens).

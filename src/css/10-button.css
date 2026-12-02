@@ -67,7 +67,7 @@
   width: 1em;
   height: 1em;
   border: 2px solid var(--_fg);
-  border-right-color: transparent;
+  border-inline-end-color: transparent;
   border-radius: 50%;
   animation: xz-spin 0.7s linear infinite;
 }

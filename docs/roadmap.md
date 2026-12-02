@@ -10,11 +10,11 @@ Built and in the [changelog](https://xsenze-ui.vercel.app/docs/changelog.html#un
 
 - Customize panels on every part where a setting is worth changing: 126 in all
 - Chart colours and named styles on the Create page
+- Right-to-left languages such as Urdu and Arabic, with a direction switch on every preview
 
 ## Next
 
 - More effects: page transitions between pages
-- Right-to-left languages
 
 ## Later
 

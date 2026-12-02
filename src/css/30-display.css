@@ -63,7 +63,7 @@ a.xz-tag:hover { color: var(--xz-text); border-color: var(--xz-text); }
 .xz-chip[aria-pressed="true"], .xz-chip.is-selected { background: var(--xz-inverse); color: var(--xz-on-inverse); border-color: var(--xz-inverse); }
 .xz-chip:disabled { background: var(--xz-disabled-bg); border-color: var(--xz-disabled-bg); color: var(--xz-disabled-text); cursor: not-allowed; }
 span.xz-chip { cursor: default; }
-.xz-chip__remove { display: inline-flex; align-items: center; justify-content: center; width: 1.25rem; height: 1.25rem; margin-right: calc(var(--xz-space-2) * -1); padding: 0; background: transparent; border: 0; border-radius: 50%; color: inherit; cursor: pointer; }
+.xz-chip__remove { display: inline-flex; align-items: center; justify-content: center; width: 1.25rem; height: 1.25rem; margin-inline-end: calc(var(--xz-space-2) * -1); padding: 0; background: transparent; border: 0; border-radius: 50%; color: inherit; cursor: pointer; }
 .xz-chip__remove:hover { background: var(--xz-surface-3); }
 
 /* ---- avatar ---- */
@@ -90,12 +90,12 @@ span.xz-chip { cursor: default; }
 .xz-avatar--xl { width: 4rem; height: 4rem; font-size: var(--xz-font-size-xl); }
 .xz-avatar--round { border-radius: 50%; }
 .xz-avatar--accent { background: var(--xz-accent); color: var(--xz-on-accent); }
-.xz-avatar__status { position: absolute; right: -3px; bottom: -3px; width: 10px; height: 10px; background: var(--xz-success); border: 2px solid var(--xz-surface); border-radius: 50%; }
+.xz-avatar__status { position: absolute; inset-inline-end: -3px; bottom: -3px; width: 10px; height: 10px; background: var(--xz-success); border: 2px solid var(--xz-surface); border-radius: 50%; }
 .xz-avatar__status--away { background: var(--xz-warning); }
 .xz-avatar__status--offline { background: var(--xz-text-subtle); }
 .xz-avatar-group { display: inline-flex; }
 .xz-avatar-group > .xz-avatar { box-shadow: 0 0 0 2px var(--xz-surface); }
-.xz-avatar-group > .xz-avatar + .xz-avatar { margin-left: calc(var(--xz-space-2) * -1); }
+.xz-avatar-group > .xz-avatar + .xz-avatar { margin-inline-start: calc(var(--xz-space-2) * -1); }
 
 /* ---- link, divider ---- */
 .xz-link { color: var(--xz-accent-text); font-weight: var(--xz-font-weight-medium); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; cursor: pointer; }
@@ -109,7 +109,7 @@ span.xz-chip { cursor: default; }
 
 .xz-divider { height: 0; margin: 0; border: 0; border-top: 1px solid var(--xz-border); }
 .xz-divider--strong { border-top-color: var(--xz-border-strong); }
-.xz-divider--vertical { align-self: stretch; width: 0; height: auto; border-top: 0; border-left: 1px solid var(--xz-border); }
+.xz-divider--vertical { align-self: stretch; width: 0; height: auto; border-top: 0; border-inline-start: 1px solid var(--xz-border); }
 .xz-divider--label { display: flex; align-items: center; gap: var(--xz-space-3); border: 0; height: auto; font-size: var(--xz-font-size-xs); color: var(--xz-text-muted); text-transform: uppercase; letter-spacing: var(--xz-letter-spacing-wide); }
 .xz-divider--label::before, .xz-divider--label::after { content: ""; flex: 1; border-top: 1px solid var(--xz-border); }
 

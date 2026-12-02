@@ -73,6 +73,11 @@ var XsenzeFx = (() => {
     }
   };
   var isRtl = (el = document.documentElement) => getComputedStyle(el).direction === "rtl";
+  function dirKey(e, el) {
+    if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return null;
+    const forward = e.key === "ArrowRight";
+    return forward !== isRtl(el) ? "next" : "prev";
+  }
 
   // src/js/fx/dotimage.js
   var TAU = Math.PI * 2;
@@ -2898,7 +2903,7 @@ o=vec4(r.r,g.g,k.b,max(max(r.a,g.a),k.a));}`;
         if (view2 !== "strip" || !["ArrowLeft", "ArrowRight"].includes(e.key) || !list.contains(document.activeElement)) return;
         e.preventDefault();
         const n = works.length;
-        const next = works[mod(mod(Math.round(goal), n) + (e.key === "ArrowRight" ? 1 : -1), n)];
+        const next = works[mod(mod(Math.round(goal), n) + (dirKey(e, box) === "next" ? 1 : -1), n)];
         (_a = next == null ? void 0 : next.link) == null ? void 0 : _a.focus();
       });
       list.addEventListener("focusin", (e) => {
@@ -4195,8 +4200,9 @@ gl_FragColor=vec4(mix(c,mix(uPaper,uInk,on*d*.72),m),1.);}`;
       });
       deck.addEventListener("keydown", (e) => {
         if (e.target !== deck) return;
-        if (["Enter", " ", "ArrowRight"].includes(e.key)) turn(false);
-        else if (e.key === "ArrowLeft") turn(true);
+        const d = dirKey(e, deck);
+        if (e.key === "Enter" || e.key === " " || d === "next") turn(false);
+        else if (d === "prev") turn(true);
         else return;
         e.preventDefault();
       });

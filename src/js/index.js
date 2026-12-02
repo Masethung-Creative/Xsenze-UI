@@ -22,10 +22,12 @@ let uid = 0;
 const id = (prefix) => `xz-${prefix}-${++uid}`;
 
 // ---------- icons ----------
+// Icons that point along the line of text; in right-to-left pages CSS mirrors them (xz-icon--dir).
+const ALONG = /^(arrow-(left|right|up-right)|chevrons?-(left|right)|undo-2|redo-2|log-(in|out)|external-link|send|panel-left)$/;
 function icon(name, { size, label } = {}) {
   const body = icons[name];
   if (!body) return '';
-  const cls = 'xz-icon' + (size ? ` xz-icon--${size}` : '');
+  const cls = 'xz-icon' + (size ? ` xz-icon--${size}` : '') + (ALONG.test(name) ? ' xz-icon--dir' : '');
   const a11y = label ? `role="img" aria-label="${label}"` : 'aria-hidden="true"';
   return `<svg class="${cls}" viewBox="0 0 24 24" ${a11y} focusable="false">${body}</svg>`;
 }
@@ -178,7 +180,8 @@ function initTabs(root) {
     list.addEventListener('keydown', (e) => {
       const enabled = tabEls.filter((t) => !t.disabled);
       const i = enabled.indexOf(document.activeElement);
-      const next = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: enabled.length - 1 }[e.key];
+      const d = dirKey(e, list);
+      const next = d ? i + (d === 'next' ? 1 : -1) : { Home: 0, End: enabled.length - 1 }[e.key];
       if (next === undefined || i < 0) return;
       e.preventDefault();
       select(enabled[(next + enabled.length) % enabled.length], true);

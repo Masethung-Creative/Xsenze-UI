@@ -1749,7 +1749,8 @@ function initPads(root) {
     };
     $('[role="tablist"]', pad).addEventListener("keydown", (e) => {
       const i = tabEls.indexOf(document.activeElement);
-      const to = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabEls.length - 1 }[e.key];
+      const d = dirKey(e, pad);
+      const to = d ? i + (d === "next" ? 1 : -1) : { Home: 0, End: tabEls.length - 1 }[e.key];
       if (to === void 0) return;
       e.preventDefault();
       choose(tabEls[(to + tabEls.length) % tabEls.length], true);

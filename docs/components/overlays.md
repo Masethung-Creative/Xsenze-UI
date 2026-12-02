@@ -218,7 +218,7 @@ document.querySelector('#ov-confirm').addEventListener('close', (event) => {
 | Class or attribute | What it does |
 | --- | --- |
 | `dialog.xz-modal` | Centred modal. Sizes: `--sm` 24rem, default 32rem, `--lg` 48rem. Parts: `__header`, `__title`, `__body`, `__footer`, `__close`. |
-| `dialog.xz-drawer` | Slides in from the right. `--left` for the left. Same parts as the modal. |
+| `dialog.xz-drawer` | Slides in from the right, or from the left in right-to-left pages. `--left` for the other side. Same parts as the modal. |
 | `data-xz-open="#id"` | On any button or link. Opens that dialog. |
 | `data-xz-close` | Inside a dialog. Closes it. A value becomes the dialog's `returnValue`. |
 | `data-xz-static` | On the dialog. Clicking the backdrop does not close it. |

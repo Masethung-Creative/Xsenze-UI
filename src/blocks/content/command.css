@@ -23,5 +23,5 @@
 .xz-command > .xz-btn { flex: none; }
 /* Small: a chip-sized line without a button, for showing a call inside a diagram. */
 .xz-command--sm { min-height: 0; gap: var(--xz-space-2); padding: var(--xz-space-1) var(--xz-space-3); font-size: var(--xz-font-size-xs); }
-.xz-command--lg { min-height: 3.5rem; padding-left: var(--xz-space-5); font-size: var(--xz-font-size-md); }
+.xz-command--lg { min-height: 3.5rem; padding-inline-start: var(--xz-space-5); font-size: var(--xz-font-size-md); }
 @media (max-width: 479.98px) { .xz-command--wrap .xz-command__text { overflow-wrap: anywhere; white-space: normal; } }

@@ -2,6 +2,7 @@
 // date picker (single and range), time picker and a small rich text editor.
 // Each control keeps a real form field up to date, so a normal form post still works.
 import { place } from './place.js';
+import { dirKey } from './shared.js';
 import { pad, toIso, fromIso, showDate, parseDate, addDays, sameDay, MONTHS, DAYS } from './dates.js';
 
 const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
@@ -454,7 +455,8 @@ function initDatepickers(root, icon) {
       }
       if (!e.target.closest('[data-date]')) return;
       const dow = (cursor.getDay() - weekStart + 7) % 7;
-      const next = { ArrowLeft: addDays(cursor, -1), ArrowRight: addDays(cursor, 1), ArrowUp: addDays(cursor, -7), ArrowDown: addDays(cursor, 7), Home: addDays(cursor, -dow), End: addDays(cursor, 6 - dow), PageUp: new Date(cursor.getFullYear(), cursor.getMonth() - 1, cursor.getDate()), PageDown: new Date(cursor.getFullYear(), cursor.getMonth() + 1, cursor.getDate()) }[e.key];
+      const d = dirKey(e, panel);
+      const next = { ArrowLeft: addDays(cursor, d === 'next' ? 1 : -1), ArrowRight: addDays(cursor, d === 'next' ? 1 : -1), ArrowUp: addDays(cursor, -7), ArrowDown: addDays(cursor, 7), Home: addDays(cursor, -dow), End: addDays(cursor, 6 - dow), PageUp: new Date(cursor.getFullYear(), cursor.getMonth() - 1, cursor.getDate()), PageDown: new Date(cursor.getFullYear(), cursor.getMonth() + 1, cursor.getDate()) }[e.key];
       if (!next) return;
       e.preventDefault();
       cursor = clamp(next);

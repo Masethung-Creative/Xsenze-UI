@@ -54,6 +54,7 @@ new ResizeObserver(() => parent.postMessage({ xzFrameHeight: Math.ceil(document.
         <div class="xz-segmented" role="radiogroup" aria-label="Show">${radios(`${id}-view`, [['preview', 'Preview'], ['code', 'Code']], 'preview')}</div>
         <span class="doc-viewer__title">${title}</span>
         <div class="xz-segmented doc-viewer__themes" role="radiogroup" aria-label="Theme of this preview">${radios(`${id}-theme`, [['light', 'Light', 'sun'], ['dark', 'Dark', 'moon']], root.dataset.theme === 'dark' ? 'dark' : 'light')}</div>
+        <div class="xz-segmented doc-viewer__dirs" role="radiogroup" aria-label="Direction of this preview">${radios(`${id}-dir`, [['ltr', 'Left to right', 'arrow-right'], ['rtl', 'Right to left', 'arrow-left']], 'ltr')}</div>
         <div class="xz-segmented doc-viewer__devices" role="radiogroup" aria-label="Screen width">${radios(`${id}-device`, Object.entries(DEVICES).map(([k, d]) => [k, d.label, d.icon]), start)}</div>
         <button class="xz-btn xz-btn--ghost xz-btn--icon" type="button" data-act="reload" aria-label="Reload the preview" data-xz-tooltip="Reload"><i data-xz-icon="rotate-cw" data-size="sm"></i></button>
         <a class="xz-btn xz-btn--ghost xz-btn--icon" data-act="open" href="${url}" target="_blank" rel="noopener" aria-label="Open in a new tab" data-xz-tooltip="Open in a new tab"><i data-xz-icon="external-link" data-size="sm"></i></a>
@@ -67,14 +68,17 @@ new ResizeObserver(() => parent.postMessage({ xzFrameHeight: Math.ceil(document.
     const frame = box.querySelector('iframe');
     const codeBox = box.querySelector('.doc-viewer__code');
     const note = box.querySelector('.doc-viewer__note');
-    const v = { box, kind, frame, stage, screen, device: DEVICES[start] ? start : 'desktop', height: 0, grows: 0, loaded: false, source: '', html: '', theme: '' };
+    const v = { box, kind, frame, stage, screen, device: DEVICES[start] ? start : 'desktop', height: 0, grows: 0, loaded: false, source: '', html: '', theme: '', dir: 'ltr' };
     all.push(v);
     // The preview's own theme choice, or the docs page's theme until someone picks one.
     const themeOf = () => v.theme || (root.dataset.theme === 'dark' ? 'dark' : 'light');
     const applyTheme = () => {
       try {
         const d = frame.contentDocument?.documentElement;
-        if (d) d.dataset.theme = themeOf();
+        if (d) {
+          d.dataset.theme = themeOf();
+          d.dir = v.dir;
+        }
       } catch {}
     };
     v.themeOf = themeOf;
@@ -127,7 +131,11 @@ new ResizeObserver(() => parent.postMessage({ xzFrameHeight: Math.ceil(document.
 
     box.addEventListener('change', (e) => {
       const t = e.target;
-      if (t.name === `${id}-theme`) {
+      if (t.name === `${id}-dir`) {
+        // Right to left, as for Urdu or Arabic: the whole page in the frame turns round.
+        v.dir = t.value;
+        applyTheme();
+      } else if (t.name === `${id}-theme`) {
         v.theme = t.value;
         // The area around the frame takes the chosen theme too.
         stage.dataset.theme = t.value;

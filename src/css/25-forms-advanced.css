@@ -42,7 +42,7 @@
 .xz-rating--static .is-on { color: var(--xz-accent); fill: currentColor; }
 
 /* ---- one-time code ---- */
-.xz-otp { display: flex; gap: var(--xz-space-2); }
+.xz-otp { display: flex; gap: var(--xz-space-2); direction: ltr; }
 .xz-otp__cell { flex: none; width: var(--xz-control-lg); min-height: var(--xz-control-lg); padding: 0; text-align: center; font-family: var(--xz-font-display); font-size: var(--xz-font-size-xl); font-weight: var(--xz-font-weight-semibold); font-variant-numeric: tabular-nums; }
 .xz-otp__gap { align-self: center; color: var(--xz-text-muted); }
 @media (max-width: 400px) { .xz-otp { gap: var(--xz-space-1); } .xz-otp__cell { width: 2.5rem; } }
@@ -72,7 +72,7 @@
 .xz-dropzone__file.is-error { border-color: var(--xz-danger); }
 .xz-dropzone__name { flex: 1 1 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .xz-dropzone__meta { flex: none; color: var(--xz-text-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.xz-dropzone__file.is-error .xz-dropzone__meta { color: var(--xz-danger-text); white-space: normal; text-align: right; }
+.xz-dropzone__file.is-error .xz-dropzone__meta { color: var(--xz-danger-text); white-space: normal; text-align: end; }
 
 /* File card: one file with its type, size and actions, for attachments in chats, forms and lists.
    is-uploading shows a progress line; is-error marks a file that could not be sent. */
@@ -95,7 +95,7 @@ a.xz-file:hover { border-color: var(--xz-border-strong); }
 /* ---- date and time pickers ----
    The script pins an open panel to the viewport, so a scrolling parent cannot clip it. */
 .xz-datepicker, .xz-timepicker { position: relative; }
-.xz-picker { position: absolute; z-index: var(--xz-z-dropdown); top: calc(100% + 4px); left: 0; max-width: calc(100vw - 2rem); background: var(--xz-surface); border: 1px solid var(--xz-border-strong); border-radius: var(--xz-radius-control); box-shadow: var(--xz-shadow-md); }
+.xz-picker { position: absolute; z-index: var(--xz-z-dropdown); top: calc(100% + 4px); inset-inline-start: 0; max-width: calc(100vw - 2rem); background: var(--xz-surface); border: 1px solid var(--xz-border-strong); border-radius: var(--xz-radius-control); box-shadow: var(--xz-shadow-md); }
 .xz-picker[hidden] { display: none; }
 .xz-calendar { width: 18.5rem; padding: var(--xz-space-3); }
 .xz-calendar__header { display: flex; align-items: center; justify-content: space-between; gap: var(--xz-space-2); margin-bottom: var(--xz-space-2); }
@@ -131,7 +131,7 @@ a.xz-file:hover { border-color: var(--xz-border-strong); }
 .xz-editor__content:empty::before { content: attr(data-placeholder); color: var(--xz-text-subtle); }
 .xz-editor__content > * + * { margin-top: var(--xz-space-3); }
 .xz-editor__content h3 { font-family: var(--xz-font-display); font-size: var(--xz-font-size-lg); font-weight: var(--xz-font-weight-semibold); line-height: var(--xz-line-height-snug); }
-.xz-editor__content ul, .xz-editor__content ol { padding-left: var(--xz-space-6); }
+.xz-editor__content ul, .xz-editor__content ol { padding-inline-start: var(--xz-space-6); }
 .xz-editor__content a { color: var(--xz-accent-text); text-decoration: underline; text-underline-offset: 3px; }
 .xz-editor__content blockquote { padding-inline-start: var(--xz-space-3); border-inline-start: 3px solid var(--xz-accent-2); color: var(--xz-text-muted); }
 .xz-editor__content pre { direction: ltr; padding: var(--xz-space-3); background: var(--xz-surface-2); border-radius: var(--xz-radius-control); font-family: var(--xz-font-mono); font-size: var(--xz-font-size-sm); white-space: pre-wrap; }

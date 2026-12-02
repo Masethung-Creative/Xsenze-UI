@@ -49,7 +49,7 @@
 .xz-tabs__panel { padding-block: var(--xz-space-5); }
 .xz-tabs--boxed .xz-tabs__list { border-radius: var(--xz-radius-control); overflow: hidden; gap: 0; border: 1px solid var(--xz-border-control); width: fit-content; max-width: 100%; }
 .xz-tabs--boxed .xz-tabs__tab { margin: 0; border-bottom: 0; }
-.xz-tabs--boxed .xz-tabs__tab + .xz-tabs__tab { border-left: 1px solid var(--xz-border-control); }
+.xz-tabs--boxed .xz-tabs__tab + .xz-tabs__tab { border-inline-start: 1px solid var(--xz-border-control); }
 .xz-tabs--boxed .xz-tabs__tab[aria-selected="true"] { background: var(--xz-inverse); color: var(--xz-on-inverse); }
 
 /* ---- accordion (native details) ---- */
@@ -97,7 +97,7 @@
 .xz-pagination__item[aria-current="page"] { background: var(--xz-inverse); border-color: var(--xz-inverse); color: var(--xz-on-inverse); }
 .xz-pagination__item:disabled, .xz-pagination__item[aria-disabled="true"] { background: var(--xz-disabled-bg); border-color: var(--xz-disabled-bg); color: var(--xz-disabled-text); cursor: not-allowed; }
 .xz-pagination__gap { min-width: var(--xz-control-sm); text-align: center; color: var(--xz-text-muted); }
-.xz-pagination__info { margin-right: auto; font-size: var(--xz-font-size-sm); color: var(--xz-text-muted); }
+.xz-pagination__info { margin-inline-end: auto; font-size: var(--xz-font-size-sm); color: var(--xz-text-muted); }
 
 /* ---- alert ---- */
 .xz-alert {
@@ -109,7 +109,7 @@
   padding: var(--xz-space-4);
   background: var(--xz-surface);
   border: 1px solid var(--xz-border);
-  border-left: 4px solid var(--_c);
+  border-inline-start: 4px solid var(--_c);
   font-size: var(--xz-font-size-sm);
 }
 .xz-alert > .xz-icon { margin-top: 1px; color: var(--_c); }
@@ -117,12 +117,12 @@
 .xz-alert__title { font-family: var(--xz-font-display); font-weight: var(--xz-font-weight-semibold); }
 .xz-alert__text { color: var(--xz-text-muted); }
 .xz-alert__actions { display: flex; flex-wrap: wrap; gap: var(--xz-space-2); margin-top: var(--xz-space-3); }
-.xz-alert__close { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 1.75rem; height: 1.75rem; margin: -4px -4px 0 0; padding: 0; background: transparent; border: 0; color: var(--xz-text-muted); cursor: pointer; }
+.xz-alert__close { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 1.75rem; height: 1.75rem; margin-block-start: -4px; margin-inline-end: -4px; padding: 0; background: transparent; border: 0; color: var(--xz-text-muted); cursor: pointer; }
 .xz-alert__close:hover { background: var(--xz-surface-3); color: var(--xz-text); }
-.xz-alert--info { --_c: var(--xz-info-text); background: var(--xz-info-soft); border-color: var(--xz-info-border); border-left-color: var(--xz-info); }
-.xz-alert--success { --_c: var(--xz-success-text); background: var(--xz-success-soft); border-color: var(--xz-success-border); border-left-color: var(--xz-success); }
-.xz-alert--warning { --_c: var(--xz-warning-text); background: var(--xz-warning-soft); border-color: var(--xz-warning-border); border-left-color: var(--xz-warning); }
-.xz-alert--danger { --_c: var(--xz-danger-text); background: var(--xz-danger-soft); border-color: var(--xz-danger-border); border-left-color: var(--xz-danger); }
+.xz-alert--info { --_c: var(--xz-info-text); background: var(--xz-info-soft); border-color: var(--xz-info-border); border-inline-start-color: var(--xz-info); }
+.xz-alert--success { --_c: var(--xz-success-text); background: var(--xz-success-soft); border-color: var(--xz-success-border); border-inline-start-color: var(--xz-success); }
+.xz-alert--warning { --_c: var(--xz-warning-text); background: var(--xz-warning-soft); border-color: var(--xz-warning-border); border-inline-start-color: var(--xz-warning); }
+.xz-alert--danger { --_c: var(--xz-danger-text); background: var(--xz-danger-soft); border-color: var(--xz-danger-border); border-inline-start-color: var(--xz-danger); }
 .xz-alert--info .xz-alert__text, .xz-alert--success .xz-alert__text, .xz-alert--warning .xz-alert__text, .xz-alert--danger .xz-alert__text { color: var(--xz-text); }
 
 /* ---- banner: page-wide message ---- */

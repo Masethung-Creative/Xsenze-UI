@@ -18,7 +18,7 @@
 }
 .xz-compare__row + .xz-compare__row { border-top: 1px solid var(--xz-border); }
 .xz-compare__name { min-width: 0; font-weight: var(--xz-font-weight-medium); }
-.xz-compare__price { margin-left: var(--xz-space-2); color: var(--xz-text-muted); font-family: var(--xz-font-mono); font-size: var(--xz-font-size-xs); }
+.xz-compare__price { margin-inline-start: var(--xz-space-2); color: var(--xz-text-muted); font-family: var(--xz-font-mono); font-size: var(--xz-font-size-xs); }
 .xz-compare__note { justify-self: end; color: var(--xz-text-subtle); font-family: var(--xz-font-mono); font-size: var(--xz-font-size-xs); }
 .xz-compare__note--warn { color: var(--xz-warning-text); }
 .xz-compare__row .xz-badge { transition: opacity var(--xz-duration-base) var(--xz-ease-out), transform var(--xz-duration-base) var(--xz-ease-out); }

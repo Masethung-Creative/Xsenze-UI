@@ -11,7 +11,7 @@
 .xz-tree__toggle { flex: none; display: inline-grid; place-items: center; width: 1rem; height: 1rem; color: var(--xz-text-muted); transition: transform var(--xz-duration-fast) var(--xz-ease-out); }
 .xz-tree__toggle--leaf { visibility: hidden; }
 [aria-expanded="true"] > .xz-tree__toggle { transform: rotate(90deg); }
-[dir="rtl"] .xz-tree__toggle { transform: scaleX(-1); }
-[dir="rtl"] [aria-expanded="true"] > .xz-tree__toggle { transform: rotate(-90deg) scaleX(-1); }
+/* In right-to-left text the chevron is already mirrored (xz-icon--dir), so it turns the other way to point down. */
+[dir="rtl"] [aria-expanded="true"] > .xz-tree__toggle { transform: rotate(-90deg); }
 .xz-tree__meta { margin-inline-start: auto; color: var(--xz-text-subtle); font-size: var(--xz-font-size-xs); font-variant-numeric: tabular-nums; }
 @media (pointer: coarse) { .xz-tree li > :is(a, span, button):first-child { min-height: var(--xz-control-touch); } }

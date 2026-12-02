@@ -1,7 +1,7 @@
 /* position: relative keeps visually hidden labels inside the scroll area, so they cannot widen the page. */
 .xz-table-wrap { border-radius: var(--xz-radius-control); position: relative; width: 100%; overflow-x: auto; background: var(--xz-surface); border: 1px solid var(--xz-border); }
-.xz-table { width: 100%; border-collapse: collapse; font-size: var(--xz-font-size-sm); text-align: left; }
-.xz-table caption { padding: var(--xz-space-3) var(--xz-space-4); text-align: left; color: var(--xz-text-muted); caption-side: bottom; }
+.xz-table { width: 100%; border-collapse: collapse; font-size: var(--xz-font-size-sm); text-align: start; }
+.xz-table caption { padding: var(--xz-space-3) var(--xz-space-4); text-align: start; color: var(--xz-text-muted); caption-side: bottom; }
 .xz-table th, .xz-table td { padding: var(--xz-space-3) var(--xz-space-4); border-bottom: 1px solid var(--xz-border); vertical-align: middle; }
 .xz-table thead th { background: var(--xz-surface-2); color: var(--xz-text-muted); font-family: var(--xz-font-display); font-size: var(--xz-font-size-xs); font-weight: var(--xz-font-weight-semibold); letter-spacing: var(--xz-letter-spacing-label); text-transform: uppercase; white-space: nowrap; }
 .xz-table tbody tr:last-child > * { border-bottom: 0; }
@@ -21,8 +21,8 @@
 .xz-table__expand:hover { color: var(--xz-text); border-color: var(--xz-border); }
 .xz-table__expand > .xz-icon { transition: transform var(--xz-duration-fast) var(--xz-ease-out); }
 .xz-table__expand[aria-expanded="true"] > .xz-icon { transform: rotate(180deg); }
-.xz-table__num, .xz-table th.xz-table__num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.xz-table__actions { width: 1%; text-align: right; white-space: nowrap; }
+.xz-table__num, .xz-table th.xz-table__num { text-align: end; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.xz-table__actions { width: 1%; text-align: end; white-space: nowrap; }
 .xz-table__primary { font-weight: var(--xz-font-weight-semibold); color: var(--xz-text); white-space: nowrap; }
 /* Cells that carry a raw sort value hold short values such as amounts and dates. Keep them on one line. */
 .xz-table td[data-value] { white-space: nowrap; }
@@ -47,8 +47,8 @@ th[aria-sort="ascending"] .xz-table__sort::after { content: "↑"; opacity: 1; c
 th[aria-sort="descending"] .xz-table__sort::after { content: "↓"; opacity: 1; color: var(--xz-accent-text); }
 
 .xz-table-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--xz-space-3); padding: var(--xz-space-3) var(--xz-space-4); background: var(--xz-surface); border: 1px solid var(--xz-border); border-bottom: 0; border-radius: var(--xz-radius-control) var(--xz-radius-control) 0 0; }
-.xz-table-toolbar + .xz-table-wrap { border-top-left-radius: 0; border-top-right-radius: 0; }
-.xz-table-wrap:has(~ .xz-table-footer) { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+.xz-table-toolbar + .xz-table-wrap { border-start-start-radius: 0; border-start-end-radius: 0; }
+.xz-table-wrap:has(~ .xz-table-footer) { border-end-start-radius: 0; border-end-end-radius: 0; }
 /* Bulk bar: shows how many rows are selected and what can be done with them. */
 .xz-table-bulk { display: flex; flex-wrap: wrap; align-items: center; gap: var(--xz-space-2) var(--xz-space-3); margin-bottom: var(--xz-space-2); padding: var(--xz-space-2) var(--xz-space-3); background: var(--xz-surface-2); border: 1px solid var(--xz-border-strong); border-radius: var(--xz-radius-control); font-size: var(--xz-font-size-sm); }
 .xz-table-bulk[hidden] { display: none; }

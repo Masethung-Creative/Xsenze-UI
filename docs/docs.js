@@ -260,7 +260,8 @@
     bar.setAttribute('aria-label', 'Preview settings');
     bar.innerHTML =
       (wide ? radioSet(`${id}-width`, 'Screen width', Object.entries(WIDTHS).map(([k, [t, i]]) => [k, t, i]), 'desktop') : '') +
-      radioSet(`${id}-theme`, 'Theme of this preview', [['light', 'Light', 'sun'], ['dark', 'Dark', 'moon']], pageTheme());
+      radioSet(`${id}-theme`, 'Theme of this preview', [['light', 'Light', 'sun'], ['dark', 'Dark', 'moon']], pageTheme()) +
+      radioSet(`${id}-dir`, 'Direction of this preview', [['ltr', 'Left to right', 'arrow-right'], ['rtl', 'Right to left', 'arrow-left']], 'ltr');
     foot.append(bar);
     let codeWrap = null;
     if (ex.dataset.code !== 'off') {
@@ -292,7 +293,13 @@
     };
     ex.addEventListener('change', (e) => {
       const t = e.target;
-      if (t.name === `${id}-theme`) {
+      if (t.name === `${id}-dir`) {
+        // Right to left, as for Urdu or Arabic: the part mirrors, and so does the preview at a smaller width.
+        preview.setAttribute('dir', t.value);
+        try {
+          if (frame) frame.contentDocument.documentElement.dir = t.value;
+        } catch {}
+      } else if (t.name === `${id}-theme`) {
         preview.setAttribute('data-theme', t.value);
         frameBox?.setAttribute('data-theme', t.value);
         try {
@@ -317,6 +324,7 @@
           frame.addEventListener('load', () => {
             try {
               frame.contentDocument.documentElement.dataset.theme = theme();
+              frame.contentDocument.documentElement.dir = preview.getAttribute('dir') || 'ltr';
             } catch {}
           });
           frames.push({ frame, fit: fitFrame });

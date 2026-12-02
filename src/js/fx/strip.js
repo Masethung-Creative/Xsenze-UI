@@ -17,7 +17,7 @@
 // The links stay in the page for keyboards and screen readers; focusing one brings its card forward. Without
 // WebGL 2, on touch screens or without the script, the same list shows as a plain row or grid, and the filters and
 // view buttons still work.
-import { $$, ready, finePointer } from '../shared.js';
+import { $$, ready, finePointer, dirKey } from '../shared.js';
 
 const STRIP = { wide: { cardW: 51.3, cardH: 31.8, pitch: 54.9, centerY: 1.48, frameW: 53, frameH: 33.5, cross: 1.6, frameZ: 6 }, narrow: { cardW: 30, cardH: 18.6, pitch: 32.4, centerY: 1, frameW: 31, frameH: 19.6, cross: 1.2, frameZ: 4 } };
 const GRID = { wide: { cardW: 64, gap: 3.2, top: 22.5, fold: 20, end: 8, captionTop: 1.4, text: 2, line: 2.6, rule: 1.2, rowGap: 4.6, radius: 9 }, narrow: { cardW: 0, edge: 2, gap: 2.4, top: 15, fold: 13, end: 10, captionTop: 1.2, text: 1.6, line: 2.1, rule: 1, rowGap: 3.6, radius: 7 } };
@@ -767,7 +767,7 @@ export function initStrips(root, H) {
       if (view !== 'strip' || !['ArrowLeft', 'ArrowRight'].includes(e.key) || !list.contains(document.activeElement)) return;
       e.preventDefault();
       const n = works.length;
-      const next = works[mod(mod(Math.round(goal), n) + (e.key === 'ArrowRight' ? 1 : -1), n)];
+      const next = works[mod(mod(Math.round(goal), n) + (dirKey(e, box) === 'next' ? 1 : -1), n)];
       next?.link?.focus();
     });
     // A link with focus brings its card to the middle, or into the grid's view.

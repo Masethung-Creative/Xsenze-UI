@@ -55,7 +55,7 @@
 .xz-chat__note--danger .xz-icon { color: var(--xz-danger-text); }
 /* A message the chat jumped to stands out for a moment. */
 .xz-message.is-target { border-radius: var(--xz-radius-surface); outline: 2px solid var(--xz-accent-2); outline-offset: 4px; }
-.xz-chat__latest { position: absolute; inset-block-end: var(--xz-space-4); inset-inline-start: 50%; transform: translateX(-50%); box-shadow: var(--xz-shadow-md); }
+.xz-chat__latest { position: absolute; inset-block-end: var(--xz-space-4); left: 50%; transform: translateX(-50%); box-shadow: var(--xz-shadow-md); }
 .xz-chat__latest[hidden] { display: none; }
 .xz-chat__suggestions { display: flex; flex-wrap: wrap; gap: var(--xz-space-2); padding: 0 var(--xz-space-4) var(--xz-space-3); }
 /* Prompt box */

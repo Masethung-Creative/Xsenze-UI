@@ -1,7 +1,7 @@
 // Maths: plain text such as sqrt(x^2+1)/(2x) read into a tree and written out as MathML, which every current
 // browser draws and screen readers can speak. Also the maths field (a text box with live notation) and
 // the maths keypad (keys that type into it).
-import { $, $$, ready, fire, nextId, esc } from '../shared.js';
+import { $, $$, ready, fire, nextId, esc, dirKey } from '../shared.js';
 
 const GREEK = { alpha: 'α', beta: 'β', gamma: 'γ', delta: 'δ', epsilon: 'ε', theta: 'θ', lambda: 'λ', mu: 'μ', pi: 'π', rho: 'ρ', sigma: 'σ', tau: 'τ', phi: 'φ', omega: 'ω', Delta: 'Δ', Sigma: 'Σ', Omega: 'Ω', infinity: '∞', inf: '∞' };
 const FUNCS = new Set(['sin', 'cos', 'tan', 'sec', 'csc', 'cot', 'asin', 'acos', 'atan', 'sinh', 'cosh', 'tanh', 'ln', 'log', 'exp', 'min', 'max', 'gcd', 'lcm', 'floor', 'ceil', 'round', 'det']);
@@ -364,7 +364,8 @@ function initPads(root) {
     };
     $('[role="tablist"]', pad).addEventListener('keydown', (e) => {
       const i = tabEls.indexOf(document.activeElement);
-      const to = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabEls.length - 1 }[e.key];
+      const d = dirKey(e, pad);
+      const to = d ? i + (d === 'next' ? 1 : -1) : { Home: 0, End: tabEls.length - 1 }[e.key];
       if (to === undefined) return;
       e.preventDefault();
       choose(tabEls[(to + tabEls.length) % tabEls.length], true);
