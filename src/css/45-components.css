@@ -147,6 +147,19 @@
 .xz-sheet__footer { display: flex; gap: var(--xz-space-3); padding: var(--xz-space-4) var(--xz-space-5); border-top: 1px solid var(--xz-border); }
 .xz-sheet__footer > .xz-btn { flex: 1; }
 @keyframes xz-sheet-up { from { transform: translateY(100%); } }
+/* Action sheet (xz-sheet--actions): a short list of choices from the bottom, then Cancel. A form method="dialog" inside
+   closes it with the chosen button's value, so it works with the native dialog alone. */
+.xz-sheet--actions { --xz-sheet-width: 28rem; }
+.xz-sheet--actions > form { display: grid; gap: var(--xz-space-2); padding: var(--xz-space-3); }
+.xz-sheet__lead { margin: 0; padding: var(--xz-space-2) var(--xz-space-3) 0; color: var(--xz-text-muted); font-size: var(--xz-font-size-sm); text-align: center; }
+.xz-sheet__lead > strong { display: block; color: var(--xz-text); font-family: var(--xz-font-display); font-size: var(--xz-font-size-md); }
+.xz-sheet__actions { display: grid; }
+.xz-sheet__action { display: flex; align-items: center; gap: var(--xz-space-3); width: 100%; min-height: 3rem; padding: var(--xz-space-2) var(--xz-space-4); border: 0; border-radius: var(--xz-radius-control); background: transparent; color: var(--xz-text); font: inherit; text-align: start; cursor: pointer; }
+.xz-sheet__action:hover { background: var(--xz-surface-2); }
+.xz-sheet__action:focus-visible { outline: 2px solid var(--xz-focus); outline-offset: -2px; }
+.xz-sheet__action > .xz-icon { color: var(--xz-text-muted); }
+.xz-sheet__action--danger, .xz-sheet__action--danger > .xz-icon { color: var(--xz-danger-text); }
+.xz-sheet__action--cancel { justify-content: center; border: 1px solid var(--xz-border-control); font-weight: var(--xz-font-weight-semibold); }
 
 /* ---- wizard ---- */
 .xz-wizard { display: flex; flex-direction: column; gap: var(--xz-space-6); }

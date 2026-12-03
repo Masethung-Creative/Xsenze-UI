@@ -255,7 +255,7 @@ The markup comes from the same templates as these docs, with pictures linked fro
 | `xsenze.min.js` | Behaviours and icons for pages loaded with a script tag. Adds the global `Xsenze`. |
 | `xsenze.esm.js` | The same as an ES module, for bundlers. |
 | `xsenze-charts.min.js` | Charts. Optional: load it after the main script, only on pages with charts. `xsenze-charts.esm.js` is the module version. |
-| `xsenze-apps.min.js` | Chat, quiz, calendar month view, tree view and rich text editor. Optional: load it after the main script, only on pages that use them. `xsenze-apps.esm.js` is the module version. |
+| `xsenze-apps.min.js` | Chat, quiz, lesson player, attendance grid, swipe actions, pull to refresh, calendar month view, tree view and rich text editor. Optional: load it after the main script, only on pages that use them. `xsenze-apps.esm.js` is the module version. |
 | `xsenze-tools.min.css`, `xsenze-tools.min.js` | The [tools](https://xsenze-ui.vercel.app/docs/tools.html): panels, split view, menu bar, dual list, readouts, colour and maths. Optional: load both after the main files, only on pages that use them. `xsenze-tools.css` and `xsenze-tools.esm.js` are the readable and module versions. |
 | `tokens/tokens.css` | CSS variables only, with no component styles. For projects that only want the tokens. |
 | `tokens/tokens.json` | Flat values for each theme. For scripts, emails and native apps. |
@@ -633,6 +633,9 @@ The kit targets WCAG 2.2 level AA. The components handle the parts below. The pa
 | Dual list | ↑ ↓ move in a list; Space selects; Shift + ↑ ↓ selects a run; Ctrl + A selects all. Enter moves the selection to the other list. In the second list, Alt + ↑ ↓ reorder. |
 | Before and after | Focus the picture: ← → move the line, Home End show all of one picture. |
 | Maths keypad | ← → move between the key sets in the tabs. Every key is a button; keys type at the caret in the maths box, and Done closes the keypad and returns to the box. |
+| Swipe actions | Every action is a button in the row: Tab to one and its side opens. Esc closes the row. |
+| Pull to refresh | Use the Refresh button beside the list; the pull is only a shortcut. The status line says "Refreshing…" and "Up to date". |
+| Action sheet | Focus starts on the first choice. Tab moves, Enter chooses, Esc cancels and returns focus. |
 | Quiz | Tab reaches the answers, and the arrow keys choose within a question. Back, Next, Flag and Review are buttons; after each move, focus goes to the question. |
 
 ### Checklist for each screen
@@ -805,7 +808,7 @@ Course pages that bring in applications, fees in rupees with instalments, facult
 Courses, lessons, practice tests and an assistant that answers from the course: everything a learner touches between joining and the certificate.
 
 - **Start from:** [Dashboard](https://xsenze-ui.vercel.app/docs/templates.html#template-dashboard), [Certificate maker](https://xsenze-ui.vercel.app/docs/templates.html#template-certificate), [One-time code](https://xsenze-ui.vercel.app/docs/templates.html#template-verify)
-- **App screens:** [Progress and activity](https://xsenze-ui.vercel.app/docs/screens/progress-activity.html), [AI chat](https://xsenze-ui.vercel.app/docs/screens/ai-chat.html), [Task plan](https://xsenze-ui.vercel.app/docs/screens/task-plan.html), [Notifications](https://xsenze-ui.vercel.app/docs/screens/notifications.html)
+- **App screens:** [Course page](https://xsenze-ui.vercel.app/docs/screens/course-page.html), [Attendance day](https://xsenze-ui.vercel.app/docs/screens/attendance-day.html), [Class leaderboard](https://xsenze-ui.vercel.app/docs/screens/class-leaderboard.html), [Progress and activity](https://xsenze-ui.vercel.app/docs/screens/progress-activity.html), [AI chat](https://xsenze-ui.vercel.app/docs/screens/ai-chat.html), [Task plan](https://xsenze-ui.vercel.app/docs/screens/task-plan.html), [Notifications](https://xsenze-ui.vercel.app/docs/screens/notifications.html)
 - **Parts:** [Course card](https://xsenze-ui.vercel.app/docs/components/course-card.html), [Lesson player](https://xsenze-ui.vercel.app/docs/components/lesson-player.html), [Attendance grid](https://xsenze-ui.vercel.app/docs/components/attendance.html), [Leaderboard](https://xsenze-ui.vercel.app/docs/components/leaderboard.html), [Quiz](https://xsenze-ui.vercel.app/docs/components/quiz.html), [Chat](https://xsenze-ui.vercel.app/docs/components/chat.html), [Video and audio player](https://xsenze-ui.vercel.app/docs/components/player.html), [Tree view](https://xsenze-ui.vercel.app/docs/components/tree-view.html), [Wizard](https://xsenze-ui.vercel.app/docs/components/wizard.html)
 - **Tools:** [Maths view, answer box and keypad](https://xsenze-ui.vercel.app/docs/tools.html)
 
@@ -872,11 +875,13 @@ Built and in the [changelog](https://xsenze-ui.vercel.app/docs/changelog.html#un
 
 - Room in the main script: the calendar month view, tree view and rich text editor moved into the optional apps file, so the main script went from 47.2 KB to 43.2 KB
 - Learning pieces: course card, lesson player, attendance grid and leaderboard
+- Learning screens: a course page, a teacher's attendance day and a class leaderboard
+- Phone gestures: swipe actions on list rows, action sheets and pull to refresh, with a phone notices screen that uses all three
 
 ## Next
 
-- App screens that use the learning pieces: a course page, a teacher's attendance day and a class leaderboard
-- Swipe actions, action sheets and pull to refresh on phones
+- Templates: onboarding, profile, list and detail, search results and inbox
+- Invoices and receipts, and CSV import
 
 ## Later
 
@@ -2741,6 +2746,92 @@ Rows numbered [01], [02] and on, counted by the stylesheet, so you never type th
 
 ---
 
+# Swipe actions
+
+Components › Lists. Needs xsenze-apps.min.js as well as the main files. Page with live previews: https://xsenze-ui.vercel.app/docs/components/swipe-actions.html
+
+
+Drag a list row sideways to show the actions behind it, as in a phone's mail app. Let go past half the actions and they stay open; a long swipe runs the action marked for it at once, such as Delete. Tap the row or anywhere else to close it. Try it with a finger, a pen or the mouse.
+
+Its behaviour lives in `xsenze-apps.min.js`: load it after the main script. Without it, the actions are plain buttons at the end of each row.
+
+```html
+<ul class="xz-list xz-list--boxed" aria-label="Notices" style="width: min(100%, 26rem)" id="swipe-demo">
+  <li class="xz-list__item" data-xz-swipe>
+    <span class="xz-list__media"><i data-xz-icon="file-text"></i></span>
+    <div class="xz-list__body"><div class="xz-list__title">Fee receipt for December</div><div class="xz-list__text">₹9,000 paid by UPI</div></div>
+    <span class="xz-list__meta">9:40</span>
+    <div class="xz-swipe__actions" data-side="start"><button class="xz-swipe__action xz-swipe__action--accent" type="button" data-xz-swipe-full><i data-xz-icon="check-check" data-size="sm"></i>Read</button></div>
+    <div class="xz-swipe__actions" data-side="end"><button class="xz-swipe__action" type="button"><i data-xz-icon="bell" data-size="sm"></i>Remind</button><button class="xz-swipe__action xz-swipe__action--danger" type="button" data-xz-swipe-full><i data-xz-icon="trash-2" data-size="sm"></i>Delete</button></div>
+  </li>
+  <li class="xz-list__item" data-xz-swipe>
+    <span class="xz-list__media"><i data-xz-icon="calendar"></i></span>
+    <div class="xz-list__body"><div class="xz-list__title">Parent meeting on Saturday</div><div class="xz-list__text">13 Dec, 9:30 am in Room 12</div></div>
+    <span class="xz-list__meta">Yesterday</span>
+    <div class="xz-swipe__actions" data-side="start"><button class="xz-swipe__action xz-swipe__action--accent" type="button" data-xz-swipe-full><i data-xz-icon="check-check" data-size="sm"></i>Read</button></div>
+    <div class="xz-swipe__actions" data-side="end"><button class="xz-swipe__action" type="button"><i data-xz-icon="bell" data-size="sm"></i>Remind</button><button class="xz-swipe__action xz-swipe__action--danger" type="button" data-xz-swipe-full><i data-xz-icon="trash-2" data-size="sm"></i>Delete</button></div>
+  </li>
+  <li class="xz-list__item" data-xz-swipe>
+    <span class="xz-list__media"><i data-xz-icon="book-open"></i></span>
+    <div class="xz-list__body"><div class="xz-list__title">Maths homework</div><div class="xz-list__text">Exercise 4.2, due tomorrow</div></div>
+    <span class="xz-list__meta">Mon</span>
+    <div class="xz-swipe__actions" data-side="start"><button class="xz-swipe__action xz-swipe__action--accent" type="button" data-xz-swipe-full><i data-xz-icon="check-check" data-size="sm"></i>Read</button></div>
+    <div class="xz-swipe__actions" data-side="end"><button class="xz-swipe__action" type="button"><i data-xz-icon="bell" data-size="sm"></i>Remind</button><button class="xz-swipe__action xz-swipe__action--danger" type="button" data-xz-swipe-full><i data-xz-icon="trash-2" data-size="sm"></i>Delete</button></div>
+  </li>
+</ul>
+<p class="xz-small xz-text-muted" id="swipe-said" role="status">Swipe a row right to mark it read, or left to delete it.</p>
+```
+
+| Class or attribute | Use |
+| --- | --- |
+| `data-xz-swipe` | On a row, such as an `xz-list__item`. |
+| `xz-swipe__actions` | A group of buttons, with `data-side="start"` (shown by a swipe towards the end) or `"end"`. A row can have one side or both. |
+| `xz-swipe__action` | Each button: an icon and a word. `--accent`, `--success`, `--warning` and `--danger` colour it. |
+| `data-xz-swipe-full` | On one action per side: a long swipe, past 60% of the row, runs it. |
+| `xz:swipe` | Event with `{ side }` when a side opens (`""` when the row closes). `row.xzSwipe.open('end')` and `.close()` from a script. |
+
+The swipe is never the only way: the actions are real buttons in the row, and moving to one with Tab opens its side, so keyboard and screen reader users reach every action. Escape closes the row. In right-to-left pages the sides swap with the text. One row is open at a time.
+
+---
+
+# Pull to refresh
+
+Components › Lists. Needs xsenze-apps.min.js as well as the main files. Page with live previews: https://xsenze-ui.vercel.app/docs/components/pull-to-refresh.html
+
+
+Pull a list down from its top to load what is new, as in a phone app. A line at the top says "Pull to refresh", then "Let go to refresh", and shows a spinner while the page fetches; then it slides away. It works with a finger, and with the mouse so it can be tried on a computer.
+
+Its behaviour lives in `xsenze-apps.min.js`: load it after the main script. Without it, the box scrolls as usual and the Refresh button can reload the page.
+
+```html
+<div class="xz-card" style="width: min(100%, 24rem); overflow: hidden">
+  <div class="xz-row xz-row--between" style="padding: var(--xz-space-3) var(--xz-space-4); border-bottom: 1px solid var(--xz-border)">
+    <strong>Notices</strong>
+    <button class="xz-btn xz-btn--ghost xz-btn--sm" type="button" data-xz-pull-refresh="#pull-demo"><i data-xz-icon="refresh-cw" data-size="sm"></i>Refresh</button>
+  </div>
+  <div data-xz-pull id="pull-demo" style="height: 18rem; overflow-y: auto">
+    <ul class="xz-list" aria-label="Notices" style="padding-inline: var(--xz-space-4)">
+      <li class="xz-list__item"><span class="xz-list__media"><i data-xz-icon="graduation-cap"></i></span><div class="xz-list__body"><div class="xz-list__title">Term 2 results are out</div><div class="xz-list__text">See the report card</div></div><span class="xz-list__meta">8:15</span></li>
+      <li class="xz-list__item"><span class="xz-list__media"><i data-xz-icon="calendar"></i></span><div class="xz-list__body"><div class="xz-list__title">Sports day moved</div><div class="xz-list__text">Now on Friday 19 Dec</div></div><span class="xz-list__meta">Yesterday</span></li>
+      <li class="xz-list__item"><span class="xz-list__media"><i data-xz-icon="wallet"></i></span><div class="xz-list__body"><div class="xz-list__title">December fee due</div><div class="xz-list__text">₹9,000 by 10 Dec</div></div><span class="xz-list__meta">Mon</span></li>
+      <li class="xz-list__item"><span class="xz-list__media"><i data-xz-icon="book-open"></i></span><div class="xz-list__body"><div class="xz-list__title">Library books due</div><div class="xz-list__text">Two books, by Thursday</div></div><span class="xz-list__meta">Sun</span></li>
+      <li class="xz-list__item"><span class="xz-list__media"><i data-xz-icon="bell"></i></span><div class="xz-list__body"><div class="xz-list__title">Bus route 4 change</div><div class="xz-list__text">Pick-up 10 minutes earlier</div></div><span class="xz-list__meta">Sat</span></li>
+    </ul>
+  </div>
+</div>
+```
+
+| Class or attribute | Use |
+| --- | --- |
+| `data-xz-pull` | On the box that scrolls. When the page itself scrolls, put it on the main box and the pull starts at the top of the page. |
+| `data-xz-pull-text` | The first words, in place of "Pull to refresh". |
+| `xz:refresh` | Event on the box. Call `e.detail.waitUntil(promise)` with your fetch, and the spinner stays until it settles. |
+| `data-xz-pull-refresh` | On a button: refreshes the box it is in, or the one its value points to (`"#id"`). `box.xzPull.refresh()` from a script. |
+
+A gesture is never the only way: always give a Refresh button too, for keyboards, screen readers and anyone who cannot drag. The words at the top are a status line, so screen readers hear "Refreshing…" and "Up to date". The box keeps the browser's own pull-to-refresh from reloading the whole page.
+
+---
+
 # Navigation
 
 Components › Navigation. Page with live previews: https://xsenze-ui.vercel.app/docs/components/navigation.html
@@ -3622,6 +3713,7 @@ Use a modal for a short task or a decision that must be made before going on. Us
 - [Drawer](https://xsenze-ui.vercel.app/docs/components/overlays.html#overlays--drawer)Components
 - [Toast](https://xsenze-ui.vercel.app/docs/components/overlays.html#overlays--toast)Components
 - [Bottom sheet](https://xsenze-ui.vercel.app/docs/components/bottom-sheet.html)Components
+- [Action sheet](https://xsenze-ui.vercel.app/docs/components/action-sheet.html)Components
 - [Popover](https://xsenze-ui.vercel.app/docs/components/popover.html)Components
 - [Hover card](https://xsenze-ui.vercel.app/docs/components/hover-card.html)Components
 - [Tooltip](https://xsenze-ui.vercel.app/docs/components/tooltips.html)Components
@@ -3884,6 +3976,44 @@ A panel that slides up from the bottom of the screen. On phones it is easier to 
 | `dialog.xz-sheet` | Opened with `data-xz-open="#id"` or `Xsenze.sheet.open('#id')`. Parts: `__handle`, `__header`, `__title`, `__body`, `__footer`. |
 | `button.xz-sheet__handle` | Drag down to close. As a button it also closes the sheet for keyboard and screen reader users. |
 | `--xz-sheet-width` | Width on wide screens. Default 40rem. |
+
+---
+
+# Action sheet
+
+Components › Overlays. Page with live previews: https://xsenze-ui.vercel.app/docs/components/action-sheet.html
+
+
+A short list of choices that rises from the bottom of the screen, with Cancel set apart at the end: change a photo, share a receipt, leave a class. It is a [bottom sheet](https://xsenze-ui.vercel.app/docs/components/bottom-sheet.html) with a form inside, so each choice closes it with its value, and on wide screens it sits in the middle at up to 28rem wide.
+
+> See also: Part of the [overlays family](https://xsenze-ui.vercel.app/docs/components/overlays.html#overlays--family): every overlay side by side.
+
+```html
+<button class="xz-btn" type="button" data-xz-open="#as-photo"><i data-xz-icon="image" data-size="sm"></i>Change photo</button>
+<button class="xz-btn" type="button" id="as-script"><i data-xz-icon="share-2" data-size="sm"></i>Share receipt</button>
+<dialog class="xz-sheet xz-sheet--actions" id="as-photo" aria-labelledby="as-photo-title">
+  <form method="dialog">
+    <p class="xz-sheet__lead"><strong id="as-photo-title">Profile photo</strong>Teachers and classmates see it.</p>
+    <div class="xz-sheet__actions">
+      <button class="xz-sheet__action" value="gallery"><i data-xz-icon="images"></i>Choose from gallery</button>
+      <button class="xz-sheet__action" value="upload"><i data-xz-icon="upload"></i>Upload a file</button>
+      <button class="xz-sheet__action xz-sheet__action--danger" value="remove"><i data-xz-icon="trash-2"></i>Remove photo</button>
+    </div>
+    <button class="xz-sheet__action xz-sheet__action--cancel" value="">Cancel</button>
+  </form>
+</dialog>
+<p class="xz-small xz-text-muted" id="as-said" role="status" style="width: 100%; margin: 0; text-align: center">Nothing chosen yet.</p>
+```
+
+| Class or attribute | Use |
+| --- | --- |
+| `dialog.xz-sheet.xz-sheet--actions` | Opened with `data-xz-open="#id"` or `Xsenze.sheet.open('#id')`. Holds a `form method="dialog"`. |
+| `xz-sheet__lead` | Optional title (`strong`) and a line saying what the choices are about. |
+| `xz-sheet__action` | Each choice, a button with a `value` and an icon. `--danger` for one that removes something, `--cancel` for Cancel (its value is empty). |
+| `xz:action` | Event on the sheet with `{ action }`, the chosen value. Cancel, Escape and a tap outside choose nothing. |
+| `Xsenze.actions(options)` | Builds one from a script: `{ title, message, actions: [{ label, value, icon, danger }], cancel }`. Resolves with the chosen value, or `null`. |
+
+Focus moves to the first choice and comes back to the button that opened the sheet. Keep it to a handful of choices; for settings or a longer form use a bottom sheet.
 
 ---
 
@@ -15601,6 +15731,194 @@ From the [screen library](https://xsenze-ui.vercel.app/templates/screens/admin.h
 
 ---
 
+# Course page
+
+App screens › Learning. Page with live previews: https://xsenze-ui.vercel.app/docs/screens/course-page.html
+
+
+A learner inside a course: where they are, the lesson playing beside the module's lessons, Mark as done, and notes and files for the lesson in tabs.
+
+```html
+<div class="xz-container" style="padding-block: var(--xz-space-8)">
+  <div class="xz-stack xz-gap-6">
+    <nav aria-label="Breadcrumb"><ol class="xz-breadcrumbs"><li><a href="#">My courses</a></li><li><a href="#">Data Analytics</a></li><li><span aria-current="page">Module 3</span></li></ol></nav>
+    <div class="xz-page-header">
+      <div><h1 class="xz-page-header__title">Data Analytics with Excel and Power BI</h1><p class="xz-page-header__text">Ananya Krishnan · Module 3 of 6: summaries and lookups</p></div>
+      <div class="xz-page-header__actions"><a class="xz-btn" href="#"><i data-xz-icon="message-square" data-size="sm"></i>Ask the trainer</a></div>
+    </div>
+    <div data-xz-lesson="screen-data-analytics">
+      <div class="xz-lesson__main">
+        <div data-xz-player data-xz-title="Lesson video">
+          <video preload="metadata" playsinline src="../../docs/media/sample-video.webm"></video>
+        </div>
+        <div class="xz-lesson__head">
+          <h2 class="xz-lesson__title">Pivot tables</h2>
+          <button class="xz-btn xz-btn--sm" type="button" data-xz-lesson-done aria-pressed="false"><i data-xz-icon="check" data-size="sm"></i>Mark as done</button>
+        </div>
+        <div class="xz-tabs" data-xz-tabs>
+          <div class="xz-tabs__list" aria-label="About this lesson">
+            <button class="xz-tabs__tab" type="button" aria-selected="true">Notes</button>
+            <button class="xz-tabs__tab" type="button">Files</button>
+          </div>
+          <div class="xz-tabs__panel">
+            <div class="xz-field"><label class="xz-label" for="cp-notes">Your notes</label><textarea class="xz-textarea" id="cp-notes" rows="3" placeholder="Notes for this lesson"></textarea></div>
+          </div>
+          <div class="xz-tabs__panel">
+            <ul class="xz-list xz-list--sm" aria-label="Lesson files">
+              <li class="xz-list__item"><span class="xz-list__media"><i data-xz-icon="file-text"></i></span><div class="xz-list__body"><div class="xz-list__title">Sales data, 2026.xlsx</div><div class="xz-list__text">Practice file · 84 KB</div></div><div class="xz-list__actions"><a class="xz-btn xz-btn--ghost xz-btn--icon xz-btn--sm" href="#" aria-label="Download Sales data, 2026.xlsx"><i data-xz-icon="download" data-size="sm"></i></a></div></li>
+              <li class="xz-list__item"><span class="xz-list__media"><i data-xz-icon="file-text"></i></span><div class="xz-list__body"><div class="xz-list__title">Pivot tables, slides.pdf</div><div class="xz-list__text">12 pages · 1.2 MB</div></div><div class="xz-list__actions"><a class="xz-btn xz-btn--ghost xz-btn--icon xz-btn--sm" href="#" aria-label="Download Pivot tables, slides.pdf"><i data-xz-icon="download" data-size="sm"></i></a></div></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <nav class="xz-lesson__side" aria-label="Lessons in module 3">
+        <p class="xz-lesson__count">0 of 5 done</p>
+        <ol class="xz-lesson__list">
+          <li><a href="#" data-src="../../docs/media/sample-video.webm" aria-current="true"><span class="xz-lesson__name">Pivot tables</span><span class="xz-lesson__time">12:05</span></a></li>
+          <li><a href="#" data-src="../../docs/media/sample-video.webm"><span class="xz-lesson__name">Grouping dates</span><span class="xz-lesson__time">7:45</span></a></li>
+          <li><a href="#" data-src="../../docs/media/sample-video.webm"><span class="xz-lesson__name">Lookups</span><span class="xz-lesson__time">8:30</span></a></li>
+          <li><a href="#" data-src="../../docs/media/sample-video.webm"><span class="xz-lesson__name">Cleaning messy data</span><span class="xz-lesson__time">10:10</span></a></li>
+          <li><a href="#" data-src="../../docs/media/sample-video.webm"><span class="xz-lesson__name">Quiz: summaries</span><span class="xz-lesson__time">10 questions</span></a></li>
+        </ol>
+      </nav>
+    </div>
+  </div>
+</div>
+```
+
+**Built from** [lesson player](https://xsenze-ui.vercel.app/docs/components/lesson-player.html), [tabs](https://xsenze-ui.vercel.app/docs/components/tabs.html), [list rows](https://xsenze-ui.vercel.app/docs/components/list-rows.html).
+
+From the [screen library](https://xsenze-ui.vercel.app/templates/screens/learning.html). It needs the main files and the [apps file](https://xsenze-ui.vercel.app/docs/components/chat.html).
+
+---
+
+# Attendance day
+
+App screens › Learning. Page with live previews: https://xsenze-ui.vercel.app/docs/screens/attendance-day.html
+
+
+A class teacher's attendance for the week so far: today's numbers, a warning for students not yet marked, the grid to mark them, and the students to follow up with a call.
+
+```html
+<div class="xz-container" style="padding-block: var(--xz-space-8)">
+  <form class="xz-stack xz-gap-6" action="#" onsubmit="return false">
+    <div class="xz-page-header">
+      <div><h1 class="xz-page-header__title">Class 8 B attendance</h1><p class="xz-page-header__text">Week of 1 December 2026 · Class teacher Meera Nair</p></div>
+      <div class="xz-page-header__actions">
+        <div class="xz-btn-group" role="group" aria-label="Week">
+          <a class="xz-btn xz-btn--icon" href="#" aria-label="Last week"><i data-xz-icon="chevron-left" data-size="sm"></i></a>
+          <a class="xz-btn xz-btn--icon" href="#" aria-label="Next week"><i data-xz-icon="chevron-right" data-size="sm"></i></a>
+        </div>
+        <button class="xz-btn xz-btn--primary" type="button" data-xz-toast="Attendance for Wednesday saved"><i data-xz-icon="save" data-size="sm"></i>Save</button>
+      </div>
+    </div>
+    <div class="xz-grid">
+      <div class="xz-stat xz-col-sm-6 xz-col-lg-3"><div class="xz-stat__label">Present today</div><div class="xz-stat__value">29 of 32</div></div>
+      <div class="xz-stat xz-col-sm-6 xz-col-lg-3"><div class="xz-stat__label">Absent today</div><div class="xz-stat__value">2</div></div>
+      <div class="xz-stat xz-col-sm-6 xz-col-lg-3"><div class="xz-stat__label">Late today</div><div class="xz-stat__value">1</div></div>
+      <div class="xz-stat xz-col-sm-6 xz-col-lg-3"><div class="xz-stat__label">This week</div><div class="xz-stat__value">94%</div></div>
+    </div>
+    <div class="xz-alert xz-alert--warning" role="status"><i data-xz-icon="triangle-alert"></i><div class="xz-alert__body"><p class="xz-alert__title">Two students not marked for Wednesday</p><p class="xz-alert__text">Mark Kabir and Sara before the first period ends.</p></div></div>
+    <div class="xz-grid" style="align-items: start">
+      <div class="xz-col-12 xz-col-lg-8">
+        <div class="xz-table-wrap">
+          <table class="xz-table" data-xz-attendance>
+            <caption>Class 8 B, 1 to 3 December</caption>
+            <thead><tr><th scope="col">Student</th><th scope="col" data-date="2026-12-01">Mon 1</th><th scope="col" data-date="2026-12-02">Tue 2</th><th scope="col" data-date="2026-12-03">Wed 3</th><th scope="col" class="xz-table__num">Present</th></tr></thead>
+            <tbody>
+            <tr data-student="8b-01"><th scope="row">Aarav Kulkarni</th><td data-date="2026-12-01">P</td><td data-date="2026-12-02">P</td><td data-date="2026-12-03">P</td><td class="xz-table__num xz-attendance__total"></td></tr>
+            <tr data-student="8b-02"><th scope="row">Diya Sharma</th><td data-date="2026-12-01">P</td><td data-date="2026-12-02">L</td><td data-date="2026-12-03">P</td><td class="xz-table__num xz-attendance__total"></td></tr>
+            <tr data-student="8b-03"><th scope="row">Ishaan Verma</th><td data-date="2026-12-01">A</td><td data-date="2026-12-02">A</td><td data-date="2026-12-03">A</td><td class="xz-table__num xz-attendance__total"></td></tr>
+            <tr data-student="8b-04"><th scope="row">Kabir Singh</th><td data-date="2026-12-01">P</td><td data-date="2026-12-02">P</td><td data-date="2026-12-03"></td><td class="xz-table__num xz-attendance__total"></td></tr>
+            <tr data-student="8b-05"><th scope="row">Myra Pillai</th><td data-date="2026-12-01">P</td><td data-date="2026-12-02">P</td><td data-date="2026-12-03">L</td><td class="xz-table__num xz-attendance__total"></td></tr>
+            <tr data-student="8b-06"><th scope="row">Sara Thomas</th><td data-date="2026-12-01">P</td><td data-date="2026-12-02">P</td><td data-date="2026-12-03"></td><td class="xz-table__num xz-attendance__total"></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="xz-attendance__legend"><span><strong>P</strong> Present</span><span><strong>A</strong> Absent</span><span><strong>L</strong> Late</span><span>Click a cell or type P, A or L.</span></p>
+      </div>
+      <section class="xz-card xz-col-12 xz-col-lg-4" aria-labelledby="ad-absent">
+        <div class="xz-card__body xz-stack xz-gap-3">
+          <h2 class="xz-h6" id="ad-absent" style="margin: 0">Absent three days running</h2>
+          <ul class="xz-list xz-list--sm" aria-label="Students to follow up">
+            <li class="xz-list__item"><span class="xz-list__media"><span class="xz-avatar xz-avatar--sm xz-avatar--round" aria-hidden="true">IV</span></span><div class="xz-list__body"><div class="xz-list__title">Ishaan Verma</div><div class="xz-list__text">No note from home</div></div><div class="xz-list__actions"><a class="xz-btn xz-btn--sm" href="#"><i data-xz-icon="phone" data-size="sm"></i>Call parent</a></div></li>
+          </ul>
+          <p class="xz-small xz-text-muted" style="margin: 0">Parents of absent students get an SMS at 10 am.</p>
+        </div>
+      </section>
+    </div>
+  </form>
+</div>
+```
+
+**Built from** [attendance grid](https://xsenze-ui.vercel.app/docs/components/attendance.html), [stat cards](https://xsenze-ui.vercel.app/docs/components/cards.html), [alert](https://xsenze-ui.vercel.app/docs/components/alerts.html).
+
+From the [screen library](https://xsenze-ui.vercel.app/templates/screens/learning.html). It needs the main files and the [apps file](https://xsenze-ui.vercel.app/docs/components/chat.html).
+
+---
+
+# Class leaderboard
+
+App screens › Learning. Page with live previews: https://xsenze-ui.vercel.app/docs/screens/class-leaderboard.html
+
+
+A batch's leaderboard for the week, term or all time, beside the learner's own standing, the points to the next place, and how points are earned.
+
+```html
+<div class="xz-container" style="padding-block: var(--xz-space-8)">
+  <div class="xz-stack xz-gap-6">
+    <div class="xz-page-header">
+      <div><h1 class="xz-page-header__title">Leaderboard</h1><p class="xz-page-header__text">Batch B-14 · Data Analytics · 32 learners</p></div>
+      <div class="xz-page-header__actions">
+        <div class="xz-segmented" role="radiogroup" aria-label="Period">
+          <label><input type="radio" name="lb-period" value="week"><span>This week</span></label>
+          <label><input type="radio" name="lb-period" value="term" checked><span>This term</span></label>
+          <label><input type="radio" name="lb-period" value="all"><span>All time</span></label>
+        </div>
+      </div>
+    </div>
+    <div class="xz-grid" style="align-items: start">
+      <div class="xz-col-12 xz-col-lg-8">
+        <ol class="xz-leaderboard" aria-label="Batch B-14, points this term">
+          <li class="xz-leaderboard__row"><span class="xz-leaderboard__rank">1</span><span class="xz-avatar xz-avatar--sm xz-avatar--round" aria-hidden="true">PN</span><span class="xz-leaderboard__who"><span class="xz-leaderboard__name">Priya Nair</span><span class="xz-leaderboard__bar" aria-hidden="true"><span style="--xz-points: 98%"></span></span></span><span class="xz-leaderboard__points">980<span class="xz-leaderboard__change is-up">▲ 2<span class="xz-sr-only"> places up</span></span></span></li>
+          <li class="xz-leaderboard__row"><span class="xz-leaderboard__rank">2</span><span class="xz-avatar xz-avatar--sm xz-avatar--round" aria-hidden="true">AM</span><span class="xz-leaderboard__who"><span class="xz-leaderboard__name">Arjun Mehta</span><span class="xz-leaderboard__bar" aria-hidden="true"><span style="--xz-points: 94%"></span></span></span><span class="xz-leaderboard__points">940<span class="xz-leaderboard__change">No change</span></span></li>
+          <li class="xz-leaderboard__row"><span class="xz-leaderboard__rank">3</span><span class="xz-avatar xz-avatar--sm xz-avatar--round" aria-hidden="true">AI</span><span class="xz-leaderboard__who"><span class="xz-leaderboard__name">Ananya Iyer</span><span class="xz-leaderboard__bar" aria-hidden="true"><span style="--xz-points: 91%"></span></span></span><span class="xz-leaderboard__points">910<span class="xz-leaderboard__change is-down">▼ 1<span class="xz-sr-only"> place down</span></span></span></li>
+          <li class="xz-leaderboard__row is-you" aria-current="true"><span class="xz-leaderboard__rank">4</span><span class="xz-avatar xz-avatar--sm xz-avatar--round" aria-hidden="true">RK</span><span class="xz-leaderboard__who"><span class="xz-leaderboard__name">Rohan Kulkarni (you)</span><span class="xz-leaderboard__bar" aria-hidden="true"><span style="--xz-points: 87%"></span></span></span><span class="xz-leaderboard__points">870<span class="xz-leaderboard__change is-up">▲ 3<span class="xz-sr-only"> places up</span></span></span></li>
+          <li class="xz-leaderboard__row"><span class="xz-leaderboard__rank">5</span><span class="xz-avatar xz-avatar--sm xz-avatar--round" aria-hidden="true">MP</span><span class="xz-leaderboard__who"><span class="xz-leaderboard__name">Myra Pillai</span><span class="xz-leaderboard__bar" aria-hidden="true"><span style="--xz-points: 82%"></span></span></span><span class="xz-leaderboard__points">820<span class="xz-leaderboard__change is-down">▼ 2<span class="xz-sr-only"> places down</span></span></span></li>
+          <li class="xz-leaderboard__row"><span class="xz-leaderboard__rank">6</span><span class="xz-avatar xz-avatar--sm xz-avatar--round" aria-hidden="true">KS</span><span class="xz-leaderboard__who"><span class="xz-leaderboard__name">Kabir Singh</span><span class="xz-leaderboard__bar" aria-hidden="true"><span style="--xz-points: 76%"></span></span></span><span class="xz-leaderboard__points">760<span class="xz-leaderboard__change">No change</span></span></li>
+          <li class="xz-leaderboard__row"><span class="xz-leaderboard__rank">7</span><span class="xz-avatar xz-avatar--sm xz-avatar--round" aria-hidden="true">ST</span><span class="xz-leaderboard__who"><span class="xz-leaderboard__name">Sara Thomas</span><span class="xz-leaderboard__bar" aria-hidden="true"><span style="--xz-points: 71%"></span></span></span><span class="xz-leaderboard__points">710<span class="xz-leaderboard__change is-up">▲ 1<span class="xz-sr-only"> place up</span></span></span></li>
+        </ol>
+      </div>
+      <div class="xz-col-12 xz-col-lg-4 xz-stack xz-gap-4">
+        <section class="xz-card" aria-labelledby="lb-you">
+          <div class="xz-card__body xz-stack xz-gap-3">
+            <h2 class="xz-h6" id="lb-you" style="margin: 0">Your standing</h2>
+            <div class="xz-row xz-row--between"><span class="xz-h3" style="margin: 0">4th <span class="xz-small xz-text-muted">of 32</span></span><span class="xz-badge xz-badge--success">▲ 3 this week</span></div>
+            <div class="xz-stack xz-gap-1"><span class="xz-small xz-text-muted">40 points to 3rd place</span><div class="xz-progress xz-progress--sm" role="progressbar" aria-label="Points towards 3rd place" aria-valuenow="870" aria-valuemin="820" aria-valuemax="910" style="--xz-progress: 56%"><div class="xz-progress__bar"></div></div></div>
+          </div>
+        </section>
+        <section class="xz-card" aria-labelledby="lb-how">
+          <div class="xz-card__body xz-stack xz-gap-2">
+            <h2 class="xz-h6" id="lb-how" style="margin: 0">How points work</h2>
+            <ul class="xz-list xz-list--sm" aria-label="Points">
+              <li class="xz-list__item"><span class="xz-list__media"><i data-xz-icon="circle-check"></i></span><div class="xz-list__body">A lesson done</div><span class="xz-list__meta">+10</span></li>
+              <li class="xz-list__item"><span class="xz-list__media"><i data-xz-icon="list-checks"></i></span><div class="xz-list__body">A quiz, by score</div><span class="xz-list__meta">up to +50</span></li>
+              <li class="xz-list__item"><span class="xz-list__media"><i data-xz-icon="calendar"></i></span><div class="xz-list__body">Present for a live class</div><span class="xz-list__meta">+5</span></li>
+            </ul>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+</div>
+```
+
+**Built from** [leaderboard](https://xsenze-ui.vercel.app/docs/components/leaderboard.html), [segmented control](https://xsenze-ui.vercel.app/docs/forms/segmented.html), [progress bar](https://xsenze-ui.vercel.app/docs/components/loading.html).
+
+From the [screen library](https://xsenze-ui.vercel.app/templates/screens/learning.html). It needs the main files.
+
+---
+
 # Phone home
 
 App screens › Phone. Page with live previews: https://xsenze-ui.vercel.app/docs/screens/phone-home.html
@@ -15667,6 +15985,89 @@ A payment screen on a phone: what the fee is made of, the total, UPI or card as 
 **Built from** [choice cards](https://xsenze-ui.vercel.app/docs/forms/choices.html), [buttons](https://xsenze-ui.vercel.app/docs/components/buttons.html).
 
 From the [screen library](https://xsenze-ui.vercel.app/templates/screens/mobile.html). It needs the main files.
+
+---
+
+# Phone notices
+
+App screens › Phone. Page with live previews: https://xsenze-ui.vercel.app/docs/screens/phone-notices.html
+
+
+A parent app's notices: pull the list down to refresh it, swipe a notice right to mark it read or left to flag or delete it, and the menu opens an action sheet. A Refresh button does the same as the pull.
+
+```html
+<div style="padding-block: var(--xz-space-8)">
+  <div style="width: 24rem; max-width: 100%; margin-inline: auto; border: 1px solid var(--xz-border-control); border-radius: 1.5rem; overflow: hidden; background: var(--xz-bg)">
+    <div class="xz-row xz-row--between xz-row--nowrap" style="padding: var(--xz-space-4) var(--xz-space-5) var(--xz-space-2)">
+      <h1 class="xz-h4" style="margin: 0">Notices</h1>
+      <div class="xz-row xz-row--nowrap xz-gap-1">
+        <button class="xz-btn xz-btn--ghost xz-btn--icon xz-btn--sm" type="button" data-xz-pull-refresh="#pn-list" aria-label="Refresh"><i data-xz-icon="refresh-cw" data-size="sm"></i></button>
+        <button class="xz-btn xz-btn--ghost xz-btn--icon xz-btn--sm" type="button" data-xz-open="#pn-more" aria-label="More"><i data-xz-icon="ellipsis-vertical" data-size="sm"></i></button>
+      </div>
+    </div>
+    <div data-xz-pull id="pn-list" style="height: 26rem; overflow-y: auto">
+      <p class="xz-small xz-text-muted" style="margin: 0; padding: 0 var(--xz-space-5) var(--xz-space-2)">2 unread · swipe a notice for more</p>
+      <ul class="xz-list" aria-label="Notices" style="padding-inline: var(--xz-space-5)">
+          <li class="xz-list__item" data-xz-swipe>
+            <span class="xz-list__media"><i data-xz-icon="graduation-cap"></i></span>
+            <div class="xz-list__body"><div class="xz-list__title"><strong>Term 2 results are out</strong></div><div class="xz-list__text">Riya: 91% overall, see the report card</div></div>
+            <span class="xz-list__meta">8:15</span>
+            <div class="xz-swipe__actions" data-side="start"><button class="xz-swipe__action xz-swipe__action--accent" type="button" data-xz-swipe-full><i data-xz-icon="check-check" data-size="sm"></i>Read</button></div>
+            <div class="xz-swipe__actions" data-side="end"><button class="xz-swipe__action" type="button"><i data-xz-icon="flag" data-size="sm"></i>Flag</button><button class="xz-swipe__action xz-swipe__action--danger" type="button" data-xz-swipe-full><i data-xz-icon="trash-2" data-size="sm"></i>Delete</button></div>
+          </li>
+          <li class="xz-list__item" data-xz-swipe>
+            <span class="xz-list__media"><i data-xz-icon="wallet"></i></span>
+            <div class="xz-list__body"><div class="xz-list__title"><strong>December fee due</strong></div><div class="xz-list__text">₹9,000 by 10 Dec, pay by UPI</div></div>
+            <span class="xz-list__meta">Yesterday</span>
+            <div class="xz-swipe__actions" data-side="start"><button class="xz-swipe__action xz-swipe__action--accent" type="button" data-xz-swipe-full><i data-xz-icon="check-check" data-size="sm"></i>Read</button></div>
+            <div class="xz-swipe__actions" data-side="end"><button class="xz-swipe__action" type="button"><i data-xz-icon="flag" data-size="sm"></i>Flag</button><button class="xz-swipe__action xz-swipe__action--danger" type="button" data-xz-swipe-full><i data-xz-icon="trash-2" data-size="sm"></i>Delete</button></div>
+          </li>
+          <li class="xz-list__item" data-xz-swipe>
+            <span class="xz-list__media"><i data-xz-icon="calendar"></i></span>
+            <div class="xz-list__body"><div class="xz-list__title">Parent meeting</div><div class="xz-list__text">Saturday 13 Dec, 9:30 am, Room 12</div></div>
+            <span class="xz-list__meta">Mon</span>
+            <div class="xz-swipe__actions" data-side="start"><button class="xz-swipe__action xz-swipe__action--accent" type="button" data-xz-swipe-full><i data-xz-icon="check-check" data-size="sm"></i>Read</button></div>
+            <div class="xz-swipe__actions" data-side="end"><button class="xz-swipe__action" type="button"><i data-xz-icon="flag" data-size="sm"></i>Flag</button><button class="xz-swipe__action xz-swipe__action--danger" type="button" data-xz-swipe-full><i data-xz-icon="trash-2" data-size="sm"></i>Delete</button></div>
+          </li>
+          <li class="xz-list__item" data-xz-swipe>
+            <span class="xz-list__media"><i data-xz-icon="book-open"></i></span>
+            <div class="xz-list__body"><div class="xz-list__title">Library books due</div><div class="xz-list__text">Two books, by Thursday</div></div>
+            <span class="xz-list__meta">Sun</span>
+            <div class="xz-swipe__actions" data-side="start"><button class="xz-swipe__action xz-swipe__action--accent" type="button" data-xz-swipe-full><i data-xz-icon="check-check" data-size="sm"></i>Read</button></div>
+            <div class="xz-swipe__actions" data-side="end"><button class="xz-swipe__action" type="button"><i data-xz-icon="flag" data-size="sm"></i>Flag</button><button class="xz-swipe__action xz-swipe__action--danger" type="button" data-xz-swipe-full><i data-xz-icon="trash-2" data-size="sm"></i>Delete</button></div>
+          </li>
+          <li class="xz-list__item" data-xz-swipe>
+            <span class="xz-list__media"><i data-xz-icon="bell"></i></span>
+            <div class="xz-list__body"><div class="xz-list__title">Bus route 4 change</div><div class="xz-list__text">Pick-up 10 minutes earlier from Monday</div></div>
+            <span class="xz-list__meta">Sat</span>
+            <div class="xz-swipe__actions" data-side="start"><button class="xz-swipe__action xz-swipe__action--accent" type="button" data-xz-swipe-full><i data-xz-icon="check-check" data-size="sm"></i>Read</button></div>
+            <div class="xz-swipe__actions" data-side="end"><button class="xz-swipe__action" type="button"><i data-xz-icon="flag" data-size="sm"></i>Flag</button><button class="xz-swipe__action xz-swipe__action--danger" type="button" data-xz-swipe-full><i data-xz-icon="trash-2" data-size="sm"></i>Delete</button></div>
+          </li>
+      </ul>
+    </div>
+    <nav class="xz-bottom-nav xz-bottom-nav--static" aria-label="Main">
+      <a class="xz-bottom-nav__item" href="#"><i data-xz-icon="house"></i>Home</a>
+      <a class="xz-bottom-nav__item" href="#"><i data-xz-icon="wallet"></i>Fees</a>
+      <a class="xz-bottom-nav__item" href="#"><i data-xz-icon="calendar"></i>Diary</a>
+      <a class="xz-bottom-nav__item" href="#" aria-current="page"><i data-xz-icon="bell"></i>Alerts<span class="xz-notify-count">2</span><span class="xz-sr-only">, 2 new</span></a>
+    </nav>
+    <dialog class="xz-sheet xz-sheet--actions" id="pn-more" aria-label="Notices">
+      <form method="dialog">
+        <div class="xz-sheet__actions">
+          <button class="xz-sheet__action" value="read-all"><i data-xz-icon="check-check"></i>Mark all as read</button>
+          <button class="xz-sheet__action" value="unread"><i data-xz-icon="list-filter"></i>Show only unread</button>
+          <button class="xz-sheet__action" value="settings"><i data-xz-icon="settings"></i>Notice settings</button>
+        </div>
+        <button class="xz-sheet__action xz-sheet__action--cancel" value="">Cancel</button>
+      </form>
+    </dialog>
+  </div>
+</div>
+```
+
+**Built from** [swipe actions](https://xsenze-ui.vercel.app/docs/components/swipe-actions.html), [pull to refresh](https://xsenze-ui.vercel.app/docs/components/pull-to-refresh.html), [action sheet](https://xsenze-ui.vercel.app/docs/components/action-sheet.html), [bottom navigation](https://xsenze-ui.vercel.app/docs/components/bottom-nav.html).
+
+From the [screen library](https://xsenze-ui.vercel.app/templates/screens/mobile.html). It needs the main files and the [apps file](https://xsenze-ui.vercel.app/docs/components/chat.html).
 
 ---
 

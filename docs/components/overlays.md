@@ -11,6 +11,7 @@ Use a modal for a short task or a decision that must be made before going on. Us
 - [Drawer](https://xsenze-ui.vercel.app/docs/components/overlays.html#overlays--drawer)Components
 - [Toast](https://xsenze-ui.vercel.app/docs/components/overlays.html#overlays--toast)Components
 - [Bottom sheet](https://xsenze-ui.vercel.app/docs/components/bottom-sheet.html)Components
+- [Action sheet](https://xsenze-ui.vercel.app/docs/components/action-sheet.html)Components
 - [Popover](https://xsenze-ui.vercel.app/docs/components/popover.html)Components
 - [Hover card](https://xsenze-ui.vercel.app/docs/components/hover-card.html)Components
 - [Tooltip](https://xsenze-ui.vercel.app/docs/components/tooltips.html)Components

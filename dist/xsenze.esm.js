@@ -1388,6 +1388,12 @@ function initSheets(root2) {
       sheet.classList.remove("is-dragging");
     };
     sheet.addEventListener("close", settle);
+    if (sheet.classList.contains("xz-sheet--actions")) {
+      sheet.addEventListener("close", () => {
+        if (sheet.returnValue) fire3(sheet, "xz:action", { action: sheet.returnValue });
+        sheet.returnValue = "";
+      });
+    }
     for (const zone of zones) {
       zone.addEventListener("pointerdown", (e) => {
         const control = e.target.closest("button, a, input, select, textarea");
@@ -2873,6 +2879,31 @@ function confirm(options = {}) {
     dlg.querySelector("button").focus();
   });
 }
+function actions(o = {}) {
+  const back = document.activeElement;
+  return new Promise((resolve) => {
+    const dlg = document.createElement("dialog");
+    const titleId = nextId("actions");
+    dlg.className = "xz-sheet xz-sheet--actions";
+    if (o.title) dlg.setAttribute("aria-labelledby", titleId);
+    else dlg.setAttribute("aria-label", o.label || "Actions");
+    const lead = o.title || o.message ? `<p class="xz-sheet__lead">${o.title ? `<strong id="${titleId}">${esc(o.title)}</strong>` : ""}${esc(o.message || "")}</p>` : "";
+    const items = (o.actions || []).map((a, i) => {
+      var _a, _b;
+      return `<button class="xz-sheet__action${a.danger ? " xz-sheet__action--danger" : ""}" value="${esc((_a = a.value) != null ? _a : i)}">${a.icon ? ((_b = H.icon) == null ? void 0 : _b.call(H, a.icon)) || "" : ""}${esc(a.label)}</button>`;
+    }).join("");
+    dlg.innerHTML = `<form method="dialog">${lead}<div class="xz-sheet__actions">${items}</div><button class="xz-sheet__action xz-sheet__action--cancel" value="">${esc(o.cancel || "Cancel")}</button></form>`;
+    dlg.addEventListener("close", () => {
+      var _a;
+      const v = dlg.returnValue;
+      dlg.remove();
+      (_a = back == null ? void 0 : back.focus) == null ? void 0 : _a.call(back);
+      resolve(v === "" ? null : v);
+    });
+    document.body.append(dlg);
+    dlg.showModal();
+  });
+}
 function initLayout(root2, helpers2) {
   H = helpers2 || H;
   initScrollAreas(root2);
@@ -4251,6 +4282,7 @@ var Xsenze = {
   drawer: { open: openDialog2, close: closeDialog2 },
   sheet: { open: openDialog2, close: closeDialog2 },
   confirm,
+  actions,
   toast,
   validate,
   format: format_exports,

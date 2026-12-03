@@ -73,6 +73,9 @@ The kit targets WCAG 2.2 level AA. The components handle the parts below. The pa
 | Dual list | ↑ ↓ move in a list; Space selects; Shift + ↑ ↓ selects a run; Ctrl + A selects all. Enter moves the selection to the other list. In the second list, Alt + ↑ ↓ reorder. |
 | Before and after | Focus the picture: ← → move the line, Home End show all of one picture. |
 | Maths keypad | ← → move between the key sets in the tabs. Every key is a button; keys type at the caret in the maths box, and Done closes the keypad and returns to the box. |
+| Swipe actions | Every action is a button in the row: Tab to one and its side opens. Esc closes the row. |
+| Pull to refresh | Use the Refresh button beside the list; the pull is only a shortcut. The status line says "Refreshing…" and "Up to date". |
+| Action sheet | Focus starts on the first choice. Tab moves, Enter chooses, Esc cancels and returns focus. |
 | Quiz | Tab reaches the answers, and the arrow keys choose within a question. Back, Next, Flag and Review are buttons; after each move, focus goes to the question. |
 
 ### Checklist for each screen

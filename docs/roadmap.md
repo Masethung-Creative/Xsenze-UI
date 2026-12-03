@@ -10,11 +10,13 @@ Built and in the [changelog](https://xsenze-ui.vercel.app/docs/changelog.html#un
 
 - Room in the main script: the calendar month view, tree view and rich text editor moved into the optional apps file, so the main script went from 47.2 KB to 43.2 KB
 - Learning pieces: course card, lesson player, attendance grid and leaderboard
+- Learning screens: a course page, a teacher's attendance day and a class leaderboard
+- Phone gestures: swipe actions on list rows, action sheets and pull to refresh, with a phone notices screen that uses all three
 
 ## Next
 
-- App screens that use the learning pieces: a course page, a teacher's attendance day and a class leaderboard
-- Swipe actions, action sheets and pull to refresh on phones
+- Templates: onboarding, profile, list and detail, search results and inbox
+- Invoices and receipts, and CSV import
 
 ## Later
 

@@ -80,6 +80,8 @@ Parts are plain HTML with `xz-` classes and `data-xz-` attributes; the script st
 
 - [List rows](https://xsenze-ui.vercel.app/docs/components/list-rows.md): A row with a picture or icon, a title and a line of detail, and actions at the end: files, lessons, people, payments.
 - [Index list](https://xsenze-ui.vercel.app/docs/components/index-list.md): Rows numbered [01], [02] and on, counted by the stylesheet, so you never type the numbers. (Effects file)
+- [Swipe actions](https://xsenze-ui.vercel.app/docs/components/swipe-actions.md): Drag a list row sideways to show the actions behind it, as in a phone's mail app. (Apps file)
+- [Pull to refresh](https://xsenze-ui.vercel.app/docs/components/pull-to-refresh.md): Pull a list down from its top to load what is new, as in a phone app. (Apps file)
 
 ### Navigation
 
@@ -107,6 +109,7 @@ Parts are plain HTML with `xz-` classes and `data-xz-` attributes; the script st
 
 - [Modal, drawer, toast](https://xsenze-ui.vercel.app/docs/components/overlays.md): Use a modal for a short task or a decision that must be made before going on.
 - [Bottom sheet](https://xsenze-ui.vercel.app/docs/components/bottom-sheet.md): A panel that slides up from the bottom of the screen.
+- [Action sheet](https://xsenze-ui.vercel.app/docs/components/action-sheet.md): A short list of choices that rises from the bottom of the screen, with Cancel set apart at the end: change a photo, share a receipt, leave a class.
 - [Popover](https://xsenze-ui.vercel.app/docs/components/popover.md): A small panel that opens from a button and holds a few controls or details.
 - [Hover card](https://xsenze-ui.vercel.app/docs/components/hover-card.md): A preview of what a link leads to: a learner, a course, an invoice.
 - [Tooltips](https://xsenze-ui.vercel.app/docs/components/tooltips.md): Use a tooltip to name an icon button or add a short hint.
@@ -558,10 +561,17 @@ Parts are plain HTML with `xz-` classes and `data-xz-` attributes; the script st
 - [API keys](https://xsenze-ui.vercel.app/docs/screens/api-keys.md): Keys shown only by their last four characters with what each can do and when it was used, a Revoke button, and webhooks with a test button.
 - [System status](https://xsenze-ui.vercel.app/docs/screens/monitoring.md): Each service with its state and uptime, an alert for a current problem, and recent incidents.
 
+### Learning
+
+- [Course page](https://xsenze-ui.vercel.app/docs/screens/course-page.md): A learner inside a course: where they are, the lesson playing beside the module's lessons, Mark as done, and notes and files for the lesson in tabs.
+- [Attendance day](https://xsenze-ui.vercel.app/docs/screens/attendance-day.md): A class teacher's attendance for the week so far: today's numbers, a warning for students not yet marked, the grid to mark them, and the students to follow up with a call.
+- [Class leaderboard](https://xsenze-ui.vercel.app/docs/screens/class-leaderboard.md): A batch's leaderboard for the week, term or all time, beside the learner's own standing, the points to the next place, and how points are earned.
+
 ### Phone
 
 - [Phone home](https://xsenze-ui.vercel.app/docs/screens/phone-home.md): A parent app's home screen: a greeting, the fee due with a Pay button, today's list and a tab bar.
 - [Phone payment](https://xsenze-ui.vercel.app/docs/screens/phone-pay.md): A payment screen on a phone: what the fee is made of, the total, UPI or card as choice cards, and one big button.
+- [Phone notices](https://xsenze-ui.vercel.app/docs/screens/phone-notices.md): A parent app's notices: pull the list down to refresh it, swipe a notice right to mark it read or left to flag or delete it, and the menu opens an action sheet.
 
 ### Tool screens
 

@@ -1,0 +1,30 @@
+/* ---------- Phone gestures: swipe actions on list rows, pull to refresh (scripts in the apps file) ---------- */
+/* Swipe actions (data-xz-swipe): without the script the actions are buttons at the end of the row. With it the row
+   slides over them; the row's other children move by --xz-swipe-x. */
+.xz-swipe__actions { display: flex; flex: none; gap: var(--xz-space-1); }
+.xz-swipe__action { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-width: 4.5rem; min-height: 2.75rem; padding: var(--xz-space-1) var(--xz-space-2); border: 0; border-radius: var(--xz-radius-control); background: var(--xz-surface-3); color: var(--xz-text); font: inherit; font-size: var(--xz-font-size-xs); font-weight: var(--xz-font-weight-semibold); cursor: pointer; }
+.xz-swipe__action--accent { background: var(--xz-accent); color: var(--xz-on-accent); }
+.xz-swipe__action--success { background: var(--xz-success); color: var(--xz-on-success); }
+.xz-swipe__action--warning { background: var(--xz-warning); color: var(--xz-on-warning); }
+.xz-swipe__action--danger { background: var(--xz-danger); color: var(--xz-on-danger); }
+.xz-swipe.is-live { position: relative; overflow: hidden; touch-action: pan-y; }
+.xz-swipe.is-live > :not(.xz-swipe__actions) { transition: var(--xz-swipe-ease, translate var(--xz-duration-base) var(--xz-ease-out)); }
+.xz-swipe:is([data-xz-swiping="start"], [data-xz-swiping="end"]) > :not(.xz-swipe__actions) { translate: var(--xz-swipe-x, 0) 0; }
+.xz-swipe.is-live.is-dragging { user-select: none; cursor: grabbing; }
+.xz-swipe.is-live > .xz-swipe__actions { position: absolute; z-index: 2; inset-block: 0; gap: 0; opacity: 0; pointer-events: none; }
+.xz-swipe.is-live > .xz-swipe__actions[data-side="start"] { inset-inline-start: 0; }
+.xz-swipe.is-live > .xz-swipe__actions[data-side="end"] { inset-inline-end: 0; }
+.xz-swipe.is-live > .xz-swipe__actions:focus-within, .xz-swipe[data-xz-swiping="start"] > [data-side="start"], .xz-swipe[data-xz-swiping="end"] > [data-side="end"] { opacity: 1; pointer-events: auto; }
+.xz-swipe.is-live .xz-swipe__action { height: 100%; border-radius: 0; }
+.xz-list--boxed > .xz-swipe.is-live:first-child { border-start-start-radius: calc(var(--xz-radius-surface) - 1px); border-start-end-radius: calc(var(--xz-radius-surface) - 1px); }
+.xz-list--boxed > .xz-swipe.is-live:last-child { border-end-start-radius: calc(var(--xz-radius-surface) - 1px); border-end-end-radius: calc(var(--xz-radius-surface) - 1px); }
+.xz-swipe.is-live .xz-swipe__action:focus-visible { outline: 2px solid var(--xz-focus); outline-offset: -4px; }
+
+/* Pull to refresh (data-xz-pull): the script puts a status line at the top that grows as the box is pulled down. */
+.xz-pull { overscroll-behavior-y: contain; }
+.xz-pull.is-pulling { user-select: none; }
+.xz-pull__status { display: flex; align-items: center; justify-content: center; gap: var(--xz-space-2); height: var(--xz-pull, 0); overflow: hidden; color: var(--xz-text-muted); font-size: var(--xz-font-size-xs); transition: var(--xz-pull-ease, height var(--xz-duration-base) var(--xz-ease-out)); }
+.xz-pull__icon { display: grid; place-items: center; transition: rotate var(--xz-duration-fast) var(--xz-ease-out); }
+.xz-pull.is-ready .xz-pull__icon { rotate: 180deg; }
+.xz-pull.is-busy .xz-pull__icon > * { display: none; }
+.xz-pull.is-busy .xz-pull__icon::before { content: ""; width: 1rem; height: 1rem; border: 2px solid var(--xz-surface-3); border-top-color: var(--xz-accent); border-radius: 50%; animation: xz-spin 0.7s linear infinite; }

@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Screens: learning · Xsenze UI Kit</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../../dist/xsenze.min.css">
+<script src="../../dist/xsenze.min.js" defer></script>
+<script src="../../dist/xsenze-apps.min.js" defer></script>
+</head>
+<body>
+<!-- Screen library: learning screens. The lesson player and the attendance grid need the apps file.
+     Each part between its section comments has its own page in the docs, with a live preview and its code. -->
+
+<!-- section:course-page -->
+<div class="xz-container" style="padding-block: var(--xz-space-8)">
+  <div class="xz-stack xz-gap-6">
+    <nav aria-label="Breadcrumb"><ol class="xz-breadcrumbs"><li><a href="#">My courses</a></li><li><a href="#">Data Analytics</a></li><li><span aria-current="page">Module 3</span></li></ol></nav>
+    <div class="xz-page-header">
+      <div><h1 class="xz-page-header__title">Data Analytics with Excel and Power BI</h1><p class="xz-page-header__text">Ananya Krishnan · Module 3 of 6: summaries and lookups</p></div>
+      <div class="xz-page-header__actions"><a class="xz-btn" href="#"><i data-xz-icon="message-square" data-size="sm"></i>Ask the trainer</a></div>
+    </div>
+    <div data-xz-lesson="screen-data-analytics">
+      <div class="xz-lesson__main">
+        <div data-xz-player data-xz-title="Lesson video">
+          <video preload="metadata" playsinline src="../../docs/media/sample-video.webm"></video>
+        </div>
+        <div class="xz-lesson__head">
+          <h2 class="xz-lesson__title">Pivot tables</h2>
+          <button class="xz-btn xz-btn--sm" type="button" data-xz-lesson-done aria-pressed="false"><i data-xz-icon="check" data-size="sm"></i>Mark as done</button>
+        </div>
+        <div class="xz-tabs" data-xz-tabs>
+          <div class="xz-tabs__list" aria-label="About this lesson">
+            <button class="xz-tabs__tab" type="button" aria-selected="true">Notes</button>
+            <button class="xz-tabs__tab" type="button">Files</button>
+          </div>
+          <div class="xz-tabs__panel">
+            <div class="xz-field"><label class="xz-label" for="cp-notes">Your notes</label><textarea class="xz-textarea" id="cp-notes" rows="3" placeholder="Notes for this lesson"></textarea></div>
+          </div>
+          <div class="xz-tabs__panel">
+            <ul class="xz-list xz-list--sm" aria-label="Lesson files">
+              <li class="xz-list__item"><span class="xz-list__media"><i data-xz-icon="file-text"></i></span><div class="xz-list__body"><div class="xz-list__title">Sales data, 2026.xlsx</div><div class="xz-list__text">Practice file · 84 KB</div></div><div class="xz-list__actions"><a class="xz-btn xz-btn--ghost xz-btn--icon xz-btn--sm" href="#" aria-label="Download Sales data, 2026.xlsx"><i data-xz-icon="download" data-size="sm"></i></a></div></li>
+              <li class="xz-list__item"><span class="xz-list__media"><i data-xz-icon="file-text"></i></span><div class="xz-list__body"><div class="xz-list__title">Pivot tables, slides.pdf</div><div class="xz-list__text">12 pages · 1.2 MB</div></div><div class="xz-list__actions"><a class="xz-btn xz-btn--ghost xz-btn--icon xz-btn--sm" href="#" aria-label="Download Pivot tables, slides.pdf"><i data-xz-icon="download" data-size="sm"></i></a></div></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <nav class="xz-lesson__side" aria-label="Lessons in module 3">
+        <p class="xz-lesson__count">0 of 5 done</p>
+        <ol class="xz-lesson__list">
+          <li><a href="#" data-src="../../docs/media/sample-video.webm" aria-current="true"><span class="xz-lesson__name">Pivot tables</span><span class="xz-lesson__time">12:05</span></a></li>
+          <li><a href="#" data-src="../../docs/media/sample-video.webm"><span class="xz-lesson__name">Grouping dates</span><span class="xz-lesson__time">7:45</span></a></li>
+          <li><a href="#" data-src="../../docs/media/sample-video.webm"><span class="xz-lesson__name">Lookups</span><span class="xz-lesson__time">8:30</span></a></li>
+          <li><a href="#" data-src="../../docs/media/sample-video.webm"><span class="xz-lesson__name">Cleaning messy data</span><span class="xz-lesson__time">10:10</span></a></li>
+          <li><a href="#" data-src="../../docs/media/sample-video.webm"><span class="xz-lesson__name">Quiz: summaries</span><span class="xz-lesson__time">10 questions</span></a></li>
+        </ol>
+      </nav>
+    </div>
+  </div>
+</div>
+<!-- /section:course-page -->
+
+<!-- section:attendance-day -->
+<div class="xz-container" style="padding-block: var(--xz-space-8)">
+  <form class="xz-stack xz-gap-6" action="#" onsubmit="return false">
+    <div class="xz-page-header">
+      <div><h1 class="xz-page-header__title">Class 8 B attendance</h1><p class="xz-page-header__text">Week of 1 December 2026 · Class teacher Meera Nair</p></div>
+      <div class="xz-page-header__actions">
+        <div class="xz-btn-group" role="group" aria-label="Week">
+          <a class="xz-btn xz-btn--icon" href="#" aria-label="Last week"><i data-xz-icon="chevron-left" data-size="sm"></i></a>
+          <a class="xz-btn xz-btn--icon" href="#" aria-label="Next week"><i data-xz-icon="chevron-right" data-size="sm"></i></a>
+        </div>
+        <button class="xz-btn xz-btn--primary" type="button" data-xz-toast="Attendance for Wednesday saved"><i data-xz-icon="save" data-size="sm"></i>Save</button>
+      </div>
+    </div>
+    <div class="xz-grid">
+      <div class="xz-stat xz-col-sm-6 xz-col-lg-3"><div class="xz-stat__label">Present today</div><div class="xz-stat__value">29 of 32</div></div>
+      <div class="xz-stat xz-col-sm-6 xz-col-lg-3"><div class="xz-stat__label">Absent today</div><div class="xz-stat__value">2</div></div>
+      <div class="xz-stat xz-col-sm-6 xz-col-lg-3"><div class="xz-stat__label">Late today</div><div class="xz-stat__value">1</div></div>
+      <div class="xz-stat xz-col-sm-6 xz-col-lg-3"><div class="xz-stat__label">This week</div><div class="xz-stat__value">94%</div></div>
+    </div>
+    <div class="xz-alert xz-alert--warning" role="status"><i data-xz-icon="triangle-alert"></i><div class="xz-alert__body"><p class="xz-alert__title">Two students not marked for Wednesday</p><p class="xz-alert__text">Mark Kabir and Sara before the first period ends.</p></div></div>
+    <div class="xz-grid" style="align-items: start">
+      <div class="xz-col-12 xz-col-lg-8">
+        <div class="xz-table-wrap">
+          <table class="xz-table" data-xz-attendance>
+            <caption>Class 8 B, 1 to 3 December</caption>
+            <thead><tr><th scope="col">Student</th><th scope="col" data-date="2026-12-01">Mon 1</th><th scope="col" data-date="2026-12-02">Tue 2</th><th scope="col" data-date="2026-12-03">Wed 3</th><th scope="col" class="xz-table__num">Present</th></tr></thead>
+            <tbody>
+            <tr data-student="8b-01"><th scope="row">Aarav Kulkarni</th><td data-date="2026-12-01">P</td><td data-date="2026-12-02">P</td><td data-date="2026-12-03">P</td><td class="xz-table__num xz-attendance__total"></td></tr>
+            <tr data-student="8b-02"><th scope="row">Diya Sharma</th><td data-date="2026-12-01">P</td><td data-date="2026-12-02">L</td><td data-date="2026-12-03">P</td><td class="xz-table__num xz-attendance__total"></td></tr>
+            <tr data-student="8b-03"><th scope="row">Ishaan Verma</th><td data-date="2026-12-01">A</td><td data-date="2026-12-02">A</td><td data-date="2026-12-03">A</td><td class="xz-table__num xz-attendance__total"></td></tr>
+            <tr data-student="8b-04"><th scope="row">Kabir Singh</th><td data-date="2026-12-01">P</td><td data-date="2026-12-02">P</td><td data-date="2026-12-03"></td><td class="xz-table__num xz-attendance__total"></td></tr>
+            <tr data-student="8b-05"><th scope="row">Myra Pillai</th><td data-date="2026-12-01">P</td><td data-date="2026-12-02">P</td><td data-date="2026-12-03">L</td><td class="xz-table__num xz-attendance__total"></td></tr>
+            <tr data-student="8b-06"><th scope="row">Sara Thomas</th><td data-date="2026-12-01">P</td><td data-date="2026-12-02">P</td><td data-date="2026-12-03"></td><td class="xz-table__num xz-attendance__total"></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="xz-attendance__legend"><span><strong>P</strong> Present</span><span><strong>A</strong> Absent</span><span><strong>L</strong> Late</span><span>Click a cell or type P, A or L.</span></p>
+      </div>
+      <section class="xz-card xz-col-12 xz-col-lg-4" aria-labelledby="ad-absent">
+        <div class="xz-card__body xz-stack xz-gap-3">
+          <h2 class="xz-h6" id="ad-absent" style="margin: 0">Absent three days running</h2>
+          <ul class="xz-list xz-list--sm" aria-label="Students to follow up">
+            <li class="xz-list__item"><span class="xz-list__media"><span class="xz-avatar xz-avatar--sm xz-avatar--round" aria-hidden="true">IV</span></span><div class="xz-list__body"><div class="xz-list__title">Ishaan Verma</div><div class="xz-list__text">No note from home</div></div><div class="xz-list__actions"><a class="xz-btn xz-btn--sm" href="#"><i data-xz-icon="phone" data-size="sm"></i>Call parent</a></div></li>
+          </ul>
+          <p class="xz-small xz-text-muted" style="margin: 0">Parents of absent students get an SMS at 10 am.</p>
+        </div>
+      </section>
+    </div>
+  </form>
+</div>
+<!-- /section:attendance-day -->
+
+<!-- section:class-leaderboard -->
+<div class="xz-container" style="padding-block: var(--xz-space-8)">
+  <div class="xz-stack xz-gap-6">
+    <div class="xz-page-header">
+      <div><h1 class="xz-page-header__title">Leaderboard</h1><p class="xz-page-header__text">Batch B-14 · Data Analytics · 32 learners</p></div>
+      <div class="xz-page-header__actions">
+        <div class="xz-segmented" role="radiogroup" aria-label="Period">
+          <label><input type="radio" name="lb-period" value="week"><span>This week</span></label>
+          <label><input type="radio" name="lb-period" value="term" checked><span>This term</span></label>
+          <label><input type="radio" name="lb-period" value="all"><span>All time</span></label>
+        </div>
+      </div>
+    </div>
+    <div class="xz-grid" style="align-items: start">
+      <div class="xz-col-12 xz-col-lg-8">
+        <ol class="xz-leaderboard" aria-label="Batch B-14, points this term">
+          <li class="xz-leaderboard__row"><span class="xz-leaderboard__rank">1</span><span class="xz-avatar xz-avatar--sm xz-avatar--round" aria-hidden="true">PN</span><span class="xz-leaderboard__who"><span class="xz-leaderboard__name">Priya Nair</span><span class="xz-leaderboard__bar" aria-hidden="true"><span style="--xz-points: 98%"></span></span></span><span class="xz-leaderboard__points">980<span class="xz-leaderboard__change is-up">▲ 2<span class="xz-sr-only"> places up</span></span></span></li>
+          <li class="xz-leaderboard__row"><span class="xz-leaderboard__rank">2</span><span class="xz-avatar xz-avatar--sm xz-avatar--round" aria-hidden="true">AM</span><span class="xz-leaderboard__who"><span class="xz-leaderboard__name">Arjun Mehta</span><span class="xz-leaderboard__bar" aria-hidden="true"><span style="--xz-points: 94%"></span></span></span><span class="xz-leaderboard__points">940<span class="xz-leaderboard__change">No change</span></span></li>
+          <li class="xz-leaderboard__row"><span class="xz-leaderboard__rank">3</span><span class="xz-avatar xz-avatar--sm xz-avatar--round" aria-hidden="true">AI</span><span class="xz-leaderboard__who"><span class="xz-leaderboard__name">Ananya Iyer</span><span class="xz-leaderboard__bar" aria-hidden="true"><span style="--xz-points: 91%"></span></span></span><span class="xz-leaderboard__points">910<span class="xz-leaderboard__change is-down">▼ 1<span class="xz-sr-only"> place down</span></span></span></li>
+          <li class="xz-leaderboard__row is-you" aria-current="true"><span class="xz-leaderboard__rank">4</span><span class="xz-avatar xz-avatar--sm xz-avatar--round" aria-hidden="true">RK</span><span class="xz-leaderboard__who"><span class="xz-leaderboard__name">Rohan Kulkarni (you)</span><span class="xz-leaderboard__bar" aria-hidden="true"><span style="--xz-points: 87%"></span></span></span><span class="xz-leaderboard__points">870<span class="xz-leaderboard__change is-up">▲ 3<span class="xz-sr-only"> places up</span></span></span></li>
+          <li class="xz-leaderboard__row"><span class="xz-leaderboard__rank">5</span><span class="xz-avatar xz-avatar--sm xz-avatar--round" aria-hidden="true">MP</span><span class="xz-leaderboard__who"><span class="xz-leaderboard__name">Myra Pillai</span><span class="xz-leaderboard__bar" aria-hidden="true"><span style="--xz-points: 82%"></span></span></span><span class="xz-leaderboard__points">820<span class="xz-leaderboard__change is-down">▼ 2<span class="xz-sr-only"> places down</span></span></span></li>
+          <li class="xz-leaderboard__row"><span class="xz-leaderboard__rank">6</span><span class="xz-avatar xz-avatar--sm xz-avatar--round" aria-hidden="true">KS</span><span class="xz-leaderboard__who"><span class="xz-leaderboard__name">Kabir Singh</span><span class="xz-leaderboard__bar" aria-hidden="true"><span style="--xz-points: 76%"></span></span></span><span class="xz-leaderboard__points">760<span class="xz-leaderboard__change">No change</span></span></li>
+          <li class="xz-leaderboard__row"><span class="xz-leaderboard__rank">7</span><span class="xz-avatar xz-avatar--sm xz-avatar--round" aria-hidden="true">ST</span><span class="xz-leaderboard__who"><span class="xz-leaderboard__name">Sara Thomas</span><span class="xz-leaderboard__bar" aria-hidden="true"><span style="--xz-points: 71%"></span></span></span><span class="xz-leaderboard__points">710<span class="xz-leaderboard__change is-up">▲ 1<span class="xz-sr-only"> place up</span></span></span></li>
+        </ol>
+      </div>
+      <div class="xz-col-12 xz-col-lg-4 xz-stack xz-gap-4">
+        <section class="xz-card" aria-labelledby="lb-you">
+          <div class="xz-card__body xz-stack xz-gap-3">
+            <h2 class="xz-h6" id="lb-you" style="margin: 0">Your standing</h2>
+            <div class="xz-row xz-row--between"><span class="xz-h3" style="margin: 0">4th <span class="xz-small xz-text-muted">of 32</span></span><span class="xz-badge xz-badge--success">▲ 3 this week</span></div>
+            <div class="xz-stack xz-gap-1"><span class="xz-small xz-text-muted">40 points to 3rd place</span><div class="xz-progress xz-progress--sm" role="progressbar" aria-label="Points towards 3rd place" aria-valuenow="870" aria-valuemin="820" aria-valuemax="910" style="--xz-progress: 56%"><div class="xz-progress__bar"></div></div></div>
+          </div>
+        </section>
+        <section class="xz-card" aria-labelledby="lb-how">
+          <div class="xz-card__body xz-stack xz-gap-2">
+            <h2 class="xz-h6" id="lb-how" style="margin: 0">How points work</h2>
+            <ul class="xz-list xz-list--sm" aria-label="Points">
+              <li class="xz-list__item"><span class="xz-list__media"><i data-xz-icon="circle-check"></i></span><div class="xz-list__body">A lesson done</div><span class="xz-list__meta">+10</span></li>
+              <li class="xz-list__item"><span class="xz-list__media"><i data-xz-icon="list-checks"></i></span><div class="xz-list__body">A quiz, by score</div><span class="xz-list__meta">up to +50</span></li>
+              <li class="xz-list__item"><span class="xz-list__media"><i data-xz-icon="calendar"></i></span><div class="xz-list__body">Present for a live class</div><span class="xz-list__meta">+5</span></li>
+            </ul>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- /section:class-leaderboard -->
+
+</body>
+</html>

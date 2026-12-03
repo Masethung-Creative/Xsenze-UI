@@ -1,4 +1,4 @@
-// Scroll areas, the sidebar that folds to icons, and the confirm dialog.
+// Scroll areas, the sidebar that folds to icons, the confirm dialog and the action sheet.
 import { $$, ready, fire, esc, nextId, store } from './shared.js';
 
 let H = {};
@@ -113,6 +113,32 @@ export function confirm(options = {}) {
     document.body.append(dlg);
     dlg.showModal();
     dlg.querySelector('button').focus();
+  });
+}
+
+/**
+ * Xsenze.actions({ title, message, actions: [{ label, value, icon, danger }], cancel }): an action sheet from the
+ * bottom of the screen. Resolves with the chosen action's value, or null when it was cancelled.
+ */
+export function actions(o = {}) {
+  const back = document.activeElement;
+  return new Promise((resolve) => {
+    const dlg = document.createElement('dialog');
+    const titleId = nextId('actions');
+    dlg.className = 'xz-sheet xz-sheet--actions';
+    if (o.title) dlg.setAttribute('aria-labelledby', titleId);
+    else dlg.setAttribute('aria-label', o.label || 'Actions');
+    const lead = o.title || o.message ? `<p class="xz-sheet__lead">${o.title ? `<strong id="${titleId}">${esc(o.title)}</strong>` : ''}${esc(o.message || '')}</p>` : '';
+    const items = (o.actions || []).map((a, i) => `<button class="xz-sheet__action${a.danger ? ' xz-sheet__action--danger' : ''}" value="${esc(a.value ?? i)}">${a.icon ? H.icon?.(a.icon) || '' : ''}${esc(a.label)}</button>`).join('');
+    dlg.innerHTML = `<form method="dialog">${lead}<div class="xz-sheet__actions">${items}</div><button class="xz-sheet__action xz-sheet__action--cancel" value="">${esc(o.cancel || 'Cancel')}</button></form>`;
+    dlg.addEventListener('close', () => {
+      const v = dlg.returnValue;
+      dlg.remove();
+      back?.focus?.();
+      resolve(v === '' ? null : v);
+    });
+    document.body.append(dlg);
+    dlg.showModal();
   });
 }
 

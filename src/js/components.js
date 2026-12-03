@@ -402,6 +402,13 @@ function initSheets(root) {
       sheet.classList.remove('is-dragging');
     };
     sheet.addEventListener('close', settle);
+    // An action sheet's buttons close it with their value (form method="dialog"); tell the page which one.
+    if (sheet.classList.contains('xz-sheet--actions')) {
+      sheet.addEventListener('close', () => {
+        if (sheet.returnValue) fire(sheet, 'xz:action', { action: sheet.returnValue });
+        sheet.returnValue = '';
+      });
+    }
     for (const zone of zones) {
       zone.addEventListener('pointerdown', (e) => {
         const control = e.target.closest('button, a, input, select, textarea');

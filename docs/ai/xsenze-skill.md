@@ -7,7 +7,7 @@ Give this file to your coding tool before you ask it for a page. Then add a look
 ## Load the kit
 
 - Every page needs one stylesheet and one script: `xsenze.min.css` and `xsenze.min.js` (with `defer`). Copy the current lines from https://xsenze-ui.vercel.app/docs/getting-started.md.
-- Some parts need an optional pair as well. Each part's page says which: `xsenze-charts` (charts), `xsenze-apps` (chat, quiz, calendar month view, tree view, rich text editor), `xsenze-tools` (panels, colour, maths, print) or `xsenze-fx` (effects).
+- Some parts need an optional pair as well. Each part's page says which: `xsenze-charts` (charts), `xsenze-apps` (chat, quiz, lesson player, attendance grid, swipe actions, pull to refresh, calendar month view, tree view, rich text editor), `xsenze-tools` (panels, colour, maths, print) or `xsenze-fx` (effects).
 - No build step. Markup added after the page loads starts with `Xsenze.init(root)`.
 
 ## Write markup the kit's way

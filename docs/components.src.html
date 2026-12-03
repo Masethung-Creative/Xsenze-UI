@@ -1237,6 +1237,121 @@
   </script>
 </section>
 
+<!-- ================= SWIPE ACTIONS ================= -->
+<section class="doc-section" id="swipe-actions" data-doc-file="apps">
+  <h2>Swipe actions</h2>
+  <p>Drag a list row sideways to show the actions behind it, as in a phone's mail app. Let go past half the actions and they stay open; a long swipe runs the action marked for it at once, such as Delete. Tap the row or anywhere else to close it. Try it with a finger, a pen or the mouse.</p>
+  <p>Its behaviour lives in <code class="xz-code">xsenze-apps.min.js</code>: load it after the main script. Without it, the actions are plain buttons at the end of each row.</p>
+  <div class="doc-example" data-layout="stack" data-widths="on" data-doc-custom='[{"label":"First row","type":"text","el":".xz-list__item:first-child .xz-list__title","text":true},{"label":"List","type":"select","el":".xz-list","options":[["xz-list--boxed","Boxed"],["xz-list--framed","Framed"],["","Plain"]],"class":true}]'>
+    <ul class="xz-list xz-list--boxed" aria-label="Notices" style="width: min(100%, 26rem)" id="swipe-demo">
+      <li class="xz-list__item" data-xz-swipe>
+        <span class="xz-list__media"><i data-xz-icon="file-text"></i></span>
+        <div class="xz-list__body"><div class="xz-list__title">Fee receipt for December</div><div class="xz-list__text">₹9,000 paid by UPI</div></div>
+        <span class="xz-list__meta">9:40</span>
+        <div class="xz-swipe__actions" data-side="start"><button class="xz-swipe__action xz-swipe__action--accent" type="button" data-xz-swipe-full><i data-xz-icon="check-check" data-size="sm"></i>Read</button></div>
+        <div class="xz-swipe__actions" data-side="end"><button class="xz-swipe__action" type="button"><i data-xz-icon="bell" data-size="sm"></i>Remind</button><button class="xz-swipe__action xz-swipe__action--danger" type="button" data-xz-swipe-full><i data-xz-icon="trash-2" data-size="sm"></i>Delete</button></div>
+      </li>
+      <li class="xz-list__item" data-xz-swipe>
+        <span class="xz-list__media"><i data-xz-icon="calendar"></i></span>
+        <div class="xz-list__body"><div class="xz-list__title">Parent meeting on Saturday</div><div class="xz-list__text">13 Dec, 9:30 am in Room 12</div></div>
+        <span class="xz-list__meta">Yesterday</span>
+        <div class="xz-swipe__actions" data-side="start"><button class="xz-swipe__action xz-swipe__action--accent" type="button" data-xz-swipe-full><i data-xz-icon="check-check" data-size="sm"></i>Read</button></div>
+        <div class="xz-swipe__actions" data-side="end"><button class="xz-swipe__action" type="button"><i data-xz-icon="bell" data-size="sm"></i>Remind</button><button class="xz-swipe__action xz-swipe__action--danger" type="button" data-xz-swipe-full><i data-xz-icon="trash-2" data-size="sm"></i>Delete</button></div>
+      </li>
+      <li class="xz-list__item" data-xz-swipe>
+        <span class="xz-list__media"><i data-xz-icon="book-open"></i></span>
+        <div class="xz-list__body"><div class="xz-list__title">Maths homework</div><div class="xz-list__text">Exercise 4.2, due tomorrow</div></div>
+        <span class="xz-list__meta">Mon</span>
+        <div class="xz-swipe__actions" data-side="start"><button class="xz-swipe__action xz-swipe__action--accent" type="button" data-xz-swipe-full><i data-xz-icon="check-check" data-size="sm"></i>Read</button></div>
+        <div class="xz-swipe__actions" data-side="end"><button class="xz-swipe__action" type="button"><i data-xz-icon="bell" data-size="sm"></i>Remind</button><button class="xz-swipe__action xz-swipe__action--danger" type="button" data-xz-swipe-full><i data-xz-icon="trash-2" data-size="sm"></i>Delete</button></div>
+      </li>
+    </ul>
+    <p class="xz-small xz-text-muted" id="swipe-said" role="status">Swipe a row right to mark it read, or left to delete it.</p>
+  </div>
+  <div class="doc-table-wrap"><table class="doc-table">
+    <thead><tr><th>Class or attribute</th><th>Use</th></tr></thead>
+    <tbody>
+      <tr><td><code>data-xz-swipe</code></td><td>On a row, such as an <code>xz-list__item</code>.</td></tr>
+      <tr><td><code>xz-swipe__actions</code></td><td>A group of buttons, with <code>data-side="start"</code> (shown by a swipe towards the end) or <code>"end"</code>. A row can have one side or both.</td></tr>
+      <tr><td><code>xz-swipe__action</code></td><td>Each button: an icon and a word. <code>--accent</code>, <code>--success</code>, <code>--warning</code> and <code>--danger</code> colour it.</td></tr>
+      <tr><td><code>data-xz-swipe-full</code></td><td>On one action per side: a long swipe, past 60% of the row, runs it.</td></tr>
+      <tr><td><code>xz:swipe</code></td><td>Event with <code>{ side }</code> when a side opens (<code>""</code> when the row closes). <code>row.xzSwipe.open('end')</code> and <code>.close()</code> from a script.</td></tr>
+    </tbody>
+  </table></div>
+  <p>The swipe is never the only way: the actions are real buttons in the row, and moving to one with Tab opens its side, so keyboard and screen reader users reach every action. Escape closes the row. In right-to-left pages the sides swap with the text. One row is open at a time.</p>
+  <script>
+  {
+    // Swipe actions demo: the buttons say what they did, and Read and Delete change the list.
+    const list = document.getElementById('swipe-demo');
+    const said = document.getElementById('swipe-said');
+    list.addEventListener('click', (e) => {
+      const btn = e.target.closest('.xz-swipe__action');
+      if (!btn) return;
+      const row = btn.closest('li');
+      const title = row.querySelector('.xz-list__title').textContent;
+      const what = btn.textContent.trim();
+      said.textContent = `${what}: ${title}`;
+      if (what === 'Read') row.querySelector('.xz-list__title').style.fontWeight = '400';
+      if (what === 'Delete') setTimeout(() => row.remove(), 200);
+    });
+  }
+  </script>
+</section>
+
+<!-- ================= PULL TO REFRESH ================= -->
+<section class="doc-section" id="pull-to-refresh" data-doc-file="apps">
+  <h2>Pull to refresh</h2>
+  <p>Pull a list down from its top to load what is new, as in a phone app. A line at the top says "Pull to refresh", then "Let go to refresh", and shows a spinner while the page fetches; then it slides away. It works with a finger, and with the mouse so it can be tried on a computer.</p>
+  <p>Its behaviour lives in <code class="xz-code">xsenze-apps.min.js</code>: load it after the main script. Without it, the box scrolls as usual and the Refresh button can reload the page.</p>
+  <div class="doc-example" data-widths="on" data-doc-custom='[{"label":"Button","type":"text","el":"[data-xz-pull-refresh]","text":true}]'>
+    <div class="xz-card" style="width: min(100%, 24rem); overflow: hidden">
+      <div class="xz-row xz-row--between" style="padding: var(--xz-space-3) var(--xz-space-4); border-bottom: 1px solid var(--xz-border)">
+        <strong>Notices</strong>
+        <button class="xz-btn xz-btn--ghost xz-btn--sm" type="button" data-xz-pull-refresh="#pull-demo"><i data-xz-icon="refresh-cw" data-size="sm"></i>Refresh</button>
+      </div>
+      <div data-xz-pull id="pull-demo" style="height: 18rem; overflow-y: auto">
+        <ul class="xz-list" aria-label="Notices" style="padding-inline: var(--xz-space-4)">
+          <li class="xz-list__item"><span class="xz-list__media"><i data-xz-icon="graduation-cap"></i></span><div class="xz-list__body"><div class="xz-list__title">Term 2 results are out</div><div class="xz-list__text">See the report card</div></div><span class="xz-list__meta">8:15</span></li>
+          <li class="xz-list__item"><span class="xz-list__media"><i data-xz-icon="calendar"></i></span><div class="xz-list__body"><div class="xz-list__title">Sports day moved</div><div class="xz-list__text">Now on Friday 19 Dec</div></div><span class="xz-list__meta">Yesterday</span></li>
+          <li class="xz-list__item"><span class="xz-list__media"><i data-xz-icon="wallet"></i></span><div class="xz-list__body"><div class="xz-list__title">December fee due</div><div class="xz-list__text">₹9,000 by 10 Dec</div></div><span class="xz-list__meta">Mon</span></li>
+          <li class="xz-list__item"><span class="xz-list__media"><i data-xz-icon="book-open"></i></span><div class="xz-list__body"><div class="xz-list__title">Library books due</div><div class="xz-list__text">Two books, by Thursday</div></div><span class="xz-list__meta">Sun</span></li>
+          <li class="xz-list__item"><span class="xz-list__media"><i data-xz-icon="bell"></i></span><div class="xz-list__body"><div class="xz-list__title">Bus route 4 change</div><div class="xz-list__text">Pick-up 10 minutes earlier</div></div><span class="xz-list__meta">Sat</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="doc-table-wrap"><table class="doc-table">
+    <thead><tr><th>Class or attribute</th><th>Use</th></tr></thead>
+    <tbody>
+      <tr><td><code>data-xz-pull</code></td><td>On the box that scrolls. When the page itself scrolls, put it on the main box and the pull starts at the top of the page.</td></tr>
+      <tr><td><code>data-xz-pull-text</code></td><td>The first words, in place of "Pull to refresh".</td></tr>
+      <tr><td><code>xz:refresh</code></td><td>Event on the box. Call <code>e.detail.waitUntil(promise)</code> with your fetch, and the spinner stays until it settles.</td></tr>
+      <tr><td><code>data-xz-pull-refresh</code></td><td>On a button: refreshes the box it is in, or the one its value points to (<code>"#id"</code>). <code>box.xzPull.refresh()</code> from a script.</td></tr>
+    </tbody>
+  </table></div>
+  <p>A gesture is never the only way: always give a Refresh button too, for keyboards, screen readers and anyone who cannot drag. The words at the top are a status line, so screen readers hear "Refreshing…" and "Up to date". The box keeps the browser's own pull-to-refresh from reloading the whole page.</p>
+  <script>
+  {
+    // Pull to refresh demo: a new notice arrives after a short wait.
+    const box = document.getElementById('pull-demo');
+    let n = 0;
+    const news = [['Holiday on Monday', 'School closed on 22 Dec'], ['New photos in the gallery', 'Annual day, 42 photos'], ['Homework: Science', 'Read chapter 7']];
+    box.addEventListener('xz:refresh', (e) => {
+      e.detail.waitUntil(new Promise((done) => setTimeout(() => {
+        const [title, text] = news[n++ % news.length];
+        const li = document.createElement('li');
+        li.className = 'xz-list__item';
+        li.innerHTML = `<span class="xz-list__media">${Xsenze.icon('bell-dot')}</span><div class="xz-list__body"><div class="xz-list__title"></div><div class="xz-list__text"></div></div><span class="xz-list__meta">Now</span>`;
+        li.querySelector('.xz-list__title').textContent = title;
+        li.querySelector('.xz-list__text').textContent = text;
+        box.querySelector('ul').prepend(li);
+        done();
+      }, 900)));
+    });
+  }
+  </script>
+</section>
+
 <!-- ================= FAMILY: NAVIGATION ================= -->
 <p class="doc-family-label" id="family-navigation">Navigation</p>
 <!-- ================= NAVIGATION ================= -->
@@ -2097,6 +2212,7 @@
     <li class="is-here"><i class="doc-family__icon" data-xz-icon="panel-left" data-size="sm"></i><a class="doc-family__name xz-link" href="#overlays--drawer">Drawer</a><span class="doc-family__where">Components</span></li>
     <li class="is-here"><i class="doc-family__icon" data-xz-icon="message-square" data-size="sm"></i><a class="doc-family__name xz-link" href="#overlays--toast">Toast</a><span class="doc-family__where">Components</span></li>
     <li class="is-here"><i class="doc-family__icon" data-xz-icon="smartphone" data-size="sm"></i><a class="doc-family__name xz-link" href="#bottom-sheet">Bottom sheet</a><span class="doc-family__where">Components</span></li>
+    <li class="is-here"><i class="doc-family__icon" data-xz-icon="list" data-size="sm"></i><a class="doc-family__name xz-link" href="#action-sheet">Action sheet</a><span class="doc-family__where">Components</span></li>
     <li class="is-here"><i class="doc-family__icon" data-xz-icon="circle-help" data-size="sm"></i><a class="doc-family__name xz-link" href="#popover">Popover</a><span class="doc-family__where">Components</span></li>
     <li class="is-here"><i class="doc-family__icon" data-xz-icon="user" data-size="sm"></i><a class="doc-family__name xz-link" href="#hover-card">Hover card</a><span class="doc-family__where">Components</span></li>
     <li class="is-here"><i class="doc-family__icon" data-xz-icon="info" data-size="sm"></i><a class="doc-family__name xz-link" href="#tooltips">Tooltip</a><span class="doc-family__where">Components</span></li>
@@ -2367,6 +2483,51 @@
       <tr><td><code>--xz-sheet-width</code></td><td>Width on wide screens. Default 40rem.</td></tr>
     </tbody>
   </table></div>
+</section>
+
+<!-- ================= ACTION SHEET ================= -->
+<section class="doc-section" id="action-sheet">
+  <h2>Action sheet</h2>
+  <p>A short list of choices that rises from the bottom of the screen, with Cancel set apart at the end: change a photo, share a receipt, leave a class. It is a <a class="xz-link" href="#bottom-sheet">bottom sheet</a> with a form inside, so each choice closes it with its value, and on wide screens it sits in the middle at up to 28rem wide.</p>
+  <p class="doc-family-note"><i data-xz-icon="layers" data-size="sm"></i><span>Part of the <a class="xz-link" href="#overlays--family">overlays family</a>: every overlay side by side.</span></p>
+  <div class="doc-example" data-doc-custom='[{"label":"Title","type":"text","el":"#as-photo .xz-sheet__lead strong","text":true}]'>
+    <button class="xz-btn" type="button" data-xz-open="#as-photo"><i data-xz-icon="image" data-size="sm"></i>Change photo</button>
+    <button class="xz-btn" type="button" id="as-script"><i data-xz-icon="share-2" data-size="sm"></i>Share receipt</button>
+    <dialog class="xz-sheet xz-sheet--actions" id="as-photo" aria-labelledby="as-photo-title">
+      <form method="dialog">
+        <p class="xz-sheet__lead"><strong id="as-photo-title">Profile photo</strong>Teachers and classmates see it.</p>
+        <div class="xz-sheet__actions">
+          <button class="xz-sheet__action" value="gallery"><i data-xz-icon="images"></i>Choose from gallery</button>
+          <button class="xz-sheet__action" value="upload"><i data-xz-icon="upload"></i>Upload a file</button>
+          <button class="xz-sheet__action xz-sheet__action--danger" value="remove"><i data-xz-icon="trash-2"></i>Remove photo</button>
+        </div>
+        <button class="xz-sheet__action xz-sheet__action--cancel" value="">Cancel</button>
+      </form>
+    </dialog>
+    <p class="xz-small xz-text-muted" id="as-said" role="status" style="width: 100%; margin: 0; text-align: center">Nothing chosen yet.</p>
+  </div>
+  <div class="doc-table-wrap"><table class="doc-table">
+    <thead><tr><th>Class or attribute</th><th>Use</th></tr></thead>
+    <tbody>
+      <tr><td><code>dialog.xz-sheet.xz-sheet--actions</code></td><td>Opened with <code>data-xz-open="#id"</code> or <code>Xsenze.sheet.open('#id')</code>. Holds a <code>form method="dialog"</code>.</td></tr>
+      <tr><td><code>xz-sheet__lead</code></td><td>Optional title (<code>strong</code>) and a line saying what the choices are about.</td></tr>
+      <tr><td><code>xz-sheet__action</code></td><td>Each choice, a button with a <code>value</code> and an icon. <code>--danger</code> for one that removes something, <code>--cancel</code> for Cancel (its value is empty).</td></tr>
+      <tr><td><code>xz:action</code></td><td>Event on the sheet with <code>{ action }</code>, the chosen value. Cancel, Escape and a tap outside choose nothing.</td></tr>
+      <tr><td><code>Xsenze.actions(options)</code></td><td>Builds one from a script: <code>{ title, message, actions: [{ label, value, icon, danger }], cancel }</code>. Resolves with the chosen value, or <code>null</code>.</td></tr>
+    </tbody>
+  </table></div>
+  <p>Focus moves to the first choice and comes back to the button that opened the sheet. Keep it to a handful of choices; for settings or a longer form use a bottom sheet.</p>
+  <script>
+  {
+    // Action sheet demo: the markup sheet reports with xz:action; the second button builds one with Xsenze.actions().
+    const said = document.getElementById('as-said');
+    document.getElementById('as-photo').addEventListener('xz:action', (e) => (said.textContent = `Chose: ${e.detail.action}`));
+    document.getElementById('as-script').addEventListener('click', async () => {
+      const how = await Xsenze.actions({ title: 'Share receipt', message: 'December fee, ₹9,000', actions: [{ label: 'Send on WhatsApp', value: 'whatsapp', icon: 'message-square' }, { label: 'Email it', value: 'email', icon: 'mail' }, { label: 'Download PDF', value: 'pdf', icon: 'download' }, { label: 'Copy link', value: 'link', icon: 'link' }] });
+      said.textContent = how ? `Chose: ${how}` : 'Cancelled';
+    });
+  }
+  </script>
 </section>
 
 <!-- ================= POPOVER ================= -->

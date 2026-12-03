@@ -27,7 +27,7 @@
 <header class="doc-hero">
   <p class="xz-overline">App screens</p>
   <h1 class="xz-h1">Screens and pieces for an app</h1>
-  <p class="xz-lead">Sign-in, AI assistant screens, the app shell, app basics, data, workflows, settings and admin, and phone screens, each live. Use a whole screen as it is, or take one piece into your own app.</p>
+  <p class="xz-lead">Sign-in, AI assistant screens, the app shell, app basics, data, workflows, settings and admin, learning, and phone screens, each live. Use a whole screen as it is, or take one piece into your own app.</p>
 </header>
 
 <!-- ================= FAMILY: SIGN IN AND ACCOUNTS ================= -->
@@ -404,6 +404,35 @@
   <p>From the <a class="xz-link" href="../templates/screens/admin.html">screen library</a>. It needs the main files and the <a class="xz-link" href="components/charts.html">charts file</a>.</p>
 </section>
 
+<!-- ================= FAMILY: LEARNING ================= -->
+<p class="doc-family-label" id="family-learning">Learning</p>
+<!-- ================= COURSE PAGE ================= -->
+<section class="doc-section" id="course-page">
+  <h2>Course page</h2>
+  <p>A learner inside a course: where they are, the lesson playing beside the module's lessons, Mark as done, and notes and files for the lesson in tabs.</p>
+  <div class="doc-viewer" data-doc-viewer="fragment" data-template="../templates/screens/learning.html" data-section="course-page" data-title="Course page"></div>
+  <p class="doc-built"><strong>Built from</strong> <a class="xz-link" href="components/lesson-player.html">lesson player</a>, <a class="xz-link" href="components/tabs.html">tabs</a>, <a class="xz-link" href="components/list-rows.html">list rows</a>.</p>
+  <p>From the <a class="xz-link" href="../templates/screens/learning.html">screen library</a>. It needs the main files and the <a class="xz-link" href="components/chat.html">apps file</a>.</p>
+</section>
+
+<!-- ================= ATTENDANCE DAY ================= -->
+<section class="doc-section" id="attendance-day">
+  <h2>Attendance day</h2>
+  <p>A class teacher's attendance for the week so far: today's numbers, a warning for students not yet marked, the grid to mark them, and the students to follow up with a call.</p>
+  <div class="doc-viewer" data-doc-viewer="fragment" data-template="../templates/screens/learning.html" data-section="attendance-day" data-title="Attendance day"></div>
+  <p class="doc-built"><strong>Built from</strong> <a class="xz-link" href="components/attendance.html">attendance grid</a>, <a class="xz-link" href="components/cards.html">stat cards</a>, <a class="xz-link" href="components/alerts.html">alert</a>.</p>
+  <p>From the <a class="xz-link" href="../templates/screens/learning.html">screen library</a>. It needs the main files and the <a class="xz-link" href="components/chat.html">apps file</a>.</p>
+</section>
+
+<!-- ================= CLASS LEADERBOARD ================= -->
+<section class="doc-section" id="class-leaderboard">
+  <h2>Class leaderboard</h2>
+  <p>A batch's leaderboard for the week, term or all time, beside the learner's own standing, the points to the next place, and how points are earned.</p>
+  <div class="doc-viewer" data-doc-viewer="fragment" data-template="../templates/screens/learning.html" data-section="class-leaderboard" data-title="Class leaderboard"></div>
+  <p class="doc-built"><strong>Built from</strong> <a class="xz-link" href="components/leaderboard.html">leaderboard</a>, <a class="xz-link" href="forms/segmented.html">segmented control</a>, <a class="xz-link" href="components/loading.html">progress bar</a>.</p>
+  <p>From the <a class="xz-link" href="../templates/screens/learning.html">screen library</a>. It needs the main files.</p>
+</section>
+
 <!-- ================= FAMILY: PHONE ================= -->
 <p class="doc-family-label" id="family-phone">Phone</p>
 <!-- ================= PHONE HOME ================= -->
@@ -422,6 +451,15 @@
   <div class="doc-viewer" data-doc-viewer="fragment" data-template="../templates/screens/mobile.html" data-section="phone-pay" data-title="Phone payment"></div>
   <p class="doc-built"><strong>Built from</strong> <a class="xz-link" href="forms/choices.html">choice cards</a>, <a class="xz-link" href="components/buttons.html">buttons</a>.</p>
   <p>From the <a class="xz-link" href="../templates/screens/mobile.html">screen library</a>. It needs the main files.</p>
+</section>
+
+<!-- ================= PHONE NOTICES ================= -->
+<section class="doc-section" id="phone-notices">
+  <h2>Phone notices</h2>
+  <p>A parent app's notices: pull the list down to refresh it, swipe a notice right to mark it read or left to flag or delete it, and the menu opens an action sheet. A Refresh button does the same as the pull.</p>
+  <div class="doc-viewer" data-doc-viewer="fragment" data-template="../templates/screens/mobile.html" data-section="phone-notices" data-title="Phone notices"></div>
+  <p class="doc-built"><strong>Built from</strong> <a class="xz-link" href="components/swipe-actions.html">swipe actions</a>, <a class="xz-link" href="components/pull-to-refresh.html">pull to refresh</a>, <a class="xz-link" href="components/action-sheet.html">action sheet</a>, <a class="xz-link" href="components/bottom-nav.html">bottom navigation</a>.</p>
+  <p>From the <a class="xz-link" href="../templates/screens/mobile.html">screen library</a>. It needs the main files and the <a class="xz-link" href="components/chat.html">apps file</a>.</p>
 </section>
 
 <!-- ================= FAMILY: TOOL SCREENS ================= -->
