@@ -2,7 +2,8 @@
 //   parts      every section and app screen: its markup (cut from its template), name, family, one line, and the
 //              optional files it needs. Addresses of pictures point at the docs site; the kit's files at the CDN.
 //   pages      every whole template, the same way.
-//   classes    the class names each stylesheet defines, for the checker; and the icon names.
+//   classes    the class names each stylesheet defines, for the checker; and the icon names: `icons` built into
+//              the main script, `iconsAll` every name the optional icons file draws (old names included).
 // Written by scripts/docs/build.mjs, so it always matches the templates.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -29,6 +30,9 @@ export function buildCatalog(root, splits, urls, version, icons) {
   const core = new Set(classes.core);
   const fx = new Set(classes.fx.filter((c) => !core.has(c)));
   const tools = new Set(classes.tools.filter((c) => !core.has(c)));
+  const builtIn = new Set(icons);
+  const lucide = r('node_modules/lucide-static/icons');
+  const iconsAll = fs.existsSync(lucide) ? fs.readdirSync(lucide).filter((f) => f.endsWith('.svg')).map((f) => f.slice(0, -4)).sort() : [...icons];
   const site = urls.site.endsWith('/') ? urls.site : `${urls.site}/`;
   // An address written for a file in templates/… becomes a whole address: the kit's files from the CDN, the rest from the site.
   const absolute = (html, folder) =>
@@ -44,6 +48,7 @@ export function buildCatalog(root, splits, urls, version, icons) {
     if ([...used].some((c) => fx.has(c)) || attrs(/data-xz-(?:words|letters|tilt|magnet|spotlight|cursor|deck|orbit|trail|story|hscroll|sound|dock|globe|statemap|ringline|hold|hints|voice|weight|countup|canvasbg|glitch|ripple|scene|beads|voxels|lanyard|dottrail|pagecover|hud|paycard|scramble|odometer)\b/)) out.push('fx');
     if ([...used].some((c) => tools.has(c))) out.push('tools');
     if (attrs(/data-xz-chart\b/)) out.push('charts');
+    if ([...html.matchAll(/data-xz-icon="([^"]+)"/g)].some((m) => !builtIn.has(m[1]))) out.push('icons');
     if (attrs(/data-xz-(?:chat|prompt|quiz|calendar|tree|editor|lesson|attendance|swipe|pull)\b/)) out.push('apps');
     return out;
   };
@@ -71,7 +76,7 @@ export function buildCatalog(root, splits, urls, version, icons) {
     const title = (/<title>([^<]*)<\/title>/.exec(html) || [, f])[1];
     pages[f.replace(/\.html$/, '')] = { title, needs: needs(html), html };
   }
-  const catalog = { version, site: urls.site, docs: urls.docs, cdn: urls.cdn, files: { core: ['xsenze.min.css', 'xsenze.min.js'], fx: ['xsenze-fx.min.css', 'xsenze-fx.min.js'], tools: ['xsenze-tools.min.css', 'xsenze-tools.min.js'], charts: ['xsenze-charts.min.js'], apps: ['xsenze-apps.min.js'] }, icons, classes, parts, pages };
+  const catalog = { version, site: urls.site, docs: urls.docs, cdn: urls.cdn, files: { core: ['xsenze.min.css', 'xsenze.min.js'], fx: ['xsenze-fx.min.css', 'xsenze-fx.min.js'], tools: ['xsenze-tools.min.css', 'xsenze-tools.min.js'], charts: ['xsenze-charts.min.js'], apps: ['xsenze-apps.min.js'], icons: ['xsenze-icons.min.js'] }, icons, iconsAll, classes, parts, pages };
   fs.writeFileSync(r('dist/catalog.json'), JSON.stringify(catalog));
   return { parts: Object.keys(parts).length, pages: Object.keys(pages).length };
 }

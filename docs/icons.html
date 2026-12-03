@@ -4,12 +4,13 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:,">
 <title>Icons · Xsenze UI Kit</title>
-<meta name="description" content="Every icon in the Xsenze UI Kit, found by name or by meaning, to copy as markup or SVG.">
+<meta name="description" content="Every icon in the Xsenze UI Kit, over two thousand, found by name or by meaning, to copy as markup or SVG.">
 <link rel="stylesheet" href="../dist/xsenze.css">
 <link rel="stylesheet" href="docs.css">
 <script src="data.generated.js" defer></script>
 <script src="site.generated.js" defer></script>
 <script src="docs.js" defer></script>
+<script src="../dist/xsenze-icons.js" defer></script>
 <script src="icons.js" defer></script>
 <script src="../dist/xsenze.js" defer></script>
 </head>
@@ -23,7 +24,7 @@
 <header class="doc-hero">
   <p class="xz-overline">Icons</p>
   <h1 class="xz-h1">Find an icon by what it means</h1>
-  <p class="xz-lead">Every icon in the kit, built into the main script. Search by name or meaning (try <em>money</em>, <em>exam</em> or <em>sign out</em>), pick one, and copy its markup or its SVG.</p>
+  <p class="xz-lead">Over two thousand icons: the common ones are built into the main script, and the optional icons file draws every one. Search by name or meaning (try <em>money</em>, <em>exam</em> or <em>sign out</em>), pick one, and copy its markup or its SVG.</p>
 </header>
 
 <section class="doc-section" id="all" data-doc-icons>
@@ -41,12 +42,13 @@
       <label><input type="radio" name="ic-size" value="lg"><span>L</span></label>
       <label><input type="radio" name="ic-size" value="xl"><span>XL</span></label>
     </div>
+    <label class="xz-toggle"><input type="checkbox" role="switch" id="ic-core"><span>Only the main script's</span></label>
   </div>
   <p class="xz-small xz-text-muted" role="status" data-icons-count></p>
   <ul class="doc-iconlist" data-icons-grid aria-label="Icons"></ul>
   <div class="doc-icondetail" data-icons-detail hidden>
     <span data-icons-big aria-hidden="true"></span>
-    <code class="doc-icondetail__name" data-icons-name></code>
+    <span class="doc-icondetail__text"><code class="doc-icondetail__name" data-icons-name></code><span class="xz-small xz-text-muted" data-icons-where></span></span>
     <button class="xz-btn xz-btn--primary xz-btn--sm" type="button" data-icons-copy="markup"><i data-xz-icon="copy" data-size="sm"></i><span>Copy markup</span></button>
     <button class="xz-btn xz-btn--sm" type="button" data-icons-copy="svg"><i data-xz-icon="code" data-size="sm"></i><span>Copy SVG</span></button>
   </div>
@@ -61,6 +63,22 @@
     <button class="xz-btn xz-btn--icon" type="button" aria-label="Print"><i data-xz-icon="printer"></i></button>
   </textarea>
   <p>Sizes and stroke are set in <a class="xz-link" href="foundations/icons.html">Foundations</a>. With a script of your own, <code class="xz-code">Xsenze.icon('wallet', { size: 'sm' })</code> returns the SVG as text.</p>
+</section>
+
+<section class="doc-section" id="every-icon">
+  <h2>Every icon</h2>
+  <p>The main script carries the common icons, so most pages need nothing more. For any other icon, choose one of three ways:</p>
+  <ul>
+    <li><strong>The icons file</strong> draws every icon by name with <code class="xz-code">data-xz-icon</code>, as the built-in ones are. It is large (about 94 KB gzipped), so load it only where you need many icons, before or after the main script.</li>
+    <li><strong>One SVG file</strong> per icon is in <code class="xz-code">dist/icons/</code>, for an <code class="xz-code">img</code>, a PHP include or a design tool. Copy SVG on this page gives the same drawing.</li>
+    <li><strong>Old names</strong> still work in the icons file: an icon that was renamed, such as <code class="xz-code">alert-circle</code>, draws <code class="xz-code">circle-alert</code>.</li>
+  </ul>
+  <textarea class="doc-snippet" data-lang="html" hidden>
+    <script src="__XZ_CDN__/xsenze.min.js" defer></script>
+    <script src="__XZ_CDN__/xsenze-icons.min.js" defer></script>
+    <i data-xz-icon="bus-front"></i>
+  </textarea>
+  <p>The icons are from <a class="xz-link" href="https://lucide.dev/">Lucide</a>, under the ISC licence (<code class="xz-code">dist/icons/LICENSE.txt</code>). The <code class="xz-code">xsenze check</code> command tells you when a page uses an icon from the full set without the icons file.</p>
 </section>
 
 </main>

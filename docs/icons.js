@@ -1,9 +1,11 @@
-// Icons page (docs/icons.html): every icon in the kit, found by name or by what it means ("money" finds the rupee
-// and the wallet). Pick one to copy its markup or its SVG, at the size chosen above the grid.
+// Icons page (docs/icons.html): every icon, found by name or by what it means ("money" finds the rupee and the
+// wallet). The common ones are built into the main script; the rest come with the optional icons file
+// (dist/xsenze-icons.js, loaded on this page). Pick one to copy its markup or its SVG, at the size chosen.
 (() => {
   const box = document.querySelector('[data-doc-icons]');
   if (!box) return;
-  const names = window.XZ_DOCS?.icons || [];
+  const core = new Set(window.XZ_DOCS?.icons || []);
+  const names = window.XsenzeIconNames || [...core];
   // Words people search with, beyond the icon's own name.
   const TAGS = {
     'arrow-left': 'back previous', 'arrow-right': 'next forward go', 'arrow-up': 'top rise', 'arrow-down': 'bottom fall scroll', 'arrow-up-right': 'open outside external diagonal', 'arrow-up-down': 'sort order swap',
@@ -34,17 +36,30 @@
   const detail = box.querySelector('[data-icons-detail]');
   let size = '';
   let chosen = '';
-  grid.innerHTML = names.map((n) => `<li data-words="${esc(`${n.replace(/-/g, ' ')} ${TAGS[n] || ''}`)}"><button type="button" data-icon="${n}" aria-pressed="false"><i data-xz-icon="${n}" data-size="lg"></i><span>${n}</span></button></li>`).join('');
+  const onlyCore = box.querySelector('#ic-core');
+  const where = box.querySelector('[data-icons-where]');
+  const words = (n, more = '') => `${n.replace(/-/g, ' ')} ${TAGS[n] || ''} ${more}`.toLowerCase();
+  grid.innerHTML = names.map((n) => `<li data-words="${esc(words(n))}"${core.has(n) ? ' class="is-core"' : ''}><button type="button" data-icon="${n}" aria-pressed="false"><i data-xz-icon="${n}" data-size="lg"></i><span>${n}</span></button></li>`).join('');
+  // The words each icon is known by, from the icon set's own list.
+  fetch('../dist/icons/tags.json')
+    .then((r) => (r.ok ? r.json() : {}))
+    .then((tags) => {
+      for (const li of grid.children) li.dataset.words = words(li.firstChild.dataset.icon, (tags[li.firstChild.dataset.icon] || []).join(' '));
+      filter();
+    })
+    .catch(() => {});
   const markup = (n) => `<i data-xz-icon="${n}"${size ? ` data-size="${size}"` : ''}></i>`;
   const svg = (n) => (window.Xsenze?.icon ? window.Xsenze.icon(n, size ? { size } : {}) : markup(n));
   const filter = () => {
     const words = q.value.toLowerCase().split(/\s+/).filter(Boolean);
+    const mine = onlyCore.checked;
     let shown = 0;
     for (const li of grid.children) {
-      li.hidden = !words.every((w) => li.dataset.words.split(' ').some((x) => x.startsWith(w)));
+      li.hidden = (mine && !li.classList.contains('is-core')) || !words.every((w) => li.dataset.words.split(' ').some((x) => x.startsWith(w)));
       if (!li.hidden) shown += 1;
     }
-    count.textContent = words.length ? `${shown} of ${names.length} icons` : `${names.length} icons`;
+    const total = mine ? core.size : names.length;
+    count.textContent = words.length ? `${shown} of ${total} icons` : `${total} icons${mine ? ' in the main script' : `, ${core.size} of them in the main script`}`;
     try {
       const url = new URL(location.href);
       if (q.value) url.searchParams.set('q', q.value);
@@ -57,11 +72,13 @@
     for (const b of grid.querySelectorAll('[data-icon]')) b.setAttribute('aria-pressed', String(b.dataset.icon === n));
     detail.hidden = false;
     detail.querySelector('[data-icons-name]').textContent = markup(n);
+    where.textContent = core.has(n) ? 'Built into the main script.' : `Needs xsenze-icons.min.js, or use dist/icons/${n}.svg.`;
     const big = detail.querySelector('[data-icons-big]');
     big.innerHTML = window.Xsenze?.icon ? window.Xsenze.icon(n, { size: 'xl' }) : '';
   };
   q.value = new URLSearchParams(location.search).get('q') || '';
   q.addEventListener('input', filter);
+  onlyCore.addEventListener('change', filter);
   filter();
   box.addEventListener('change', (e) => {
     if (e.target.name !== 'ic-size') return;

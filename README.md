@@ -37,7 +37,7 @@ Add two tags to any HTML or PHP page. They load the kit from jsDelivr, straight 
 </html>
 ```
 
-On pages with charts, add `xsenze-charts.min.js` from the same address after the main script. On pages with a chat, a quiz, the calendar month view, the tree view or the rich text editor, add `xsenze-apps.min.js` the same way. On pages with tools (panels, split views, colour and maths), add `xsenze-tools.min.css` after the main stylesheet and `xsenze-tools.min.js` after the main script. For effects (old-TV screen, index list and menu, prompt links, side notes, corner marks, live dot, small print), add `xsenze-fx.min.css` after the main stylesheet; the moving effects (dot-matrix picture, bead trail, sway, text scramble, glitch, water reflection, pixel preloader, showcase, 2.5D scene) also need `xsenze-fx.min.js` after the main script.
+On pages with charts, add `xsenze-charts.min.js` from the same address after the main script. On pages with a chat, a quiz, the calendar month view, the tree view or the rich text editor, add `xsenze-apps.min.js` the same way. The main script draws the common icons; for any other icon, add `xsenze-icons.min.js` (or use its SVG file from `dist/icons/`). On pages with tools (panels, split views, colour and maths), add `xsenze-tools.min.css` after the main stylesheet and `xsenze-tools.min.js` after the main script. For effects (old-TV screen, index list and menu, prompt links, side notes, corner marks, live dot, small print), add `xsenze-fx.min.css` after the main stylesheet; the moving effects (dot-matrix picture, bead trail, sway, text scramble, glitch, water reflection, pixel preloader, showcase, 2.5D scene) also need `xsenze-fx.min.js` after the main script.
 
 With npm, install the release from GitHub; the import name is `xsenze-ui`:
 
@@ -75,7 +75,7 @@ Then open <http://localhost:4173/docs/>. The docs cover installation, foundation
 
 | Area | Contents |
 | --- | --- |
-| Foundations | Colour (brand, neutrals, status, surfaces, text, borders, states), typography and long-text styles, spacing, grid, breakpoints, containers, radius, border widths, elevation, layers, opacity, 156 icons, logo rules |
+| Foundations | Colour (brand, neutrals, status, surfaces, text, borders, states), typography and long-text styles, spacing, grid, breakpoints, containers, radius, border widths, elevation, layers, opacity, 156 icons built in and all 2,055 Lucide icons in an optional file, logo rules |
 | Components | Buttons, inputs, textarea, checkbox, radio, toggle, select, searchable combobox, labels and messages, badges, tags, chips, avatars, links, dividers, tooltips, hover cards, spinners, progress bars and rings, skeletons |
 | Composites | Cards, stat cards, tabs, accordion, breadcrumbs, pagination, alerts, banners, lists, empty states, timeline, tree view |
 | Navigation and overlays | Navbar, sidebar, footer, app shell, modal, drawer, toast, dropdown menu, command palette |
@@ -95,6 +95,8 @@ Then open <http://localhost:4173/docs/>. The docs cover installation, foundation
 | `dist/xsenze.esm.js` | ES module build |
 | `dist/xsenze-charts.min.js` | Charts, optional. `dist/xsenze-charts.esm.js` for bundlers (`import charts from 'xsenze-ui/charts'`) |
 | `dist/xsenze-apps.min.js` | Chat, quiz, lesson player, attendance grid, swipe actions, pull to refresh, calendar month view, tree view and rich text editor, optional. `dist/xsenze-apps.esm.js` for bundlers (`import apps from 'xsenze-ui/apps'`) |
+| `dist/xsenze-icons.min.js` | Every icon (over two thousand) by name, optional and large (about 94 KB gzipped). `dist/xsenze-icons.esm.js` for bundlers (`import 'xsenze-ui/icons'`) |
+| `dist/icons/` | Every icon as an SVG file, with `tags.json` and the icons' licence |
 | `dist/xsenze-tools.min.css`, `dist/xsenze-tools.min.js` | The tools pack, optional. `dist/xsenze-tools.css` and `dist/xsenze-tools.esm.js` for bundlers (`xsenze-ui/tools.css`, `import tools from 'xsenze-ui/tools'`) |
 | `dist/xsenze-fx.min.css`, `dist/xsenze-fx.min.js` | The effects pack, optional. `dist/xsenze-fx.css` and `dist/xsenze-fx.esm.js` for bundlers (`xsenze-ui/fx.css`, `import fx from 'xsenze-ui/fx'`) |
 | `dist/xsenze-satoshi.css` | Optional: switches headings to Satoshi, for projects with their own copy of the font |
@@ -149,4 +151,4 @@ The last two versions of Chrome, Edge, Firefox and Safari. The kit needs the `di
 
 ## Licence
 
-MIT. Fonts are under the SIL Open Font License. Icons are from Lucide, under the ISC licence.
+MIT. Fonts are under the SIL Open Font License. Icons are from Lucide, under the ISC licence (`dist/icons/LICENSE.txt`).

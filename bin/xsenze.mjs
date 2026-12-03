@@ -188,6 +188,7 @@ function check(html) {
   const known = new Set([...cat.classes.core, ...cat.classes.fx, ...cat.classes.tools, ...(cat.classes.hooks || [])]);
   const coreSet = new Set(cat.classes.core);
   const icons = new Set(cat.icons);
+  const allIcons = new Set([...(cat.iconsAll || []), ...cat.icons]);
   const ids = new Map();
   for (const el of all) if (el.attrs.id) ids.set(el.attrs.id, (ids.get(el.attrs.id) || 0) + 1);
   const named = (el) => ['aria-label', 'aria-labelledby', 'title'].some((a) => (el.attrs[a] || '').trim());
@@ -234,9 +235,15 @@ function check(html) {
       }
     }
     if (Object.keys(el.attrs).some((a) => /^data-xz-/.test(a))) usesKit = true;
-    if (el.attrs['data-xz-icon'] !== undefined && !icons.has(el.attrs['data-xz-icon'])) {
-      const best = [...icons].map((k) => [k, distance(el.attrs['data-xz-icon'], k)]).sort((a, b) => a[1] - b[1])[0];
-      say('error', el, `There is no icon called ${el.attrs['data-xz-icon']}.${best && best[1] <= 3 ? ` Did you mean ${best[0]}?` : ''} See ${cat.docs}icons.html`);
+    const iconName = el.attrs['data-xz-icon'];
+    if (iconName !== undefined && !icons.has(iconName)) {
+      // Not in the main script: fine when it is in the full set and the page loads the icons file.
+      if (allIcons.has(iconName)) {
+        if (!/xsenze-icons(\.min)?\.js/.test(html)) say('error', el, `The icon ${iconName} is in the full set: load xsenze-icons.min.js on this page (${cat.cdn}/xsenze-icons.min.js).`);
+      } else {
+        const best = [...allIcons].map((k) => [k, distance(iconName, k)]).sort((a, b) => a[1] - b[1])[0];
+        say('error', el, `There is no icon called ${iconName}.${best && best[1] <= 3 ? ` Did you mean ${best[0]}?` : ''} See ${cat.docs}icons.html`);
+      }
     }
     if (unseen(el)) continue;
     if (el.tag === 'img' && el.attrs.alt === undefined) say('error', el, 'A picture needs alt text: what it shows, or alt="" when it is only decoration.');

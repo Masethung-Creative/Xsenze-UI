@@ -12,6 +12,7 @@ Built and in the [changelog](https://xsenze-ui.vercel.app/docs/changelog.html#un
 - Learning pieces: course card, lesson player, attendance grid and leaderboard
 - Learning screens: a course page, a teacher's attendance day and a class leaderboard
 - Phone gestures: swipe actions on list rows, action sheets and pull to refresh, with a phone notices screen that uses all three
+- Every icon: all 2,055 Lucide icons in an optional file and as SVG files, on a searchable Icons page
 
 ## Next
 

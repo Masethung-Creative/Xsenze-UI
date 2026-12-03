@@ -50,7 +50,7 @@ SOFTWARE.
 | Space Grotesk | SIL Open Font License 1.1 | Headings and body text; in `dist/fonts` |
 | JetBrains Mono | SIL Open Font License 1.1 | Code; in `dist/fonts` |
 | Noto Sans Arabic, Noto Nastaliq Urdu | SIL Open Font License 1.1 | Urdu and Arabic letters, downloaded only when a page shows them; in `dist/fonts` |
-| Icons | ISC | Drawn from Lucide, built into the main script |
+| Icons | ISC | Drawn from Lucide: the common ones built into the main script, every one in `xsenze-icons.min.js` and `dist/icons`, with the licence in `dist/icons/LICENSE.txt` |
 | Drawings, sound and video samples | MIT | Made for these docs, in `docs/media` and `docs/assets/audio` |
 | Photos | Public domain (CC0 1.0) | From Wikimedia Commons, listed with their sources in `docs/assets/photos/CREDITS.md` |
 

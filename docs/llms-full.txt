@@ -64,6 +64,9 @@ The files are served from the kit's GitHub repository by jsDelivr, a free public
 <!-- Only on pages with a chat, a quiz, the calendar month view, the tree view or the rich text editor -->
 <script src="https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-apps.min.js" defer></script>
 
+<!-- Only on pages that use icons beyond the common ones built into the main script -->
+<script src="https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-icons.min.js" defer></script>
+
 <!-- Only on pages with tools: panels, split views, colour and maths -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-tools.min.css">
 <script src="https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-tools.min.js" defer></script>
@@ -256,6 +259,8 @@ The markup comes from the same templates as these docs, with pictures linked fro
 | `xsenze.esm.js` | The same as an ES module, for bundlers. |
 | `xsenze-charts.min.js` | Charts. Optional: load it after the main script, only on pages with charts. `xsenze-charts.esm.js` is the module version. |
 | `xsenze-apps.min.js` | Chat, quiz, lesson player, attendance grid, swipe actions, pull to refresh, calendar month view, tree view and rich text editor. Optional: load it after the main script, only on pages that use them. `xsenze-apps.esm.js` is the module version. |
+| `xsenze-icons.min.js` | Every icon (over two thousand) by name, beyond the common ones in the main script. Optional and large (about 94 KB gzipped): load it only where you need it, before or after the main script. `xsenze-icons.esm.js` is the module version. |
+| `icons/` | Every icon as its own SVG file, with `tags.json` (the words each is known by) and the icons' licence. |
 | `xsenze-tools.min.css`, `xsenze-tools.min.js` | The [tools](https://xsenze-ui.vercel.app/docs/tools.html): panels, split view, menu bar, dual list, readouts, colour and maths. Optional: load both after the main files, only on pages that use them. `xsenze-tools.css` and `xsenze-tools.esm.js` are the readable and module versions. |
 | `tokens/tokens.css` | CSS variables only, with no component styles. For projects that only want the tokens. |
 | `tokens/tokens.json` | Flat values for each theme. For scripts, emails and native apps. |
@@ -877,6 +882,7 @@ Built and in the [changelog](https://xsenze-ui.vercel.app/docs/changelog.html#un
 - Learning pieces: course card, lesson player, attendance grid and leaderboard
 - Learning screens: a course page, a teacher's attendance day and a class leaderboard
 - Phone gestures: swipe actions on list rows, action sheets and pull to refresh, with a phone notices screen that uses all three
+- Every icon: all 2,055 Lucide icons in an optional file and as SVG files, on a searchable Icons page
 
 ## Next
 
@@ -962,7 +968,7 @@ SOFTWARE.
 | Space Grotesk | SIL Open Font License 1.1 | Headings and body text; in `dist/fonts` |
 | JetBrains Mono | SIL Open Font License 1.1 | Code; in `dist/fonts` |
 | Noto Sans Arabic, Noto Nastaliq Urdu | SIL Open Font License 1.1 | Urdu and Arabic letters, downloaded only when a page shows them; in `dist/fonts` |
-| Icons | ISC | Drawn from Lucide, built into the main script |
+| Icons | ISC | Drawn from Lucide: the common ones built into the main script, every one in `xsenze-icons.min.js` and `dist/icons`, with the licence in `dist/icons/LICENSE.txt` |
 | Drawings, sound and video samples | MIT | Made for these docs, in `docs/media` and `docs/assets/audio` |
 | Photos | Public domain (CC0 1.0) | From Wikimedia Commons, listed with their sources in `docs/assets/photos/CREDITS.md` |
 

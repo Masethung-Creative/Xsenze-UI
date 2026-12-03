@@ -21,13 +21,25 @@ const id = (prefix) => `xz-${prefix}-${++uid}`;
 
 // ---------- icons ----------
 // Icons that point along the line of text; in right-to-left pages CSS mirrors them (xz-icon--dir).
-const ALONG = /^(arrow-(left|right|up-right)|chevrons?-(left|right)|undo-2|redo-2|log-(in|out)|external-link|send|panel-left)$/;
+const ALONG = /^(arrow-(?:[a-z-]+-)?(left|right)|arrow-(up|down)-(left|right)|chevrons?-(left|right)|chevron-(first|last)|undo(-2|-dot)?|redo(-2|-dot)?|log-(in|out)|external-link|send(-horizontal)?|panel-(left|right)[a-z-]*|move-(left|right)|corner-[a-z]+-(left|right)|reply(-all)?|forward)$/;
+// With the optional icons file (xsenze-icons.min.js) every Lucide icon is in globalThis.XsenzeIcons as well.
+const more = (name) => globalThis.XsenzeIcons?.[name];
 function icon(name, { size, label } = {}) {
-  const body = icons[name];
+  const body = icons[name] || more(name);
   if (!body) return '';
   const cls = 'xz-icon' + (size ? ` xz-icon--${size}` : '') + (ALONG.test(name) ? ' xz-icon--dir' : '');
   const a11y = label ? `role="img" aria-label="${label}"` : 'aria-hidden="true"';
   return `<svg class="${cls}" viewBox="0 0 24 24" ${a11y} focusable="false">${body}</svg>`;
+}
+
+// An unknown name is reported once the page has loaded, so the icons file can still arrive after the kit.
+const unknownIcons = new Set();
+function warnIcon(name) {
+  if (unknownIcons.has(name)) return;
+  unknownIcons.add(name);
+  const tell = () => !icons[name] && !more(name) && console.warn(`[Xsenze] Unknown icon "${name}". The main script has the common icons; xsenze-icons.min.js has every one.`);
+  if (document.readyState === 'complete') tell();
+  else addEventListener('load', tell, { once: true });
 }
 
 function initIcons(root) {
@@ -35,7 +47,7 @@ function initIcons(root) {
     const name = el.getAttribute('data-xz-icon');
     const html = icon(name, { size: el.getAttribute('data-size'), label: el.getAttribute('aria-label') });
     if (!html) {
-      console.warn(`[Xsenze] Unknown icon "${name}"`);
+      warnIcon(name);
       continue;
     }
     const tpl = document.createElement('template');
