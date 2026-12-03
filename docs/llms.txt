@@ -61,6 +61,7 @@ Parts are plain HTML with `xz-` classes and `data-xz-` attributes; the script st
 
 - [Alerts and banners](https://xsenze-ui.vercel.app/docs/components/alerts.md): An alert is a message inside the page about that page's content.
 - [Notification centre](https://xsenze-ui.vercel.app/docs/components/notifications.md): A bell button with an unread count that opens a list of recent updates.
+- [Cookie consent](https://xsenze-ui.vercel.app/docs/components/cookie-consent.md): Asks once which cookies a visitor allows, keeps the answer on their device, and stays out of the way after that.
 - [Empty states](https://xsenze-ui.vercel.app/docs/components/empty-states.md): An empty state says why there is nothing here and what to do next.
 
 ### Loading
@@ -117,7 +118,7 @@ Parts are plain HTML with `xz-` classes and `data-xz-` attributes; the script st
 ### Data
 
 - [Table](https://xsenze-ui.vercel.app/docs/components/table.md): Use a table to compare rows of the same kind of data.
-- [Charts](https://xsenze-ui.vercel.app/docs/components/charts.md): Bar, line, area, donut, pie, radar and radial charts, drawn from a table in the page. (Charts file)
+- [Charts](https://xsenze-ui.vercel.app/docs/components/charts.md): Bar, line, area, donut, pie, radar and radial charts, and for business screens bars with a line, funnel, waterfall, gauge, heatmap and cohort, calendar, scatter and bubble, treemap and sankey, drawn from a table in the page. (Charts file)
 - [Calendar](https://xsenze-ui.vercel.app/docs/components/calendar.md): It lives in xsenze-apps.min.js, with the chat and the quiz: load it after the main script on the pages that use it. (Apps file)
 - [Timeline](https://xsenze-ui.vercel.app/docs/components/timeline.md): What happened, in order: a learner's activity, an application's progress, an order's history.
 - [Tree view](https://xsenze-ui.vercel.app/docs/components/tree-view.md): It lives in xsenze-apps.min.js, with the chat and the quiz: load it after the main script on the pages that use it. (Apps file)
@@ -391,6 +392,16 @@ Parts are plain HTML with `xz-` classes and `data-xz-` attributes; the script st
 
 - [Comparison 1](https://xsenze-ui.vercel.app/docs/sections/comparison-1.md): The old way and the new way, task by task, in a table with crosses and ticks.
 - [Comparison 2](https://xsenze-ui.vercel.app/docs/sections/comparison-2.md): Before and after as two cards of short points, the after card standing out.
+
+### Product company
+
+- [Product tour 1](https://xsenze-ui.vercel.app/docs/sections/product-tour-1.md): Tabs that switch between the main screens of the product, each with a few words and a picture of the screen built from the kit, so it stays sharp and themed.
+- [Use cases 1](https://xsenze-ui.vercel.app/docs/sections/use-cases-1.md): One card per kind of customer, each with what it does for them and a link to its own page.
+- [Case study 1](https://xsenze-ui.vercel.app/docs/sections/case-study-1.md): One customer's story: the headline result, a quote, three numbers, then the problem, what changed and the result.
+- [Security and trust 1](https://xsenze-ui.vercel.app/docs/sections/trust-1.md): Certificates as badges, six ways the data is kept safe, and links to the trust centre and a security pack.
+- [Plan table 1](https://xsenze-ui.vercel.app/docs/sections/plan-table-1.md): Every feature of every plan in one table, grouped, with ticks that screen readers read as Included or Not included, and a button under each plan.
+- [Book a demo 1](https://xsenze-ui.vercel.app/docs/sections/demo-1.md): What the demo shows beside a short form: name, work email, mobile, organisation, size, a day and a time slot.
+- [Savings calculator 1](https://xsenze-ui.vercel.app/docs/sections/roi-1.md): Three sliders for a customer's own numbers and what they would save, updated as the sliders move.
 
 ### How it works
 

@@ -169,3 +169,10 @@
 .xz-empty__title { font-family: var(--xz-font-display); font-size: var(--xz-font-size-lg); font-weight: var(--xz-font-weight-semibold); }
 .xz-empty__text { font-size: var(--xz-font-size-sm); color: var(--xz-text-muted); }
 .xz-empty__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--xz-space-2); margin-top: var(--xz-space-3); }
+
+/* Cookie consent (data-xz-consent): a card fixed at the bottom until a choice is saved. --inline keeps it in the page. */
+.xz-consent { position: fixed; z-index: var(--xz-z-toast); inset-inline: var(--xz-space-4); bottom: var(--xz-space-4); display: grid; gap: var(--xz-space-3); max-width: 32rem; padding: var(--xz-space-4); background: var(--xz-surface); border: 1px solid var(--xz-border-strong); border-radius: var(--xz-radius-surface); box-shadow: var(--xz-shadow-xl); font-size: var(--xz-font-size-sm); }
+.xz-consent--inline { position: static; box-shadow: var(--xz-shadow-md); }
+.xz-consent[hidden] { display: none; }
+.xz-consent__title { margin: 0; font-family: var(--xz-font-display); font-size: var(--xz-font-size-md); font-weight: var(--xz-font-weight-semibold); }
+.xz-consent__actions { display: flex; flex-wrap: wrap; gap: var(--xz-space-2); }

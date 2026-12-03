@@ -93,7 +93,7 @@ Then open <http://localhost:4173/docs/>. The docs cover installation, foundation
 | `dist/xsenze.min.css` | Fonts, tokens and all components, including chart styles |
 | `dist/xsenze.min.js` | Behaviours and icons, global `Xsenze` |
 | `dist/xsenze.esm.js` | ES module build |
-| `dist/xsenze-charts.min.js` | Charts, optional. `dist/xsenze-charts.esm.js` for bundlers (`import charts from 'xsenze-ui/charts'`) |
+| `dist/xsenze-charts.min.js` | Charts (bar, line, area, bars with a line, donut, pie, radar, radial, funnel, waterfall, gauge, heatmap, calendar, scatter, treemap, sankey), optional. `dist/xsenze-charts.esm.js` for bundlers (`import charts from 'xsenze-ui/charts'`) |
 | `dist/xsenze-apps.min.js` | Chat, quiz, lesson player, attendance grid, swipe actions, pull to refresh, calendar month view, tree view and rich text editor, optional. `dist/xsenze-apps.esm.js` for bundlers (`import apps from 'xsenze-ui/apps'`) |
 | `dist/xsenze-icons.min.js` | Every icon (over two thousand) by name, optional and large (about 94 KB gzipped). `dist/xsenze-icons.esm.js` for bundlers (`import 'xsenze-ui/icons'`) |
 | `dist/icons/` | Every icon as an SVG file, with `tags.json` and the icons' licence |

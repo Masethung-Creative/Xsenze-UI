@@ -32,6 +32,18 @@
 .xz-chart__guide { stroke: var(--xz-border-strong); stroke-width: 1px; stroke-dasharray: 3 3; }
 .xz-chart__hit { fill: var(--_c); stroke: var(--xz-surface); stroke-width: 2px; }
 .xz-chart__ring { fill: var(--_c); }
+/* Business charts: funnel, waterfall, treemap, heatmap, calendar, gauge, scatter and sankey */
+.xz-chart__outline { fill: none; stroke: var(--xz-text); stroke-width: 2px; }
+.xz-chart__neck { fill: var(--_c); fill-opacity: 0.12; }
+.xz-chart__label, .xz-chart__cell-text { fill: var(--xz-text); }
+.xz-chart__cell-text { font-variant-numeric: tabular-nums; paint-order: stroke; stroke: var(--xz-surface); stroke-width: 3px; stroke-linejoin: round; }
+.xz-chart__muted { fill: var(--xz-text-muted); }
+.xz-chart__tile { stroke: var(--_c); stroke-width: 1px; }
+.xz-chart__dot { fill: var(--_c); fill-opacity: 0.55; stroke: var(--_c); stroke-width: 1.5px; }
+.xz-chart__link { fill: var(--_c); fill-opacity: 0.32; }
+.xz-chart__link:hover { fill-opacity: 0.5; }
+.xz-chart__node { fill: var(--_c); }
+.xz-chart__svg.is-entering [data-i] { animation: xz-fade-in var(--xz-duration-reveal) var(--xz-ease-out) both; }
 
 /* Legend: buttons that show and hide each series */
 .xz-chart__legend { display: flex; flex-wrap: wrap; gap: var(--xz-space-1) var(--xz-space-2); }

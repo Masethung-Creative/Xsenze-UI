@@ -79,6 +79,340 @@ var parseValue = (text) => {
   return Number.isNaN(n) ? null : n;
 };
 
+// src/js/charts/more.js
+var r = (n) => Math.round(n * 10) / 10;
+var MORE = ["funnel", "waterfall", "treemap", "heatmap", "calendar", "gauge", "scatter", "sankey"];
+var shade = (t, color = "var(--xz-viz-1)") => `color-mix(in oklab, ${color} ${Math.round(12 + 68 * Math.max(0, Math.min(1, t)))}%, var(--xz-surface))`;
+var rect = (x, y, w, h) => `x="${r(x)}" y="${r(y)}" width="${r(Math.max(0, w))}" height="${r(Math.max(0, h))}"`;
+var fit = (k, text, w) => {
+  let t = String(text);
+  while (t.length > 1 && k.textWidth(`${t}\u2026`, k.font) > w) t = t.slice(0, -1);
+  return t === String(text) || k.textWidth(text, k.font) <= w ? text : `${t.trimEnd()}\u2026`;
+};
+var outline = (x, y, w, h) => `<rect class="xz-chart__outline" ${rect(x - 1.5, y - 1.5, w + 3, h + 3)}/>`;
+function drawMore(type, W, H, k) {
+  return { funnel, waterfall, treemap, heatmap, calendar, gauge, scatter, sankey }[type](W, H, k);
+}
+function axisY(k, lo, hi, x0, x1, y0, y1, fmt = k.axisFmt) {
+  const sc = scaleOf(lo, hi, { count: Math.max(3, Math.min(6, Math.floor((y1 - y0) / 48))), zero: false });
+  const val = (v) => y1 - (v - sc.lo) / (sc.hi - sc.lo || 1) * (y1 - y0);
+  let out = '<g class="xz-chart__grid" aria-hidden="true">';
+  for (const t of sc.ticks) out += `<line x1="${x0}" x2="${x1}" y1="${r(val(t))}" y2="${r(val(t))}"${t === 0 ? ' class="is-zero"' : ""}/><text x="${x0 - 8}" y="${r(val(t))}" text-anchor="end" dominant-baseline="middle">${k.esc(fmt(t))}</text>`;
+  return { sc, val, out: `${out}</g>` };
+}
+var tickWidth = (k, lo, hi, fmt = k.axisFmt) => Math.ceil(Math.max(...scaleOf(lo, hi, { zero: false }).ticks.map((t) => k.textWidth(fmt(t), k.font)))) + 12;
+function funnel(W, H, k) {
+  const { labels, series } = k.data;
+  const vals = labels.map((_, i) => {
+    var _a, _b;
+    return Math.max(0, (_b = (_a = series[0]) == null ? void 0 : _a.values[i]) != null ? _b : 0);
+  });
+  const first = vals[0] || Math.max(...vals) || 1;
+  const n = labels.length;
+  const x0 = Math.min(W * 0.35, Math.max(...labels.map((l) => k.textWidth(l, k.font))) + 12);
+  const valW = Math.max(...vals.map((v, i) => k.textWidth(`${k.axisFmt(v)} \xB7 ${k.pct(v / first)}`, k.font) * (i ? 1 : 0.6))) + 12;
+  const x1 = W - valW;
+  const cx = (x0 + x1) / 2;
+  const row = (H - 4) / n;
+  const bh = row * 0.7;
+  let out = '<g class="xz-chart__series" style="--_c:var(--xz-viz-1)">';
+  const parts = vals.map((v, i) => {
+    const w = Math.max(2, (x1 - x0) * v / Math.max(first, ...vals));
+    const y = 2 + i * row + (row - bh) / 2;
+    if (i) {
+      const pw = Math.max(2, (x1 - x0) * vals[i - 1] / Math.max(first, ...vals));
+      out += `<path class="xz-chart__neck" d="M${r(cx - pw / 2)} ${r(y - (row - bh))}H${r(cx + pw / 2)}L${r(cx + w / 2)} ${r(y)}H${r(cx - w / 2)}Z"/>`;
+    }
+    out += `<rect class="xz-chart__bar" data-i="${i}" ${rect(cx - w / 2, y, w, bh)} rx="2"/>`;
+    out += `<text class="xz-chart__label" x="${r(x0 - 8)}" y="${r(y + bh / 2)}" text-anchor="end" dominant-baseline="middle">${k.esc(labels[i])}</text>`;
+    out += `<text class="xz-chart__value" x="${W - 2}" y="${r(y + bh / 2)}" text-anchor="end" dominant-baseline="middle">${k.esc(i ? `${k.axisFmt(v)} \xB7 ${k.pct(v / first)}` : k.axisFmt(v))}</text>`;
+    return { label: labels[i], value: v, color: "var(--xz-viz-1)", meta: i ? `${k.pct(v / first)} of ${labels[0]} \xB7 ${k.pct(vals[i - 1] ? v / vals[i - 1] : 0)} of ${labels[i - 1]}` : "Where the funnel starts", x: cx, y, focus: outline(cx - w / 2, y, w, bh) };
+  });
+  return { out: `${out}</g>`, parts, what: `${n} stages, ${k.pct(vals[n - 1] / first)} reach the last` };
+}
+function waterfall(W, H, k) {
+  const { labels, series, totals = [] } = k.data;
+  let run = 0;
+  const steps = labels.map((label, i) => {
+    var _a;
+    const v = (_a = series[0]) == null ? void 0 : _a.values[i];
+    const total = !!totals[i];
+    const from = total ? 0 : run;
+    const to = total ? v != null ? v : run : run + (v != null ? v : 0);
+    run = to;
+    return { label, from, to, v: total ? to : v != null ? v : 0, total };
+  });
+  const lo = Math.min(0, ...steps.map((s) => Math.min(s.from, s.to)));
+  const hi = Math.max(0, ...steps.map((s) => Math.max(s.from, s.to)));
+  const x0 = tickWidth(k, lo, hi);
+  const x1 = W - 8;
+  const y0 = 18;
+  const y1 = H - 24;
+  const ax = axisY(k, lo, hi, x0, x1, y0, y1);
+  const band = (x1 - x0) / steps.length;
+  const bw = band * 0.62;
+  let out = `${ax.out}<g class="xz-chart__axis" aria-hidden="true">`;
+  steps.forEach((s, i) => out += `<text x="${r(x0 + band * (i + 0.5))}" y="${H - 6}" text-anchor="middle">${k.esc(s.label)}</text>`);
+  out += "</g><g>";
+  const parts = steps.map((s, i) => {
+    const x = x0 + band * i + (band - bw) / 2;
+    const a = ax.val(s.from);
+    const b = ax.val(s.to);
+    const kind = s.total ? "total" : s.v >= 0 ? "up" : "down";
+    const color = s.total ? "var(--xz-viz-1)" : s.v >= 0 ? "var(--xz-success)" : "var(--xz-danger)";
+    if (i) out += `<line class="xz-chart__guide" x1="${r(x - (band - bw))}" x2="${r(x)}" y1="${r(ax.val(s.total ? s.to : s.from))}" y2="${r(ax.val(s.total ? s.to : s.from))}"/>`;
+    out += `<rect class="xz-chart__bar${s.v < 0 && !s.total ? " is-negative" : ""}" data-i="${i}" ${rect(x, Math.min(a, b), bw, Math.max(1, Math.abs(b - a)))} style="--_c:${color}"/>`;
+    const text = s.total ? k.axisFmt(s.to) : `${s.v >= 0 ? "+" : "\u2212"}${k.axisFmt(Math.abs(s.v))}`;
+    out += `<text class="xz-chart__value" x="${r(x + bw / 2)}" y="${r(Math.min(a, b) - 6)}" text-anchor="middle">${k.esc(text)}</text>`;
+    return { label: s.label, value: s.total ? s.to : s.v, color, meta: s.total ? "Running total" : `${kind === "up" ? "Adds" : "Takes away"} \xB7 running total ${k.fmt(s.to)}`, x: x + bw / 2, y: Math.min(a, b), focus: outline(x, Math.min(a, b), bw, Math.abs(b - a)) };
+  });
+  return { out: `${out}</g>`, parts, what: `${steps.length} steps, ending at ${k.fmt(run)}` };
+}
+function treemap(W, H, k) {
+  const { labels, series } = k.data;
+  const items = labels.map((label, i) => {
+    var _a, _b;
+    return { label, value: Math.max(0, (_b = (_a = series[0]) == null ? void 0 : _a.values[i]) != null ? _b : 0), i };
+  }).filter((d) => d.value > 0).sort((a, b) => b.value - a.value);
+  const total = items.reduce((t, d) => t + d.value, 0) || 1;
+  const boxes = [];
+  let box = { x: 0, y: 0, w: W, h: H };
+  let rest = items.slice();
+  const worst = (rowItems, side) => {
+    const s = rowItems.reduce((t, d) => t + d.area, 0);
+    return Math.max(...rowItems.map((d) => Math.max(side * side * d.area / (s * s), s * s / (side * side * d.area))));
+  };
+  rest.forEach((d) => d.area = d.value / total * W * H);
+  while (rest.length) {
+    const side = Math.min(box.w, box.h);
+    const rowItems = [rest[0]];
+    let i = 1;
+    while (i < rest.length && worst([...rowItems, rest[i]], side) <= worst(rowItems, side)) rowItems.push(rest[i++]);
+    const s = rowItems.reduce((t, d) => t + d.area, 0);
+    const thick = s / side;
+    let at = 0;
+    for (const d of rowItems) {
+      const len = d.area / thick;
+      boxes.push(box.w >= box.h ? { ...d, x: box.x, y: box.y + at, w: thick, h: len } : { ...d, x: box.x + at, y: box.y, w: len, h: thick });
+      at += len;
+    }
+    box = box.w >= box.h ? { x: box.x + thick, y: box.y, w: box.w - thick, h: box.h } : { x: box.x, y: box.y + thick, w: box.w, h: box.h - thick };
+    rest = rest.slice(rowItems.length);
+  }
+  let out = "<g>";
+  const parts = boxes.map((b, n) => {
+    const color = k.colorOf(null, n);
+    out += `<rect class="xz-chart__tile" data-i="${n}" ${rect(b.x + 1, b.y + 1, b.w - 2, b.h - 2)} style="--_c:${color};fill:${shade(0.45, color)}"/>`;
+    if (b.w > 48 && b.h > 34) out += `<text class="xz-chart__cell-text" x="${r(b.x + 8)}" y="${r(b.y + 18)}"><tspan font-weight="600">${k.esc(fit(k, b.label, b.w - 14))}</tspan><tspan x="${r(b.x + 8)}" dy="15">${k.esc(k.axisFmt(b.value))}</tspan></text>`;
+    return { label: b.label, value: b.value, color, meta: `${k.pct(b.value / total)} of ${k.fmt(total)}`, x: b.x + b.w / 2, y: b.y + 4, focus: outline(b.x + 1, b.y + 1, b.w - 2, b.h - 2) };
+  });
+  return { out: `${out}</g>`, parts, what: `${parts.length} parts of ${k.fmt(total)}` };
+}
+function heatmap(W, H, k) {
+  var _a, _b;
+  const { labels, series } = k.data;
+  const cols = series.length;
+  const all = series.flatMap((s) => s.values).filter((v) => v != null);
+  const lo = (_a = k.cfg.min) != null ? _a : Math.min(...all);
+  const hi = (_b = k.cfg.max) != null ? _b : Math.max(...all);
+  const x0 = Math.min(W * 0.35, Math.max(...labels.map((l) => k.textWidth(l, k.font))) + 12);
+  const y0 = 22;
+  const cw = (W - x0) / cols;
+  const ch = (H - y0) / labels.length;
+  let out = '<g class="xz-chart__axis" aria-hidden="true">';
+  series.forEach((s, j) => out += `<text x="${r(x0 + cw * (j + 0.5))}" y="12" text-anchor="middle">${k.esc(s.name)}</text>`);
+  labels.forEach((l, i) => out += `<text x="${r(x0 - 8)}" y="${r(y0 + ch * (i + 0.5))}" text-anchor="end" dominant-baseline="middle">${k.esc(l)}</text>`);
+  out += "</g><g>";
+  const parts = [];
+  labels.forEach(
+    (l, i) => series.forEach((s, j) => {
+      const v = s.values[i];
+      const x = x0 + cw * j;
+      const y = y0 + ch * i;
+      const n = parts.length;
+      if (v != null) {
+        out += `<rect class="xz-chart__cell" data-i="${n}" ${rect(x + 1, y + 1, cw - 2, ch - 2)} style="fill:${shade((v - lo) / (hi - lo || 1))}"/>`;
+        const text = k.axisFmt(v);
+        if (cw > k.textWidth(text, k.font) + 6 && ch > 16) out += `<text class="xz-chart__cell-text" x="${r(x + cw / 2)}" y="${r(y + ch / 2)}" text-anchor="middle" dominant-baseline="middle">${k.esc(text)}</text>`;
+      }
+      parts.push({ label: `${l}, ${s.name}`, value: v, color: v == null ? "transparent" : shade((v - lo) / (hi - lo || 1)), meta: v == null ? "No value" : "", x: x + cw / 2, y, focus: outline(x + 1, y + 1, cw - 2, ch - 2) });
+    })
+  );
+  return { out: `${out}</g>`, parts, step: [1, cols], what: `${labels.length} rows by ${cols} columns, from ${k.fmt(lo)} to ${k.fmt(hi)}` };
+}
+function calendar(W, H, k) {
+  var _a;
+  const { labels, series } = k.data;
+  const byDay = new Map(labels.map((l, i) => {
+    var _a2;
+    return [l.slice(0, 10), (_a2 = series[0]) == null ? void 0 : _a2.values[i]];
+  }));
+  const days = [...byDay.keys()].filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d)).sort();
+  if (!days.length) return { out: "", parts: [], what: "no days" };
+  const utc = (s) => /* @__PURE__ */ new Date(`${s}T00:00:00Z`);
+  const start = utc(days[0]);
+  start.setUTCDate(start.getUTCDate() - (start.getUTCDay() + 6) % 7);
+  const end = utc(days[days.length - 1]);
+  const count = Math.round((end - start) / 864e5) + 1;
+  const weeks = Math.ceil(count / 7);
+  const x0 = 30;
+  const y0 = 18;
+  const size = Math.max(6, Math.min((W - x0) / weeks, (H - y0) / 7));
+  const vals = days.map((d) => byDay.get(d)).filter((v) => v != null);
+  const hi = (_a = k.cfg.max) != null ? _a : Math.max(...vals, 1);
+  const level = (v) => v == null || v <= 0 ? 0 : Math.min(4, Math.ceil(v / hi * 4));
+  const month = new Intl.DateTimeFormat("en-IN", { month: "short", timeZone: "UTC" });
+  const long = new Intl.DateTimeFormat("en-IN", { weekday: "short", day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+  let out = '<g class="xz-chart__axis" aria-hidden="true">';
+  ["Mon", "Wed", "Fri"].forEach((d, i) => out += `<text x="0" y="${r(y0 + size * (i * 2 + 0.5))}" dominant-baseline="middle">${d}</text>`);
+  let lastMonth = -1;
+  let lastWeek = -9;
+  out += '</g><g class="xz-chart__axis" aria-hidden="true">';
+  const parts = [];
+  let cells = "";
+  for (let n = 0; n < weeks * 7; n++) {
+    const day = new Date(start.getTime() + n * 864e5);
+    const key = day.toISOString().slice(0, 10);
+    const wk = Math.floor(n / 7);
+    const wd = n % 7;
+    const shown = new Date(Math.max(day.getTime(), utc(days[0]).getTime()));
+    if (wd === 0 && shown.getUTCMonth() !== lastMonth && shown <= end && (lastMonth < 0 || shown.getUTCDate() <= 7)) {
+      if (lastMonth < 0 || wk - lastWeek >= 3) out += `<text x="${r(x0 + wk * size)}" y="10">${month.format(shown)}</text>`;
+      lastMonth = shown.getUTCMonth();
+      lastWeek = wk;
+    }
+    const x = x0 + wk * size;
+    const y = y0 + wd * size;
+    const v = byDay.get(key);
+    const inside = key >= days[0] && key <= days[days.length - 1];
+    if (inside) cells += `<rect class="xz-chart__cell" data-i="${parts.length}" ${rect(x + 1, y + 1, size - 2, size - 2)} rx="2" style="fill:${level(v) ? shade(level(v) / 4) : "var(--xz-surface-2)"}"/>`;
+    parts.push({ label: long.format(day), value: inside ? v != null ? v : null : null, color: shade(level(v) / 4), meta: inside ? v == null ? "No value" : "" : "Outside the range", x: x + size / 2, y, focus: inside ? outline(x + 1, y + 1, size - 2, size - 2) : "" });
+  }
+  out += `</g><g>${cells}</g>`;
+  return { out, parts, step: [7, 1], first: Math.round((utc(days[0]) - start) / 864e5), what: `${days.length} days, up to ${k.fmt(hi)} a day` };
+}
+function gauge(W, H, k) {
+  var _a, _b;
+  const { labels, series } = k.data;
+  const n = Math.max(1, labels.length);
+  const lo = (_a = k.cfg.min) != null ? _a : 0;
+  const vals = labels.map((_, i) => {
+    var _a2, _b2;
+    return (_b2 = (_a2 = series[0]) == null ? void 0 : _a2.values[i]) != null ? _b2 : 0;
+  });
+  const hi = (_b = k.cfg.max) != null ? _b : scaleOf(lo, Math.max(...vals)).hi;
+  const bands = (k.attr("bands") || "").split(",").map(Number).filter((x) => !Number.isNaN(x));
+  const cw = W / n;
+  const R = Math.max(20, Math.min(cw / 2 - 8, H - 44));
+  const t = R * 0.22;
+  const A = Math.PI / 2;
+  let out = "";
+  const parts = vals.map((v, i) => {
+    const cx = cw * (i + 0.5);
+    const cy = Math.min(H - 34, (H + R) / 2);
+    const at = (x) => -A + Math.max(0, Math.min(1, (x - lo) / (hi - lo || 1))) * Math.PI;
+    out += `<path class="xz-chart__track" d="${k.arcPath(cx, cy, R - t, R, -A, A)}"/>`;
+    if (bands.length) {
+      const edges = [lo, ...bands, hi];
+      const tones = ["var(--xz-danger)", "var(--xz-warning)", "var(--xz-success)", "var(--xz-viz-1)"];
+      edges.slice(1).forEach((e, b) => out += `<path class="xz-chart__band-ring" d="${k.arcPath(cx, cy, R + 3, R + 7, at(edges[b]), at(e))}" style="fill:${tones[Math.min(b, 3)]}"/>`);
+    }
+    out += `<path class="xz-chart__slice" data-i="${i}" d="${k.arcPath(cx, cy, R - t, R, -A, Math.max(-A + 0.01, at(v)))}" style="--_c:var(--xz-viz-1)"/>`;
+    out += `<g class="xz-chart__total" aria-hidden="true"><text x="${r(cx)}" y="${r(cy - 6)}" text-anchor="middle">${k.esc(k.fmt(v))}</text><text class="xz-chart__total-label" x="${r(cx)}" y="${r(cy + 14)}" text-anchor="middle">${k.esc(labels[i] || "")}</text></g>`;
+    out += `<g class="xz-chart__axis" aria-hidden="true"><text x="${r(cx - R + t / 2)}" y="${r(cy + 14)}" text-anchor="middle">${k.esc(k.axisFmt(lo))}</text><text x="${r(cx + R - t / 2)}" y="${r(cy + 14)}" text-anchor="middle">${k.esc(k.axisFmt(hi))}</text></g>`;
+    return { label: labels[i] || "Value", value: v, color: "var(--xz-viz-1)", meta: `${k.pct((v - lo) / (hi - lo || 1))} of the way from ${k.fmt(lo)} to ${k.fmt(hi)}`, x: cx, y: cy - R, focus: `<path class="xz-chart__ring" d="${k.arcPath(cx, cy, R + 9, R + 11, -A, at(v))}" style="--_c:var(--xz-text)"/>` };
+  });
+  return { out, parts, what: `${n} ${n > 1 ? "gauges" : "gauge"} from ${k.fmt(lo)} to ${k.fmt(hi)}` };
+}
+function scatter(W, H, k) {
+  const { labels, series } = k.data;
+  const [sx, sy, sz] = series;
+  const pts = labels.map((label, i) => ({ label, x: sx == null ? void 0 : sx.values[i], y: sy == null ? void 0 : sy.values[i], z: sz == null ? void 0 : sz.values[i], i })).filter((p) => p.x != null && p.y != null);
+  const xs = pts.map((p) => p.x);
+  const ys = pts.map((p) => p.y);
+  const zMax = Math.max(1, ...pts.map((p) => {
+    var _a;
+    return (_a = p.z) != null ? _a : 0;
+  }));
+  const ylo = Math.min(...ys);
+  const yhi = Math.max(...ys);
+  const x0 = tickWidth(k, ylo, yhi);
+  const x1 = W - 12;
+  const y0 = 12;
+  const y1 = H - 40;
+  const ax = axisY(k, ylo, yhi, x0, x1, y0, y1);
+  const xsc = scaleOf(Math.min(...xs), Math.max(...xs), { count: Math.max(3, Math.min(6, Math.floor((x1 - x0) / 72))), zero: false });
+  const px = (v) => x0 + (v - xsc.lo) / (xsc.hi - xsc.lo || 1) * (x1 - x0);
+  let out = `${ax.out}<g class="xz-chart__grid" aria-hidden="true">`;
+  for (const t of xsc.ticks) out += `<line x1="${r(px(t))}" x2="${r(px(t))}" y1="${y0}" y2="${y1}"/><text x="${r(px(t))}" y="${y1 + 16}" text-anchor="middle">${k.esc(k.axisFmt(t))}</text>`;
+  out += `</g><g class="xz-chart__axis" aria-hidden="true"><text x="${r((x0 + x1) / 2)}" y="${H - 4}" text-anchor="middle">${k.esc((sx == null ? void 0 : sx.name) || "")}</text><text x="${x0}" y="${y0 - 2}" text-anchor="start" dy="-2">${k.esc((sy == null ? void 0 : sy.name) || "")}</text></g><g class="xz-chart__series" style="--_c:var(--xz-viz-1)">`;
+  const parts = pts.sort((a, b) => a.x - b.x).map((p, n) => {
+    var _a, _b;
+    const rad = sz ? 4 + 18 * Math.sqrt(Math.max(0, (_a = p.z) != null ? _a : 0) / zMax) : 5;
+    const cx = px(p.x);
+    const cy = ax.val(p.y);
+    out += `<circle class="xz-chart__dot" data-i="${n}" cx="${r(cx)}" cy="${r(cy)}" r="${r(rad)}"/>`;
+    return { label: p.label, value: p.y, color: "var(--xz-viz-1)", meta: `${sx == null ? void 0 : sx.name}: ${k.fmt(p.x)} \xB7 ${sy == null ? void 0 : sy.name}: ${k.fmt(p.y)}${sz ? ` \xB7 ${sz.name}: ${k.fmt((_b = p.z) != null ? _b : 0)}` : ""}`, x: cx, y: cy - rad, focus: `<circle class="xz-chart__outline" cx="${r(cx)}" cy="${r(cy)}" r="${r(rad + 3)}"/>` };
+  });
+  return { out: `${out}</g>`, parts, what: `${parts.length} points, ${sx == null ? void 0 : sx.name} across and ${sy == null ? void 0 : sy.name} up${sz ? `, sized by ${sz.name}` : ""}` };
+}
+function sankey(W, H, k) {
+  const links = (k.data.links || []).filter((l) => l.value > 0 && l.from !== l.to);
+  const names = [...new Set(links.flatMap((l) => [l.from, l.to]))];
+  const node = new Map(names.map((name) => [name, { name, inn: 0, out: 0, depth: 0, links: [], ins: [] }]));
+  for (const l of links) {
+    node.get(l.from).out += l.value;
+    node.get(l.to).inn += l.value;
+    node.get(l.from).links.push(l);
+    node.get(l.to).ins.push(l);
+  }
+  for (let pass = 0; pass < names.length; pass++) for (const l of links) node.get(l.to).depth = Math.max(node.get(l.to).depth, node.get(l.from).depth + 1);
+  const cols = Math.max(...[...node.values()].map((d) => d.depth)) + 1;
+  const nw = 10;
+  const gap = 10;
+  const columns = Array.from({ length: cols }, (_, c) => [...node.values()].filter((d) => d.depth === c));
+  const size = (d) => Math.max(d.inn, d.out);
+  const scale = Math.min(...columns.map((list) => (H - gap * (list.length - 1)) / (list.reduce((t, d) => t + size(d), 0) || 1)));
+  const xAt = (c) => cols === 1 ? 0 : c * (W - nw) / (cols - 1);
+  for (const list of columns) {
+    let y = (H - (list.reduce((t, d) => t + size(d), 0) * scale + gap * (list.length - 1))) / 2;
+    for (const d of list) {
+      d.x = xAt(d.depth);
+      d.y = y;
+      d.h = Math.max(2, size(d) * scale);
+      d.sy = y;
+      d.ty = y;
+      y += d.h + gap;
+    }
+  }
+  names.forEach((n, i) => node.get(n).color = k.colorOf(null, i));
+  let out = '<g class="xz-chart__links">';
+  const parts = [];
+  for (const d of [...node.values()].sort((a, b) => a.depth - b.depth || a.y - b.y)) {
+    for (const l of d.links.sort((a, b) => node.get(a.to).y - node.get(b.to).y)) {
+      const t = node.get(l.to);
+      const h = l.value * scale;
+      const x0 = d.x + nw;
+      const x1 = t.x;
+      const a0 = d.sy;
+      const b0 = t.ty;
+      d.sy += h;
+      t.ty += h;
+      const mx = (x0 + x1) / 2;
+      const path = `M${r(x0)} ${r(a0)}C${r(mx)} ${r(a0)} ${r(mx)} ${r(b0)} ${r(x1)} ${r(b0)}V${r(b0 + h)}C${r(mx)} ${r(b0 + h)} ${r(mx)} ${r(a0 + h)} ${r(x0)} ${r(a0 + h)}Z`;
+      out += `<path class="xz-chart__link" data-i="${parts.length}" d="${path}" style="--_c:${d.color}"/>`;
+      parts.push({ label: `${l.from} \u2192 ${l.to}`, value: l.value, color: d.color, meta: `${k.pct(l.value / (d.out || 1))} of ${l.from}`, x: mx, y: (a0 + b0) / 2, focus: `<path class="xz-chart__outline" d="${path}"/>` });
+    }
+  }
+  out += "</g><g>";
+  for (const d of node.values()) {
+    out += `<rect class="xz-chart__node" ${rect(d.x, d.y, nw, d.h)} style="--_c:${d.color}"/>`;
+    const end = d.depth === cols - 1;
+    out += `<text class="xz-chart__cell-text" x="${r(end ? d.x - 6 : d.x + nw + 6)}" y="${r(d.y + d.h / 2)}" text-anchor="${end ? "end" : "start"}" dominant-baseline="middle">${k.esc(d.name)} <tspan class="xz-chart__muted">${k.esc(k.axisFmt(size(d)))}</tspan></text>`;
+  }
+  return { out: `${out}</g>`, parts, what: `${links.length} flows between ${names.length} stages` };
+}
+
 // src/js/shared.js
 var $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
 var fire = (el, type, detail, cancelable = false) => el.dispatchEvent(new CustomEvent(type, { bubbles: true, cancelable, detail }));
@@ -120,7 +454,7 @@ function dirKey(e, el) {
 }
 
 // src/js/charts/index.js
-var TYPES = ["bar", "line", "area", "donut", "pie", "radar", "radial"];
+var TYPES = ["bar", "line", "area", "combo", "donut", "pie", "radar", "radial", ...MORE];
 var TAU = Math.PI * 2;
 var MAX_SLICES = 8;
 var ctx2d = null;
@@ -135,22 +469,26 @@ var colorOf = (c, i) => {
 };
 var round = (n) => Math.round(n * 10) / 10;
 function readTable(table) {
-  var _a, _b;
+  var _a, _b, _c;
   const head = ((_a = table.tHead) == null ? void 0 : _a.rows[0]) || table.rows[0];
   if (!head) return { labels: [], series: [] };
-  const series = Array.from(head.cells).slice(1).map((th, i) => ({ name: th.textContent.trim(), color: th.getAttribute("data-xz-color") || "", values: [], i }));
+  const series = Array.from(head.cells).slice(1).map((th, i) => ({ name: th.textContent.trim(), color: th.getAttribute("data-xz-color") || "", as: th.getAttribute("data-xz-type") || "", axis: th.getAttribute("data-xz-axis") || "", format: th.getAttribute("data-xz-chart-format") || "", values: [], i }));
   const labels = [];
+  const totals = [];
+  const links = [];
   for (const tr of Array.from(((_b = table.tBodies[0]) == null ? void 0 : _b.rows) || [])) {
     const cells = Array.from(tr.cells);
     if (!cells.length) continue;
     labels.push(cells[0].textContent.trim());
+    totals.push(tr.hasAttribute("data-xz-total"));
+    if (cells.length > 2) links.push({ from: cells[0].textContent.trim(), to: cells[1].textContent.trim(), value: parseValue((_c = cells[2].getAttribute("data-value")) != null ? _c : cells[2].textContent) });
     series.forEach((s, i) => {
       var _a2;
       const c = cells[i + 1];
       s.values.push(c ? parseValue((_a2 = c.getAttribute("data-value")) != null ? _a2 : c.textContent) : null);
     });
   }
-  return { labels, series };
+  return { labels, series, totals, links };
 }
 function normalize(data) {
   const labels = (data.labels || []).map(String);
@@ -159,6 +497,9 @@ function normalize(data) {
     return {
       name: String((_a = s.name) != null ? _a : `Series ${i + 1}`),
       color: colorOf(s.color, i),
+      as: s.as || s.type || "",
+      axis: s.axis || "",
+      format: s.format || "",
       values: labels.map((_, j) => {
         var _a2;
         const v = (_a2 = s.values) == null ? void 0 : _a2[j];
@@ -166,7 +507,8 @@ function normalize(data) {
       })
     };
   });
-  return { labels, series };
+  const links = (data.links || []).map((l) => ({ from: String(l.from), to: String(l.to), value: Number(l.value) || 0 }));
+  return { labels, series, totals: data.totals || [], links };
 }
 var tipEl = null;
 function tip() {
@@ -181,10 +523,10 @@ function tip() {
 function placeTip(x, y) {
   const t = tip();
   const vw = document.documentElement.clientWidth;
-  const r = t.getBoundingClientRect();
-  let top = y - r.height - 12;
+  const r2 = t.getBoundingClientRect();
+  let top = y - r2.height - 12;
   if (top < 8) top = y + 16;
-  t.style.left = `${Math.max(8, Math.min(x - r.width / 2, vw - r.width - 8))}px`;
+  t.style.left = `${Math.max(8, Math.min(x - r2.width / 2, vw - r2.width - 8))}px`;
   t.style.top = `${top}px`;
 }
 function chart(el, options = {}) {
@@ -210,6 +552,7 @@ function create(fig, options) {
   const cfg = {
     type,
     round: type === "donut" || type === "pie" || type === "radial",
+    more: MORE.includes(type),
     stacked: expand || ((_b = options.stacked) != null ? _b : flag("stacked")),
     expand,
     gradient: (_c = options.gradient) != null ? _c : flag("gradient"),
@@ -279,7 +622,7 @@ function create(fig, options) {
   const hidden = /* @__PURE__ */ new Set();
   let geom = null;
   let active = null;
-  const keys = () => cfg.round ? sliceList().map((s) => ({ name: s.label, color: s.color, key: s.key })) : data.series.map((s, i) => ({ name: s.name, color: s.color, key: i }));
+  const keys = () => cfg.more ? [] : cfg.round ? sliceList().map((s) => ({ name: s.label, color: s.color, key: s.key })) : data.series.map((s, i) => ({ name: s.name, color: s.color, key: i }));
   const drawLegend = () => {
     const list = keys();
     legend.hidden = !cfg.legend || list.length < 2;
@@ -307,7 +650,7 @@ function create(fig, options) {
     slices.sort((a, b) => b.value - a.value);
     if (slices.length > MAX_SLICES) {
       const rest = slices.slice(MAX_SLICES - 1);
-      slices = slices.slice(0, MAX_SLICES - 1).concat({ label: "Other", value: rest.reduce((t, r) => t + r.value, 0), color: "var(--xz-viz-8)", key: "Other", i: -1, parts: rest.length });
+      slices = slices.slice(0, MAX_SLICES - 1).concat({ label: "Other", value: rest.reduce((t, r2) => t + r2.value, 0), color: "var(--xz-viz-8)", key: "Other", i: -1, parts: rest.length });
     }
     return slices.map((sl, n) => ({ ...sl, color: sl.key === "Other" ? sl.color : colorOf(null, n) }));
   }
@@ -329,7 +672,7 @@ function create(fig, options) {
     svg.setAttribute("height", H);
     svg.classList.toggle("is-horizontal", cfg.horizontal);
     const visible = data.series.map((s, i) => ({ ...s, i })).filter((s) => !hidden.has(s.i));
-    const hasData = cfg.round ? sliceList().some((s) => s.value > 0 && !hidden.has(s.key)) : visible.some((s) => s.values.some((v) => v != null));
+    const hasData = cfg.more ? type === "sankey" ? data.links.some((l) => l.value > 0) : data.series.some((s) => s.values.some((v) => v != null)) : cfg.round ? sliceList().some((s) => s.value > 0 && !hidden.has(s.key)) : visible.some((s) => s.values.some((v) => v != null));
     fig.classList.toggle("is-empty", !hasData);
     if (!hasData) {
       geom = null;
@@ -337,12 +680,18 @@ function create(fig, options) {
       svg.setAttribute("aria-label", `${(caption == null ? void 0 : caption.textContent.trim()) || "Chart"}. ${cfg.empty}`);
       return;
     }
-    svg.innerHTML = type === "radial" ? drawRadial(W, H) : cfg.round ? drawRound(W, H) : type === "radar" ? drawRadar(W, H, visible, font) : drawCartesian(W, H, visible, font, radius);
+    svg.innerHTML = cfg.more ? drawBusiness(W, H, font) : type === "radial" ? drawRadial(W, H) : cfg.round ? drawRound(W, H) : type === "radar" ? drawRadar(W, H, visible, font) : drawCartesian(W, H, visible, font, radius);
     svg.setAttribute("aria-label", summary());
     if (active) showActive(false);
   }
+  function drawBusiness(W, H, font) {
+    const res = drawMore(type, W, H, { data, cfg, esc, fmt, axisFmt, pct, textWidth, font, colorOf, arcPath, attr });
+    geom = { kind: "boxes", parts: res.parts, step: res.step || [1, 0], first: res.first || 0, what: res.what };
+    return `${res.out}<g class="xz-chart__focus" aria-hidden="true"></g>`;
+  }
   function summary() {
     const name = (caption == null ? void 0 : caption.textContent.trim()) || "Chart";
+    if (cfg.more) return `${name}. ${type} chart, ${(geom == null ? void 0 : geom.what) || ""}. Use the arrow keys to read each value.`;
     const kind = cfg.round || type === "radar" ? `${type} chart` : `${cfg.horizontal ? "horizontal " : ""}${cfg.expand ? "100% stacked " : cfg.stacked ? "stacked " : ""}${type} chart`;
     const what = cfg.round ? `${sliceList().length} ${type === "radial" ? "rings" : "parts"}` : `${data.labels.length} points, ${data.series.length} series`;
     return `${name}. ${kind}, ${what}. Use the arrow keys to read each value.`;
@@ -357,13 +706,16 @@ function create(fig, options) {
       }, 0));
       visible = visible.map((s) => ({ ...s, raw: s.values, values: s.values.map((v, i) => v == null || !totals[i] ? null : Math.max(0, v) / totals[i]) }));
     }
+    const combo = cfg.type === "combo";
+    const ends = combo ? visible.filter((s) => s.as === "line" && s.axis === "end") : [];
+    const main = combo ? visible.filter((s) => !ends.includes(s)) : visible;
     let lo = Infinity;
     let hi = -Infinity;
     for (let i = 0; i < n; i++) {
       if (cfg.stacked && cfg.type !== "line") {
         let pos = 0;
         let neg = 0;
-        for (const s of visible) {
+        for (const s of main) {
           const v = (_a2 = s.values[i]) != null ? _a2 : 0;
           if (v >= 0) pos += v;
           else neg += v;
@@ -371,13 +723,16 @@ function create(fig, options) {
         lo = Math.min(lo, neg);
         hi = Math.max(hi, pos);
       } else
-        for (const s of visible) {
+        for (const s of main) {
           const v = s.values[i];
           if (v == null) continue;
           lo = Math.min(lo, v);
           hi = Math.max(hi, v);
         }
     }
+    const endVals = ends.flatMap((s) => s.values).filter((v) => v != null);
+    const sc2 = endVals.length ? scaleOf(Math.min(...endVals), Math.max(...endVals), { count: Math.max(3, Math.min(6, Math.floor(H / 56))), zero: true }) : null;
+    const fmt2 = sc2 ? formatter(ends[0].format || fmtName, { axis: true }) : null;
     if (cfg.min != null) lo = cfg.min;
     if (cfg.max != null) hi = cfg.max;
     if (cfg.expand) [lo, hi] = [0, 1];
@@ -396,11 +751,12 @@ function create(fig, options) {
       y1 = H - 22;
     } else {
       x0 = Math.ceil(Math.max(...tickText.map((t) => textWidth(t, font)))) + 12;
-      x1 = W - pad;
+      x1 = W - pad - (sc2 ? Math.ceil(Math.max(...sc2.ticks.map((t) => textWidth(fmt2(t), font)))) + 10 : 0);
       y0 = pad + 4;
       y1 = H - 24;
     }
     const span = sc.hi - sc.lo || 1;
+    const val2 = sc2 ? (v) => y1 - (v - sc2.lo) / (sc2.hi - sc2.lo || 1) * (y1 - y0) : null;
     const val = cfg.horizontal ? (v) => x0 + (v - sc.lo) / span * (x1 - x0) : (v) => y1 - (v - sc.lo) / span * (y1 - y0);
     const band = (cfg.horizontal ? y1 - y0 : x1 - x0) / Math.max(1, n);
     const bandStart = (i) => (cfg.horizontal ? y0 : x0) + i * band;
@@ -412,6 +768,7 @@ function create(fig, options) {
       if (cfg.horizontal) out += `<line x1="${p}" x2="${p}" y1="${y0}" y2="${y1}"${t === 0 ? ' class="is-zero"' : ""}/><text x="${p}" y="${H - 6}" text-anchor="middle">${esc(tickText[k])}</text>`;
       else out += `<line x1="${x0}" x2="${x1}" y1="${p}" y2="${p}"${t === 0 ? ' class="is-zero"' : ""}/><text x="${x0 - 8}" y="${p}" text-anchor="end" dominant-baseline="middle">${esc(tickText[k])}</text>`;
     });
+    if (sc2) sc2.ticks.forEach((t) => out += `<text x="${x1 + 8}" y="${round(val2(t))}" dominant-baseline="middle">${esc(fmt2(t))}</text>`);
     out += "</g>";
     const step = cfg.horizontal ? Math.max(1, Math.ceil(16 / band)) : Math.max(1, Math.ceil((catWidth + 12) / band));
     out += '<g class="xz-chart__axis" aria-hidden="true">';
@@ -422,14 +779,15 @@ function create(fig, options) {
     });
     out += "</g>";
     const cats = data.labels.map((label, i) => ({ label, i, at: center(i), band: [bandStart(i), bandStart(i) + band], items: [] }));
-    if (cfg.type === "bar") {
+    if (cfg.type === "bar" || combo) {
+      const bars = combo ? visible.filter((s) => s.as !== "line") : visible;
       const inner = band * 0.72;
-      const groups = cfg.stacked ? 1 : visible.length;
+      const groups = cfg.stacked ? 1 : bars.length;
       const gap = groups > 1 ? Math.min(4, inner * 0.08) : 0;
       const bw = Math.max(1, (inner - gap * (groups - 1)) / groups);
       const pos = new Array(n).fill(0);
       const neg = new Array(n).fill(0);
-      visible.forEach((s, k) => {
+      bars.forEach((s, k) => {
         out += `<g class="xz-chart__series" style="--_c:${s.color}">`;
         s.values.forEach((v, i) => {
           var _a3;
@@ -443,8 +801,8 @@ function create(fig, options) {
           const a = val(from);
           const b = val(from + v);
           const start = bandStart(i) + (band - inner) / 2 + (cfg.stacked ? 0 : k * (bw + gap));
-          const r = Math.min(radius, bw / 2, Math.abs(b - a) / 2);
-          const shape = cfg.horizontal ? barPath(Math.min(a, b), start, Math.abs(b - a), bw, r, v >= 0 ? "end" : "start", true) : barPath(start, Math.min(a, b), bw, Math.abs(b - a), r, v >= 0 ? "top" : "bottom", false);
+          const r2 = Math.min(radius, bw / 2, Math.abs(b - a) / 2);
+          const shape = cfg.horizontal ? barPath(Math.min(a, b), start, Math.abs(b - a), bw, r2, v >= 0 ? "end" : "start", true) : barPath(start, Math.min(a, b), bw, Math.abs(b - a), r2, v >= 0 ? "top" : "bottom", false);
           const neg_ = v < 0 ? " is-negative" : "";
           out += `<path class="xz-chart__bar${neg_}" d="${shape}" style="fill:${fillOf(s.color, visible.indexOf(s))}"/>`;
           if (cfg.showValues && !cfg.stacked) {
@@ -455,15 +813,17 @@ function create(fig, options) {
         });
         out += "</g>";
       });
-    } else {
+    }
+    if (cfg.type !== "bar") {
       const stackedArea = cfg.type === "area" && cfg.stacked;
       const acc = new Array(n).fill(0);
-      const layers = visible.map((s) => {
+      const layers = (combo ? visible.filter((s) => s.as === "line") : visible).map((s) => {
+        const at = s.axis === "end" && val2 ? val2 : val;
         const pts = s.values.map((v, i) => {
           if (v == null) return null;
           const from = stackedArea ? acc[i] : 0;
           if (stackedArea) acc[i] += v;
-          return { x: center(i), y: val(from + v), base: val(from), v, i };
+          return { x: center(i), y: at(from + v), base: at(from), v, i };
         });
         return { s, pts };
       });
@@ -486,7 +846,7 @@ function create(fig, options) {
         for (const p of pts) {
           if (!p) continue;
           if (showPoints) out += pointShape(p.x, p.y, cfg.patterns ? k % 4 : 0, "xz-chart__point");
-          cats[p.i].items.push({ s: s.i, name: s.name, color: s.color, value: p.v, raw: (_a3 = s.raw) == null ? void 0 : _a3[p.i], x: p.x, y: p.y });
+          cats[p.i].items.push({ s: s.i, name: s.name, color: s.color, value: p.v, raw: (_a3 = s.raw) == null ? void 0 : _a3[p.i], x: p.x, y: p.y, line: true, fmt: s.format ? formatter(s.format) : null });
         }
         out += "</g>";
       });
@@ -531,7 +891,7 @@ function create(fig, options) {
     const cy = H / 2;
     const labelW = Math.max(0, ...data.labels.map((l) => textWidth(l, font)));
     const R = Math.max(12, Math.min(W / 2 - labelW - 14, H / 2 - 20));
-    const at = (i, r) => [cx + r * Math.sin(i / n * TAU), cy - r * Math.cos(i / n * TAU)];
+    const at = (i, r2) => [cx + r2 * Math.sin(i / n * TAU), cy - r2 * Math.cos(i / n * TAU)];
     const rOf = (v) => Math.max(0, v) / (sc.hi || 1) * R;
     const xy = (p) => `${round(p[0])},${round(p[1])}`;
     let out = '<g class="xz-chart__grid" aria-hidden="true">';
@@ -576,18 +936,18 @@ function create(fig, options) {
     const all = sliceList();
     const cx = W / 2;
     const cy = H / 2;
-    let r = Math.max(12, Math.min(W, H) / 2 - 6);
+    let r2 = Math.max(12, Math.min(W, H) / 2 - 6);
     const gap = 4;
-    const size = Math.max(6, Math.min(16, (r * 0.62 - gap * (rings.length - 1)) / Math.max(1, rings.length)));
+    const size = Math.max(6, Math.min(16, (r2 * 0.62 - gap * (rings.length - 1)) / Math.max(1, rings.length)));
     const parts = [];
     let out = `${patternDefs(all.map((s) => s.color))}<g class="xz-chart__rings">`;
     for (const s of rings) {
       const n = all.indexOf(s);
       const a1 = Math.min(1, s.value / max) * TAU;
-      out += `<path class="xz-chart__track" d="${arcPath(cx, cy, r - size, r, 0, TAU)}"/>`;
-      if (a1 > 1e-3) out += `<path class="xz-chart__slice" d="${arcPath(cx, cy, r - size, r, 0, a1)}" style="--_c:${s.color};fill:${fillOf(s.color, n)}"/>`;
-      parts.push({ ...s, a0: 0, a1, r0: r - size, r1: r, share: s.value / max, x: cx + (r - size / 2) * Math.sin(Math.max(a1, 0.3) / 2), y: cy - (r - size / 2) * Math.cos(Math.max(a1, 0.3) / 2) });
-      r -= size + gap;
+      out += `<path class="xz-chart__track" d="${arcPath(cx, cy, r2 - size, r2, 0, TAU)}"/>`;
+      if (a1 > 1e-3) out += `<path class="xz-chart__slice" d="${arcPath(cx, cy, r2 - size, r2, 0, a1)}" style="--_c:${s.color};fill:${fillOf(s.color, n)}"/>`;
+      parts.push({ ...s, a0: 0, a1, r0: r2 - size, r1: r2, share: s.value / max, x: cx + (r2 - size / 2) * Math.sin(Math.max(a1, 0.3) / 2), y: cy - (r2 - size / 2) * Math.cos(Math.max(a1, 0.3) / 2) });
+      r2 -= size + gap;
     }
     out += "</g>";
     if (parts.length === 1) out += `<g class="xz-chart__total" aria-hidden="true"><text x="${cx}" y="${cy - 4}" text-anchor="middle">${esc(pct(parts[0].share))}</text><text class="xz-chart__total-label" x="${cx}" y="${cy + 14}" text-anchor="middle">${esc(parts[0].label)}</text></g>`;
@@ -612,7 +972,16 @@ function create(fig, options) {
     let say = "";
     let px;
     let py;
-    if (geom.parts) {
+    if (geom.kind === "boxes") {
+      const p = geom.parts[active.i];
+      if (!p) return hideTip();
+      const v = p.value == null ? "no value" : fmt(p.value);
+      html = `<div class="xz-chart-tip__row"><i style="--_c:${p.color}"></i><span>${esc(p.label)}</span><b>${esc(p.value == null ? "\u2013" : v)}</b></div>${p.meta ? `<div class="xz-chart-tip__meta">${esc(p.meta)}</div>` : ""}`;
+      say = `${p.label}, ${v}${p.meta ? `, ${p.meta}` : ""}`;
+      f.innerHTML = p.focus || "";
+      px = box.left + p.x;
+      py = box.top + p.y;
+    } else if (geom.parts) {
       const p = geom.parts[active.i];
       if (!p) return hideTip();
       html = `<div class="xz-chart-tip__row"><i style="--_c:${p.color}"></i><span>${esc(p.label)}</span><b>${esc(fmt(p.value))}</b></div><div class="xz-chart-tip__meta">${Math.round(p.share * 1e3) / 10}% of ${esc(fmt(geom.total))}${p.parts ? ` \xB7 ${p.parts} smaller parts` : ""}</div>`;
@@ -627,7 +996,7 @@ function create(fig, options) {
       const pick = active.s != null ? items.find((it) => it.s === active.s) : null;
       const shown = (it) => {
         var _a3;
-        return fmt((_a3 = it.raw) != null ? _a3 : it.value) + (it.raw != null ? ` \xB7 ${pct(it.value)}` : "");
+        return (it.fmt || fmt)((_a3 = it.raw) != null ? _a3 : it.value) + (it.raw != null ? ` \xB7 ${pct(it.value)}` : "");
       };
       html = `<div class="xz-chart-tip__title">${esc(c.label)}</div>${items.map((it) => `<div class="xz-chart-tip__row${pick && pick.s !== it.s ? " is-quiet" : ""}"><i style="--_c:${it.color}"></i><span>${esc(it.name)}</span><b>${esc(shown(it))}</b></div>`).join("")}`;
       if (geom.total && items.length > 1) html += `<div class="xz-chart-tip__meta">Total ${esc(fmt(items.reduce((t2, it) => {
@@ -637,7 +1006,7 @@ function create(fig, options) {
       const read = pick ? [pick] : items;
       say = `${c.label}: ${read.map((it) => `${it.name} ${shown(it)}`).join(", ") || "no value"}`;
       const far = (it) => Math.hypot(it.x - geom.cx, it.y - geom.cy);
-      f.innerHTML = (geom.kind === "radar" ? `<line class="xz-chart__guide" x1="${geom.cx}" y1="${geom.cy}" x2="${round(c.x)}" y2="${round(c.y)}"/>` : geom.horizontal ? `<rect class="xz-chart__band" x="${geom.x0}" y="${c.band[0]}" width="${geom.x1 - geom.x0}" height="${c.band[1] - c.band[0]}"/>` : cfg.type === "bar" ? `<rect class="xz-chart__band" x="${c.band[0]}" y="${geom.y0}" width="${c.band[1] - c.band[0]}" height="${geom.y1 - geom.y0}"/>` : `<line class="xz-chart__guide" x1="${c.at}" x2="${c.at}" y1="${geom.y0}" y2="${geom.y1}"/>`) + (cfg.type === "bar" ? "" : items.map((it) => `<circle class="xz-chart__hit" cx="${it.x}" cy="${it.y}" r="5" style="--_c:${it.color}"/>`).join(""));
+      f.innerHTML = (geom.kind === "radar" ? `<line class="xz-chart__guide" x1="${geom.cx}" y1="${geom.cy}" x2="${round(c.x)}" y2="${round(c.y)}"/>` : geom.horizontal ? `<rect class="xz-chart__band" x="${geom.x0}" y="${c.band[0]}" width="${geom.x1 - geom.x0}" height="${c.band[1] - c.band[0]}"/>` : cfg.type === "bar" || cfg.type === "combo" ? `<rect class="xz-chart__band" x="${c.band[0]}" y="${geom.y0}" width="${c.band[1] - c.band[0]}" height="${geom.y1 - geom.y0}"/>` : `<line class="xz-chart__guide" x1="${c.at}" x2="${c.at}" y1="${geom.y0}" y2="${geom.y1}"/>`) + (cfg.type === "bar" ? "" : items.filter((it) => it.line).map((it) => `<circle class="xz-chart__hit" cx="${it.x}" cy="${it.y}" r="5" style="--_c:${it.color}"/>`).join(""));
       const anchor = pick || items.reduce((m, it) => geom.kind === "radar" ? far(it) > far(m) ? it : m : geom.horizontal ? it.x > m.x ? it : m : it.y < m.y ? it : m, items[0] || { x: (_a2 = c.x) != null ? _a2 : c.at, y: (_b2 = c.y) != null ? _b2 : geom.y0 });
       px = box.left + anchor.x;
       py = box.top + anchor.y;
@@ -654,14 +1023,18 @@ function create(fig, options) {
     return (geom == null ? void 0 : geom.cats) ? (_a2 = geom.cats[i]) == null ? void 0 : _a2.items.map((it) => it.s) : [];
   };
   svg.addEventListener("keydown", (e) => {
+    var _a2, _b2;
     const n = count();
     if (!n) return;
     const dir = dirKey(e, fig);
     let { i = -1, s = null } = active || {};
     if (dir || e.key === "Home" || e.key === "End") {
       e.preventDefault();
-      i = e.key === "Home" ? 0 : e.key === "End" ? n - 1 : Math.max(0, Math.min(n - 1, i + (dir === "next" ? 1 : -1)));
-      if (i < 0) i = 0;
+      const st = ((_a2 = geom.step) == null ? void 0 : _a2[0]) || 1;
+      i = e.key === "Home" ? 0 : e.key === "End" ? n - 1 : Math.max(0, Math.min(n - 1, i < 0 ? 0 : i + (dir === "next" ? st : -st)));
+    } else if ((e.key === "ArrowUp" || e.key === "ArrowDown") && ((_b2 = geom.step) == null ? void 0 : _b2[1])) {
+      e.preventDefault();
+      i = Math.max(0, Math.min(n - 1, Math.max(0, i) + (e.key === "ArrowDown" ? 1 : -1) * geom.step[1]));
     } else if ((e.key === "ArrowUp" || e.key === "ArrowDown") && geom.cats) {
       e.preventDefault();
       const list = seriesAt(Math.max(0, i));
@@ -678,7 +1051,7 @@ function create(fig, options) {
   });
   svg.addEventListener("focus", () => {
     if (!active && count()) {
-      active = { i: 0, s: null };
+      active = { i: geom.first || 0, s: null };
       showActive();
     }
   });
@@ -687,7 +1060,12 @@ function create(fig, options) {
     hideTip();
   });
   const pointAt = (e) => {
+    var _a2, _b2;
     if (!geom) return null;
+    if (geom.kind === "boxes") {
+      const hit = (_b2 = (_a2 = e.target).closest) == null ? void 0 : _b2.call(_a2, "[data-i]");
+      return hit ? { i: Number(hit.getAttribute("data-i")), s: null } : null;
+    }
     const box = svg.getBoundingClientRect();
     const x = e.clientX - box.left;
     const y = e.clientY - box.top;
@@ -782,13 +1160,13 @@ function create(fig, options) {
   };
   return api;
 }
-function barPath(x, y, w, h, r, round2, horizontal) {
-  if (r <= 0.5) return `M${round_(x)} ${round_(y)}h${round_(w)}v${round_(h)}h${round_(-w)}Z`;
+function barPath(x, y, w, h, r2, round2, horizontal) {
+  if (r2 <= 0.5) return `M${round_(x)} ${round_(y)}h${round_(w)}v${round_(h)}h${round_(-w)}Z`;
   const [X, Y, Wd, Ht] = [x, y, w, h].map(round_);
-  if (!horizontal && round2 === "top") return `M${X} ${Y + Ht}V${Y + r}Q${X} ${Y} ${X + r} ${Y}H${X + Wd - r}Q${X + Wd} ${Y} ${X + Wd} ${Y + r}V${Y + Ht}Z`;
-  if (!horizontal) return `M${X} ${Y}V${Y + Ht - r}Q${X} ${Y + Ht} ${X + r} ${Y + Ht}H${X + Wd - r}Q${X + Wd} ${Y + Ht} ${X + Wd} ${Y + Ht - r}V${Y}Z`;
-  if (round2 === "end") return `M${X} ${Y}H${X + Wd - r}Q${X + Wd} ${Y} ${X + Wd} ${Y + r}V${Y + Ht - r}Q${X + Wd} ${Y + Ht} ${X + Wd - r} ${Y + Ht}H${X}Z`;
-  return `M${X + Wd} ${Y}H${X + r}Q${X} ${Y} ${X} ${Y + r}V${Y + Ht - r}Q${X} ${Y + Ht} ${X + r} ${Y + Ht}H${X + Wd}Z`;
+  if (!horizontal && round2 === "top") return `M${X} ${Y + Ht}V${Y + r2}Q${X} ${Y} ${X + r2} ${Y}H${X + Wd - r2}Q${X + Wd} ${Y} ${X + Wd} ${Y + r2}V${Y + Ht}Z`;
+  if (!horizontal) return `M${X} ${Y}V${Y + Ht - r2}Q${X} ${Y + Ht} ${X + r2} ${Y + Ht}H${X + Wd - r2}Q${X + Wd} ${Y + Ht} ${X + Wd} ${Y + Ht - r2}V${Y}Z`;
+  if (round2 === "end") return `M${X} ${Y}H${X + Wd - r2}Q${X + Wd} ${Y} ${X + Wd} ${Y + r2}V${Y + Ht - r2}Q${X + Wd} ${Y + Ht} ${X + Wd - r2} ${Y + Ht}H${X}Z`;
+  return `M${X + Wd} ${Y}H${X + r2}Q${X} ${Y} ${X} ${Y + r2}V${Y + Ht - r2}Q${X} ${Y + Ht} ${X + r2} ${Y + Ht}H${X + Wd}Z`;
 }
 var round_ = (n) => Math.round(n * 10) / 10;
 function runs(pts) {
@@ -850,7 +1228,7 @@ function pointShape(x, y, kind, cls) {
 }
 function arcPath(cx, cy, r0, r1, a0, a1) {
   if (a1 - a0 >= Math.PI * 2 - 1e-6) return arcPath(cx, cy, r0, r1, a0, a0 + Math.PI) + arcPath(cx, cy, r0, r1, a0 + Math.PI, a1 - 1e-6);
-  const p = (a, r) => `${round_(cx + r * Math.sin(a))} ${round_(cy - r * Math.cos(a))}`;
+  const p = (a, r2) => `${round_(cx + r2 * Math.sin(a))} ${round_(cy - r2 * Math.cos(a))}`;
   const large = a1 - a0 > Math.PI ? 1 : 0;
   if (r0 <= 0) return `M${cx} ${cy}L${p(a0, r1)}A${r1} ${r1} 0 ${large} 1 ${p(a1, r1)}Z`;
   return `M${p(a0, r1)}A${r1} ${r1} 0 ${large} 1 ${p(a1, r1)}L${p(a1, r0)}A${r0} ${r0} 0 ${large} 0 ${p(a0, r0)}Z`;

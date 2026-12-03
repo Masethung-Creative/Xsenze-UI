@@ -9,7 +9,7 @@ import { initTables } from './table.js';
 import { initCommands, command } from './command.js';
 import { initSparklines } from './sparkline.js';
 import { initHovercards } from './hovercard.js';
-import { initLayout, confirm, actions } from './layout.js';
+import { initLayout, confirm, actions, consent } from './layout.js';
 import { place, placeAt } from './place.js';
 import { fire, esc, nextId, store, watch, perFrame, motionOn, onMotion, isRtl, dirKey, ready } from './shared.js';
 import { initBlocks, motion, copy } from '../blocks/index.js';
@@ -631,6 +631,7 @@ const Xsenze = {
   sheet: { open: openDialog, close: closeDialog },
   confirm,
   actions,
+  consent,
   toast,
   validate,
   format,

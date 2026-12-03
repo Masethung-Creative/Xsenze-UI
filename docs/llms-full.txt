@@ -831,7 +831,8 @@ The working screens of an ERP, CRM or school office: lists with filters, approva
 A product's public pages: what it does, who uses it, what it costs, what changed, and a place to start.
 
 - **Start from:** [Product site](https://xsenze-ui.vercel.app/docs/templates.html#template-product), [Landing page](https://xsenze-ui.vercel.app/docs/templates.html#template-landing), [Blog and news](https://xsenze-ui.vercel.app/docs/templates.html#template-blog), [Careers page](https://xsenze-ui.vercel.app/docs/templates.html#template-careers)
-- **Sections:** [Hero 1](https://xsenze-ui.vercel.app/docs/sections/hero-1.html), [Pricing 1](https://xsenze-ui.vercel.app/docs/sections/pricing-1.html), [Comparison 1](https://xsenze-ui.vercel.app/docs/sections/comparison-1.html), [Integrations 1](https://xsenze-ui.vercel.app/docs/sections/integrations-1.html), [Changelog 1](https://xsenze-ui.vercel.app/docs/sections/changelog-1.html), [Waitlist 1](https://xsenze-ui.vercel.app/docs/sections/waitlist-1.html), [Download 1](https://xsenze-ui.vercel.app/docs/sections/download-1.html)
+- **Sections:** [Hero 1](https://xsenze-ui.vercel.app/docs/sections/hero-1.html), [Product tour 1](https://xsenze-ui.vercel.app/docs/sections/product-tour-1.html), [Use cases 1](https://xsenze-ui.vercel.app/docs/sections/use-cases-1.html), [Case study 1](https://xsenze-ui.vercel.app/docs/sections/case-study-1.html), [Security and trust 1](https://xsenze-ui.vercel.app/docs/sections/trust-1.html), [Plan table 1](https://xsenze-ui.vercel.app/docs/sections/plan-table-1.html), [Book a demo 1](https://xsenze-ui.vercel.app/docs/sections/demo-1.html), [Savings calculator 1](https://xsenze-ui.vercel.app/docs/sections/roi-1.html), [Pricing 1](https://xsenze-ui.vercel.app/docs/sections/pricing-1.html), [Comparison 1](https://xsenze-ui.vercel.app/docs/sections/comparison-1.html), [Integrations 1](https://xsenze-ui.vercel.app/docs/sections/integrations-1.html), [Changelog 1](https://xsenze-ui.vercel.app/docs/sections/changelog-1.html), [Waitlist 1](https://xsenze-ui.vercel.app/docs/sections/waitlist-1.html), [Download 1](https://xsenze-ui.vercel.app/docs/sections/download-1.html)
+- **Parts:** [Cookie consent](https://xsenze-ui.vercel.app/docs/components/cookie-consent.html), [Funnel](https://xsenze-ui.vercel.app/docs/components/charts.html#charts--funnel), [Bars with a line](https://xsenze-ui.vercel.app/docs/components/charts.html#charts--combo)
 - **Effects:** [Aurora](https://xsenze-ui.vercel.app/docs/effects/aurora.html), [Light beams](https://xsenze-ui.vercel.app/docs/effects/beams.html), [Words and letters](https://xsenze-ui.vercel.app/docs/effects/words-letters.html), [Browser frame](https://xsenze-ui.vercel.app/docs/effects/browser.html), [Phone frame](https://xsenze-ui.vercel.app/docs/effects/phone.html)
 - **AI kit:** [Software product brief](https://xsenze-ui.vercel.app/docs/ai/saas-product.md), [Product site recipe](https://xsenze-ui.vercel.app/docs/ai/product-site.md), [App launch brief](https://xsenze-ui.vercel.app/docs/ai/app-launch.md), [Night launch look](https://xsenze-ui.vercel.app/docs/ai/night-launch.md)
 
@@ -883,9 +884,12 @@ Built and in the [changelog](https://xsenze-ui.vercel.app/docs/changelog.html#un
 - Learning screens: a course page, a teacher's attendance day and a class leaderboard
 - Phone gestures: swipe actions on list rows, action sheets and pull to refresh, with a phone notices screen that uses all three
 - Every icon: all 2,055 Lucide icons in an optional file and as SVG files, on a searchable Icons page
+- Business charts: bars with a line, funnel, waterfall, gauge, heatmap and cohort, calendar, scatter and bubble, treemap and sankey
+- Product company sections: product tour, use cases, customer story, security and trust, plan table, book a demo and a savings calculator; and cookie consent
 
 ## Next
 
+- Gantt chart and org chart
 - Templates: onboarding, profile, list and detail, search results and inbox
 - Invoices and receipts, and CSV import
 
@@ -2045,6 +2049,46 @@ A bell button with an unread count that opens a list of recent updates. Opening 
 | `xz-notifications__empty` | Shown when the list has no items. |
 | `xz:read` | Fires with `event.detail.items`, the updates just marked read. Save this on your server. |
 | `element.xzNotifications.sync()` | Call after you add or remove updates from script. |
+
+---
+
+# Cookie consent
+
+Components › Messages. Page with live previews: https://xsenze-ui.vercel.app/docs/components/cookie-consent.html
+
+
+Asks once which cookies a visitor allows, keeps the answer on their device, and stays out of the way after that. Accept and Reject are equal buttons, and nothing optional is ticked before the visitor chooses. A "Cookie settings" link anywhere on the site brings it back.
+
+```html
+<section class="xz-consent xz-consent--inline" data-xz-consent="docs-consent" aria-labelledby="cc-title">
+  <h2 class="xz-consent__title" id="cc-title">Cookies on this site</h2>
+  <p style="margin: 0">We use cookies to keep you signed in. With your yes, we also count visits to improve the site. <a class="xz-link" href="#cookie-consent">Cookie policy</a></p>
+  <details>
+    <summary class="xz-link">Choose cookies</summary>
+    <div class="xz-stack xz-gap-2" style="margin-top: var(--xz-space-3)">
+      <label class="xz-toggle"><input type="checkbox" role="switch" name="necessary" checked disabled><span>Needed for the site to work</span></label>
+      <label class="xz-toggle"><input type="checkbox" role="switch" name="analytics"><span>Counting visits</span></label>
+      <label class="xz-toggle"><input type="checkbox" role="switch" name="marketing"><span>Adverts on other sites</span></label>
+      <button class="xz-btn xz-btn--sm" type="button" data-xz-consent-save style="align-self: flex-start">Save my choice</button>
+    </div>
+  </details>
+  <div class="xz-consent__actions">
+    <button class="xz-btn xz-btn--primary" type="button" data-xz-consent-accept>Accept all</button>
+    <button class="xz-btn" type="button" data-xz-consent-reject>Reject all</button>
+  </div>
+</section>
+<p class="xz-small xz-text-muted" id="cc-said" role="status" style="margin: var(--xz-space-3) 0 0">No choice yet.</p>
+```
+
+| Class or attribute | Use |
+| --- | --- |
+| `xz-consent` + `data-xz-consent` | The banner, fixed at the bottom of the screen. The value names the saved choice (default `xz-consent`). `--inline` keeps it in the page, as here. |
+| `input[type=checkbox][name]` | Each kind of cookie, by name. A box that is `disabled` and `checked` is always on. |
+| `data-xz-consent-accept` `-reject` `-save` | Allow everything, only what is needed, or what is ticked. The banner then hides. |
+| `data-xz-consent-open` | On a link anywhere, such as "Cookie settings" in the footer: shows the banner again. |
+| `xz:consent` · `Xsenze.consent.get()` | Event with `{ choices }` when a choice is saved; read the saved choice later (or `.reset()` it). Load analytics only once it says yes. |
+
+The banner is a region with its own heading, not a dialog, so it never traps focus or blocks the page. Keep the words short and the two main buttons the same size.
 
 ---
 
@@ -4544,7 +4588,7 @@ Tick rows to act on several at once. Shift-click ticks a range, and "Select all"
 Components › Data. Needs xsenze-charts.min.js as well as the main files. Page with live previews: https://xsenze-ui.vercel.app/docs/components/charts.html
 
 
-Bar, line, area, donut, pie, radar and radial charts, drawn from a table in the page. The table stays for screen readers and behind a "Show table" link, so the numbers are never only in a picture. Hover a chart, or Tab to it and use the arrow keys. Charts are an optional file: add `xsenze-charts.min.js` after the main script on pages that show them.
+Bar, line, area, donut, pie, radar and radial charts, and for business screens bars with a line, funnel, waterfall, gauge, heatmap and cohort, calendar, scatter and bubble, treemap and sankey, drawn from a table in the page. The table stays for screen readers and behind a "Show table" link, so the numbers are never only in a picture. Hover a chart, or Tab to it and use the arrow keys. Charts are an optional file: add `xsenze-charts.min.js` after the main script on pages that show them.
 
 ## Bar
 
@@ -4685,6 +4729,298 @@ One ring per category, filled to its share of the largest value, or of `data-xz-
 </div>
 ```
 
+## Bars with a line
+
+Bars and a line on one chart, such as revenue with its growth. A line marked `data-xz-axis="end"` gets its own scale on the end side, in its own format.
+
+```html
+<figure class="xz-chart" data-xz-chart="combo" data-xz-chart-format="inr">
+  <figcaption>Revenue and growth by month</figcaption>
+  <table>
+    <thead><tr><th>Month</th><th>Revenue</th><th data-xz-type="line" data-xz-axis="end" data-xz-chart-format="percent">Growth</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Jun</th><td>1240000</td><td>4%</td></tr>
+      <tr><th scope="row">Jul</th><td>1385000</td><td>11.7%</td></tr>
+      <tr><th scope="row">Aug</th><td>1190000</td><td>-14.1%</td></tr>
+      <tr><th scope="row">Sep</th><td>1520000</td><td>27.7%</td></tr>
+      <tr><th scope="row">Oct</th><td>1610000</td><td>5.9%</td></tr>
+      <tr><th scope="row">Nov</th><td>1745000</td><td>8.4%</td></tr>
+    </tbody>
+  </table>
+</figure>
+```
+
+## Funnel
+
+Stages in order, each as a share of the first and of the one before: visits to sign-ups to paying customers.
+
+```html
+<figure class="xz-chart" data-xz-chart="funnel" style="--xz-chart-height: 15rem">
+  <figcaption>From visit to paid, November</figcaption>
+  <table>
+    <thead><tr><th>Stage</th><th>People</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Visited the site</th><td>48200</td></tr>
+      <tr><th scope="row">Started sign-up</th><td>9640</td></tr>
+      <tr><th scope="row">Verified phone</th><td>7120</td></tr>
+      <tr><th scope="row">Started a trial</th><td>3380</td></tr>
+      <tr><th scope="row">Paid</th><td>1240</td></tr>
+    </tbody>
+  </table>
+</figure>
+```
+
+## Waterfall
+
+How a number moves from a start to an end: money in and out, step by step. Rows marked `data-xz-total` show the running total; leave the value empty to have it worked out.
+
+```html
+<figure class="xz-chart" data-xz-chart="waterfall" data-xz-chart-format="inr">
+  <figcaption>Cash this quarter</figcaption>
+  <table>
+    <thead><tr><th>Item</th><th>Amount</th></tr></thead>
+    <tbody>
+      <tr data-xz-total><th scope="row">Opening balance</th><td>₹42,00,000</td></tr>
+      <tr><th scope="row">New admissions</th><td>₹18,50,000</td></tr>
+      <tr><th scope="row">Renewals</th><td>₹9,20,000</td></tr>
+      <tr><th scope="row">Refunds</th><td>-₹3,10,000</td></tr>
+      <tr><th scope="row">Salaries</th><td>-₹21,40,000</td></tr>
+      <tr><th scope="row">Rent and power</th><td>-₹6,80,000</td></tr>
+      <tr data-xz-total><th scope="row">Closing balance</th><td></td></tr>
+    </tbody>
+  </table>
+</figure>
+```
+
+## Gauge
+
+One value against its range on a half circle, for a score or a target. Each row is a gauge; `data-xz-chart-bands` colours the range as poor, fair and good.
+
+```html
+<figure class="xz-chart" data-xz-chart="gauge" data-xz-chart-max="100" data-xz-chart-bands="50,75" style="--xz-chart-height: 11rem">
+  <figcaption>This term against 100</figcaption>
+  <table>
+    <thead><tr><th>Measure</th><th>Score</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Fee collection</th><td>78</td></tr>
+      <tr><th scope="row">Attendance</th><td>91</td></tr>
+      <tr><th scope="row">Parent rating</th><td>64</td></tr>
+    </tbody>
+  </table>
+</figure>
+```
+
+## Heatmap and cohort
+
+Rows by columns, each cell shaded by its value. Arrow keys move along a row; Up and Down move between rows. A retention table by month of joining is a heatmap of shares, with empty cells for months still to come.
+
+```html
+<figure class="xz-chart" data-xz-chart="heatmap" style="--xz-chart-height: 15rem">
+  <figcaption>Lessons watched by day and time</figcaption>
+  <table>
+    <thead><tr><th>Day</th><th>8 am</th><th>10 am</th><th>12 pm</th><th>2 pm</th><th>4 pm</th><th>6 pm</th><th>8 pm</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Mon</th><td>66</td><td>100</td><td>107</td><td>103</td><td>86</td><td>78</td><td>47</td></tr>
+      <tr><th scope="row">Tue</th><td>71</td><td>86</td><td>110</td><td>105</td><td>90</td><td>66</td><td>37</td></tr>
+      <tr><th scope="row">Wed</th><td>76</td><td>89</td><td>95</td><td>90</td><td>93</td><td>71</td><td>44</td></tr>
+      <tr><th scope="row">Thu</th><td>64</td><td>75</td><td>97</td><td>93</td><td>79</td><td>59</td><td>52</td></tr>
+      <tr><th scope="row">Fri</th><td>68</td><td>79</td><td>82</td><td>95</td><td>83</td><td>64</td><td>42</td></tr>
+      <tr><th scope="row">Sat</th><td>56</td><td>82</td><td>85</td><td>80</td><td>69</td><td>69</td><td>49</td></tr>
+    </tbody>
+  </table>
+</figure>
+```
+
+```html
+<figure class="xz-chart" data-xz-chart="heatmap" data-xz-chart-format="percent" data-xz-chart-min="0" style="--xz-chart-height: 15rem">
+  <figcaption>Learners still active, by month of joining</figcaption>
+  <table>
+    <thead><tr><th>Joined</th><th>Month 0</th><th>Month 1</th><th>Month 2</th><th>Month 3</th><th>Month 4</th><th>Month 5</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Jun 2026</th><td>100%</td><td>62%</td><td>53%</td><td>46%</td><td>39%</td><td>34%</td></tr>
+      <tr><th scope="row">Jul 2026</th><td>100%</td><td>65%</td><td>56%</td><td>48%</td><td>41%</td><td></td></tr>
+      <tr><th scope="row">Aug 2026</th><td>100%</td><td>68%</td><td>58%</td><td>50%</td><td></td><td></td></tr>
+      <tr><th scope="row">Sep 2026</th><td>100%</td><td>62%</td><td>53%</td><td></td><td></td><td></td></tr>
+      <tr><th scope="row">Oct 2026</th><td>100%</td><td>65%</td><td></td><td></td><td></td><td></td></tr>
+      <tr><th scope="row">Nov 2026</th><td>100%</td><td></td><td></td><td></td><td></td><td></td></tr>
+    </tbody>
+  </table>
+</figure>
+```
+
+## Calendar
+
+One square per day with weeks across, for activity over months. Rows hold the date (YYYY-MM-DD) and its value; the arrow keys move a week, Up and Down a day.
+
+```html
+<figure class="xz-chart" data-xz-chart="calendar" style="--xz-chart-height: 9rem">
+  <figcaption>Lessons done, September to November</figcaption>
+  <table>
+    <thead><tr><th>Day</th><th>Lessons done</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">2026-09-01</th><td>2</td></tr>
+      <tr><th scope="row">2026-09-02</th><td>5</td></tr>
+      <tr><th scope="row">2026-09-03</th><td>8</td></tr>
+      <tr><th scope="row">2026-09-04</th><td>2</td></tr>
+      <tr><th scope="row">2026-09-05</th><td>1</td></tr>
+      <tr><th scope="row">2026-09-06</th><td>0</td></tr>
+      <tr><th scope="row">2026-09-07</th><td>2</td></tr>
+      <tr><th scope="row">2026-09-08</th><td>5</td></tr>
+      <tr><th scope="row">2026-09-09</th><td>8</td></tr>
+      <tr><th scope="row">2026-09-10</th><td>2</td></tr>
+      <tr><th scope="row">2026-09-11</th><td>5</td></tr>
+      <tr><th scope="row">2026-09-12</th><td>2</td></tr>
+      <tr><th scope="row">2026-09-13</th><td>0</td></tr>
+      <tr><th scope="row">2026-09-14</th><td>5</td></tr>
+      <tr><th scope="row">2026-09-15</th><td>8</td></tr>
+      <tr><th scope="row">2026-09-16</th><td>2</td></tr>
+      <tr><th scope="row">2026-09-17</th><td>5</td></tr>
+      <tr><th scope="row">2026-09-18</th><td>8</td></tr>
+      <tr><th scope="row">2026-09-19</th><td>0</td></tr>
+      <tr><th scope="row">2026-09-20</th><td>0</td></tr>
+      <tr><th scope="row">2026-09-21</th><td>8</td></tr>
+      <tr><th scope="row">2026-09-22</th><td>2</td></tr>
+      <tr><th scope="row">2026-09-23</th><td>5</td></tr>
+      <tr><th scope="row">2026-09-24</th><td>8</td></tr>
+      <tr><th scope="row">2026-09-25</th><td>2</td></tr>
+      <tr><th scope="row">2026-09-26</th><td>1</td></tr>
+      <tr><th scope="row">2026-09-27</th><td>0</td></tr>
+      <tr><th scope="row">2026-09-28</th><td>2</td></tr>
+      <tr><th scope="row">2026-09-29</th><td>5</td></tr>
+      <tr><th scope="row">2026-09-30</th><td>8</td></tr>
+      <tr><th scope="row">2026-10-01</th><td>5</td></tr>
+      <tr><th scope="row">2026-10-02</th><td>8</td></tr>
+      <tr><th scope="row">2026-10-03</th><td>0</td></tr>
+      <tr><th scope="row">2026-10-04</th><td>0</td></tr>
+      <tr><th scope="row">2026-10-05</th><td>8</td></tr>
+      <tr><th scope="row">2026-10-06</th><td>2</td></tr>
+      <tr><th scope="row">2026-10-07</th><td>5</td></tr>
+      <tr><th scope="row">2026-10-08</th><td>8</td></tr>
+      <tr><th scope="row">2026-10-09</th><td>2</td></tr>
+      <tr><th scope="row">2026-10-10</th><td>1</td></tr>
+      <tr><th scope="row">2026-10-11</th><td>0</td></tr>
+      <tr><th scope="row">2026-10-12</th><td>2</td></tr>
+      <tr><th scope="row">2026-10-13</th><td>5</td></tr>
+      <tr><th scope="row">2026-10-14</th><td>8</td></tr>
+      <tr><th scope="row">2026-10-15</th><td>2</td></tr>
+      <tr><th scope="row">2026-10-16</th><td>5</td></tr>
+      <tr><th scope="row">2026-10-17</th><td>2</td></tr>
+      <tr><th scope="row">2026-10-18</th><td>0</td></tr>
+      <tr><th scope="row">2026-10-19</th><td>5</td></tr>
+      <tr><th scope="row">2026-10-20</th><td>8</td></tr>
+      <tr><th scope="row">2026-10-21</th><td>2</td></tr>
+      <tr><th scope="row">2026-10-22</th><td>5</td></tr>
+      <tr><th scope="row">2026-10-23</th><td>8</td></tr>
+      <tr><th scope="row">2026-10-24</th><td>0</td></tr>
+      <tr><th scope="row">2026-10-25</th><td>0</td></tr>
+      <tr><th scope="row">2026-10-26</th><td>8</td></tr>
+      <tr><th scope="row">2026-10-27</th><td>2</td></tr>
+      <tr><th scope="row">2026-10-28</th><td>5</td></tr>
+      <tr><th scope="row">2026-10-29</th><td>8</td></tr>
+      <tr><th scope="row">2026-10-30</th><td>2</td></tr>
+      <tr><th scope="row">2026-10-31</th><td>1</td></tr>
+      <tr><th scope="row">2026-11-01</th><td>0</td></tr>
+      <tr><th scope="row">2026-11-02</th><td>3</td></tr>
+      <tr><th scope="row">2026-11-03</th><td>6</td></tr>
+      <tr><th scope="row">2026-11-04</th><td>0</td></tr>
+      <tr><th scope="row">2026-11-05</th><td>3</td></tr>
+      <tr><th scope="row">2026-11-06</th><td>6</td></tr>
+      <tr><th scope="row">2026-11-07</th><td>0</td></tr>
+      <tr><th scope="row">2026-11-08</th><td>0</td></tr>
+      <tr><th scope="row">2026-11-09</th><td>6</td></tr>
+      <tr><th scope="row">2026-11-10</th><td>0</td></tr>
+      <tr><th scope="row">2026-11-11</th><td>3</td></tr>
+      <tr><th scope="row">2026-11-12</th><td>6</td></tr>
+      <tr><th scope="row">2026-11-13</th><td>0</td></tr>
+      <tr><th scope="row">2026-11-14</th><td>1</td></tr>
+      <tr><th scope="row">2026-11-15</th><td>0</td></tr>
+      <tr><th scope="row">2026-11-16</th><td>0</td></tr>
+      <tr><th scope="row">2026-11-17</th><td>3</td></tr>
+      <tr><th scope="row">2026-11-18</th><td>6</td></tr>
+      <tr><th scope="row">2026-11-19</th><td>0</td></tr>
+      <tr><th scope="row">2026-11-20</th><td>3</td></tr>
+      <tr><th scope="row">2026-11-21</th><td>2</td></tr>
+      <tr><th scope="row">2026-11-22</th><td>0</td></tr>
+      <tr><th scope="row">2026-11-23</th><td>3</td></tr>
+      <tr><th scope="row">2026-11-24</th><td>6</td></tr>
+      <tr><th scope="row">2026-11-25</th><td>0</td></tr>
+      <tr><th scope="row">2026-11-26</th><td>3</td></tr>
+      <tr><th scope="row">2026-11-27</th><td>6</td></tr>
+      <tr><th scope="row">2026-11-28</th><td>0</td></tr>
+      <tr><th scope="row">2026-11-29</th><td>0</td></tr>
+      <tr><th scope="row">2026-11-30</th><td>6</td></tr>
+    </tbody>
+  </table>
+</figure>
+```
+
+## Scatter and bubble
+
+Each row is a point: the first column across, the second up, and a third, if there is one, sizes it as a bubble.
+
+```html
+<figure class="xz-chart" data-xz-chart="scatter" style="--xz-chart-height: 18rem">
+  <figcaption>Hours studied and scores, by batch</figcaption>
+  <table>
+    <thead><tr><th>Batch</th><th>Hours studied</th><th>Average score</th><th>Learners</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">B-11</th><td>42</td><td>61</td><td>28</td></tr>
+      <tr><th scope="row">B-12</th><td>55</td><td>68</td><td>34</td></tr>
+      <tr><th scope="row">B-13</th><td>38</td><td>57</td><td>22</td></tr>
+      <tr><th scope="row">B-14</th><td>71</td><td>79</td><td>40</td></tr>
+      <tr><th scope="row">B-15</th><td>64</td><td>74</td><td>31</td></tr>
+      <tr><th scope="row">B-16</th><td>80</td><td>86</td><td>26</td></tr>
+      <tr><th scope="row">B-17</th><td>49</td><td>66</td><td>38</td></tr>
+      <tr><th scope="row">B-18</th><td>58</td><td>70</td><td>19</td></tr>
+    </tbody>
+  </table>
+</figure>
+```
+
+## Treemap
+
+Parts of a whole as tiles sized by value, for many parts where a donut would be crowded.
+
+```html
+<figure class="xz-chart" data-xz-chart="treemap" data-xz-chart-format="inr">
+  <figcaption>Fees by course this year</figcaption>
+  <table>
+    <thead><tr><th>Course</th><th>Fees</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Data Analytics</th><td>₹48,20,000</td></tr>
+      <tr><th scope="row">Full Stack Web</th><td>₹39,60,000</td></tr>
+      <tr><th scope="row">Python</th><td>₹21,40,000</td></tr>
+      <tr><th scope="row">UX Design</th><td>₹16,80,000</td></tr>
+      <tr><th scope="row">Digital Marketing</th><td>₹12,10,000</td></tr>
+      <tr><th scope="row">Spoken English</th><td>₹6,40,000</td></tr>
+      <tr><th scope="row">Tally and GST</th><td>₹4,90,000</td></tr>
+    </tbody>
+  </table>
+</figure>
+```
+
+## Sankey
+
+Flows between stages, such as where enquiries come from and where they end up. Each row is from, to and an amount; arrow keys read one flow at a time.
+
+```html
+<figure class="xz-chart" data-xz-chart="sankey" style="--xz-chart-height: 18rem">
+  <figcaption>Enquiries this term</figcaption>
+  <table>
+    <thead><tr><th>From</th><th>To</th><th>People</th></tr></thead>
+    <tbody>
+      <tr><td>Instagram</td><td>Enquiry</td><td>1800</td></tr>
+      <tr><td>Google</td><td>Enquiry</td><td>2400</td></tr>
+      <tr><td>Referral</td><td>Enquiry</td><td>900</td></tr>
+      <tr><td>Enquiry</td><td>Demo class</td><td>2600</td></tr>
+      <tr><td>Enquiry</td><td>No reply</td><td>2500</td></tr>
+      <tr><td>Demo class</td><td>Enrolled</td><td>1150</td></tr>
+      <tr><td>Demo class</td><td>Not now</td><td>1450</td></tr>
+    </tbody>
+  </table>
+</figure>
+```
+
 ## Sparkline and progress ring
 
 Two small pieces in the main file, for stat cards and table cells. They need no chart file.
@@ -4699,12 +5035,15 @@ Two small pieces in the main file, for stat cards and table cells. They need no 
 
 | Attribute or option | What it does |
 | --- | --- |
-| `data-xz-chart="bar"` | On a `figure.xz-chart` with a `figcaption` and a `table`. Types: `bar`, `line`, `area`, `donut`, `pie`, `radar`, `radial`. Header cells name the series; the first cell of each row names the category. Donut, pie and radial read the first series. |
+| `data-xz-chart="bar"` | On a `figure.xz-chart` with a `figcaption` and a `table`. Types: `bar`, `line`, `area`, `combo`, `donut`, `pie`, `radar`, `radial`, `funnel`, `waterfall`, `gauge`, `heatmap`, `calendar`, `scatter`, `treemap`, `sankey`. Header cells name the series; the first cell of each row names the category. Donut, pie and radial read the first series. |
 | `data-xz-chart-format` | How numbers read: `number`, `inr`, `inr-compact`, `compact` or `percent` (values as fractions). Axes use the short form, such as ₹10 L. |
 | `data-xz-chart-stacked` `-horizontal` `-curve="smooth"` `-curve="step"` | Stack the series, lay bars sideways, smooth the lines (without overshooting the data) or draw them in steps. |
 | `data-xz-chart-expand` `-gradient` | Stack each category to 100% so it shows shares; fade areas towards the axis (`--xz-chart-fade` sets how strong). |
 | `data-xz-chart-values` `-patterns` `-legend="off"` | Write values on bars, add patterns and line dashes so series differ by more than colour, hide the legend. |
 | `data-xz-chart-zero="false"` `-min` `-max` `-empty` | Let a line chart's axis start near the data, fix the axis ends, and change the text shown when there is no data. |
+| `th[data-xz-type="line"]` `data-xz-axis="end"` `data-xz-chart-format` | In a `combo` chart: draw this series as a line, on its own scale at the end side, in its own number format. |
+| `tr[data-xz-total]` `data-xz-chart-bands="50,75"` | A waterfall row that shows the running total (empty to work it out); the edges between poor, fair and good on a gauge. |
+| Sankey rows | Three cells each: from, to and the amount. `Xsenze.chart(el, { type: 'sankey', data: { links: [{ from, to, value }] } })` from a script. |
 | `th[data-xz-color="viz-3"]` | Pick a chart colour for a series. Colours come from the theme's `--xz-viz-1` to `--xz-viz-8`. |
 | `--xz-chart-height` `-radius` `-line` `-donut` `-area` `-grid-dash` | The look: height (16rem, 12rem on phones), bar corners, line width, donut thickness, area fill and grid dashes. |
 | `Xsenze.chart(el, options)` | Draw from JavaScript: `{ type, labels, series: [{ name, values, color }], format, stacked, expand, gradient, curve }`. Returns `{ update(data), destroy() }`; `update()` with no data reads the table again. |
@@ -11279,6 +11618,395 @@ Before and after as two cards of short points, the after card standing out.
 **Built from** [cards](https://xsenze-ui.vercel.app/docs/components/cards.html).
 
 From the [section library](https://xsenze-ui.vercel.app/templates/sections/comparison.html) ([every section](https://xsenze-ui.vercel.app/docs/sections.html)). It needs only the main files.
+
+---
+
+# Product tour 1
+
+Sections › Product company. Page with live previews: https://xsenze-ui.vercel.app/docs/sections/product-tour-1.html
+
+
+Tabs that switch between the main screens of the product, each with a few words and a picture of the screen built from the kit, so it stays sharp and themed.
+
+```html
+<section class="xz-band" aria-labelledby="product-tour-1-title">
+  <div class="xz-container">
+    <header class="xz-band__header">
+      <p class="xz-overline">Product tour</p>
+      <h2 class="xz-band__title" id="product-tour-1-title">See the screens your office <em>will use every day.</em></h2>
+    </header>
+    <div class="xz-tabs" data-xz-tabs>
+      <div class="xz-tabs__list" aria-label="Parts of the product">
+        <button class="xz-tabs__tab" type="button" aria-selected="true"><i data-xz-icon="wallet" data-size="sm"></i>Fees</button>
+        <button class="xz-tabs__tab" type="button"><i data-xz-icon="square-check" data-size="sm"></i>Attendance</button>
+        <button class="xz-tabs__tab" type="button"><i data-xz-icon="chart-column" data-size="sm"></i>Reports</button>
+      </div>
+      <div class="xz-tabs__panel">
+        <div class="xz-grid" style="align-items: center; padding-top: var(--xz-space-6)">
+          <div class="xz-col-12 xz-col-lg-5 xz-stack xz-gap-3">
+            <h3 class="xz-h4" style="margin: 0">Fees collect themselves</h3>
+            <p class="xz-text-muted" style="margin: 0">Parents pay by UPI from a link, receipts and GST invoices go out at once, and reminders follow up before the due date.</p>
+            <ul class="xz-stack xz-gap-2" style="margin: 0; padding: 0; list-style: none">
+              <li class="xz-row xz-row--nowrap"><i data-xz-icon="check" data-size="sm" class="xz-text-success"></i>Paid, due and late at a glance</li>
+              <li class="xz-row xz-row--nowrap"><i data-xz-icon="check" data-size="sm" class="xz-text-success"></i>Instalments and sibling discounts</li>
+            </ul>
+          </div>
+          <div class="xz-col-12 xz-col-lg-7">
+            <div class="xz-card xz-card--raised" role="img" aria-label="The fees screen: ₹18.4 lakh collected this month, 92% paid, and the latest payments">
+              <div class="xz-card__body xz-stack xz-gap-4" aria-hidden="true">
+                <div class="xz-row xz-row--between"><strong>Fees, December</strong><span class="xz-badge xz-badge--success">92% paid</span></div>
+                <div class="xz-grid"><div class="xz-stat xz-col-6"><div class="xz-stat__label">Collected</div><div class="xz-stat__value">₹18.4 L</div></div><div class="xz-stat xz-col-6"><div class="xz-stat__label">Due</div><div class="xz-stat__value">₹1.6 L</div></div></div>
+                <ul class="xz-list xz-list--sm">
+                  <li class="xz-list__item"><span class="xz-avatar xz-avatar--sm xz-avatar--round">AK</span><div class="xz-list__body"><div class="xz-list__title">Aarav Kulkarni</div><div class="xz-list__text">Class 6 · UPI</div></div><span class="xz-list__meta">₹9,000</span></li>
+                  <li class="xz-list__item"><span class="xz-avatar xz-avatar--sm xz-avatar--round">DS</span><div class="xz-list__body"><div class="xz-list__title">Diya Sharma</div><div class="xz-list__text">Class 9 · Card</div></div><span class="xz-list__meta">₹12,500</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="xz-tabs__panel">
+        <div class="xz-grid" style="align-items: center; padding-top: var(--xz-space-6)">
+          <div class="xz-col-12 xz-col-lg-5 xz-stack xz-gap-3">
+            <h3 class="xz-h4" style="margin: 0">Attendance in a minute</h3>
+            <p class="xz-text-muted" style="margin: 0">Teachers mark a class on their phone; parents of absent students hear by SMS before the first period ends.</p>
+          </div>
+          <div class="xz-col-12 xz-col-lg-7">
+            <div class="xz-card xz-card--raised" role="img" aria-label="The attendance screen: 29 of 32 present in Class 8 B, with two students to follow up">
+              <div class="xz-card__body xz-stack xz-gap-3" aria-hidden="true">
+                <div class="xz-row xz-row--between"><strong>Class 8 B, today</strong><span class="xz-badge">29 of 32</span></div>
+                <div class="xz-progress" style="--xz-progress: 91%"><div class="xz-progress__bar"></div></div>
+                <ul class="xz-list xz-list--sm">
+                  <li class="xz-list__item"><span class="xz-list__media"><i data-xz-icon="circle-x" class="xz-text-danger"></i></span><div class="xz-list__body"><div class="xz-list__title">Ishaan Verma</div><div class="xz-list__text">Absent three days · parent told</div></div></li>
+                  <li class="xz-list__item"><span class="xz-list__media"><i data-xz-icon="clock" class="xz-text-warning"></i></span><div class="xz-list__body"><div class="xz-list__title">Myra Pillai</div><div class="xz-list__text">Late, 8:20 am</div></div></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="xz-tabs__panel">
+        <div class="xz-grid" style="align-items: center; padding-top: var(--xz-space-6)">
+          <div class="xz-col-12 xz-col-lg-5 xz-stack xz-gap-3">
+            <h3 class="xz-h4" style="margin: 0">Reports without a spreadsheet</h3>
+            <p class="xz-text-muted" style="margin: 0">Collections, attendance and results for each class, ready for the management meeting, in rupees and lakh.</p>
+          </div>
+          <div class="xz-col-12 xz-col-lg-7">
+            <div class="xz-card xz-card--raised" role="img" aria-label="The reports screen: collections rising from ₹12 lakh in June to ₹17 lakh in November">
+              <div class="xz-card__body xz-stack xz-gap-3" aria-hidden="true">
+                <div class="xz-row xz-row--between"><strong>Collections, Jun to Nov</strong><span class="xz-badge xz-badge--success">▲ 41%</span></div>
+                <span class="xz-sparkline" data-xz-sparkline="12.4 13.9 11.9 15.2 16.1 17.5" data-xz-sparkline-area style="width: 100%; height: 5rem"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+```
+
+**Built from** [tabs](https://xsenze-ui.vercel.app/docs/components/tabs.html), [cards](https://xsenze-ui.vercel.app/docs/components/cards.html), [list rows](https://xsenze-ui.vercel.app/docs/components/list-rows.html).
+
+From the [section library](https://xsenze-ui.vercel.app/templates/sections/product.html) ([every section](https://xsenze-ui.vercel.app/docs/sections.html)). It needs only the main files.
+
+---
+
+# Use cases 1
+
+Sections › Product company. Page with live previews: https://xsenze-ui.vercel.app/docs/sections/use-cases-1.html
+
+
+One card per kind of customer, each with what it does for them and a link to its own page.
+
+```html
+<section class="xz-band xz-band--muted" aria-labelledby="use-cases-1-title">
+  <div class="xz-container">
+    <header class="xz-band__header">
+      <p class="xz-overline">Use cases</p>
+      <h2 class="xz-band__title" id="use-cases-1-title">One product, <em>shaped to how you teach.</em></h2>
+    </header>
+    <div class="xz-grid xz-grid--auto" style="--xz-grid-min: 15rem">
+      <article class="xz-card"><div class="xz-card__body xz-stack xz-gap-3">
+        <span class="xz-list__media"><i data-xz-icon="building-2"></i></span>
+        <h3 class="xz-h5" style="margin: 0">Schools</h3>
+        <ul class="xz-stack xz-gap-2 xz-small" style="margin: 0; padding: 0; list-style: none"><li>Fees by term, with sibling discounts</li><li>Report cards from marks already entered</li><li>A parent app in English and Hindi</li></ul>
+        <a class="xz-link" href="#">How schools use it <i data-xz-icon="arrow-right" data-size="sm"></i></a>
+      </div></article>
+      <article class="xz-card"><div class="xz-card__body xz-stack xz-gap-3">
+        <span class="xz-list__media"><i data-xz-icon="book-open"></i></span>
+        <h3 class="xz-h5" style="margin: 0">Coaching centres</h3>
+        <ul class="xz-stack xz-gap-2 xz-small" style="margin: 0; padding: 0; list-style: none"><li>Batches, timings and test series</li><li>Instalments and late fees</li><li>Ranks after every mock test</li></ul>
+        <a class="xz-link" href="#">How coaching centres use it <i data-xz-icon="arrow-right" data-size="sm"></i></a>
+      </div></article>
+      <article class="xz-card"><div class="xz-card__body xz-stack xz-gap-3">
+        <span class="xz-list__media"><i data-xz-icon="graduation-cap"></i></span>
+        <h3 class="xz-h5" style="margin: 0">Colleges</h3>
+        <ul class="xz-stack xz-gap-2 xz-small" style="margin: 0; padding: 0; list-style: none"><li>Departments with their own roles</li><li>Exams, results and transcripts</li><li>Hostel and transport fees</li></ul>
+        <a class="xz-link" href="#">How colleges use it <i data-xz-icon="arrow-right" data-size="sm"></i></a>
+      </div></article>
+      <article class="xz-card"><div class="xz-card__body xz-stack xz-gap-3">
+        <span class="xz-list__media"><i data-xz-icon="briefcase"></i></span>
+        <h3 class="xz-h5" style="margin: 0">Training companies</h3>
+        <ul class="xz-stack xz-gap-2 xz-small" style="margin: 0; padding: 0; list-style: none"><li>Courses sold online with GST</li><li>Lessons, quizzes and certificates</li><li>Placement tracking</li></ul>
+        <a class="xz-link" href="#">How training companies use it <i data-xz-icon="arrow-right" data-size="sm"></i></a>
+      </div></article>
+    </div>
+  </div>
+</section>
+```
+
+**Built from** [cards](https://xsenze-ui.vercel.app/docs/components/cards.html), [links](https://xsenze-ui.vercel.app/docs/components/links.html).
+
+From the [section library](https://xsenze-ui.vercel.app/templates/sections/product.html) ([every section](https://xsenze-ui.vercel.app/docs/sections.html)). It needs only the main files.
+
+---
+
+# Case study 1
+
+Sections › Product company. Page with live previews: https://xsenze-ui.vercel.app/docs/sections/case-study-1.html
+
+
+One customer's story: the headline result, a quote, three numbers, then the problem, what changed and the result.
+
+```html
+<section class="xz-band" aria-labelledby="case-study-1-title">
+  <div class="xz-container xz-stack xz-gap-8">
+    <div class="xz-grid" style="align-items: center">
+      <div class="xz-col-12 xz-col-lg-7 xz-stack xz-gap-4">
+        <p class="xz-overline">Customer story · Sunrise Public School, Pune</p>
+        <h2 class="xz-h2" id="case-study-1-title" style="margin: 0">How a school of 2,400 students stopped chasing fees</h2>
+        <blockquote class="xz-stack xz-gap-3" style="margin: 0">
+          <p class="xz-lead" style="margin: 0">“Our accountant used to spend the first ten days of every month on reminders. Now the reminders go on their own and she closes the books on the 3rd.”</p>
+          <footer class="xz-row"><span class="xz-avatar xz-avatar--round" aria-hidden="true">KR</span><span><strong>Kavita Rao</strong><br><span class="xz-small xz-text-muted">Principal</span></span></footer>
+        </blockquote>
+      </div>
+      <div class="xz-col-12 xz-col-lg-5">
+        <div class="xz-card xz-card--raised"><div class="xz-card__body xz-stack xz-gap-4">
+          <div class="xz-stat"><div class="xz-stat__label">Fees paid on time</div><div class="xz-stat__value">94%</div><div class="xz-stat__meta">up from 71%</div></div>
+          <div class="xz-stat"><div class="xz-stat__label">Office hours saved</div><div class="xz-stat__value">60 a month</div></div>
+          <div class="xz-stat"><div class="xz-stat__label">Set up in</div><div class="xz-stat__value">9 days</div></div>
+        </div></div>
+      </div>
+    </div>
+    <div class="xz-grid">
+      <div class="xz-col-12 xz-col-md-4 xz-stack xz-gap-2"><h3 class="xz-h6" style="margin: 0">The problem</h3><p class="xz-small xz-text-muted" style="margin: 0">Fees came in by cash, cheque and three UPI numbers, matched by hand at the end of each month.</p></div>
+      <div class="xz-col-12 xz-col-md-4 xz-stack xz-gap-2"><h3 class="xz-h6" style="margin: 0">What changed</h3><p class="xz-small xz-text-muted" style="margin: 0">One payment link per student, receipts by SMS, and reminders three days before each due date.</p></div>
+      <div class="xz-col-12 xz-col-md-4 xz-stack xz-gap-2"><h3 class="xz-h6" style="margin: 0">The result</h3><p class="xz-small xz-text-muted" style="margin: 0">On-time payments rose by 23 points in one term, and month-end closing takes a day.</p></div>
+    </div>
+    <a class="xz-btn" href="#" style="align-self: flex-start">Read the whole story <i data-xz-icon="arrow-right" data-size="sm"></i></a>
+  </div>
+</section>
+```
+
+**Built from** [stat cards](https://xsenze-ui.vercel.app/docs/components/cards.html), [avatar](https://xsenze-ui.vercel.app/docs/components/avatars.html).
+
+From the [section library](https://xsenze-ui.vercel.app/templates/sections/product.html) ([every section](https://xsenze-ui.vercel.app/docs/sections.html)). It needs only the main files.
+
+---
+
+# Security and trust 1
+
+Sections › Product company. Page with live previews: https://xsenze-ui.vercel.app/docs/sections/trust-1.html
+
+
+Certificates as badges, six ways the data is kept safe, and links to the trust centre and a security pack.
+
+```html
+<section class="xz-band xz-band--muted" aria-labelledby="trust-1-title">
+  <div class="xz-container">
+    <header class="xz-band__header">
+      <p class="xz-overline">Security and trust</p>
+      <h2 class="xz-band__title" id="trust-1-title">Student data stays safe, <em>and stays in India.</em></h2>
+      <p class="xz-band__lead">Checked every year by outside auditors. Ask for the reports any time.</p>
+    </header>
+    <ul class="xz-row" style="justify-content: center; margin: 0 0 var(--xz-space-8); padding: 0; list-style: none" aria-label="Certificates">
+      <li><span class="xz-badge"><i data-xz-icon="badge-check" data-size="sm"></i>ISO 27001</span></li>
+      <li><span class="xz-badge"><i data-xz-icon="badge-check" data-size="sm"></i>SOC 2 Type II</span></li>
+      <li><span class="xz-badge"><i data-xz-icon="badge-check" data-size="sm"></i>DPDP Act 2023</span></li>
+      <li><span class="xz-badge"><i data-xz-icon="badge-check" data-size="sm"></i>GDPR</span></li>
+    </ul>
+    <div class="xz-grid xz-grid--auto" style="--xz-grid-min: 16rem">
+      <div class="xz-row xz-row--nowrap" style="align-items: start"><span class="xz-list__media"><i data-xz-icon="lock"></i></span><div><h3 class="xz-h6" style="margin: 0">Encrypted everywhere</h3><p class="xz-small xz-text-muted" style="margin: 0">TLS 1.3 on the way, AES-256 at rest, keys turned every 90 days.</p></div></div>
+      <div class="xz-row xz-row--nowrap" style="align-items: start"><span class="xz-list__media"><i data-xz-icon="map-pin"></i></span><div><h3 class="xz-h6" style="margin: 0">Stored in India</h3><p class="xz-small xz-text-muted" style="margin: 0">Data centres in Mumbai and Hyderabad, never copied abroad.</p></div></div>
+      <div class="xz-row xz-row--nowrap" style="align-items: start"><span class="xz-list__media"><i data-xz-icon="history"></i></span><div><h3 class="xz-h6" style="margin: 0">Backed up daily</h3><p class="xz-small xz-text-muted" style="margin: 0">Kept for 35 days, and restored in a test every month.</p></div></div>
+      <div class="xz-row xz-row--nowrap" style="align-items: start"><span class="xz-list__media"><i data-xz-icon="key-round"></i></span><div><h3 class="xz-h6" style="margin: 0">Sign-in you control</h3><p class="xz-small xz-text-muted" style="margin: 0">Single sign-on, two-step sign-in and roles for every staff member.</p></div></div>
+      <div class="xz-row xz-row--nowrap" style="align-items: start"><span class="xz-list__media"><i data-xz-icon="clipboard-list"></i></span><div><h3 class="xz-h6" style="margin: 0">Every change logged</h3><p class="xz-small xz-text-muted" style="margin: 0">Who changed a fee or a mark, and when, kept for seven years.</p></div></div>
+      <div class="xz-row xz-row--nowrap" style="align-items: start"><span class="xz-list__media"><i data-xz-icon="shield-check"></i></span><div><h3 class="xz-h6" style="margin: 0">Tested by others</h3><p class="xz-small xz-text-muted" style="margin: 0">An outside penetration test twice a year, and a reward for reported bugs.</p></div></div>
+    </div>
+    <div class="xz-row" style="justify-content: center; margin-top: var(--xz-space-8)">
+      <a class="xz-btn xz-btn--primary" href="#">Visit the trust centre</a>
+      <a class="xz-btn" href="#"><i data-xz-icon="download" data-size="sm"></i>Security pack (PDF)</a>
+    </div>
+  </div>
+</section>
+```
+
+**Built from** [badges](https://xsenze-ui.vercel.app/docs/components/badges.html), [buttons](https://xsenze-ui.vercel.app/docs/components/buttons.html).
+
+From the [section library](https://xsenze-ui.vercel.app/templates/sections/product.html) ([every section](https://xsenze-ui.vercel.app/docs/sections.html)). It needs only the main files.
+
+---
+
+# Plan table 1
+
+Sections › Product company. Page with live previews: https://xsenze-ui.vercel.app/docs/sections/plan-table-1.html
+
+
+Every feature of every plan in one table, grouped, with ticks that screen readers read as Included or Not included, and a button under each plan.
+
+```html
+<section class="xz-band" aria-labelledby="plan-table-1-title">
+  <div class="xz-container">
+    <header class="xz-band__header">
+      <p class="xz-overline">Compare plans</p>
+      <h2 class="xz-band__title" id="plan-table-1-title">Everything in each plan, <em>side by side.</em></h2>
+    </header>
+    <div class="xz-table-wrap">
+      <table class="xz-table">
+        <caption class="xz-sr-only">What each plan includes</caption>
+        <thead><tr><th scope="col">Feature</th><th scope="col">Starter<br><span class="xz-small xz-text-muted">₹0</span></th><th scope="col">School<br><span class="xz-small xz-text-muted">₹18 per student</span></th><th scope="col">Campus<br><span class="xz-small xz-text-muted">₹29 per student</span></th></tr></thead>
+        <tbody>
+          <tr><th scope="colgroup" colspan="4" class="xz-overline">Fees</th></tr>
+          <tr><th scope="row">UPI and card payments</th><td><i data-xz-icon="minus" data-size="sm" aria-hidden="true"></i><span class="xz-sr-only">Not included</span></td><td><i data-xz-icon="check" data-size="sm" class="xz-text-success" aria-hidden="true"></i><span class="xz-sr-only">Included</span></td><td><i data-xz-icon="check" data-size="sm" class="xz-text-success" aria-hidden="true"></i><span class="xz-sr-only">Included</span></td></tr>
+          <tr><th scope="row">GST invoices</th><td><i data-xz-icon="minus" data-size="sm" aria-hidden="true"></i><span class="xz-sr-only">Not included</span></td><td><i data-xz-icon="check" data-size="sm" class="xz-text-success" aria-hidden="true"></i><span class="xz-sr-only">Included</span></td><td><i data-xz-icon="check" data-size="sm" class="xz-text-success" aria-hidden="true"></i><span class="xz-sr-only">Included</span></td></tr>
+          <tr><th scope="row">Reminders by SMS</th><td>—</td><td>500 a month</td><td>Unlimited</td></tr>
+          <tr><th scope="colgroup" colspan="4" class="xz-overline">Classes</th></tr>
+          <tr><th scope="row">Students</th><td>40</td><td>Unlimited</td><td>Unlimited</td></tr>
+          <tr><th scope="row">Attendance and parent app</th><td><i data-xz-icon="check" data-size="sm" class="xz-text-success" aria-hidden="true"></i><span class="xz-sr-only">Included</span></td><td><i data-xz-icon="check" data-size="sm" class="xz-text-success" aria-hidden="true"></i><span class="xz-sr-only">Included</span></td><td><i data-xz-icon="check" data-size="sm" class="xz-text-success" aria-hidden="true"></i><span class="xz-sr-only">Included</span></td></tr>
+          <tr><th scope="row">Exams, results and transcripts</th><td><i data-xz-icon="minus" data-size="sm" aria-hidden="true"></i><span class="xz-sr-only">Not included</span></td><td><i data-xz-icon="minus" data-size="sm" aria-hidden="true"></i><span class="xz-sr-only">Not included</span></td><td><i data-xz-icon="check" data-size="sm" class="xz-text-success" aria-hidden="true"></i><span class="xz-sr-only">Included</span></td></tr>
+          <tr><th scope="colgroup" colspan="4" class="xz-overline">Support and safety</th></tr>
+          <tr><th scope="row">Support</th><td>Email</td><td>Phone and chat</td><td>A named manager</td></tr>
+          <tr><th scope="row">Single sign-on</th><td><i data-xz-icon="minus" data-size="sm" aria-hidden="true"></i><span class="xz-sr-only">Not included</span></td><td><i data-xz-icon="minus" data-size="sm" aria-hidden="true"></i><span class="xz-sr-only">Not included</span></td><td><i data-xz-icon="check" data-size="sm" class="xz-text-success" aria-hidden="true"></i><span class="xz-sr-only">Included</span></td></tr>
+        </tbody>
+        <tfoot><tr><td></td><td><a class="xz-btn xz-btn--sm" href="#">Start free</a></td><td><a class="xz-btn xz-btn--primary xz-btn--sm" href="#">Choose School</a></td><td><a class="xz-btn xz-btn--sm" href="#">Talk to sales</a></td></tr></tfoot>
+      </table>
+    </div>
+  </div>
+</section>
+```
+
+**Built from** [table](https://xsenze-ui.vercel.app/docs/components/table.html).
+
+From the [section library](https://xsenze-ui.vercel.app/templates/sections/product.html) ([every section](https://xsenze-ui.vercel.app/docs/sections.html)). It needs only the main files.
+
+---
+
+# Book a demo 1
+
+Sections › Product company. Page with live previews: https://xsenze-ui.vercel.app/docs/sections/demo-1.html
+
+
+What the demo shows beside a short form: name, work email, mobile, organisation, size, a day and a time slot.
+
+```html
+<section class="xz-band xz-band--muted" aria-labelledby="demo-1-title">
+  <div class="xz-container">
+    <div class="xz-grid" style="align-items: start">
+      <div class="xz-col-12 xz-col-lg-5 xz-stack xz-gap-4">
+        <p class="xz-overline">Book a demo</p>
+        <h2 class="xz-h2" id="demo-1-title" style="margin: 0">See it with your own school's numbers</h2>
+        <p class="xz-text-muted" style="margin: 0">A 30-minute call in English, Hindi or Tamil. No slides: we set up your classes and fees while you watch.</p>
+        <ul class="xz-stack xz-gap-2" style="margin: 0; padding: 0; list-style: none">
+          <li class="xz-row xz-row--nowrap"><i data-xz-icon="check" data-size="sm" class="xz-text-success"></i>Your fee plan, built live</li>
+          <li class="xz-row xz-row--nowrap"><i data-xz-icon="check" data-size="sm" class="xz-text-success"></i>What moving from spreadsheets takes</li>
+          <li class="xz-row xz-row--nowrap"><i data-xz-icon="check" data-size="sm" class="xz-text-success"></i>A price for your number of students</li>
+        </ul>
+        <p class="xz-small xz-text-muted" style="margin: 0">“The demo was our first setup session.” · Rahul Iyer, Bright Minds Coaching</p>
+      </div>
+      <form class="xz-card xz-col-12 xz-col-lg-7" action="#" method="post">
+        <div class="xz-card__body xz-stack xz-gap-4">
+          <div class="xz-grid">
+            <div class="xz-field xz-col-12 xz-col-sm-6"><label class="xz-label" for="dm-name">Your name</label><input class="xz-input" id="dm-name" name="name" autocomplete="name" required></div>
+            <div class="xz-field xz-col-12 xz-col-sm-6"><label class="xz-label" for="dm-email">Work email</label><input class="xz-input" id="dm-email" name="email" type="email" autocomplete="email" required></div>
+            <div class="xz-field xz-col-12 xz-col-sm-6"><label class="xz-label" for="dm-phone">Mobile</label><input class="xz-input" id="dm-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="98765 43210" required></div>
+            <div class="xz-field xz-col-12 xz-col-sm-6"><label class="xz-label" for="dm-org">School or company</label><input class="xz-input" id="dm-org" name="organisation" autocomplete="organization" required></div>
+            <div class="xz-field xz-col-12 xz-col-sm-6"><label class="xz-label" for="dm-size">Students</label><select class="xz-select" id="dm-size" name="students"><option>Under 500</option><option>500 to 2,000</option><option>2,000 to 10,000</option><option>Over 10,000</option></select></div>
+            <div class="xz-field xz-col-12 xz-col-sm-6"><label class="xz-label" for="dm-day">Day</label><input class="xz-input" id="dm-day" name="day" type="date" required></div>
+          </div>
+          <div class="xz-field">
+            <span class="xz-label" id="dm-time">Time</span>
+            <div class="xz-segmented xz-segmented--block" role="radiogroup" aria-labelledby="dm-time">
+              <label><input type="radio" name="time" value="morning" checked><span>10 am to 1 pm</span></label>
+              <label><input type="radio" name="time" value="afternoon"><span>2 pm to 5 pm</span></label>
+              <label><input type="radio" name="time" value="evening"><span>6 pm to 8 pm</span></label>
+            </div>
+          </div>
+          <button class="xz-btn xz-btn--primary xz-btn--block" type="submit">Book my demo</button>
+          <p class="xz-help" style="margin: 0">We confirm by email and WhatsApp within a working day.</p>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+```
+
+**Built from** [inputs](https://xsenze-ui.vercel.app/docs/forms/inputs.html), [segmented control](https://xsenze-ui.vercel.app/docs/forms/segmented.html).
+
+From the [section library](https://xsenze-ui.vercel.app/templates/sections/product.html) ([every section](https://xsenze-ui.vercel.app/docs/sections.html)). It needs only the main files.
+
+---
+
+# Savings calculator 1
+
+Sections › Product company. Page with live previews: https://xsenze-ui.vercel.app/docs/sections/roi-1.html
+
+
+Three sliders for a customer's own numbers and what they would save, updated as the sliders move. The sums are a short script in the section, easy to change.
+
+```html
+<section class="xz-band" aria-labelledby="roi-1-title">
+  <div class="xz-container">
+    <header class="xz-band__header">
+      <p class="xz-overline">Savings calculator</p>
+      <h2 class="xz-band__title" id="roi-1-title">What it saves <em>your office.</em></h2>
+      <p class="xz-band__lead">Move the sliders to your numbers. Estimates use what our schools saved in their first term.</p>
+    </header>
+    <div class="xz-grid" style="align-items: start" id="roi-1">
+      <form class="xz-card xz-col-12 xz-col-lg-7" onsubmit="return false">
+        <div class="xz-card__body xz-stack xz-gap-6">
+          <div class="xz-field"><label class="xz-label" for="roi-students">Students <output for="roi-students" class="xz-text-muted" data-roi-show="students"></output></label><input class="xz-slider" id="roi-students" name="students" type="range" min="100" max="5000" step="100" value="1200"></div>
+          <div class="xz-field"><label class="xz-label" for="roi-hours">Office hours a month on fees and attendance <output for="roi-hours" class="xz-text-muted" data-roi-show="hours"></output></label><input class="xz-slider" id="roi-hours" name="hours" type="range" min="10" max="300" step="5" value="120"></div>
+          <div class="xz-field"><label class="xz-label" for="roi-rate">Cost of an office hour, in ₹ <output for="roi-rate" class="xz-text-muted" data-roi-show="rate"></output></label><input class="xz-slider" id="roi-rate" name="rate" type="range" min="100" max="1000" step="50" value="300"></div>
+        </div>
+      </form>
+      <div class="xz-card xz-card--raised xz-col-12 xz-col-lg-5" aria-live="polite">
+        <div class="xz-card__body xz-stack xz-gap-4">
+          <div class="xz-stat"><div class="xz-stat__label">Hours saved a month</div><div class="xz-stat__value" data-roi-out="saved">84</div></div>
+          <div class="xz-stat"><div class="xz-stat__label">Saved a year</div><div class="xz-stat__value" data-roi-out="money">₹3,02,400</div></div>
+          <div class="xz-stat"><div class="xz-stat__label">The plan pays for itself in</div><div class="xz-stat__value" data-roi-out="payback">10 months</div></div>
+          <a class="xz-btn xz-btn--primary xz-btn--block" href="#">Book a demo with these numbers</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+  {
+    // Savings: 70% of the office hours go, at the hour's cost; the plan costs ₹18 a student a month.
+    const box = document.getElementById('roi-1');
+    const inr = (n) => '₹' + Math.round(n).toLocaleString('en-IN');
+    const run = () => {
+      const v = (name) => Number(box.querySelector(`[name="${name}"]`).value);
+      const saved = v('hours') * 0.7;
+      const money = saved * v('rate') * 12;
+      const plan = v('students') * 18 * 12;
+      box.querySelector('[data-roi-show="students"]').textContent = v('students').toLocaleString('en-IN');
+      box.querySelector('[data-roi-show="hours"]').textContent = v('hours');
+      box.querySelector('[data-roi-show="rate"]').textContent = inr(v('rate'));
+      box.querySelector('[data-roi-out="saved"]').textContent = Math.round(saved);
+      box.querySelector('[data-roi-out="money"]').textContent = inr(money);
+      box.querySelector('[data-roi-out="payback"]').textContent = money > 0 ? `${Math.max(1, Math.ceil((plan / money) * 12))} months` : '–';
+    };
+    box.addEventListener('input', run);
+    run();
+  }
+  </script>
+</section>
+```
+
+**Built from** [sliders](https://xsenze-ui.vercel.app/docs/forms/slider.html), [stat cards](https://xsenze-ui.vercel.app/docs/components/cards.html).
+
+From the [section library](https://xsenze-ui.vercel.app/templates/sections/product.html) ([every section](https://xsenze-ui.vercel.app/docs/sections.html)). It needs only the main files, and the short script inside it.
 
 ---
 

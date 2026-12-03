@@ -13,9 +13,12 @@ Built and in the [changelog](https://xsenze-ui.vercel.app/docs/changelog.html#un
 - Learning screens: a course page, a teacher's attendance day and a class leaderboard
 - Phone gestures: swipe actions on list rows, action sheets and pull to refresh, with a phone notices screen that uses all three
 - Every icon: all 2,055 Lucide icons in an optional file and as SVG files, on a searchable Icons page
+- Business charts: bars with a line, funnel, waterfall, gauge, heatmap and cohort, calendar, scatter and bubble, treemap and sankey
+- Product company sections: product tour, use cases, customer story, security and trust, plan table, book a demo and a savings calculator; and cookie consent
 
 ## Next
 
+- Gantt chart and org chart
 - Templates: onboarding, profile, list and detail, search results and inbox
 - Invoices and receipts, and CSV import
 

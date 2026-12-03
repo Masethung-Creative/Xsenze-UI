@@ -1,4 +1,4 @@
-// Scroll areas, the sidebar that folds to icons, the confirm dialog and the action sheet.
+// Scroll areas, the sidebar that folds to icons, the confirm dialog, the action sheet and the cookie consent.
 import { $$, ready, fire, esc, nextId, store } from './shared.js';
 
 let H = {};
@@ -142,8 +142,54 @@ export function actions(o = {}) {
   });
 }
 
+// ---------- cookie consent ----------
+// data-xz-consent on the banner (its value names the saved choice; default "xz-consent"). Buttons: data-xz-consent-accept,
+// -reject, -save (keeps the ticked boxes named inside it). The banner stays hidden once a choice is saved; a link with
+// data-xz-consent-open anywhere brings it back. Event xz:consent { choices }. Xsenze.consent.get() reads the choice.
+export const consent = {
+  get: (name = 'xz-consent') => store.get(name),
+  reset: (name = 'xz-consent') => store.remove(name),
+};
+function initConsent(root) {
+  for (const box of $$('[data-xz-consent]', root)) {
+    if (ready(box, 'Consent')) continue;
+    const key = box.getAttribute('data-xz-consent') || 'xz-consent';
+    const inline = box.classList.contains('xz-consent--inline');
+    const boxes = () => $$('input[type="checkbox"][name]', box);
+    const saved = store.get(key);
+    box.hidden = !!saved && !inline;
+    const save = (choices) => {
+      store.set(key, { ...choices, necessary: true, at: Date.now() });
+      if (!inline) box.hidden = true;
+      boxes().forEach((b) => (b.checked = !!choices[b.name]));
+      fire(box, 'xz:consent', { choices: { ...choices, necessary: true } });
+    };
+    box.addEventListener('click', (e) => {
+      if (e.target.closest('[data-xz-consent-accept]')) save(Object.fromEntries(boxes().map((b) => [b.name, true])));
+      else if (e.target.closest('[data-xz-consent-reject]')) save(Object.fromEntries(boxes().map((b) => [b.name, b.disabled && b.checked])));
+      else if (e.target.closest('[data-xz-consent-save]')) save(Object.fromEntries(boxes().map((b) => [b.name, b.checked])));
+    });
+    if (saved) boxes().forEach((b) => !b.disabled && (b.checked = !!saved[b.name]));
+  }
+}
+let consentLinks = false;
+function openConsent(e) {
+  const link = e.target.closest?.('[data-xz-consent-open]');
+  if (!link) return;
+  e.preventDefault();
+  const box = document.querySelector(link.getAttribute('data-xz-consent-open') || '[data-xz-consent]');
+  if (!box) return;
+  box.hidden = false;
+  box.querySelector('button, input, a')?.focus();
+}
+
 export function initLayout(root, helpers) {
   H = helpers || H;
   initScrollAreas(root);
+  initConsent(root);
+  if (!consentLinks) {
+    consentLinks = true;
+    document.addEventListener('click', openConsent);
+  }
   initSidebars(root);
 }

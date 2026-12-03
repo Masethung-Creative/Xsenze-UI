@@ -3,9 +3,10 @@
 // Browser: load dist/xsenze-charts.min.js after dist/xsenze.min.js.
 // Bundlers: import Xsenze from 'xsenze-ui'; import charts from 'xsenze-ui/charts'; Xsenze.use(charts);
 import { scaleOf, formatter, parseValue } from './scale.js';
+import { drawMore, MORE } from './more.js';
 import { $$, fire, nextId, esc, motionOn, onMotion, watch, perFrame, dirKey } from '../shared.js';
 
-const TYPES = ['bar', 'line', 'area', 'donut', 'pie', 'radar', 'radial'];
+const TYPES = ['bar', 'line', 'area', 'combo', 'donut', 'pie', 'radar', 'radial', ...MORE];
 const TAU = Math.PI * 2;
 const MAX_SLICES = 8;
 let ctx2d = null;
@@ -26,30 +27,38 @@ function readTable(table) {
   if (!head) return { labels: [], series: [] };
   const series = Array.from(head.cells)
     .slice(1)
-    .map((th, i) => ({ name: th.textContent.trim(), color: th.getAttribute('data-xz-color') || '', values: [], i }));
+    .map((th, i) => ({ name: th.textContent.trim(), color: th.getAttribute('data-xz-color') || '', as: th.getAttribute('data-xz-type') || '', axis: th.getAttribute('data-xz-axis') || '', format: th.getAttribute('data-xz-chart-format') || '', values: [], i }));
   const labels = [];
+  const totals = [];
+  const links = [];
   for (const tr of Array.from(table.tBodies[0]?.rows || [])) {
     const cells = Array.from(tr.cells);
     if (!cells.length) continue;
     labels.push(cells[0].textContent.trim());
+    totals.push(tr.hasAttribute('data-xz-total'));
+    if (cells.length > 2) links.push({ from: cells[0].textContent.trim(), to: cells[1].textContent.trim(), value: parseValue(cells[2].getAttribute('data-value') ?? cells[2].textContent) });
     series.forEach((s, i) => {
       const c = cells[i + 1];
       s.values.push(c ? parseValue(c.getAttribute('data-value') ?? c.textContent) : null);
     });
   }
-  return { labels, series };
+  return { labels, series, totals, links };
 }
 function normalize(data) {
   const labels = (data.labels || []).map(String);
   const series = (data.series || []).map((s, i) => ({
     name: String(s.name ?? `Series ${i + 1}`),
     color: colorOf(s.color, i),
+    as: s.as || s.type || '',
+    axis: s.axis || '',
+    format: s.format || '',
     values: labels.map((_, j) => {
       const v = s.values?.[j];
       return v == null || Number.isNaN(Number(v)) ? null : Number(v);
     }),
   }));
-  return { labels, series };
+  const links = (data.links || []).map((l) => ({ from: String(l.from), to: String(l.to), value: Number(l.value) || 0 }));
+  return { labels, series, totals: data.totals || [], links };
 }
 
 // ---------- shared tooltip ----------
@@ -97,6 +106,7 @@ function create(fig, options) {
   const cfg = {
     type,
     round: type === 'donut' || type === 'pie' || type === 'radial',
+    more: MORE.includes(type),
     stacked: expand || (options.stacked ?? flag('stacked')),
     expand,
     gradient: options.gradient ?? flag('gradient'),
@@ -172,7 +182,7 @@ function create(fig, options) {
   let active = null;
 
   // ---------- legend ----------
-  const keys = () => (cfg.round ? sliceList().map((s) => ({ name: s.label, color: s.color, key: s.key })) : data.series.map((s, i) => ({ name: s.name, color: s.color, key: i })));
+  const keys = () => (cfg.more ? [] : cfg.round ? sliceList().map((s) => ({ name: s.label, color: s.color, key: s.key })) : data.series.map((s, i) => ({ name: s.name, color: s.color, key: i })));
   const drawLegend = () => {
     const list = keys();
     legend.hidden = !cfg.legend || list.length < 2;
@@ -231,7 +241,7 @@ function create(fig, options) {
     svg.setAttribute('height', H);
     svg.classList.toggle('is-horizontal', cfg.horizontal);
     const visible = data.series.map((s, i) => ({ ...s, i })).filter((s) => !hidden.has(s.i));
-    const hasData = cfg.round ? sliceList().some((s) => s.value > 0 && !hidden.has(s.key)) : visible.some((s) => s.values.some((v) => v != null));
+    const hasData = cfg.more ? (type === 'sankey' ? data.links.some((l) => l.value > 0) : data.series.some((s) => s.values.some((v) => v != null))) : cfg.round ? sliceList().some((s) => s.value > 0 && !hidden.has(s.key)) : visible.some((s) => s.values.some((v) => v != null));
     fig.classList.toggle('is-empty', !hasData);
     if (!hasData) {
       geom = null;
@@ -239,13 +249,20 @@ function create(fig, options) {
       svg.setAttribute('aria-label', `${caption?.textContent.trim() || 'Chart'}. ${cfg.empty}`);
       return;
     }
-    svg.innerHTML = type === 'radial' ? drawRadial(W, H) : cfg.round ? drawRound(W, H) : type === 'radar' ? drawRadar(W, H, visible, font) : drawCartesian(W, H, visible, font, radius);
+    svg.innerHTML = cfg.more ? drawBusiness(W, H, font) : type === 'radial' ? drawRadial(W, H) : cfg.round ? drawRound(W, H) : type === 'radar' ? drawRadar(W, H, visible, font) : drawCartesian(W, H, visible, font, radius);
     svg.setAttribute('aria-label', summary());
     if (active) showActive(false);
   }
 
+  function drawBusiness(W, H, font) {
+    const res = drawMore(type, W, H, { data, cfg, esc, fmt, axisFmt, pct, textWidth, font, colorOf, arcPath, attr });
+    geom = { kind: 'boxes', parts: res.parts, step: res.step || [1, 0], first: res.first || 0, what: res.what };
+    return `${res.out}<g class="xz-chart__focus" aria-hidden="true"></g>`;
+  }
+
   function summary() {
     const name = caption?.textContent.trim() || 'Chart';
+    if (cfg.more) return `${name}. ${type} chart, ${geom?.what || ''}. Use the arrow keys to read each value.`;
     const kind = cfg.round || type === 'radar' ? `${type} chart` : `${cfg.horizontal ? 'horizontal ' : ''}${cfg.expand ? '100% stacked ' : cfg.stacked ? 'stacked ' : ''}${type} chart`;
     const what = cfg.round ? `${sliceList().length} ${type === 'radial' ? 'rings' : 'parts'}` : `${data.labels.length} points, ${data.series.length} series`;
     return `${name}. ${kind}, ${what}. Use the arrow keys to read each value.`;
@@ -258,6 +275,10 @@ function create(fig, options) {
       const totals = data.labels.map((_, i) => visible.reduce((t, s) => t + Math.max(0, s.values[i] ?? 0), 0));
       visible = visible.map((s) => ({ ...s, raw: s.values, values: s.values.map((v, i) => (v == null || !totals[i] ? null : Math.max(0, v) / totals[i])) }));
     }
+    // Bars with lines: a line marked data-xz-axis="end" gets its own scale on the end side, such as growth in % beside revenue.
+    const combo = cfg.type === 'combo';
+    const ends = combo ? visible.filter((s) => s.as === 'line' && s.axis === 'end') : [];
+    const main = combo ? visible.filter((s) => !ends.includes(s)) : visible;
     // value range
     let lo = Infinity;
     let hi = -Infinity;
@@ -265,7 +286,7 @@ function create(fig, options) {
       if (cfg.stacked && cfg.type !== 'line') {
         let pos = 0;
         let neg = 0;
-        for (const s of visible) {
+        for (const s of main) {
           const v = s.values[i] ?? 0;
           if (v >= 0) pos += v;
           else neg += v;
@@ -273,13 +294,16 @@ function create(fig, options) {
         lo = Math.min(lo, neg);
         hi = Math.max(hi, pos);
       } else
-        for (const s of visible) {
+        for (const s of main) {
           const v = s.values[i];
           if (v == null) continue;
           lo = Math.min(lo, v);
           hi = Math.max(hi, v);
         }
     }
+    const endVals = ends.flatMap((s) => s.values).filter((v) => v != null);
+    const sc2 = endVals.length ? scaleOf(Math.min(...endVals), Math.max(...endVals), { count: Math.max(3, Math.min(6, Math.floor(H / 56))), zero: true }) : null;
+    const fmt2 = sc2 ? formatter(ends[0].format || fmtName, { axis: true }) : null;
     if (cfg.min != null) lo = cfg.min;
     if (cfg.max != null) hi = cfg.max;
     if (cfg.expand) [lo, hi] = [0, 1];
@@ -298,11 +322,12 @@ function create(fig, options) {
       y1 = H - 22;
     } else {
       x0 = Math.ceil(Math.max(...tickText.map((t) => textWidth(t, font)))) + 12;
-      x1 = W - pad;
+      x1 = W - pad - (sc2 ? Math.ceil(Math.max(...sc2.ticks.map((t) => textWidth(fmt2(t), font)))) + 10 : 0);
       y0 = pad + 4;
       y1 = H - 24;
     }
     const span = sc.hi - sc.lo || 1;
+    const val2 = sc2 ? (v) => y1 - ((v - sc2.lo) / (sc2.hi - sc2.lo || 1)) * (y1 - y0) : null;
     const val = cfg.horizontal ? (v) => x0 + ((v - sc.lo) / span) * (x1 - x0) : (v) => y1 - ((v - sc.lo) / span) * (y1 - y0);
     const band = ((cfg.horizontal ? y1 - y0 : x1 - x0) / Math.max(1, n));
     const bandStart = (i) => (cfg.horizontal ? y0 : x0) + i * band;
@@ -315,6 +340,7 @@ function create(fig, options) {
       if (cfg.horizontal) out += `<line x1="${p}" x2="${p}" y1="${y0}" y2="${y1}"${t === 0 ? ' class="is-zero"' : ''}/><text x="${p}" y="${H - 6}" text-anchor="middle">${esc(tickText[k])}</text>`;
       else out += `<line x1="${x0}" x2="${x1}" y1="${p}" y2="${p}"${t === 0 ? ' class="is-zero"' : ''}/><text x="${x0 - 8}" y="${p}" text-anchor="end" dominant-baseline="middle">${esc(tickText[k])}</text>`;
     });
+    if (sc2) sc2.ticks.forEach((t) => (out += `<text x="${x1 + 8}" y="${round(val2(t))}" dominant-baseline="middle">${esc(fmt2(t))}</text>`));
     out += '</g>';
     // category axis: thin out labels that would overlap
     const step = cfg.horizontal ? Math.max(1, Math.ceil(16 / band)) : Math.max(1, Math.ceil((catWidth + 12) / band));
@@ -327,14 +353,15 @@ function create(fig, options) {
     out += '</g>';
 
     const cats = data.labels.map((label, i) => ({ label, i, at: center(i), band: [bandStart(i), bandStart(i) + band], items: [] }));
-    if (cfg.type === 'bar') {
+    if (cfg.type === 'bar' || combo) {
+      const bars = combo ? visible.filter((s) => s.as !== 'line') : visible;
       const inner = band * 0.72;
-      const groups = cfg.stacked ? 1 : visible.length;
+      const groups = cfg.stacked ? 1 : bars.length;
       const gap = groups > 1 ? Math.min(4, inner * 0.08) : 0;
       const bw = Math.max(1, (inner - gap * (groups - 1)) / groups);
       const pos = new Array(n).fill(0);
       const neg = new Array(n).fill(0);
-      visible.forEach((s, k) => {
+      bars.forEach((s, k) => {
         out += `<g class="xz-chart__series" style="--_c:${s.color}">`;
         s.values.forEach((v, i) => {
           if (v == null) return;
@@ -359,16 +386,18 @@ function create(fig, options) {
         });
         out += '</g>';
       });
-    } else {
-      // line and area
+    }
+    if (cfg.type !== 'bar') {
+      // line and area, and the lines of a combo
       const stackedArea = cfg.type === 'area' && cfg.stacked;
       const acc = new Array(n).fill(0);
-      const layers = visible.map((s) => {
+      const layers = (combo ? visible.filter((s) => s.as === 'line') : visible).map((s) => {
+        const at = s.axis === 'end' && val2 ? val2 : val;
         const pts = s.values.map((v, i) => {
           if (v == null) return null;
           const from = stackedArea ? acc[i] : 0;
           if (stackedArea) acc[i] += v;
-          return { x: center(i), y: val(from + v), base: val(from), v, i };
+          return { x: center(i), y: at(from + v), base: at(from), v, i };
         });
         return { s, pts };
       });
@@ -391,7 +420,7 @@ function create(fig, options) {
         for (const p of pts) {
           if (!p) continue;
           if (showPoints) out += pointShape(p.x, p.y, cfg.patterns ? k % 4 : 0, 'xz-chart__point');
-          cats[p.i].items.push({ s: s.i, name: s.name, color: s.color, value: p.v, raw: s.raw?.[p.i], x: p.x, y: p.y });
+          cats[p.i].items.push({ s: s.i, name: s.name, color: s.color, value: p.v, raw: s.raw?.[p.i], x: p.x, y: p.y, line: true, fmt: s.format ? formatter(s.format) : null });
         }
         out += '</g>';
       });
@@ -523,7 +552,16 @@ function create(fig, options) {
     let say = '';
     let px;
     let py;
-    if (geom.parts) {
+    if (geom.kind === 'boxes') {
+      const p = geom.parts[active.i];
+      if (!p) return hideTip();
+      const v = p.value == null ? 'no value' : fmt(p.value);
+      html = `<div class="xz-chart-tip__row"><i style="--_c:${p.color}"></i><span>${esc(p.label)}</span><b>${esc(p.value == null ? '–' : v)}</b></div>${p.meta ? `<div class="xz-chart-tip__meta">${esc(p.meta)}</div>` : ''}`;
+      say = `${p.label}, ${v}${p.meta ? `, ${p.meta}` : ''}`;
+      f.innerHTML = p.focus || '';
+      px = box.left + p.x;
+      py = box.top + p.y;
+    } else if (geom.parts) {
       // donut, pie and radial bars
       const p = geom.parts[active.i];
       if (!p) return hideTip();
@@ -538,7 +576,7 @@ function create(fig, options) {
       if (!c) return hideTip();
       const items = c.items;
       const pick = active.s != null ? items.find((it) => it.s === active.s) : null;
-      const shown = (it) => fmt(it.raw ?? it.value) + (it.raw != null ? ` · ${pct(it.value)}` : '');
+      const shown = (it) => (it.fmt || fmt)(it.raw ?? it.value) + (it.raw != null ? ` · ${pct(it.value)}` : '');
       html = `<div class="xz-chart-tip__title">${esc(c.label)}</div>${items.map((it) => `<div class="xz-chart-tip__row${pick && pick.s !== it.s ? ' is-quiet' : ''}"><i style="--_c:${it.color}"></i><span>${esc(it.name)}</span><b>${esc(shown(it))}</b></div>`).join('')}`;
       if (geom.total && items.length > 1) html += `<div class="xz-chart-tip__meta">Total ${esc(fmt(items.reduce((t, it) => t + (it.raw ?? it.value), 0)))}</div>`;
       const read = pick ? [pick] : items;
@@ -546,8 +584,8 @@ function create(fig, options) {
       const far = (it) => Math.hypot(it.x - geom.cx, it.y - geom.cy);
       // a band behind the category, or a guide line, and rings on the points
       f.innerHTML =
-        (geom.kind === 'radar' ? `<line class="xz-chart__guide" x1="${geom.cx}" y1="${geom.cy}" x2="${round(c.x)}" y2="${round(c.y)}"/>` : geom.horizontal ? `<rect class="xz-chart__band" x="${geom.x0}" y="${c.band[0]}" width="${geom.x1 - geom.x0}" height="${c.band[1] - c.band[0]}"/>` : cfg.type === 'bar' ? `<rect class="xz-chart__band" x="${c.band[0]}" y="${geom.y0}" width="${c.band[1] - c.band[0]}" height="${geom.y1 - geom.y0}"/>` : `<line class="xz-chart__guide" x1="${c.at}" x2="${c.at}" y1="${geom.y0}" y2="${geom.y1}"/>`) +
-        (cfg.type === 'bar' ? '' : items.map((it) => `<circle class="xz-chart__hit" cx="${it.x}" cy="${it.y}" r="5" style="--_c:${it.color}"/>`).join(''));
+        (geom.kind === 'radar' ? `<line class="xz-chart__guide" x1="${geom.cx}" y1="${geom.cy}" x2="${round(c.x)}" y2="${round(c.y)}"/>` : geom.horizontal ? `<rect class="xz-chart__band" x="${geom.x0}" y="${c.band[0]}" width="${geom.x1 - geom.x0}" height="${c.band[1] - c.band[0]}"/>` : cfg.type === 'bar' || cfg.type === 'combo' ? `<rect class="xz-chart__band" x="${c.band[0]}" y="${geom.y0}" width="${c.band[1] - c.band[0]}" height="${geom.y1 - geom.y0}"/>` : `<line class="xz-chart__guide" x1="${c.at}" x2="${c.at}" y1="${geom.y0}" y2="${geom.y1}"/>`) +
+        (cfg.type === 'bar' ? '' : items.filter((it) => it.line).map((it) => `<circle class="xz-chart__hit" cx="${it.x}" cy="${it.y}" r="5" style="--_c:${it.color}"/>`).join(''));
       // The tooltip sits by the chosen point, or by the highest (or, on a radar, the outermost) point of the category.
       const anchor = pick || items.reduce((m, it) => (geom.kind === 'radar' ? (far(it) > far(m) ? it : m) : geom.horizontal ? (it.x > m.x ? it : m) : it.y < m.y ? it : m), items[0] || { x: c.x ?? c.at, y: c.y ?? geom.y0 });
       px = box.left + anchor.x;
@@ -568,8 +606,11 @@ function create(fig, options) {
     let { i = -1, s = null } = active || {};
     if (dir || e.key === 'Home' || e.key === 'End') {
       e.preventDefault();
-      i = e.key === 'Home' ? 0 : e.key === 'End' ? n - 1 : Math.max(0, Math.min(n - 1, i + (dir === 'next' ? 1 : -1)));
-      if (i < 0) i = 0;
+      const st = geom.step?.[0] || 1;
+      i = e.key === 'Home' ? 0 : e.key === 'End' ? n - 1 : Math.max(0, Math.min(n - 1, i < 0 ? 0 : i + (dir === 'next' ? st : -st)));
+    } else if ((e.key === 'ArrowUp' || e.key === 'ArrowDown') && geom.step?.[1]) {
+      e.preventDefault();
+      i = Math.max(0, Math.min(n - 1, Math.max(0, i) + (e.key === 'ArrowDown' ? 1 : -1) * geom.step[1]));
     } else if ((e.key === 'ArrowUp' || e.key === 'ArrowDown') && geom.cats) {
       e.preventDefault();
       const list = seriesAt(Math.max(0, i));
@@ -586,7 +627,7 @@ function create(fig, options) {
   });
   svg.addEventListener('focus', () => {
     if (!active && count()) {
-      active = { i: 0, s: null };
+      active = { i: geom.first || 0, s: null };
       showActive();
     }
   });
@@ -596,6 +637,10 @@ function create(fig, options) {
   });
   const pointAt = (e) => {
     if (!geom) return null;
+    if (geom.kind === 'boxes') {
+      const hit = e.target.closest?.('[data-i]');
+      return hit ? { i: Number(hit.getAttribute('data-i')), s: null } : null;
+    }
     const box = svg.getBoundingClientRect();
     const x = e.clientX - box.left;
     const y = e.clientY - box.top;

@@ -2923,9 +2923,51 @@ var Xsenze = (() => {
       dlg.showModal();
     });
   }
+  var consent = {
+    get: (name = "xz-consent") => store.get(name),
+    reset: (name = "xz-consent") => store.remove(name)
+  };
+  function initConsent(root2) {
+    for (const box2 of $$("[data-xz-consent]", root2)) {
+      if (ready(box2, "Consent")) continue;
+      const key = box2.getAttribute("data-xz-consent") || "xz-consent";
+      const inline = box2.classList.contains("xz-consent--inline");
+      const boxes = () => $$('input[type="checkbox"][name]', box2);
+      const saved = store.get(key);
+      box2.hidden = !!saved && !inline;
+      const save = (choices) => {
+        store.set(key, { ...choices, necessary: true, at: Date.now() });
+        if (!inline) box2.hidden = true;
+        boxes().forEach((b) => b.checked = !!choices[b.name]);
+        fire(box2, "xz:consent", { choices: { ...choices, necessary: true } });
+      };
+      box2.addEventListener("click", (e) => {
+        if (e.target.closest("[data-xz-consent-accept]")) save(Object.fromEntries(boxes().map((b) => [b.name, true])));
+        else if (e.target.closest("[data-xz-consent-reject]")) save(Object.fromEntries(boxes().map((b) => [b.name, b.disabled && b.checked])));
+        else if (e.target.closest("[data-xz-consent-save]")) save(Object.fromEntries(boxes().map((b) => [b.name, b.checked])));
+      });
+      if (saved) boxes().forEach((b) => !b.disabled && (b.checked = !!saved[b.name]));
+    }
+  }
+  var consentLinks = false;
+  function openConsent(e) {
+    var _a, _b, _c;
+    const link = (_b = (_a = e.target).closest) == null ? void 0 : _b.call(_a, "[data-xz-consent-open]");
+    if (!link) return;
+    e.preventDefault();
+    const box2 = document.querySelector(link.getAttribute("data-xz-consent-open") || "[data-xz-consent]");
+    if (!box2) return;
+    box2.hidden = false;
+    (_c = box2.querySelector("button, input, a")) == null ? void 0 : _c.focus();
+  }
   function initLayout(root2, helpers2) {
     H = helpers2 || H;
     initScrollAreas(root2);
+    initConsent(root2);
+    if (!consentLinks) {
+      consentLinks = true;
+      document.addEventListener("click", openConsent);
+    }
     initSidebars(root2);
   }
 
@@ -4314,6 +4356,7 @@ var Xsenze = (() => {
     sheet: { open: openDialog2, close: closeDialog2 },
     confirm,
     actions,
+    consent,
     toast,
     validate,
     format: format_exports,
