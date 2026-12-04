@@ -16,15 +16,15 @@
   }
  ],
  "guide": "# Before and after\n\nComponents › Media. Needs xsenze-tools.min.css and xsenze-tools.min.js as well as the main files. Page with live previews: https://xsenze-ui.vercel.app/docs/components/before-after.html\n\nTwo pictures in one frame with a line between them: a scan before and after clean-up, a photo before and after a filter, a design before and after feedback. Drag anywhere on the picture, or focus it and use the arrow keys, Home and End. Without the script the two pictures sit side by side.\n\n> See also: Compares two pictures. To compare options, such as plans or prices, use [Compare](https://xsenze-ui.vercel.app/docs/blocks.html#compare) in Blocks.\n\n```html\n<figure class=\"xz-beforeafter\" data-xz-beforeafter data-xz-before=\"Scanned\" data-xz-after=\"Cleaned\" aria-label=\"Answer sheet, scanned and cleaned\" style=\"max-width: 40rem\">\n  <img src=\"media/scan-before.svg\" alt=\"Answer sheet as scanned: yellowed paper and faint pencil\">\n  <img src=\"media/scan-after.svg\" alt=\"The same sheet cleaned: white paper and dark ink\">\n  <figcaption>Drag the line, or focus the picture and use the arrow keys.</figcaption>\n</figure>\n```\n\n| Class or attribute | What it does |\n| --- | --- |\n| `xz-beforeafter` + `data-xz-beforeafter` | On a `figure` with two pictures (`img`, `picture`, `video` or `svg`) of the same shape, and an optional `figcaption`. Give it an `aria-label`. |\n| `data-xz-before`, `data-xz-after` | The two tags. \"Before\" and \"After\" unless set. |\n| `data-xz-start=\"30\"` | Where the line starts, in per cent. 50 unless set. |\n| `xz:compare` | Fires as the line moves, with `event.detail.position`. |\n| `element.xzBeforeafter` | `set(30)` and `get()`. |\n",
- "version": "0.14.0",
+ "version": "0.15.0",
  "files": {
   "css": [
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css",
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-tools.min.css"
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.css",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze-tools.min.css"
   ],
   "js": [
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js",
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-tools.min.js"
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.js",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze-tools.min.js"
   ]
  }
 }

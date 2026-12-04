@@ -10,7 +10,7 @@ Design tokens, CSS components and small behaviours for Xsenze products. It works
 - WCAG 2.2 AA contrast, tested by a script on every build
 - Indian formats: ₹, lakh and crore grouping, day-first dates
 
-Version 0.14.0 covers Phase 1 (foundation and core), the first two parts of Phase 2 (new foundations, advanced form controls, the Create page and 13 components), landing page blocks, the high-priority additions (a command palette, charts, a stronger data table, long-text styles, CDN links and docs search), components for learning platforms (a calendar month view, hover card, timeline, tree view, chat and quiz), a tools pack for settings pages, editors, print set-ups, colour and maths, docs with a live preview for every part, in light and dark, grouped by family, and every part a complete interface kit needs, listed from A to Z on the All parts page, an optional effects pack (78 effects) for portfolio and product pages, a library of 66 website sections and 43 app screens with a page builder, 12 ready themes, an AI kit for coding tools, the `xsenze` command to add sections to a project and check a page, right-to-left pages for Urdu and Arabic, and page transitions. See [CHANGELOG.md](CHANGELOG.md) for details and [ROADMAP.md](ROADMAP.md) for what comes next.
+Version 0.15.0 covers Phase 1 (foundation and core), the first two parts of Phase 2 (new foundations, advanced form controls, the Create page and 13 components), landing page blocks, the high-priority additions (a command palette, charts, a stronger data table, long-text styles, CDN links and docs search), components for learning platforms (a calendar month view, hover card, timeline, tree view, chat and quiz), a tools pack for settings pages, editors, print set-ups, colour and maths, docs with a live preview for every part, in light and dark, grouped by family, and every part a complete interface kit needs, listed from A to Z on the All parts page, an optional effects pack (78 effects) for portfolio and product pages, a library of 66 website sections and 43 app screens with a page builder, 12 ready themes, an AI kit for coding tools, the `xsenze` command to add sections to a project and check a page, right-to-left pages for Urdu and Arabic, page transitions, learning pieces and screens, phone gestures, every Lucide icon, business charts, sections for product companies, cookie consent, and an MCP server and JSON registry for AI coding tools. See [CHANGELOG.md](CHANGELOG.md) for details and [ROADMAP.md](ROADMAP.md) for what comes next.
 
 Documentation: <https://xsenze-ui.vercel.app/docs/>
 
@@ -24,8 +24,8 @@ Add two tags to any HTML or PHP page. They load the kit from jsDelivr, straight 
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css">
-  <script src="https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js" defer></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.css">
+  <script src="https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.js" defer></script>
 </head>
 <body>
   <main class="xz-container">
@@ -42,7 +42,7 @@ On pages with charts, add `xsenze-charts.min.js` from the same address after the
 With npm, install the release from GitHub; the import name is `xsenze-ui`:
 
 ```bash
-npm install github:Masethung-Creative/Xsenze-UI#v0.14.0
+npm install github:Masethung-Creative/Xsenze-UI#v0.15.0
 ```
 
 The optional parts are added with `Xsenze.use()`:
@@ -129,7 +129,7 @@ tests/                  Pages for checking behaviour in a browser
 The kit has an MCP server, so a coding tool can search the parts, read their markup and settings, find icons and tokens, and check a page. For Claude Code:
 
 ```sh
-claude mcp add xsenze -- npx -y -p github:Masethung-Creative/Xsenze-UI#v0.14.0 xsenze mcp
+claude mcp add xsenze -- npx -y -p github:Masethung-Creative/Xsenze-UI#v0.15.0 xsenze mcp
 ```
 
 Other tools take the same command (`npx` with those arguments) in their MCP settings; in a project that already has the kit installed, it is `npx xsenze mcp`. The same parts are in `dist/registry/` as JSON, and every docs page has a Markdown copy listed in [llms.txt](https://xsenze-ui.vercel.app/docs/llms.txt). See [For AI tools](https://xsenze-ui.vercel.app/docs/ai.html).

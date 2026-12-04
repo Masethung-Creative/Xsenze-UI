@@ -8,13 +8,13 @@
  "docs": "https://xsenze-ui.vercel.app/docs/sections/careers-1.html",
  "markdown": "https://xsenze-ui.vercel.app/docs/sections/careers-1.md",
  "html": "<section class=\"xz-band\" aria-labelledby=\"careers-1-title\">\n  <div class=\"xz-container\">\n    <header class=\"xz-band__header\">\n      <p class=\"xz-overline\">Careers</p>\n      <h2 class=\"xz-band__title\" id=\"careers-1-title\">Work on software <em>teachers like.</em></h2>\n      <p class=\"xz-band__lead\">We hire people who have worked in or with schools. Salaries are listed on every role.</p>\n    </header>\n    <ul class=\"xz-list xz-list--boxed\" aria-label=\"Open roles\" style=\"max-width: 52rem; margin-inline: auto\">\n      <li class=\"xz-list__item\">\n        <span class=\"xz-list__media\"><i data-xz-icon=\"briefcase\"></i></span>\n        <div class=\"xz-list__body\"><div class=\"xz-list__title\">Frontend developer</div><div class=\"xz-list__text\"><span class=\"xz-badge\">Engineering</span> <span class=\"xz-badge xz-badge--info\">Full time</span> <i data-xz-icon=\"map-pin\" data-size=\"sm\"></i> Bengaluru or remote</div></div>\n        <div class=\"xz-list__actions\"><a class=\"xz-btn xz-btn--sm\" href=\"#\">Apply</a></div>\n      </li>\n      <li class=\"xz-list__item\">\n        <span class=\"xz-list__media\"><i data-xz-icon=\"briefcase\"></i></span>\n        <div class=\"xz-list__body\"><div class=\"xz-list__title\">School success manager</div><div class=\"xz-list__text\"><span class=\"xz-badge\">Schools</span> <span class=\"xz-badge xz-badge--info\">Full time</span> <i data-xz-icon=\"map-pin\" data-size=\"sm\"></i> Pune</div></div>\n        <div class=\"xz-list__actions\"><a class=\"xz-btn xz-btn--sm\" href=\"#\">Apply</a></div>\n      </li>\n      <li class=\"xz-list__item\">\n        <span class=\"xz-list__media\"><i data-xz-icon=\"briefcase\"></i></span>\n        <div class=\"xz-list__body\"><div class=\"xz-list__title\">Support associate, Tamil and English</div><div class=\"xz-list__text\"><span class=\"xz-badge\">Support</span> <span class=\"xz-badge xz-badge--info\">Full time</span> <i data-xz-icon=\"map-pin\" data-size=\"sm\"></i> Chennai</div></div>\n        <div class=\"xz-list__actions\"><a class=\"xz-btn xz-btn--sm\" href=\"#\">Apply</a></div>\n      </li>\n      <li class=\"xz-list__item\">\n        <span class=\"xz-list__media\"><i data-xz-icon=\"briefcase\"></i></span>\n        <div class=\"xz-list__body\"><div class=\"xz-list__title\">Content writer, Hindi</div><div class=\"xz-list__text\"><span class=\"xz-badge\">Marketing</span> <span class=\"xz-badge xz-badge--info\">Part time</span> <i data-xz-icon=\"map-pin\" data-size=\"sm\"></i> Remote</div></div>\n        <div class=\"xz-list__actions\"><a class=\"xz-btn xz-btn--sm\" href=\"#\">Apply</a></div>\n      </li>\n    </ul>\n  </div>\n</section>",
- "version": "0.14.0",
+ "version": "0.15.0",
  "files": {
   "css": [
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css"
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.css"
   ],
   "js": [
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js"
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.js"
   ]
  }
 }

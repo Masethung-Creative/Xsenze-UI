@@ -16,15 +16,15 @@
   }
  ],
  "guide": "# Voice input\n\nEffects › Buttons and fields. Page with live previews: https://xsenze-ui.vercel.app/docs/effects/voice-input.html\n\nA microphone button beside a field that writes what is said into it, with a sound wave while it listens. It shows only where the browser can listen, and Indian English is the default.\n\n```html\n<div class=\"xz-field\" style=\"width: min(100%, 28rem)\">\n  <label class=\"xz-label\" for=\"vi-q\">Ask the help desk</label>\n  <div class=\"xz-row xz-gap-2 xz-voice\">\n    <input class=\"xz-input\" id=\"vi-q\" type=\"text\" placeholder=\"Type or speak your question\">\n    <button class=\"xz-btn xz-btn--icon\" type=\"button\" data-xz-voice=\"#vi-q\" aria-label=\"Speak your question\"><i data-xz-icon=\"mic\"></i></button>\n  </div>\n</div>\n```\n\n| Class or attribute | Use |\n| --- | --- |\n| `xz-voice` | On the row that holds the field and the button. |\n| `data-xz-voice` | On the button: a selector for the field to fill. |\n| `lang` | On the button, to listen in another language, such as `hi-IN`. |\n| `xz:voice` | Event with `{ text }` when a phrase is finished. |\n\nThe browser asks before it uses the microphone. Typing always works; the button is an extra.\n",
- "version": "0.14.0",
+ "version": "0.15.0",
  "files": {
   "css": [
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css",
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-fx.min.css"
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.css",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze-fx.min.css"
   ],
   "js": [
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js",
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-fx.min.js"
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.js",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze-fx.min.js"
   ]
  }
 }

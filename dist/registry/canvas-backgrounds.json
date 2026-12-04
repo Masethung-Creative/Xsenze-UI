@@ -16,15 +16,15 @@
   }
  ],
  "guide": "# Canvas backgrounds\n\nEffects › Backgrounds. Page with live previews: https://xsenze-ui.vercel.app/docs/effects/canvas-backgrounds.html\n\nLight moving backgrounds drawn on a canvas behind a box: soft waves, flowing lines or a surface of dots. They use the text colour and the brand orange, so they suit both themes.\n\n```html\n<div class=\"xz-grid\" style=\"width: 100%\">\n  <div class=\"xz-col-12 xz-col-md-4\" data-xz-canvasbg=\"waves\" style=\"min-height: 12rem; display: grid; place-items: end start; padding: var(--xz-space-4); border: 1px solid var(--xz-border); border-radius: var(--xz-radius-surface)\"><strong>Waves</strong></div>\n  <div class=\"xz-col-12 xz-col-md-4\" data-xz-canvasbg=\"lines\" style=\"min-height: 12rem; display: grid; place-items: end start; padding: var(--xz-space-4); border: 1px solid var(--xz-border); border-radius: var(--xz-radius-surface)\"><strong>Flowing lines</strong></div>\n  <div class=\"xz-col-12 xz-col-md-4\" data-xz-canvasbg=\"dots\" style=\"min-height: 12rem; display: grid; place-items: end start; padding: var(--xz-space-4); border: 1px solid var(--xz-border); border-radius: var(--xz-radius-surface)\"><strong>Dotted surface</strong></div>\n</div>\n```\n\n| Class or attribute | Use |\n| --- | --- |\n| `data-xz-canvasbg` | On the box: `waves`, `lines` or `dots`. Its content stays on top. |\n\nThey draw only while on screen. With less motion they show one still frame.\n",
- "version": "0.14.0",
+ "version": "0.15.0",
  "files": {
   "css": [
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css",
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-fx.min.css"
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.css",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze-fx.min.css"
   ],
   "js": [
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js",
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-fx.min.js"
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.js",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze-fx.min.js"
   ]
  }
 }

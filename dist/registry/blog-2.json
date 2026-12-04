@@ -8,13 +8,13 @@
  "docs": "https://xsenze-ui.vercel.app/docs/sections/blog-2.html",
  "markdown": "https://xsenze-ui.vercel.app/docs/sections/blog-2.md",
  "html": "<section class=\"xz-band xz-band--muted\" aria-labelledby=\"blog-2-title\">\n  <div class=\"xz-container\">\n    <h2 class=\"xz-h2\" id=\"blog-2-title\">Latest articles</h2>\n    <div class=\"xz-grid\" style=\"align-items: start\">\n      <article class=\"xz-card xz-card--interactive xz-col-12 xz-col-lg-7\">\n        <div class=\"xz-card__media\"><img src=\"https://xsenze-ui.vercel.app/docs/media/cover-finance.svg\" alt=\"\" width=\"800\" height=\"450\" loading=\"lazy\"></div>\n        <div class=\"xz-card__body\">\n          <p class=\"xz-card__eyebrow\">Fees</p>\n          <h3 class=\"xz-card__title\"><a href=\"#\">How to set instalments parents can keep up with</a></h3>\n          <div class=\"xz-card__meta\"><span><i data-xz-icon=\"clock\" data-size=\"sm\"></i> 8 min read</span><span>28 Nov 2026</span></div>\n        </div>\n      </article>\n      <ul class=\"xz-list xz-col-12 xz-col-lg-5\" aria-label=\"More articles\">\n        <li class=\"xz-list__item\"><div class=\"xz-list__body\"><a class=\"xz-list__title xz-link xz-link--quiet\" href=\"#\">An admissions page that answers the four questions parents ask</a><div class=\"xz-list__text\">Admissions · 21 Nov 2026 · 6 min read</div></div></li>\n        <li class=\"xz-list__item\"><div class=\"xz-list__body\"><a class=\"xz-list__title xz-link xz-link--quiet\" href=\"#\">What 1,200 schools taught us about report cards</a><div class=\"xz-list__text\">Results · 14 Nov 2026 · 10 min read</div></div></li>\n        <li class=\"xz-list__item\"><div class=\"xz-list__body\"><a class=\"xz-list__title xz-link xz-link--quiet\" href=\"#\">Running a timed online test on school wifi</a><div class=\"xz-list__text\">Exams · 7 Nov 2026 · 5 min read</div></div></li>\n        <li class=\"xz-list__item\"><div class=\"xz-list__body\"><a class=\"xz-list__title xz-link xz-link--quiet\" href=\"#\">One hour of training that office staff actually remember</a><div class=\"xz-list__text\">Staff · 31 Oct 2026 · 4 min read</div></div></li>\n      </ul>\n    </div>\n  </div>\n</section>",
- "version": "0.14.0",
+ "version": "0.15.0",
  "files": {
   "css": [
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css"
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.css"
   ],
   "js": [
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js"
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.js"
   ]
  }
 }

@@ -8,13 +8,13 @@
  "docs": "https://xsenze-ui.vercel.app/docs/sections/banner-1.html",
  "markdown": "https://xsenze-ui.vercel.app/docs/sections/banner-1.md",
  "html": "<div class=\"xz-banner xz-banner--accent\" role=\"region\" aria-label=\"Announcement\">\n  <span><strong>New:</strong> results and report cards for CBSE and state boards are live.</span>\n  <a href=\"#\">See what changed</a>\n  <button class=\"xz-banner__close\" type=\"button\" data-xz-dismiss aria-label=\"Dismiss\"><i data-xz-icon=\"x\" data-size=\"sm\"></i></button>\n</div>",
- "version": "0.14.0",
+ "version": "0.15.0",
  "files": {
   "css": [
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css"
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.css"
   ],
   "js": [
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js"
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.js"
   ]
  }
 }

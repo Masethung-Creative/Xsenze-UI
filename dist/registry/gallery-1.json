@@ -8,13 +8,13 @@
  "docs": "https://xsenze-ui.vercel.app/docs/sections/gallery-1.html",
  "markdown": "https://xsenze-ui.vercel.app/docs/sections/gallery-1.md",
  "html": "<section class=\"xz-band\" aria-labelledby=\"gallery-1-title\">\n  <div class=\"xz-container\">\n    <header class=\"xz-band__header\">\n      <p class=\"xz-overline\">Campus</p>\n      <h2 class=\"xz-band__title\" id=\"gallery-1-title\">Take a look <em>around.</em></h2>\n      <p class=\"xz-band__lead\">Press a picture to see it larger. Use the arrow keys to move between them.</p>\n    </header>\n    <div class=\"xz-gallery\" data-xz-lightbox>\n      <a href=\"https://xsenze-ui.vercel.app/docs/media/cover-campus.svg\" data-caption=\"Main campus, Bengaluru\"><img src=\"https://xsenze-ui.vercel.app/docs/media/cover-campus.svg\" alt=\"Main campus, Bengaluru\" loading=\"lazy\"></a>\n      <a href=\"https://xsenze-ui.vercel.app/docs/media/cover-analytics.svg\" data-caption=\"Analytics lab with 40 seats\"><img src=\"https://xsenze-ui.vercel.app/docs/media/cover-analytics.svg\" alt=\"Analytics lab with 40 seats\" loading=\"lazy\"></a>\n      <a href=\"https://xsenze-ui.vercel.app/docs/media/cover-design.svg\" data-caption=\"Design studio\"><img src=\"https://xsenze-ui.vercel.app/docs/media/cover-design.svg\" alt=\"Design studio\" loading=\"lazy\"></a>\n      <a href=\"https://xsenze-ui.vercel.app/docs/media/cover-code.svg\" data-caption=\"Coding lab\"><img src=\"https://xsenze-ui.vercel.app/docs/media/cover-code.svg\" alt=\"Coding lab\" loading=\"lazy\"></a>\n      <a href=\"https://xsenze-ui.vercel.app/docs/media/cover-finance.svg\" data-caption=\"Library and reading room\"><img src=\"https://xsenze-ui.vercel.app/docs/media/cover-finance.svg\" alt=\"Library and reading room\" loading=\"lazy\"></a>\n    </div>\n  </div>\n</section>",
- "version": "0.14.0",
+ "version": "0.15.0",
  "files": {
   "css": [
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css"
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.css"
   ],
   "js": [
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js"
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.js"
   ]
  }
 }

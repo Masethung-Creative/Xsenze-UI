@@ -10,15 +10,15 @@
  "docs": "https://xsenze-ui.vercel.app/docs/sections/contact-1.html",
  "markdown": "https://xsenze-ui.vercel.app/docs/sections/contact-1.md",
  "html": "<div class=\"ct xz-crt xz-crt--film\" data-xz-palette=\"paper\">\n  <header class=\"ct-bar\">\n    <a class=\"ct-name\" href=\"https://xsenze-ui.vercel.app/templates/portfolio.html\">Xsenze Studio</a>\n    <a href=\"https://xsenze-ui.vercel.app/templates/portfolio.html\">Projects</a>\n  </header>\n  <main class=\"ct__col\" id=\"main\" aria-labelledby=\"ct-title\">\n    <h1 class=\"xz-sr-only\" id=\"ct-title\">Contact</h1>\n    <div>\n      <p class=\"ct__where\"><span>Chennai, India</span><span class=\"ct__clock\"><span class=\"xz-livedot xz-livedot--danger\" aria-hidden=\"true\"></span><time id=\"ct-time\" aria-label=\"Time in Chennai\">--:--</time></span></p>\n      <div class=\"ct__face xz-corners\" data-xz-split=\"0\" data-xz-dots=\"light\" data-xz-focus=\"0.5 0.36\">\n        <img src=\"https://xsenze-ui.vercel.app/docs/assets/photos/bust.jpg\" alt=\"A marble head, drawn in ink dots\">\n      </div>\n    </div>\n    <ul class=\"ct__links\" aria-label=\"Write to us\">\n      <li><a class=\"xz-glow\" href=\"#main\" data-xz-scramble>WhatsApp</a></li>\n      <li><a class=\"xz-glow\" href=\"#main\" data-xz-scramble>Instagram</a></li>\n      <li><a class=\"xz-glow\" href=\"#main\" data-xz-scramble>LinkedIn</a></li>\n      <li><a class=\"xz-glow\" href=\"mailto:hello@example.com\" data-xz-scramble>Email</a></li>\n    </ul>\n    <form class=\"ct__form\" action=\"#\" method=\"post\">\n      <div class=\"ct__row\">\n        <div class=\"xz-field\"><label class=\"xz-label\" for=\"ct-name\">Name</label><input class=\"xz-input xz-input--lg\" id=\"ct-name\" name=\"name\" autocomplete=\"name\" required></div>\n        <div class=\"xz-field\"><label class=\"xz-label\" for=\"ct-reply\">Reply to</label><input class=\"xz-input xz-input--lg\" id=\"ct-reply\" name=\"reply\" placeholder=\"Email or phone\" autocomplete=\"email\" required></div>\n      </div>\n      <div class=\"xz-field\">\n        <label class=\"xz-label\" for=\"ct-note\">Tell us about your project</label>\n        <textarea class=\"xz-textarea\" id=\"ct-note\" name=\"message\" rows=\"6\" aria-describedby=\"ct-note-help\" required></textarea>\n        <p class=\"xz-help\" id=\"ct-note-help\">A few lines are enough: what it is, who it is for, and when you need it.</p>\n      </div>\n      <button class=\"xz-btn xz-btn--lg ct__send\" type=\"submit\">Get in touch</button>\n      <p class=\"xz-help\" style=\"margin: 0\">By sending, you agree to the <a class=\"xz-link\" href=\"#main\">privacy policy</a>.</p>\n    </form>\n    <footer class=\"ct__foot\"><span>© 2026 Xsenze Studio</span><a class=\"xz-link\" href=\"#main\">Privacy and cookies</a></footer>\n  </main>\n</div>",
- "version": "0.14.0",
+ "version": "0.15.0",
  "files": {
   "css": [
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css",
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-fx.min.css"
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.css",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze-fx.min.css"
   ],
   "js": [
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js",
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-fx.min.js"
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.js",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze-fx.min.js"
   ]
  }
 }

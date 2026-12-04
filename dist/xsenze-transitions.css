@@ -1,4 +1,4 @@
-/*! Xsenze UI Kit page transitions v0.14.0 | MIT */
+/*! Xsenze UI Kit page transitions v0.15.0 | MIT */
 /* Load on every page that should animate, after xsenze.css, and pick the kind with <html data-xz-transition="fade|slide|rise|zoom">. */
 /* Page transitions: when someone follows a link to another page of the same site, the old page goes and the new one
    arrives with a short animation, drawn by the browser (cross-document view transitions). Both pages load this file;

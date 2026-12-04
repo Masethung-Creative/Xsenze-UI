@@ -16,15 +16,15 @@
   }
  ],
  "guide": "# 2.5D scene\n\nEffects › Pictures. Page with live previews: https://xsenze-ui.vercel.app/docs/effects/scene.html\n\nFlat photos and words on layers at different depths, seen through one camera. The scene turns a little towards the pointer, so near layers move more than far ones. With `data-xz-scene=\"scroll\"` the section grows tall, the view stays on screen, and the camera moves forward through the layers as the page scrolls: near layers pass by and fade, far ones come closer. It is the light, no-model stand-in for a 3D scene.\n\nEach layer gets a depth in `data-xz-z`: 0 is the screen, negative numbers are further back. A far layer is scaled up so that, at rest, it fills the same space as a near one.\n\n```html\n<div data-xz-scene style=\"--xz-scene-height: 30rem; width: 100%\">\n  <div class=\"xz-scene__view\">\n    <div class=\"xz-scene__stage\">\n      <div class=\"xz-scene__layer\" data-xz-z=\"-900\"><img src=\"assets/photos/lane.jpg\" alt=\"\"></div>\n      <div class=\"xz-scene__layer xz-scene__shade\" data-xz-z=\"-500\"></div>\n      <div class=\"xz-scene__layer\" data-xz-z=\"-300\">\n        <figure class=\"xz-scene__card xz-crt xz-crt--soft\" style=\"--x: 6%; --y: 12%; --w: 26%\"><img src=\"assets/photos/alley.jpg\" alt=\"A night alley lit by one lamp\"></figure>\n        <figure class=\"xz-scene__card xz-crt xz-crt--soft\" style=\"--x: 68%; --y: 50%; --w: 26%\"><img src=\"assets/photos/night-street.jpg\" alt=\"A street under neon signs\"></figure>\n      </div>\n      <div class=\"xz-scene__layer\" data-xz-z=\"-80\">\n        <div class=\"xz-corners\" style=\"--xz-corners-color: #fff; padding: var(--xz-space-5) var(--xz-space-8); text-align: center\">\n          <p class=\"xz-overline\" style=\"margin: 0 0 var(--xz-space-2)\">Night school</p>\n          <p class=\"xz-h1\" style=\"margin: 0; text-transform: uppercase\">Learn after dark</p>\n        </div>\n      </div>\n    </div>\n  </div>\n</div>\n```\n\n| Class or attribute | Use | Default |\n| --- | --- | --- |\n| `data-xz-scene` | On the outer box. `=\"scroll\"` makes it tall, with a view that stays on screen while the camera moves. | Pointer only |\n| `xz-scene__view`, `xz-scene__stage` | The window onto the scene, and the stage that turns and moves. |   |\n| `xz-scene__layer`, `data-xz-z` | A layer and its depth in pixels; negative is further back. | 0 |\n| `xz-scene__card` | A picture on a layer, placed with `--x`, `--y` and `--w`. | 10%, 10%, 30% |\n| `xz-scene__shade` | A layer that darkens the edges, between photos and words. |   |\n| `--xz-scene-height`, `--xz-scene-run` | Height of the view; how tall the scroll version is, which sets how slow the camera moves. | 32rem, 220svh |\n| `data-xz-travel` | How far the camera moves in the scroll version, in pixels. | 600 |\n\nThe turn follows a mouse or pen, never touch. With less motion the scene is flat and still, and every layer stays readable.\n",
- "version": "0.14.0",
+ "version": "0.15.0",
  "files": {
   "css": [
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css",
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-fx.min.css"
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.css",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze-fx.min.css"
   ],
   "js": [
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js",
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-fx.min.js"
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.js",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze-fx.min.js"
   ]
  }
 }

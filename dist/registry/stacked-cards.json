@@ -16,15 +16,15 @@
   }
  ],
  "guide": "# Stacked cards\n\nEffects › Scroll and sound. Page with live previews: https://xsenze-ui.vercel.app/docs/effects/stacked-cards.html\n\nCards that stick near the top one after another as the page scrolls, so they pile up like a stack of paper.\n\n```html\n<div data-xz-scroller style=\"width: 100%; height: 24rem; overflow-y: auto; border: 1px solid var(--xz-border); border-radius: var(--xz-radius-surface)\">\n  <div class=\"xz-stackcards\" style=\"padding: var(--xz-space-6) var(--xz-space-6) 16rem\">\n    <article class=\"xz-card\"><div class=\"xz-card__body\" style=\"min-height: 9rem\"><p class=\"xz-overline\">Step 1</p><strong class=\"xz-h4\">Fill the form</strong><p class=\"xz-small xz-text-muted\">Online, in ten minutes, or on paper at the office.</p></div></article>\n    <article class=\"xz-card\"><div class=\"xz-card__body\" style=\"min-height: 9rem\"><p class=\"xz-overline\">Step 2</p><strong class=\"xz-h4\">Visit the school</strong><p class=\"xz-small xz-text-muted\">Any Saturday, 9 am to 1 pm. Bring your child along.</p></div></article>\n    <article class=\"xz-card\"><div class=\"xz-card__body\" style=\"min-height: 9rem\"><p class=\"xz-overline\">Step 3</p><strong class=\"xz-h4\">Meet the teacher</strong><p class=\"xz-small xz-text-muted\">A short, friendly talk; there is no test.</p></div></article>\n    <article class=\"xz-card\"><div class=\"xz-card__body\" style=\"min-height: 9rem\"><p class=\"xz-overline\">Step 4</p><strong class=\"xz-h4\">Pay the fee</strong><p class=\"xz-small xz-text-muted\">By UPI, card or in three instalments.</p></div></article>\n  </div>\n</div>\n```\n\n| Class or attribute | Use |\n| --- | --- |\n| `xz-stackcards` | On the list. Each child, up to six, is a card. |\n| `--xz-stack-top` | Where the first card sticks (1rem). |\n| `--xz-stack-step` | How much lower each next card sticks (3.25rem). |\n\nIt needs no script and moves only as fast as the reader scrolls.\n",
- "version": "0.14.0",
+ "version": "0.15.0",
  "files": {
   "css": [
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css",
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-fx.min.css"
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.css",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze-fx.min.css"
   ],
   "js": [
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js",
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-fx.min.js"
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.js",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze-fx.min.js"
   ]
  }
 }

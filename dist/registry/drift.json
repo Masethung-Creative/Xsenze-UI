@@ -16,15 +16,15 @@
   }
  ],
  "guide": "# Drift\n\nEffects › Pictures and cards. Page with live previews: https://xsenze-ui.vercel.app/docs/effects/drift.html\n\nColumns of pictures that move slowly up and then down, each the other way to its neighbour, and stop under the pointer. A quiet background for a hero or a gallery page.\n\n```html\n<div class=\"xz-drift\" style=\"width: 100%\">\n  <div class=\"xz-drift__col\"><img src=\"media/cover-campus.svg\" alt=\"\"><img src=\"media/cover-design.svg\" alt=\"\"><img src=\"media/cover-finance.svg\" alt=\"\"></div>\n  <div class=\"xz-drift__col\"><img src=\"media/cover-analytics.svg\" alt=\"\"><img src=\"media/cover-code.svg\" alt=\"\"><img src=\"media/cover-campus.svg\" alt=\"\"></div>\n  <div class=\"xz-drift__col\"><img src=\"media/cover-finance.svg\" alt=\"\"><img src=\"media/cover-design.svg\" alt=\"\"><img src=\"media/cover-analytics.svg\" alt=\"\"></div>\n</div>\n```\n\n| Class or attribute | Use |\n| --- | --- |\n| `xz-drift` | On the holder, with a fixed height. |\n| `xz-drift__col` | Each column; its children are pictures or cards. |\n| `--xz-drift-height` | Height of the holder (26rem). |\n| `--xz-drift-time` | Time for one way (36s). |\n\nColumns stand still with less motion, and while the pointer or focus is inside.\n",
- "version": "0.14.0",
+ "version": "0.15.0",
  "files": {
   "css": [
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css",
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-fx.min.css"
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.css",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze-fx.min.css"
   ],
   "js": [
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js",
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-fx.min.js"
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.js",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze-fx.min.js"
   ]
  }
 }

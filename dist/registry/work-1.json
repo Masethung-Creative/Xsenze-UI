@@ -10,15 +10,15 @@
  "docs": "https://xsenze-ui.vercel.app/docs/sections/work-1.html",
  "markdown": "https://xsenze-ui.vercel.app/docs/sections/work-1.md",
  "html": "  <section class=\"pf-section\" id=\"work\" aria-labelledby=\"pf-work\">\n    <div class=\"xz-showcase\" data-xz-showcase data-xz-autoplay=\"6000\">\n      <nav aria-labelledby=\"pf-work\">\n        <h2 class=\"xz-index__title\" id=\"pf-work\">Selected work</h2>\n        <ol class=\"xz-index\">\n          <li><button class=\"xz-index__item\" type=\"button\" aria-pressed=\"true\" aria-controls=\"pf-s1\">Night school</button></li>\n          <li><button class=\"xz-index__item\" type=\"button\" aria-pressed=\"false\" aria-controls=\"pf-s2\">Old town walks</button></li>\n          <li><button class=\"xz-index__item\" type=\"button\" aria-pressed=\"false\" aria-controls=\"pf-s3\">Electronics lab</button></li>\n          <li><button class=\"xz-index__item\" type=\"button\" aria-pressed=\"false\" aria-controls=\"pf-s4\">Garden quarter</button></li>\n        </ol>\n      </nav>\n      <div class=\"xz-showcase__screen xz-crt xz-crt--curve\" data-xz-glitch=\"manual\">\n        <figure class=\"xz-showcase__slide is-current\" id=\"pf-s1\"><img src=\"https://xsenze-ui.vercel.app/docs/assets/photos/night-street.jpg\" alt=\"A street under neon signs\"><figcaption>Night school · Website and timetable</figcaption></figure>\n        <figure class=\"xz-showcase__slide\" id=\"pf-s2\"><img src=\"https://xsenze-ui.vercel.app/docs/assets/photos/alley.jpg\" alt=\"A stone alley at night\"><figcaption>Old town walks · Booking site</figcaption></figure>\n        <figure class=\"xz-showcase__slide\" id=\"pf-s3\"><img src=\"https://xsenze-ui.vercel.app/docs/assets/photos/circuit.jpg\" alt=\"A hand-etched circuit board\"><figcaption>Electronics lab · Course pages</figcaption></figure>\n        <figure class=\"xz-showcase__slide\" id=\"pf-s4\"><img src=\"https://xsenze-ui.vercel.app/docs/assets/photos/lane.jpg\" alt=\"A tree-lined lane at night\"><figcaption>Garden quarter · Residents' app</figcaption></figure>\n      </div>\n    </div>\n  </section>",
- "version": "0.14.0",
+ "version": "0.15.0",
  "files": {
   "css": [
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css",
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-fx.min.css"
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.css",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze-fx.min.css"
   ],
   "js": [
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js",
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-fx.min.js"
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.js",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze-fx.min.js"
   ]
  }
 }

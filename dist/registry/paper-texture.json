@@ -16,15 +16,15 @@
   }
  ],
  "guide": "# Paper texture\n\nEffects › Page parts. Page with live previews: https://xsenze-ui.vercel.app/docs/effects/paper-texture.html\n\n> See also: Pairs with the [paper colours](https://xsenze-ui.vercel.app/docs/effects/paper.html), and the [page cover](https://xsenze-ui.vercel.app/docs/effects/page-cover.html) uses the same grain.\n\nA faint grain behind any box, like printed paper, with fold lines or fine halftone dots on top if you like. It lightens and darkens what is under it, so it works on any colour and in both themes, and it sits behind the content.\n\n```html\n<div class=\"xz-texture\" style=\"display: grid; place-items: end start; width: 12rem; aspect-ratio: 4 / 5; padding: var(--xz-space-3); background: var(--xz-surface-2); border-radius: var(--xz-radius-md)\"><code class=\"xz-code\">xz-texture</code></div>\n<div class=\"xz-texture xz-texture--folds\" style=\"display: grid; place-items: end start; width: 12rem; aspect-ratio: 4 / 5; padding: var(--xz-space-3); background: var(--xz-surface-2); border-radius: var(--xz-radius-md)\"><code class=\"xz-code\">--folds</code></div>\n<div class=\"xz-texture xz-texture--halftone\" style=\"display: grid; place-items: end start; width: 12rem; aspect-ratio: 4 / 5; padding: var(--xz-space-3); background: var(--xz-surface-2); border-radius: var(--xz-radius-md)\"><code class=\"xz-code\">--halftone</code></div>\n<div class=\"xz-texture xz-texture--folds xz-texture--halftone\" data-xz-palette=\"paper\" style=\"display: grid; place-items: end start; width: 12rem; aspect-ratio: 4 / 5; padding: var(--xz-space-3); border-radius: var(--xz-radius-md)\"><code class=\"xz-code\">paper colours</code></div>\n```\n\n| Class or property | Use |\n| --- | --- |\n| `xz-texture` | Grain behind the box's content. |\n| `xz-texture--folds`, `--halftone` | Add fold lines (a sheet folded in half one way and in three the other), or fine dots. Both together work. |\n| `xz-texture--fixed` | On `<body>`: the texture stays put while the page scrolls, so the folds fit the window. |\n| `--xz-texture-strength` | How strong it shows, 0 to 1. Default 1. |\n\nIt is hidden in high-contrast mode.\n",
- "version": "0.14.0",
+ "version": "0.15.0",
  "files": {
   "css": [
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css",
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-fx.min.css"
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.css",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze-fx.min.css"
   ],
   "js": [
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js",
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-fx.min.js"
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.js",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze-fx.min.js"
   ]
  }
 }

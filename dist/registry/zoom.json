@@ -16,15 +16,15 @@
   }
  ],
  "guide": "# Hover zoom\n\nEffects › Pictures and cards. Page with live previews: https://xsenze-ui.vercel.app/docs/effects/zoom.html\n\nA picture that grows a little inside its frame on hover or focus, with its caption sliding up, for a gallery of links.\n\n```html\n<div class=\"xz-grid\" style=\"width: 100%\">\n  <a class=\"xz-zoom xz-col-12 xz-col-md-6\" href=\"#zoom\" style=\"aspect-ratio: 16 / 10\"><img src=\"media/cover-campus.svg\" alt=\"\"><span class=\"xz-zoom__caption\"><strong>Main campus</strong><br><span class=\"xz-small\">Bengaluru · 1,200 students</span></span></a>\n  <a class=\"xz-zoom xz-col-12 xz-col-md-6\" href=\"#zoom\" style=\"aspect-ratio: 16 / 10\"><img src=\"media/cover-design.svg\" alt=\"\"><span class=\"xz-zoom__caption\"><strong>Design studio</strong><br><span class=\"xz-small\">Open every Saturday</span></span></a>\n</div>\n```\n\n| Class or attribute | Use |\n| --- | --- |\n| `xz-zoom` | On a link or box with an `img` inside. Give it a shape with `aspect-ratio`. |\n| `xz-zoom__caption` | The caption that slides up over a dark fade. |\n\nCSS only. With less motion the picture stays still and the caption shows.\n",
- "version": "0.14.0",
+ "version": "0.15.0",
  "files": {
   "css": [
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css",
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-fx.min.css"
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.css",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze-fx.min.css"
   ],
   "js": [
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js",
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-fx.min.js"
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.js",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze-fx.min.js"
   ]
  }
 }

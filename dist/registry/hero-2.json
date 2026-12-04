@@ -10,15 +10,15 @@
  "docs": "https://xsenze-ui.vercel.app/docs/sections/hero-2.html",
  "markdown": "https://xsenze-ui.vercel.app/docs/sections/hero-2.md",
  "html": "  <section class=\"pf-hero xz-crt xz-crt--cover xz-crt--tape\" data-xz-voxels=\"portrait\" aria-labelledby=\"pf-title\">\n    <img src=\"https://xsenze-ui.vercel.app/docs/assets/photos/bust.jpg\" alt=\"\">\n    <div class=\"xz-crt__over\">\n      <div>\n        <p class=\"xz-overline\" style=\"margin: 0 0 var(--xz-space-3)\">Independent design and code</p>\n        <h1 class=\"pf-hero-title xz-crt--fringe\" id=\"pf-title\" data-xz-glitch=\"auto\">Websites people<br>remember</h1>\n      </div>\n      <p class=\"pf-hero__lead\">A small studio building fast, memorable websites for founders and artists</p>\n      <a class=\"pf-hint\" href=\"#projects\">Scroll to see the work<i data-xz-icon=\"arrow-down\" data-size=\"sm\"></i></a>\n    </div>\n  </section>",
- "version": "0.14.0",
+ "version": "0.15.0",
  "files": {
   "css": [
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css",
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-fx.min.css"
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.css",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze-fx.min.css"
   ],
   "js": [
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js",
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-fx.min.js"
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.js",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze-fx.min.js"
   ]
  }
 }

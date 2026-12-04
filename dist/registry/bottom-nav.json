@@ -14,13 +14,13 @@
   }
  ],
  "guide": "# Bottom navigation\n\nComponents › Navigation. Page with live previews: https://xsenze-ui.vercel.app/docs/components/bottom-nav.html\n\nThree to five top-level places for a phone app, fixed to the bottom of the screen where thumbs reach. It hides from 768px, where the sidebar or navbar takes over. Add `xz-has-bottom-nav` to the body so content is not hidden under it.\n\n> See also: Part of the [navigation family](https://xsenze-ui.vercel.app/docs/components/navigation.html#navigation--family): every way to move around.\n\n```html\n<div style=\"width: 22rem; max-width: 100%; border: 1px solid var(--xz-border-control); border-radius: var(--xz-radius-surface); overflow: hidden; background: var(--xz-bg)\">\n  <div style=\"height: 8rem; padding: var(--xz-space-4)\" class=\"xz-small xz-text-muted\">Page content</div>\n  <nav class=\"xz-bottom-nav xz-bottom-nav--static\" aria-label=\"Main\">\n    <a class=\"xz-bottom-nav__item\" href=\"#bottom-nav\" aria-current=\"page\"><i data-xz-icon=\"house\"></i>Home</a>\n    <a class=\"xz-bottom-nav__item\" href=\"#bottom-nav\"><i data-xz-icon=\"book-open\"></i>Courses</a>\n    <a class=\"xz-bottom-nav__item\" href=\"#bottom-nav\"><i data-xz-icon=\"calendar\"></i>Schedule</a>\n    <a class=\"xz-bottom-nav__item\" href=\"#bottom-nav\"><i data-xz-icon=\"bell\"></i>Alerts<span class=\"xz-notify-count\">3</span><span class=\"xz-sr-only\">, 3 new</span></a>\n    <a class=\"xz-bottom-nav__item\" href=\"#bottom-nav\"><i data-xz-icon=\"user\"></i>Profile</a>\n  </nav>\n</div>\n```\n\n| Class | What it does |\n| --- | --- |\n| `xz-bottom-nav` | Fixed bar. Each link is `xz-bottom-nav__item` with an icon and a short label. Mark the current place with `aria-current=\"page\"`. |\n| `xz-bottom-nav--static` | Not fixed and never hidden. For previews like this one. |\n| `xz-has-bottom-nav` | On `body`. Leaves room at the bottom on phones. |\n| `xz-notify-count` | Count badge. Repeat the count in hidden text for screen readers. |\n",
- "version": "0.14.0",
+ "version": "0.15.0",
  "files": {
   "css": [
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css"
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.css"
   ],
   "js": [
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js"
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.js"
   ]
  }
 }

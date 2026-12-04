@@ -16,15 +16,15 @@
   }
  ],
  "guide": "# Deck\n\nEffects › Pictures and cards. Page with live previews: https://xsenze-ui.vercel.app/docs/effects/deck.html\n\nCards in a pile: a click, Enter or the right arrow sends the top card to the back, and the left arrow brings the last one back. For quotes, tips or a short story.\n\n```html\n<div data-xz-deck aria-label=\"What parents say\" style=\"width: min(100%, 22rem); margin-inline: auto\">\n  <figure class=\"xz-card\" style=\"margin: 0\"><div class=\"xz-card__body xz-stack xz-gap-2\"><blockquote style=\"margin: 0\">\"I see dues and homework on one screen.\"</blockquote><figcaption class=\"xz-small xz-text-muted\">Parent, Class 6</figcaption></div></figure>\n  <figure class=\"xz-card\" style=\"margin: 0\"><div class=\"xz-card__body xz-stack xz-gap-2\"><blockquote style=\"margin: 0\">\"Fee day has no queue any more.\"</blockquote><figcaption class=\"xz-small xz-text-muted\">Principal, Pune</figcaption></div></figure>\n  <figure class=\"xz-card\" style=\"margin: 0\"><div class=\"xz-card__body xz-stack xz-gap-2\"><blockquote style=\"margin: 0\">\"Results went out in one evening.\"</blockquote><figcaption class=\"xz-small xz-text-muted\">Registrar, Bhopal</figcaption></div></figure>\n</div>\n```\n\n| Class or attribute | Use |\n| --- | --- |\n| `data-xz-deck` | On the pile, with an `aria-label`. Each child is a card. |\n| `--xz-deck-turn` | How much each card below is turned (2deg). |\n| `xz:deck` | Event with `{ index }` of the card now on top. |\n\nOnly the top card is read by screen readers, and the new top card is announced. With less motion the cards change at once.\n",
- "version": "0.14.0",
+ "version": "0.15.0",
  "files": {
   "css": [
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css",
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-fx.min.css"
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.css",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze-fx.min.css"
   ],
   "js": [
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js",
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-fx.min.js"
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.js",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze-fx.min.js"
   ]
  }
 }

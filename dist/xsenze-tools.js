@@ -1,4 +1,4 @@
-/*! Xsenze UI Kit tools v0.14.0 | MIT */
+/*! Xsenze UI Kit tools v0.15.0 | MIT */
 var XsenzeTools = (() => {
   var __defProp = Object.defineProperty;
   var __getOwnPropDesc = Object.getOwnPropertyDescriptor;

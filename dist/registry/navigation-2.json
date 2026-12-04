@@ -10,15 +10,15 @@
  "docs": "https://xsenze-ui.vercel.app/docs/sections/navigation-2.html",
  "markdown": "https://xsenze-ui.vercel.app/docs/sections/navigation-2.md",
  "html": "<header class=\"pf-bar\">\n  <a class=\"pf-name\" href=\"#main\">Xsenze Studio</a>\n  <div class=\"pf-actions\">\n    <a class=\"xz-closeword pf-talk\" href=\"#contact\">Let's talk<span class=\"xz-livedot\" aria-hidden=\"true\"></span><span class=\"xz-sr-only\">, taking new work</span></a>\n    <button class=\"xz-closeword\" type=\"button\" data-xz-open=\"#pf-menu\">Menu<i data-xz-icon=\"menu\" data-size=\"sm\"></i></button>\n  </div>\n</header>",
- "version": "0.14.0",
+ "version": "0.15.0",
  "files": {
   "css": [
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css",
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-fx.min.css"
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.css",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze-fx.min.css"
   ],
   "js": [
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js",
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-fx.min.js"
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.js",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze-fx.min.js"
   ]
  }
 }

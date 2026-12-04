@@ -16,15 +16,15 @@
   }
  ],
  "guide": "# Unveil\n\nEffects › Scroll and sound. Page with live previews: https://xsenze-ui.vercel.app/docs/effects/unveil.html\n\nA picture that opens out from a smaller window as it scrolls into view, for the first picture of a project or a campus.\n\n```html\n<div data-xz-scroller style=\"width: 100%; height: 24rem; overflow-y: auto; border: 1px solid var(--xz-border); border-radius: var(--xz-radius-surface)\">\n  <div style=\"padding: 20rem var(--xz-space-6) 6rem\"><div class=\"xz-unveil\" style=\"aspect-ratio: 16 / 9\"><img src=\"media/cover-campus.svg\" alt=\"\"></div></div>\n</div>\n```\n\n| Class or attribute | Use |\n| --- | --- |\n| `xz-unveil` | On a box with an `img` inside. Give it a shape with `aspect-ratio`. |\n\nWith less motion, or where the browser cannot time animation to scrolling, the picture shows whole.\n",
- "version": "0.14.0",
+ "version": "0.15.0",
  "files": {
   "css": [
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css",
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-fx.min.css"
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.css",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze-fx.min.css"
   ],
   "js": [
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js",
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-fx.min.js"
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.js",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze-fx.min.js"
   ]
  }
 }

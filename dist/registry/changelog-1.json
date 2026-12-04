@@ -8,13 +8,13 @@
  "docs": "https://xsenze-ui.vercel.app/docs/sections/changelog-1.html",
  "markdown": "https://xsenze-ui.vercel.app/docs/sections/changelog-1.md",
  "html": "<section class=\"xz-band\" aria-labelledby=\"changelog-1-title\">\n  <div class=\"xz-container\">\n    <header class=\"xz-band__header\">\n      <p class=\"xz-overline\">Changelog</p>\n      <h2 class=\"xz-band__title\" id=\"changelog-1-title\">What changed <em>this autumn.</em></h2>\n    </header>\n    <ol class=\"xz-timeline\" style=\"max-width: 44rem; margin-inline: auto\">\n      <li class=\"xz-timeline__item xz-timeline__item--success\">\n        <span class=\"xz-timeline__marker\"><i data-xz-icon=\"tag\" data-size=\"sm\"></i></span>\n        <div class=\"xz-timeline__body\">\n          <p class=\"xz-timeline__title\"><span class=\"xz-badge xz-badge--success\">New</span> Report cards for state boards <time class=\"xz-timeline__time\">Nov 2026</time></p>\n          <p class=\"xz-timeline__meta\">Marks entered once now print as the report card your board asks for, in English or the state language.</p>\n        </div>\n      </li>\n      <li class=\"xz-timeline__item xz-timeline__item--info\">\n        <span class=\"xz-timeline__marker\"><i data-xz-icon=\"tag\" data-size=\"sm\"></i></span>\n        <div class=\"xz-timeline__body\">\n          <p class=\"xz-timeline__title\"><span class=\"xz-badge xz-badge--info\">Better</span> Faster fee screen <time class=\"xz-timeline__time\">Oct 2026</time></p>\n          <p class=\"xz-timeline__meta\">The dues list opens in under a second for schools with 5,000 students.</p>\n        </div>\n      </li>\n      <li class=\"xz-timeline__item xz-timeline__item--warning\">\n        <span class=\"xz-timeline__marker\"><i data-xz-icon=\"tag\" data-size=\"sm\"></i></span>\n        <div class=\"xz-timeline__body\">\n          <p class=\"xz-timeline__title\"><span class=\"xz-badge xz-badge--warning\">Fixed</span> Late fees on holidays <time class=\"xz-timeline__time\">Sep 2026</time></p>\n          <p class=\"xz-timeline__meta\">Late fees no longer start on a bank holiday.</p>\n        </div>\n      </li>\n    </ol>\n  </div>\n</section>",
- "version": "0.14.0",
+ "version": "0.15.0",
  "files": {
   "css": [
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css"
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.css"
   ],
   "js": [
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js"
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.js"
   ]
  }
 }

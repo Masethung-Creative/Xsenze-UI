@@ -8,13 +8,13 @@
  "docs": "https://xsenze-ui.vercel.app/docs/screens/upgrade.html",
  "markdown": "https://xsenze-ui.vercel.app/docs/screens/upgrade.md",
  "html": "<div class=\"xz-container\" style=\"padding-block: var(--xz-space-8)\">\n  <div class=\"xz-stack xz-gap-6\" style=\"margin-inline: auto; max-width: 28rem\">\n    <article class=\"xz-card xz-card--raised\">\n      <div class=\"xz-card__body xz-stack xz-gap-4\" style=\"text-align: center; justify-items: center; padding: var(--xz-space-8)\">\n        <span class=\"xz-avatar xz-avatar--lg xz-avatar--round xz-avatar--accent\" aria-hidden=\"true\"><i data-xz-icon=\"crown\"></i></span>\n        <span class=\"xz-badge xz-badge--highlight\">School plan</span>\n        <h1 class=\"xz-h3\" style=\"margin: 0\">Collect fees by UPI</h1>\n        <p class=\"xz-text-muted\" style=\"margin: 0\">Your Starter plan keeps attendance and notes. Move to School to send payment links, receipts and GST invoices.</p>\n        <ul class=\"xz-stack xz-gap-2\" style=\"list-style: none; margin: 0; padding: 0; text-align: start\">\n          <li class=\"xz-row xz-row--nowrap\"><i data-xz-icon=\"check\" data-size=\"sm\" class=\"xz-text-success\"></i>Payment links by SMS and WhatsApp</li>\n          <li class=\"xz-row xz-row--nowrap\"><i data-xz-icon=\"check\" data-size=\"sm\" class=\"xz-text-success\"></i>Receipts and GST invoices on their own</li>\n          <li class=\"xz-row xz-row--nowrap\"><i data-xz-icon=\"check\" data-size=\"sm\" class=\"xz-text-success\"></i>Instalments and late fees</li>\n        </ul>\n        <a class=\"xz-btn xz-btn--primary xz-btn--lg xz-btn--block\" href=\"#\">Move to School, ₹18 per student</a>\n        <a class=\"xz-link xz-small\" href=\"#\">Compare plans</a>\n      </div>\n    </article>\n  </div>\n</div>",
- "version": "0.14.0",
+ "version": "0.15.0",
  "files": {
   "css": [
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css"
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.css"
   ],
   "js": [
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js"
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.js"
   ]
  }
 }

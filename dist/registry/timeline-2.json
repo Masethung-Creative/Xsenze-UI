@@ -8,13 +8,13 @@
  "docs": "https://xsenze-ui.vercel.app/docs/sections/timeline-2.html",
  "markdown": "https://xsenze-ui.vercel.app/docs/sections/timeline-2.md",
  "html": "<section class=\"xz-band xz-band--muted\" aria-labelledby=\"timeline-2-title\">\n  <div class=\"xz-container\">\n    <header class=\"xz-band__header\">\n      <p class=\"xz-overline\">Admissions 2026</p>\n      <h2 class=\"xz-band__title\" id=\"timeline-2-title\">Four steps <em>to a seat.</em></h2>\n      <p class=\"xz-band__lead\">Applications close on 31 January 2026.</p>\n    </header>\n    <ol class=\"xz-timeline xz-timeline--steps\" style=\"max-width: 40rem; margin-inline: auto\">\n      <li class=\"xz-timeline__item xz-timeline__item--success\">\n        <span class=\"xz-timeline__marker\"><i data-xz-icon=\"check\" data-size=\"sm\"></i></span>\n        <div class=\"xz-timeline__body\">\n          <p class=\"xz-timeline__title\">Fill the form</p>\n          <p class=\"xz-timeline__meta\">Ten minutes online. Keep your marks sheet and Aadhaar number ready.</p>\n        </div>\n      </li>\n      <li class=\"xz-timeline__item xz-timeline__item--success\">\n        <span class=\"xz-timeline__marker\"><i data-xz-icon=\"check\" data-size=\"sm\"></i></span>\n        <div class=\"xz-timeline__body\">\n          <p class=\"xz-timeline__title\">Entrance test</p>\n          <p class=\"xz-timeline__meta\">Online, on 12 Jan or 19 Jan, one hour, from home.</p>\n        </div>\n      </li>\n      <li class=\"xz-timeline__item\">\n        <span class=\"xz-timeline__marker\">3</span>\n        <div class=\"xz-timeline__body\">\n          <p class=\"xz-timeline__title\">Interview</p>\n          <p class=\"xz-timeline__meta\">Fifteen minutes on a video call with two teachers.</p>\n        </div>\n      </li>\n      <li class=\"xz-timeline__item\">\n        <span class=\"xz-timeline__marker\">4</span>\n        <div class=\"xz-timeline__body\">\n          <p class=\"xz-timeline__title\">Offer and fee</p>\n          <p class=\"xz-timeline__meta\">Within a week. Pay the first instalment to keep your seat.</p>\n        </div>\n      </li>\n    </ol>\n    <p class=\"xz-text-center\"><a class=\"xz-btn xz-btn--primary\" href=\"#\">Start your application</a></p>\n  </div>\n</section>",
- "version": "0.14.0",
+ "version": "0.15.0",
  "files": {
   "css": [
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css"
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.css"
   ],
   "js": [
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js"
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.js"
   ]
  }
 }

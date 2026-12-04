@@ -22,13 +22,13 @@
   }
  ],
  "guide": "# Empty states\n\nComponents › Messages. Page with live previews: https://xsenze-ui.vercel.app/docs/components/empty-states.html\n\nAn empty state says why there is nothing here and what to do next. Write one for each cause: nothing created yet, nothing matches, or something failed.\n\n> See also: Part of the [messages family](https://xsenze-ui.vercel.app/docs/components/alerts.html#alerts--family): every message side by side.\n\n## First use\n\n```html\n<div class=\"xz-empty\">\n  <div class=\"xz-empty__icon\"><i data-xz-icon=\"graduation-cap\" data-size=\"lg\"></i></div>\n  <h4 class=\"xz-empty__title\">No courses yet</h4>\n  <p class=\"xz-empty__text\">Create your first course to start enrolling learners. You can add lessons and quizzes later.</p>\n  <div class=\"xz-empty__actions\">\n    <button class=\"xz-btn xz-btn--primary\" type=\"button\"><i data-xz-icon=\"plus\" data-size=\"sm\"></i>Create course</button>\n    <button class=\"xz-btn xz-btn--ghost\" type=\"button\">Import from CSV</button>\n  </div>\n</div>\n```\n\n## No results\n\n```html\n<div class=\"xz-empty\">\n  <div class=\"xz-empty__icon\"><i data-xz-icon=\"search\" data-size=\"lg\"></i></div>\n  <h4 class=\"xz-empty__title\">No learners match \"Kavya R\"</h4>\n  <p class=\"xz-empty__text\">Check the spelling, or search by mobile number or enrolment ID.</p>\n  <div class=\"xz-empty__actions\">\n    <button class=\"xz-btn\" type=\"button\">Clear search</button>\n  </div>\n</div>\n```\n\n## Error\n\n```html\n<div class=\"xz-empty\" role=\"alert\">\n  <div class=\"xz-empty__icon\"><i data-xz-icon=\"file-warning\" data-size=\"lg\"></i></div>\n  <h4 class=\"xz-empty__title\">We could not load your invoices</h4>\n  <p class=\"xz-empty__text\">This is a problem on our side. Your payments are safe. Try again in a minute.</p>\n  <div class=\"xz-empty__actions\">\n    <button class=\"xz-btn xz-btn--primary\" type=\"button\"><i data-xz-icon=\"refresh-cw\" data-size=\"sm\"></i>Try again</button>\n    <button class=\"xz-btn xz-btn--ghost\" type=\"button\">Contact support</button>\n  </div>\n</div>\n```\n\n| Class | What it does |\n| --- | --- |\n| `xz-empty` | Centred column, 28rem wide at most. |\n| `xz-empty__icon` | Boxed icon. Decorative, so no label needed. |\n| `xz-empty__title` `__text` | What happened, then what to do. |\n| `xz-empty__actions` | One primary action, at most one secondary. |\n",
- "version": "0.14.0",
+ "version": "0.15.0",
  "files": {
   "css": [
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css"
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.css"
   ],
   "js": [
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js"
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.js"
   ]
  }
 }

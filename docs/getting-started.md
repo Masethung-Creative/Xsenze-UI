@@ -15,8 +15,8 @@ Add two tags to your page. They load the kit from a free CDN, so there is nothin
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>My page</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css">
-  <script src="https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js" defer></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.css">
+  <script src="https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.js" defer></script>
 </head>
 <body>
   <main class="xz-container">
@@ -40,22 +40,22 @@ Pick one. All three give you the same files.
 The files are served from the kit's GitHub repository by jsDelivr, a free public CDN. It sends the headers that fonts need, so nothing else is required.
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css">
-<script src="https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js" defer></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.css">
+<script src="https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.js" defer></script>
 
 <!-- Only on pages with charts -->
-<script src="https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-charts.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze-charts.min.js" defer></script>
 
 <!-- Only on pages with app parts: chat, quiz, lesson player, attendance grid, calendar month view, tree view, rich text editor, swipe actions, pull to refresh -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-apps.min.css">
-<script src="https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-apps.min.js" defer></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze-apps.min.css">
+<script src="https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze-apps.min.js" defer></script>
 
 <!-- Only on pages that use icons beyond the common ones built into the main script -->
-<script src="https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-icons.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze-icons.min.js" defer></script>
 
 <!-- Only on pages with tools: panels, split views, colour and maths -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-tools.min.css">
-<script src="https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-tools.min.js" defer></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze-tools.min.css">
+<script src="https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze-tools.min.js" defer></script>
 ```
 
 The fonts come with the stylesheet: Space Grotesk for headings and text, and JetBrains Mono for code. Nothing else to add.
@@ -65,7 +65,7 @@ The fonts come with the stylesheet: Space Grotesk for headings and text, and Jet
 Install the kit straight from its GitHub release. Your imports use the package name `xsenze-ui`.
 
 ```text
-npm install github:Masethung-Creative/Xsenze-UI#v0.14.0
+npm install github:Masethung-Creative/Xsenze-UI#v0.15.0
 ```
 
 ```text
@@ -135,8 +135,8 @@ Put the tags in your shared header file. The version is in the CDN address, so b
 
 ```html
 <!-- partials/head.php -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css">
-<script src="https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js" defer></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.css">
+<script src="https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.js" defer></script>
 ```
 
 Format money and dates on the server the same way the kit does in the browser:
@@ -157,8 +157,8 @@ Add the tags to your main Blade layout. With Livewire, start components again af
 
 ```html
 <!-- resources/views/layouts/app.blade.php -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css">
-<script src="https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js" defer></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.css">
+<script src="https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.js" defer></script>
 
 <!-- With Livewire: -->
 <script>
@@ -172,7 +172,7 @@ Load the files from your theme's `functions.php`.
 
 ```text
 add_action('wp_enqueue_scripts', function () {
-  $cdn = 'https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist';
+  $cdn = 'https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist';
   wp_enqueue_style('xsenze', "$cdn/xsenze.min.css", [], null);
   wp_enqueue_script('xsenze', "$cdn/xsenze.min.js", [], null, ['strategy' => 'defer']);
 });

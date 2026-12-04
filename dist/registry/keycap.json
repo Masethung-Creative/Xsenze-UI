@@ -16,15 +16,15 @@
   }
  ],
  "guide": "# Keycap\n\nEffects › Pointer and play. Page with live previews: https://xsenze-ui.vercel.app/docs/effects/keycap.html\n\nA key that presses down, for keyboard shortcuts in a guide, or a toggle that should feel physical.\n\n```html\n<div class=\"xz-row\" style=\"justify-content: center\">\n  <button class=\"xz-keycap\" type=\"button\">Ctrl</button>\n  <button class=\"xz-keycap\" type=\"button\">K</button>\n  <button class=\"xz-keycap\" type=\"button\" aria-pressed=\"true\">Caps</button>\n</div>\n```\n\n| Class or attribute | Use |\n| --- | --- |\n| `xz-keycap` | On a button or `kbd`. It presses down while pressed. |\n| `aria-pressed=\"true\"` | Keeps a button down, for a switch. |\n\nCSS only.\n",
- "version": "0.14.0",
+ "version": "0.15.0",
  "files": {
   "css": [
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css",
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-fx.min.css"
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.css",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze-fx.min.css"
   ],
   "js": [
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js",
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-fx.min.js"
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.js",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze-fx.min.js"
   ]
  }
 }

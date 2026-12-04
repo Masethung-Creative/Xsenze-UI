@@ -14,13 +14,13 @@
   }
  ],
  "guide": "# Popover\n\nComponents › Overlays. Page with live previews: https://xsenze-ui.vercel.app/docs/components/popover.html\n\nA small panel that opens from a button and holds a few controls or details. Unlike a tooltip it can hold links and fields; unlike a modal it does not block the page. It closes on Escape, a click outside, or when focus leaves it.\n\n> See also: Part of the [overlays family](https://xsenze-ui.vercel.app/docs/components/overlays.html#overlays--family): every overlay side by side.\n\n```html\n<div class=\"xz-popover\" data-xz-popover>\n  <button class=\"xz-btn\" type=\"button\"><i data-xz-icon=\"filter\" data-size=\"sm\"></i>Filter</button>\n  <div class=\"xz-popover__panel\">\n    <h4 class=\"xz-popover__title\">Filter learners</h4>\n    <div class=\"xz-stack\" style=\"margin-top: var(--xz-space-3)\">\n      <label class=\"xz-check\"><input type=\"checkbox\" checked> Fees paid</label>\n      <label class=\"xz-check\"><input type=\"checkbox\"> Fees pending</label>\n      <label class=\"xz-check\"><input type=\"checkbox\"> Fees overdue</label>\n    </div>\n    <div class=\"xz-popover__footer\">\n      <button class=\"xz-btn xz-btn--sm\" type=\"button\" data-xz-popover-close>Cancel</button>\n      <button class=\"xz-btn xz-btn--primary xz-btn--sm\" type=\"button\" data-xz-popover-close data-xz-toast=\"Filter applied\">Apply</button>\n    </div>\n  </div>\n</div>\n<div class=\"xz-popover\" data-xz-popover=\"end\">\n  <button class=\"xz-btn xz-btn--ghost xz-btn--icon\" type=\"button\" aria-label=\"About GST\"><i data-xz-icon=\"circle-help\"></i></button>\n  <div class=\"xz-popover__panel\">\n    <h4 class=\"xz-popover__title\">GST on course fees</h4>\n    <p class=\"xz-text-muted\">Course fees carry 18% GST. The invoice shows CGST and SGST for learners in your state, and IGST for learners outside it.</p>\n    <p style=\"margin-top: var(--xz-space-2)\"><a class=\"xz-link\" href=\"#popover\">Read the GST guide</a></p>\n  </div>\n</div>\n```\n\n| Class or attribute | What it does |\n| --- | --- |\n| `data-xz-popover` | On the wrapper. The first button opens the panel. Use the value `end` to line the panel up with the button's right edge. |\n| `xz-popover__panel` | The panel. Gets `role=\"dialog\"` and is named by `xz-popover__title`. |\n| `data-xz-popover-close` | Closes the panel and returns focus to the button. |\n| `--xz-popover-width` | Maximum width. Default 20rem. |\n| `xz:open` `xz:close` | Events on the wrapper. |\n",
- "version": "0.14.0",
+ "version": "0.15.0",
  "files": {
   "css": [
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css"
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.css"
   ],
   "js": [
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js"
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.js"
   ]
  }
 }

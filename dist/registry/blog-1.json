@@ -8,13 +8,13 @@
  "docs": "https://xsenze-ui.vercel.app/docs/sections/blog-1.html",
  "markdown": "https://xsenze-ui.vercel.app/docs/sections/blog-1.md",
  "html": "<section class=\"xz-band\" aria-labelledby=\"blog-1-title\">\n  <div class=\"xz-container\">\n    <header class=\"xz-band__header\">\n      <p class=\"xz-overline\">From the blog</p>\n      <h2 class=\"xz-band__title\" id=\"blog-1-title\">Notes for <em>school offices.</em></h2>\n    </header>\n    <div class=\"xz-grid\">\n      <article class=\"xz-card xz-card--interactive xz-col-12 xz-col-md-4\">\n        <div class=\"xz-card__media\"><img src=\"https://xsenze-ui.vercel.app/docs/media/cover-finance.svg\" alt=\"\" width=\"800\" height=\"450\" loading=\"lazy\"></div>\n        <div class=\"xz-card__body\">\n          <p class=\"xz-card__eyebrow\">Fees</p>\n          <h3 class=\"xz-card__title\"><a href=\"#\">How to set instalments parents can keep up with</a></h3>\n          <div class=\"xz-card__meta\"><span><i data-xz-icon=\"clock\" data-size=\"sm\"></i> 8 min read</span><span>28 Nov 2026</span></div>\n        </div>\n      </article>\n      <article class=\"xz-card xz-card--interactive xz-col-12 xz-col-md-4\">\n        <div class=\"xz-card__media\"><img src=\"https://xsenze-ui.vercel.app/docs/media/cover-campus.svg\" alt=\"\" width=\"800\" height=\"450\" loading=\"lazy\"></div>\n        <div class=\"xz-card__body\">\n          <p class=\"xz-card__eyebrow\">Admissions</p>\n          <h3 class=\"xz-card__title\"><a href=\"#\">An admissions page that answers the four questions parents ask</a></h3>\n          <div class=\"xz-card__meta\"><span><i data-xz-icon=\"clock\" data-size=\"sm\"></i> 6 min read</span><span>21 Nov 2026</span></div>\n        </div>\n      </article>\n      <article class=\"xz-card xz-card--interactive xz-col-12 xz-col-md-4\">\n        <div class=\"xz-card__media\"><img src=\"https://xsenze-ui.vercel.app/docs/media/cover-analytics.svg\" alt=\"\" width=\"800\" height=\"450\" loading=\"lazy\"></div>\n        <div class=\"xz-card__body\">\n          <p class=\"xz-card__eyebrow\">Results</p>\n          <h3 class=\"xz-card__title\"><a href=\"#\">What 1,200 schools taught us about report cards</a></h3>\n          <div class=\"xz-card__meta\"><span><i data-xz-icon=\"clock\" data-size=\"sm\"></i> 10 min read</span><span>14 Nov 2026</span></div>\n        </div>\n      </article>\n    </div>\n  </div>\n</section>",
- "version": "0.14.0",
+ "version": "0.15.0",
  "files": {
   "css": [
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css"
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.css"
   ],
   "js": [
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js"
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.js"
   ]
  }
 }

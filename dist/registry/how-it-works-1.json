@@ -8,13 +8,13 @@
  "docs": "https://xsenze-ui.vercel.app/docs/sections/how-it-works-1.html",
  "markdown": "https://xsenze-ui.vercel.app/docs/sections/how-it-works-1.md",
  "html": "<section class=\"xz-band\" aria-labelledby=\"how-it-works-1-title\">\n  <div class=\"xz-container\">\n    <header class=\"xz-band__header\">\n      <p class=\"xz-overline\">How it works</p>\n      <h2 class=\"xz-band__title\" id=\"how-it-works-1-title\">Live in a week, <em>in three steps.</em></h2>\n    </header>\n    <ol class=\"xz-grid\" style=\"list-style: none; margin: 0; padding: 0\">\n      <li class=\"xz-col-12 xz-col-md-4 xz-stack xz-gap-3\">\n        <span class=\"xz-row xz-row--nowrap\"><span class=\"xz-avatar xz-avatar--round xz-avatar--accent\" aria-hidden=\"true\">1</span><i data-xz-icon=\"upload\" class=\"xz-text-muted\"></i></span>\n        <h3 class=\"xz-h4\" style=\"margin: 0\">Send your lists</h3>\n        <p class=\"xz-text-muted\" style=\"margin: 0\">Students, batches and fees as spreadsheets. We put them in for you.</p>\n      </li>\n      <li class=\"xz-col-12 xz-col-md-4 xz-stack xz-gap-3\">\n        <span class=\"xz-row xz-row--nowrap\"><span class=\"xz-avatar xz-avatar--round xz-avatar--accent\" aria-hidden=\"true\">2</span><i data-xz-icon=\"settings\" class=\"xz-text-muted\"></i></span>\n        <h3 class=\"xz-h4\" style=\"margin: 0\">Set your rules</h3>\n        <p class=\"xz-text-muted\" style=\"margin: 0\">Fee dates, instalments, late fees and who can see what.</p>\n      </li>\n      <li class=\"xz-col-12 xz-col-md-4 xz-stack xz-gap-3\">\n        <span class=\"xz-row xz-row--nowrap\"><span class=\"xz-avatar xz-avatar--round xz-avatar--accent\" aria-hidden=\"true\">3</span><i data-xz-icon=\"send\" class=\"xz-text-muted\"></i></span>\n        <h3 class=\"xz-h4\" style=\"margin: 0\">Invite parents</h3>\n        <p class=\"xz-text-muted\" style=\"margin: 0\">One SMS each. They pay and see attendance from the link.</p>\n      </li>\n    </ol>\n  </div>\n</section>",
- "version": "0.14.0",
+ "version": "0.15.0",
  "files": {
   "css": [
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css"
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.css"
   ],
   "js": [
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js"
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.js"
   ]
  }
 }

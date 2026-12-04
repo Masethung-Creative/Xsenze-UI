@@ -8,13 +8,13 @@
  "docs": "https://xsenze-ui.vercel.app/docs/sections/testimonials-2.html",
  "markdown": "https://xsenze-ui.vercel.app/docs/sections/testimonials-2.md",
  "html": "<section class=\"xz-band\" aria-labelledby=\"testimonials-2-title\">\n  <div class=\"xz-container xz-container--md xz-stack xz-gap-8\">\n    <h2 class=\"xz-sr-only\" id=\"testimonials-2-title\">What a customer says</h2>\n    <figure class=\"xz-stack xz-gap-6\" style=\"margin: 0; text-align: center; justify-items: center\">\n      <i data-xz-icon=\"quote\" data-size=\"lg\" class=\"xz-text-accent\"></i>\n      <blockquote class=\"xz-h3\" style=\"margin: 0; font-weight: var(--xz-font-weight-medium)\">We switched 14 branches in one summer holiday. When school opened, every parent already had the app and the first fees came in on day one.</blockquote>\n      <figcaption class=\"xz-row xz-row--nowrap\" style=\"justify-content: center\"><span class=\"xz-avatar xz-avatar--lg xz-avatar--round xz-avatar--accent\" aria-hidden=\"true\">AK</span><span style=\"text-align: start\"><strong>Arjun Kulkarni</strong><br><span class=\"xz-small xz-text-muted\">Chief operating officer, Deccan Skills Academy</span></span></figcaption>\n    </figure>\n    <ul class=\"xz-facts xz-facts--center\"><li><b>14</b> branches moved</li><li><b>9,400</b> students</li><li><b>6 weeks</b> from start to first fees</li></ul>\n  </div>\n</section>",
- "version": "0.14.0",
+ "version": "0.15.0",
  "files": {
   "css": [
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css"
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.css"
   ],
   "js": [
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js"
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.js"
   ]
  }
 }

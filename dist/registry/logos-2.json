@@ -8,13 +8,13 @@
  "docs": "https://xsenze-ui.vercel.app/docs/sections/logos-2.html",
  "markdown": "https://xsenze-ui.vercel.app/docs/sections/logos-2.md",
  "html": "<section class=\"xz-band xz-band--tight\" aria-labelledby=\"logos-2-title\">\n  <div class=\"xz-container xz-stack xz-gap-6\">\n    <h2 class=\"xz-overline xz-text-center\" id=\"logos-2-title\">Schools, colleges and training teams across India</h2>\n    <div class=\"xz-marquees\">\n      <div class=\"xz-marquee xz-marquee--plain\" data-speed=\"40\">\n        <ul class=\"xz-marquee__track\" aria-label=\"Institutes\">\n          <li class=\"xz-marquee__item\">Sunrise Public School</li>\n          <li class=\"xz-marquee__item\">Kaveri College</li>\n          <li class=\"xz-marquee__item\">Nalanda Centre</li>\n          <li class=\"xz-marquee__item\">Green Valley Academy</li>\n          <li class=\"xz-marquee__item\">Saraswati Vidyalaya</li>\n          <li class=\"xz-marquee__item\">Konkan Academy</li>\n        </ul>\n      </div>\n      <div class=\"xz-marquee xz-marquee--plain xz-marquee--reverse\" data-speed=\"40\">\n        <ul class=\"xz-marquee__track\" aria-label=\"More institutes\">\n          <li class=\"xz-marquee__item\">Indus Polytechnic</li>\n          <li class=\"xz-marquee__item\">Coastal Institute</li>\n          <li class=\"xz-marquee__item\">Deccan Skills</li>\n          <li class=\"xz-marquee__item\">Lakeview College</li>\n          <li class=\"xz-marquee__item\">Himalaya Public School</li>\n          <li class=\"xz-marquee__item\">Malabar Skills Centre</li>\n        </ul>\n      </div>\n    </div>\n  </div>\n</section>",
- "version": "0.14.0",
+ "version": "0.15.0",
  "files": {
   "css": [
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css"
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.css"
   ],
   "js": [
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js"
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.js"
   ]
  }
 }

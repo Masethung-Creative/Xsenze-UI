@@ -14,13 +14,13 @@
   }
  ],
  "guide": "# Time picker\n\nForms › Dates and times. Page with live previews: https://xsenze-ui.vercel.app/docs/forms/time.html\n\nA list of times at a fixed step. People can also type a time such as 2:30 pm, 230pm or 14:30. The hidden field holds 24-hour HH:MM.\n\n```html\n<div class=\"xz-field\" style=\"max-width: 14rem\">\n  <label class=\"xz-label\" for=\"tp-class\">Class time</label>\n  <div class=\"xz-timepicker\" data-xz-timepicker data-xz-step=\"30\" data-xz-min=\"08:00\" data-xz-max=\"20:00\">\n    <div class=\"xz-input-group xz-input-group--action\">\n      <input class=\"xz-input\" id=\"tp-class\" type=\"text\" placeholder=\"hh:mm am\">\n      <button type=\"button\" class=\"xz-input-group__action\" aria-label=\"Choose a time\" tabindex=\"-1\"><i data-xz-icon=\"clock\" data-size=\"sm\"></i></button>\n    </div>\n    <input type=\"hidden\" name=\"class_time\" value=\"18:30\">\n  </div>\n</div>\n```\n\n| Attribute | What it does |\n| --- | --- |\n| `data-xz-step` | Minutes between the times in the list. The default is 30. |\n| `data-xz-min`, `data-xz-max` | First and last time, as HH:MM in 24-hour form. |\n| `xz:time` event | Fires on the wrapper with `event.detail.value`. |\n",
- "version": "0.14.0",
+ "version": "0.15.0",
  "files": {
   "css": [
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css"
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.css"
   ],
   "js": [
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js"
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.js"
   ]
  }
 }

@@ -8,13 +8,13 @@
  "docs": "https://xsenze-ui.vercel.app/docs/sections/download-1.html",
  "markdown": "https://xsenze-ui.vercel.app/docs/sections/download-1.md",
  "html": "<section class=\"xz-band\" aria-labelledby=\"download-1-title\">\n  <div class=\"xz-container\">\n    <div class=\"xz-grid\" style=\"align-items: center\">\n      <div class=\"xz-col-12 xz-col-lg-7 xz-stack xz-gap-4\">\n        <p class=\"xz-overline\">Parent app</p>\n        <h2 class=\"xz-h1\" id=\"download-1-title\">Fees and attendance in your pocket</h2>\n        <p class=\"xz-lead xz-text-muted\">Free for parents. Works on phones with 2 GB of memory and on slow networks.</p>\n        <div class=\"xz-row\">\n          <a class=\"xz-btn xz-btn--primary xz-btn--lg\" href=\"#\"><i data-xz-icon=\"smartphone\"></i>Get it for Android</a>\n          <a class=\"xz-btn xz-btn--lg\" href=\"#\"><i data-xz-icon=\"smartphone\"></i>Get it for iPhone</a>\n        </div>\n        <ul class=\"xz-facts\"><li><b>4.6</b> on the Play Store</li><li><b>12 MB</b> download</li><li>8 languages</li></ul>\n      </div>\n      <div class=\"xz-col-12 xz-col-lg-5\" style=\"display: grid; justify-items: center\">\n        <div class=\"xz-card xz-card--raised\" style=\"width: 15rem\">\n          <div class=\"xz-card__body xz-stack xz-gap-3\" style=\"text-align: center\">\n            <div aria-hidden=\"true\" style=\"aspect-ratio: 1; background: repeating-conic-gradient(var(--xz-text) 0 25%, transparent 0 50%) 0 0 / 20% 20%; border-radius: var(--xz-radius-control)\"></div>\n            <span class=\"xz-small xz-text-muted\">Scan with your phone camera</span>\n          </div>\n        </div>\n      </div>\n    </div>\n  </div>\n</section>",
- "version": "0.14.0",
+ "version": "0.15.0",
  "files": {
   "css": [
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css"
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.css"
   ],
   "js": [
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js"
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.js"
   ]
  }
 }

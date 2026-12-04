@@ -14,13 +14,13 @@
   }
  ],
  "guide": "# Context menu\n\nComponents › Menus. Page with live previews: https://xsenze-ui.vercel.app/docs/components/context-menu.html\n\nActions for one item, opened with a right click, a long press on touch screens, or the Menu key (Shift+F10) from the keyboard. Every action in it must also be reachable another way, such as a row's actions button, because many people never right click.\n\n> See also: Part of the [menus family](https://xsenze-ui.vercel.app/docs/components/menu.html#menu--family): every menu side by side.\n\n```html\n<div class=\"xz-card xz-context-target\" data-xz-context-menu=\"#ctx-file\" id=\"ctx-demo\" aria-label=\"Fee receipt, November 2026. Right click or press Shift+F10 for actions.\">\n  <div class=\"xz-card__body xz-row\">\n    <i data-xz-icon=\"file-text\"></i>\n    <div class=\"xz-grow\"><strong>Fee receipt, November 2026.pdf</strong><p class=\"xz-small xz-text-muted\">Right click, long press or press Shift+F10</p></div>\n  </div>\n</div>\n<ul class=\"xz-menu__list\" id=\"ctx-file\" hidden>\n  <li><button class=\"xz-menu__item\" type=\"button\" data-action=\"open\"><i data-xz-icon=\"eye\" data-size=\"sm\"></i>Open<span class=\"xz-menu__shortcut\">Enter</span></button></li>\n  <li><button class=\"xz-menu__item\" type=\"button\" data-action=\"download\"><i data-xz-icon=\"download\" data-size=\"sm\"></i>Download</button></li>\n  <li><button class=\"xz-menu__item\" type=\"button\" data-action=\"share\"><i data-xz-icon=\"share-2\" data-size=\"sm\"></i>Share with learner</button></li>\n  <li class=\"xz-menu__separator\" role=\"separator\"></li>\n  <li><button class=\"xz-menu__item xz-menu__item--danger\" type=\"button\" data-action=\"delete\"><i data-xz-icon=\"trash-2\" data-size=\"sm\"></i>Delete<span class=\"xz-menu__shortcut\">Del</span></button></li>\n</ul>\n```\n\n| Class or attribute | What it does |\n| --- | --- |\n| `data-xz-context-menu=\"#id\"` | On the item. Points to a `.xz-menu__list` that is hidden. Many items can share one list. |\n| `data-action` | On each menu item. Sent in the event. |\n| `xz:action` | Fires on the item with `event.detail.action`. |\n| `xz-menu__shortcut` | Keyboard shortcut text on the right of an item. |\n",
- "version": "0.14.0",
+ "version": "0.15.0",
  "files": {
   "css": [
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css"
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.css"
   ],
   "js": [
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js"
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.js"
   ]
  }
 }

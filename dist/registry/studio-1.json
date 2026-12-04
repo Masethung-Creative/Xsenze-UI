@@ -10,15 +10,15 @@
  "docs": "https://xsenze-ui.vercel.app/docs/sections/studio-1.html",
  "markdown": "https://xsenze-ui.vercel.app/docs/sections/studio-1.md",
  "html": "  <section class=\"pf-studio xz-crt xz-crt--cover xz-crt--film\" data-xz-ink aria-labelledby=\"pf-studio\">\n    <img src=\"https://xsenze-ui.vercel.app/docs/assets/photos/apartment.jpg\" alt=\"\">\n    <div class=\"xz-crt__over\">\n      <h2 class=\"pf-studio__title xz-glow\" id=\"pf-studio\"><span data-xz-goo>Web</span> <span data-xz-goo>&amp;</span> <span data-xz-goo>motion</span></h2>\n      <p class=\"xz-overline\" data-xz-goo style=\"margin: 0\">Run the pointer or a finger across the room</p>\n    </div>\n  </section>",
- "version": "0.14.0",
+ "version": "0.15.0",
  "files": {
   "css": [
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css",
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-fx.min.css"
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.css",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze-fx.min.css"
   ],
   "js": [
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js",
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-fx.min.js"
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.js",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze-fx.min.js"
   ]
  }
 }

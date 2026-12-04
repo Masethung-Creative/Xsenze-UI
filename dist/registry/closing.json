@@ -16,15 +16,15 @@
   }
  ],
  "guide": "# Closing section\n\nEffects › Page parts. Page with live previews: https://xsenze-ui.vercel.app/docs/effects/closing.html\n\n> See also: see also the [footer](https://xsenze-ui.vercel.app/docs/components/navigation.html#navigation--footer) and the [footer block](https://xsenze-ui.vercel.app/docs/blocks.html#footer-block).\n\nThe last screen of a page: a full-height photo that boils into beads under the pointer and drifts with it, water at the bottom, a big title in corner marks that glitches now and then, a short line, links whose letters scramble on hover, and small print. It is built from the parts above with one class, `xz-closing`, which sets the height and lays out the middle and the bottom.\n\n```html\n<section class=\"xz-closing xz-crt xz-crt--cover\" data-xz-ripple=\"0.3\" data-xz-beads data-xz-sway style=\"--xz-closing-height: 34rem; width: 100%\" aria-labelledby=\"cl-title\">\n  <img src=\"assets/photos/lantern-alley.jpg\" alt=\"\">\n  <div class=\"xz-crt__over\">\n    <div class=\"xz-closing__body\">\n      <div class=\"xz-corners\"><h3 class=\"xz-closing__title\" id=\"cl-title\" data-xz-glitch=\"auto\">Let's talk about<br>your next project</h3></div>\n      <p class=\"xz-closing__lead\">Fill in a short form and hear back within a day</p>\n      <ul class=\"xz-prompts\" aria-label=\"Contact\">\n        <li><a class=\"xz-link--prompt\" href=\"#closing\" data-xz-scramble>Mail</a></li>\n        <li><a class=\"xz-link--prompt\" href=\"#closing\" data-xz-scramble>LinkedIn</a></li>\n        <li><a class=\"xz-link--prompt\" href=\"#closing\" data-xz-scramble>Instagram</a></li>\n      </ul>\n    </div>\n    <div class=\"xz-fineprint\">\n      <a href=\"#closing\">Privacy</a>\n      <span>Xsenze Studio</span>\n      <span>© 2026</span>\n    </div>\n  </div>\n</section>\n```\n\n| Class | Use |\n| --- | --- |\n| `xz-closing` | With `xz-crt xz-crt--cover` on a `section`. Full screen height; `--xz-closing-height` changes it. |\n| `xz-closing__body`, `__title`, `__lead` | The middle: title, a short line, then prompt links. |\n| `xz-fineprint` inside `xz-crt__over` | Sits at the bottom. |\n\nPhotos on this page: public domain (CC0), from Wikimedia Commons. Sources are listed in `docs/assets/photos/CREDITS.md`.\n",
- "version": "0.14.0",
+ "version": "0.15.0",
  "files": {
   "css": [
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css",
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-fx.min.css"
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.css",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze-fx.min.css"
   ],
   "js": [
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js",
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-fx.min.js"
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.js",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze-fx.min.js"
   ]
  }
 }

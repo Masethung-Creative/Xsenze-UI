@@ -8,13 +8,13 @@
  "docs": "https://xsenze-ui.vercel.app/docs/screens/api-keys.html",
  "markdown": "https://xsenze-ui.vercel.app/docs/screens/api-keys.md",
  "html": "<div class=\"xz-container\" style=\"padding-block: var(--xz-space-8)\">\n  <div class=\"xz-stack xz-gap-6\">\n    <div class=\"xz-page-header\">\n      <div><h1 class=\"xz-page-header__title\">API keys</h1><p class=\"xz-page-header__text\">For your own website or apps to read student and fee records.</p></div><div class=\"xz-page-header__actions\"><button class=\"xz-btn xz-btn--primary\" type=\"button\"><i data-xz-icon=\"plus\" data-size=\"sm\"></i>New key</button></div>\n    </div>\n    <div class=\"xz-alert xz-alert--info\" role=\"status\"><i data-xz-icon=\"info\"></i><div class=\"xz-alert__body\"><p class=\"xz-alert__text\">A key is shown in full only once, when you make it. Keep it on your server, never in a web page.</p></div></div>\n    <div class=\"xz-table-wrap\"><table class=\"xz-table\">\n      <caption class=\"xz-sr-only\">Keys</caption>\n      <thead><tr><th scope=\"col\">Name</th><th scope=\"col\">Key</th><th scope=\"col\">Can</th><th scope=\"col\">Last used</th><th scope=\"col\"><span class=\"xz-sr-only\">Actions</span></th></tr></thead>\n      <tbody>\n        <tr><td class=\"xz-table__primary\">School website</td><td><code class=\"xz-code\">xz_live_····a91c</code></td><td><span class=\"xz-badge\">Read</span></td><td>2 min ago</td><td><button class=\"xz-btn xz-btn--danger-outline xz-btn--sm\" type=\"button\">Revoke</button></td></tr>\n        <tr><td class=\"xz-table__primary\">Accounts export</td><td><code class=\"xz-code\">xz_live_····7f02</code></td><td><span class=\"xz-badge\">Read</span> <span class=\"xz-badge xz-badge--warning\">Write</span></td><td>Yesterday</td><td><button class=\"xz-btn xz-btn--danger-outline xz-btn--sm\" type=\"button\">Revoke</button></td></tr>\n      </tbody>\n    </table></div>\n    <h2 class=\"xz-h5\" style=\"margin: 0\">Webhooks</h2>\n    <ul class=\"xz-list xz-list--boxed\" aria-label=\"Webhooks\">\n      <li class=\"xz-list__item\"><span class=\"xz-list__media\"><i data-xz-icon=\"link\"></i></span><div class=\"xz-list__body\"><div class=\"xz-list__title\"><code class=\"xz-code\">https://school.example.com/hooks/fees</code></div><div class=\"xz-list__text\">fee.paid, fee.refunded · <span class=\"xz-text-success\">200 OK, 3 min ago</span></div></div><div class=\"xz-list__actions\"><button class=\"xz-btn xz-btn--sm\" type=\"button\">Send a test</button></div></li>\n    </ul>\n  </div>\n</div>",
- "version": "0.14.0",
+ "version": "0.15.0",
  "files": {
   "css": [
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css"
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.css"
   ],
   "js": [
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js"
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.js"
   ]
  }
 }

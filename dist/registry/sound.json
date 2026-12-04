@@ -16,15 +16,15 @@
   }
  ],
  "guide": "# Sound\n\nEffects › Scroll and sound. Page with live previews: https://xsenze-ui.vercel.app/docs/effects/sound.html\n\nA short sound when a button is pressed, made in the browser with no audio file. Sound stays off until someone turns it on with a sound button, and the choice is kept on their device.\n\n```html\n<div class=\"xz-row xz-gap-2\" style=\"flex-wrap: wrap\">\n  <button class=\"xz-btn xz-btn--icon\" type=\"button\" data-xz-sound-toggle aria-pressed=\"false\" aria-label=\"Sound\"><span class=\"xz-sound-on\"><i data-xz-icon=\"volume-2\"></i></span><span class=\"xz-sound-off\"><i data-xz-icon=\"volume-x\"></i></span></button>\n  <button class=\"xz-btn\" type=\"button\" data-xz-sound=\"tick\">Tick</button>\n  <button class=\"xz-btn\" type=\"button\" data-xz-sound=\"pop\">Pop</button>\n  <button class=\"xz-btn xz-btn--primary\" type=\"button\" data-xz-sound=\"chime\">Chime</button>\n</div>\n```\n\n| Class or attribute | Use |\n| --- | --- |\n| `data-xz-sound` | On a button or link: `tick`, `pop` or `chime`. |\n| `data-xz-sound-toggle` | On a button that turns sound on and off; it gets `aria-pressed`. |\n| `xz-sound-on, xz-sound-off` | Inside the toggle, what shows when sound is on or off. |\n\nNever the only feedback: a sound always goes with something the eye can see. It is quiet and short, and off by default.\n",
- "version": "0.14.0",
+ "version": "0.15.0",
  "files": {
   "css": [
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css",
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-fx.min.css"
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.css",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze-fx.min.css"
   ],
   "js": [
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js",
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-fx.min.js"
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.js",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze-fx.min.js"
   ]
  }
 }

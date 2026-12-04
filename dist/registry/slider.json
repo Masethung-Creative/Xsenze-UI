@@ -14,13 +14,13 @@
   }
  ],
  "guide": "# Slider\n\nForms › Numbers and ranges. Page with live previews: https://xsenze-ui.vercel.app/docs/forms/slider.html\n\nUse a slider when the rough position matters more than the exact number, such as a budget or a pass mark. Link an `output` to show the value.\n\n## Every slider\n\n```html\n<div class=\"xz-field\" style=\"max-width: 24rem\">\n  <div class=\"xz-slider-head\">\n    <label class=\"xz-label\" for=\"sl-pass\">Pass mark</label>\n    <output class=\"xz-slider__value\" for=\"sl-pass\"></output>\n  </div>\n  <input class=\"xz-slider\" id=\"sl-pass\" name=\"pass_mark\" type=\"range\" min=\"0\" max=\"100\" step=\"5\" value=\"60\" data-xz-suffix=\"%\">\n  <div class=\"xz-slider-scale\" aria-hidden=\"true\"><span>0%</span><span>100%</span></div>\n</div>\n<div class=\"xz-field\" style=\"max-width: 24rem\">\n  <div class=\"xz-slider-head\">\n    <label class=\"xz-label\" for=\"sl-fee\">Maximum fee</label>\n    <output class=\"xz-slider__value\" for=\"sl-fee\"></output>\n  </div>\n  <input class=\"xz-slider\" id=\"sl-fee\" name=\"max_fee\" type=\"range\" min=\"5000\" max=\"200000\" step=\"5000\" value=\"125000\" data-xz-prefix=\"₹\">\n</div>\n```\n",
- "version": "0.14.0",
+ "version": "0.15.0",
  "files": {
   "css": [
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css"
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.css"
   ],
   "js": [
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js"
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.js"
   ]
  }
 }

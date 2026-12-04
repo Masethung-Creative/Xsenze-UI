@@ -8,13 +8,13 @@
  "docs": "https://xsenze-ui.vercel.app/docs/sections/navigation-1.html",
  "markdown": "https://xsenze-ui.vercel.app/docs/sections/navigation-1.md",
  "html": "<div data-xz-scroll-progress></div>\n<header class=\"xz-navbar xz-navbar--overlay\" data-xz-navbar=\"adapt\">\n  <a class=\"xz-logo\" href=\"#top\">Xsenze</a>\n  <nav aria-label=\"Main\">\n    <ul class=\"xz-navbar__nav\">\n      <li><a class=\"xz-navbar__link\" href=\"#modules\">Modules</a></li>\n      <li><a class=\"xz-navbar__link\" href=\"#why\">Why Xsenze</a></li>\n      <li><a class=\"xz-navbar__link\" href=\"#pricing\">Pricing</a></li>\n      <li><a class=\"xz-navbar__link\" href=\"#customers\">Customers</a></li>\n    </ul>\n  </nav>\n  <span class=\"xz-navbar__spacer\"></span>\n  <div class=\"xz-navbar__actions\">\n    <button class=\"xz-btn xz-btn--ghost xz-btn--icon\" type=\"button\" data-xz-motion-toggle aria-label=\"Pause animations\" data-xz-tooltip=\"Pause animations\" data-xz-tooltip-place=\"bottom\"><i data-xz-icon=\"pause\"></i></button>\n    <button class=\"xz-btn xz-btn--ghost xz-btn--icon\" type=\"button\" data-xz-theme-toggle aria-label=\"Switch between light and dark theme\" data-xz-tooltip=\"Switch theme\" data-xz-tooltip-place=\"bottom\"><i data-xz-icon=\"moon\"></i></button>\n    <a class=\"xz-btn xz-btn--ghost xz-hide-mobile\" href=\"https://xsenze-ui.vercel.app/templates/login.html\">Sign in</a>\n    <a class=\"xz-btn xz-btn--primary\" href=\"https://xsenze-ui.vercel.app/templates/signup.html\">Start free</a>\n  </div>\n</header>",
- "version": "0.14.0",
+ "version": "0.15.0",
  "files": {
   "css": [
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css"
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.css"
   ],
   "js": [
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js"
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.js"
   ]
  }
 }

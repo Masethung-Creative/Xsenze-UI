@@ -16,15 +16,15 @@
   }
  ],
  "guide": "# Browser frame\n\nEffects › Mockups. Page with live previews: https://xsenze-ui.vercel.app/docs/effects/browser.html\n\nA browser window with its address, around a screenshot or a live part, to show a product the way people will see it.\n\n```html\n<div class=\"xz-browser\" style=\"width: min(100%, 36rem)\">\n  <div class=\"xz-browser__bar\"><span class=\"xz-browser__url\">school.example.com/fees</span></div>\n  <div class=\"xz-browser__body\"><img src=\"media/cover-finance.svg\" alt=\"The fees screen\" width=\"800\" height=\"450\"></div>\n</div>\n```\n\n| Class or attribute | Use |\n| --- | --- |\n| `xz-browser` | The window. |\n| `xz-browser__bar` | The top bar with its three dots. |\n| `xz-browser__url` | The address. |\n| `xz-browser__body` | Holds a picture or live markup. |\n\nCSS only.\n",
- "version": "0.14.0",
+ "version": "0.15.0",
  "files": {
   "css": [
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css",
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-fx.min.css"
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.css",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze-fx.min.css"
   ],
   "js": [
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js",
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-fx.min.js"
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.js",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze-fx.min.js"
   ]
  }
 }

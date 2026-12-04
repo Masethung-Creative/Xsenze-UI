@@ -16,15 +16,15 @@
   }
  ],
  "guide": "# Marker\n\nEffects › Text. Page with live previews: https://xsenze-ui.vercel.app/docs/effects/marker.html\n\nA highlighter stroke that draws itself under a few words when they come on screen.\n\n```html\n<p class=\"xz-h3\" style=\"margin: 0\">Fees are paid <span class=\"xz-marker\">before the due date</span>, not after.</p>\n```\n\n| Class or attribute | Use |\n| --- | --- |\n| `xz-marker` | On a `span` around the words. Without the effects script it shows drawn. |\n\nUse it once on a page, for the words that matter most.\n",
- "version": "0.14.0",
+ "version": "0.15.0",
  "files": {
   "css": [
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css",
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-fx.min.css"
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.css",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze-fx.min.css"
   ],
   "js": [
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js",
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-fx.min.js"
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.js",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze-fx.min.js"
   ]
  }
 }

@@ -8,13 +8,13 @@
  "docs": "https://xsenze-ui.vercel.app/docs/screens/staff-roles.html",
  "markdown": "https://xsenze-ui.vercel.app/docs/screens/staff-roles.md",
  "html": "<div class=\"xz-container\" style=\"padding-block: var(--xz-space-8)\">\n  <div class=\"xz-stack xz-gap-6\">\n    <div class=\"xz-page-header\">\n      <div><h1 class=\"xz-page-header__title\">Staff and roles</h1><p class=\"xz-page-header__text\">24 people · 3 invited</p></div><div class=\"xz-page-header__actions\"><button class=\"xz-btn xz-btn--primary\" type=\"button\"><i data-xz-icon=\"mail\" data-size=\"sm\"></i>Invite</button></div>\n    </div>\n    <div class=\"xz-table-wrap\"><table class=\"xz-table\">\n      <caption class=\"xz-sr-only\">Staff</caption>\n      <thead><tr><th scope=\"col\">Name</th><th scope=\"col\">Role</th><th scope=\"col\">Status</th><th scope=\"col\"><span class=\"xz-sr-only\">Actions</span></th></tr></thead>\n      <tbody>\n        <tr><td class=\"xz-table__primary\"><span class=\"xz-row xz-row--nowrap\"><span class=\"xz-avatar xz-avatar--sm xz-avatar--round\" aria-hidden=\"true\">MI</span>Meera Iyer<br></span></td><td><select class=\"xz-select\" aria-label=\"Role for Meera Iyer\" style=\"width: auto\"><option selected>Admin</option><option>Accounts</option><option>Teacher</option></select></td><td><span class=\"xz-badge xz-badge--success\">Active</span></td><td><button class=\"xz-btn xz-btn--ghost xz-btn--icon xz-btn--sm\" type=\"button\" aria-label=\"More for Meera Iyer\"><i data-xz-icon=\"ellipsis\" data-size=\"sm\"></i></button></td></tr>\n        <tr><td class=\"xz-table__primary\"><span class=\"xz-row xz-row--nowrap\"><span class=\"xz-avatar xz-avatar--sm xz-avatar--round\" aria-hidden=\"true\">RD</span>Rohan Deshmukh</span></td><td><select class=\"xz-select\" aria-label=\"Role for Rohan Deshmukh\" style=\"width: auto\"><option>Admin</option><option selected>Accounts</option><option>Teacher</option></select></td><td><span class=\"xz-badge xz-badge--success\">Active</span></td><td><button class=\"xz-btn xz-btn--ghost xz-btn--icon xz-btn--sm\" type=\"button\" aria-label=\"More for Rohan Deshmukh\"><i data-xz-icon=\"ellipsis\" data-size=\"sm\"></i></button></td></tr>\n        <tr><td class=\"xz-table__primary\"><span class=\"xz-row xz-row--nowrap\"><span class=\"xz-avatar xz-avatar--sm xz-avatar--round\" aria-hidden=\"true\">TM</span>tara.menon@example.com</span></td><td><select class=\"xz-select\" aria-label=\"Role for Tara Menon\" style=\"width: auto\"><option>Admin</option><option>Accounts</option><option selected>Teacher</option></select></td><td><span class=\"xz-badge xz-badge--warning\">Invited</span></td><td><button class=\"xz-btn xz-btn--link xz-btn--sm\" type=\"button\">Resend</button></td></tr>\n      </tbody>\n    </table></div>\n  </div>\n</div>",
- "version": "0.14.0",
+ "version": "0.15.0",
  "files": {
   "css": [
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css"
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.css"
   ],
   "js": [
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js"
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.js"
   ]
  }
 }

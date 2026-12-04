@@ -8,13 +8,13 @@
  "docs": "https://xsenze-ui.vercel.app/docs/sections/stats-1.html",
  "markdown": "https://xsenze-ui.vercel.app/docs/sections/stats-1.md",
  "html": "<section class=\"xz-band xz-band--muted\" aria-labelledby=\"stats-1-title\">\n  <div class=\"xz-container\">\n    <header class=\"xz-band__header\">\n      <p class=\"xz-overline\">In numbers</p>\n      <h2 class=\"xz-band__title\" id=\"stats-1-title\">A year of running <em>campuses.</em></h2>\n      <p class=\"xz-band__lead\">Figures from April 2025 to March 2026, across every school on the platform.</p>\n    </header>\n    <div class=\"xz-grid\" data-xz-stagger=\"90\">\n      <div class=\"xz-stat xz-col-6 xz-col-md-3\" data-xz-reveal><div class=\"xz-stat__label\">Students</div><div class=\"xz-stat__value\">3.2 lakh</div><div class=\"xz-stat__meta\">in 1,200 institutes</div></div>\n      <div class=\"xz-stat xz-col-6 xz-col-md-3\" data-xz-reveal><div class=\"xz-stat__label\">Fees collected</div><div class=\"xz-stat__value\">₹48 Cr</div><div class=\"xz-stat__meta\">by UPI and cards</div></div>\n      <div class=\"xz-stat xz-col-6 xz-col-md-3\" data-xz-reveal><div class=\"xz-stat__label\">On time</div><div class=\"xz-stat__value\">91%</div><div class=\"xz-stat__meta\">of fees paid by the due date</div></div>\n      <div class=\"xz-stat xz-col-6 xz-col-md-3\" data-xz-reveal><div class=\"xz-stat__label\">Hours saved</div><div class=\"xz-stat__value\">6 a week</div><div class=\"xz-stat__meta\">per office, by their own count</div></div>\n    </div>\n  </div>\n</section>",
- "version": "0.14.0",
+ "version": "0.15.0",
  "files": {
   "css": [
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css"
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.css"
   ],
   "js": [
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js"
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.js"
   ]
  }
 }

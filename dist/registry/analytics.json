@@ -10,14 +10,14 @@
  "docs": "https://xsenze-ui.vercel.app/docs/screens/analytics.html",
  "markdown": "https://xsenze-ui.vercel.app/docs/screens/analytics.md",
  "html": "<div class=\"xz-container\" style=\"padding-block: var(--xz-space-8)\">\n  <div class=\"xz-stack xz-gap-6\">\n    <div class=\"xz-page-header\">\n      <div><h1 class=\"xz-page-header__title\">Fee report</h1><p class=\"xz-page-header__text\">April to November 2026</p></div><div class=\"xz-page-header__actions\"><div class=\"xz-segmented\" role=\"radiogroup\" aria-label=\"Period\"><label><input type=\"radio\" name=\"an-p\"><span>Term</span></label><label><input type=\"radio\" name=\"an-p\" checked><span>Year</span></label></div></div>\n    </div>\n    <div class=\"xz-grid\">\n      <div class=\"xz-stat xz-col-12 xz-col-md-4\"><div class=\"xz-stat__label\">Collected</div><div class=\"xz-stat__value\">₹1.38 Cr</div><div class=\"xz-stat__trend xz-stat__trend--up\"><i data-xz-icon=\"trending-up\" data-size=\"sm\"></i>14% on last year</div></div>\n      <div class=\"xz-stat xz-col-12 xz-col-md-4\"><div class=\"xz-stat__label\">Paid on time</div><div class=\"xz-stat__value\">91%</div><div class=\"xz-stat__trend xz-stat__trend--up\"><i data-xz-icon=\"trending-up\" data-size=\"sm\"></i>27 points</div></div>\n      <div class=\"xz-stat xz-col-12 xz-col-md-4\"><div class=\"xz-stat__label\">Still due</div><div class=\"xz-stat__value\">₹9.6 L</div><div class=\"xz-stat__trend xz-stat__trend--down\"><i data-xz-icon=\"trending-down\" data-size=\"sm\"></i>42% less</div></div>\n    </div>\n    <div class=\"xz-card\"><div class=\"xz-card__body\">\n      <figure class=\"xz-chart\" data-xz-chart=\"bar\" data-xz-chart-format=\"inr\">\n        <figcaption>Fees by month</figcaption>\n        <table>\n          <thead><tr><th>Month</th><th>Collected</th><th>Due</th></tr></thead>\n          <tbody>\n            <tr><th scope=\"row\">Apr</th><td>2410000</td><td>320000</td></tr>\n            <tr><th scope=\"row\">May</th><td>980000</td><td>210000</td></tr>\n            <tr><th scope=\"row\">Jun</th><td>2210000</td><td>260000</td></tr>\n            <tr><th scope=\"row\">Jul</th><td>1640000</td><td>180000</td></tr>\n            <tr><th scope=\"row\">Aug</th><td>1590000</td><td>150000</td></tr>\n            <tr><th scope=\"row\">Sep</th><td>1720000</td><td>130000</td></tr>\n            <tr><th scope=\"row\">Oct</th><td>1530000</td><td>110000</td></tr>\n            <tr><th scope=\"row\">Nov</th><td>1740000</td><td>96000</td></tr>\n          </tbody>\n        </table>\n      </figure>\n    </div></div>\n  </div>\n</div>",
- "version": "0.14.0",
+ "version": "0.15.0",
  "files": {
   "css": [
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css"
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.css"
   ],
   "js": [
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js",
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-charts.min.js"
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.js",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze-charts.min.js"
   ]
  }
 }

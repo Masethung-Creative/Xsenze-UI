@@ -16,15 +16,15 @@
   }
  ],
  "guide": "# Side scroll\n\nEffects › Scroll and sound. Page with live previews: https://xsenze-ui.vercel.app/docs/effects/side-scroll.html\n\nScrolling down moves a row of cards sideways while the section stays on screen, for a set of projects or courses.\n\n```html\n<div data-xz-scroller style=\"width: 100%; height: 24rem; overflow-y: auto; border: 1px solid var(--xz-border); border-radius: var(--xz-radius-surface)\">\n  <div style=\"padding: var(--xz-space-6)\"><p class=\"xz-h4\">Courses this term</p></div>\n  <section data-xz-hscroll aria-label=\"Courses\">\n    <div class=\"xz-hscroll__pin\" style=\"padding-inline: var(--xz-space-6)\">\n      <div class=\"xz-hscroll__track\">\n        <article class=\"xz-card\" style=\"width: 15rem\"><div class=\"xz-card__body\"><p class=\"xz-overline\">Class 6</p><strong class=\"xz-h5\">Clay and colour</strong></div></article>\n        <article class=\"xz-card\" style=\"width: 15rem\"><div class=\"xz-card__body\"><p class=\"xz-overline\">Class 7</p><strong class=\"xz-h5\">Robots with Scratch</strong></div></article>\n        <article class=\"xz-card\" style=\"width: 15rem\"><div class=\"xz-card__body\"><p class=\"xz-overline\">Class 8</p><strong class=\"xz-h5\">Kitchen science</strong></div></article>\n        <article class=\"xz-card\" style=\"width: 15rem\"><div class=\"xz-card__body\"><p class=\"xz-overline\">Class 9</p><strong class=\"xz-h5\">Public speaking</strong></div></article>\n        <article class=\"xz-card\" style=\"width: 15rem\"><div class=\"xz-card__body\"><p class=\"xz-overline\">Class 10</p><strong class=\"xz-h5\">Money basics</strong></div></article>\n        <article class=\"xz-card\" style=\"width: 15rem\"><div class=\"xz-card__body\"><p class=\"xz-overline\">Class 11</p><strong class=\"xz-h5\">Data stories</strong></div></article>\n      </div>\n    </div>\n  </section>\n  <div style=\"padding: var(--xz-space-6) var(--xz-space-6) 10rem\"><p class=\"xz-text-muted\">The rest of the page.</p></div>\n</div>\n```\n\n| Class or attribute | Use |\n| --- | --- |\n| `data-xz-hscroll` | On the section, with an `aria-label`. |\n| `xz-hscroll__pin` | Inside it, the part that stays on screen. |\n| `xz-hscroll__track` | Inside that, the row of cards. |\n| `data-xz-scroller` | On a box that scrolls around the section, when it is not the page, as in this example. |\n\nWithout the script, or with less motion, the row scrolls sideways on its own and the page scrolls as usual.\n",
- "version": "0.14.0",
+ "version": "0.15.0",
  "files": {
   "css": [
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css",
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-fx.min.css"
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.css",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze-fx.min.css"
   ],
   "js": [
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js",
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-fx.min.js"
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.js",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze-fx.min.js"
   ]
  }
 }

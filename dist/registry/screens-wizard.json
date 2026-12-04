@@ -8,13 +8,13 @@
  "docs": "https://xsenze-ui.vercel.app/docs/screens/wizard.html",
  "markdown": "https://xsenze-ui.vercel.app/docs/screens/wizard.md",
  "html": "<div class=\"xz-container\" style=\"padding-block: var(--xz-space-8)\">\n  <div class=\"xz-stack xz-gap-6\" style=\"margin-inline: auto; max-width: 40rem\">\n    <div class=\"xz-page-header\">\n      <div><h1 class=\"xz-page-header__title\">New admission</h1><p class=\"xz-page-header__text\">Three steps; you can go back at any time.</p></div>\n    </div>\n    <form class=\"xz-wizard\" data-xz-wizard action=\"#\">\n      <ol class=\"xz-wizard__steps\"><li>Student</li><li>Class and fees</li><li>Confirm</li></ol>\n      <fieldset class=\"xz-wizard__panel xz-form\">\n        <legend class=\"xz-wizard__title\">Student details</legend>\n        <div class=\"xz-field\"><label class=\"xz-label\" for=\"wz2-name\">Full name</label><input class=\"xz-input\" id=\"wz2-name\" name=\"name\" autocomplete=\"name\" required></div>\n        <div class=\"xz-field\"><label class=\"xz-label\" for=\"wz2-dob\">Date of birth</label><input class=\"xz-input\" id=\"wz2-dob\" name=\"dob\" type=\"date\" required></div>\n      </fieldset>\n      <fieldset class=\"xz-wizard__panel xz-form\">\n        <legend class=\"xz-wizard__title\">Class and fees</legend>\n        <div class=\"xz-field\"><label class=\"xz-label\" for=\"wz2-class\">Class</label><select class=\"xz-select\" id=\"wz2-class\" name=\"class\" required><option value=\"\">Choose a class</option><option>Class 1</option><option>Class 6</option><option>Class 9</option></select></div>\n        <label class=\"xz-check\"><input type=\"checkbox\" name=\"transport\"><span>School bus, ₹1,800 a month</span></label>\n      </fieldset>\n      <fieldset class=\"xz-wizard__panel xz-form\">\n        <legend class=\"xz-wizard__title\">Confirm</legend>\n        <p>Check the details. The family gets an SMS with the fee link when you press Finish.</p>\n      </fieldset>\n    </form>\n  </div>\n</div>",
- "version": "0.14.0",
+ "version": "0.15.0",
  "files": {
   "css": [
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css"
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.css"
   ],
   "js": [
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js"
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.js"
   ]
  }
 }

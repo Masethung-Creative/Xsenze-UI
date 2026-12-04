@@ -23,8 +23,8 @@ Load `xsenze-transitions.min.css` on every page that should animate, and pick th
 ```html
 <html lang="en" data-xz-transition="slide">
 <head>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-transitions.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze-transitions.min.css">
   <!-- After the stylesheets: shows the new page once its main content is in -->
   <link rel="expect" href="#main" blocking="render">
   <!-- Optional: Slide goes the other way when someone goes Back -->

@@ -16,15 +16,15 @@
   }
  ],
  "guide": "# Corner marks\n\nEffects › Notes and marks. Page with live previews: https://xsenze-ui.vercel.app/docs/effects/corner-marks.html\n\nA thin \"+\" on each corner of a box, like crop marks, to frame a title or a picture without drawing a border. They sit outside the content and never catch the pointer.\n\n```html\n<div class=\"xz-corners\" style=\"padding: var(--xz-space-6) var(--xz-space-8); text-align: center\">\n  <p class=\"xz-h3\" style=\"margin: 0; text-transform: uppercase\">Let's talk about<br>your next project</p>\n</div>\n<div class=\"xz-corners xz-corners--strong xz-corners--lg\" style=\"padding: var(--xz-space-8); margin-inline-start: var(--xz-space-8)\">\n  <i data-xz-icon=\"image\" data-size=\"lg\"></i>\n</div>\n```\n\n| Class | Use |\n| --- | --- |\n| `xz-corners` | On any box. Give it some padding so the marks clear the content. |\n| `xz-corners--strong`, `xz-corners--lg` | Marks in the text colour; larger marks. |\n",
- "version": "0.14.0",
+ "version": "0.15.0",
  "files": {
   "css": [
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css",
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-fx.min.css"
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.css",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze-fx.min.css"
   ],
   "js": [
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js",
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-fx.min.js"
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.js",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze-fx.min.js"
   ]
  }
 }

@@ -10,15 +10,15 @@
  "docs": "https://xsenze-ui.vercel.app/docs/screens/appearance.html",
  "markdown": "https://xsenze-ui.vercel.app/docs/screens/appearance.md",
  "html": "        <section class=\"xz-panel\" aria-labelledby=\"st-appearance\">\n          <header class=\"xz-panel__head\"><i data-xz-icon=\"sliders-horizontal\" data-size=\"sm\"></i><h2 class=\"xz-panel__title\" id=\"st-appearance\">Appearance</h2></header>\n          <p class=\"xz-panel__label\" id=\"st-theme-label\">Theme</p>\n          <div class=\"xz-segmented xz-segmented--cells\" role=\"radiogroup\" aria-labelledby=\"st-theme-label\" id=\"st-theme\">\n            <label><input type=\"radio\" name=\"theme\" value=\"light\" checked><span>Light</span></label>\n            <label><input type=\"radio\" name=\"theme\" value=\"dark\"><span>Dark</span></label>\n            <label><input type=\"radio\" name=\"theme\" value=\"auto\"><span>Auto</span></label>\n          </div>\n          <div class=\"xz-panel__row\">\n            <label for=\"st-text\">Text size</label>\n            <input class=\"xz-slider xz-slider--fader\" id=\"st-text\" name=\"text_size\" type=\"range\" min=\"14\" max=\"18\" value=\"16\" data-xz-suffix=\" px\">\n            <output class=\"xz-panel__value\" for=\"st-text\">16 px</output>\n          </div>\n          <label class=\"xz-panel__row xz-toggle\"><span><span class=\"xz-panel__key\">Motion</span><span class=\"xz-panel__hint\">Moving parts on the landing page</span></span><input type=\"checkbox\" role=\"switch\" name=\"motion\" checked></label>\n          <div class=\"xz-panel__row\">\n            <label for=\"st-lang\">Language</label>\n            <select class=\"xz-select xz-select--sm\" id=\"st-lang\" name=\"language\"><option value=\"en\">English</option><option value=\"hi\" lang=\"hi\">हिन्दी</option><option value=\"ta\" lang=\"ta\">தமிழ்</option><option value=\"kn\" lang=\"kn\">ಕನ್ನಡ</option></select>\n          </div>\n        </section>",
- "version": "0.14.0",
+ "version": "0.15.0",
  "files": {
   "css": [
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css",
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-tools.min.css"
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.css",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze-tools.min.css"
   ],
   "js": [
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js",
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-tools.min.js"
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.js",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze-tools.min.js"
   ]
  }
 }

@@ -16,15 +16,15 @@
   }
  ],
  "guide": "# Dock\n\nEffects › Parts for pages. Page with live previews: https://xsenze-ui.vercel.app/docs/effects/dock.html\n\nA row of icon links that grow as the pointer passes along them, for an app launcher or the foot of a portfolio.\n\n```html\n<ul data-xz-dock aria-label=\"Apps\">\n  <li><a class=\"xz-dock__item\" href=\"#dock\" aria-label=\"Home\" data-xz-tooltip=\"Home\" aria-current=\"page\"><i data-xz-icon=\"house\"></i></a></li>\n  <li><a class=\"xz-dock__item\" href=\"#dock\" aria-label=\"Courses\" data-xz-tooltip=\"Courses\"><i data-xz-icon=\"graduation-cap\"></i></a></li>\n  <li><a class=\"xz-dock__item\" href=\"#dock\" aria-label=\"Timetable\" data-xz-tooltip=\"Timetable\"><i data-xz-icon=\"calendar\"></i></a></li>\n  <li><a class=\"xz-dock__item\" href=\"#dock\" aria-label=\"Messages\" data-xz-tooltip=\"Messages\"><i data-xz-icon=\"message-square\"></i></a></li>\n  <li><a class=\"xz-dock__item\" href=\"#dock\" aria-label=\"Fees\" data-xz-tooltip=\"Fees\"><i data-xz-icon=\"indian-rupee\"></i></a></li>\n  <li class=\"xz-dock__sep\" aria-hidden=\"true\"></li>\n  <li><a class=\"xz-dock__item\" href=\"#dock\" aria-label=\"Settings\" data-xz-tooltip=\"Settings\"><i data-xz-icon=\"settings\"></i></a></li>\n</ul>\n```\n\n| Class or attribute | Use |\n| --- | --- |\n| `data-xz-dock` | On the list, with an `aria-label`. |\n| `xz-dock__item` | Each link, with an `aria-label` and a tooltip of the same name. |\n| `xz-dock__sep` | A line between groups. |\n| `aria-current` | Marks the open app with a dot. |\n| `--xz-dock-size` | Size of each icon at rest (3rem). |\n\nA mouse or pen makes them grow; touch and less motion leave them still. Keyboard focus grows the focused one.\n",
- "version": "0.14.0",
+ "version": "0.15.0",
  "files": {
   "css": [
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css",
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-fx.min.css"
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.css",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze-fx.min.css"
   ],
   "js": [
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js",
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-fx.min.js"
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.js",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze-fx.min.js"
   ]
  }
 }

@@ -8,13 +8,13 @@
  "docs": "https://xsenze-ui.vercel.app/docs/sections/integrations-1.html",
  "markdown": "https://xsenze-ui.vercel.app/docs/sections/integrations-1.md",
  "html": "<section class=\"xz-band\" aria-labelledby=\"integrations-1-title\">\n  <div class=\"xz-container\">\n    <header class=\"xz-band__header\">\n      <p class=\"xz-overline\">Works with</p>\n      <h2 class=\"xz-band__title\" id=\"integrations-1-title\">The tools you <em>already use.</em></h2>\n      <p class=\"xz-band__lead\">Payments, messages and accounts connect in a few clicks. Your data comes out as a spreadsheet whenever you want.</p>\n    </header>\n    <div class=\"xz-tiles xz-tiles--4\" style=\"max-width: 44rem; margin-inline: auto\">\n      <span class=\"xz-tile\"><i data-xz-icon=\"indian-rupee\"></i>UPI</span>\n      <span class=\"xz-tile\"><i data-xz-icon=\"credit-card\"></i>Cards</span>\n      <span class=\"xz-tile\"><i data-xz-icon=\"building-2\"></i>Net banking</span>\n      <span class=\"xz-tile\"><i data-xz-icon=\"message-square\"></i>SMS</span>\n      <span class=\"xz-tile\"><i data-xz-icon=\"send\"></i>WhatsApp</span>\n      <span class=\"xz-tile\"><i data-xz-icon=\"mail\"></i>Email</span>\n      <span class=\"xz-tile\"><i data-xz-icon=\"table-2\"></i>Spreadsheets</span>\n      <span class=\"xz-tile\"><i data-xz-icon=\"receipt\"></i>Tally</span>\n    </div>\n  </div>\n</section>",
- "version": "0.14.0",
+ "version": "0.15.0",
  "files": {
   "css": [
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css"
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.css"
   ],
   "js": [
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js"
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.js"
   ]
  }
 }

@@ -8,13 +8,13 @@
  "docs": "https://xsenze-ui.vercel.app/docs/sections/social-proof-1.html",
  "markdown": "https://xsenze-ui.vercel.app/docs/sections/social-proof-1.md",
  "html": "<section class=\"xz-band xz-band--tight xz-band--ruled\" id=\"customers\" aria-labelledby=\"customers-title\">\n  <div class=\"xz-container xz-stack xz-gap-8\">\n    <h2 class=\"xz-overline xz-text-center\" id=\"customers-title\">Trusted by schools, colleges and training teams</h2>\n    <div class=\"xz-marquee xz-marquee--plain\" data-speed=\"36\">\n      <ul class=\"xz-marquee__track\" aria-label=\"Customers\">\n        <li class=\"xz-marquee__item\">Sunrise Public School</li>\n        <li class=\"xz-marquee__item\">Kaveri Engineering College</li>\n        <li class=\"xz-marquee__item\">Nalanda Learning Centre</li>\n        <li class=\"xz-marquee__item\">Green Valley Academy</li>\n        <li class=\"xz-marquee__item\">Indus Polytechnic</li>\n        <li class=\"xz-marquee__item\">Coastal Institute of Design</li>\n        <li class=\"xz-marquee__item\">Deccan Skills Academy</li>\n        <li class=\"xz-marquee__item\">Lakeview College</li>\n      </ul>\n    </div>\n    <div class=\"xz-grid\" data-xz-stagger=\"90\">\n      <div class=\"xz-stat xz-col-6 xz-col-md-3\" data-xz-reveal><div class=\"xz-stat__label\">Institutes</div><div class=\"xz-stat__value\">1,200+</div><div class=\"xz-stat__meta\">in 22 states</div></div>\n      <div class=\"xz-stat xz-col-6 xz-col-md-3\" data-xz-reveal><div class=\"xz-stat__label\">Fees collected</div><div class=\"xz-stat__value\">₹48 Cr</div><div class=\"xz-stat__meta\">this academic year</div></div>\n      <div class=\"xz-stat xz-col-6 xz-col-md-3\" data-xz-reveal><div class=\"xz-stat__label\">Uptime</div><div class=\"xz-stat__value\">99.95%</div><div class=\"xz-stat__meta\">over 12 months</div></div>\n      <div class=\"xz-stat xz-col-6 xz-col-md-3\" data-xz-reveal><div class=\"xz-stat__label\">Rating</div><div class=\"xz-stat__value\">4.8 / 5</div><div class=\"xz-stat__meta\">from 900 reviews</div></div>\n    </div>\n  </div>\n</section>",
- "version": "0.14.0",
+ "version": "0.15.0",
  "files": {
   "css": [
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css"
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.css"
   ],
   "js": [
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js"
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.js"
   ]
  }
 }

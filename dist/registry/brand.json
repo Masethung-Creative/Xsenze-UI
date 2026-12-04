@@ -10,15 +10,15 @@
  "docs": "https://xsenze-ui.vercel.app/docs/screens/brand.html",
  "markdown": "https://xsenze-ui.vercel.app/docs/screens/brand.md",
  "html": "        <section class=\"xz-panel\" aria-labelledby=\"st-brand\">\n          <header class=\"xz-panel__head\"><i data-xz-icon=\"palette\" data-size=\"sm\"></i><h2 class=\"xz-panel__title\" id=\"st-brand\">Brand</h2></header>\n          <label class=\"xz-filefield\" data-xz-filefield><span class=\"xz-filefield__label\" id=\"st-logo-label\">Logo</span><span class=\"xz-filefield__name\" id=\"st-logo-name\">saffron-logo.svg</span><span class=\"xz-filefield__btn\" aria-hidden=\"true\">Change</span><input type=\"file\" name=\"logo\" accept=\"image/png, image/svg+xml\" aria-labelledby=\"st-logo-label\" aria-describedby=\"st-logo-name\"></label>\n          <div class=\"xz-panel__row\">\n            <label for=\"st-colour\">Brand colour</label>\n            <div class=\"xz-colorfield\" data-xz-color id=\"st-colour-field\"><input type=\"color\" value=\"#db5200\" aria-label=\"Pick the brand colour\"><input class=\"xz-input\" id=\"st-colour\" name=\"brand_colour\" value=\"#DB5200\" spellcheck=\"false\" autocomplete=\"off\"></div>\n          </div>\n          <div data-xz-shades=\"#db5200\" data-xz-shades-for=\"#st-colour-field\" aria-label=\"Shades of the brand colour\"></div>\n          <div class=\"xz-valueline\"><span class=\"xz-valueline__label\">Code</span><code class=\"xz-valueline__value\">SLI-BLR-0042</code><button class=\"xz-btn xz-btn--ghost xz-btn--icon xz-btn--sm\" type=\"button\" data-xz-copy=\"SLI-BLR-0042\" aria-label=\"Copy institute code\"><i data-xz-icon=\"copy\" data-size=\"sm\"></i></button></div>\n          <div class=\"xz-valueline\"><span class=\"xz-valueline__label\">UPI</span><code class=\"xz-valueline__value\">saffron.fees@upi</code><button class=\"xz-btn xz-btn--ghost xz-btn--icon xz-btn--sm\" type=\"button\" data-xz-copy=\"saffron.fees@upi\" aria-label=\"Copy UPI ID\"><i data-xz-icon=\"copy\" data-size=\"sm\"></i></button></div>\n        </section>",
- "version": "0.14.0",
+ "version": "0.15.0",
  "files": {
   "css": [
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css",
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-tools.min.css"
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.css",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze-tools.min.css"
   ],
   "js": [
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js",
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-tools.min.js"
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.js",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze-tools.min.js"
   ]
  }
 }

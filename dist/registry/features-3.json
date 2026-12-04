@@ -8,13 +8,13 @@
  "docs": "https://xsenze-ui.vercel.app/docs/sections/features-3.html",
  "markdown": "https://xsenze-ui.vercel.app/docs/sections/features-3.md",
  "html": "<section class=\"xz-band xz-band--muted\" aria-labelledby=\"features-3-title\">\n  <div class=\"xz-container\">\n    <div class=\"xz-grid\" style=\"align-items: center\">\n      <div class=\"xz-col-12 xz-col-lg-6 xz-stack xz-gap-4\">\n        <p class=\"xz-overline\">For the school office</p>\n        <h2 class=\"xz-h2\" id=\"features-3-title\">Close the month in an afternoon</h2>\n        <p class=\"xz-text-muted\">Every payment arrives with the student's name on it, so the books match the bank without a day of ticking.</p>\n        <ol class=\"xz-checklist\" aria-label=\"What is done for you\">\n          <li class=\"xz-checklist__item is-done\"><span class=\"xz-checklist__icon\"><i data-xz-icon=\"receipt\"></i></span>receipts matched to bank credits</li>\n          <li class=\"xz-checklist__item is-done\"><span class=\"xz-checklist__icon\"><i data-xz-icon=\"file-text\"></i></span>GST invoices filed by month</li>\n          <li class=\"xz-checklist__item is-done\"><span class=\"xz-checklist__icon\"><i data-xz-icon=\"download\"></i></span>a spreadsheet for your accountant</li>\n        </ol>\n      </div>\n      <div class=\"xz-col-12 xz-col-lg-6\">\n        <div class=\"xz-window xz-window--raised\">\n          <div class=\"xz-window__bar\"><span>November dues</span></div>\n          <div class=\"xz-window__body xz-stack xz-gap-3\">\n            <div class=\"xz-row xz-row--between\"><span>Collected</span><strong class=\"xz-num\">₹18,40,500</strong></div>\n            <div class=\"xz-progress xz-progress--success\" role=\"progressbar\" aria-label=\"Collected\" aria-valuenow=\"88\" aria-valuemin=\"0\" aria-valuemax=\"100\"><div class=\"xz-progress__bar\" style=\"width: 88%\"></div></div>\n            <div class=\"xz-row xz-row--between xz-text-muted\"><span>Still due, 42 students</span><span class=\"xz-num\">₹2,51,000</span></div>\n          </div>\n        </div>\n      </div>\n    </div>\n  </div>\n</section>",
- "version": "0.14.0",
+ "version": "0.15.0",
  "files": {
   "css": [
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css"
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.css"
   ],
   "js": [
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js"
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.js"
   ]
  }
 }

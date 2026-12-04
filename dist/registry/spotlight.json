@@ -16,15 +16,15 @@
   }
  ],
  "guide": "# Spotlight\n\nEffects › Backgrounds. Page with live previews: https://xsenze-ui.vercel.app/docs/effects/spotlight.html\n\nA soft light follows the pointer over a section or card, so the area under the mouse glows a little.\n\n```html\n<section class=\"xz-gridlines\" data-xz-spotlight=\"\" style=\"display: grid; place-items: center; min-height: 16rem; padding: var(--xz-space-8); border-radius: var(--xz-radius-surface); background-color: var(--xz-bg); text-align: center\">\n  <div class=\"xz-stack xz-gap-3\" style=\"justify-items: center; max-width: 30rem\">\n    <h3 class=\"xz-h2\" style=\"margin: 0\">Move the pointer here</h3>\n    <p class=\"xz-text-muted\" style=\"margin: 0\">A soft light follows it across the box.</p>\n  </div>\n</section>\n```\n\n| Class or attribute | Use |\n| --- | --- |\n| `data-xz-spotlight` | On the box. Needs the effects script. |\n| `--xz-spot-size` | The light's size (24rem). |\n\nIt follows a mouse or pen, not a finger, and stands still with less motion.\n",
- "version": "0.14.0",
+ "version": "0.15.0",
  "files": {
   "css": [
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css",
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-fx.min.css"
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.css",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze-fx.min.css"
   ],
   "js": [
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js",
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-fx.min.js"
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.js",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze-fx.min.js"
   ]
  }
 }

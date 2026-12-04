@@ -18,13 +18,13 @@
   }
  ],
  "guide": "# Video and audio player\n\nComponents › Media. Page with live previews: https://xsenze-ui.vercel.app/docs/components/player.html\n\n> See also: for a short spoken hello on a round photo, see the [voice note](https://xsenze-ui.vercel.app/docs/components/voice-note.html) in the effects pack.\n\nKit controls over the browser's own player: play, time, seek, volume, speed, captions and full screen. Write a normal `video` or `audio` element with `controls`; the script swaps in the kit controls, and without it the browser's controls still work.\n\nKeyboard, with focus anywhere in the player: Space or K plays and pauses, Left and Right jump 5 seconds, M mutes, F goes full screen.\n\n## Video\n\n```html\n<div data-xz-player data-xz-title=\"Lesson 1, Reading a sales chart\" data-xz-resume=\"docs-lesson-1\" style=\"max-width: 40rem\">\n  <video controls preload=\"metadata\" playsinline>\n    <source src=\"media/sample-video.webm\" type=\"video/webm\">\n    <track kind=\"captions\" src=\"media/sample-video.vtt\" srclang=\"en\" label=\"English\">\n  </video>\n</div>\n```\n\n## Audio\n\n```html\n<div data-xz-player data-xz-title=\"Podcast, Episode 12\" style=\"max-width: 32rem\">\n  <div class=\"xz-player__meta\">\n    <img class=\"xz-player__cover\" src=\"media/cover-finance.svg\" alt=\"\">\n    <div><p class=\"xz-player__title\">Episode 12: Budgeting for a new batch</p><p class=\"xz-player__subtitle\">Xsenze Academy podcast · 12 seconds</p></div>\n  </div>\n  <audio controls preload=\"metadata\" src=\"media/sample-audio.wav\"></audio>\n</div>\n```\n\n| Attribute | What it does |\n| --- | --- |\n| `data-xz-player` | On a wrapper around one `video` or `audio`. |\n| `data-xz-title` | Names the player for screen readers. |\n| `data-xz-resume=\"key\"` | Remembers where the person stopped, on this device, and starts there next time. |\n| `track kind=\"captions\"` | Adds a CC button. Give every lesson video captions. |\n| `xz-player__meta` | Audio only: cover, `__title` and `__subtitle` above the controls. |\n",
- "version": "0.14.0",
+ "version": "0.15.0",
  "files": {
   "css": [
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css"
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.css"
   ],
   "js": [
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js"
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.js"
   ]
  }
 }

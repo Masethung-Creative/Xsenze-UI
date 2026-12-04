@@ -8,13 +8,13 @@
  "docs": "https://xsenze-ui.vercel.app/docs/screens/profile-form.html",
  "markdown": "https://xsenze-ui.vercel.app/docs/screens/profile-form.md",
  "html": "<div class=\"xz-container\" style=\"padding-block: var(--xz-space-8)\">\n  <div class=\"xz-stack xz-gap-6\" style=\"margin-inline: auto; max-width: 40rem\">\n    <div class=\"xz-page-header\">\n      <div><h1 class=\"xz-page-header__title\">Your profile</h1></div>\n    </div>\n    <form class=\"xz-card\" action=\"#\" method=\"post\" data-xz-validate>\n      <div class=\"xz-card__body xz-stack xz-gap-4\">\n        <div class=\"xz-row xz-row--nowrap\"><span class=\"xz-avatar xz-avatar--xl xz-avatar--round xz-avatar--accent\" aria-hidden=\"true\">MI</span><div class=\"xz-row\"><button class=\"xz-btn xz-btn--sm\" type=\"button\"><i data-xz-icon=\"upload\" data-size=\"sm\"></i>Change photo</button><button class=\"xz-btn xz-btn--ghost xz-btn--sm\" type=\"button\">Remove</button></div></div>\n        <div class=\"xz-grid\"><div class=\"xz-field xz-col-12 xz-col-md-6\"><label class=\"xz-label\" for=\"pf-name\">Full name</label><input class=\"xz-input\" id=\"pf-name\" name=\"name\" value=\"Meera Iyer\" autocomplete=\"name\" required></div><div class=\"xz-field xz-col-12 xz-col-md-6\"><label class=\"xz-label\" for=\"pf-mobile\">Mobile</label><div class=\"xz-input-group\"><span class=\"xz-input-group__addon\">+91</span><input class=\"xz-input\" id=\"pf-mobile\" name=\"mobile\" type=\"tel\" inputmode=\"numeric\" value=\"9820012345\" autocomplete=\"tel-national\"></div></div></div>\n        <div class=\"xz-field\"><label class=\"xz-label\" for=\"pf-lang\">Language for messages</label><select class=\"xz-select\" id=\"pf-lang\" name=\"language\"><option>English</option><option selected>Marathi</option><option>Hindi</option></select></div>\n        <label class=\"xz-toggle\"><input type=\"checkbox\" role=\"switch\" name=\"digest\" checked><span>Email me a summary every morning</span></label>\n        <div class=\"xz-row xz-row--end\"><button class=\"xz-btn\" type=\"button\">Cancel</button><button class=\"xz-btn xz-btn--primary\" type=\"submit\">Save</button></div>\n      </div>\n    </form>\n  </div>\n</div>",
- "version": "0.14.0",
+ "version": "0.15.0",
  "files": {
   "css": [
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css"
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.css"
   ],
   "js": [
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js"
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.js"
   ]
  }
 }

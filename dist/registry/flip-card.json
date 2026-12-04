@@ -16,15 +16,15 @@
   }
  ],
  "guide": "# Flip card\n\nEffects › Pictures and cards. Page with live previews: https://xsenze-ui.vercel.app/docs/effects/flip-card.html\n\nA card with a back that turns over on hover or keyboard focus, for a fact and its answer, or a person and their bio.\n\n```html\n<div class=\"xz-flipcard\" style=\"width: min(100%, 18rem)\">\n  <div class=\"xz-flipcard__inner\">\n    <div class=\"xz-card\"><div class=\"xz-card__body xz-stack xz-gap-2\" style=\"min-height: 10rem; justify-content: center; text-align: center\"><span class=\"xz-overline\">Did you know?</span><strong class=\"xz-h4\">How many fees are paid on time?</strong></div></div>\n    <div class=\"xz-card xz-flipcard__back\"><div class=\"xz-card__body xz-stack xz-gap-2\" style=\"min-height: 10rem; justify-content: center; text-align: center\"><strong class=\"xz-h2\">91%</strong><span class=\"xz-small xz-text-muted\">after a term of reminders, up from 64%</span></div></div>\n  </div>\n</div>\n```\n\n| Class or attribute | Use |\n| --- | --- |\n| `xz-flipcard` | The holder. |\n| `xz-flipcard__inner` | Holds the two sides, the front first. |\n| `xz-flipcard__back` | The back. |\n| `is-turned` | Keeps it turned, for a click or a button. |\n\nIf the back holds something to press, put a link or button on the front too, so the card can be reached by keyboard. With less motion it turns at once.\n",
- "version": "0.14.0",
+ "version": "0.15.0",
  "files": {
   "css": [
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css",
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-fx.min.css"
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.css",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze-fx.min.css"
   ],
   "js": [
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js",
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-fx.min.js"
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.js",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze-fx.min.js"
   ]
  }
 }

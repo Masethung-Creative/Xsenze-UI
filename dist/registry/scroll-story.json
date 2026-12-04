@@ -16,15 +16,15 @@
   }
  ],
  "guide": "# Scroll story\n\nEffects › Scroll and sound. Page with live previews: https://xsenze-ui.vercel.app/docs/effects/scroll-story.html\n\nSteps of text scroll past a picture that stays on screen and changes with the step in the middle. On a phone the picture sits on top.\n\n```html\n<div data-xz-scroller style=\"width: 100%; height: 24rem; overflow-y: auto; border: 1px solid var(--xz-border); border-radius: var(--xz-radius-surface)\">\n  <div data-xz-story style=\"padding-inline: var(--xz-space-6); --xz-story-gap: 12rem\">\n    <div class=\"xz-story__media\"><img src=\"media/cover-campus.svg\" alt=\"\" class=\"xz-story__frame\" style=\"width: 100%; border-radius: var(--xz-radius-surface)\"><img src=\"media/cover-design.svg\" alt=\"\" class=\"xz-story__frame\" style=\"width: 100%; border-radius: var(--xz-radius-surface)\"><img src=\"media/cover-analytics.svg\" alt=\"\" class=\"xz-story__frame\" style=\"width: 100%; border-radius: var(--xz-radius-surface)\"></div>\n    <ol class=\"xz-story__steps\" style=\"list-style: none; margin: 0\">\n      <li class=\"xz-story__step\"><h3 class=\"xz-h4\">The campus</h3><p class=\"xz-text-muted\">Twelve acres on the edge of town, with two playgrounds and a garden each class looks after.</p></li>\n      <li class=\"xz-story__step\"><h3 class=\"xz-h4\">The studio</h3><p class=\"xz-text-muted\">Art, design and music rooms, open on Saturdays to families as well.</p></li>\n      <li class=\"xz-story__step\"><h3 class=\"xz-h4\">The results</h3><p class=\"xz-text-muted\">98% passed the board exams in 2026, and 41 children scored above 90.</p></li>\n    </ol>\n  </div>\n</div>\n```\n\n| Class or attribute | Use |\n| --- | --- |\n| `data-xz-story` | On the holder. |\n| `xz-story__media` | Holds the pictures, which stay on screen. |\n| `xz-story__frame` | Each picture, in the same order as the steps. |\n| `xz-story__steps` | The list of steps. |\n| `xz-story__step` | Each step. |\n| `--xz-story-gap` | Space between steps (40vh). |\n| `xz:story` | Event with `{ index }` of the step in view. |\n| `data-xz-scroller` | On a box that scrolls around the story, when it is not the page, as in this example. |\n\nWithout the script every step is at full strength and the first picture shows. Pictures that are not showing are hidden from screen readers.\n",
- "version": "0.14.0",
+ "version": "0.15.0",
  "files": {
   "css": [
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css",
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-fx.min.css"
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.css",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze-fx.min.css"
   ],
   "js": [
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js",
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-fx.min.js"
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.js",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze-fx.min.js"
   ]
  }
 }

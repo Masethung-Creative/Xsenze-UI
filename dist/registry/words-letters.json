@@ -16,15 +16,15 @@
   }
  ],
  "guide": "# Words and letters\n\nEffects › Text. Page with live previews: https://xsenze-ui.vercel.app/docs/effects/words-letters.html\n\nA heading whose words or letters arrive in turn when it comes on screen: rising, or coming into focus from a blur. Letters can also bob under the pointer.\n\n```html\n<div class=\"xz-stack xz-gap-4\" style=\"text-align: center\">\n  <h3 class=\"xz-h2\" style=\"margin: 0\" data-xz-words>Every child is known by name</h3>\n  <h3 class=\"xz-h2\" style=\"margin: 0\" data-xz-letters=\"blur\">Results day</h3>\n  <a class=\"xz-h3 xz-link xz-link--quiet\" href=\"#words-letters\" data-xz-letters=\"wave\">Hover over me</a>\n</div>\n```\n\n| Class or attribute | Use |\n| --- | --- |\n| `data-xz-words` | Splits into words. `\"blur\"` brings them into focus instead of rising. |\n| `data-xz-letters` | Splits into letters: `\"rise\"`, `\"blur\"` or `\"wave\"` (bob under the pointer). |\n| `--xz-words-step` | The time between pieces (45ms). |\n\nScreen readers hear the whole line, read from the `aria-label` the script adds. Keep it to short headings. With less motion the text shows at once.\n",
- "version": "0.14.0",
+ "version": "0.15.0",
  "files": {
   "css": [
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css",
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-fx.min.css"
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.css",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze-fx.min.css"
   ],
   "js": [
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js",
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-fx.min.js"
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.js",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze-fx.min.js"
   ]
  }
 }

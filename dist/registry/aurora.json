@@ -16,15 +16,15 @@
   }
  ],
  "guide": "# Aurora\n\nEffects › Backgrounds. Page with live previews: https://xsenze-ui.vercel.app/docs/effects/aurora.html\n\nSoft clouds of colour that drift slowly behind a section, for a hero or a launch.\n\n```html\n<section class=\"xz-aurora\" style=\"display: grid; place-items: center; min-height: 16rem; padding: var(--xz-space-8); border-radius: var(--xz-radius-surface); background-color: var(--xz-bg); text-align: center\">\n  <div class=\"xz-stack xz-gap-3\" style=\"justify-items: center; max-width: 30rem\">\n    <h3 class=\"xz-h2\" style=\"margin: 0\">Admissions are open</h3>\n    <p class=\"xz-text-muted\" style=\"margin: 0\">Clouds of colour drift behind the words, slowly enough to read over.</p>\n  </div>\n</section>\n```\n\n| Class or attribute | Use |\n| --- | --- |\n| `xz-aurora` | On the section. Its content sits on top. |\n| `--xz-aurora-a`, `-b`, `-c` | The three colours. They start as two chart colours and the second accent. |\n\nIt is drawn in CSS from the theme's colours, so it suits light and dark, holds still with less motion and steps back in forced colours. Keep text on top of it in a box with its own background if the words must stay crisp.\n",
- "version": "0.14.0",
+ "version": "0.15.0",
  "files": {
   "css": [
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css",
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-fx.min.css"
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.css",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze-fx.min.css"
   ],
   "js": [
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js",
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-fx.min.js"
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.js",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze-fx.min.js"
   ]
  }
 }

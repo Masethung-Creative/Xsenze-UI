@@ -8,13 +8,13 @@
  "docs": "https://xsenze-ui.vercel.app/docs/screens/numbers.html",
  "markdown": "https://xsenze-ui.vercel.app/docs/screens/numbers.md",
  "html": "        <section class=\"xz-grid\" aria-label=\"Key numbers\">\n          <div class=\"xz-stat xz-col-sm-6 xz-col-lg-3\">\n            <div class=\"xz-stat__label\">Revenue <i data-xz-icon=\"indian-rupee\" data-size=\"sm\"></i></div>\n            <div class=\"xz-stat__value\">₹18.4 L</div>\n            <div class=\"xz-stat__meta\"><span class=\"xz-stat__trend xz-stat__trend--up\"><i data-xz-icon=\"trending-up\" data-size=\"sm\"></i> 12.5%</span> from last month</div>\n          </div>\n          <div class=\"xz-stat xz-col-sm-6 xz-col-lg-3\">\n            <div class=\"xz-stat__label\">Active learners <i data-xz-icon=\"users\" data-size=\"sm\"></i></div>\n            <div class=\"xz-stat__value\">2,480</div>\n            <div class=\"xz-stat__meta\"><span class=\"xz-stat__trend xz-stat__trend--up\"><i data-xz-icon=\"trending-up\" data-size=\"sm\"></i> 184</span> new this month</div>\n          </div>\n          <div class=\"xz-stat xz-col-sm-6 xz-col-lg-3\">\n            <div class=\"xz-stat__label\">Course completion <i data-xz-icon=\"graduation-cap\" data-size=\"sm\"></i></div>\n            <div class=\"xz-stat__value\">72%</div>\n            <div class=\"xz-stat__meta\"><span class=\"xz-stat__trend xz-stat__trend--down\"><i data-xz-icon=\"trending-down\" data-size=\"sm\"></i> 3%</span> from last month</div>\n          </div>\n          <div class=\"xz-stat xz-col-sm-6 xz-col-lg-3\">\n            <div class=\"xz-stat__label\">Pending invoices <i data-xz-icon=\"receipt\" data-size=\"sm\"></i></div>\n            <div class=\"xz-stat__value\">₹3.2 L</div>\n            <div class=\"xz-stat__meta\">14 invoices · 5 overdue</div>\n          </div>\n        </section>",
- "version": "0.14.0",
+ "version": "0.15.0",
  "files": {
   "css": [
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css"
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.css"
   ],
   "js": [
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js"
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.js"
   ]
  }
 }
