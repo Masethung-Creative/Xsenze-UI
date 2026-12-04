@@ -25,6 +25,17 @@
   <p class="xz-lead">Newest first. The kit follows semantic versioning: a new minor version adds parts, and a patch version only fixes them. Each version is a tag on GitHub, so the CDN address with that version never changes.</p>
 </header>
 
+<section class="doc-section" id="unreleased">
+  <h2>Unreleased</h2>
+  <p class="doc-release__date">Not released yet</p>
+  <ul class="doc-changes">
+    <li>AI, a new family in Components, with the chat and five new parts in the apps files. <strong>Reasoning</strong> (<code class="xz-code">details.xz-reasoning</code>): what the assistant thought, folded under "Thought for 6 seconds". <strong>Tool steps</strong> (<code class="xz-code">ol.xz-tool-steps</code>): each search, look-up or action with its state (<code class="xz-code">data-state</code> pending, running, done, failed or waiting for the person) in words and a mark, opening to its input and result. <strong>Citations</strong> (<code class="xz-code">a.xz-cite</code>): numbers in an answer that light up their source under the reply. <strong>Approval</strong> (<code class="xz-code">form.xz-approval[data-xz-approval]</code>): the assistant asks before it acts, with what it will do, to whom and at what cost; Approve and Deny post the form without the script, and with it <code class="xz-code">xz:approval</code> lets the page handle the choice and the card shows the result (<code class="xz-code">el.xzApproval.set()</code>). <strong>AI label and summary</strong> (<code class="xz-code">xz-ai-label</code>, <code class="xz-code">xz-ai-summary</code>): say plainly what AI wrote, and a short AI overview with its sources and feedback. A streamed chat reply now takes <code class="xz-code">reason(text)</code>, shown as "Thinking…" until the answer starts, and <code class="xz-code">step({ id, title, state, meta, detail })</code>; screen readers hear only steps that fail or wait for the person.</li>
+    <li>App screens: the assistant chat shows its steps and a citation; What the assistant did and Asking before acting use the new tool steps and approval card.</li>
+    <li>The <code class="xz-code">sparkles</code> icon is now in the main script. The apps script's limit rises from 14 KB to 16 KB (14.5 KB); the apps stylesheet is 5.6 KB.</li>
+    <li>The xsenze skill for AI tools tells them to build assistants from these parts.</li>
+  </ul>
+</section>
+
 <section class="doc-section" id="v0-15-0">
   <h2>Version 0.15.0</h2>
   <p class="doc-release__date">4 Dec 2026</p>

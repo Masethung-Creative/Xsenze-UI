@@ -53,7 +53,7 @@ export function buildCatalog(root, splits, urls, version, icons, sources = {}) {
     if ([...used].some((c) => tools.has(c))) out.push('tools');
     if (attrs(/data-xz-chart\b/)) out.push('charts');
     if ([...html.matchAll(/data-xz-icon="([^"]+)"/g)].some((m) => !builtIn.has(m[1]))) out.push('icons');
-    if ([...used].some((c) => apps.has(c)) || attrs(/data-xz-(?:chat|prompt|quiz|calendar|tree|editor|lesson|attendance|swipe|pull)\b/)) out.push('apps');
+    if ([...used].some((c) => apps.has(c)) || attrs(/data-xz-(?:chat|prompt|quiz|calendar|tree|editor|lesson|attendance|swipe|pull|approval)\b/)) out.push('apps');
     return out;
   };
   const cut = (tpl, sec) => {

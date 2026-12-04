@@ -1,0 +1,24 @@
+{
+ "name": "screens-approval",
+ "type": "screen",
+ "title": "Approval",
+ "family": "AI and assistant",
+ "description": "The assistant asks before it acts: what it will send, to whom, the cost, whether it can be undone, and two clear buttons.",
+ "needs": [
+  "apps"
+ ],
+ "docs": "https://xsenze-ui.vercel.app/docs/screens/approval.html",
+ "markdown": "https://xsenze-ui.vercel.app/docs/screens/approval.md",
+ "html": "<div class=\"xz-container\" style=\"padding-block: var(--xz-space-8)\">\n  <div class=\"xz-stack xz-gap-6\" style=\"margin-inline: auto; max-width: 34rem\">\n    <form class=\"xz-approval\" data-xz-approval action=\"#\" method=\"post\" aria-labelledby=\"ap-title\">\n      <div class=\"xz-approval__head\">\n        <i data-xz-icon=\"shield-check\"></i>\n        <div><h1 class=\"xz-approval__title\" id=\"ap-title\">Send 6 fee reminders?</h1><p class=\"xz-approval__text\">The assistant wants to message parents on WhatsApp.</p></div>\n      </div>\n      <p class=\"xz-approval__preview\" lang=\"hi\">नमस्ते, कक्षा 8 की नवंबर की फीस ₹9,000 अभी बाकी है। कृपया 5 दिसंबर तक इस लिंक से भुगतान करें।</p>\n      <dl class=\"xz-approval__facts\">\n        <dt>To</dt><dd>6 parents, Class 8</dd>\n        <dt>Cost</dt><dd>6 message credits</dd>\n        <dt>Can be undone</dt><dd>No</dd>\n      </dl>\n      <label class=\"xz-check xz-approval__remember\"><input type=\"checkbox\" name=\"remember\"><span>Allow reminders like this without asking for a week</span></label>\n      <div class=\"xz-approval__actions\"><button class=\"xz-btn\" type=\"submit\" name=\"decision\" value=\"deny\" data-xz-deny>Don't send</button><button class=\"xz-btn xz-btn--primary\" type=\"submit\" name=\"decision\" value=\"approve\">Send 6 reminders</button></div>\n    </form>\n  </div>\n</div>",
+ "version": "0.15.0",
+ "files": {
+  "css": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.css",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze-apps.min.css"
+  ],
+  "js": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.js",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze-apps.min.js"
+  ]
+ }
+}

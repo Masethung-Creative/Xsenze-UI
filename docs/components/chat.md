@@ -1,6 +1,6 @@
 # Chat and AI
 
-Components › Flows and apps. Needs xsenze-apps.min.css and xsenze-apps.min.js as well as the main files. Page with live previews: https://xsenze-ui.vercel.app/docs/components/chat.html
+Components › AI. Needs xsenze-apps.min.css and xsenze-apps.min.js as well as the main files. Page with live previews: https://xsenze-ui.vercel.app/docs/components/chat.html
 
 A message list and a prompt box, for a help desk, a mentor chat or an AI assistant. People's messages sit in a filled bubble. Replies read as plain text with the kit's prose styles, so lists, code and links in an answer look right. The kit runs the list and the box; your page sends the message and writes the reply.
 
@@ -170,4 +170,4 @@ With `data-xz-fold` on the chat, or on one message, a long message folds behind 
 | `data-xz-dropzone` | On the prompt form, with a file input in the bar: attachments show above the text and can be dropped on the box. |
 | `xz:send` | Fires on the form with `event.detail.text` and `files`. |
 | `form.xzPrompt` | `value`, `clear()`, `focus()` and `busy(true)`, which turns Send into Stop until `busy(false)`. Stop fires `xz:stop`. |
-| `element.xzChat` | `add({role, text, html, author, avatar, time, files, id})`, `stream()` with `append(text)` and `done(html)`, `typing(true)` or `typing(true, 'status')`, `note({text, icon, tone, line, box})`, `prepend(messages)`, `jumpTo(idOrElement)` and `scrollToEnd()`. HTML is cleaned first unless you add `trusted: true`. |
+| `element.xzChat` | `add({role, text, html, author, avatar, time, files, id})`, `stream()` with `append(text)` and `done(html)`, `typing(true)` or `typing(true, 'status')`, `note({text, icon, tone, line, box})`, `prepend(messages)`, `jumpTo(idOrElement)` and `scrollToEnd()`. HTML is cleaned first unless you add `trusted: true`. A streamed reply also takes `reason(text)` and `step({id, title, state})`: see [Reasoning](https://xsenze-ui.vercel.app/docs/components/reasoning.html) and [Tool steps](https://xsenze-ui.vercel.app/docs/components/tool-steps.html). |

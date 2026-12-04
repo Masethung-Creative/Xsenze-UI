@@ -2,6 +2,13 @@
 
 This project follows semantic versioning.
 
+## Unreleased
+
+- AI, a new family in Components, with the chat and five new parts in the apps files. **Reasoning** (`details.xz-reasoning`): what the assistant thought, folded under "Thought for 6 seconds". **Tool steps** (`ol.xz-tool-steps`): each search, look-up or action with its state (`data-state` pending, running, done, failed or waiting for the person) in words and a mark, opening to its input and result. **Citations** (`a.xz-cite`): numbers in an answer that light up their source under the reply. **Approval** (`form.xz-approval[data-xz-approval]`): the assistant asks before it acts, with what it will do, to whom and at what cost; Approve and Deny post the form without the script, and with it `xz:approval` lets the page handle the choice and the card shows the result (`el.xzApproval.set()`). **AI label and summary** (`xz-ai-label`, `xz-ai-summary`): say plainly what AI wrote, and a short AI overview with its sources and feedback. A streamed chat reply now takes `reason(text)`, shown as "Thinking…" until the answer starts, and `step({ id, title, state, meta, detail })`; screen readers hear only steps that fail or wait for the person.
+- App screens: the assistant chat shows its steps and a citation; What the assistant did and Asking before acting use the new tool steps and approval card.
+- The `sparkles` icon is now in the main script. The apps script's limit rises from 14 KB to 16 KB (14.5 KB); the apps stylesheet is 5.6 KB.
+- The xsenze skill for AI tools tells them to build assistants from these parts.
+
 ## 0.15.0 (4 Dec 2026)
 
 Ready for AI coding tools with an MCP server and a JSON registry; learning pieces and screens; phone gestures; every icon; business charts; sections for product companies; cookie consent; and the app parts' styles in their own file.

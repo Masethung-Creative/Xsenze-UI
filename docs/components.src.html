@@ -3886,6 +3886,73 @@
   </script>
 </section>
 
+<!-- ================= QUIZ AND QUESTIONNAIRE ================= -->
+<section class="doc-section" id="quiz" data-doc-file="apps">
+  <h2>Quiz and questionnaire</h2>
+  <p>A test or a survey, one question at a time, with a count, a progress bar, Flag for review and a review grid before submitting. Choose a mode:</p>
+  <p class="doc-family-note"><i data-xz-icon="layers" data-size="sm"></i><span>For a countdown on any page, such as an activity timer, use the <a class="xz-link" href="#readouts--timer">timer</a> in Tools.</span></p>
+  <ul>
+    <li><strong>Practice</strong> scores in the browser and shows why each answer is right.</li>
+    <li><strong>Exam</strong> sends the answers to your server. The right answers are never in the page.</li>
+    <li><strong>Survey</strong> has no right answers.</li>
+  </ul>
+  <p>Without the script it is one long form that still submits.</p>
+  <div class="doc-example" data-layout="block">
+    <form class="xz-quiz" data-xz-quiz="practice" data-xz-pass="60" data-xz-quiz-save="docs-quiz" action="#quiz" id="quiz-demo">
+      <p data-xz-quiz-time="900">15 minutes</p>
+      <fieldset class="xz-quiz__question" data-xz-answer="b">
+        <legend>1. Which function adds up a column of fees?</legend>
+        <label class="xz-quiz__option"><input type="radio" name="q1" value="a"> AVERAGE</label>
+        <label class="xz-quiz__option"><input type="radio" name="q1" value="b"> SUM</label>
+        <label class="xz-quiz__option"><input type="radio" name="q1" value="c"> COUNT</label>
+        <p class="xz-quiz__explain">SUM adds every number in the range. COUNT only counts the cells that hold numbers.</p>
+      </fieldset>
+      <fieldset class="xz-quiz__question" data-xz-answer="a,c">
+        <legend>2. Which of these are chart types? Choose all that apply.</legend>
+        <label class="xz-quiz__option"><input type="checkbox" name="q2" value="a"> Bar</label>
+        <label class="xz-quiz__option"><input type="checkbox" name="q2" value="b"> Pivot</label>
+        <label class="xz-quiz__option"><input type="checkbox" name="q2" value="c"> Line</label>
+        <p class="xz-quiz__explain">Bar and line are charts. A pivot table sums up data, but it is a table.</p>
+      </fieldset>
+      <fieldset class="xz-quiz__question" data-xz-answer="b">
+        <legend>3. How do you say ₹12,34,567?</legend>
+        <label class="xz-quiz__option"><input type="radio" name="q3" value="a"> One crore, twenty-three lakh, forty-five thousand, six hundred and seventy</label>
+        <label class="xz-quiz__option"><input type="radio" name="q3" value="b"> Twelve lakh, thirty-four thousand, five hundred and sixty-seven</label>
+        <label class="xz-quiz__option"><input type="radio" name="q3" value="c"> One million, two hundred and thirty-four thousand</label>
+        <p class="xz-quiz__explain">Indian grouping puts a comma after every two digits once past the thousands, so 12,34,567 is twelve lakh, thirty-four thousand, five hundred and sixty-seven.</p>
+      </fieldset>
+      <button class="xz-btn xz-btn--primary" type="submit">Submit</button>
+    </form>
+  </div>
+  <div class="doc-table-wrap"><table class="doc-table">
+    <thead><tr><th>Class or attribute</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td><code>data-xz-quiz</code></td><td>On the <code>form</code>: <code>practice</code>, <code>exam</code> or <code>survey</code>.</td></tr>
+      <tr><td><code>fieldset.xz-quiz__question</code></td><td>One question, with a <code>legend</code> and its choices. Number the legend yourself.</td></tr>
+      <tr><td><code>xz-quiz__option</code></td><td>A <code>label</code> around a radio button or a checkbox.</td></tr>
+      <tr><td><code>data-xz-answer="b"</code></td><td>Practice only: the right value, or values joined by commas (<code>a,c</code>). Leave it out in exam mode; your server marks the answers.</td></tr>
+      <tr><td><code>xz-quiz__explain</code></td><td>Why the answer is right. It shows with the result, when the question has <code>is-correct</code> or <code>is-wrong</code>.</td></tr>
+      <tr><td><code>data-xz-pass="60"</code></td><td>The pass mark in per cent, for the result badge.</td></tr>
+      <tr><td><code>data-xz-quiz-time="900"</code></td><td>On any element in the form: a countdown in seconds, shown in the header. Or use <code>data-xz-quiz-deadline</code> with a date and time from your server. A reload does not reset it. Screen readers hear a warning at 5 minutes and at 1 minute, and the quiz is submitted when time runs out.</td></tr>
+      <tr><td><code>data-xz-quiz-save="key"</code></td><td>Saves answers on this device as people go, so a reload keeps them.</td></tr>
+      <tr><td><code>xz:quiz</code></td><td>Fires before the quiz ends, with <code>answers</code>, <code>reason</code> (<code>submit</code> or <code>time</code>) and, in practice mode, <code>score</code>, <code>total</code> and <code>percent</code>. Call <code>preventDefault()</code> to stop it.</td></tr>
+      <tr><td><code>xz:step</code> <code>xz:timeup</code></td><td>Fire when the question changes and when time runs out.</td></tr>
+      <tr><td><code>form.xzQuiz</code></td><td><code>go(index)</code>, <code>review()</code>, <code>submit()</code>, <code>answers()</code> and <code>score()</code>.</td></tr>
+    </tbody>
+  </table></div>
+  <script>
+  {
+    // Quiz demo: the result stays on this page.
+    document.getElementById('quiz-demo')?.addEventListener('xz:quiz', (e) => {
+      if (e.detail.reason === 'time') Xsenze.toast({ message: 'Time is up. Your answers were marked.' });
+    });
+  }
+  </script>
+</section>
+
+<!-- ================= FAMILY: LEARNING ================= -->
+<p class="doc-family-label" id="family-ai">AI</p>
+
 <!-- ================= CHAT AND AI ================= -->
 <section class="doc-section" id="chat" data-doc-file="apps">
   <h2>Chat and AI</h2>
@@ -4048,7 +4115,7 @@
       <tr><td><code>data-xz-dropzone</code></td><td>On the prompt form, with a file input in the bar: attachments show above the text and can be dropped on the box.</td></tr>
       <tr><td><code>xz:send</code></td><td>Fires on the form with <code>event.detail.text</code> and <code>files</code>.</td></tr>
       <tr><td><code>form.xzPrompt</code></td><td><code>value</code>, <code>clear()</code>, <code>focus()</code> and <code>busy(true)</code>, which turns Send into Stop until <code>busy(false)</code>. Stop fires <code>xz:stop</code>.</td></tr>
-      <tr><td><code>element.xzChat</code></td><td><code>add({role, text, html, author, avatar, time, files, id})</code>, <code>stream()</code> with <code>append(text)</code> and <code>done(html)</code>, <code>typing(true)</code> or <code>typing(true, 'status')</code>, <code>note({text, icon, tone, line, box})</code>, <code>prepend(messages)</code>, <code>jumpTo(idOrElement)</code> and <code>scrollToEnd()</code>. HTML is cleaned first unless you add <code>trusted: true</code>.</td></tr>
+      <tr><td><code>element.xzChat</code></td><td><code>add({role, text, html, author, avatar, time, files, id})</code>, <code>stream()</code> with <code>append(text)</code> and <code>done(html)</code>, <code>typing(true)</code> or <code>typing(true, 'status')</code>, <code>note({text, icon, tone, line, box})</code>, <code>prepend(messages)</code>, <code>jumpTo(idOrElement)</code> and <code>scrollToEnd()</code>. HTML is cleaned first unless you add <code>trusted: true</code>. A streamed reply also takes <code>reason(text)</code> and <code>step({id, title, state})</code>: see <a class="xz-link" href="#reasoning">Reasoning</a> and <a class="xz-link" href="#tool-steps">Tool steps</a>.</td></tr>
     </tbody>
   </table></div>
   <script>
@@ -4116,72 +4183,249 @@
   }
   </script>
 </section>
-
-<!-- ================= QUIZ AND QUESTIONNAIRE ================= -->
-<section class="doc-section" id="quiz" data-doc-file="apps">
-  <h2>Quiz and questionnaire</h2>
-  <p>A test or a survey, one question at a time, with a count, a progress bar, Flag for review and a review grid before submitting. Choose a mode:</p>
-  <p class="doc-family-note"><i data-xz-icon="layers" data-size="sm"></i><span>For a countdown on any page, such as an activity timer, use the <a class="xz-link" href="#readouts--timer">timer</a> in Tools.</span></p>
-  <ul>
-    <li><strong>Practice</strong> scores in the browser and shows why each answer is right.</li>
-    <li><strong>Exam</strong> sends the answers to your server. The right answers are never in the page.</li>
-    <li><strong>Survey</strong> has no right answers.</li>
-  </ul>
-  <p>Without the script it is one long form that still submits.</p>
+<!-- ================= REASONING ================= -->
+<section class="doc-section" id="reasoning" data-doc-file="apps">
+  <h2>Reasoning</h2>
+  <p>What an assistant thought before it answered, folded under one line such as "Thought for 6 seconds". People who want to check the answer can open it; everyone else reads the answer. It is a <code class="xz-code">details</code> element, so it opens and closes without the script.</p>
   <div class="doc-example" data-layout="block">
-    <form class="xz-quiz" data-xz-quiz="practice" data-xz-pass="60" data-xz-quiz-save="docs-quiz" action="#quiz" id="quiz-demo">
-      <p data-xz-quiz-time="900">15 minutes</p>
-      <fieldset class="xz-quiz__question" data-xz-answer="b">
-        <legend>1. Which function adds up a column of fees?</legend>
-        <label class="xz-quiz__option"><input type="radio" name="q1" value="a"> AVERAGE</label>
-        <label class="xz-quiz__option"><input type="radio" name="q1" value="b"> SUM</label>
-        <label class="xz-quiz__option"><input type="radio" name="q1" value="c"> COUNT</label>
-        <p class="xz-quiz__explain">SUM adds every number in the range. COUNT only counts the cells that hold numbers.</p>
-      </fieldset>
-      <fieldset class="xz-quiz__question" data-xz-answer="a,c">
-        <legend>2. Which of these are chart types? Choose all that apply.</legend>
-        <label class="xz-quiz__option"><input type="checkbox" name="q2" value="a"> Bar</label>
-        <label class="xz-quiz__option"><input type="checkbox" name="q2" value="b"> Pivot</label>
-        <label class="xz-quiz__option"><input type="checkbox" name="q2" value="c"> Line</label>
-        <p class="xz-quiz__explain">Bar and line are charts. A pivot table sums up data, but it is a table.</p>
-      </fieldset>
-      <fieldset class="xz-quiz__question" data-xz-answer="b">
-        <legend>3. How do you say ₹12,34,567?</legend>
-        <label class="xz-quiz__option"><input type="radio" name="q3" value="a"> One crore, twenty-three lakh, forty-five thousand, six hundred and seventy</label>
-        <label class="xz-quiz__option"><input type="radio" name="q3" value="b"> Twelve lakh, thirty-four thousand, five hundred and sixty-seven</label>
-        <label class="xz-quiz__option"><input type="radio" name="q3" value="c"> One million, two hundred and thirty-four thousand</label>
-        <p class="xz-quiz__explain">Indian grouping puts a comma after every two digits once past the thousands, so 12,34,567 is twelve lakh, thirty-four thousand, five hundred and sixty-seven.</p>
-      </fieldset>
-      <button class="xz-btn xz-btn--primary" type="submit">Submit</button>
-    </form>
+    <div class="xz-message xz-message--assistant" style="max-width: 40rem">
+      <span class="xz-message__avatar" aria-hidden="true"><i data-xz-icon="bot" data-size="sm"></i></span>
+      <div class="xz-message__body">
+        <details class="xz-reasoning">
+          <summary><span class="xz-reasoning__label">Thought for 6 seconds</span></summary>
+          <div class="xz-reasoning__body">
+            <p>The learner asks whether they can sit the final test. The rule is 75% attendance and the fee paid up to date.</p>
+            <p>Attendance is 81%, above the line. The second instalment of ₹12,500 was due on 26 November and is not paid, so the answer is no, until it is paid.</p>
+          </div>
+        </details>
+        <div class="xz-message__bubble xz-prose xz-prose--sm"><p>Not yet. Your attendance is fine at 81%, but the second instalment of <strong>₹12,500</strong> is still due. Once it is paid, you can book a test slot from <em>Exams</em>.</p></div>
+      </div>
+    </div>
   </div>
+  <p>In a chat, a streamed reply shows its reasoning as it arrives: <code class="xz-code">reply.reason(text)</code> opens a folded "Thinking…" line that shimmers, and it changes to "Thought for 4 seconds" when the answer starts. The live example is under <a class="xz-link" href="#tool-steps">Tool steps</a>.</p>
   <div class="doc-table-wrap"><table class="doc-table">
-    <thead><tr><th>Class or attribute</th><th>What it does</th></tr></thead>
+    <thead><tr><th>Class or attribute</th><th>Use</th></tr></thead>
     <tbody>
-      <tr><td><code>data-xz-quiz</code></td><td>On the <code>form</code>: <code>practice</code>, <code>exam</code> or <code>survey</code>.</td></tr>
-      <tr><td><code>fieldset.xz-quiz__question</code></td><td>One question, with a <code>legend</code> and its choices. Number the legend yourself.</td></tr>
-      <tr><td><code>xz-quiz__option</code></td><td>A <code>label</code> around a radio button or a checkbox.</td></tr>
-      <tr><td><code>data-xz-answer="b"</code></td><td>Practice only: the right value, or values joined by commas (<code>a,c</code>). Leave it out in exam mode; your server marks the answers.</td></tr>
-      <tr><td><code>xz-quiz__explain</code></td><td>Why the answer is right. It shows with the result, when the question has <code>is-correct</code> or <code>is-wrong</code>.</td></tr>
-      <tr><td><code>data-xz-pass="60"</code></td><td>The pass mark in per cent, for the result badge.</td></tr>
-      <tr><td><code>data-xz-quiz-time="900"</code></td><td>On any element in the form: a countdown in seconds, shown in the header. Or use <code>data-xz-quiz-deadline</code> with a date and time from your server. A reload does not reset it. Screen readers hear a warning at 5 minutes and at 1 minute, and the quiz is submitted when time runs out.</td></tr>
-      <tr><td><code>data-xz-quiz-save="key"</code></td><td>Saves answers on this device as people go, so a reload keeps them.</td></tr>
-      <tr><td><code>xz:quiz</code></td><td>Fires before the quiz ends, with <code>answers</code>, <code>reason</code> (<code>submit</code> or <code>time</code>) and, in practice mode, <code>score</code>, <code>total</code> and <code>percent</code>. Call <code>preventDefault()</code> to stop it.</td></tr>
-      <tr><td><code>xz:step</code> <code>xz:timeup</code></td><td>Fire when the question changes and when time runs out.</td></tr>
-      <tr><td><code>form.xzQuiz</code></td><td><code>go(index)</code>, <code>review()</code>, <code>submit()</code>, <code>answers()</code> and <code>score()</code>.</td></tr>
+      <tr><td><code>details.xz-reasoning</code></td><td>The folded reasoning, above the answer in <code>xz-message__body</code>, or anywhere else.</td></tr>
+      <tr><td><code>xz-reasoning__label</code></td><td>The words in the <code>summary</code>. Add <code>xz-shimmer</code> while the assistant is still thinking.</td></tr>
+      <tr><td><code>xz-reasoning__body</code></td><td>The reasoning itself, in paragraphs or a list.</td></tr>
+      <tr><td><code>reply.reason(text)</code></td><td>On a streamed reply from <code>xzChat.stream()</code>: adds reasoning text as it arrives. It ends by itself at the first <code>append()</code> or at <code>done()</code>.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- ================= TOOL STEPS ================= -->
+<section class="doc-section" id="tool-steps" data-doc-file="apps">
+  <h2>Tool steps</h2>
+  <p>What an assistant did to answer: each search, look-up or action as a step with its state, in words and a mark. A step with more to show opens to its input and result. Use it inside a reply, or on its own for a longer task.</p>
+  <div class="doc-example" data-layout="block">
+    <ol class="xz-tool-steps" aria-label="Steps" style="width: 100%; max-width: 36rem">
+      <li class="xz-tool-step" data-state="done">
+        <details>
+          <summary><span class="xz-tool-step__title">Searched the fee records</span> <span class="xz-tool-step__meta">Done · 0.4 s</span></summary>
+          <div class="xz-tool-step__detail"><pre>find_dues({ "class": "8", "month": "2026-11" })</pre><p>6 students, ₹54,000 due.</p></div>
+        </details>
+      </li>
+      <li class="xz-tool-step" data-state="done"><div><span class="xz-tool-step__title">Read the late-fee rule</span> <span class="xz-tool-step__meta">Done · 0.2 s</span></div></li>
+      <li class="xz-tool-step" data-state="failed"><div><span class="xz-tool-step__title">Opened the October report</span> <span class="xz-tool-step__meta">Failed · locked by the accountant</span></div></li>
+      <li class="xz-tool-step" data-state="waiting"><div><span class="xz-tool-step__title">Send 6 reminders on WhatsApp</span> <span class="xz-tool-step__meta">Waiting for you</span></div></li>
+      <li class="xz-tool-step" data-state="running"><div><span class="xz-tool-step__title">Drafting the summary for the office</span> <span class="xz-tool-step__meta">Running</span></div></li>
+      <li class="xz-tool-step" data-state="pending"><div><span class="xz-tool-step__title">Email the summary</span> <span class="xz-tool-step__meta">Not started</span></div></li>
+    </ol>
+  </div>
+
+  <h3 id="tool-steps--live">In a streamed reply</h3>
+  <p><code class="xz-code">reply.step({ id, title, state })</code> adds a step above the answer, and the same <code class="xz-code">id</code> changes it later. Screen readers hear a step that fails or waits for the person; the rest stay quiet, and the answer is read once at the end.</p>
+  <div class="doc-example" data-layout="block">
+    <div style="width: 100%; max-width: 42rem">
+      <div class="xz-row" style="margin-bottom: var(--xz-space-3)"><button class="xz-btn xz-btn--sm" type="button" id="steps-run"><i data-xz-icon="play" data-size="sm"></i>Ask who has not paid</button></div>
+      <section class="xz-chat" data-xz-chat aria-label="Office assistant" id="steps-chat" style="--xz-chat-height: 24rem; border: 1px solid var(--xz-border); border-radius: var(--xz-radius-surface)">
+        <ol class="xz-chat__list">
+          <li class="xz-message xz-message--assistant">
+            <span class="xz-message__avatar" aria-hidden="true"><i data-xz-icon="bot" data-size="sm"></i></span>
+            <div class="xz-message__body"><div class="xz-message__bubble xz-prose xz-prose--sm"><p>Ask me about fees, attendance or results for your classes.</p></div></div>
+          </li>
+        </ol>
+      </section>
+    </div>
+  </div>
+  <pre class="doc-snippet" data-lang="text">
+    const reply = chat.xzChat.stream({ avatar: Xsenze.icon('bot', { size: 'sm' }) });
+    reply.reason('The office wants the students of Class 8 with fees due…');
+    reply.step({ id: 'dues', title: 'Searched the fee records', state: 'running' });
+    reply.step({ id: 'dues', state: 'done', meta: '0.4 s', detail: '&lt;p&gt;6 students, ₹54,000 due.&lt;/p&gt;' });
+    reply.append('Six students in Class 8 …');
+    reply.done(html);
+  </pre>
+  <div class="doc-table-wrap"><table class="doc-table">
+    <thead><tr><th>Class or attribute</th><th>Use</th></tr></thead>
+    <tbody>
+      <tr><td><code>ol.xz-tool-steps</code></td><td>The list, with an <code>aria-label</code>.</td></tr>
+      <tr><td><code>xz-tool-step</code> + <code>data-state</code></td><td>One step: <code>pending</code>, <code>running</code>, <code>done</code>, <code>failed</code> or <code>waiting</code> (for the person). The mark changes with it; say the state in <code>__meta</code> as well, so it is not shown by colour and shape alone.</td></tr>
+      <tr><td><code>xz-tool-step__title</code> <code>__meta</code></td><td>What the step did, and its state, time or reason.</td></tr>
+      <tr><td><code>details</code> + <code>xz-tool-step__detail</code></td><td>For a step with more to show: its input in a <code>pre</code>, and what came back.</td></tr>
+      <tr><td><code>reply.step({ id, title, state, meta, detail })</code></td><td>On a streamed reply: adds a step, or changes the one with that <code>id</code>. <code>meta</code> goes after the state's words. <code>detail</code> is HTML, cleaned unless <code>trusted: true</code>.</td></tr>
     </tbody>
   </table></div>
   <script>
   {
-    // Quiz demo: the result stays on this page.
-    document.getElementById('quiz-demo')?.addEventListener('xz:quiz', (e) => {
-      if (e.detail.reason === 'time') Xsenze.toast({ message: 'Time is up. Your answers were marked.' });
+    // Tool steps demo: a reply that reasons, works through three steps and then answers.
+    const chat = document.getElementById('steps-chat');
+    const run = document.getElementById('steps-run');
+    const wait = (ms) => new Promise((done) => setTimeout(done, ms));
+    run.addEventListener('click', async () => {
+      run.disabled = true;
+      chat.xzChat.add({ role: 'user', text: 'Who in Class 8 has not paid the November fee?' });
+      const reply = chat.xzChat.stream({ avatar: Xsenze.icon('bot', { size: 'sm' }) });
+      for (const piece of ['The office wants the students of Class 8 ', 'with the November fee still due. ', 'I will search the fee records, ', 'then check the late-fee rule.']) { reply.reason(piece); await wait(250); }
+      reply.step({ id: 'dues', title: 'Searched the fee records', state: 'running' });
+      await wait(700);
+      reply.step({ id: 'dues', state: 'done', meta: '0.4 s', detail: '<pre>find_dues({ "class": "8", "month": "2026-11" })</pre><p>6 students, ₹54,000 due.</p>' });
+      reply.step({ id: 'rule', title: 'Read the late-fee rule', state: 'running' });
+      await wait(500);
+      reply.step({ id: 'rule', state: 'done', meta: '0.2 s' });
+      const html = '<p>Six students in Class 8 have not paid the November fee: <strong>₹54,000</strong> in all. From 6 December each one also owes a late fee of ₹200.</p>';
+      const words = html.replace(/<[^>]+>/g, '').split(/(\s+)/);
+      for (const w of words) { reply.append(w); await wait(30); }
+      reply.done(html);
+      run.disabled = false;
     });
   }
   </script>
 </section>
 
-<!-- ================= FAMILY: LEARNING ================= -->
+<!-- ================= CITATIONS ================= -->
+<section class="doc-section" id="citations" data-doc-file="apps">
+  <h2>Citations</h2>
+  <p>Small numbers in an answer that point at its sources, so people can check where each fact came from. Pointing at a number, or tabbing to it, lights up its source under the reply; following it goes there.</p>
+  <div class="doc-example" data-layout="block">
+    <div class="xz-message xz-message--assistant" style="max-width: 40rem">
+      <span class="xz-message__avatar" aria-hidden="true"><i data-xz-icon="bot" data-size="sm"></i></span>
+      <div class="xz-message__body">
+        <div class="xz-message__bubble xz-prose xz-prose--sm"><p>The final test is on 12 December at 10 am<a class="xz-cite" href="#cite-src-1" aria-label="Source 1: Exam timetable">1</a>. You need 75% attendance to sit it<a class="xz-cite" href="#cite-src-2" aria-label="Source 2: Batch rules">2</a>, and the pass mark is 60%<a class="xz-cite" href="#cite-src-2" aria-label="Source 2: Batch rules">2</a>.</p></div>
+        <ol class="xz-sources" aria-label="Sources">
+          <li><a id="cite-src-1" href="#citations">Exam timetable, Batch B-14</a></li>
+          <li><a id="cite-src-2" href="#citations">Batch rules 2026</a></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+  <div class="doc-table-wrap"><table class="doc-table">
+    <thead><tr><th>Class or attribute</th><th>Use</th></tr></thead>
+    <tbody>
+      <tr><td><code>a.xz-cite</code></td><td>The number in the text. Its <code>href</code> is the source's <code>id</code>. Give it an <code>aria-label</code> such as "Source 1: Exam timetable", because a number alone says little to a screen reader.</td></tr>
+      <tr><td><code>xz-sources</code></td><td>The sources under the reply, numbered in order. Put the <code>id</code> on each link.</td></tr>
+      <tr><td><code>is-cited</code></td><td>Set by the script on a citation and its source while one of them is pointed at or focused.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- ================= APPROVAL ================= -->
+<section class="doc-section" id="approval" data-doc-file="apps">
+  <h2>Approval</h2>
+  <p>The assistant asks before it does something that cannot be undone, such as sending messages or changing records: what it will do, to whom, and what it costs, with Approve and Deny. It is a form, so without the script the choice posts to your server.</p>
+  <div class="doc-example" data-layout="block">
+    <form class="xz-approval" data-xz-approval action="#approval" method="post" aria-labelledby="approval-title" id="approval-demo" data-xz-approved-text="Sending 6 reminders…">
+      <div class="xz-approval__head">
+        <i data-xz-icon="shield-check"></i>
+        <div><p class="xz-approval__title" id="approval-title">Send 6 fee reminders?</p><p class="xz-approval__text">The assistant wants to message parents on WhatsApp.</p></div>
+      </div>
+      <p class="xz-approval__preview" lang="hi">नमस्ते, कक्षा 8 की नवंबर की फीस ₹9,000 अभी बाकी है। कृपया 5 दिसंबर तक भुगतान करें।</p>
+      <dl class="xz-approval__facts">
+        <dt>To</dt><dd>6 parents, Class 8</dd>
+        <dt>Cost</dt><dd>6 message credits</dd>
+        <dt>Can be undone</dt><dd>No</dd>
+      </dl>
+      <label class="xz-check xz-approval__remember"><input type="checkbox" name="remember"><span>Allow reminders like this for a week without asking</span></label>
+      <div class="xz-approval__actions">
+        <button class="xz-btn" type="submit" name="decision" value="deny" data-xz-deny>Don't send</button>
+        <button class="xz-btn xz-btn--primary" type="submit" name="decision" value="approve">Send 6 reminders</button>
+      </div>
+    </form>
+  </div>
+  <pre class="doc-snippet" data-lang="text">
+    form.addEventListener('xz:approval', async (event) => {
+      event.preventDefault();                        // handled here, not posted
+      if (!event.detail.approved) return;            // the card already says "Not done"
+      await sendReminders(event.detail.remember);
+      form.xzApproval.set('approved', 'Sent at 10:42 am');
+    });
+  </pre>
+  <div class="doc-table-wrap"><table class="doc-table">
+    <thead><tr><th>Class or attribute</th><th>Use</th></tr></thead>
+    <tbody>
+      <tr><td><code>form.xz-approval[data-xz-approval]</code></td><td>The card, with <code>aria-labelledby</code> pointing at its title. Set <code>action</code> and <code>method</code> so it posts without the script.</td></tr>
+      <tr><td><code>__head</code> <code>__title</code> <code>__text</code></td><td>An icon, the question and one line about it.</td></tr>
+      <tr><td><code>__preview</code> <code>__facts</code></td><td>What will be sent or changed, and a <code>dl</code> of facts: who, what it costs, whether it can be undone.</td></tr>
+      <tr><td><code>__remember</code></td><td>Optional: a checkbox to stop asking for a while. Its state comes with the event as <code>remember</code>.</td></tr>
+      <tr><td><code>__actions</code></td><td>Two submit buttons named <code>decision</code>. The one to refuse has <code>data-xz-deny</code> (or <code>value="deny"</code>).</td></tr>
+      <tr><td><code>xz:approval</code></td><td>Fires before the form posts, with <code>approved</code>, <code>remember</code> and the form's <code>data</code>. Call <code>preventDefault()</code> to handle it on the page: the buttons go and the result shows in their place, and focus moves to it.</td></tr>
+      <tr><td><code>data-xz-approved-text</code> <code>data-xz-denied-text</code></td><td>The result's words ("Approved" and "Not done" when not set).</td></tr>
+      <tr><td><code>form.xzApproval.set(state, text)</code></td><td>Change the result later: <code>'approved'</code> or <code>'denied'</code> with new words, or <code>null</code> to ask again.</td></tr>
+    </tbody>
+  </table></div>
+  <script>
+  {
+    // Approval demo: handled on the page; after a moment the result says when the reminders went.
+    const form = document.getElementById('approval-demo');
+    form.addEventListener('xz:approval', (e) => {
+      e.preventDefault();
+      if (e.detail.approved) setTimeout(() => form.xzApproval.set('approved', 'Sent 6 reminders at 10:42 am'), 1200);
+      setTimeout(() => form.xzApproval.set(null), 5000);
+    });
+  }
+  </script>
+</section>
+
+<!-- ================= AI LABEL AND SUMMARY ================= -->
+<section class="doc-section" id="ai-summary" data-doc-file="apps">
+  <h2>AI label and summary</h2>
+  <p>Say plainly when words were written by AI. The label goes beside anything an assistant wrote; the summary is a short AI overview at the top of a record, a report or a long thread, with its sources and a way to say whether it helped.</p>
+  <div class="doc-example" data-layout="block">
+    <div class="xz-stack xz-gap-4" style="width: 100%; max-width: 40rem">
+      <div class="xz-row">
+        <span class="xz-ai-label"><i data-xz-icon="sparkles" data-size="xs"></i>Written by AI</span>
+        <span class="xz-ai-label xz-ai-label--box"><i data-xz-icon="sparkles" data-size="xs"></i>AI summary</span>
+      </div>
+      <section class="xz-ai-summary" aria-labelledby="ai-summary-title">
+        <div class="xz-ai-summary__head">
+          <h3 class="xz-ai-summary__title" id="ai-summary-title">This week in Batch B-14</h3>
+          <span class="xz-ai-label xz-ai-label--box"><i data-xz-icon="sparkles" data-size="xs"></i>AI summary</span>
+        </div>
+        <ul class="xz-small" style="margin: 0; padding-inline-start: 1.25rem">
+          <li>Attendance fell from 88% to 79%, mostly on Wednesday's evening class.</li>
+          <li>6 learners have the second instalment due; reminders went out on Monday.</li>
+          <li>Average quiz score rose to 72%, with Pivot tables the hardest topic.</li>
+        </ul>
+        <ol class="xz-sources" aria-label="Sources"><li><a href="#ai-summary">Attendance register</a></li><li><a href="#ai-summary">Fee ledger</a></li><li><a href="#ai-summary">Quiz results</a></li></ol>
+        <div class="xz-ai-summary__foot">
+          <span>Made from this week's records at 9:00 am. Check before you act on it.</span>
+          <span class="xz-message__actions">
+            <button class="xz-btn xz-btn--ghost xz-btn--icon" type="button" aria-pressed="false" aria-label="Helpful" data-doc-press><i data-xz-icon="thumbs-up" data-size="sm"></i></button>
+            <button class="xz-btn xz-btn--ghost xz-btn--icon" type="button" aria-pressed="false" aria-label="Not helpful" data-doc-press><i data-xz-icon="thumbs-down" data-size="sm"></i></button>
+          </span>
+        </div>
+      </section>
+    </div>
+  </div>
+  <div class="doc-table-wrap"><table class="doc-table">
+    <thead><tr><th>Class or attribute</th><th>Use</th></tr></thead>
+    <tbody>
+      <tr><td><code>xz-ai-label</code></td><td>"Written by AI" in the second accent colour, with the <code>sparkles</code> icon. <code>--box</code> puts it in a soft box.</td></tr>
+      <tr><td><code>xz-ai-summary</code></td><td>The summary card, with <code>aria-labelledby</code> pointing at its title. Parts: <code>__head</code>, <code>__title</code> and <code>__foot</code> for when it was made and the feedback buttons.</td></tr>
+      <tr><td><code>xz-sources</code></td><td>The records it was made from, as under a chat reply.</td></tr>
+    </tbody>
+  </table></div>
+  <script>
+  {
+    // Feedback buttons in the summary demo: one of the two is pressed at a time.
+    for (const b of document.querySelectorAll('#ai-summary [data-doc-press]')) b.addEventListener('click', () => {
+      for (const o of b.parentElement.children) o.setAttribute('aria-pressed', String(o === b && b.getAttribute('aria-pressed') !== 'true'));
+    });
+  }
+  </script>
+</section>
+
 <p class="doc-family-label" id="family-learning">Learning</p>
 <!-- ================= COURSE CARD ================= -->
 <section class="doc-section" id="course-card">

@@ -1,0 +1,30 @@
+{
+ "name": "ai-summary",
+ "type": "component",
+ "title": "AI label and summary",
+ "family": "AI",
+ "description": "Say plainly when words were written by AI.",
+ "needs": [
+  "apps"
+ ],
+ "docs": "https://xsenze-ui.vercel.app/docs/components/ai-summary.html",
+ "markdown": "https://xsenze-ui.vercel.app/docs/components/ai-summary.md",
+ "examples": [
+  {
+   "title": "AI label and summary",
+   "html": "<div class=\"xz-stack xz-gap-4\" style=\"width: 100%; max-width: 40rem\">\n  <div class=\"xz-row\">\n    <span class=\"xz-ai-label\"><i data-xz-icon=\"sparkles\" data-size=\"xs\"></i>Written by AI</span>\n    <span class=\"xz-ai-label xz-ai-label--box\"><i data-xz-icon=\"sparkles\" data-size=\"xs\"></i>AI summary</span>\n  </div>\n  <section class=\"xz-ai-summary\" aria-labelledby=\"ai-summary-title\">\n    <div class=\"xz-ai-summary__head\">\n      <h3 class=\"xz-ai-summary__title\" id=\"ai-summary-title\">This week in Batch B-14</h3>\n      <span class=\"xz-ai-label xz-ai-label--box\"><i data-xz-icon=\"sparkles\" data-size=\"xs\"></i>AI summary</span>\n    </div>\n    <ul class=\"xz-small\" style=\"margin: 0; padding-inline-start: 1.25rem\">\n      <li>Attendance fell from 88% to 79%, mostly on Wednesday's evening class.</li>\n      <li>6 learners have the second instalment due; reminders went out on Monday.</li>\n      <li>Average quiz score rose to 72%, with Pivot tables the hardest topic.</li>\n    </ul>\n    <ol class=\"xz-sources\" aria-label=\"Sources\"><li><a href=\"#ai-summary\">Attendance register</a></li><li><a href=\"#ai-summary\">Fee ledger</a></li><li><a href=\"#ai-summary\">Quiz results</a></li></ol>\n    <div class=\"xz-ai-summary__foot\">\n      <span>Made from this week's records at 9:00 am. Check before you act on it.</span>\n      <span class=\"xz-message__actions\">\n        <button class=\"xz-btn xz-btn--ghost xz-btn--icon\" type=\"button\" aria-pressed=\"false\" aria-label=\"Helpful\" data-doc-press><i data-xz-icon=\"thumbs-up\" data-size=\"sm\"></i></button>\n        <button class=\"xz-btn xz-btn--ghost xz-btn--icon\" type=\"button\" aria-pressed=\"false\" aria-label=\"Not helpful\" data-doc-press><i data-xz-icon=\"thumbs-down\" data-size=\"sm\"></i></button>\n      </span>\n    </div>\n  </section>\n</div>"
+  }
+ ],
+ "guide": "# AI label and summary\n\nComponents › AI. Needs xsenze-apps.min.css and xsenze-apps.min.js as well as the main files. Page with live previews: https://xsenze-ui.vercel.app/docs/components/ai-summary.html\n\nSay plainly when words were written by AI. The label goes beside anything an assistant wrote; the summary is a short AI overview at the top of a record, a report or a long thread, with its sources and a way to say whether it helped.\n\n```html\n<div class=\"xz-stack xz-gap-4\" style=\"width: 100%; max-width: 40rem\">\n  <div class=\"xz-row\">\n    <span class=\"xz-ai-label\"><i data-xz-icon=\"sparkles\" data-size=\"xs\"></i>Written by AI</span>\n    <span class=\"xz-ai-label xz-ai-label--box\"><i data-xz-icon=\"sparkles\" data-size=\"xs\"></i>AI summary</span>\n  </div>\n  <section class=\"xz-ai-summary\" aria-labelledby=\"ai-summary-title\">\n    <div class=\"xz-ai-summary__head\">\n      <h3 class=\"xz-ai-summary__title\" id=\"ai-summary-title\">This week in Batch B-14</h3>\n      <span class=\"xz-ai-label xz-ai-label--box\"><i data-xz-icon=\"sparkles\" data-size=\"xs\"></i>AI summary</span>\n    </div>\n    <ul class=\"xz-small\" style=\"margin: 0; padding-inline-start: 1.25rem\">\n      <li>Attendance fell from 88% to 79%, mostly on Wednesday's evening class.</li>\n      <li>6 learners have the second instalment due; reminders went out on Monday.</li>\n      <li>Average quiz score rose to 72%, with Pivot tables the hardest topic.</li>\n    </ul>\n    <ol class=\"xz-sources\" aria-label=\"Sources\"><li><a href=\"#ai-summary\">Attendance register</a></li><li><a href=\"#ai-summary\">Fee ledger</a></li><li><a href=\"#ai-summary\">Quiz results</a></li></ol>\n    <div class=\"xz-ai-summary__foot\">\n      <span>Made from this week's records at 9:00 am. Check before you act on it.</span>\n      <span class=\"xz-message__actions\">\n        <button class=\"xz-btn xz-btn--ghost xz-btn--icon\" type=\"button\" aria-pressed=\"false\" aria-label=\"Helpful\" data-doc-press><i data-xz-icon=\"thumbs-up\" data-size=\"sm\"></i></button>\n        <button class=\"xz-btn xz-btn--ghost xz-btn--icon\" type=\"button\" aria-pressed=\"false\" aria-label=\"Not helpful\" data-doc-press><i data-xz-icon=\"thumbs-down\" data-size=\"sm\"></i></button>\n      </span>\n    </div>\n  </section>\n</div>\n```\n\n| Class or attribute | Use |\n| --- | --- |\n| `xz-ai-label` | \"Written by AI\" in the second accent colour, with the `sparkles` icon. `--box` puts it in a soft box. |\n| `xz-ai-summary` | The summary card, with `aria-labelledby` pointing at its title. Parts: `__head`, `__title` and `__foot` for when it was made and the feedback buttons. |\n| `xz-sources` | The records it was made from, as under a chat reply. |\n",
+ "version": "0.15.0",
+ "files": {
+  "css": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.css",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze-apps.min.css"
+  ],
+  "js": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.js",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze-apps.min.js"
+  ]
+ }
+}

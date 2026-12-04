@@ -42,7 +42,7 @@
    "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.js"
   ]
  },
- "guide": "# Xsenze skill\n\n> Teaches an AI coding tool to build with the Xsenze UI Kit correctly on the first try: the files, the class and attribute names, tokens, themes and the checks to run.\n\nGive this file to your coding tool before you ask it for a page. Then add a look, a brief or a recipe from the same kit.\n\n## Load the kit\n\n- Every page needs one stylesheet and one script: `xsenze.min.css` and `xsenze.min.js` (with `defer`). Copy the current lines from https://xsenze-ui.vercel.app/docs/getting-started.md.\n- Some parts need an optional pair as well. Each part's page says which: `xsenze-charts` (charts), `xsenze-icons` (any icon beyond the common ones in the main script; see the Icons page), `xsenze-apps` (chat, quiz, lesson player, attendance grid, swipe actions, pull to refresh, calendar month view, tree view, rich text editor), `xsenze-tools` (panels, colour, maths, print) or `xsenze-fx` (effects).\n- No build step. Markup added after the page loads starts with `Xsenze.init(root)`.\n\n## Write markup the kit's way\n\n- Look up each part in the index before writing it: https://xsenze-ui.vercel.app/docs/llms.txt. Every link there is a Markdown copy with the part's markup and settings. Copy that markup, then change the words.\n- Classes start with `xz-` and follow block, element, modifier: `xz-card`, `xz-card__body`, `xz-btn--primary`.\n- Behaviour is switched on with `data-xz-` attributes, such as `data-xz-table`, `data-xz-reveal` or `data-xz-theme-toggle`. Do not write your own script for something a part already does.\n- Use real elements: `button` for actions, `a` for links, `label` for every field, `table` for tables. Keep the `aria-` attributes from the part's markup.\n\n## Colour, type and space\n\n- Never type a colour, size or font into a component. Use the tokens: `var(--xz-text)`, `var(--xz-surface)`, `var(--xz-accent)`, `var(--xz-space-4)`, `var(--xz-radius-surface)`. The list is in https://xsenze-ui.vercel.app/docs/theming.md.\n- Brand colours go in a separate stylesheet after the kit's, with a value for the light and the dark theme for each token you change.\n- Set `data-theme=\"light\"`, `\"dark\"` or `\"auto\"` on `html`. A dark band on a light page is `data-theme=\"dark\"` on that band, with `background: var(--xz-bg)`.\n\n## For India\n\n- Money with `₹` and lakh and crore grouping, dates day first (`DD/MM/YYYY` or `1 Dec 2026`), mobile numbers as `+91` and ten digits. `Xsenze.format` has the helpers.\n- Keep Noto Sans in the font stack when the page has Indian-language text.\n\n## Before you hand the page back\n\n1. Every field has a label, every icon-only button has an `aria-label`, every image has `alt`.\n2. Text keeps 4.5:1 contrast in both themes. Do not put light grey text on white.\n3. The page works at 390px wide with no sideways scroll.\n4. Motion stops with \"reduce motion\": the kit's parts already do, so do not add your own animation without the same check.\n5. Forms post as plain HTML forms: set `action`, `method` and each field's `name`.\n",
+ "guide": "# Xsenze skill\n\n> Teaches an AI coding tool to build with the Xsenze UI Kit correctly on the first try: the files, the class and attribute names, tokens, themes and the checks to run.\n\nGive this file to your coding tool before you ask it for a page. Then add a look, a brief or a recipe from the same kit.\n\n## Load the kit\n\n- Every page needs one stylesheet and one script: `xsenze.min.css` and `xsenze.min.js` (with `defer`). Copy the current lines from https://xsenze-ui.vercel.app/docs/getting-started.md.\n- Some parts need an optional pair as well. Each part's page says which: `xsenze-charts` (charts), `xsenze-icons` (any icon beyond the common ones in the main script; see the Icons page), `xsenze-apps` (chat and the AI parts: reasoning, tool steps, citations, approval, AI label and summary; quiz, lesson player, attendance grid, swipe actions, pull to refresh, calendar month view, tree view, rich text editor), `xsenze-tools` (panels, colour, maths, print) or `xsenze-fx` (effects).\n- No build step. Markup added after the page loads starts with `Xsenze.init(root)`.\n\n## Write markup the kit's way\n\n- Look up each part in the index before writing it: https://xsenze-ui.vercel.app/docs/llms.txt. Every link there is a Markdown copy with the part's markup and settings. Copy that markup, then change the words.\n- Classes start with `xz-` and follow block, element, modifier: `xz-card`, `xz-card__body`, `xz-btn--primary`.\n- Behaviour is switched on with `data-xz-` attributes, such as `data-xz-table`, `data-xz-reveal` or `data-xz-theme-toggle`. Do not write your own script for something a part already does.\n- Use real elements: `button` for actions, `a` for links, `label` for every field, `table` for tables. Keep the `aria-` attributes from the part's markup.\n\n## Assistants\n\n- Build an assistant from the kit's AI parts, not your own: `xz-reasoning` for what it thought, `xz-tool-steps` for what it did, `xz-cite` with `xz-sources` for where each fact came from, and `form.xz-approval` before it sends, pays or changes records.\n- Mark anything AI wrote with `xz-ai-label`, and say how fresh it is.\n\n## Colour, type and space\n\n- Never type a colour, size or font into a component. Use the tokens: `var(--xz-text)`, `var(--xz-surface)`, `var(--xz-accent)`, `var(--xz-space-4)`, `var(--xz-radius-surface)`. The list is in https://xsenze-ui.vercel.app/docs/theming.md.\n- Brand colours go in a separate stylesheet after the kit's, with a value for the light and the dark theme for each token you change.\n- Set `data-theme=\"light\"`, `\"dark\"` or `\"auto\"` on `html`. A dark band on a light page is `data-theme=\"dark\"` on that band, with `background: var(--xz-bg)`.\n\n## For India\n\n- Money with `₹` and lakh and crore grouping, dates day first (`DD/MM/YYYY` or `1 Dec 2026`), mobile numbers as `+91` and ten digits. `Xsenze.format` has the helpers.\n- Keep Noto Sans in the font stack when the page has Indian-language text.\n\n## Before you hand the page back\n\n1. Every field has a label, every icon-only button has an `aria-label`, every image has `alt`.\n2. Text keeps 4.5:1 contrast in both themes. Do not put light grey text on white.\n3. The page works at 390px wide with no sideways scroll.\n4. Motion stops with \"reduce motion\": the kit's parts already do, so do not add your own animation without the same check.\n5. Forms post as plain HTML forms: set `action`, `method` and each field's `name`.\n",
  "items": [
   {
    "name": "buttons",
@@ -538,17 +538,6 @@
    "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/registry/wizard.json"
   },
   {
-   "name": "chat",
-   "type": "component",
-   "title": "Chat and AI",
-   "family": "Flows and apps",
-   "description": "A message list and a prompt box, for a help desk, a mentor chat or an AI assistant.",
-   "needs": [
-    "apps"
-   ],
-   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/registry/chat.json"
-  },
-  {
    "name": "quiz",
    "type": "component",
    "title": "Quiz and questionnaire",
@@ -558,6 +547,72 @@
     "apps"
    ],
    "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/registry/quiz.json"
+  },
+  {
+   "name": "chat",
+   "type": "component",
+   "title": "Chat and AI",
+   "family": "AI",
+   "description": "A message list and a prompt box, for a help desk, a mentor chat or an AI assistant.",
+   "needs": [
+    "apps"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/registry/chat.json"
+  },
+  {
+   "name": "reasoning",
+   "type": "component",
+   "title": "Reasoning",
+   "family": "AI",
+   "description": "What an assistant thought before it answered, folded under one line such as \"Thought for 6 seconds\".",
+   "needs": [
+    "apps"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/registry/reasoning.json"
+  },
+  {
+   "name": "tool-steps",
+   "type": "component",
+   "title": "Tool steps",
+   "family": "AI",
+   "description": "What an assistant did to answer: each search, look-up or action as a step with its state, in words and a mark.",
+   "needs": [
+    "apps"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/registry/tool-steps.json"
+  },
+  {
+   "name": "citations",
+   "type": "component",
+   "title": "Citations",
+   "family": "AI",
+   "description": "Small numbers in an answer that point at its sources, so people can check where each fact came from.",
+   "needs": [
+    "apps"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/registry/citations.json"
+  },
+  {
+   "name": "approval",
+   "type": "component",
+   "title": "Approval",
+   "family": "AI",
+   "description": "The assistant asks before it does something that cannot be undone, such as sending messages or changing records: what it will do, to whom, and what it costs, with Approve and Deny.",
+   "needs": [
+    "apps"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/registry/approval.json"
+  },
+  {
+   "name": "ai-summary",
+   "type": "component",
+   "title": "AI label and summary",
+   "family": "AI",
+   "description": "Say plainly when words were written by AI.",
+   "needs": [
+    "apps"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/registry/ai-summary.json"
   },
   {
    "name": "course-card",
@@ -2405,17 +2460,21 @@
    "title": "Tool calls",
    "family": "AI and assistant",
    "description": "What the assistant did to answer: each step as a card with its name, what it asked for and its result, done, waiting or failed.",
-   "needs": [],
+   "needs": [
+    "apps"
+   ],
    "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/registry/tool-calls.json"
   },
   {
-   "name": "approval",
+   "name": "screens-approval",
    "type": "screen",
    "title": "Approval",
    "family": "AI and assistant",
    "description": "The assistant asks before it acts: what it will send, to whom, the cost, whether it can be undone, and two clear buttons.",
-   "needs": [],
-   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/registry/approval.json"
+   "needs": [
+    "apps"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/registry/screens-approval.json"
   },
   {
    "name": "task-plan",

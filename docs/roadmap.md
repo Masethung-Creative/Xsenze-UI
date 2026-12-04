@@ -6,11 +6,12 @@ Page: https://xsenze-ui.vercel.app/docs/roadmap.html
 
 ## Now
 
-Version 0.15.0 is out. Nothing new is waiting yet; the next steps are below, and every change lands in the [changelog](https://xsenze-ui.vercel.app/docs/changelog.html) first.
+Built and in the [changelog](https://xsenze-ui.vercel.app/docs/changelog.html#unreleased), coming in the next version:
+
+- AI parts: reasoning, tool steps, citations, an approval card, and the AI label and summary, with streamed chat replies that show their reasoning and steps
 
 ## Next
 
-- An AI-native pack: streamed answers, reasoning and tool steps, citations, and an AI input with attachments and voice
 - Gantt chart and org chart
 - Templates: onboarding, profile, list and detail, search results and inbox
 - Invoices and receipts, and CSV import

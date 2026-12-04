@@ -881,11 +881,12 @@ Page: https://xsenze-ui.vercel.app/docs/roadmap.html
 
 ## Now
 
-Version 0.15.0 is out. Nothing new is waiting yet; the next steps are below, and every change lands in the [changelog](https://xsenze-ui.vercel.app/docs/changelog.html) first.
+Built and in the [changelog](https://xsenze-ui.vercel.app/docs/changelog.html#unreleased), coming in the next version:
+
+- AI parts: reasoning, tool steps, citations, an approval card, and the AI label and summary, with streamed chat replies that show their reasoning and steps
 
 ## Next
 
-- An AI-native pack: streamed answers, reasoning and tool steps, citations, and an AI input with attachments and voice
 - Gantt chart and org chart
 - Templates: onboarding, profile, list and detail, search results and inbox
 - Invoices and receipts, and CSV import
@@ -5455,9 +5456,68 @@ A long form split into short steps. Next checks the fields on the current step b
 
 ---
 
+# Quiz and questionnaire
+
+Components › Flows and apps. Needs xsenze-apps.min.css and xsenze-apps.min.js as well as the main files. Page with live previews: https://xsenze-ui.vercel.app/docs/components/quiz.html
+
+
+A test or a survey, one question at a time, with a count, a progress bar, Flag for review and a review grid before submitting. Choose a mode:
+
+> See also: For a countdown on any page, such as an activity timer, use the [timer](https://xsenze-ui.vercel.app/docs/components/readouts.html#readouts--timer) in Tools.
+
+- **Practice** scores in the browser and shows why each answer is right.
+- **Exam** sends the answers to your server. The right answers are never in the page.
+- **Survey** has no right answers.
+
+Without the script it is one long form that still submits.
+
+```html
+<form class="xz-quiz" data-xz-quiz="practice" data-xz-pass="60" data-xz-quiz-save="docs-quiz" action="#quiz" id="quiz-demo">
+  <p data-xz-quiz-time="900">15 minutes</p>
+  <fieldset class="xz-quiz__question" data-xz-answer="b">
+    <legend>1. Which function adds up a column of fees?</legend>
+    <label class="xz-quiz__option"><input type="radio" name="q1" value="a"> AVERAGE</label>
+    <label class="xz-quiz__option"><input type="radio" name="q1" value="b"> SUM</label>
+    <label class="xz-quiz__option"><input type="radio" name="q1" value="c"> COUNT</label>
+    <p class="xz-quiz__explain">SUM adds every number in the range. COUNT only counts the cells that hold numbers.</p>
+  </fieldset>
+  <fieldset class="xz-quiz__question" data-xz-answer="a,c">
+    <legend>2. Which of these are chart types? Choose all that apply.</legend>
+    <label class="xz-quiz__option"><input type="checkbox" name="q2" value="a"> Bar</label>
+    <label class="xz-quiz__option"><input type="checkbox" name="q2" value="b"> Pivot</label>
+    <label class="xz-quiz__option"><input type="checkbox" name="q2" value="c"> Line</label>
+    <p class="xz-quiz__explain">Bar and line are charts. A pivot table sums up data, but it is a table.</p>
+  </fieldset>
+  <fieldset class="xz-quiz__question" data-xz-answer="b">
+    <legend>3. How do you say ₹12,34,567?</legend>
+    <label class="xz-quiz__option"><input type="radio" name="q3" value="a"> One crore, twenty-three lakh, forty-five thousand, six hundred and seventy</label>
+    <label class="xz-quiz__option"><input type="radio" name="q3" value="b"> Twelve lakh, thirty-four thousand, five hundred and sixty-seven</label>
+    <label class="xz-quiz__option"><input type="radio" name="q3" value="c"> One million, two hundred and thirty-four thousand</label>
+    <p class="xz-quiz__explain">Indian grouping puts a comma after every two digits once past the thousands, so 12,34,567 is twelve lakh, thirty-four thousand, five hundred and sixty-seven.</p>
+  </fieldset>
+  <button class="xz-btn xz-btn--primary" type="submit">Submit</button>
+</form>
+```
+
+| Class or attribute | What it does |
+| --- | --- |
+| `data-xz-quiz` | On the `form`: `practice`, `exam` or `survey`. |
+| `fieldset.xz-quiz__question` | One question, with a `legend` and its choices. Number the legend yourself. |
+| `xz-quiz__option` | A `label` around a radio button or a checkbox. |
+| `data-xz-answer="b"` | Practice only: the right value, or values joined by commas (`a,c`). Leave it out in exam mode; your server marks the answers. |
+| `xz-quiz__explain` | Why the answer is right. It shows with the result, when the question has `is-correct` or `is-wrong`. |
+| `data-xz-pass="60"` | The pass mark in per cent, for the result badge. |
+| `data-xz-quiz-time="900"` | On any element in the form: a countdown in seconds, shown in the header. Or use `data-xz-quiz-deadline` with a date and time from your server. A reload does not reset it. Screen readers hear a warning at 5 minutes and at 1 minute, and the quiz is submitted when time runs out. |
+| `data-xz-quiz-save="key"` | Saves answers on this device as people go, so a reload keeps them. |
+| `xz:quiz` | Fires before the quiz ends, with `answers`, `reason` (`submit` or `time`) and, in practice mode, `score`, `total` and `percent`. Call `preventDefault()` to stop it. |
+| `xz:step` `xz:timeup` | Fire when the question changes and when time runs out. |
+| `form.xzQuiz` | `go(index)`, `review()`, `submit()`, `answers()` and `score()`. |
+
+---
+
 # Chat and AI
 
-Components › Flows and apps. Needs xsenze-apps.min.css and xsenze-apps.min.js as well as the main files. Page with live previews: https://xsenze-ui.vercel.app/docs/components/chat.html
+Components › AI. Needs xsenze-apps.min.css and xsenze-apps.min.js as well as the main files. Page with live previews: https://xsenze-ui.vercel.app/docs/components/chat.html
 
 
 A message list and a prompt box, for a help desk, a mentor chat or an AI assistant. People's messages sit in a filled bubble. Replies read as plain text with the kit's prose styles, so lists, code and links in an answer look right. The kit runs the list and the box; your page sends the message and writes the reply.
@@ -5628,66 +5688,221 @@ With `data-xz-fold` on the chat, or on one message, a long message folds behind 
 | `data-xz-dropzone` | On the prompt form, with a file input in the bar: attachments show above the text and can be dropped on the box. |
 | `xz:send` | Fires on the form with `event.detail.text` and `files`. |
 | `form.xzPrompt` | `value`, `clear()`, `focus()` and `busy(true)`, which turns Send into Stop until `busy(false)`. Stop fires `xz:stop`. |
-| `element.xzChat` | `add({role, text, html, author, avatar, time, files, id})`, `stream()` with `append(text)` and `done(html)`, `typing(true)` or `typing(true, 'status')`, `note({text, icon, tone, line, box})`, `prepend(messages)`, `jumpTo(idOrElement)` and `scrollToEnd()`. HTML is cleaned first unless you add `trusted: true`. |
+| `element.xzChat` | `add({role, text, html, author, avatar, time, files, id})`, `stream()` with `append(text)` and `done(html)`, `typing(true)` or `typing(true, 'status')`, `note({text, icon, tone, line, box})`, `prepend(messages)`, `jumpTo(idOrElement)` and `scrollToEnd()`. HTML is cleaned first unless you add `trusted: true`. A streamed reply also takes `reason(text)` and `step({id, title, state})`: see [Reasoning](https://xsenze-ui.vercel.app/docs/components/reasoning.html) and [Tool steps](https://xsenze-ui.vercel.app/docs/components/tool-steps.html). |
 
 ---
 
-# Quiz and questionnaire
+# Reasoning
 
-Components › Flows and apps. Needs xsenze-apps.min.css and xsenze-apps.min.js as well as the main files. Page with live previews: https://xsenze-ui.vercel.app/docs/components/quiz.html
+Components › AI. Needs xsenze-apps.min.css and xsenze-apps.min.js as well as the main files. Page with live previews: https://xsenze-ui.vercel.app/docs/components/reasoning.html
 
 
-A test or a survey, one question at a time, with a count, a progress bar, Flag for review and a review grid before submitting. Choose a mode:
-
-> See also: For a countdown on any page, such as an activity timer, use the [timer](https://xsenze-ui.vercel.app/docs/components/readouts.html#readouts--timer) in Tools.
-
-- **Practice** scores in the browser and shows why each answer is right.
-- **Exam** sends the answers to your server. The right answers are never in the page.
-- **Survey** has no right answers.
-
-Without the script it is one long form that still submits.
+What an assistant thought before it answered, folded under one line such as "Thought for 6 seconds". People who want to check the answer can open it; everyone else reads the answer. It is a `details` element, so it opens and closes without the script.
 
 ```html
-<form class="xz-quiz" data-xz-quiz="practice" data-xz-pass="60" data-xz-quiz-save="docs-quiz" action="#quiz" id="quiz-demo">
-  <p data-xz-quiz-time="900">15 minutes</p>
-  <fieldset class="xz-quiz__question" data-xz-answer="b">
-    <legend>1. Which function adds up a column of fees?</legend>
-    <label class="xz-quiz__option"><input type="radio" name="q1" value="a"> AVERAGE</label>
-    <label class="xz-quiz__option"><input type="radio" name="q1" value="b"> SUM</label>
-    <label class="xz-quiz__option"><input type="radio" name="q1" value="c"> COUNT</label>
-    <p class="xz-quiz__explain">SUM adds every number in the range. COUNT only counts the cells that hold numbers.</p>
-  </fieldset>
-  <fieldset class="xz-quiz__question" data-xz-answer="a,c">
-    <legend>2. Which of these are chart types? Choose all that apply.</legend>
-    <label class="xz-quiz__option"><input type="checkbox" name="q2" value="a"> Bar</label>
-    <label class="xz-quiz__option"><input type="checkbox" name="q2" value="b"> Pivot</label>
-    <label class="xz-quiz__option"><input type="checkbox" name="q2" value="c"> Line</label>
-    <p class="xz-quiz__explain">Bar and line are charts. A pivot table sums up data, but it is a table.</p>
-  </fieldset>
-  <fieldset class="xz-quiz__question" data-xz-answer="b">
-    <legend>3. How do you say ₹12,34,567?</legend>
-    <label class="xz-quiz__option"><input type="radio" name="q3" value="a"> One crore, twenty-three lakh, forty-five thousand, six hundred and seventy</label>
-    <label class="xz-quiz__option"><input type="radio" name="q3" value="b"> Twelve lakh, thirty-four thousand, five hundred and sixty-seven</label>
-    <label class="xz-quiz__option"><input type="radio" name="q3" value="c"> One million, two hundred and thirty-four thousand</label>
-    <p class="xz-quiz__explain">Indian grouping puts a comma after every two digits once past the thousands, so 12,34,567 is twelve lakh, thirty-four thousand, five hundred and sixty-seven.</p>
-  </fieldset>
-  <button class="xz-btn xz-btn--primary" type="submit">Submit</button>
+<div class="xz-message xz-message--assistant" style="max-width: 40rem">
+  <span class="xz-message__avatar" aria-hidden="true"><i data-xz-icon="bot" data-size="sm"></i></span>
+  <div class="xz-message__body">
+    <details class="xz-reasoning">
+      <summary><span class="xz-reasoning__label">Thought for 6 seconds</span></summary>
+      <div class="xz-reasoning__body">
+        <p>The learner asks whether they can sit the final test. The rule is 75% attendance and the fee paid up to date.</p>
+        <p>Attendance is 81%, above the line. The second instalment of ₹12,500 was due on 26 November and is not paid, so the answer is no, until it is paid.</p>
+      </div>
+    </details>
+    <div class="xz-message__bubble xz-prose xz-prose--sm"><p>Not yet. Your attendance is fine at 81%, but the second instalment of <strong>₹12,500</strong> is still due. Once it is paid, you can book a test slot from <em>Exams</em>.</p></div>
+  </div>
+</div>
+```
+
+In a chat, a streamed reply shows its reasoning as it arrives: `reply.reason(text)` opens a folded "Thinking…" line that shimmers, and it changes to "Thought for 4 seconds" when the answer starts. The live example is under [Tool steps](https://xsenze-ui.vercel.app/docs/components/tool-steps.html).
+
+| Class or attribute | Use |
+| --- | --- |
+| `details.xz-reasoning` | The folded reasoning, above the answer in `xz-message__body`, or anywhere else. |
+| `xz-reasoning__label` | The words in the `summary`. Add `xz-shimmer` while the assistant is still thinking. |
+| `xz-reasoning__body` | The reasoning itself, in paragraphs or a list. |
+| `reply.reason(text)` | On a streamed reply from `xzChat.stream()`: adds reasoning text as it arrives. It ends by itself at the first `append()` or at `done()`. |
+
+---
+
+# Tool steps
+
+Components › AI. Needs xsenze-apps.min.css and xsenze-apps.min.js as well as the main files. Page with live previews: https://xsenze-ui.vercel.app/docs/components/tool-steps.html
+
+
+What an assistant did to answer: each search, look-up or action as a step with its state, in words and a mark. A step with more to show opens to its input and result. Use it inside a reply, or on its own for a longer task.
+
+```html
+<ol class="xz-tool-steps" aria-label="Steps" style="width: 100%; max-width: 36rem">
+  <li class="xz-tool-step" data-state="done">
+    <details>
+      <summary><span class="xz-tool-step__title">Searched the fee records</span> <span class="xz-tool-step__meta">Done · 0.4 s</span></summary>
+      <div class="xz-tool-step__detail"><pre>find_dues({ "class": "8", "month": "2026-11" })</pre><p>6 students, ₹54,000 due.</p></div>
+    </details>
+  </li>
+  <li class="xz-tool-step" data-state="done"><div><span class="xz-tool-step__title">Read the late-fee rule</span> <span class="xz-tool-step__meta">Done · 0.2 s</span></div></li>
+  <li class="xz-tool-step" data-state="failed"><div><span class="xz-tool-step__title">Opened the October report</span> <span class="xz-tool-step__meta">Failed · locked by the accountant</span></div></li>
+  <li class="xz-tool-step" data-state="waiting"><div><span class="xz-tool-step__title">Send 6 reminders on WhatsApp</span> <span class="xz-tool-step__meta">Waiting for you</span></div></li>
+  <li class="xz-tool-step" data-state="running"><div><span class="xz-tool-step__title">Drafting the summary for the office</span> <span class="xz-tool-step__meta">Running</span></div></li>
+  <li class="xz-tool-step" data-state="pending"><div><span class="xz-tool-step__title">Email the summary</span> <span class="xz-tool-step__meta">Not started</span></div></li>
+</ol>
+```
+
+## In a streamed reply
+
+`reply.step({ id, title, state })` adds a step above the answer, and the same `id` changes it later. Screen readers hear a step that fails or waits for the person; the rest stay quiet, and the answer is read once at the end.
+
+```html
+<div style="width: 100%; max-width: 42rem">
+  <div class="xz-row" style="margin-bottom: var(--xz-space-3)"><button class="xz-btn xz-btn--sm" type="button" id="steps-run"><i data-xz-icon="play" data-size="sm"></i>Ask who has not paid</button></div>
+  <section class="xz-chat" data-xz-chat aria-label="Office assistant" id="steps-chat" style="--xz-chat-height: 24rem; border: 1px solid var(--xz-border); border-radius: var(--xz-radius-surface)">
+    <ol class="xz-chat__list">
+      <li class="xz-message xz-message--assistant">
+        <span class="xz-message__avatar" aria-hidden="true"><i data-xz-icon="bot" data-size="sm"></i></span>
+        <div class="xz-message__body"><div class="xz-message__bubble xz-prose xz-prose--sm"><p>Ask me about fees, attendance or results for your classes.</p></div></div>
+      </li>
+    </ol>
+  </section>
+</div>
+```
+
+```text
+const reply = chat.xzChat.stream({ avatar: Xsenze.icon('bot', { size: 'sm' }) });
+reply.reason('The office wants the students of Class 8 with fees due…');
+reply.step({ id: 'dues', title: 'Searched the fee records', state: 'running' });
+reply.step({ id: 'dues', state: 'done', meta: '0.4 s', detail: '<p>6 students, ₹54,000 due.</p>' });
+reply.append('Six students in Class 8 …');
+reply.done(html);
+```
+
+| Class or attribute | Use |
+| --- | --- |
+| `ol.xz-tool-steps` | The list, with an `aria-label`. |
+| `xz-tool-step` + `data-state` | One step: `pending`, `running`, `done`, `failed` or `waiting` (for the person). The mark changes with it; say the state in `__meta` as well, so it is not shown by colour and shape alone. |
+| `xz-tool-step__title` `__meta` | What the step did, and its state, time or reason. |
+| `details` + `xz-tool-step__detail` | For a step with more to show: its input in a `pre`, and what came back. |
+| `reply.step({ id, title, state, meta, detail })` | On a streamed reply: adds a step, or changes the one with that `id`. `meta` goes after the state's words. `detail` is HTML, cleaned unless `trusted: true`. |
+
+---
+
+# Citations
+
+Components › AI. Needs xsenze-apps.min.css and xsenze-apps.min.js as well as the main files. Page with live previews: https://xsenze-ui.vercel.app/docs/components/citations.html
+
+
+Small numbers in an answer that point at its sources, so people can check where each fact came from. Pointing at a number, or tabbing to it, lights up its source under the reply; following it goes there.
+
+```html
+<div class="xz-message xz-message--assistant" style="max-width: 40rem">
+  <span class="xz-message__avatar" aria-hidden="true"><i data-xz-icon="bot" data-size="sm"></i></span>
+  <div class="xz-message__body">
+    <div class="xz-message__bubble xz-prose xz-prose--sm"><p>The final test is on 12 December at 10 am<a class="xz-cite" href="#cite-src-1" aria-label="Source 1: Exam timetable">1</a>. You need 75% attendance to sit it<a class="xz-cite" href="#cite-src-2" aria-label="Source 2: Batch rules">2</a>, and the pass mark is 60%<a class="xz-cite" href="#cite-src-2" aria-label="Source 2: Batch rules">2</a>.</p></div>
+    <ol class="xz-sources" aria-label="Sources">
+      <li><a id="cite-src-1" href="#citations">Exam timetable, Batch B-14</a></li>
+      <li><a id="cite-src-2" href="#citations">Batch rules 2026</a></li>
+    </ol>
+  </div>
+</div>
+```
+
+| Class or attribute | Use |
+| --- | --- |
+| `a.xz-cite` | The number in the text. Its `href` is the source's `id`. Give it an `aria-label` such as "Source 1: Exam timetable", because a number alone says little to a screen reader. |
+| `xz-sources` | The sources under the reply, numbered in order. Put the `id` on each link. |
+| `is-cited` | Set by the script on a citation and its source while one of them is pointed at or focused. |
+
+---
+
+# Approval
+
+Components › AI. Needs xsenze-apps.min.css and xsenze-apps.min.js as well as the main files. Page with live previews: https://xsenze-ui.vercel.app/docs/components/approval.html
+
+
+The assistant asks before it does something that cannot be undone, such as sending messages or changing records: what it will do, to whom, and what it costs, with Approve and Deny. It is a form, so without the script the choice posts to your server.
+
+```html
+<form class="xz-approval" data-xz-approval action="#approval" method="post" aria-labelledby="approval-title" id="approval-demo" data-xz-approved-text="Sending 6 reminders…">
+  <div class="xz-approval__head">
+    <i data-xz-icon="shield-check"></i>
+    <div><p class="xz-approval__title" id="approval-title">Send 6 fee reminders?</p><p class="xz-approval__text">The assistant wants to message parents on WhatsApp.</p></div>
+  </div>
+  <p class="xz-approval__preview" lang="hi">नमस्ते, कक्षा 8 की नवंबर की फीस ₹9,000 अभी बाकी है। कृपया 5 दिसंबर तक भुगतान करें।</p>
+  <dl class="xz-approval__facts">
+    <dt>To</dt><dd>6 parents, Class 8</dd>
+    <dt>Cost</dt><dd>6 message credits</dd>
+    <dt>Can be undone</dt><dd>No</dd>
+  </dl>
+  <label class="xz-check xz-approval__remember"><input type="checkbox" name="remember"><span>Allow reminders like this for a week without asking</span></label>
+  <div class="xz-approval__actions">
+    <button class="xz-btn" type="submit" name="decision" value="deny" data-xz-deny>Don't send</button>
+    <button class="xz-btn xz-btn--primary" type="submit" name="decision" value="approve">Send 6 reminders</button>
+  </div>
 </form>
 ```
 
-| Class or attribute | What it does |
+```text
+form.addEventListener('xz:approval', async (event) => {
+  event.preventDefault();                        // handled here, not posted
+  if (!event.detail.approved) return;            // the card already says "Not done"
+  await sendReminders(event.detail.remember);
+  form.xzApproval.set('approved', 'Sent at 10:42 am');
+});
+```
+
+| Class or attribute | Use |
 | --- | --- |
-| `data-xz-quiz` | On the `form`: `practice`, `exam` or `survey`. |
-| `fieldset.xz-quiz__question` | One question, with a `legend` and its choices. Number the legend yourself. |
-| `xz-quiz__option` | A `label` around a radio button or a checkbox. |
-| `data-xz-answer="b"` | Practice only: the right value, or values joined by commas (`a,c`). Leave it out in exam mode; your server marks the answers. |
-| `xz-quiz__explain` | Why the answer is right. It shows with the result, when the question has `is-correct` or `is-wrong`. |
-| `data-xz-pass="60"` | The pass mark in per cent, for the result badge. |
-| `data-xz-quiz-time="900"` | On any element in the form: a countdown in seconds, shown in the header. Or use `data-xz-quiz-deadline` with a date and time from your server. A reload does not reset it. Screen readers hear a warning at 5 minutes and at 1 minute, and the quiz is submitted when time runs out. |
-| `data-xz-quiz-save="key"` | Saves answers on this device as people go, so a reload keeps them. |
-| `xz:quiz` | Fires before the quiz ends, with `answers`, `reason` (`submit` or `time`) and, in practice mode, `score`, `total` and `percent`. Call `preventDefault()` to stop it. |
-| `xz:step` `xz:timeup` | Fire when the question changes and when time runs out. |
-| `form.xzQuiz` | `go(index)`, `review()`, `submit()`, `answers()` and `score()`. |
+| `form.xz-approval[data-xz-approval]` | The card, with `aria-labelledby` pointing at its title. Set `action` and `method` so it posts without the script. |
+| `__head` `__title` `__text` | An icon, the question and one line about it. |
+| `__preview` `__facts` | What will be sent or changed, and a `dl` of facts: who, what it costs, whether it can be undone. |
+| `__remember` | Optional: a checkbox to stop asking for a while. Its state comes with the event as `remember`. |
+| `__actions` | Two submit buttons named `decision`. The one to refuse has `data-xz-deny` (or `value="deny"`). |
+| `xz:approval` | Fires before the form posts, with `approved`, `remember` and the form's `data`. Call `preventDefault()` to handle it on the page: the buttons go and the result shows in their place, and focus moves to it. |
+| `data-xz-approved-text` `data-xz-denied-text` | The result's words ("Approved" and "Not done" when not set). |
+| `form.xzApproval.set(state, text)` | Change the result later: `'approved'` or `'denied'` with new words, or `null` to ask again. |
+
+---
+
+# AI label and summary
+
+Components › AI. Needs xsenze-apps.min.css and xsenze-apps.min.js as well as the main files. Page with live previews: https://xsenze-ui.vercel.app/docs/components/ai-summary.html
+
+
+Say plainly when words were written by AI. The label goes beside anything an assistant wrote; the summary is a short AI overview at the top of a record, a report or a long thread, with its sources and a way to say whether it helped.
+
+```html
+<div class="xz-stack xz-gap-4" style="width: 100%; max-width: 40rem">
+  <div class="xz-row">
+    <span class="xz-ai-label"><i data-xz-icon="sparkles" data-size="xs"></i>Written by AI</span>
+    <span class="xz-ai-label xz-ai-label--box"><i data-xz-icon="sparkles" data-size="xs"></i>AI summary</span>
+  </div>
+  <section class="xz-ai-summary" aria-labelledby="ai-summary-title">
+    <div class="xz-ai-summary__head">
+      <h3 class="xz-ai-summary__title" id="ai-summary-title">This week in Batch B-14</h3>
+      <span class="xz-ai-label xz-ai-label--box"><i data-xz-icon="sparkles" data-size="xs"></i>AI summary</span>
+    </div>
+    <ul class="xz-small" style="margin: 0; padding-inline-start: 1.25rem">
+      <li>Attendance fell from 88% to 79%, mostly on Wednesday's evening class.</li>
+      <li>6 learners have the second instalment due; reminders went out on Monday.</li>
+      <li>Average quiz score rose to 72%, with Pivot tables the hardest topic.</li>
+    </ul>
+    <ol class="xz-sources" aria-label="Sources"><li><a href="#ai-summary">Attendance register</a></li><li><a href="#ai-summary">Fee ledger</a></li><li><a href="#ai-summary">Quiz results</a></li></ol>
+    <div class="xz-ai-summary__foot">
+      <span>Made from this week's records at 9:00 am. Check before you act on it.</span>
+      <span class="xz-message__actions">
+        <button class="xz-btn xz-btn--ghost xz-btn--icon" type="button" aria-pressed="false" aria-label="Helpful" data-doc-press><i data-xz-icon="thumbs-up" data-size="sm"></i></button>
+        <button class="xz-btn xz-btn--ghost xz-btn--icon" type="button" aria-pressed="false" aria-label="Not helpful" data-doc-press><i data-xz-icon="thumbs-down" data-size="sm"></i></button>
+      </span>
+    </div>
+  </section>
+</div>
+```
+
+| Class or attribute | Use |
+| --- | --- |
+| `xz-ai-label` | "Written by AI" in the second accent colour, with the `sparkles` icon. `--box` puts it in a soft box. |
+| `xz-ai-summary` | The summary card, with `aria-labelledby` pointing at its title. Parts: `__head`, `__title` and `__foot` for when it was made and the feedback buttons. |
+| `xz-sources` | The records it was made from, as under a chat reply. |
 
 ---
 
@@ -14074,8 +14289,9 @@ An assistant that answers from the school's own records, with sources, copy and 
         <li class="xz-message xz-message--assistant"><span class="xz-message__avatar" aria-hidden="true"><i data-xz-icon="bot" data-size="sm"></i></span><div class="xz-message__body"><div class="xz-message__bubble xz-prose xz-prose--sm"><p>Hello Meera. Ask me about dues, attendance or results for any class.</p></div></div></li>
         <li class="xz-message xz-message--user"><div class="xz-message__body"><div class="xz-message__bubble">Which Class 8 students have not paid the November fee?</div><div class="xz-message__meta"><time datetime="2026-12-02T10:12">10:12 am</time></div></div></li>
         <li class="xz-message xz-message--assistant"><span class="xz-message__avatar" aria-hidden="true"><i data-xz-icon="bot" data-size="sm"></i></span><div class="xz-message__body">
-          <div class="xz-message__bubble xz-prose xz-prose--sm"><p><strong>6 of 84</strong> students in Class 8 still owe the November fee, ₹54,000 in all. Four of them have paid every month until now.</p><ul><li>8A: Kabir Shah, Riya Nair</li><li>8B: Aditya Rao, Fatima Khan, Ishaan Das</li><li>8C: Tara Menon</li></ul></div>
-          <ul class="xz-sources" aria-label="Sources"><li><a href="#">November dues, Class 8</a></li></ul>
+          <ol class="xz-tool-steps" aria-label="Steps"><li class="xz-tool-step" data-state="done"><div><span class="xz-tool-step__title">Searched the fee records</span> <span class="xz-tool-step__meta">Done · 0.4 s</span></div></li></ol>
+          <div class="xz-message__bubble xz-prose xz-prose--sm"><p><strong>6 of 84</strong> students in Class 8 still owe the November fee, ₹54,000 in all<a class="xz-cite" href="#ai-chat-src-1" aria-label="Source 1: November dues, Class 8">1</a>. Four of them have paid every month until now.</p><ul><li>8A: Kabir Shah, Riya Nair</li><li>8B: Aditya Rao, Fatima Khan, Ishaan Das</li><li>8C: Tara Menon</li></ul></div>
+          <ol class="xz-sources" aria-label="Sources"><li><a id="ai-chat-src-1" href="#">November dues, Class 8</a></li></ol>
           <div class="xz-message__actions"><button class="xz-btn xz-btn--ghost xz-btn--icon" type="button" data-xz-copy-message aria-label="Copy reply"><i data-xz-icon="copy" data-size="sm"></i></button><button class="xz-btn xz-btn--ghost xz-btn--icon" type="button" data-xz-feedback="up" aria-pressed="false" aria-label="Good reply"><i data-xz-icon="thumbs-up" data-size="sm"></i></button><button class="xz-btn xz-btn--ghost xz-btn--icon" type="button" data-xz-feedback="down" aria-pressed="false" aria-label="Poor reply"><i data-xz-icon="thumbs-down" data-size="sm"></i></button></div>
         </div></li>
       </ol>
@@ -14194,26 +14410,27 @@ What the assistant did to answer: each step as a card with its name, what it ask
     <div class="xz-page-header">
       <div><h1 class="xz-page-header__title">What the assistant did</h1><p class="xz-page-header__text">Each step it took to answer, with what it read and what came back.</p></div>
     </div>
-    <article class="xz-card">
-      <div class="xz-card__body xz-stack xz-gap-3">
-        <div class="xz-row xz-row--between"><span class="xz-row xz-row--nowrap"><i data-xz-icon="search" data-size="sm"></i><strong class="xz-mono">find_dues</strong></span><span class="xz-badge xz-badge--success">Done · 0.4 s</span></div>
-        <pre class="xz-code" style="margin: 0; padding: var(--xz-space-3); white-space: pre-wrap">{ "class": "8", "month": "2026-11" }</pre>
-        <p class="xz-small xz-text-muted" style="margin: 0">Found 6 students, ₹54,000 due.</p>
-      </div>
-    </article>
-    <article class="xz-card">
-      <div class="xz-card__body xz-stack xz-gap-3">
-        <div class="xz-row xz-row--between"><span class="xz-row xz-row--nowrap"><i data-xz-icon="send" data-size="sm"></i><strong class="xz-mono">send_reminder</strong></span><span class="xz-badge xz-badge--warning">Waiting for you</span></div>
-        <pre class="xz-code" style="margin: 0; padding: var(--xz-space-3); white-space: pre-wrap">{ "to": 6, "channel": "whatsapp", "language": "hi" }</pre>
-        <p class="xz-small xz-text-muted" style="margin: 0">Needs your approval before anything is sent.</p>
-      </div>
-    </article>
-    <article class="xz-card xz-card--muted">
-      <div class="xz-card__body xz-stack xz-gap-2">
-        <div class="xz-row xz-row--between"><span class="xz-row xz-row--nowrap"><i data-xz-icon="file-text" data-size="sm"></i><strong class="xz-mono">read_report</strong></span><span class="xz-badge xz-badge--danger">Failed</span></div>
-        <p class="xz-small" style="margin: 0">The October report is locked by the accountant. <a class="xz-link" href="#">Ask for access</a></p>
-      </div>
-    </article>
+    <ol class="xz-tool-steps" aria-label="Steps">
+      <li class="xz-tool-step" data-state="done">
+        <details open>
+          <summary><span class="xz-tool-step__title">Searched the fee records</span> <span class="xz-tool-step__meta">Done · 0.4 s</span></summary>
+          <div class="xz-tool-step__detail"><pre>find_dues({ "class": "8", "month": "2026-11" })</pre><p>Found 6 students, ₹54,000 due.</p></div>
+        </details>
+      </li>
+      <li class="xz-tool-step" data-state="waiting">
+        <details open>
+          <summary><span class="xz-tool-step__title">Send a reminder to each parent</span> <span class="xz-tool-step__meta">Waiting for you</span></summary>
+          <div class="xz-tool-step__detail"><pre>send_reminder({ "to": 6, "channel": "whatsapp", "language": "hi" })</pre><p>Needs your approval before anything is sent.</p></div>
+        </details>
+      </li>
+      <li class="xz-tool-step" data-state="failed">
+        <details>
+          <summary><span class="xz-tool-step__title">Read the October report</span> <span class="xz-tool-step__meta">Failed</span></summary>
+          <div class="xz-tool-step__detail"><p>The report is locked by the accountant. <a class="xz-link" href="#">Ask for access</a></p></div>
+        </details>
+      </li>
+      <li class="xz-tool-step" data-state="pending"><div><span class="xz-tool-step__title">Email the office a summary</span> <span class="xz-tool-step__meta">Not started</span></div></li>
+    </ol>
   </div>
 </div>
 ```
@@ -14233,20 +14450,21 @@ The assistant asks before it acts: what it will send, to whom, the cost, whether
 
 ```html
 <div class="xz-container" style="padding-block: var(--xz-space-8)">
-  <div class="xz-stack xz-gap-6" style="margin-inline: auto; max-width: 32rem">
-    <article class="xz-card xz-card--raised" role="region" aria-labelledby="ap-title">
-      <div class="xz-card__body xz-stack xz-gap-4">
-        <div class="xz-row xz-row--nowrap"><span class="xz-avatar xz-avatar--round xz-avatar--accent" aria-hidden="true"><i data-xz-icon="shield-check" data-size="sm"></i></span><div><h1 class="xz-h4" id="ap-title" style="margin: 0">Send 6 fee reminders?</h1><p class="xz-small xz-text-muted" style="margin: 0">The assistant wants to message parents on WhatsApp.</p></div></div>
-        <div class="xz-card xz-card--muted"><div class="xz-card__body xz-small">नमस्ते, Class 8 की नवंबर फीस ₹9,000 अभी बाकी है। कृपया 5 दिसंबर तक इस लिंक से भुगतान करें।</div></div>
-        <dl class="xz-stack xz-gap-2 xz-small" style="margin: 0">
-          <div class="xz-row xz-row--between"><dt class="xz-text-muted">To</dt><dd style="margin: 0">6 parents, Class 8</dd></div>
-          <div class="xz-row xz-row--between"><dt class="xz-text-muted">Cost</dt><dd style="margin: 0">6 message credits</dd></div>
-          <div class="xz-row xz-row--between"><dt class="xz-text-muted">Can be undone</dt><dd style="margin: 0">No</dd></div>
-        </dl>
-        <label class="xz-check"><input type="checkbox" name="remember"><span>Allow reminders like this without asking for a week</span></label>
-        <div class="xz-row xz-row--end"><button class="xz-btn" type="button">Don't send</button><button class="xz-btn xz-btn--primary" type="button">Send 6 reminders</button></div>
+  <div class="xz-stack xz-gap-6" style="margin-inline: auto; max-width: 34rem">
+    <form class="xz-approval" data-xz-approval action="#" method="post" aria-labelledby="ap-title">
+      <div class="xz-approval__head">
+        <i data-xz-icon="shield-check"></i>
+        <div><h1 class="xz-approval__title" id="ap-title">Send 6 fee reminders?</h1><p class="xz-approval__text">The assistant wants to message parents on WhatsApp.</p></div>
       </div>
-    </article>
+      <p class="xz-approval__preview" lang="hi">नमस्ते, कक्षा 8 की नवंबर की फीस ₹9,000 अभी बाकी है। कृपया 5 दिसंबर तक इस लिंक से भुगतान करें।</p>
+      <dl class="xz-approval__facts">
+        <dt>To</dt><dd>6 parents, Class 8</dd>
+        <dt>Cost</dt><dd>6 message credits</dd>
+        <dt>Can be undone</dt><dd>No</dd>
+      </dl>
+      <label class="xz-check xz-approval__remember"><input type="checkbox" name="remember"><span>Allow reminders like this without asking for a week</span></label>
+      <div class="xz-approval__actions"><button class="xz-btn" type="submit" name="decision" value="deny" data-xz-deny>Don't send</button><button class="xz-btn xz-btn--primary" type="submit" name="decision" value="approve">Send 6 reminders</button></div>
+    </form>
   </div>
 </div>
 ```

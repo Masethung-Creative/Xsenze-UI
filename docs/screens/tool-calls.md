@@ -10,26 +10,27 @@ What the assistant did to answer: each step as a card with its name, what it ask
     <div class="xz-page-header">
       <div><h1 class="xz-page-header__title">What the assistant did</h1><p class="xz-page-header__text">Each step it took to answer, with what it read and what came back.</p></div>
     </div>
-    <article class="xz-card">
-      <div class="xz-card__body xz-stack xz-gap-3">
-        <div class="xz-row xz-row--between"><span class="xz-row xz-row--nowrap"><i data-xz-icon="search" data-size="sm"></i><strong class="xz-mono">find_dues</strong></span><span class="xz-badge xz-badge--success">Done · 0.4 s</span></div>
-        <pre class="xz-code" style="margin: 0; padding: var(--xz-space-3); white-space: pre-wrap">{ "class": "8", "month": "2026-11" }</pre>
-        <p class="xz-small xz-text-muted" style="margin: 0">Found 6 students, ₹54,000 due.</p>
-      </div>
-    </article>
-    <article class="xz-card">
-      <div class="xz-card__body xz-stack xz-gap-3">
-        <div class="xz-row xz-row--between"><span class="xz-row xz-row--nowrap"><i data-xz-icon="send" data-size="sm"></i><strong class="xz-mono">send_reminder</strong></span><span class="xz-badge xz-badge--warning">Waiting for you</span></div>
-        <pre class="xz-code" style="margin: 0; padding: var(--xz-space-3); white-space: pre-wrap">{ "to": 6, "channel": "whatsapp", "language": "hi" }</pre>
-        <p class="xz-small xz-text-muted" style="margin: 0">Needs your approval before anything is sent.</p>
-      </div>
-    </article>
-    <article class="xz-card xz-card--muted">
-      <div class="xz-card__body xz-stack xz-gap-2">
-        <div class="xz-row xz-row--between"><span class="xz-row xz-row--nowrap"><i data-xz-icon="file-text" data-size="sm"></i><strong class="xz-mono">read_report</strong></span><span class="xz-badge xz-badge--danger">Failed</span></div>
-        <p class="xz-small" style="margin: 0">The October report is locked by the accountant. <a class="xz-link" href="#">Ask for access</a></p>
-      </div>
-    </article>
+    <ol class="xz-tool-steps" aria-label="Steps">
+      <li class="xz-tool-step" data-state="done">
+        <details open>
+          <summary><span class="xz-tool-step__title">Searched the fee records</span> <span class="xz-tool-step__meta">Done · 0.4 s</span></summary>
+          <div class="xz-tool-step__detail"><pre>find_dues({ "class": "8", "month": "2026-11" })</pre><p>Found 6 students, ₹54,000 due.</p></div>
+        </details>
+      </li>
+      <li class="xz-tool-step" data-state="waiting">
+        <details open>
+          <summary><span class="xz-tool-step__title">Send a reminder to each parent</span> <span class="xz-tool-step__meta">Waiting for you</span></summary>
+          <div class="xz-tool-step__detail"><pre>send_reminder({ "to": 6, "channel": "whatsapp", "language": "hi" })</pre><p>Needs your approval before anything is sent.</p></div>
+        </details>
+      </li>
+      <li class="xz-tool-step" data-state="failed">
+        <details>
+          <summary><span class="xz-tool-step__title">Read the October report</span> <span class="xz-tool-step__meta">Failed</span></summary>
+          <div class="xz-tool-step__detail"><p>The report is locked by the accountant. <a class="xz-link" href="#">Ask for access</a></p></div>
+        </details>
+      </li>
+      <li class="xz-tool-step" data-state="pending"><div><span class="xz-tool-step__title">Email the office a summary</span> <span class="xz-tool-step__meta">Not started</span></div></li>
+    </ol>
   </div>
 </div>
 ```

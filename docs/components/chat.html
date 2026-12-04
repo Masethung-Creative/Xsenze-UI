@@ -31,7 +31,7 @@
   <ol class="xz-breadcrumbs">
     <li><a href="../browse.html">Browse</a></li>
     <li><a href="../components.html">Components</a></li>
-    <li><a href="../components.html#family-flows-and-apps">Flows and apps</a></li>
+    <li><a href="../components.html#family-ai">AI</a></li>
     <li><span aria-current="page">Chat and AI</span></li>
   </ol>
 </nav>
@@ -203,7 +203,7 @@
       <tr><td><code>data-xz-dropzone</code></td><td>On the prompt form, with a file input in the bar: attachments show above the text and can be dropped on the box.</td></tr>
       <tr><td><code>xz:send</code></td><td>Fires on the form with <code>event.detail.text</code> and <code>files</code>.</td></tr>
       <tr><td><code>form.xzPrompt</code></td><td><code>value</code>, <code>clear()</code>, <code>focus()</code> and <code>busy(true)</code>, which turns Send into Stop until <code>busy(false)</code>. Stop fires <code>xz:stop</code>.</td></tr>
-      <tr><td><code>element.xzChat</code></td><td><code>add({role, text, html, author, avatar, time, files, id})</code>, <code>stream()</code> with <code>append(text)</code> and <code>done(html)</code>, <code>typing(true)</code> or <code>typing(true, 'status')</code>, <code>note({text, icon, tone, line, box})</code>, <code>prepend(messages)</code>, <code>jumpTo(idOrElement)</code> and <code>scrollToEnd()</code>. HTML is cleaned first unless you add <code>trusted: true</code>.</td></tr>
+      <tr><td><code>element.xzChat</code></td><td><code>add({role, text, html, author, avatar, time, files, id})</code>, <code>stream()</code> with <code>append(text)</code> and <code>done(html)</code>, <code>typing(true)</code> or <code>typing(true, 'status')</code>, <code>note({text, icon, tone, line, box})</code>, <code>prepend(messages)</code>, <code>jumpTo(idOrElement)</code> and <code>scrollToEnd()</code>. HTML is cleaned first unless you add <code>trusted: true</code>. A streamed reply also takes <code>reason(text)</code> and <code>step({id, title, state})</code>: see <a class="xz-link" href="reasoning.html">Reasoning</a> and <a class="xz-link" href="tool-steps.html">Tool steps</a>.</td></tr>
     </tbody>
   </table></div>
   <script>
@@ -273,16 +273,19 @@
 </section>
 
 <aside class="doc-more" aria-labelledby="doc-more-title">
-  <h2 class="doc-more__title" id="doc-more-title">More in Flows and apps</h2>
+  <h2 class="doc-more__title" id="doc-more-title">More in AI</h2>
   <ul class="doc-more__list">
-    <li><a class="doc-more__link" href="wizard.html"><span class="doc-more__name">Wizard</span><span class="doc-more__text">A long form split into short steps.</span></a></li>
-    <li><a class="doc-more__link" href="quiz.html"><span class="doc-more__name">Quiz and questionnaire</span><span class="doc-file">Apps file</span><span class="doc-more__text">A test or a survey, one question at a time, with a count, a progress bar, Flag for review and a review grid before submitting.</span></a></li>
+    <li><a class="doc-more__link" href="reasoning.html"><span class="doc-more__name">Reasoning</span><span class="doc-file">Apps file</span><span class="doc-more__text">What an assistant thought before it answered, folded under one line such as "Thought for 6 seconds".</span></a></li>
+    <li><a class="doc-more__link" href="tool-steps.html"><span class="doc-more__name">Tool steps</span><span class="doc-file">Apps file</span><span class="doc-more__text">What an assistant did to answer: each search, look-up or action as a step with its state, in words and a mark.</span></a></li>
+    <li><a class="doc-more__link" href="citations.html"><span class="doc-more__name">Citations</span><span class="doc-file">Apps file</span><span class="doc-more__text">Small numbers in an answer that point at its sources, so people can check where each fact came from.</span></a></li>
+    <li><a class="doc-more__link" href="approval.html"><span class="doc-more__name">Approval</span><span class="doc-file">Apps file</span><span class="doc-more__text">The assistant asks before it does something that cannot be undone, such as sending messages or changing records: what it will do, to whom, and what it costs, with Approve and Deny.</span></a></li>
+    <li><a class="doc-more__link" href="ai-summary.html"><span class="doc-more__name">AI label and summary</span><span class="doc-file">Apps file</span><span class="doc-more__text">Say plainly when words were written by AI.</span></a></li>
   </ul>
 </aside>
 
 <nav class="doc-pager" aria-label="Previous and next part">
-  <a class="doc-pager__link doc-pager__link--prev" rel="prev" href="wizard.html"><span class="doc-pager__word">Previous</span><span class="doc-pager__name">Wizard</span><span class="doc-pager__family">Flows and apps</span></a>
-  <a class="doc-pager__link doc-pager__link--next" rel="next" href="quiz.html"><span class="doc-pager__word">Next</span><span class="doc-pager__name">Quiz and questionnaire</span><span class="doc-pager__family">Flows and apps</span></a>
+  <a class="doc-pager__link doc-pager__link--prev" rel="prev" href="quiz.html"><span class="doc-pager__word">Previous</span><span class="doc-pager__name">Quiz and questionnaire</span><span class="doc-pager__family">Flows and apps</span></a>
+  <a class="doc-pager__link doc-pager__link--next" rel="next" href="reasoning.html"><span class="doc-pager__word">Next</span><span class="doc-pager__name">Reasoning</span><span class="doc-pager__family">AI</span></a>
 </nav>
 
 </main>

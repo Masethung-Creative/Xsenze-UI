@@ -7,7 +7,7 @@ Give this file to your coding tool before you ask it for a page. Then add a look
 ## Load the kit
 
 - Every page needs one stylesheet and one script: `xsenze.min.css` and `xsenze.min.js` (with `defer`). Copy the current lines from https://xsenze-ui.vercel.app/docs/getting-started.md.
-- Some parts need an optional pair as well. Each part's page says which: `xsenze-charts` (charts), `xsenze-icons` (any icon beyond the common ones in the main script; see the Icons page), `xsenze-apps` (chat, quiz, lesson player, attendance grid, swipe actions, pull to refresh, calendar month view, tree view, rich text editor), `xsenze-tools` (panels, colour, maths, print) or `xsenze-fx` (effects).
+- Some parts need an optional pair as well. Each part's page says which: `xsenze-charts` (charts), `xsenze-icons` (any icon beyond the common ones in the main script; see the Icons page), `xsenze-apps` (chat and the AI parts: reasoning, tool steps, citations, approval, AI label and summary; quiz, lesson player, attendance grid, swipe actions, pull to refresh, calendar month view, tree view, rich text editor), `xsenze-tools` (panels, colour, maths, print) or `xsenze-fx` (effects).
 - No build step. Markup added after the page loads starts with `Xsenze.init(root)`.
 
 ## Write markup the kit's way
@@ -16,6 +16,11 @@ Give this file to your coding tool before you ask it for a page. Then add a look
 - Classes start with `xz-` and follow block, element, modifier: `xz-card`, `xz-card__body`, `xz-btn--primary`.
 - Behaviour is switched on with `data-xz-` attributes, such as `data-xz-table`, `data-xz-reveal` or `data-xz-theme-toggle`. Do not write your own script for something a part already does.
 - Use real elements: `button` for actions, `a` for links, `label` for every field, `table` for tables. Keep the `aria-` attributes from the part's markup.
+
+## Assistants
+
+- Build an assistant from the kit's AI parts, not your own: `xz-reasoning` for what it thought, `xz-tool-steps` for what it did, `xz-cite` with `xz-sources` for where each fact came from, and `form.xz-approval` before it sends, pays or changes records.
+- Mark anything AI wrote with `xz-ai-label`, and say how fresh it is.
 
 ## Colour, type and space
 

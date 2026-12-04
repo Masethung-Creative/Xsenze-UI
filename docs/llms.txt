@@ -136,8 +136,16 @@ The same parts are JSON files in the registry (https://cdn.jsdelivr.net/gh/Maset
 ### Flows and apps
 
 - [Wizard](https://xsenze-ui.vercel.app/docs/components/wizard.md): A long form split into short steps.
-- [Chat and AI](https://xsenze-ui.vercel.app/docs/components/chat.md): A message list and a prompt box, for a help desk, a mentor chat or an AI assistant. (Apps file)
 - [Quiz and questionnaire](https://xsenze-ui.vercel.app/docs/components/quiz.md): A test or a survey, one question at a time, with a count, a progress bar, Flag for review and a review grid before submitting. (Apps file)
+
+### AI
+
+- [Chat and AI](https://xsenze-ui.vercel.app/docs/components/chat.md): A message list and a prompt box, for a help desk, a mentor chat or an AI assistant. (Apps file)
+- [Reasoning](https://xsenze-ui.vercel.app/docs/components/reasoning.md): What an assistant thought before it answered, folded under one line such as "Thought for 6 seconds". (Apps file)
+- [Tool steps](https://xsenze-ui.vercel.app/docs/components/tool-steps.md): What an assistant did to answer: each search, look-up or action as a step with its state, in words and a mark. (Apps file)
+- [Citations](https://xsenze-ui.vercel.app/docs/components/citations.md): Small numbers in an answer that point at its sources, so people can check where each fact came from. (Apps file)
+- [Approval](https://xsenze-ui.vercel.app/docs/components/approval.md): The assistant asks before it does something that cannot be undone, such as sending messages or changing records: what it will do, to whom, and what it costs, with Approve and Deny. (Apps file)
+- [AI label and summary](https://xsenze-ui.vercel.app/docs/components/ai-summary.md): Say plainly when words were written by AI. (Apps file)
 
 ### Learning
 

@@ -2510,6 +2510,67 @@
     <p class="doc-tile__text">A long form split into short steps.</p>
   </li>
   <li class="doc-tile">
+    <div class="doc-tile__preview" aria-hidden="true" inert><div class="doc-tile__stage doc-tile__stage--block"><form class="xz-quiz" data-xz-quiz="practice" data-xz-pass="60" data-xz-quiz-save="docs-quiz" action="#" id="quiz-demo">
+  <p data-xz-quiz-time="900">15 minutes</p>
+  <fieldset class="xz-quiz__question" data-xz-answer="b">
+    <legend>1. Which function adds up a column of fees?</legend>
+    <label class="xz-quiz__option"><input type="radio" name="q1" value="a"> AVERAGE</label>
+    <label class="xz-quiz__option"><input type="radio" name="q1" value="b"> SUM</label>
+    <label class="xz-quiz__option"><input type="radio" name="q1" value="c"> COUNT</label>
+    <p class="xz-quiz__explain">SUM adds every number in the range. COUNT only counts the cells that hold numbers.</p>
+  </fieldset>
+  <fieldset class="xz-quiz__question" data-xz-answer="a,c">
+    <legend>2. Which of these are chart types? Choose all that apply.</legend>
+    <label class="xz-quiz__option"><input type="checkbox" name="q2" value="a"> Bar</label>
+    <label class="xz-quiz__option"><input type="checkbox" name="q2" value="b"> Pivot</label>
+    <label class="xz-quiz__option"><input type="checkbox" name="q2" value="c"> Line</label>
+    <p class="xz-quiz__explain">Bar and line are charts. A pivot table sums up data, but it is a table.</p>
+  </fieldset>
+  <fieldset class="xz-quiz__question" data-xz-answer="b">
+    <legend>3. How do you say ₹12,34,567?</legend>
+    <label class="xz-quiz__option"><input type="radio" name="q3" value="a"> One crore, twenty-three lakh, forty-five thousand, six hundred and seventy</label>
+    <label class="xz-quiz__option"><input type="radio" name="q3" value="b"> Twelve lakh, thirty-four thousand, five hundred and sixty-seven</label>
+    <label class="xz-quiz__option"><input type="radio" name="q3" value="c"> One million, two hundred and thirty-four thousand</label>
+    <p class="xz-quiz__explain">Indian grouping puts a comma after every two digits once past the thousands, so 12,34,567 is twelve lakh, thirty-four thousand, five hundred and sixty-seven.</p>
+  </fieldset>
+  <button class="xz-btn xz-btn--primary" type="submit">Submit</button>
+</form></div></div>
+    <textarea class="doc-tile__code" hidden>    &lt;form class="xz-quiz" data-xz-quiz="practice" data-xz-pass="60" data-xz-quiz-save="docs-quiz" action="#quiz" id="quiz-demo">
+      &lt;p data-xz-quiz-time="900">15 minutes&lt;/p>
+      &lt;fieldset class="xz-quiz__question" data-xz-answer="b">
+        &lt;legend>1. Which function adds up a column of fees?&lt;/legend>
+        &lt;label class="xz-quiz__option">&lt;input type="radio" name="q1" value="a"> AVERAGE&lt;/label>
+        &lt;label class="xz-quiz__option">&lt;input type="radio" name="q1" value="b"> SUM&lt;/label>
+        &lt;label class="xz-quiz__option">&lt;input type="radio" name="q1" value="c"> COUNT&lt;/label>
+        &lt;p class="xz-quiz__explain">SUM adds every number in the range. COUNT only counts the cells that hold numbers.&lt;/p>
+      &lt;/fieldset>
+      &lt;fieldset class="xz-quiz__question" data-xz-answer="a,c">
+        &lt;legend>2. Which of these are chart types? Choose all that apply.&lt;/legend>
+        &lt;label class="xz-quiz__option">&lt;input type="checkbox" name="q2" value="a"> Bar&lt;/label>
+        &lt;label class="xz-quiz__option">&lt;input type="checkbox" name="q2" value="b"> Pivot&lt;/label>
+        &lt;label class="xz-quiz__option">&lt;input type="checkbox" name="q2" value="c"> Line&lt;/label>
+        &lt;p class="xz-quiz__explain">Bar and line are charts. A pivot table sums up data, but it is a table.&lt;/p>
+      &lt;/fieldset>
+      &lt;fieldset class="xz-quiz__question" data-xz-answer="b">
+        &lt;legend>3. How do you say ₹12,34,567?&lt;/legend>
+        &lt;label class="xz-quiz__option">&lt;input type="radio" name="q3" value="a"> One crore, twenty-three lakh, forty-five thousand, six hundred and seventy&lt;/label>
+        &lt;label class="xz-quiz__option">&lt;input type="radio" name="q3" value="b"> Twelve lakh, thirty-four thousand, five hundred and sixty-seven&lt;/label>
+        &lt;label class="xz-quiz__option">&lt;input type="radio" name="q3" value="c"> One million, two hundred and thirty-four thousand&lt;/label>
+        &lt;p class="xz-quiz__explain">Indian grouping puts a comma after every two digits once past the thousands, so 12,34,567 is twelve lakh, thirty-four thousand, five hundred and sixty-seven.&lt;/p>
+      &lt;/fieldset>
+      &lt;button class="xz-btn xz-btn--primary" type="submit">Submit&lt;/button>
+    &lt;/form></textarea>
+    <a class="doc-tile__link" href="components/quiz.html"><span class="doc-tile__name">Quiz and questionnaire</span><span class="doc-file">Apps file</span></a>
+    <p class="doc-tile__text">A test or a survey, one question at a time, with a count, a progress bar, Flag for review and a review grid before submitting.</p>
+  </li>
+</ul>
+</section>
+
+<!-- ================= FAMILY: AI ================= -->
+<section class="doc-tiles-family" aria-labelledby="family-ai">
+<h2 class="doc-family-label" id="family-ai">AI</h2>
+<ul class="doc-tiles">
+  <li class="doc-tile">
     <div class="doc-tile__preview" aria-hidden="true" inert><div class="doc-tile__stage doc-tile__stage--block"><section class="xz-chat" data-xz-chat aria-label="Course helper" id="chat-demo" style="max-width: 42rem; --xz-chat-height: 24rem; border: 1px solid var(--xz-border); border-radius: var(--xz-radius-surface)">
   <ol class="xz-chat__list">
     <li class="xz-message xz-message--assistant">
@@ -2598,58 +2659,180 @@
     <p class="doc-tile__text">A message list and a prompt box, for a help desk, a mentor chat or an AI assistant.</p>
   </li>
   <li class="doc-tile">
-    <div class="doc-tile__preview" aria-hidden="true" inert><div class="doc-tile__stage doc-tile__stage--block"><form class="xz-quiz" data-xz-quiz="practice" data-xz-pass="60" data-xz-quiz-save="docs-quiz" action="#" id="quiz-demo">
-  <p data-xz-quiz-time="900">15 minutes</p>
-  <fieldset class="xz-quiz__question" data-xz-answer="b">
-    <legend>1. Which function adds up a column of fees?</legend>
-    <label class="xz-quiz__option"><input type="radio" name="q1" value="a"> AVERAGE</label>
-    <label class="xz-quiz__option"><input type="radio" name="q1" value="b"> SUM</label>
-    <label class="xz-quiz__option"><input type="radio" name="q1" value="c"> COUNT</label>
-    <p class="xz-quiz__explain">SUM adds every number in the range. COUNT only counts the cells that hold numbers.</p>
-  </fieldset>
-  <fieldset class="xz-quiz__question" data-xz-answer="a,c">
-    <legend>2. Which of these are chart types? Choose all that apply.</legend>
-    <label class="xz-quiz__option"><input type="checkbox" name="q2" value="a"> Bar</label>
-    <label class="xz-quiz__option"><input type="checkbox" name="q2" value="b"> Pivot</label>
-    <label class="xz-quiz__option"><input type="checkbox" name="q2" value="c"> Line</label>
-    <p class="xz-quiz__explain">Bar and line are charts. A pivot table sums up data, but it is a table.</p>
-  </fieldset>
-  <fieldset class="xz-quiz__question" data-xz-answer="b">
-    <legend>3. How do you say ₹12,34,567?</legend>
-    <label class="xz-quiz__option"><input type="radio" name="q3" value="a"> One crore, twenty-three lakh, forty-five thousand, six hundred and seventy</label>
-    <label class="xz-quiz__option"><input type="radio" name="q3" value="b"> Twelve lakh, thirty-four thousand, five hundred and sixty-seven</label>
-    <label class="xz-quiz__option"><input type="radio" name="q3" value="c"> One million, two hundred and thirty-four thousand</label>
-    <p class="xz-quiz__explain">Indian grouping puts a comma after every two digits once past the thousands, so 12,34,567 is twelve lakh, thirty-four thousand, five hundred and sixty-seven.</p>
-  </fieldset>
-  <button class="xz-btn xz-btn--primary" type="submit">Submit</button>
+    <div class="doc-tile__preview" aria-hidden="true" inert><div class="doc-tile__stage doc-tile__stage--block"><div class="xz-message xz-message--assistant" style="max-width: 40rem">
+  <span class="xz-message__avatar" aria-hidden="true"><i data-xz-icon="bot" data-size="sm"></i></span>
+  <div class="xz-message__body">
+    <details class="xz-reasoning">
+      <summary><span class="xz-reasoning__label">Thought for 6 seconds</span></summary>
+      <div class="xz-reasoning__body">
+        <p>The learner asks whether they can sit the final test. The rule is 75% attendance and the fee paid up to date.</p>
+        <p>Attendance is 81%, above the line. The second instalment of ₹12,500 was due on 26 November and is not paid, so the answer is no, until it is paid.</p>
+      </div>
+    </details>
+    <div class="xz-message__bubble xz-prose xz-prose--sm"><p>Not yet. Your attendance is fine at 81%, but the second instalment of <strong>₹12,500</strong> is still due. Once it is paid, you can book a test slot from <em>Exams</em>.</p></div>
+  </div>
+</div></div></div>
+    <textarea class="doc-tile__code" hidden>    &lt;div class="xz-message xz-message--assistant" style="max-width: 40rem">
+      &lt;span class="xz-message__avatar" aria-hidden="true">&lt;i data-xz-icon="bot" data-size="sm">&lt;/i>&lt;/span>
+      &lt;div class="xz-message__body">
+        &lt;details class="xz-reasoning">
+          &lt;summary>&lt;span class="xz-reasoning__label">Thought for 6 seconds&lt;/span>&lt;/summary>
+          &lt;div class="xz-reasoning__body">
+            &lt;p>The learner asks whether they can sit the final test. The rule is 75% attendance and the fee paid up to date.&lt;/p>
+            &lt;p>Attendance is 81%, above the line. The second instalment of ₹12,500 was due on 26 November and is not paid, so the answer is no, until it is paid.&lt;/p>
+          &lt;/div>
+        &lt;/details>
+        &lt;div class="xz-message__bubble xz-prose xz-prose--sm">&lt;p>Not yet. Your attendance is fine at 81%, but the second instalment of &lt;strong>₹12,500&lt;/strong> is still due. Once it is paid, you can book a test slot from &lt;em>Exams&lt;/em>.&lt;/p>&lt;/div>
+      &lt;/div>
+    &lt;/div></textarea>
+    <a class="doc-tile__link" href="components/reasoning.html"><span class="doc-tile__name">Reasoning</span><span class="doc-file">Apps file</span></a>
+    <p class="doc-tile__text">What an assistant thought before it answered, folded under one line such as "Thought for 6 seconds".</p>
+  </li>
+  <li class="doc-tile">
+    <div class="doc-tile__preview" aria-hidden="true" inert><div class="doc-tile__stage doc-tile__stage--block"><ol class="xz-tool-steps" aria-label="Steps" style="width: 100%; max-width: 36rem">
+  <li class="xz-tool-step" data-state="done">
+    <details>
+      <summary><span class="xz-tool-step__title">Searched the fee records</span> <span class="xz-tool-step__meta">Done · 0.4 s</span></summary>
+      <div class="xz-tool-step__detail"><pre>find_dues({ "class": "8", "month": "2026-11" })</pre><p>6 students, ₹54,000 due.</p></div>
+    </details>
+  </li>
+  <li class="xz-tool-step" data-state="done"><div><span class="xz-tool-step__title">Read the late-fee rule</span> <span class="xz-tool-step__meta">Done · 0.2 s</span></div></li>
+  <li class="xz-tool-step" data-state="failed"><div><span class="xz-tool-step__title">Opened the October report</span> <span class="xz-tool-step__meta">Failed · locked by the accountant</span></div></li>
+  <li class="xz-tool-step" data-state="waiting"><div><span class="xz-tool-step__title">Send 6 reminders on WhatsApp</span> <span class="xz-tool-step__meta">Waiting for you</span></div></li>
+  <li class="xz-tool-step" data-state="running"><div><span class="xz-tool-step__title">Drafting the summary for the office</span> <span class="xz-tool-step__meta">Running</span></div></li>
+  <li class="xz-tool-step" data-state="pending"><div><span class="xz-tool-step__title">Email the summary</span> <span class="xz-tool-step__meta">Not started</span></div></li>
+</ol></div></div>
+    <textarea class="doc-tile__code" hidden>    &lt;ol class="xz-tool-steps" aria-label="Steps" style="width: 100%; max-width: 36rem">
+      &lt;li class="xz-tool-step" data-state="done">
+        &lt;details>
+          &lt;summary>&lt;span class="xz-tool-step__title">Searched the fee records&lt;/span> &lt;span class="xz-tool-step__meta">Done · 0.4 s&lt;/span>&lt;/summary>
+          &lt;div class="xz-tool-step__detail">&lt;pre>find_dues({ "class": "8", "month": "2026-11" })&lt;/pre>&lt;p>6 students, ₹54,000 due.&lt;/p>&lt;/div>
+        &lt;/details>
+      &lt;/li>
+      &lt;li class="xz-tool-step" data-state="done">&lt;div>&lt;span class="xz-tool-step__title">Read the late-fee rule&lt;/span> &lt;span class="xz-tool-step__meta">Done · 0.2 s&lt;/span>&lt;/div>&lt;/li>
+      &lt;li class="xz-tool-step" data-state="failed">&lt;div>&lt;span class="xz-tool-step__title">Opened the October report&lt;/span> &lt;span class="xz-tool-step__meta">Failed · locked by the accountant&lt;/span>&lt;/div>&lt;/li>
+      &lt;li class="xz-tool-step" data-state="waiting">&lt;div>&lt;span class="xz-tool-step__title">Send 6 reminders on WhatsApp&lt;/span> &lt;span class="xz-tool-step__meta">Waiting for you&lt;/span>&lt;/div>&lt;/li>
+      &lt;li class="xz-tool-step" data-state="running">&lt;div>&lt;span class="xz-tool-step__title">Drafting the summary for the office&lt;/span> &lt;span class="xz-tool-step__meta">Running&lt;/span>&lt;/div>&lt;/li>
+      &lt;li class="xz-tool-step" data-state="pending">&lt;div>&lt;span class="xz-tool-step__title">Email the summary&lt;/span> &lt;span class="xz-tool-step__meta">Not started&lt;/span>&lt;/div>&lt;/li>
+    &lt;/ol></textarea>
+    <a class="doc-tile__link" href="components/tool-steps.html"><span class="doc-tile__name">Tool steps</span><span class="doc-file">Apps file</span></a>
+    <p class="doc-tile__text">What an assistant did to answer: each search, look-up or action as a step with its state, in words and a mark.</p>
+  </li>
+  <li class="doc-tile">
+    <div class="doc-tile__preview" aria-hidden="true" inert><div class="doc-tile__stage doc-tile__stage--block"><div class="xz-message xz-message--assistant" style="max-width: 40rem">
+  <span class="xz-message__avatar" aria-hidden="true"><i data-xz-icon="bot" data-size="sm"></i></span>
+  <div class="xz-message__body">
+    <div class="xz-message__bubble xz-prose xz-prose--sm"><p>The final test is on 12 December at 10 am<a class="xz-cite" href="#" aria-label="Source 1: Exam timetable">1</a>. You need 75% attendance to sit it<a class="xz-cite" href="#" aria-label="Source 2: Batch rules">2</a>, and the pass mark is 60%<a class="xz-cite" href="#" aria-label="Source 2: Batch rules">2</a>.</p></div>
+    <ol class="xz-sources" aria-label="Sources">
+      <li><a id="cite-src-1" href="#">Exam timetable, Batch B-14</a></li>
+      <li><a id="cite-src-2" href="#">Batch rules 2026</a></li>
+    </ol>
+  </div>
+</div></div></div>
+    <textarea class="doc-tile__code" hidden>    &lt;div class="xz-message xz-message--assistant" style="max-width: 40rem">
+      &lt;span class="xz-message__avatar" aria-hidden="true">&lt;i data-xz-icon="bot" data-size="sm">&lt;/i>&lt;/span>
+      &lt;div class="xz-message__body">
+        &lt;div class="xz-message__bubble xz-prose xz-prose--sm">&lt;p>The final test is on 12 December at 10 am&lt;a class="xz-cite" href="#cite-src-1" aria-label="Source 1: Exam timetable">1&lt;/a>. You need 75% attendance to sit it&lt;a class="xz-cite" href="#cite-src-2" aria-label="Source 2: Batch rules">2&lt;/a>, and the pass mark is 60%&lt;a class="xz-cite" href="#cite-src-2" aria-label="Source 2: Batch rules">2&lt;/a>.&lt;/p>&lt;/div>
+        &lt;ol class="xz-sources" aria-label="Sources">
+          &lt;li>&lt;a id="cite-src-1" href="#citations">Exam timetable, Batch B-14&lt;/a>&lt;/li>
+          &lt;li>&lt;a id="cite-src-2" href="#citations">Batch rules 2026&lt;/a>&lt;/li>
+        &lt;/ol>
+      &lt;/div>
+    &lt;/div></textarea>
+    <a class="doc-tile__link" href="components/citations.html"><span class="doc-tile__name">Citations</span><span class="doc-file">Apps file</span></a>
+    <p class="doc-tile__text">Small numbers in an answer that point at its sources, so people can check where each fact came from.</p>
+  </li>
+  <li class="doc-tile">
+    <div class="doc-tile__preview" aria-hidden="true" inert><div class="doc-tile__stage doc-tile__stage--block"><form class="xz-approval" data-xz-approval action="#" method="post" aria-labelledby="approval-title" id="approval-demo" data-xz-approved-text="Sending 6 reminders…">
+  <div class="xz-approval__head">
+    <i data-xz-icon="shield-check"></i>
+    <div><p class="xz-approval__title" id="approval-title">Send 6 fee reminders?</p><p class="xz-approval__text">The assistant wants to message parents on WhatsApp.</p></div>
+  </div>
+  <p class="xz-approval__preview" lang="hi">नमस्ते, कक्षा 8 की नवंबर की फीस ₹9,000 अभी बाकी है। कृपया 5 दिसंबर तक भुगतान करें।</p>
+  <dl class="xz-approval__facts">
+    <dt>To</dt><dd>6 parents, Class 8</dd>
+    <dt>Cost</dt><dd>6 message credits</dd>
+    <dt>Can be undone</dt><dd>No</dd>
+  </dl>
+  <label class="xz-check xz-approval__remember"><input type="checkbox" name="remember"><span>Allow reminders like this for a week without asking</span></label>
+  <div class="xz-approval__actions">
+    <button class="xz-btn" type="submit" name="decision" value="deny" data-xz-deny>Don't send</button>
+    <button class="xz-btn xz-btn--primary" type="submit" name="decision" value="approve">Send 6 reminders</button>
+  </div>
 </form></div></div>
-    <textarea class="doc-tile__code" hidden>    &lt;form class="xz-quiz" data-xz-quiz="practice" data-xz-pass="60" data-xz-quiz-save="docs-quiz" action="#quiz" id="quiz-demo">
-      &lt;p data-xz-quiz-time="900">15 minutes&lt;/p>
-      &lt;fieldset class="xz-quiz__question" data-xz-answer="b">
-        &lt;legend>1. Which function adds up a column of fees?&lt;/legend>
-        &lt;label class="xz-quiz__option">&lt;input type="radio" name="q1" value="a"> AVERAGE&lt;/label>
-        &lt;label class="xz-quiz__option">&lt;input type="radio" name="q1" value="b"> SUM&lt;/label>
-        &lt;label class="xz-quiz__option">&lt;input type="radio" name="q1" value="c"> COUNT&lt;/label>
-        &lt;p class="xz-quiz__explain">SUM adds every number in the range. COUNT only counts the cells that hold numbers.&lt;/p>
-      &lt;/fieldset>
-      &lt;fieldset class="xz-quiz__question" data-xz-answer="a,c">
-        &lt;legend>2. Which of these are chart types? Choose all that apply.&lt;/legend>
-        &lt;label class="xz-quiz__option">&lt;input type="checkbox" name="q2" value="a"> Bar&lt;/label>
-        &lt;label class="xz-quiz__option">&lt;input type="checkbox" name="q2" value="b"> Pivot&lt;/label>
-        &lt;label class="xz-quiz__option">&lt;input type="checkbox" name="q2" value="c"> Line&lt;/label>
-        &lt;p class="xz-quiz__explain">Bar and line are charts. A pivot table sums up data, but it is a table.&lt;/p>
-      &lt;/fieldset>
-      &lt;fieldset class="xz-quiz__question" data-xz-answer="b">
-        &lt;legend>3. How do you say ₹12,34,567?&lt;/legend>
-        &lt;label class="xz-quiz__option">&lt;input type="radio" name="q3" value="a"> One crore, twenty-three lakh, forty-five thousand, six hundred and seventy&lt;/label>
-        &lt;label class="xz-quiz__option">&lt;input type="radio" name="q3" value="b"> Twelve lakh, thirty-four thousand, five hundred and sixty-seven&lt;/label>
-        &lt;label class="xz-quiz__option">&lt;input type="radio" name="q3" value="c"> One million, two hundred and thirty-four thousand&lt;/label>
-        &lt;p class="xz-quiz__explain">Indian grouping puts a comma after every two digits once past the thousands, so 12,34,567 is twelve lakh, thirty-four thousand, five hundred and sixty-seven.&lt;/p>
-      &lt;/fieldset>
-      &lt;button class="xz-btn xz-btn--primary" type="submit">Submit&lt;/button>
+    <textarea class="doc-tile__code" hidden>    &lt;form class="xz-approval" data-xz-approval action="#approval" method="post" aria-labelledby="approval-title" id="approval-demo" data-xz-approved-text="Sending 6 reminders…">
+      &lt;div class="xz-approval__head">
+        &lt;i data-xz-icon="shield-check">&lt;/i>
+        &lt;div>&lt;p class="xz-approval__title" id="approval-title">Send 6 fee reminders?&lt;/p>&lt;p class="xz-approval__text">The assistant wants to message parents on WhatsApp.&lt;/p>&lt;/div>
+      &lt;/div>
+      &lt;p class="xz-approval__preview" lang="hi">नमस्ते, कक्षा 8 की नवंबर की फीस ₹9,000 अभी बाकी है। कृपया 5 दिसंबर तक भुगतान करें।&lt;/p>
+      &lt;dl class="xz-approval__facts">
+        &lt;dt>To&lt;/dt>&lt;dd>6 parents, Class 8&lt;/dd>
+        &lt;dt>Cost&lt;/dt>&lt;dd>6 message credits&lt;/dd>
+        &lt;dt>Can be undone&lt;/dt>&lt;dd>No&lt;/dd>
+      &lt;/dl>
+      &lt;label class="xz-check xz-approval__remember">&lt;input type="checkbox" name="remember">&lt;span>Allow reminders like this for a week without asking&lt;/span>&lt;/label>
+      &lt;div class="xz-approval__actions">
+        &lt;button class="xz-btn" type="submit" name="decision" value="deny" data-xz-deny>Don't send&lt;/button>
+        &lt;button class="xz-btn xz-btn--primary" type="submit" name="decision" value="approve">Send 6 reminders&lt;/button>
+      &lt;/div>
     &lt;/form></textarea>
-    <a class="doc-tile__link" href="components/quiz.html"><span class="doc-tile__name">Quiz and questionnaire</span><span class="doc-file">Apps file</span></a>
-    <p class="doc-tile__text">A test or a survey, one question at a time, with a count, a progress bar, Flag for review and a review grid before submitting.</p>
+    <a class="doc-tile__link" href="components/approval.html"><span class="doc-tile__name">Approval</span><span class="doc-file">Apps file</span></a>
+    <p class="doc-tile__text">The assistant asks before it does something that cannot be undone, such as sending messages or changing records: what it will do, to whom, and what it costs, with Approve and Deny.</p>
+  </li>
+  <li class="doc-tile">
+    <div class="doc-tile__preview" aria-hidden="true" inert><div class="doc-tile__stage doc-tile__stage--block"><div class="xz-stack xz-gap-4" style="width: 100%; max-width: 40rem">
+  <div class="xz-row">
+    <span class="xz-ai-label"><i data-xz-icon="sparkles" data-size="xs"></i>Written by AI</span>
+    <span class="xz-ai-label xz-ai-label--box"><i data-xz-icon="sparkles" data-size="xs"></i>AI summary</span>
+  </div>
+  <section class="xz-ai-summary" aria-labelledby="ai-summary-title">
+    <div class="xz-ai-summary__head">
+      <h3 class="xz-ai-summary__title" id="ai-summary-title">This week in Batch B-14</h3>
+      <span class="xz-ai-label xz-ai-label--box"><i data-xz-icon="sparkles" data-size="xs"></i>AI summary</span>
+    </div>
+    <ul class="xz-small" style="margin: 0; padding-inline-start: 1.25rem">
+      <li>Attendance fell from 88% to 79%, mostly on Wednesday's evening class.</li>
+      <li>6 learners have the second instalment due; reminders went out on Monday.</li>
+      <li>Average quiz score rose to 72%, with Pivot tables the hardest topic.</li>
+    </ul>
+    <ol class="xz-sources" aria-label="Sources"><li><a href="#">Attendance register</a></li><li><a href="#">Fee ledger</a></li><li><a href="#">Quiz results</a></li></ol>
+    <div class="xz-ai-summary__foot">
+      <span>Made from this week's records at 9:00 am. Check before you act on it.</span>
+      <span class="xz-message__actions">
+        <button class="xz-btn xz-btn--ghost xz-btn--icon" type="button" aria-pressed="false" aria-label="Helpful" data-doc-press><i data-xz-icon="thumbs-up" data-size="sm"></i></button>
+        <button class="xz-btn xz-btn--ghost xz-btn--icon" type="button" aria-pressed="false" aria-label="Not helpful" data-doc-press><i data-xz-icon="thumbs-down" data-size="sm"></i></button>
+      </span>
+    </div>
+  </section>
+</div></div></div>
+    <textarea class="doc-tile__code" hidden>    &lt;div class="xz-stack xz-gap-4" style="width: 100%; max-width: 40rem">
+      &lt;div class="xz-row">
+        &lt;span class="xz-ai-label">&lt;i data-xz-icon="sparkles" data-size="xs">&lt;/i>Written by AI&lt;/span>
+        &lt;span class="xz-ai-label xz-ai-label--box">&lt;i data-xz-icon="sparkles" data-size="xs">&lt;/i>AI summary&lt;/span>
+      &lt;/div>
+      &lt;section class="xz-ai-summary" aria-labelledby="ai-summary-title">
+        &lt;div class="xz-ai-summary__head">
+          &lt;h3 class="xz-ai-summary__title" id="ai-summary-title">This week in Batch B-14&lt;/h3>
+          &lt;span class="xz-ai-label xz-ai-label--box">&lt;i data-xz-icon="sparkles" data-size="xs">&lt;/i>AI summary&lt;/span>
+        &lt;/div>
+        &lt;ul class="xz-small" style="margin: 0; padding-inline-start: 1.25rem">
+          &lt;li>Attendance fell from 88% to 79%, mostly on Wednesday's evening class.&lt;/li>
+          &lt;li>6 learners have the second instalment due; reminders went out on Monday.&lt;/li>
+          &lt;li>Average quiz score rose to 72%, with Pivot tables the hardest topic.&lt;/li>
+        &lt;/ul>
+        &lt;ol class="xz-sources" aria-label="Sources">&lt;li>&lt;a href="#ai-summary">Attendance register&lt;/a>&lt;/li>&lt;li>&lt;a href="#ai-summary">Fee ledger&lt;/a>&lt;/li>&lt;li>&lt;a href="#ai-summary">Quiz results&lt;/a>&lt;/li>&lt;/ol>
+        &lt;div class="xz-ai-summary__foot">
+          &lt;span>Made from this week's records at 9:00 am. Check before you act on it.&lt;/span>
+          &lt;span class="xz-message__actions">
+            &lt;button class="xz-btn xz-btn--ghost xz-btn--icon" type="button" aria-pressed="false" aria-label="Helpful" data-doc-press>&lt;i data-xz-icon="thumbs-up" data-size="sm">&lt;/i>&lt;/button>
+            &lt;button class="xz-btn xz-btn--ghost xz-btn--icon" type="button" aria-pressed="false" aria-label="Not helpful" data-doc-press>&lt;i data-xz-icon="thumbs-down" data-size="sm">&lt;/i>&lt;/button>
+          &lt;/span>
+        &lt;/div>
+      &lt;/section>
+    &lt;/div></textarea>
+    <a class="doc-tile__link" href="components/ai-summary.html"><span class="doc-tile__name">AI label and summary</span><span class="doc-file">Apps file</span></a>
+    <p class="doc-tile__text">Say plainly when words were written by AI.</p>
   </li>
 </ul>
 </section>

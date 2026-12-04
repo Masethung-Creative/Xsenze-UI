@@ -1,0 +1,30 @@
+{
+ "name": "reasoning",
+ "type": "component",
+ "title": "Reasoning",
+ "family": "AI",
+ "description": "What an assistant thought before it answered, folded under one line such as \"Thought for 6 seconds\".",
+ "needs": [
+  "apps"
+ ],
+ "docs": "https://xsenze-ui.vercel.app/docs/components/reasoning.html",
+ "markdown": "https://xsenze-ui.vercel.app/docs/components/reasoning.md",
+ "examples": [
+  {
+   "title": "Reasoning",
+   "html": "<div class=\"xz-message xz-message--assistant\" style=\"max-width: 40rem\">\n  <span class=\"xz-message__avatar\" aria-hidden=\"true\"><i data-xz-icon=\"bot\" data-size=\"sm\"></i></span>\n  <div class=\"xz-message__body\">\n    <details class=\"xz-reasoning\">\n      <summary><span class=\"xz-reasoning__label\">Thought for 6 seconds</span></summary>\n      <div class=\"xz-reasoning__body\">\n        <p>The learner asks whether they can sit the final test. The rule is 75% attendance and the fee paid up to date.</p>\n        <p>Attendance is 81%, above the line. The second instalment of ₹12,500 was due on 26 November and is not paid, so the answer is no, until it is paid.</p>\n      </div>\n    </details>\n    <div class=\"xz-message__bubble xz-prose xz-prose--sm\"><p>Not yet. Your attendance is fine at 81%, but the second instalment of <strong>₹12,500</strong> is still due. Once it is paid, you can book a test slot from <em>Exams</em>.</p></div>\n  </div>\n</div>"
+  }
+ ],
+ "guide": "# Reasoning\n\nComponents › AI. Needs xsenze-apps.min.css and xsenze-apps.min.js as well as the main files. Page with live previews: https://xsenze-ui.vercel.app/docs/components/reasoning.html\n\nWhat an assistant thought before it answered, folded under one line such as \"Thought for 6 seconds\". People who want to check the answer can open it; everyone else reads the answer. It is a `details` element, so it opens and closes without the script.\n\n```html\n<div class=\"xz-message xz-message--assistant\" style=\"max-width: 40rem\">\n  <span class=\"xz-message__avatar\" aria-hidden=\"true\"><i data-xz-icon=\"bot\" data-size=\"sm\"></i></span>\n  <div class=\"xz-message__body\">\n    <details class=\"xz-reasoning\">\n      <summary><span class=\"xz-reasoning__label\">Thought for 6 seconds</span></summary>\n      <div class=\"xz-reasoning__body\">\n        <p>The learner asks whether they can sit the final test. The rule is 75% attendance and the fee paid up to date.</p>\n        <p>Attendance is 81%, above the line. The second instalment of ₹12,500 was due on 26 November and is not paid, so the answer is no, until it is paid.</p>\n      </div>\n    </details>\n    <div class=\"xz-message__bubble xz-prose xz-prose--sm\"><p>Not yet. Your attendance is fine at 81%, but the second instalment of <strong>₹12,500</strong> is still due. Once it is paid, you can book a test slot from <em>Exams</em>.</p></div>\n  </div>\n</div>\n```\n\nIn a chat, a streamed reply shows its reasoning as it arrives: `reply.reason(text)` opens a folded \"Thinking…\" line that shimmers, and it changes to \"Thought for 4 seconds\" when the answer starts. The live example is under [Tool steps](https://xsenze-ui.vercel.app/docs/components/tool-steps.html).\n\n| Class or attribute | Use |\n| --- | --- |\n| `details.xz-reasoning` | The folded reasoning, above the answer in `xz-message__body`, or anywhere else. |\n| `xz-reasoning__label` | The words in the `summary`. Add `xz-shimmer` while the assistant is still thinking. |\n| `xz-reasoning__body` | The reasoning itself, in paragraphs or a list. |\n| `reply.reason(text)` | On a streamed reply from `xzChat.stream()`: adds reasoning text as it arrives. It ends by itself at the first `append()` or at `done()`. |\n",
+ "version": "0.15.0",
+ "files": {
+  "css": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.css",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze-apps.min.css"
+  ],
+  "js": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.js",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze-apps.min.js"
+  ]
+ }
+}

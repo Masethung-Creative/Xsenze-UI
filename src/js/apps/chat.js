@@ -5,7 +5,9 @@
 // the page answers through `xz:send` and `el.xzChat.add()` / `stream()`.
 // Also: notes (`note()`), files on a message, reactions (`xz:react`), long messages that fold (data-xz-fold),
 // earlier messages added above without moving the reader (`prepend()`), and `jumpTo()` a message.
+// A streamed reply can show its reasoning (`reason(text)`) and tool steps (`step({ id, title, state })`) above the answer.
 import { $$, ready, fire, esc, composing, nextId, motionOn } from '../shared.js';
+import { toolStep, reasoning } from './ai.js';
 
 let H = {};
 const live = () => {
@@ -211,15 +213,40 @@ function messages(chat) {
       after(stick);
       const bubble = li.querySelector('.xz-message__bubble');
       let text = '';
+      let thought = null;
+      let steps = null;
+      const keep = (fn) => {
+        const s = nearEnd();
+        const out = fn();
+        if (s) toEnd();
+        return out;
+      };
       return {
         el: li,
+        /** Reasoning text, shown folded above the answer as it arrives. */
+        reason(chunk) {
+          keep(() => (thought ||= reasoning(steps || bubble)).add(chunk));
+        },
+        /** A tool step above the answer: { id, title, state: 'running' | 'done' | 'failed' | 'waiting', meta, detail }. */
+        step(o) {
+          if (!steps) {
+            steps = Object.assign(document.createElement('ol'), { className: 'xz-tool-steps' });
+            steps.setAttribute('aria-label', 'Steps');
+            bubble.before(steps);
+          }
+          const step = keep(() => toolStep(steps, o, H));
+          if (o.state === 'failed' || o.state === 'waiting') say(`${step.querySelector('.xz-tool-step__title').textContent}: ${step.querySelector('.xz-tool-step__meta').textContent}`);
+          return step;
+        },
         append(chunk) {
+          thought?.end();
           const s = nearEnd();
           text += chunk;
           bubble.textContent = text;
           if (s) toEnd();
         },
         done(html) {
+          thought?.end();
           li.classList.remove('is-streaming');
           if (html != null) bubble.innerHTML = clean({ ...msg, html });
           fold(li);

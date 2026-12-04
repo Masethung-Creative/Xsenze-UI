@@ -79,6 +79,110 @@ var XsenzeApps = (() => {
   }
   var composing = (e) => e.isComposing || e.keyCode === 229;
 
+  // src/js/apps/ai.js
+  var WORDS = { pending: "Not started", running: "Running", done: "Done", failed: "Failed", waiting: "Waiting for you" };
+  function toolStep(list, o, H3 = {}) {
+    let li = o.id != null ? [...list.children].find((x) => x.dataset.step === String(o.id)) : null;
+    if (!li) {
+      li = document.createElement("li");
+      li.className = "xz-tool-step";
+      if (o.id != null) li.dataset.step = o.id;
+      li.innerHTML = '<div><span class="xz-tool-step__title"></span> <span class="xz-tool-step__meta"></span></div>';
+      list.append(li);
+    }
+    const state = o.state || li.dataset.state || "running";
+    li.dataset.state = state;
+    if (o.meta != null) li.dataset.meta = o.meta;
+    let head = li.querySelector("summary") || li.firstElementChild;
+    if (o.detail != null && head.tagName !== "SUMMARY") {
+      const box = document.createElement("details");
+      const sum = document.createElement("summary");
+      sum.append(...head.childNodes);
+      box.append(sum);
+      head.replaceWith(box);
+      head = sum;
+    }
+    if (o.title != null) li.querySelector(".xz-tool-step__title").textContent = o.title;
+    li.querySelector(".xz-tool-step__meta").textContent = [WORDS[state] || state, li.dataset.meta].filter(Boolean).join(" \xB7 ");
+    if (o.detail != null) {
+      let d = li.querySelector(".xz-tool-step__detail");
+      if (!d) head.parentNode.append(d = Object.assign(document.createElement("div"), { className: "xz-tool-step__detail" }));
+      d.innerHTML = o.trusted ? o.detail : H3.sanitize ? H3.sanitize(o.detail) : esc(o.detail);
+    }
+    return li;
+  }
+  function reasoning(before) {
+    const box = document.createElement("details");
+    box.className = "xz-reasoning";
+    box.innerHTML = '<summary><span class="xz-reasoning__label xz-shimmer">Thinking\u2026</span></summary><div class="xz-reasoning__body"><p style="white-space: pre-wrap"></p></div>';
+    before.before(box);
+    const label = box.querySelector(".xz-reasoning__label");
+    const text = box.querySelector("p");
+    const start = Date.now();
+    let open = true;
+    return {
+      el: box,
+      add(chunk) {
+        text.textContent += chunk;
+      },
+      end() {
+        if (!open) return;
+        open = false;
+        const s = Math.max(1, Math.round((Date.now() - start) / 1e3));
+        label.classList.remove("xz-shimmer");
+        label.textContent = `Thought for ${s} second${s === 1 ? "" : "s"}`;
+      }
+    };
+  }
+  var cites = false;
+  function initAi(root, H3 = {}) {
+    for (const form of $$("form[data-xz-approval]", root)) if (!ready(form, "Approval")) approval(form);
+    if (cites || typeof document === "undefined") return;
+    cites = true;
+    const mark = (e, on) => {
+      var _a, _b;
+      const cite = (_b = (_a = e.target).closest) == null ? void 0 : _b.call(_a, ".xz-cite");
+      const id = cite && decodeURIComponent((cite.getAttribute("href") || "").slice(1));
+      const src = id && document.getElementById(id);
+      if (!src) return;
+      cite.classList.toggle("is-cited", on);
+      (src.matches("a") ? src : src.querySelector("a") || src).classList.toggle("is-cited", on);
+    };
+    for (const [type, on] of [["pointerover", true], ["pointerout", false], ["focusin", true], ["focusout", false]]) document.addEventListener(type, (e) => mark(e, on));
+  }
+  function approval(form) {
+    let result = form.querySelector(".xz-approval__result");
+    if (!result) form.append(result = Object.assign(document.createElement("p"), { className: "xz-approval__result" }));
+    result.setAttribute("role", "status");
+    const set = (state, text) => {
+      if (!state) {
+        form.removeAttribute("data-state");
+        result.textContent = "";
+        return;
+      }
+      form.dataset.state = state;
+      result.textContent = text || (state === "approved" ? form.dataset.xzApprovedText || "Approved" : form.dataset.xzDeniedText || "Not done");
+      result.tabIndex = -1;
+      if (form.contains(document.activeElement) || document.activeElement === document.body) result.focus({ preventScroll: true });
+    };
+    form.xzApproval = { set };
+    form.addEventListener("submit", (e) => {
+      const btn = e.submitter;
+      const approved = !(btn && (btn.hasAttribute("data-xz-deny") || btn.value === "deny"));
+      let data = null;
+      try {
+        data = new FormData(form, btn || void 0);
+      } catch {
+        data = new FormData(form);
+      }
+      const remember = form.querySelector('.xz-approval__remember input, input[name="remember"]');
+      if (!fire(form, "xz:approval", { approved, remember: Boolean(remember == null ? void 0 : remember.checked), data }, true)) {
+        e.preventDefault();
+        set(approved ? "approved" : "denied");
+      }
+    });
+  }
+
   // src/js/apps/chat.js
   var H = {};
   var live = () => {
@@ -278,15 +382,40 @@ var XsenzeApps = (() => {
         after(stick);
         const bubble = li.querySelector(".xz-message__bubble");
         let text = "";
+        let thought = null;
+        let steps = null;
+        const keep = (fn) => {
+          const s = nearEnd();
+          const out = fn();
+          if (s) toEnd();
+          return out;
+        };
         return {
           el: li,
+          /** Reasoning text, shown folded above the answer as it arrives. */
+          reason(chunk) {
+            keep(() => (thought || (thought = reasoning(steps || bubble))).add(chunk));
+          },
+          /** A tool step above the answer: { id, title, state: 'running' | 'done' | 'failed' | 'waiting', meta, detail }. */
+          step(o) {
+            if (!steps) {
+              steps = Object.assign(document.createElement("ol"), { className: "xz-tool-steps" });
+              steps.setAttribute("aria-label", "Steps");
+              bubble.before(steps);
+            }
+            const step = keep(() => toolStep(steps, o, H));
+            if (o.state === "failed" || o.state === "waiting") say(`${step.querySelector(".xz-tool-step__title").textContent}: ${step.querySelector(".xz-tool-step__meta").textContent}`);
+            return step;
+          },
           append(chunk) {
+            thought == null ? void 0 : thought.end();
             const s = nearEnd();
             text += chunk;
             bubble.textContent = text;
             if (s) toEnd();
           },
           done(html) {
+            thought == null ? void 0 : thought.end();
             li.classList.remove("is-streaming");
             if (html != null) bubble.innerHTML = clean({ ...msg, html });
             fold(li);
@@ -1294,6 +1423,7 @@ var XsenzeApps = (() => {
     name: "apps",
     init(root, helpers) {
       initChats(root, helpers);
+      initAi(root, helpers);
       initQuizzes(root, helpers);
       initCalendars(root, helpers);
       initTrees(root, helpers);

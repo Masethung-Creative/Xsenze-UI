@@ -1,0 +1,30 @@
+{
+ "name": "citations",
+ "type": "component",
+ "title": "Citations",
+ "family": "AI",
+ "description": "Small numbers in an answer that point at its sources, so people can check where each fact came from.",
+ "needs": [
+  "apps"
+ ],
+ "docs": "https://xsenze-ui.vercel.app/docs/components/citations.html",
+ "markdown": "https://xsenze-ui.vercel.app/docs/components/citations.md",
+ "examples": [
+  {
+   "title": "Citations",
+   "html": "<div class=\"xz-message xz-message--assistant\" style=\"max-width: 40rem\">\n  <span class=\"xz-message__avatar\" aria-hidden=\"true\"><i data-xz-icon=\"bot\" data-size=\"sm\"></i></span>\n  <div class=\"xz-message__body\">\n    <div class=\"xz-message__bubble xz-prose xz-prose--sm\"><p>The final test is on 12 December at 10 am<a class=\"xz-cite\" href=\"#cite-src-1\" aria-label=\"Source 1: Exam timetable\">1</a>. You need 75% attendance to sit it<a class=\"xz-cite\" href=\"#cite-src-2\" aria-label=\"Source 2: Batch rules\">2</a>, and the pass mark is 60%<a class=\"xz-cite\" href=\"#cite-src-2\" aria-label=\"Source 2: Batch rules\">2</a>.</p></div>\n    <ol class=\"xz-sources\" aria-label=\"Sources\">\n      <li><a id=\"cite-src-1\" href=\"#citations\">Exam timetable, Batch B-14</a></li>\n      <li><a id=\"cite-src-2\" href=\"#citations\">Batch rules 2026</a></li>\n    </ol>\n  </div>\n</div>"
+  }
+ ],
+ "guide": "# Citations\n\nComponents › AI. Needs xsenze-apps.min.css and xsenze-apps.min.js as well as the main files. Page with live previews: https://xsenze-ui.vercel.app/docs/components/citations.html\n\nSmall numbers in an answer that point at its sources, so people can check where each fact came from. Pointing at a number, or tabbing to it, lights up its source under the reply; following it goes there.\n\n```html\n<div class=\"xz-message xz-message--assistant\" style=\"max-width: 40rem\">\n  <span class=\"xz-message__avatar\" aria-hidden=\"true\"><i data-xz-icon=\"bot\" data-size=\"sm\"></i></span>\n  <div class=\"xz-message__body\">\n    <div class=\"xz-message__bubble xz-prose xz-prose--sm\"><p>The final test is on 12 December at 10 am<a class=\"xz-cite\" href=\"#cite-src-1\" aria-label=\"Source 1: Exam timetable\">1</a>. You need 75% attendance to sit it<a class=\"xz-cite\" href=\"#cite-src-2\" aria-label=\"Source 2: Batch rules\">2</a>, and the pass mark is 60%<a class=\"xz-cite\" href=\"#cite-src-2\" aria-label=\"Source 2: Batch rules\">2</a>.</p></div>\n    <ol class=\"xz-sources\" aria-label=\"Sources\">\n      <li><a id=\"cite-src-1\" href=\"#citations\">Exam timetable, Batch B-14</a></li>\n      <li><a id=\"cite-src-2\" href=\"#citations\">Batch rules 2026</a></li>\n    </ol>\n  </div>\n</div>\n```\n\n| Class or attribute | Use |\n| --- | --- |\n| `a.xz-cite` | The number in the text. Its `href` is the source's `id`. Give it an `aria-label` such as \"Source 1: Exam timetable\", because a number alone says little to a screen reader. |\n| `xz-sources` | The sources under the reply, numbered in order. Put the `id` on each link. |\n| `is-cited` | Set by the script on a citation and its source while one of them is pointed at or focused. |\n",
+ "version": "0.15.0",
+ "files": {
+  "css": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.css",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze-apps.min.css"
+  ],
+  "js": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.js",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze-apps.min.js"
+  ]
+ }
+}
