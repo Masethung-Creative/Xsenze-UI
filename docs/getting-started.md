@@ -50,6 +50,10 @@ The files are served from the kit's GitHub repository by jsDelivr, a free public
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze-apps.min.css">
 <script src="https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze-apps.min.js" defer></script>
 
+<!-- Only on pages with Indian ID fields, the address, UPI payment or the GST invoice -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze-india.min.css">
+<script src="https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze-india.min.js" defer></script>
+
 <!-- Only on pages that use icons beyond the common ones built into the main script -->
 <script src="https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze-icons.min.js" defer></script>
 
@@ -246,6 +250,7 @@ The markup comes from the same templates as these docs, with pictures linked fro
 | `xsenze.esm.js` | The same as an ES module, for bundlers. |
 | `xsenze-charts.min.js` | Charts. Optional: load it after the main script, only on pages with charts. `xsenze-charts.esm.js` is the module version. |
 | `xsenze-apps.min.css`, `xsenze-apps.min.js` | Chat, quiz, lesson player, attendance grid, swipe actions, pull to refresh, calendar month view, tree view and rich text editor. Optional: load the stylesheet after the main one and the script after the main script, only on pages that use them. `xsenze-apps.css` and `xsenze-apps.esm.js` are the full and module versions. |
+| `xsenze-india.min.css`, `xsenze-india.min.js` | PAN, GSTIN, Aadhaar, IFSC and PIN fields, the states list, the address with PIN lookup, UPI payment with its QR code, and the GST invoice. Optional: load the stylesheet after the main one and the script after the main script. `xsenze-india.css` and `xsenze-india.esm.js` are the full and module versions. |
 | `xsenze-icons.min.js` | Every icon (over two thousand) by name, beyond the common ones in the main script. Optional and large (about 94 KB gzipped): load it only where you need it, before or after the main script. `xsenze-icons.esm.js` is the module version. |
 | `icons/` | Every icon as its own SVG file, with `tags.json` (the words each is known by) and the icons' licence. |
 | `xsenze-tools.min.css`, `xsenze-tools.min.js` | The [tools](https://xsenze-ui.vercel.app/docs/tools.html): panels, split view, menu bar, dual list, readouts, colour and maths. Optional: load both after the main files, only on pages that use them. `xsenze-tools.css` and `xsenze-tools.esm.js` are the readable and module versions. |

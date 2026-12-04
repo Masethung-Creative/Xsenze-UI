@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const r = (...p) => path.join(root, ...p);
 
-const FILES = { tools: 'Tools file', fx: 'Effects file', charts: 'Charts file', apps: 'Apps file' };
+const FILES = { tools: 'Tools file', fx: 'Effects file', charts: 'Charts file', apps: 'Apps file', india: 'India file' };
 const strip = (s) =>
   s
     .replace(/<[^>]+>/g, '')
@@ -91,7 +91,7 @@ export const partHref = (src, folder, id) => {
 // Links in a part page, which sits one folder down: other parts by their page, everything else one level up.
 const relink = (html, src, folder, here) =>
   outside(html, (s) =>
-    s.replace(/(\s(?:href|src|action|data-src|data-template|poster))="([^"]*)"/g, (m, name, value) => {
+    s.replace(/(\s(?:href|src|action|data-src|data-template|data-xz-pin-url|poster))="([^"]*)"/g, (m, name, value) => {
       if (!value || /^(?:[a-z][a-z0-9+.-]*:|\/\/|\/|__XZ_|\$\{|\{)/i.test(value)) return m;
       const local = value.startsWith('#') ? value.slice(1) : value.startsWith(`${src.key}.html#`) ? value.slice(src.key.length + 6) : null;
       if (local != null) {

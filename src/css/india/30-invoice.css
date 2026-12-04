@@ -1,0 +1,38 @@
+/* GST invoice: seller and buyer with their GSTINs, the items with HSN or SAC codes, the taxes, the total in figures
+   and in words, bank and UPI details and a signature. It prints on one A4 page with the browser's own margins. */
+.xz-invoice { display: grid; gap: var(--xz-space-5); max-width: 56rem; padding: var(--xz-space-6); background: var(--xz-surface); border: 1px solid var(--xz-border); border-radius: var(--xz-radius-surface); color: var(--xz-text); font-size: var(--xz-font-size-sm); }
+.xz-invoice__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: var(--xz-space-4); padding-block-end: var(--xz-space-4); border-block-end: 2px solid var(--xz-text); }
+.xz-invoice__title { margin: 0; font-family: var(--xz-font-display); font-size: var(--xz-font-size-xl); font-weight: var(--xz-font-weight-bold); letter-spacing: 0.02em; text-transform: uppercase; }
+.xz-invoice__meta { display: grid; grid-template-columns: auto auto; gap: 2px var(--xz-space-4); margin: 0; text-align: end; }
+.xz-invoice__meta dt, .xz-invoice__party dt { color: var(--xz-text-muted); }
+.xz-invoice__meta dd, .xz-invoice__party dd { margin: 0; }
+.xz-invoice__parties { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: var(--xz-space-4); }
+.xz-invoice__party { display: grid; gap: 2px; }
+.xz-invoice__party > :is(h2, h3, h4, h5) { margin: 0 0 var(--xz-space-1); color: var(--xz-text-muted); font-size: var(--xz-font-size-xs); font-weight: var(--xz-font-weight-semibold); letter-spacing: 0.06em; text-transform: uppercase; }
+.xz-invoice__party strong { font-size: var(--xz-font-size-md); }
+.xz-invoice__party dl { display: grid; grid-template-columns: auto 1fr; gap: 2px var(--xz-space-3); margin: var(--xz-space-1) 0 0; }
+.xz-invoice__gstin { font-family: var(--xz-font-mono); letter-spacing: 0.03em; }
+.xz-invoice__items { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.xz-invoice__items :is(th, td) { padding: var(--xz-space-2); border-block-end: 1px solid var(--xz-border); text-align: start; vertical-align: top; }
+.xz-invoice__items th { color: var(--xz-text-muted); font-size: var(--xz-font-size-xs); font-weight: var(--xz-font-weight-semibold); }
+.xz-invoice__items .xz-num { text-align: end; white-space: nowrap; }
+.xz-invoice__scroll { overflow-x: auto; }
+.xz-invoice__foot { display: grid; grid-template-columns: minmax(0, 1fr) minmax(min(100%, 16rem), auto); gap: var(--xz-space-5); align-items: start; }
+@media (max-width: 40rem) { .xz-invoice { padding: var(--xz-space-4); } .xz-invoice__foot { grid-template-columns: 1fr; } }
+.xz-invoice__totals { display: grid; grid-template-columns: 1fr auto; gap: var(--xz-space-1) 0; margin: 0; font-variant-numeric: tabular-nums; }
+.xz-invoice__totals dt { color: var(--xz-text-muted); }
+/* No gap between the columns, so the line over the total runs unbroken. */
+.xz-invoice__totals dd { margin: 0; padding-inline-start: var(--xz-space-5); text-align: end; }
+.xz-invoice__totals [hidden] { display: none; }
+.xz-invoice__total { padding-block-start: var(--xz-space-2); border-block-start: 2px solid var(--xz-text); color: var(--xz-text) !important; font-size: var(--xz-font-size-md); font-weight: var(--xz-font-weight-bold); }
+.xz-invoice__words { margin: 0; font-weight: var(--xz-font-weight-medium); }
+.xz-invoice__pay { display: flex; flex-wrap: wrap; gap: var(--xz-space-4); align-items: center; }
+.xz-invoice__pay .xz-upi__qr { width: 6.5rem; }
+.xz-invoice__sign { display: grid; justify-items: end; gap: var(--xz-space-8); text-align: end; }
+.xz-invoice__sign span { padding-block-start: var(--xz-space-1); border-block-start: 1px solid var(--xz-border-strong); color: var(--xz-text-muted); font-size: var(--xz-font-size-xs); }
+.xz-invoice__note { margin: 0; color: var(--xz-text-muted); font-size: var(--xz-font-size-xs); }
+@media print {
+  .xz-invoice { max-width: none; padding: 0; border: 0; border-radius: 0; color: var(--xz-black); background: none; }
+  .xz-invoice__scroll { overflow: visible; }
+  .xz-invoice :is(tr, .xz-invoice__foot) { break-inside: avoid; }
+}

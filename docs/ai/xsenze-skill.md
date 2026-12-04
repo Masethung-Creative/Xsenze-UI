@@ -7,7 +7,7 @@ Give this file to your coding tool before you ask it for a page. Then add a look
 ## Load the kit
 
 - Every page needs one stylesheet and one script: `xsenze.min.css` and `xsenze.min.js` (with `defer`). Copy the current lines from https://xsenze-ui.vercel.app/docs/getting-started.md.
-- Some parts need an optional pair as well. Each part's page says which: `xsenze-charts` (charts), `xsenze-icons` (any icon beyond the common ones in the main script; see the Icons page), `xsenze-apps` (chat and the AI parts: reasoning, tool steps, citations, approval, AI label and summary; quiz, lesson player, attendance grid, swipe actions, pull to refresh, calendar month view, tree view, rich text editor), `xsenze-tools` (panels, colour, maths, print) or `xsenze-fx` (effects).
+- Some parts need an optional pair as well. Each part's page says which: `xsenze-charts` (charts), `xsenze-icons` (any icon beyond the common ones in the main script; see the Icons page), `xsenze-apps` (chat and the AI parts: reasoning, tool steps, citations, approval, AI label and summary; quiz, lesson player, attendance grid, swipe actions, pull to refresh, calendar month view, tree view, rich text editor), `xsenze-india` (PAN, GSTIN, Aadhaar, IFSC and PIN fields, the address with PIN lookup, UPI payment, GST invoice), `xsenze-tools` (panels, colour, maths, print) or `xsenze-fx` (effects).
 - No build step. Markup added after the page loads starts with `Xsenze.init(root)`.
 
 ## Write markup the kit's way
@@ -20,6 +20,7 @@ Give this file to your coding tool before you ask it for a page. Then add a look
 ## Assistants
 
 - Build an assistant from the kit's AI parts, not your own: `xz-reasoning` for what it thought, `xz-tool-steps` for what it did, `xz-cite` with `xz-sources` for where each fact came from, and `form.xz-approval` before it sends, pays or changes records.
+- For Indian forms and payments use the India pack: `input[data-xz-id="pan|gstin|aadhaar|ifsc|pin"]` rather than your own patterns, `select[data-xz-states]` for the state, `fieldset.xz-address[data-xz-address]` for an address, `section.xz-upi[data-xz-upi]` to take a UPI payment (call `el.xzUpi.set('paid')` only after the server confirms it), and `article.xz-invoice[data-xz-invoice]` for a GST invoice.
 - Mark anything AI wrote with `xz-ai-label`, and say how fresh it is.
 
 ## Colour, type and space

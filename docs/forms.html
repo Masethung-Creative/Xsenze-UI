@@ -8,6 +8,7 @@
 <title>Forms · Xsenze UI Kit</title>
 <link rel="stylesheet" href="../dist/xsenze.css">
 <link rel="stylesheet" href="../dist/xsenze-apps.css">
+<link rel="stylesheet" href="../dist/xsenze-india.css">
 <link rel="stylesheet" href="../dist/xsenze-tools.css">
 <link rel="stylesheet" href="docs.css">
 <script src="data.generated.js" defer></script>
@@ -16,6 +17,7 @@
 <script src="../dist/xsenze.js" defer></script>
 <script src="../dist/xsenze-tools.js" defer></script>
 <script src="../dist/xsenze-apps.js" defer></script>
+<script src="../dist/xsenze-india.js" defer></script>
 </head>
 <body class="doc doc--overview" data-page="forms">
 <a class="xz-skip-link" href="#main">Skip to content</a>
@@ -547,6 +549,137 @@
     &lt;/fieldset></textarea>
     <a class="doc-tile__link" href="forms/dual-list.html"><span class="doc-tile__name">Dual list</span><span class="doc-file">Tools file</span></a>
     <p class="doc-tile__text">Pick items into a second list and put them in order: the columns a table shows, the learners in a batch, the subjects on a report card.</p>
+  </li>
+</ul>
+</section>
+
+<!-- ================= FAMILY: INDIA ================= -->
+<section class="doc-tiles-family" aria-labelledby="family-india">
+<h2 class="doc-family-label" id="family-india">India</h2>
+<ul class="doc-tiles">
+  <li class="doc-tile">
+    <div class="doc-tile__preview" aria-hidden="true" inert><div class="doc-tile__stage doc-tile__stage--block"><form class="xz-form" data-xz-validate novalidate action="#" style="max-width: 36rem">
+  <div class="xz-grid xz-grid--auto" style="--xz-grid-min: 14rem">
+    <div class="xz-field">
+      <label class="xz-label" for="id-pan">PAN</label>
+      <input class="xz-input" id="id-pan" name="pan" data-xz-id="pan" value="ABCPS4321R">
+    </div>
+    <div class="xz-field">
+      <label class="xz-label" for="id-gstin">GSTIN</label>
+      <input class="xz-input" id="id-gstin" name="gstin" data-xz-id="gstin" value="29AABCX1234M1Z3">
+    </div>
+    <div class="xz-field">
+      <label class="xz-label" for="id-aadhaar">Aadhaar number</label>
+      <input class="xz-input" id="id-aadhaar" name="aadhaar" data-xz-id="aadhaar" data-xz-mask>
+      <p class="xz-help" id="id-aadhaar-help">Try 2345 6789 0124. Only the last four show once you leave the field.</p>
+    </div>
+    <div class="xz-field">
+      <label class="xz-label" for="id-ifsc">IFSC</label>
+      <input class="xz-input" id="id-ifsc" name="ifsc" data-xz-id="ifsc">
+    </div>
+    <div class="xz-field">
+      <label class="xz-label" for="id-pin">PIN code</label>
+      <input class="xz-input" id="id-pin" name="pin" data-xz-id="pin" autocomplete="postal-code">
+    </div>
+    <div class="xz-field">
+      <label class="xz-label" for="id-state">State</label>
+      <select class="xz-select" id="id-state" name="state" data-xz-states data-value="Karnataka"><option value="">Choose a state</option></select>
+    </div>
+  </div>
+  <div class="xz-row"><button class="xz-btn xz-btn--primary" type="submit">Check</button></div>
+</form></div></div>
+    <textarea class="doc-tile__code" hidden>    &lt;form class="xz-form" data-xz-validate novalidate action="#india-ids" style="max-width: 36rem">
+      &lt;div class="xz-grid xz-grid--auto" style="--xz-grid-min: 14rem">
+        &lt;div class="xz-field">
+          &lt;label class="xz-label" for="id-pan">PAN&lt;/label>
+          &lt;input class="xz-input" id="id-pan" name="pan" data-xz-id="pan" value="ABCPS4321R">
+        &lt;/div>
+        &lt;div class="xz-field">
+          &lt;label class="xz-label" for="id-gstin">GSTIN&lt;/label>
+          &lt;input class="xz-input" id="id-gstin" name="gstin" data-xz-id="gstin" value="29AABCX1234M1Z3">
+        &lt;/div>
+        &lt;div class="xz-field">
+          &lt;label class="xz-label" for="id-aadhaar">Aadhaar number&lt;/label>
+          &lt;input class="xz-input" id="id-aadhaar" name="aadhaar" data-xz-id="aadhaar" data-xz-mask>
+          &lt;p class="xz-help" id="id-aadhaar-help">Try 2345 6789 0124. Only the last four show once you leave the field.&lt;/p>
+        &lt;/div>
+        &lt;div class="xz-field">
+          &lt;label class="xz-label" for="id-ifsc">IFSC&lt;/label>
+          &lt;input class="xz-input" id="id-ifsc" name="ifsc" data-xz-id="ifsc">
+        &lt;/div>
+        &lt;div class="xz-field">
+          &lt;label class="xz-label" for="id-pin">PIN code&lt;/label>
+          &lt;input class="xz-input" id="id-pin" name="pin" data-xz-id="pin" autocomplete="postal-code">
+        &lt;/div>
+        &lt;div class="xz-field">
+          &lt;label class="xz-label" for="id-state">State&lt;/label>
+          &lt;select class="xz-select" id="id-state" name="state" data-xz-states data-value="Karnataka">&lt;option value="">Choose a state&lt;/option>&lt;/select>
+        &lt;/div>
+      &lt;/div>
+      &lt;div class="xz-row">&lt;button class="xz-btn xz-btn--primary" type="submit">Check&lt;/button>&lt;/div>
+    &lt;/form></textarea>
+    <a class="doc-tile__link" href="forms/india-ids.html"><span class="doc-tile__name">Indian ID fields</span><span class="doc-file">India file</span></a>
+    <p class="doc-tile__text">Fields for PAN, GSTIN, Aadhaar, IFSC and PIN code that take the right case and spacing as people type, check the number when it is complete and say what they read.</p>
+  </li>
+  <li class="doc-tile">
+    <div class="doc-tile__preview" aria-hidden="true" inert><div class="doc-tile__stage doc-tile__stage--block"><fieldset class="xz-address" data-xz-address data-xz-pin-url="media/pin/{pin}.json" style="max-width: 40rem">
+  <legend>Delivery address</legend>
+  <div class="xz-field xz-address__wide">
+    <label class="xz-label" for="ad-line">House, building and street</label>
+    <input class="xz-input" id="ad-line" name="line1" autocomplete="address-line1">
+  </div>
+  <div class="xz-field">
+    <label class="xz-label" for="ad-pin">PIN code</label>
+    <input class="xz-input" id="ad-pin" name="pin" data-xz-id="pin" data-xz-address-field="pin" autocomplete="postal-code" aria-describedby="ad-pin-help">
+    <p class="xz-help" id="ad-pin-help">Try 560034, 600017 or 110001.</p>
+  </div>
+  <div class="xz-field">
+    <label class="xz-label" for="ad-locality">Locality</label>
+    <input class="xz-input" id="ad-locality" name="locality" data-xz-address-field="locality" autocomplete="address-line2">
+  </div>
+  <div class="xz-field">
+    <label class="xz-label" for="ad-city">Town or city</label>
+    <input class="xz-input" id="ad-city" name="city" data-xz-address-field="city" autocomplete="address-level2">
+  </div>
+  <div class="xz-field">
+    <label class="xz-label" for="ad-district">District</label>
+    <input class="xz-input" id="ad-district" name="district" data-xz-address-field="district">
+  </div>
+  <div class="xz-field">
+    <label class="xz-label" for="ad-state">State</label>
+    <select class="xz-select" id="ad-state" name="state" data-xz-states data-xz-address-field="state" autocomplete="address-level1"><option value="">Choose a state</option></select>
+  </div>
+</fieldset></div></div>
+    <textarea class="doc-tile__code" hidden>    &lt;fieldset class="xz-address" data-xz-address data-xz-pin-url="media/pin/{pin}.json" style="max-width: 40rem">
+      &lt;legend>Delivery address&lt;/legend>
+      &lt;div class="xz-field xz-address__wide">
+        &lt;label class="xz-label" for="ad-line">House, building and street&lt;/label>
+        &lt;input class="xz-input" id="ad-line" name="line1" autocomplete="address-line1">
+      &lt;/div>
+      &lt;div class="xz-field">
+        &lt;label class="xz-label" for="ad-pin">PIN code&lt;/label>
+        &lt;input class="xz-input" id="ad-pin" name="pin" data-xz-id="pin" data-xz-address-field="pin" autocomplete="postal-code" aria-describedby="ad-pin-help">
+        &lt;p class="xz-help" id="ad-pin-help">Try 560034, 600017 or 110001.&lt;/p>
+      &lt;/div>
+      &lt;div class="xz-field">
+        &lt;label class="xz-label" for="ad-locality">Locality&lt;/label>
+        &lt;input class="xz-input" id="ad-locality" name="locality" data-xz-address-field="locality" autocomplete="address-line2">
+      &lt;/div>
+      &lt;div class="xz-field">
+        &lt;label class="xz-label" for="ad-city">Town or city&lt;/label>
+        &lt;input class="xz-input" id="ad-city" name="city" data-xz-address-field="city" autocomplete="address-level2">
+      &lt;/div>
+      &lt;div class="xz-field">
+        &lt;label class="xz-label" for="ad-district">District&lt;/label>
+        &lt;input class="xz-input" id="ad-district" name="district" data-xz-address-field="district">
+      &lt;/div>
+      &lt;div class="xz-field">
+        &lt;label class="xz-label" for="ad-state">State&lt;/label>
+        &lt;select class="xz-select" id="ad-state" name="state" data-xz-states data-xz-address-field="state" autocomplete="address-level1">&lt;option value="">Choose a state&lt;/option>&lt;/select>
+      &lt;/div>
+    &lt;/fieldset></textarea>
+    <a class="doc-tile__link" href="forms/address.html"><span class="doc-tile__name">Address</span><span class="doc-file">India file</span></a>
+    <p class="doc-tile__text">An Indian address that fills in its town, district and state from the PIN code, and offers the post offices of that PIN for the locality.</p>
   </li>
 </ul>
 </section>

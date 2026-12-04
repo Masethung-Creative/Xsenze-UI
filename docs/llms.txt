@@ -9,7 +9,7 @@ Version 0.15.0. Add the main files from the CDN:
 <script src="https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.js" defer></script>
 ```
 
-Parts are plain HTML with `xz-` classes and `data-xz-` attributes; the script starts them when the page loads (call `Xsenze.init(root)` after adding markup later). Some parts need an optional pair of files as well, named in their entry: `xsenze-tools`, `xsenze-fx`, `xsenze-charts` or `xsenze-apps`. Each link below is a Markdown copy of the part's page, with its markup and settings.
+Parts are plain HTML with `xz-` classes and `data-xz-` attributes; the script starts them when the page loads (call `Xsenze.init(root)` after adding markup later). Some parts need an optional pair of files as well, named in their entry: `xsenze-tools`, `xsenze-fx`, `xsenze-charts`, `xsenze-apps` or `xsenze-india`. Each link below is a Markdown copy of the part's page, with its markup and settings.
 
 The same parts are JSON files in the registry (https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/registry/index.json lists them), and the kit's MCP server (`npx -y -p github:Masethung-Creative/Xsenze-UI#v0.15.0 xsenze mcp`) lets a coding tool search them, read them and check a page: https://xsenze-ui.vercel.app/docs/ai.html.
 
@@ -154,6 +154,11 @@ The same parts are JSON files in the registry (https://cdn.jsdelivr.net/gh/Maset
 - [Attendance grid](https://xsenze-ui.vercel.app/docs/components/attendance.md): A class's attendance for the week: each cell is Present, Absent, Late or not marked yet. (Apps file)
 - [Leaderboard](https://xsenze-ui.vercel.app/docs/components/leaderboard.md): A ranked list for a class or a quiz: the top three stand out, each row shows the points as a bar and the change since last week, and the learner's own row is marked.
 
+### India
+
+- [UPI payment](https://xsenze-ui.vercel.app/docs/components/upi.md): Take a payment by UPI: the amount, a QR code to scan with any UPI app, a button that opens the app on phones, and the UPI ID to copy. (India file)
+- [GST invoice](https://xsenze-ui.vercel.app/docs/components/invoice.md): A tax invoice with the seller and buyer and their GSTINs, the items with HSN or SAC codes, the taxable value and GST of each, CGST and SGST within a state or IGST between states, rounding, and the total in figures and in words. (India file)
+
 ## Forms
 
 ### Fields
@@ -192,6 +197,11 @@ The same parts are JSON files in the registry (https://cdn.jsdelivr.net/gh/Maset
 ### Lists
 
 - [Dual list](https://xsenze-ui.vercel.app/docs/forms/dual-list.md): Pick items into a second list and put them in order: the columns a table shows, the learners in a batch, the subjects on a report card. (Tools file)
+
+### India
+
+- [Indian ID fields](https://xsenze-ui.vercel.app/docs/forms/india-ids.md): Fields for PAN, GSTIN, Aadhaar, IFSC and PIN code that take the right case and spacing as people type, check the number when it is complete and say what they read. (India file)
+- [Address](https://xsenze-ui.vercel.app/docs/forms/address.md): An Indian address that fills in its town, district and state from the PIN code, and offers the post offices of that PIN for the locality. (India file)
 
 ## Tools
 

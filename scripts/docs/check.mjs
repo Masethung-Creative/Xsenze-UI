@@ -85,6 +85,15 @@ for (const f of after) {
   else if (i < 0 || fs.readFileSync(r(f), 'utf8').replace(/\r\n/g, '\n') !== before[i]) problems.push(`${f} was out of date. It has been rebuilt; commit the new file.`);
 }
 
+// The docs' own scripts must parse: one stray quote stops a whole file, such as every family guide.
+for (const f of fs.readdirSync(r('docs')).filter((f) => f.endsWith('.js'))) {
+  try {
+    new Function(fs.readFileSync(r(`docs/${f}`), 'utf8'));
+  } catch (e) {
+    problems.push(`docs/${f} does not parse: ${e.message}`);
+  }
+}
+
 if (problems.length) {
   console.log(problems.map((p) => `  - ${p}`).join('\n'));
   console.log(`\n${problems.length} problem(s) in the docs`);

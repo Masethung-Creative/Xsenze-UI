@@ -9,12 +9,13 @@ Page: https://xsenze-ui.vercel.app/docs/roadmap.html
 Built and in the [changelog](https://xsenze-ui.vercel.app/docs/changelog.html#unreleased), coming in the next version:
 
 - AI parts: reasoning, tool steps, citations, an approval card, and the AI label and summary, with streamed chat replies that show their reasoning and steps
+- The India pack: PAN, GSTIN, Aadhaar, IFSC and PIN fields, an address that fills in from the PIN code, UPI payment with its QR code, and a GST invoice
 
 ## Next
 
 - Gantt chart and org chart
 - Templates: onboarding, profile, list and detail, search results and inbox
-- Invoices and receipts, and CSV import
+- Receipts, and CSV import
 
 ## Later
 

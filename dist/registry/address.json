@@ -1,0 +1,30 @@
+{
+ "name": "address",
+ "type": "component",
+ "title": "Address",
+ "family": "Forms › India",
+ "description": "An Indian address that fills in its town, district and state from the PIN code, and offers the post offices of that PIN for the locality.",
+ "needs": [
+  "india"
+ ],
+ "docs": "https://xsenze-ui.vercel.app/docs/forms/address.html",
+ "markdown": "https://xsenze-ui.vercel.app/docs/forms/address.md",
+ "examples": [
+  {
+   "title": "Address",
+   "html": "<fieldset class=\"xz-address\" data-xz-address data-xz-pin-url=\"media/pin/{pin}.json\" style=\"max-width: 40rem\">\n  <legend>Delivery address</legend>\n  <div class=\"xz-field xz-address__wide\">\n    <label class=\"xz-label\" for=\"ad-line\">House, building and street</label>\n    <input class=\"xz-input\" id=\"ad-line\" name=\"line1\" autocomplete=\"address-line1\">\n  </div>\n  <div class=\"xz-field\">\n    <label class=\"xz-label\" for=\"ad-pin\">PIN code</label>\n    <input class=\"xz-input\" id=\"ad-pin\" name=\"pin\" data-xz-id=\"pin\" data-xz-address-field=\"pin\" autocomplete=\"postal-code\" aria-describedby=\"ad-pin-help\">\n    <p class=\"xz-help\" id=\"ad-pin-help\">Try 560034, 600017 or 110001.</p>\n  </div>\n  <div class=\"xz-field\">\n    <label class=\"xz-label\" for=\"ad-locality\">Locality</label>\n    <input class=\"xz-input\" id=\"ad-locality\" name=\"locality\" data-xz-address-field=\"locality\" autocomplete=\"address-line2\">\n  </div>\n  <div class=\"xz-field\">\n    <label class=\"xz-label\" for=\"ad-city\">Town or city</label>\n    <input class=\"xz-input\" id=\"ad-city\" name=\"city\" data-xz-address-field=\"city\" autocomplete=\"address-level2\">\n  </div>\n  <div class=\"xz-field\">\n    <label class=\"xz-label\" for=\"ad-district\">District</label>\n    <input class=\"xz-input\" id=\"ad-district\" name=\"district\" data-xz-address-field=\"district\">\n  </div>\n  <div class=\"xz-field\">\n    <label class=\"xz-label\" for=\"ad-state\">State</label>\n    <select class=\"xz-select\" id=\"ad-state\" name=\"state\" data-xz-states data-xz-address-field=\"state\" autocomplete=\"address-level1\"><option value=\"\">Choose a state</option></select>\n  </div>\n</fieldset>"
+  }
+ ],
+ "guide": "# Address\n\nForms › India. Needs xsenze-india.min.css and xsenze-india.min.js as well as the main files. Page with live previews: https://xsenze-ui.vercel.app/docs/forms/address.html\n\nAn Indian address that fills in its town, district and state from the PIN code, and offers the post offices of that PIN for the locality. It asks your own address for the answer, so you choose the source; fields the person has typed in are never changed. Without the script, or a source, every field is typed as usual.\n\n```html\n<fieldset class=\"xz-address\" data-xz-address data-xz-pin-url=\"media/pin/{pin}.json\" style=\"max-width: 40rem\">\n  <legend>Delivery address</legend>\n  <div class=\"xz-field xz-address__wide\">\n    <label class=\"xz-label\" for=\"ad-line\">House, building and street</label>\n    <input class=\"xz-input\" id=\"ad-line\" name=\"line1\" autocomplete=\"address-line1\">\n  </div>\n  <div class=\"xz-field\">\n    <label class=\"xz-label\" for=\"ad-pin\">PIN code</label>\n    <input class=\"xz-input\" id=\"ad-pin\" name=\"pin\" data-xz-id=\"pin\" data-xz-address-field=\"pin\" autocomplete=\"postal-code\" aria-describedby=\"ad-pin-help\">\n    <p class=\"xz-help\" id=\"ad-pin-help\">Try 560034, 600017 or 110001.</p>\n  </div>\n  <div class=\"xz-field\">\n    <label class=\"xz-label\" for=\"ad-locality\">Locality</label>\n    <input class=\"xz-input\" id=\"ad-locality\" name=\"locality\" data-xz-address-field=\"locality\" autocomplete=\"address-line2\">\n  </div>\n  <div class=\"xz-field\">\n    <label class=\"xz-label\" for=\"ad-city\">Town or city</label>\n    <input class=\"xz-input\" id=\"ad-city\" name=\"city\" data-xz-address-field=\"city\" autocomplete=\"address-level2\">\n  </div>\n  <div class=\"xz-field\">\n    <label class=\"xz-label\" for=\"ad-district\">District</label>\n    <input class=\"xz-input\" id=\"ad-district\" name=\"district\" data-xz-address-field=\"district\">\n  </div>\n  <div class=\"xz-field\">\n    <label class=\"xz-label\" for=\"ad-state\">State</label>\n    <select class=\"xz-select\" id=\"ad-state\" name=\"state\" data-xz-states data-xz-address-field=\"state\" autocomplete=\"address-level1\"><option value=\"\">Choose a state</option></select>\n  </div>\n</fieldset>\n```\n\n| Class or attribute | What it does |\n| --- | --- |\n| `xz-address` + `data-xz-address` | On a `fieldset` with a `legend`. Fields sit side by side where there is room; `xz-address__wide` takes a whole row. |\n| `data-xz-pin-url=\"/api/pin/{pin}\"` | Your address for the lookup. It may answer in the India Post format, `[{ PostOffice: [{ Name, Block, District, State }] }]`, or plainly: `{ places, city, district, state }`. |\n| `data-xz-address-field` | `pin`, `locality`, `city`, `district` and `state`. The state may be a `select[data-xz-states]`. Give each field its `autocomplete` so browsers can fill it too. |\n| The status line | Made under the PIN field with `xz-address__status`: what was found, or that the PIN was not found. The fieldset has `aria-busy` while it looks. |\n| `xz:address` | Fires with `pin`, `found`, and the `places`, `city`, `district` and `state` found. |\n",
+ "version": "0.15.0",
+ "files": {
+  "css": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.css",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze-india.min.css"
+  ],
+  "js": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.js",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze-india.min.js"
+  ]
+ }
+}

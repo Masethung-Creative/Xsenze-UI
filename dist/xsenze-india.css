@@ -1,0 +1,83 @@
+/*! Xsenze UI Kit India v0.15.0 | MIT */
+/* Load after xsenze.css, with xsenze-india.js. */
+/* ---- india/fields ---- */
+/* ---------- India pack: ID fields and the address (behaviour in xsenze-india.js) ---------- */
+/* ID fields keep their letters and digits apart and in one case, so they are easy to check against a card. */
+.xz-id { font-family: var(--xz-font-mono); font-variant-numeric: tabular-nums; letter-spacing: 0.04em; text-transform: uppercase; }
+.xz-id::placeholder { letter-spacing: 0.04em; text-transform: none; }
+.xz-id__info:empty { display: none; }
+.xz-id__info--error { color: var(--xz-danger-text); font-weight: var(--xz-font-weight-medium); }
+
+/* The address: PIN code and town side by side on wide screens, one under the other on phones. */
+.xz-address { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: var(--xz-space-4); min-width: 0; margin: 0; padding: 0; border: 0; }
+.xz-address > legend { grid-column: 1 / -1; margin-block-end: var(--xz-space-2); padding: 0; font-weight: var(--xz-font-weight-semibold); }
+.xz-address__wide { grid-column: 1 / -1; }
+.xz-address__status:empty { display: none; }
+.xz-address[aria-busy="true"] .xz-address__status { color: var(--xz-text-muted); }
+
+/* ---- india/upi ---- */
+/* UPI payment: the amount, a QR code to scan, a button for UPI apps on phones, and the UPI ID to copy. */
+.xz-upi { display: grid; justify-items: center; gap: var(--xz-space-3); max-width: 22rem; padding: var(--xz-space-5); background: var(--xz-surface); border: 1px solid var(--xz-border); border-radius: var(--xz-radius-surface); text-align: center; }
+.xz-upi__label { margin: 0; color: var(--xz-text-muted); font-size: var(--xz-font-size-sm); }
+.xz-upi__amount { margin: 0; color: var(--xz-text); font-family: var(--xz-font-display); font-size: var(--xz-font-size-3xl); font-weight: var(--xz-font-weight-bold); font-variant-numeric: tabular-nums; line-height: 1.1; }
+.xz-upi__to { margin: 0; color: var(--xz-text-muted); font-size: var(--xz-font-size-sm); }
+/* The code stays dark on white in both themes, as phone cameras need. */
+.xz-upi__qr { position: relative; display: grid; place-items: center; width: min(100%, 13rem); aspect-ratio: 1; padding: 0; background: var(--xz-white); color: var(--xz-black); border: 1px solid var(--xz-border); border-radius: var(--xz-radius-control); }
+.xz-upi__qr > :is(svg, img) { display: block; width: 100%; height: 100%; }
+.xz-upi__hint { margin: 0; color: var(--xz-text-muted); font-size: var(--xz-font-size-xs); }
+.xz-upi__app { width: 100%; }
+/* The app button is for phones; on a computer the QR code is the way to pay. */
+@media (hover: hover) and (pointer: fine) { .xz-upi__app { display: none; } }
+.xz-upi__id { display: flex; align-items: center; justify-content: center; gap: var(--xz-space-2); max-width: 100%; font-family: var(--xz-font-mono); font-size: var(--xz-font-size-sm); }
+.xz-upi__id > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.xz-upi__status { display: flex; align-items: center; justify-content: center; gap: var(--xz-space-2); margin: 0; color: var(--xz-text-muted); font-size: var(--xz-font-size-sm); font-variant-numeric: tabular-nums; }
+.xz-upi__status:empty { display: none; }
+.xz-upi__renew { display: none; }
+.xz-upi[data-state="expired"] .xz-upi__qr > :is(svg, img), .xz-upi[data-state="paid"] .xz-upi__qr > :is(svg, img) { opacity: 0.08; }
+.xz-upi[data-state="expired"] .xz-upi__renew { display: inline-flex; }
+.xz-upi[data-state="expired"] .xz-upi__app, .xz-upi[data-state="paid"] .xz-upi__app { display: none; }
+.xz-upi[data-state="paid"] { border-color: var(--xz-success-border); }
+.xz-upi[data-state="paid"] .xz-upi__status { color: var(--xz-success-text); font-weight: var(--xz-font-weight-semibold); }
+.xz-upi[data-state="failed"] .xz-upi__status { color: var(--xz-danger-text); font-weight: var(--xz-font-weight-semibold); }
+/* A tick over the code once it is paid. */
+.xz-upi[data-state="paid"] .xz-upi__qr::after { content: ""; position: absolute; inset: 30%; background: var(--xz-success); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 0a8 8 0 1 0 0 16A8 8 0 0 0 8 0Zm3.7 5.7-4.5 4.5a1 1 0 0 1-1.4 0L4.3 8.7a1 1 0 0 1 1.4-1.4l.8.8 3.8-3.8a1 1 0 0 1 1.4 1.4Z'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 0a8 8 0 1 0 0 16A8 8 0 0 0 8 0Zm3.7 5.7-4.5 4.5a1 1 0 0 1-1.4 0L4.3 8.7a1 1 0 0 1 1.4-1.4l.8.8 3.8-3.8a1 1 0 0 1 1.4 1.4Z'/%3E%3C/svg%3E") center / contain no-repeat; }
+
+/* ---- india/invoice ---- */
+/* GST invoice: seller and buyer with their GSTINs, the items with HSN or SAC codes, the taxes, the total in figures
+   and in words, bank and UPI details and a signature. It prints on one A4 page with the browser's own margins. */
+.xz-invoice { display: grid; gap: var(--xz-space-5); max-width: 56rem; padding: var(--xz-space-6); background: var(--xz-surface); border: 1px solid var(--xz-border); border-radius: var(--xz-radius-surface); color: var(--xz-text); font-size: var(--xz-font-size-sm); }
+.xz-invoice__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: var(--xz-space-4); padding-block-end: var(--xz-space-4); border-block-end: 2px solid var(--xz-text); }
+.xz-invoice__title { margin: 0; font-family: var(--xz-font-display); font-size: var(--xz-font-size-xl); font-weight: var(--xz-font-weight-bold); letter-spacing: 0.02em; text-transform: uppercase; }
+.xz-invoice__meta { display: grid; grid-template-columns: auto auto; gap: 2px var(--xz-space-4); margin: 0; text-align: end; }
+.xz-invoice__meta dt, .xz-invoice__party dt { color: var(--xz-text-muted); }
+.xz-invoice__meta dd, .xz-invoice__party dd { margin: 0; }
+.xz-invoice__parties { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: var(--xz-space-4); }
+.xz-invoice__party { display: grid; gap: 2px; }
+.xz-invoice__party > :is(h2, h3, h4, h5) { margin: 0 0 var(--xz-space-1); color: var(--xz-text-muted); font-size: var(--xz-font-size-xs); font-weight: var(--xz-font-weight-semibold); letter-spacing: 0.06em; text-transform: uppercase; }
+.xz-invoice__party strong { font-size: var(--xz-font-size-md); }
+.xz-invoice__party dl { display: grid; grid-template-columns: auto 1fr; gap: 2px var(--xz-space-3); margin: var(--xz-space-1) 0 0; }
+.xz-invoice__gstin { font-family: var(--xz-font-mono); letter-spacing: 0.03em; }
+.xz-invoice__items { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.xz-invoice__items :is(th, td) { padding: var(--xz-space-2); border-block-end: 1px solid var(--xz-border); text-align: start; vertical-align: top; }
+.xz-invoice__items th { color: var(--xz-text-muted); font-size: var(--xz-font-size-xs); font-weight: var(--xz-font-weight-semibold); }
+.xz-invoice__items .xz-num { text-align: end; white-space: nowrap; }
+.xz-invoice__scroll { overflow-x: auto; }
+.xz-invoice__foot { display: grid; grid-template-columns: minmax(0, 1fr) minmax(min(100%, 16rem), auto); gap: var(--xz-space-5); align-items: start; }
+@media (max-width: 40rem) { .xz-invoice { padding: var(--xz-space-4); } .xz-invoice__foot { grid-template-columns: 1fr; } }
+.xz-invoice__totals { display: grid; grid-template-columns: 1fr auto; gap: var(--xz-space-1) 0; margin: 0; font-variant-numeric: tabular-nums; }
+.xz-invoice__totals dt { color: var(--xz-text-muted); }
+/* No gap between the columns, so the line over the total runs unbroken. */
+.xz-invoice__totals dd { margin: 0; padding-inline-start: var(--xz-space-5); text-align: end; }
+.xz-invoice__totals [hidden] { display: none; }
+.xz-invoice__total { padding-block-start: var(--xz-space-2); border-block-start: 2px solid var(--xz-text); color: var(--xz-text) !important; font-size: var(--xz-font-size-md); font-weight: var(--xz-font-weight-bold); }
+.xz-invoice__words { margin: 0; font-weight: var(--xz-font-weight-medium); }
+.xz-invoice__pay { display: flex; flex-wrap: wrap; gap: var(--xz-space-4); align-items: center; }
+.xz-invoice__pay .xz-upi__qr { width: 6.5rem; }
+.xz-invoice__sign { display: grid; justify-items: end; gap: var(--xz-space-8); text-align: end; }
+.xz-invoice__sign span { padding-block-start: var(--xz-space-1); border-block-start: 1px solid var(--xz-border-strong); color: var(--xz-text-muted); font-size: var(--xz-font-size-xs); }
+.xz-invoice__note { margin: 0; color: var(--xz-text-muted); font-size: var(--xz-font-size-xs); }
+@media print {
+  .xz-invoice { max-width: none; padding: 0; border: 0; border-radius: 0; color: var(--xz-black); background: none; }
+  .xz-invoice__scroll { overflow: visible; }
+  .xz-invoice :is(tr, .xz-invoice__foot) { break-inside: avoid; }
+}

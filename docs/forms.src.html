@@ -7,6 +7,7 @@
 <title>Forms · Xsenze UI Kit</title>
 <link rel="stylesheet" href="../dist/xsenze.css">
 <link rel="stylesheet" href="../dist/xsenze-apps.css">
+<link rel="stylesheet" href="../dist/xsenze-india.css">
 <link rel="stylesheet" href="../dist/xsenze-tools.css">
 <link rel="stylesheet" href="docs.css">
 <script src="data.generated.js" defer></script>
@@ -15,6 +16,7 @@
 <script src="../dist/xsenze.js" defer></script>
 <script src="../dist/xsenze-tools.js" defer></script>
 <script src="../dist/xsenze-apps.js" defer></script>
+<script src="../dist/xsenze-india.js" defer></script>
 </head>
 <body class="doc" data-page="forms" data-doc-source>
 <a class="xz-skip-link" href="#main">Skip to content</a>
@@ -921,6 +923,105 @@
       <tr><td>The form value</td><td>The ticked checkboxes, sent in the chosen order.</td></tr>
       <tr><td><code>xz:change</code></td><td>Fires when the choice or order changes, with <code>event.detail.value</code>: the chosen values in order. Each checkbox also fires <code>change</code>.</td></tr>
       <tr><td><code>element.xzDuallist</code></td><td><code>value()</code> and <code>set(['learner', 'amount'])</code>.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<p class="doc-family-label" id="family-india">India</p>
+<!-- ================= INDIAN ID FIELDS ================= -->
+<section class="doc-section" id="india-ids" data-doc-file="india">
+  <h2>Indian ID fields</h2>
+  <p>Fields for PAN, GSTIN, Aadhaar, IFSC and PIN code that take the right case and spacing as people type, check the number when it is complete and say what they read. A GSTIN shows its state and the PAN inside it; an Aadhaar number is checked against its last digit, shown in groups of four and posted as 12 digits. The message travels through the browser's own check, so a form with <code>data-xz-validate</code> shows it like any other error.</p>
+  <div class="doc-example" data-layout="block">
+    <form class="xz-form" data-xz-validate novalidate action="#india-ids" style="max-width: 36rem">
+      <div class="xz-grid xz-grid--auto" style="--xz-grid-min: 14rem">
+        <div class="xz-field">
+          <label class="xz-label" for="id-pan">PAN</label>
+          <input class="xz-input" id="id-pan" name="pan" data-xz-id="pan" value="ABCPS4321R">
+        </div>
+        <div class="xz-field">
+          <label class="xz-label" for="id-gstin">GSTIN</label>
+          <input class="xz-input" id="id-gstin" name="gstin" data-xz-id="gstin" value="29AABCX1234M1Z3">
+        </div>
+        <div class="xz-field">
+          <label class="xz-label" for="id-aadhaar">Aadhaar number</label>
+          <input class="xz-input" id="id-aadhaar" name="aadhaar" data-xz-id="aadhaar" data-xz-mask>
+          <p class="xz-help" id="id-aadhaar-help">Try 2345 6789 0124. Only the last four show once you leave the field.</p>
+        </div>
+        <div class="xz-field">
+          <label class="xz-label" for="id-ifsc">IFSC</label>
+          <input class="xz-input" id="id-ifsc" name="ifsc" data-xz-id="ifsc">
+        </div>
+        <div class="xz-field">
+          <label class="xz-label" for="id-pin">PIN code</label>
+          <input class="xz-input" id="id-pin" name="pin" data-xz-id="pin" autocomplete="postal-code">
+        </div>
+        <div class="xz-field">
+          <label class="xz-label" for="id-state">State</label>
+          <select class="xz-select" id="id-state" name="state" data-xz-states data-value="Karnataka"><option value="">Choose a state</option></select>
+        </div>
+      </div>
+      <div class="xz-row"><button class="xz-btn xz-btn--primary" type="submit">Check</button></div>
+    </form>
+  </div>
+  <div class="doc-table-wrap"><table class="doc-table">
+    <thead><tr><th>Class or attribute</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td><code>data-xz-id="pan"</code></td><td>Five letters, four digits and a letter. Says whose PAN it is from the fourth letter: a person, a company, a firm, a trust and so on.</td></tr>
+      <tr><td><code>data-xz-id="gstin"</code></td><td>15 characters. Checks the state code and the last character, and says the state and the PAN inside it.</td></tr>
+      <tr><td><code>data-xz-id="aadhaar"</code></td><td>12 digits, shown in groups of four and posted without spaces. Checks the last digit. Add <code>data-xz-mask</code> to show only the last four when the field is not in use.</td></tr>
+      <tr><td><code>data-xz-id="ifsc"</code> and <code>"pin"</code></td><td>The bank code and branch of an IFSC; the region of a six-digit PIN code.</td></tr>
+      <tr><td><code>select[data-xz-states]</code></td><td>Fills an empty select with the 36 states and union territories in order. <code>data-value</code> chooses one. Each option's value is the name.</td></tr>
+      <tr><td>The line under the field</td><td>Made by the script, with <code>xz-help xz-id__info</code> and <code>aria-live</code>, and joined to the field with <code>aria-describedby</code>. A form without <code>data-xz-validate</code> also shows errors here.</td></tr>
+      <tr><td><code>xz:id</code></td><td>Fires when a number is complete or cleared, with <code>kind</code>, <code>value</code>, <code>valid</code>, <code>info</code>, and <code>state</code> and <code>pan</code> for a GSTIN.</td></tr>
+      <tr><td><code>Xsenze.india.check(kind, value)</code></td><td>The same check in your own code, for example on the server's answer: <code>{ ok, info, msg, value }</code>. <code>Xsenze.india.states</code> lists the states with their GST codes.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="xz-small">These checks catch typing mistakes. They do not prove a PAN, GSTIN or Aadhaar number was issued to this person; check that on the server with the official service.</p>
+</section>
+
+<!-- ================= ADDRESS ================= -->
+<section class="doc-section" id="address" data-doc-file="india">
+  <h2>Address</h2>
+  <p>An Indian address that fills in its town, district and state from the PIN code, and offers the post offices of that PIN for the locality. It asks your own address for the answer, so you choose the source; fields the person has typed in are never changed. Without the script, or a source, every field is typed as usual.</p>
+  <div class="doc-example" data-layout="block">
+    <fieldset class="xz-address" data-xz-address data-xz-pin-url="media/pin/{pin}.json" style="max-width: 40rem">
+      <legend>Delivery address</legend>
+      <div class="xz-field xz-address__wide">
+        <label class="xz-label" for="ad-line">House, building and street</label>
+        <input class="xz-input" id="ad-line" name="line1" autocomplete="address-line1">
+      </div>
+      <div class="xz-field">
+        <label class="xz-label" for="ad-pin">PIN code</label>
+        <input class="xz-input" id="ad-pin" name="pin" data-xz-id="pin" data-xz-address-field="pin" autocomplete="postal-code" aria-describedby="ad-pin-help">
+        <p class="xz-help" id="ad-pin-help">Try 560034, 600017 or 110001.</p>
+      </div>
+      <div class="xz-field">
+        <label class="xz-label" for="ad-locality">Locality</label>
+        <input class="xz-input" id="ad-locality" name="locality" data-xz-address-field="locality" autocomplete="address-line2">
+      </div>
+      <div class="xz-field">
+        <label class="xz-label" for="ad-city">Town or city</label>
+        <input class="xz-input" id="ad-city" name="city" data-xz-address-field="city" autocomplete="address-level2">
+      </div>
+      <div class="xz-field">
+        <label class="xz-label" for="ad-district">District</label>
+        <input class="xz-input" id="ad-district" name="district" data-xz-address-field="district">
+      </div>
+      <div class="xz-field">
+        <label class="xz-label" for="ad-state">State</label>
+        <select class="xz-select" id="ad-state" name="state" data-xz-states data-xz-address-field="state" autocomplete="address-level1"><option value="">Choose a state</option></select>
+      </div>
+    </fieldset>
+  </div>
+  <div class="doc-table-wrap"><table class="doc-table">
+    <thead><tr><th>Class or attribute</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td><code>xz-address</code> + <code>data-xz-address</code></td><td>On a <code>fieldset</code> with a <code>legend</code>. Fields sit side by side where there is room; <code>xz-address__wide</code> takes a whole row.</td></tr>
+      <tr><td><code>data-xz-pin-url="/api/pin/{pin}"</code></td><td>Your address for the lookup. It may answer in the India Post format, <code>[{ PostOffice: [{ Name, Block, District, State }] }]</code>, or plainly: <code>{ places, city, district, state }</code>.</td></tr>
+      <tr><td><code>data-xz-address-field</code></td><td><code>pin</code>, <code>locality</code>, <code>city</code>, <code>district</code> and <code>state</code>. The state may be a <code>select[data-xz-states]</code>. Give each field its <code>autocomplete</code> so browsers can fill it too.</td></tr>
+      <tr><td>The status line</td><td>Made under the PIN field with <code>xz-address__status</code>: what was found, or that the PIN was not found. The fieldset has <code>aria-busy</code> while it looks.</td></tr>
+      <tr><td><code>xz:address</code></td><td>Fires with <code>pin</code>, <code>found</code>, and the <code>places</code>, <code>city</code>, <code>district</code> and <code>state</code> found.</td></tr>
     </tbody>
   </table></div>
 </section>

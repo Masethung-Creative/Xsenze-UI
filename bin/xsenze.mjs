@@ -190,7 +190,7 @@ function check(html) {
   const { all } = parse(html);
   const found = [];
   const say = (level, el, text) => found.push({ level, line: el?.line || 1, text });
-  const known = new Set([...cat.classes.core, ...cat.classes.fx, ...cat.classes.tools, ...(cat.classes.apps || []), ...(cat.classes.hooks || [])]);
+  const known = new Set([...cat.classes.core, ...cat.classes.fx, ...cat.classes.tools, ...(cat.classes.apps || []), ...(cat.classes.india || []), ...(cat.classes.hooks || [])]);
   const coreSet = new Set(cat.classes.core);
   const icons = new Set(cat.icons);
   const allIcons = new Set([...(cat.iconsAll || []), ...cat.icons]);
@@ -219,6 +219,7 @@ function check(html) {
   let usesFx = false;
   let usesTools = false;
   let usesApps = false;
+  let usesIndia = false;
   let usesKit = false;
   const seenBad = new Set();
   // A block name is right when the kit has its parts or kinds (xz-tabs, for xz-tabs__list and xz-tabs--boxed).
@@ -235,6 +236,7 @@ function check(html) {
       if (!coreSet.has(c) && cat.classes.fx.includes(c) && !cat.classes.tools.includes(c)) usesFx = true;
       if (!coreSet.has(c) && cat.classes.tools.includes(c) && !cat.classes.fx.includes(c)) usesTools = true;
       if (!coreSet.has(c) && (cat.classes.apps || []).includes(c)) usesApps = true;
+      if (!coreSet.has(c) && (cat.classes.india || []).includes(c)) usesIndia = true;
       if (!known.has(c) && !blocks.has(c) && !seenBad.has(c)) {
         seenBad.add(c);
         const best = [...known].map((k) => [k, distance(c, k)]).sort((a, b) => a[1] - b[1])[0];
@@ -281,6 +283,7 @@ function check(html) {
   if (html0 && usesKit && !loads('xsenze.min.css') && !loads('xsenze.css')) say('note', html0, 'The page uses kit classes but does not load xsenze.min.css.');
   if (html0 && usesFx && !loads('xsenze-fx')) say('note', html0, 'The page uses effects classes; load xsenze-fx.min.css and xsenze-fx.min.js after the kit\'s files.');
   if (html0 && usesApps && !loads('xsenze-apps.min.css') && !loads('xsenze-apps.css')) say('note', html0, 'The page uses app parts; load xsenze-apps.min.css after the kit\'s stylesheet and xsenze-apps.min.js after its script.');
+  if (html0 && usesIndia && !loads('xsenze-india')) say('note', html0, 'The page uses India parts; load xsenze-india.min.css after the kit\'s stylesheet and xsenze-india.min.js after its script.');
   if (html0 && usesTools && !loads('xsenze-tools')) say('note', html0, 'The page uses tools classes; load xsenze-tools.min.css and xsenze-tools.min.js after the kit\'s files.');
   return found.sort((a, b) => a.line - b.line);
 }

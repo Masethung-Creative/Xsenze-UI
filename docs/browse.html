@@ -5,9 +5,10 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:,">
 <title>Browse · Xsenze UI Kit</title>
-<meta name="description" content="Every part of the Xsenze UI Kit in one place: 293 parts with live previews, to search and filter by area and family.">
+<meta name="description" content="Every part of the Xsenze UI Kit in one place: 297 parts with live previews, to search and filter by area and family.">
 <link rel="stylesheet" href="../dist/xsenze.css">
 <link rel="stylesheet" href="../dist/xsenze-apps.css">
+<link rel="stylesheet" href="../dist/xsenze-india.css">
 <link rel="stylesheet" href="../dist/xsenze-tools.css">
 <link rel="stylesheet" href="../dist/xsenze-fx.css">
 <link rel="stylesheet" href="docs.css">
@@ -18,6 +19,7 @@
 <script src="../dist/xsenze-fx.js" defer></script>
 <script src="../dist/xsenze-charts.js" defer></script>
 <script src="../dist/xsenze-apps.js" defer></script>
+<script src="../dist/xsenze-india.js" defer></script>
 <script src="families.js" defer></script>
 <script src="browse.js" defer></script>
 </head>
@@ -31,14 +33,14 @@
 <header class="doc-hero">
   <p class="xz-overline">Browse</p>
   <h1 class="xz-h1">Every part in one place</h1>
-  <p class="xz-lead">All 293 parts of the kit, each with a small live preview. Search by name or use, pick an area and a family, or show only what is new. Open a part for its full page, then come back to the same results.</p>
+  <p class="xz-lead">All 297 parts of the kit, each with a small live preview. Search by name or use, pick an area and a family, or show only what is new. Open a part for its full page, then come back to the same results.</p>
 </header>
 
 <div class="doc-browse" data-doc-browse>
   <div class="doc-browse__bar">
     <div class="xz-input-group doc-browse__search">
       <i data-xz-icon="search" data-size="sm" class="xz-input-group__icon"></i>
-      <input class="xz-input" id="browse-q" type="search" placeholder="Search 293 parts" aria-label="Search parts" autocomplete="off">
+      <input class="xz-input" id="browse-q" type="search" placeholder="Search 297 parts" aria-label="Search parts" autocomplete="off">
     </div>
     <label class="doc-browse__sort"><span>Sort</span>
       <select class="xz-select" id="browse-sort">
@@ -49,18 +51,18 @@
     </label>
   </div>
   <div class="doc-browse__chips" role="group" aria-label="Area">
-    <button class="xz-chip" type="button" data-area="" aria-pressed="true">All<span class="doc-browse__n">293</span></button>
-    <button class="xz-chip" type="button" data-area="components" aria-pressed="false">Components<span class="doc-browse__n">62</span></button>
-    <button class="xz-chip" type="button" data-area="forms" aria-pressed="false">Forms<span class="doc-browse__n">16</span></button>
+    <button class="xz-chip" type="button" data-area="" aria-pressed="true">All<span class="doc-browse__n">297</span></button>
+    <button class="xz-chip" type="button" data-area="components" aria-pressed="false">Components<span class="doc-browse__n">64</span></button>
+    <button class="xz-chip" type="button" data-area="forms" aria-pressed="false">Forms<span class="doc-browse__n">18</span></button>
     <button class="xz-chip" type="button" data-area="sections" aria-pressed="false">Sections<span class="doc-browse__n">73</span></button>
     <button class="xz-chip" type="button" data-area="screens" aria-pressed="false">App screens<span class="doc-browse__n">47</span></button>
     <button class="xz-chip" type="button" data-area="effects" aria-pressed="false">Effects<span class="doc-browse__n">79</span></button>
     <button class="xz-chip" type="button" data-area="tools" aria-pressed="false">Tools<span class="doc-browse__n">7</span></button>
     <button class="xz-chip" type="button" data-area="foundations" aria-pressed="false">Foundations<span class="doc-browse__n">9</span></button>
-    <button class="xz-chip" type="button" data-new aria-pressed="false"><i data-xz-icon="star" data-size="sm"></i>New<span class="doc-browse__n">83</span></button>
+    <button class="xz-chip" type="button" data-new aria-pressed="false"><i data-xz-icon="star" data-size="sm"></i>New<span class="doc-browse__n">87</span></button>
   </div>
   <div class="doc-browse__chips doc-browse__families" role="group" aria-label="Families in Components" data-for="components" hidden>
-    <button class="xz-chip" type="button" data-family="" aria-pressed="true">All components<span class="doc-browse__n">62</span></button>
+    <button class="xz-chip" type="button" data-family="" aria-pressed="true">All components<span class="doc-browse__n">64</span></button>
     <button class="xz-chip" type="button" data-family="components:family-actions" aria-pressed="false">Actions<span class="doc-browse__n">3</span></button>
     <button class="xz-chip" type="button" data-family="components:family-labels-and-status" aria-pressed="false">Labels and status<span class="doc-browse__n">3</span></button>
     <button class="xz-chip" type="button" data-family="components:family-messages" aria-pressed="false">Messages<span class="doc-browse__n">4</span></button>
@@ -76,9 +78,10 @@
     <button class="xz-chip" type="button" data-family="components:family-flows-and-apps" aria-pressed="false">Flows and apps<span class="doc-browse__n">2</span></button>
     <button class="xz-chip" type="button" data-family="components:family-ai" aria-pressed="false">AI<span class="doc-browse__n">6</span></button>
     <button class="xz-chip" type="button" data-family="components:family-learning" aria-pressed="false">Learning<span class="doc-browse__n">4</span></button>
+    <button class="xz-chip" type="button" data-family="components:family-india" aria-pressed="false">India<span class="doc-browse__n">2</span></button>
   </div>
   <div class="doc-browse__chips doc-browse__families" role="group" aria-label="Families in Forms" data-for="forms" hidden>
-    <button class="xz-chip" type="button" data-family="" aria-pressed="true">All forms<span class="doc-browse__n">16</span></button>
+    <button class="xz-chip" type="button" data-family="" aria-pressed="true">All forms<span class="doc-browse__n">18</span></button>
     <button class="xz-chip" type="button" data-family="forms:family-fields" aria-pressed="false">Fields<span class="doc-browse__n">4</span></button>
     <button class="xz-chip" type="button" data-family="forms:family-choices" aria-pressed="false">Choices<span class="doc-browse__n">2</span></button>
     <button class="xz-chip" type="button" data-family="forms:family-dates-and-times" aria-pressed="false">Dates and times<span class="doc-browse__n">2</span></button>
@@ -86,6 +89,7 @@
     <button class="xz-chip" type="button" data-family="forms:family-text-entry" aria-pressed="false">Text entry<span class="doc-browse__n">3</span></button>
     <button class="xz-chip" type="button" data-family="forms:family-files" aria-pressed="false">Files<span class="doc-browse__n">1</span></button>
     <button class="xz-chip" type="button" data-family="forms:family-lists" aria-pressed="false">Lists<span class="doc-browse__n">1</span></button>
+    <button class="xz-chip" type="button" data-family="forms:family-india" aria-pressed="false">India<span class="doc-browse__n">2</span></button>
   </div>
   <div class="doc-browse__chips doc-browse__families" role="group" aria-label="Families in Sections" data-for="sections" hidden>
     <button class="xz-chip" type="button" data-family="" aria-pressed="true">All sections<span class="doc-browse__n">73</span></button>
@@ -166,7 +170,7 @@
     <button class="xz-chip" type="button" data-family="foundations:family-shape-and-motion" aria-pressed="false">Shape and motion<span class="doc-browse__n">2</span></button>
     <button class="xz-chip" type="button" data-family="foundations:family-pictures-and-brand" aria-pressed="false">Pictures and brand<span class="doc-browse__n">3</span></button>
   </div>
-  <p class="doc-browse__count" id="browse-count" role="status">293 parts</p>
+  <p class="doc-browse__count" id="browse-count" role="status">297 parts</p>
   <ul class="doc-tiles doc-browse__grid">
   <li class="doc-tile" data-area="components" data-family="components:family-actions" data-name="Buttons" data-words="buttons actions components use a button for an action and a link for navigation. give each screen one primary button, and label it with a verb and an object: &quot;save changes&quot;, not &quot;ok&quot;.">
     <div class="doc-tile__preview" aria-hidden="true" inert><template><div class="doc-tile__stage doc-tile__stage--row"><button class="xz-btn xz-btn--primary" type="button">Save changes</button>
@@ -3140,6 +3144,188 @@
     <p class="doc-tile__where">Components · Learning</p>
     <p class="doc-tile__text">A ranked list for a class or a quiz: the top three stand out, each row shows the points as a bar and the change since last week, and the learner's own row is marked.</p>
   </li>
+  <li class="doc-tile" data-area="components" data-family="components:family-india" data-name="UPI payment" data-words="upi payment india components take a payment by upi: the amount, a qr code to scan with any upi app, a button that opens the app on phones, and the upi id to copy. the script writes the payment link, draws its qr code and counts down to when the code expires; your page says when the money arrives. the code stays dark on white in both themes, because phone cameras need that." data-new>
+    <div class="doc-tile__preview" aria-hidden="true" inert><template><div class="doc-tile__stage doc-tile__stage--block"><div class="xz-stack xz-gap-3" style="align-items: center">
+  <section class="xz-upi" id="components-upi-demo" data-xz-upi data-upi-id="fees@xsenzebank" data-upi-name="Xsenze Academy" data-upi-amount="9000" data-upi-note="Batch B-14 fees, instalment 2" data-upi-ref="INV-2026-0142" data-upi-expires="5">
+    <p class="xz-upi__label">Pay Xsenze Academy</p>
+    <p class="xz-upi__amount">₹9,000</p>
+    <p class="xz-upi__to">Batch B-14 fees, instalment 2</p>
+    <div class="xz-upi__qr"></div>
+    <p class="xz-upi__hint">Scan with any UPI app</p>
+    <a class="xz-btn xz-btn--primary xz-upi__app" href="#">Pay with a UPI app</a>
+    <div class="xz-upi__id"><span>fees@xsenzebank</span><button class="xz-btn xz-btn--ghost xz-btn--icon xz-btn--sm" type="button" data-xz-copy="fees@xsenzebank" aria-label="Copy UPI ID"><i data-xz-icon="copy" data-size="sm"></i></button></div>
+    <button class="xz-btn xz-btn--soft xz-upi__renew" type="button" data-xz-upi-renew>Make a new code</button>
+  </section>
+  <div class="xz-row" role="group" aria-label="Try the states">
+    <button class="xz-btn xz-btn--sm" type="button" data-upi-try="paid">Paid</button>
+    <button class="xz-btn xz-btn--sm" type="button" data-upi-try="failed">Failed</button>
+    <button class="xz-btn xz-btn--sm" type="button" data-upi-try="expired">Expired</button>
+    <button class="xz-btn xz-btn--sm" type="button" data-upi-try="waiting">Start again</button>
+  </div>
+</div></div></template></div>
+    <textarea class="doc-tile__code" hidden>    &lt;div class="xz-stack xz-gap-3" style="align-items: center">
+      &lt;section class="xz-upi" id="upi-demo" data-xz-upi data-upi-id="fees@xsenzebank" data-upi-name="Xsenze Academy" data-upi-amount="9000" data-upi-note="Batch B-14 fees, instalment 2" data-upi-ref="INV-2026-0142" data-upi-expires="5">
+        &lt;p class="xz-upi__label">Pay Xsenze Academy&lt;/p>
+        &lt;p class="xz-upi__amount">₹9,000&lt;/p>
+        &lt;p class="xz-upi__to">Batch B-14 fees, instalment 2&lt;/p>
+        &lt;div class="xz-upi__qr">&lt;/div>
+        &lt;p class="xz-upi__hint">Scan with any UPI app&lt;/p>
+        &lt;a class="xz-btn xz-btn--primary xz-upi__app" href="#upi">Pay with a UPI app&lt;/a>
+        &lt;div class="xz-upi__id">&lt;span>fees@xsenzebank&lt;/span>&lt;button class="xz-btn xz-btn--ghost xz-btn--icon xz-btn--sm" type="button" data-xz-copy="fees@xsenzebank" aria-label="Copy UPI ID">&lt;i data-xz-icon="copy" data-size="sm">&lt;/i>&lt;/button>&lt;/div>
+        &lt;button class="xz-btn xz-btn--soft xz-upi__renew" type="button" data-xz-upi-renew>Make a new code&lt;/button>
+      &lt;/section>
+      &lt;div class="xz-row" role="group" aria-label="Try the states">
+        &lt;button class="xz-btn xz-btn--sm" type="button" data-upi-try="paid">Paid&lt;/button>
+        &lt;button class="xz-btn xz-btn--sm" type="button" data-upi-try="failed">Failed&lt;/button>
+        &lt;button class="xz-btn xz-btn--sm" type="button" data-upi-try="expired">Expired&lt;/button>
+        &lt;button class="xz-btn xz-btn--sm" type="button" data-upi-try="waiting">Start again&lt;/button>
+      &lt;/div>
+    &lt;/div></textarea>
+    <a class="doc-tile__link" href="components/upi.html?from=browse"><span class="doc-tile__name">UPI payment</span><span class="xz-badge xz-badge--accent">New</span><span class="doc-file">India file</span></a>
+    <p class="doc-tile__where">Components · India</p>
+    <p class="doc-tile__text">Take a payment by UPI: the amount, a QR code to scan with any UPI app, a button that opens the app on phones, and the UPI ID to copy.</p>
+  </li>
+  <li class="doc-tile" data-area="components" data-family="components:family-india" data-name="GST invoice" data-words="gst invoice india components a tax invoice with the seller and buyer and their gstins, the items with hsn or sac codes, the taxable value and gst of each, cgst and sgst within a state or igst between states, rounding, and the total in figures and in words. the script works out every amount from each row's rate, quantity and gst, and it prints on one a4 page." data-new>
+    <div class="doc-tile__preview" aria-hidden="true" inert><template><div class="doc-tile__stage doc-tile__stage--block"><div class="xz-stack xz-gap-3" style="width: 100%">
+  <div class="xz-field" style="max-width: 18rem">
+    <label class="xz-label" for="components-inv-buyer-state">Buyer's state</label>
+    <select class="xz-select" id="components-inv-buyer-state" data-xz-states data-value="Karnataka"><option value="">Choose a state</option></select>
+  </div>
+  <article class="xz-invoice" id="components-invoice-demo" aria-labelledby="components-invoice-demo-title" data-xz-invoice data-seller-state="29" data-buyer-state="29">
+    <header class="xz-invoice__head">
+      <div>
+        <h3 class="xz-invoice__title" id="components-invoice-demo-title">Tax invoice</h3>
+        <p class="xz-small" style="margin: 0">Original for recipient</p>
+      </div>
+      <dl class="xz-invoice__meta">
+        <dt>Invoice no.</dt><dd>INV-2026-0142</dd>
+        <dt>Date</dt><dd>4 Dec 2026</dd>
+        <dt>Place of supply</dt><dd data-place>Karnataka (29)</dd>
+      </dl>
+    </header>
+    <div class="xz-invoice__parties">
+      <section class="xz-invoice__party">
+        <h4>From</h4>
+        <strong>Xsenze Academy LLP</strong>
+        <span>4th Floor, 80 Feet Road, Koramangala, Bengaluru 560034</span>
+        <dl><dt>GSTIN</dt><dd class="xz-invoice__gstin">29AABCX1234M1Z3</dd><dt>State</dt><dd>Karnataka (29)</dd></dl>
+      </section>
+      <section class="xz-invoice__party">
+        <h4>Bill to</h4>
+        <strong data-buyer>Sharma Traders</strong>
+        <span data-buyer-address>12 Residency Road, Bengaluru 560025</span>
+        <dl><dt>GSTIN</dt><dd class="xz-invoice__gstin" data-buyer-gstin>29ABCPS4321R1Z2</dd><dt>State</dt><dd data-buyer-state-name>Karnataka (29)</dd></dl>
+      </section>
+    </div>
+    <div class="xz-invoice__scroll">
+      <table class="xz-invoice__items">
+        <thead><tr><th scope="col">#</th><th scope="col">Item</th><th scope="col">HSN/SAC</th><th class="xz-num" scope="col">Qty</th><th class="xz-num" scope="col">Rate</th><th class="xz-num" scope="col">Taxable value</th><th class="xz-num" scope="col">GST</th><th class="xz-num" scope="col">Amount</th></tr></thead>
+        <tbody>
+          <tr data-rate="12000" data-qty="3" data-gst="18"><td>1</td><td>Excel for business, 6-week batch</td><td>999293</td><td class="xz-num">3</td><td class="xz-num">12,000.00</td><td class="xz-num" data-out="taxable">36,000.00</td><td class="xz-num">18%</td><td class="xz-num" data-out="amount">42,480.00</td></tr>
+          <tr data-rate="450" data-qty="3" data-gst="12"><td>2</td><td>Printed course book</td><td>4901</td><td class="xz-num">3</td><td class="xz-num">450.00</td><td class="xz-num" data-out="taxable">1,350.00</td><td class="xz-num">12%</td><td class="xz-num" data-out="amount">1,512.00</td></tr>
+          <tr data-rate="2500" data-qty="1" data-gst="18" data-discount="250"><td>3</td><td>Certificate exam fee <span class="xz-small">(less ₹250)</span></td><td>999293</td><td class="xz-num">1</td><td class="xz-num">2,500.00</td><td class="xz-num" data-out="taxable">2,250.00</td><td class="xz-num">18%</td><td class="xz-num" data-out="amount">2,655.00</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="xz-invoice__foot">
+      <div class="xz-stack xz-gap-3">
+        <p class="xz-invoice__words" data-out="words">Rupees Forty-Six Thousand Six Hundred Forty-Seven Only</p>
+        <div class="xz-invoice__pay">
+          <div class="xz-upi__qr" data-invoice-qr></div>
+          <dl class="xz-invoice__meta" style="text-align: start">
+            <dt>UPI</dt><dd>fees@xsenzebank</dd>
+            <dt>Bank</dt><dd>A/c 0123 4567 8901</dd>
+            <dt>IFSC</dt><dd>ABCD0123456</dd>
+          </dl>
+        </div>
+      </div>
+      <dl class="xz-invoice__totals">
+        <dt>Taxable value</dt><dd data-out="total-taxable">39,600.00</dd>
+        <dt data-tax="intra">CGST</dt><dd data-tax="intra" data-out="cgst">3,523.50</dd>
+        <dt data-tax="intra">SGST</dt><dd data-tax="intra" data-out="sgst">3,523.50</dd>
+        <dt data-tax="inter" hidden>IGST</dt><dd data-tax="inter" data-out="igst" hidden>0.00</dd>
+        <dt>Rounding</dt><dd data-out="round">0.00</dd>
+        <dt class="xz-invoice__total">Total</dt><dd class="xz-invoice__total">₹<span data-out="total">46,647.00</span></dd>
+      </dl>
+    </div>
+    <footer class="xz-stack xz-gap-3">
+      <div class="xz-invoice__sign"><strong>For Xsenze Academy LLP</strong><span>Authorised signatory</span></div>
+      <p class="xz-invoice__note">Tax is not payable on reverse charge. This is a computer-made invoice.</p>
+    </footer>
+  </article>
+</div></div></template></div>
+    <textarea class="doc-tile__code" hidden>    &lt;div class="xz-stack xz-gap-3" style="width: 100%">
+      &lt;div class="xz-field" style="max-width: 18rem">
+        &lt;label class="xz-label" for="inv-buyer-state">Buyer's state&lt;/label>
+        &lt;select class="xz-select" id="inv-buyer-state" data-xz-states data-value="Karnataka">&lt;option value="">Choose a state&lt;/option>&lt;/select>
+      &lt;/div>
+      &lt;article class="xz-invoice" id="invoice-demo" aria-labelledby="invoice-demo-title" data-xz-invoice data-seller-state="29" data-buyer-state="29">
+        &lt;header class="xz-invoice__head">
+          &lt;div>
+            &lt;h3 class="xz-invoice__title" id="invoice-demo-title">Tax invoice&lt;/h3>
+            &lt;p class="xz-small" style="margin: 0">Original for recipient&lt;/p>
+          &lt;/div>
+          &lt;dl class="xz-invoice__meta">
+            &lt;dt>Invoice no.&lt;/dt>&lt;dd>INV-2026-0142&lt;/dd>
+            &lt;dt>Date&lt;/dt>&lt;dd>4 Dec 2026&lt;/dd>
+            &lt;dt>Place of supply&lt;/dt>&lt;dd data-place>Karnataka (29)&lt;/dd>
+          &lt;/dl>
+        &lt;/header>
+        &lt;div class="xz-invoice__parties">
+          &lt;section class="xz-invoice__party">
+            &lt;h4>From&lt;/h4>
+            &lt;strong>Xsenze Academy LLP&lt;/strong>
+            &lt;span>4th Floor, 80 Feet Road, Koramangala, Bengaluru 560034&lt;/span>
+            &lt;dl>&lt;dt>GSTIN&lt;/dt>&lt;dd class="xz-invoice__gstin">29AABCX1234M1Z3&lt;/dd>&lt;dt>State&lt;/dt>&lt;dd>Karnataka (29)&lt;/dd>&lt;/dl>
+          &lt;/section>
+          &lt;section class="xz-invoice__party">
+            &lt;h4>Bill to&lt;/h4>
+            &lt;strong data-buyer>Sharma Traders&lt;/strong>
+            &lt;span data-buyer-address>12 Residency Road, Bengaluru 560025&lt;/span>
+            &lt;dl>&lt;dt>GSTIN&lt;/dt>&lt;dd class="xz-invoice__gstin" data-buyer-gstin>29ABCPS4321R1Z2&lt;/dd>&lt;dt>State&lt;/dt>&lt;dd data-buyer-state-name>Karnataka (29)&lt;/dd>&lt;/dl>
+          &lt;/section>
+        &lt;/div>
+        &lt;div class="xz-invoice__scroll">
+          &lt;table class="xz-invoice__items">
+            &lt;thead>&lt;tr>&lt;th scope="col">#&lt;/th>&lt;th scope="col">Item&lt;/th>&lt;th scope="col">HSN/SAC&lt;/th>&lt;th class="xz-num" scope="col">Qty&lt;/th>&lt;th class="xz-num" scope="col">Rate&lt;/th>&lt;th class="xz-num" scope="col">Taxable value&lt;/th>&lt;th class="xz-num" scope="col">GST&lt;/th>&lt;th class="xz-num" scope="col">Amount&lt;/th>&lt;/tr>&lt;/thead>
+            &lt;tbody>
+              &lt;tr data-rate="12000" data-qty="3" data-gst="18">&lt;td>1&lt;/td>&lt;td>Excel for business, 6-week batch&lt;/td>&lt;td>999293&lt;/td>&lt;td class="xz-num">3&lt;/td>&lt;td class="xz-num">12,000.00&lt;/td>&lt;td class="xz-num" data-out="taxable">36,000.00&lt;/td>&lt;td class="xz-num">18%&lt;/td>&lt;td class="xz-num" data-out="amount">42,480.00&lt;/td>&lt;/tr>
+              &lt;tr data-rate="450" data-qty="3" data-gst="12">&lt;td>2&lt;/td>&lt;td>Printed course book&lt;/td>&lt;td>4901&lt;/td>&lt;td class="xz-num">3&lt;/td>&lt;td class="xz-num">450.00&lt;/td>&lt;td class="xz-num" data-out="taxable">1,350.00&lt;/td>&lt;td class="xz-num">12%&lt;/td>&lt;td class="xz-num" data-out="amount">1,512.00&lt;/td>&lt;/tr>
+              &lt;tr data-rate="2500" data-qty="1" data-gst="18" data-discount="250">&lt;td>3&lt;/td>&lt;td>Certificate exam fee &lt;span class="xz-small">(less ₹250)&lt;/span>&lt;/td>&lt;td>999293&lt;/td>&lt;td class="xz-num">1&lt;/td>&lt;td class="xz-num">2,500.00&lt;/td>&lt;td class="xz-num" data-out="taxable">2,250.00&lt;/td>&lt;td class="xz-num">18%&lt;/td>&lt;td class="xz-num" data-out="amount">2,655.00&lt;/td>&lt;/tr>
+            &lt;/tbody>
+          &lt;/table>
+        &lt;/div>
+        &lt;div class="xz-invoice__foot">
+          &lt;div class="xz-stack xz-gap-3">
+            &lt;p class="xz-invoice__words" data-out="words">Rupees Forty-Six Thousand Six Hundred Forty-Seven Only&lt;/p>
+            &lt;div class="xz-invoice__pay">
+              &lt;div class="xz-upi__qr" data-invoice-qr>&lt;/div>
+              &lt;dl class="xz-invoice__meta" style="text-align: start">
+                &lt;dt>UPI&lt;/dt>&lt;dd>fees@xsenzebank&lt;/dd>
+                &lt;dt>Bank&lt;/dt>&lt;dd>A/c 0123 4567 8901&lt;/dd>
+                &lt;dt>IFSC&lt;/dt>&lt;dd>ABCD0123456&lt;/dd>
+              &lt;/dl>
+            &lt;/div>
+          &lt;/div>
+          &lt;dl class="xz-invoice__totals">
+            &lt;dt>Taxable value&lt;/dt>&lt;dd data-out="total-taxable">39,600.00&lt;/dd>
+            &lt;dt data-tax="intra">CGST&lt;/dt>&lt;dd data-tax="intra" data-out="cgst">3,523.50&lt;/dd>
+            &lt;dt data-tax="intra">SGST&lt;/dt>&lt;dd data-tax="intra" data-out="sgst">3,523.50&lt;/dd>
+            &lt;dt data-tax="inter" hidden>IGST&lt;/dt>&lt;dd data-tax="inter" data-out="igst" hidden>0.00&lt;/dd>
+            &lt;dt>Rounding&lt;/dt>&lt;dd data-out="round">0.00&lt;/dd>
+            &lt;dt class="xz-invoice__total">Total&lt;/dt>&lt;dd class="xz-invoice__total">₹&lt;span data-out="total">46,647.00&lt;/span>&lt;/dd>
+          &lt;/dl>
+        &lt;/div>
+        &lt;footer class="xz-stack xz-gap-3">
+          &lt;div class="xz-invoice__sign">&lt;strong>For Xsenze Academy LLP&lt;/strong>&lt;span>Authorised signatory&lt;/span>&lt;/div>
+          &lt;p class="xz-invoice__note">Tax is not payable on reverse charge. This is a computer-made invoice.&lt;/p>
+        &lt;/footer>
+      &lt;/article>
+    &lt;/div></textarea>
+    <a class="doc-tile__link" href="components/invoice.html?from=browse"><span class="doc-tile__name">GST invoice</span><span class="xz-badge xz-badge--accent">New</span><span class="doc-file">India file</span></a>
+    <p class="doc-tile__where">Components · India</p>
+    <p class="doc-tile__text">A tax invoice with the seller and buyer and their GSTINs, the items with HSN or SAC codes, the taxable value and GST of each, CGST and SGST within a state or IGST between states, rounding, and the total in figures and in words.</p>
+  </li>
   <li class="doc-tile" data-area="forms" data-family="forms:family-fields" data-name="Inputs" data-words="inputs fields forms use an input for short free text and a textarea for longer answers. every input has a visible label above it. placeholder text is a hint, never the label.">
     <div class="doc-tile__preview" aria-hidden="true" inert><template><div class="doc-tile__stage doc-tile__stage--stack"><div class="xz-field">
   <label class="xz-label" for="forms-in-name">Full name</label>
@@ -3627,6 +3813,132 @@
     <a class="doc-tile__link" href="forms/dual-list.html?from=browse"><span class="doc-tile__name">Dual list</span><span class="doc-file">Tools file</span></a>
     <p class="doc-tile__where">Forms · Lists</p>
     <p class="doc-tile__text">Pick items into a second list and put them in order: the columns a table shows, the learners in a batch, the subjects on a report card.</p>
+  </li>
+  <li class="doc-tile" data-area="forms" data-family="forms:family-india" data-name="Indian ID fields" data-words="indian id fields india forms fields for pan, gstin, aadhaar, ifsc and pin code that take the right case and spacing as people type, check the number when it is complete and say what they read. a gstin shows its state and the pan inside it; an aadhaar number is checked against its last digit, shown in groups of four and posted as 12 digits. the message travels through the browser's own check, so a form with data-xz-validate shows it like any other error." data-new>
+    <div class="doc-tile__preview" aria-hidden="true" inert><template><div class="doc-tile__stage doc-tile__stage--block"><form class="xz-form" data-xz-validate novalidate action="#" style="max-width: 36rem">
+  <div class="xz-grid xz-grid--auto" style="--xz-grid-min: 14rem">
+    <div class="xz-field">
+      <label class="xz-label" for="forms-id-pan">PAN</label>
+      <input class="xz-input" id="forms-id-pan" name="pan" data-xz-id="pan" value="ABCPS4321R">
+    </div>
+    <div class="xz-field">
+      <label class="xz-label" for="forms-id-gstin">GSTIN</label>
+      <input class="xz-input" id="forms-id-gstin" name="gstin" data-xz-id="gstin" value="29AABCX1234M1Z3">
+    </div>
+    <div class="xz-field">
+      <label class="xz-label" for="forms-id-aadhaar">Aadhaar number</label>
+      <input class="xz-input" id="forms-id-aadhaar" name="aadhaar" data-xz-id="aadhaar" data-xz-mask>
+      <p class="xz-help" id="forms-id-aadhaar-help">Try 2345 6789 0124. Only the last four show once you leave the field.</p>
+    </div>
+    <div class="xz-field">
+      <label class="xz-label" for="forms-id-ifsc">IFSC</label>
+      <input class="xz-input" id="forms-id-ifsc" name="ifsc" data-xz-id="ifsc">
+    </div>
+    <div class="xz-field">
+      <label class="xz-label" for="forms-id-pin">PIN code</label>
+      <input class="xz-input" id="forms-id-pin" name="pin" data-xz-id="pin" autocomplete="postal-code">
+    </div>
+    <div class="xz-field">
+      <label class="xz-label" for="forms-id-state">State</label>
+      <select class="xz-select" id="forms-id-state" name="state" data-xz-states data-value="Karnataka"><option value="">Choose a state</option></select>
+    </div>
+  </div>
+  <div class="xz-row"><button class="xz-btn xz-btn--primary" type="submit">Check</button></div>
+</form></div></template></div>
+    <textarea class="doc-tile__code" hidden>    &lt;form class="xz-form" data-xz-validate novalidate action="#india-ids" style="max-width: 36rem">
+      &lt;div class="xz-grid xz-grid--auto" style="--xz-grid-min: 14rem">
+        &lt;div class="xz-field">
+          &lt;label class="xz-label" for="id-pan">PAN&lt;/label>
+          &lt;input class="xz-input" id="id-pan" name="pan" data-xz-id="pan" value="ABCPS4321R">
+        &lt;/div>
+        &lt;div class="xz-field">
+          &lt;label class="xz-label" for="id-gstin">GSTIN&lt;/label>
+          &lt;input class="xz-input" id="id-gstin" name="gstin" data-xz-id="gstin" value="29AABCX1234M1Z3">
+        &lt;/div>
+        &lt;div class="xz-field">
+          &lt;label class="xz-label" for="id-aadhaar">Aadhaar number&lt;/label>
+          &lt;input class="xz-input" id="id-aadhaar" name="aadhaar" data-xz-id="aadhaar" data-xz-mask>
+          &lt;p class="xz-help" id="id-aadhaar-help">Try 2345 6789 0124. Only the last four show once you leave the field.&lt;/p>
+        &lt;/div>
+        &lt;div class="xz-field">
+          &lt;label class="xz-label" for="id-ifsc">IFSC&lt;/label>
+          &lt;input class="xz-input" id="id-ifsc" name="ifsc" data-xz-id="ifsc">
+        &lt;/div>
+        &lt;div class="xz-field">
+          &lt;label class="xz-label" for="id-pin">PIN code&lt;/label>
+          &lt;input class="xz-input" id="id-pin" name="pin" data-xz-id="pin" autocomplete="postal-code">
+        &lt;/div>
+        &lt;div class="xz-field">
+          &lt;label class="xz-label" for="id-state">State&lt;/label>
+          &lt;select class="xz-select" id="id-state" name="state" data-xz-states data-value="Karnataka">&lt;option value="">Choose a state&lt;/option>&lt;/select>
+        &lt;/div>
+      &lt;/div>
+      &lt;div class="xz-row">&lt;button class="xz-btn xz-btn--primary" type="submit">Check&lt;/button>&lt;/div>
+    &lt;/form></textarea>
+    <a class="doc-tile__link" href="forms/india-ids.html?from=browse"><span class="doc-tile__name">Indian ID fields</span><span class="xz-badge xz-badge--accent">New</span><span class="doc-file">India file</span></a>
+    <p class="doc-tile__where">Forms · India</p>
+    <p class="doc-tile__text">Fields for PAN, GSTIN, Aadhaar, IFSC and PIN code that take the right case and spacing as people type, check the number when it is complete and say what they read.</p>
+  </li>
+  <li class="doc-tile" data-area="forms" data-family="forms:family-india" data-name="Address" data-words="address india forms an indian address that fills in its town, district and state from the pin code, and offers the post offices of that pin for the locality. it asks your own address for the answer, so you choose the source; fields the person has typed in are never changed. without the script, or a source, every field is typed as usual." data-new>
+    <div class="doc-tile__preview" aria-hidden="true" inert><template><div class="doc-tile__stage doc-tile__stage--block"><fieldset class="xz-address" data-xz-address data-xz-pin-url="media/pin/{pin}.json" style="max-width: 40rem">
+  <legend>Delivery address</legend>
+  <div class="xz-field xz-address__wide">
+    <label class="xz-label" for="forms-ad-line">House, building and street</label>
+    <input class="xz-input" id="forms-ad-line" name="line1" autocomplete="address-line1">
+  </div>
+  <div class="xz-field">
+    <label class="xz-label" for="forms-ad-pin">PIN code</label>
+    <input class="xz-input" id="forms-ad-pin" name="pin" data-xz-id="pin" data-xz-address-field="pin" autocomplete="postal-code" aria-describedby="forms-ad-pin-help">
+    <p class="xz-help" id="forms-ad-pin-help">Try 560034, 600017 or 110001.</p>
+  </div>
+  <div class="xz-field">
+    <label class="xz-label" for="forms-ad-locality">Locality</label>
+    <input class="xz-input" id="forms-ad-locality" name="locality" data-xz-address-field="locality" autocomplete="address-line2">
+  </div>
+  <div class="xz-field">
+    <label class="xz-label" for="forms-ad-city">Town or city</label>
+    <input class="xz-input" id="forms-ad-city" name="city" data-xz-address-field="city" autocomplete="address-level2">
+  </div>
+  <div class="xz-field">
+    <label class="xz-label" for="forms-ad-district">District</label>
+    <input class="xz-input" id="forms-ad-district" name="district" data-xz-address-field="district">
+  </div>
+  <div class="xz-field">
+    <label class="xz-label" for="forms-ad-state">State</label>
+    <select class="xz-select" id="forms-ad-state" name="state" data-xz-states data-xz-address-field="state" autocomplete="address-level1"><option value="">Choose a state</option></select>
+  </div>
+</fieldset></div></template></div>
+    <textarea class="doc-tile__code" hidden>    &lt;fieldset class="xz-address" data-xz-address data-xz-pin-url="media/pin/{pin}.json" style="max-width: 40rem">
+      &lt;legend>Delivery address&lt;/legend>
+      &lt;div class="xz-field xz-address__wide">
+        &lt;label class="xz-label" for="ad-line">House, building and street&lt;/label>
+        &lt;input class="xz-input" id="ad-line" name="line1" autocomplete="address-line1">
+      &lt;/div>
+      &lt;div class="xz-field">
+        &lt;label class="xz-label" for="ad-pin">PIN code&lt;/label>
+        &lt;input class="xz-input" id="ad-pin" name="pin" data-xz-id="pin" data-xz-address-field="pin" autocomplete="postal-code" aria-describedby="ad-pin-help">
+        &lt;p class="xz-help" id="ad-pin-help">Try 560034, 600017 or 110001.&lt;/p>
+      &lt;/div>
+      &lt;div class="xz-field">
+        &lt;label class="xz-label" for="ad-locality">Locality&lt;/label>
+        &lt;input class="xz-input" id="ad-locality" name="locality" data-xz-address-field="locality" autocomplete="address-line2">
+      &lt;/div>
+      &lt;div class="xz-field">
+        &lt;label class="xz-label" for="ad-city">Town or city&lt;/label>
+        &lt;input class="xz-input" id="ad-city" name="city" data-xz-address-field="city" autocomplete="address-level2">
+      &lt;/div>
+      &lt;div class="xz-field">
+        &lt;label class="xz-label" for="ad-district">District&lt;/label>
+        &lt;input class="xz-input" id="ad-district" name="district" data-xz-address-field="district">
+      &lt;/div>
+      &lt;div class="xz-field">
+        &lt;label class="xz-label" for="ad-state">State&lt;/label>
+        &lt;select class="xz-select" id="ad-state" name="state" data-xz-states data-xz-address-field="state" autocomplete="address-level1">&lt;option value="">Choose a state&lt;/option>&lt;/select>
+      &lt;/div>
+    &lt;/fieldset></textarea>
+    <a class="doc-tile__link" href="forms/address.html?from=browse"><span class="doc-tile__name">Address</span><span class="xz-badge xz-badge--accent">New</span><span class="doc-file">India file</span></a>
+    <p class="doc-tile__where">Forms · India</p>
+    <p class="doc-tile__text">An Indian address that fills in its town, district and state from the PIN code, and offers the post offices of that PIN for the locality.</p>
   </li>
   <li class="doc-tile" data-area="sections" data-family="sections:family-navigation" data-name="Navigation 1" data-words="navigation 1 navigation sections a bar that sits over the hero and turns frosted as the page scrolls, with a reading-progress line, a motion button and a theme button. on phones its links fold away and the actions stay.">
     <div class="doc-tile__preview" aria-hidden="true" inert><template><div class="doc-tile__stage doc-tile__stage--frame"><iframe class="doc-tile__frame" src="section-frame.html?t=landing&amp;s=navigation" loading="lazy" tabindex="-1" title=""></iframe></div></template></div>
