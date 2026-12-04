@@ -1,0 +1,20 @@
+{
+ "name": "screens-notifications",
+ "type": "screen",
+ "title": "Notifications",
+ "family": "App basics",
+ "description": "A full notifications page with filters, unread items marked, and Mark all as read.",
+ "needs": [],
+ "docs": "https://xsenze-ui.vercel.app/docs/screens/notifications.html",
+ "markdown": "https://xsenze-ui.vercel.app/docs/screens/notifications.md",
+ "html": "<div class=\"xz-container\" style=\"padding-block: var(--xz-space-8)\">\n  <div class=\"xz-stack xz-gap-6\" style=\"margin-inline: auto; max-width: 40rem\">\n    <div class=\"xz-page-header\">\n      <div><h1 class=\"xz-page-header__title\">Notifications</h1><p class=\"xz-page-header__text\">3 unread</p></div><div class=\"xz-page-header__actions\"><button class=\"xz-btn xz-btn--ghost\" type=\"button\"><i data-xz-icon=\"check-check\" data-size=\"sm\"></i>Mark all as read</button></div>\n    </div>\n    <div class=\"xz-segmented\" role=\"radiogroup\" aria-label=\"Show\"><label><input type=\"radio\" name=\"nt-show\" checked><span>All</span></label><label><input type=\"radio\" name=\"nt-show\"><span>Fees</span></label><label><input type=\"radio\" name=\"nt-show\"><span>Mentions</span></label></div>\n    <div class=\"xz-card\"><ul class=\"xz-notifications__list\" style=\"margin: 0\">\n      <li class=\"xz-notification is-unread\"><a class=\"xz-notification__link\" href=\"#\"><span class=\"xz-avatar xz-avatar--sm xz-avatar--round\" aria-hidden=\"true\">RD</span><span class=\"xz-notification__body\"><span class=\"xz-notification__text\"><strong>Rohan Deshmukh</strong> approved the refund for Kabir Shah, ₹4,500</span><span class=\"xz-notification__time\">5 min ago</span></span></a></li>\n      <li class=\"xz-notification is-unread\"><a class=\"xz-notification__link\" href=\"#\"><span class=\"xz-avatar xz-avatar--sm xz-avatar--round\" aria-hidden=\"true\">SQ</span><span class=\"xz-notification__body\"><span class=\"xz-notification__text\"><strong>Sana Qureshi</strong> mentioned you in Term 1 results: \"Can you check 9B?\"</span><span class=\"xz-notification__time\">1 h ago</span></span></a></li>\n      <li class=\"xz-notification is-unread\"><a class=\"xz-notification__link\" href=\"#\"><span class=\"xz-avatar xz-avatar--sm xz-avatar--round\" aria-hidden=\"true\">₹</span><span class=\"xz-notification__body\"><span class=\"xz-notification__text\"><strong>42 payments</strong> arrived by UPI this morning, ₹3,78,000</span><span class=\"xz-notification__time\">2 h ago</span></span></a></li>\n      <li class=\"xz-notification\"><a class=\"xz-notification__link\" href=\"#\"><span class=\"xz-avatar xz-avatar--sm xz-avatar--round\" aria-hidden=\"true\">MI</span><span class=\"xz-notification__body\"><span class=\"xz-notification__text\"><strong>Meera Iyer</strong> added 12 students to Class 6C</span><span class=\"xz-notification__time\">Yesterday</span></span></a></li>\n    </ul></div>\n  </div>\n</div>",
+ "version": "0.14.0",
+ "files": {
+  "css": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css"
+  ],
+  "js": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js"
+  ]
+ }
+}

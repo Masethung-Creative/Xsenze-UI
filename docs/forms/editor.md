@@ -1,8 +1,8 @@
 # Rich text editor
 
-Forms › Text entry. Needs xsenze-apps.min.js as well as the main files. Page with live previews: https://xsenze-ui.vercel.app/docs/forms/editor.html
+Forms › Text entry. Needs xsenze-apps.min.css and xsenze-apps.min.js as well as the main files. Page with live previews: https://xsenze-ui.vercel.app/docs/forms/editor.html
 
-It lives in `xsenze-apps.min.js`, with the chat and the quiz: load it after the main script on the pages that use it. Without it, the markup still works as a plain text box.
+It lives in the apps files, with the chat and the quiz: load `xsenze-apps.min.css` after the main stylesheet and `xsenze-apps.min.js` after the main script, on the pages that use it. Without it, the markup still works as a plain text box.
 
 A small editor for descriptions and notes: bold, italic, underline, a heading, lists and links. The hidden textarea holds clean HTML with only those tags. Pasted text comes in as plain text.
 

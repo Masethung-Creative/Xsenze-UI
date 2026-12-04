@@ -1,0 +1,30 @@
+{
+ "name": "slices",
+ "type": "component",
+ "title": "Slices",
+ "family": "Effects › Pictures and cards",
+ "description": "A row of tall picture slices; the one under the pointer or keyboard focus opens wide and shows its caption.",
+ "needs": [
+  "fx"
+ ],
+ "docs": "https://xsenze-ui.vercel.app/docs/effects/slices.html",
+ "markdown": "https://xsenze-ui.vercel.app/docs/effects/slices.md",
+ "examples": [
+  {
+   "title": "Slices",
+   "html": "<div class=\"xz-slices\" style=\"width: 100%\">\n  <a class=\"xz-slices__item is-open\" href=\"#slices\"><img src=\"https://xsenze-ui.vercel.app/docs/effects/media/cover-campus.svg\" alt=\"\"><span class=\"xz-slices__caption\"><strong>Campus</strong><br><span class=\"xz-small\">Twelve acres, two playgrounds</span></span></a>\n  <a class=\"xz-slices__item\" href=\"#slices\"><img src=\"https://xsenze-ui.vercel.app/docs/effects/media/cover-design.svg\" alt=\"\"><span class=\"xz-slices__caption\"><strong>Studio</strong><br><span class=\"xz-small\">Art and design, Class 6 up</span></span></a>\n  <a class=\"xz-slices__item\" href=\"#slices\"><img src=\"https://xsenze-ui.vercel.app/docs/effects/media/cover-analytics.svg\" alt=\"\"><span class=\"xz-slices__caption\"><strong>Labs</strong><br><span class=\"xz-small\">Science and computers</span></span></a>\n  <a class=\"xz-slices__item\" href=\"#slices\"><img src=\"https://xsenze-ui.vercel.app/docs/effects/media/cover-finance.svg\" alt=\"\"><span class=\"xz-slices__caption\"><strong>Office</strong><br><span class=\"xz-small\">Fees, forms and transport</span></span></a>\n</div>"
+  }
+ ],
+ "guide": "# Slices\n\nEffects › Pictures and cards. Page with live previews: https://xsenze-ui.vercel.app/docs/effects/slices.html\n\nA row of tall picture slices; the one under the pointer or keyboard focus opens wide and shows its caption. On a phone the slices stack, and the open one grows taller.\n\n```html\n<div class=\"xz-slices\" style=\"width: 100%\">\n  <a class=\"xz-slices__item is-open\" href=\"#slices\"><img src=\"media/cover-campus.svg\" alt=\"\"><span class=\"xz-slices__caption\"><strong>Campus</strong><br><span class=\"xz-small\">Twelve acres, two playgrounds</span></span></a>\n  <a class=\"xz-slices__item\" href=\"#slices\"><img src=\"media/cover-design.svg\" alt=\"\"><span class=\"xz-slices__caption\"><strong>Studio</strong><br><span class=\"xz-small\">Art and design, Class 6 up</span></span></a>\n  <a class=\"xz-slices__item\" href=\"#slices\"><img src=\"media/cover-analytics.svg\" alt=\"\"><span class=\"xz-slices__caption\"><strong>Labs</strong><br><span class=\"xz-small\">Science and computers</span></span></a>\n  <a class=\"xz-slices__item\" href=\"#slices\"><img src=\"media/cover-finance.svg\" alt=\"\"><span class=\"xz-slices__caption\"><strong>Office</strong><br><span class=\"xz-small\">Fees, forms and transport</span></span></a>\n</div>\n```\n\n| Class or attribute | Use |\n| --- | --- |\n| `xz-slices` | On the row. |\n| `xz-slices__item` | Each slice, a link or a box with an `img`. |\n| `xz-slices__caption` | Words shown when the slice is open. |\n| `is-open` | The slice open while none has the pointer or focus. |\n| `--xz-slices-height` | Height of the row (22rem). |\n\nEach slice is a link, so it opens with Tab as well as the pointer. With less motion it opens at once.\n",
+ "version": "0.14.0",
+ "files": {
+  "css": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-fx.min.css"
+  ],
+  "js": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-fx.min.js"
+  ]
+ }
+}

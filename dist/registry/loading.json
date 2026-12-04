@@ -1,0 +1,38 @@
+{
+ "name": "loading",
+ "type": "component",
+ "title": "Spinners, progress, skeleton",
+ "family": "Loading",
+ "description": "Use a spinner for a short wait with no known length, a progress bar when you can measure it, and a skeleton when a whole block of content is loading.",
+ "needs": [],
+ "docs": "https://xsenze-ui.vercel.app/docs/components/loading.html",
+ "markdown": "https://xsenze-ui.vercel.app/docs/components/loading.md",
+ "examples": [
+  {
+   "title": "Spinner",
+   "html": "<span class=\"xz-spinner xz-spinner--sm\" role=\"status\" aria-label=\"Loading\"></span>\n<span class=\"xz-spinner\" role=\"status\" aria-label=\"Loading\"></span>\n<span class=\"xz-spinner xz-spinner--lg\" role=\"status\" aria-label=\"Loading\"></span>\n<span class=\"xz-row xz-gap-2\"><span class=\"xz-spinner xz-spinner--sm\" aria-hidden=\"true\"></span><span class=\"xz-small\" role=\"status\">Checking payment status</span></span>"
+  },
+  {
+   "title": "Progress bar",
+   "html": "<div>\n  <div class=\"xz-progress-label\"><span id=\"pg-course\">Course progress</span><span class=\"xz-num\">64%</span></div>\n  <div class=\"xz-progress\" role=\"progressbar\" aria-labelledby=\"pg-course\" aria-valuenow=\"64\" aria-valuemin=\"0\" aria-valuemax=\"100\" style=\"--xz-progress: 64%\">\n    <div class=\"xz-progress__bar\"></div>\n  </div>\n</div>\n<div class=\"xz-progress xz-progress--sm xz-progress--success\" role=\"progressbar\" aria-label=\"Attendance\" aria-valuenow=\"92\" aria-valuemin=\"0\" aria-valuemax=\"100\" style=\"--xz-progress: 92%\">\n  <div class=\"xz-progress__bar\"></div>\n</div>\n<div class=\"xz-progress xz-progress--warning\" role=\"progressbar\" aria-label=\"Storage used\" aria-valuenow=\"78\" aria-valuemin=\"0\" aria-valuemax=\"100\" style=\"--xz-progress: 78%\">\n  <div class=\"xz-progress__bar\"></div>\n</div>\n<div class=\"xz-progress xz-progress--lg xz-progress--danger\" role=\"progressbar\" aria-label=\"Fee overdue\" aria-valuenow=\"35\" aria-valuemin=\"0\" aria-valuemax=\"100\" style=\"--xz-progress: 35%\">\n  <div class=\"xz-progress__bar\"></div>\n</div>\n<div class=\"xz-progress xz-progress--indeterminate\" role=\"progressbar\" aria-label=\"Uploading learner list\">\n  <div class=\"xz-progress__bar\"></div>\n</div>"
+  },
+  {
+   "title": "Skeleton",
+   "html": "<div class=\"xz-card\" aria-busy=\"true\" aria-label=\"Loading course\">\n  <div class=\"xz-card__body xz-stack xz-gap-3\">\n    <span class=\"xz-skeleton xz-skeleton--block\"></span>\n    <span class=\"xz-skeleton xz-skeleton--title\"></span>\n    <span class=\"xz-skeleton xz-skeleton--text\"></span>\n    <span class=\"xz-skeleton xz-skeleton--text\" style=\"width: 80%\"></span>\n    <div class=\"xz-row xz-row--nowrap\">\n      <span class=\"xz-skeleton xz-skeleton--avatar\"></span>\n      <span class=\"xz-skeleton xz-skeleton--text xz-grow\"></span>\n    </div>\n  </div>\n</div>"
+  },
+  {
+   "title": "Shimmer text",
+   "html": "<p class=\"xz-shimmer\" role=\"status\">Checking the timetable for Batch B-14…</p>"
+  }
+ ],
+ "guide": "# Spinners, progress, skeleton\n\nComponents › Loading. Page with live previews: https://xsenze-ui.vercel.app/docs/components/loading.html\n\nUse a spinner for a short wait with no known length, a progress bar when you can measure it, and a skeleton when a whole block of content is loading. For waits under a second, show nothing.\n\n## Every loader in the kit\n\n## Spinner\n\n```html\n<span class=\"xz-spinner xz-spinner--sm\" role=\"status\" aria-label=\"Loading\"></span>\n<span class=\"xz-spinner\" role=\"status\" aria-label=\"Loading\"></span>\n<span class=\"xz-spinner xz-spinner--lg\" role=\"status\" aria-label=\"Loading\"></span>\n<span class=\"xz-row xz-gap-2\"><span class=\"xz-spinner xz-spinner--sm\" aria-hidden=\"true\"></span><span class=\"xz-small\" role=\"status\">Checking payment status</span></span>\n```\n\n## Progress bar\n\nSet the value twice: `aria-valuenow` for assistive technology and `--xz-progress` for the bar.\n\n```html\n<div>\n  <div class=\"xz-progress-label\"><span id=\"pg-course\">Course progress</span><span class=\"xz-num\">64%</span></div>\n  <div class=\"xz-progress\" role=\"progressbar\" aria-labelledby=\"pg-course\" aria-valuenow=\"64\" aria-valuemin=\"0\" aria-valuemax=\"100\" style=\"--xz-progress: 64%\">\n    <div class=\"xz-progress__bar\"></div>\n  </div>\n</div>\n<div class=\"xz-progress xz-progress--sm xz-progress--success\" role=\"progressbar\" aria-label=\"Attendance\" aria-valuenow=\"92\" aria-valuemin=\"0\" aria-valuemax=\"100\" style=\"--xz-progress: 92%\">\n  <div class=\"xz-progress__bar\"></div>\n</div>\n<div class=\"xz-progress xz-progress--warning\" role=\"progressbar\" aria-label=\"Storage used\" aria-valuenow=\"78\" aria-valuemin=\"0\" aria-valuemax=\"100\" style=\"--xz-progress: 78%\">\n  <div class=\"xz-progress__bar\"></div>\n</div>\n<div class=\"xz-progress xz-progress--lg xz-progress--danger\" role=\"progressbar\" aria-label=\"Fee overdue\" aria-valuenow=\"35\" aria-valuemin=\"0\" aria-valuemax=\"100\" style=\"--xz-progress: 35%\">\n  <div class=\"xz-progress__bar\"></div>\n</div>\n<div class=\"xz-progress xz-progress--indeterminate\" role=\"progressbar\" aria-label=\"Uploading learner list\">\n  <div class=\"xz-progress__bar\"></div>\n</div>\n```\n\n## Skeleton\n\nMatch the skeleton to the shape of the content that will replace it. Mark the container `aria-busy=\"true\"` while it loads.\n\n```html\n<div class=\"xz-card\" aria-busy=\"true\" aria-label=\"Loading course\">\n  <div class=\"xz-card__body xz-stack xz-gap-3\">\n    <span class=\"xz-skeleton xz-skeleton--block\"></span>\n    <span class=\"xz-skeleton xz-skeleton--title\"></span>\n    <span class=\"xz-skeleton xz-skeleton--text\"></span>\n    <span class=\"xz-skeleton xz-skeleton--text\" style=\"width: 80%\"></span>\n    <div class=\"xz-row xz-row--nowrap\">\n      <span class=\"xz-skeleton xz-skeleton--avatar\"></span>\n      <span class=\"xz-skeleton xz-skeleton--text xz-grow\"></span>\n    </div>\n  </div>\n</div>\n```\n\n## Shimmer text\n\nA light sweeps along a line of text while the work goes on, so people can read what is happening: \"Checking the timetable\", \"Matching bank credits\". Put it in a `role=\"status\"` region. It stands still with less motion or the motion button off.\n\n```html\n<p class=\"xz-shimmer\" role=\"status\">Checking the timetable for Batch B-14…</p>\n```\n\n| Class | What it does |\n| --- | --- |\n| `xz-shimmer` | Text with a moving light, for work in progress. |\n| `xz-spinner` | Sizes: `--sm`, `--lg`. |\n| `xz-progress` + `xz-progress__bar` | Sizes: `--sm`, `--lg`. Colours: `--success`, `--warning`, `--danger`. |\n| `xz-progress--indeterminate` | Moving bar for unknown length. Leave out `aria-valuenow`. |\n| `xz-skeleton` | Shapes: `--text`, `--title`, `--avatar`, `--block`. |\n",
+ "version": "0.14.0",
+ "files": {
+  "css": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css"
+  ],
+  "js": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js"
+  ]
+ }
+}

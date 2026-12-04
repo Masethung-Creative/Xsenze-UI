@@ -1,10 +1,10 @@
 # Pull to refresh
 
-Components › Lists. Needs xsenze-apps.min.js as well as the main files. Page with live previews: https://xsenze-ui.vercel.app/docs/components/pull-to-refresh.html
+Components › Lists. Needs xsenze-apps.min.css and xsenze-apps.min.js as well as the main files. Page with live previews: https://xsenze-ui.vercel.app/docs/components/pull-to-refresh.html
 
 Pull a list down from its top to load what is new, as in a phone app. A line at the top says "Pull to refresh", then "Let go to refresh", and shows a spinner while the page fetches; then it slides away. It works with a finger, and with the mouse so it can be tried on a computer.
 
-Its behaviour lives in `xsenze-apps.min.js`: load it after the main script. Without it, the box scrolls as usual and the Refresh button can reload the page.
+It lives in the apps files: load `xsenze-apps.min.css` after the main stylesheet and `xsenze-apps.min.js` after the main script. Without it, the box scrolls as usual and the Refresh button can reload the page.
 
 ```html
 <div class="xz-card" style="width: min(100%, 24rem); overflow: hidden">

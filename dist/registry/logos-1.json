@@ -1,0 +1,20 @@
+{
+ "name": "logos-1",
+ "type": "section",
+ "title": "Logos 1",
+ "family": "Logos",
+ "description": "Customer names in a quiet grid of eight, each with a small icon, under one line.",
+ "needs": [],
+ "docs": "https://xsenze-ui.vercel.app/docs/sections/logos-1.html",
+ "markdown": "https://xsenze-ui.vercel.app/docs/sections/logos-1.md",
+ "html": "<section class=\"xz-band xz-band--tight xz-band--ruled\" aria-labelledby=\"logos-1-title\">\n  <div class=\"xz-container xz-stack xz-gap-6\">\n    <h2 class=\"xz-overline xz-text-center\" id=\"logos-1-title\">Used every day in 1,200 institutes</h2>\n    <ul class=\"xz-grid\" style=\"list-style: none; margin: 0; padding: 0\">\n      <li class=\"xz-col-6 xz-col-md-3\"><span class=\"xz-row xz-row--nowrap\" style=\"justify-content: center; gap: var(--xz-space-2); padding: var(--xz-space-4); color: var(--xz-text-muted); font-family: var(--xz-font-display); font-weight: var(--xz-font-weight-semibold)\"><i data-xz-icon=\"building-2\" data-size=\"sm\"></i>Sunrise Public School</span></li>\n      <li class=\"xz-col-6 xz-col-md-3\"><span class=\"xz-row xz-row--nowrap\" style=\"justify-content: center; gap: var(--xz-space-2); padding: var(--xz-space-4); color: var(--xz-text-muted); font-family: var(--xz-font-display); font-weight: var(--xz-font-weight-semibold)\"><i data-xz-icon=\"graduation-cap\" data-size=\"sm\"></i>Kaveri College</span></li>\n      <li class=\"xz-col-6 xz-col-md-3\"><span class=\"xz-row xz-row--nowrap\" style=\"justify-content: center; gap: var(--xz-space-2); padding: var(--xz-space-4); color: var(--xz-text-muted); font-family: var(--xz-font-display); font-weight: var(--xz-font-weight-semibold)\"><i data-xz-icon=\"book-open\" data-size=\"sm\"></i>Nalanda Centre</span></li>\n      <li class=\"xz-col-6 xz-col-md-3\"><span class=\"xz-row xz-row--nowrap\" style=\"justify-content: center; gap: var(--xz-space-2); padding: var(--xz-space-4); color: var(--xz-text-muted); font-family: var(--xz-font-display); font-weight: var(--xz-font-weight-semibold)\"><i data-xz-icon=\"award\" data-size=\"sm\"></i>Green Valley Academy</span></li>\n      <li class=\"xz-col-6 xz-col-md-3\"><span class=\"xz-row xz-row--nowrap\" style=\"justify-content: center; gap: var(--xz-space-2); padding: var(--xz-space-4); color: var(--xz-text-muted); font-family: var(--xz-font-display); font-weight: var(--xz-font-weight-semibold)\"><i data-xz-icon=\"building-2\" data-size=\"sm\"></i>Indus Polytechnic</span></li>\n      <li class=\"xz-col-6 xz-col-md-3\"><span class=\"xz-row xz-row--nowrap\" style=\"justify-content: center; gap: var(--xz-space-2); padding: var(--xz-space-4); color: var(--xz-text-muted); font-family: var(--xz-font-display); font-weight: var(--xz-font-weight-semibold)\"><i data-xz-icon=\"graduation-cap\" data-size=\"sm\"></i>Coastal Institute</span></li>\n      <li class=\"xz-col-6 xz-col-md-3\"><span class=\"xz-row xz-row--nowrap\" style=\"justify-content: center; gap: var(--xz-space-2); padding: var(--xz-space-4); color: var(--xz-text-muted); font-family: var(--xz-font-display); font-weight: var(--xz-font-weight-semibold)\"><i data-xz-icon=\"briefcase\" data-size=\"sm\"></i>Deccan Skills</span></li>\n      <li class=\"xz-col-6 xz-col-md-3\"><span class=\"xz-row xz-row--nowrap\" style=\"justify-content: center; gap: var(--xz-space-2); padding: var(--xz-space-4); color: var(--xz-text-muted); font-family: var(--xz-font-display); font-weight: var(--xz-font-weight-semibold)\"><i data-xz-icon=\"book-open\" data-size=\"sm\"></i>Lakeview College</span></li>\n    </ul>\n  </div>\n</section>",
+ "version": "0.14.0",
+ "files": {
+  "css": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css"
+  ],
+  "js": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js"
+  ]
+ }
+}

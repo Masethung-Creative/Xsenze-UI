@@ -1,6 +1,6 @@
 # Quiz and questionnaire
 
-Components › Flows and apps. Needs xsenze-apps.min.js as well as the main files. Page with live previews: https://xsenze-ui.vercel.app/docs/components/quiz.html
+Components › Flows and apps. Needs xsenze-apps.min.css and xsenze-apps.min.js as well as the main files. Page with live previews: https://xsenze-ui.vercel.app/docs/components/quiz.html
 
 A test or a survey, one question at a time, with a count, a progress bar, Flag for review and a review grid before submitting. Choose a mode:
 

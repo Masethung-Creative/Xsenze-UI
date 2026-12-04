@@ -1,0 +1,26 @@
+{
+ "name": "action-sheet",
+ "type": "component",
+ "title": "Action sheet",
+ "family": "Overlays",
+ "description": "A short list of choices that rises from the bottom of the screen, with Cancel set apart at the end: change a photo, share a receipt, leave a class.",
+ "needs": [],
+ "docs": "https://xsenze-ui.vercel.app/docs/components/action-sheet.html",
+ "markdown": "https://xsenze-ui.vercel.app/docs/components/action-sheet.md",
+ "examples": [
+  {
+   "title": "Action sheet",
+   "html": "<button class=\"xz-btn\" type=\"button\" data-xz-open=\"#as-photo\"><i data-xz-icon=\"image\" data-size=\"sm\"></i>Change photo</button>\n<button class=\"xz-btn\" type=\"button\" id=\"as-script\"><i data-xz-icon=\"share-2\" data-size=\"sm\"></i>Share receipt</button>\n<dialog class=\"xz-sheet xz-sheet--actions\" id=\"as-photo\" aria-labelledby=\"as-photo-title\">\n  <form method=\"dialog\">\n    <p class=\"xz-sheet__lead\"><strong id=\"as-photo-title\">Profile photo</strong>Teachers and classmates see it.</p>\n    <div class=\"xz-sheet__actions\">\n      <button class=\"xz-sheet__action\" value=\"gallery\"><i data-xz-icon=\"images\"></i>Choose from gallery</button>\n      <button class=\"xz-sheet__action\" value=\"upload\"><i data-xz-icon=\"upload\"></i>Upload a file</button>\n      <button class=\"xz-sheet__action xz-sheet__action--danger\" value=\"remove\"><i data-xz-icon=\"trash-2\"></i>Remove photo</button>\n    </div>\n    <button class=\"xz-sheet__action xz-sheet__action--cancel\" value=\"\">Cancel</button>\n  </form>\n</dialog>\n<p class=\"xz-small xz-text-muted\" id=\"as-said\" role=\"status\" style=\"width: 100%; margin: 0; text-align: center\">Nothing chosen yet.</p>"
+  }
+ ],
+ "guide": "# Action sheet\n\nComponents › Overlays. Page with live previews: https://xsenze-ui.vercel.app/docs/components/action-sheet.html\n\nA short list of choices that rises from the bottom of the screen, with Cancel set apart at the end: change a photo, share a receipt, leave a class. It is a [bottom sheet](https://xsenze-ui.vercel.app/docs/components/bottom-sheet.html) with a form inside, so each choice closes it with its value, and on wide screens it sits in the middle at up to 28rem wide.\n\n> See also: Part of the [overlays family](https://xsenze-ui.vercel.app/docs/components/overlays.html#overlays--family): every overlay side by side.\n\n```html\n<button class=\"xz-btn\" type=\"button\" data-xz-open=\"#as-photo\"><i data-xz-icon=\"image\" data-size=\"sm\"></i>Change photo</button>\n<button class=\"xz-btn\" type=\"button\" id=\"as-script\"><i data-xz-icon=\"share-2\" data-size=\"sm\"></i>Share receipt</button>\n<dialog class=\"xz-sheet xz-sheet--actions\" id=\"as-photo\" aria-labelledby=\"as-photo-title\">\n  <form method=\"dialog\">\n    <p class=\"xz-sheet__lead\"><strong id=\"as-photo-title\">Profile photo</strong>Teachers and classmates see it.</p>\n    <div class=\"xz-sheet__actions\">\n      <button class=\"xz-sheet__action\" value=\"gallery\"><i data-xz-icon=\"images\"></i>Choose from gallery</button>\n      <button class=\"xz-sheet__action\" value=\"upload\"><i data-xz-icon=\"upload\"></i>Upload a file</button>\n      <button class=\"xz-sheet__action xz-sheet__action--danger\" value=\"remove\"><i data-xz-icon=\"trash-2\"></i>Remove photo</button>\n    </div>\n    <button class=\"xz-sheet__action xz-sheet__action--cancel\" value=\"\">Cancel</button>\n  </form>\n</dialog>\n<p class=\"xz-small xz-text-muted\" id=\"as-said\" role=\"status\" style=\"width: 100%; margin: 0; text-align: center\">Nothing chosen yet.</p>\n```\n\n| Class or attribute | Use |\n| --- | --- |\n| `dialog.xz-sheet.xz-sheet--actions` | Opened with `data-xz-open=\"#id\"` or `Xsenze.sheet.open('#id')`. Holds a `form method=\"dialog\"`. |\n| `xz-sheet__lead` | Optional title (`strong`) and a line saying what the choices are about. |\n| `xz-sheet__action` | Each choice, a button with a `value` and an icon. `--danger` for one that removes something, `--cancel` for Cancel (its value is empty). |\n| `xz:action` | Event on the sheet with `{ action }`, the chosen value. Cancel, Escape and a tap outside choose nothing. |\n| `Xsenze.actions(options)` | Builds one from a script: `{ title, message, actions: [{ label, value, icon, danger }], cancel }`. Resolves with the chosen value, or `null`. |\n\nFocus moves to the first choice and comes back to the button that opened the sheet. Keep it to a handful of choices; for settings or a longer form use a bottom sheet.\n",
+ "version": "0.14.0",
+ "files": {
+  "css": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css"
+  ],
+  "js": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js"
+  ]
+ }
+}

@@ -7,6 +7,7 @@
 <title>Lesson player · Components · Xsenze UI Kit</title>
 <meta name="description" content="A course's lessons beside the video: choose a lesson and it plays, mark it as done, and see how many are done. A lesson watched to the end counts as done…">
 <link rel="stylesheet" href="../../dist/xsenze.css">
+<link rel="stylesheet" href="../../dist/xsenze-apps.css">
 <link rel="stylesheet" href="../../dist/xsenze-tools.css">
 <link rel="stylesheet" href="../../dist/xsenze-fx.css">
 <link rel="stylesheet" href="../docs.css">
@@ -45,7 +46,7 @@
 <section class="doc-section" id="lesson-player" data-doc-file="apps">
   <h1>Lesson player</h1>
   <p>A course's lessons beside the video: choose a lesson and it plays, mark it as done, and see how many are done. A lesson watched to the end counts as done and the next one is ready. Progress stays on the learner's device for each course.</p>
-  <p>Its behaviour lives in <code class="xz-code">xsenze-apps.min.js</code>, with the chat and the quiz: load it after the main script. Without it, each lesson in the list is a plain link to its own page.</p>
+  <p>It lives in the apps files, with the chat and the quiz: load <code class="xz-code">xsenze-apps.min.css</code> after the main stylesheet and <code class="xz-code">xsenze-apps.min.js</code> after the main script. Without it, each lesson in the list is a plain link to its own page.</p>
   <div class="doc-example" data-layout="block" data-widths="on">
     <div data-xz-lesson="docs-data-analytics" style="width: 100%">
       <div class="xz-lesson__main">

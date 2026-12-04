@@ -1,0 +1,30 @@
+{
+ "name": "hold-confirm",
+ "type": "component",
+ "title": "Hold to confirm",
+ "family": "Effects › Buttons and fields",
+ "description": "A button that acts only after it is held down, for something hard to undo, such as cancelling a batch.",
+ "needs": [
+  "fx"
+ ],
+ "docs": "https://xsenze-ui.vercel.app/docs/effects/hold-confirm.html",
+ "markdown": "https://xsenze-ui.vercel.app/docs/effects/hold-confirm.md",
+ "examples": [
+  {
+   "title": "Hold to confirm",
+   "html": "<button class=\"xz-btn xz-btn--danger\" type=\"button\" data-xz-hold=\"1500\"><i data-xz-icon=\"trash-2\" data-size=\"sm\"></i>Hold to cancel the batch</button>"
+  }
+ ],
+ "guide": "# Hold to confirm\n\nEffects › Buttons and fields. Page with live previews: https://xsenze-ui.vercel.app/docs/effects/hold-confirm.html\n\nA button that acts only after it is held down, for something hard to undo, such as cancelling a batch. The fill shows how long is left. Enter or Space can be held the same way.\n\n```html\n<button class=\"xz-btn xz-btn--danger\" type=\"button\" data-xz-hold=\"1500\"><i data-xz-icon=\"trash-2\" data-size=\"sm\"></i>Hold to cancel the batch</button>\n```\n\n| Class or attribute | Use |\n| --- | --- |\n| `data-xz-hold` | On a button: how long to hold, in milliseconds (1200). |\n| `xz:hold` | Event when the hold is done; a normal click follows. |\n\nSay \"Hold to …\" in the words, so people know what to do. A short press does nothing. For a choice that also needs words, use a confirm dialog instead.\n",
+ "version": "0.14.0",
+ "files": {
+  "css": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-fx.min.css"
+  ],
+  "js": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-fx.min.js"
+  ]
+ }
+}

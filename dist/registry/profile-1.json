@@ -1,0 +1,20 @@
+{
+ "name": "profile-1",
+ "type": "section",
+ "title": "Profile 1",
+ "family": "Profile",
+ "description": "A person as a profile card with a cover, initials, role, three numbers and two buttons.",
+ "needs": [],
+ "docs": "https://xsenze-ui.vercel.app/docs/sections/profile-1.html",
+ "markdown": "https://xsenze-ui.vercel.app/docs/sections/profile-1.md",
+ "html": "<section class=\"xz-band\" aria-labelledby=\"profile-1-title\">\n  <div class=\"xz-container xz-container--md\">\n    <article class=\"xz-card xz-profile\">\n      <div class=\"xz-profile__cover\"></div>\n      <span class=\"xz-avatar xz-avatar--xl xz-avatar--round xz-profile__avatar\" aria-hidden=\"true\">AK</span>\n      <h2 class=\"xz-profile__name\" id=\"profile-1-title\">Ananya Krishnan</h2>\n      <p class=\"xz-profile__role\">Lead trainer, Data Analytics · Chennai</p>\n      <dl class=\"xz-profile__stats\">\n        <div><dt>Batches</dt><dd>14</dd></div>\n        <div><dt>Students</dt><dd>1,240</dd></div>\n        <div><dt>Rating</dt><dd>4.8</dd></div>\n      </dl>\n      <div class=\"xz-profile__actions\">\n        <a class=\"xz-btn\" href=\"mailto:hello@example.com\"><i data-xz-icon=\"mail\" data-size=\"sm\"></i>Message</a>\n        <a class=\"xz-btn xz-btn--primary\" href=\"#\">See her batches</a>\n      </div>\n    </article>\n  </div>\n</section>",
+ "version": "0.14.0",
+ "files": {
+  "css": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css"
+  ],
+  "js": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js"
+  ]
+ }
+}

@@ -1,10 +1,10 @@
 # Chat and AI
 
-Components › Flows and apps. Needs xsenze-apps.min.js as well as the main files. Page with live previews: https://xsenze-ui.vercel.app/docs/components/chat.html
+Components › Flows and apps. Needs xsenze-apps.min.css and xsenze-apps.min.js as well as the main files. Page with live previews: https://xsenze-ui.vercel.app/docs/components/chat.html
 
 A message list and a prompt box, for a help desk, a mentor chat or an AI assistant. People's messages sit in a filled bubble. Replies read as plain text with the kit's prose styles, so lists, code and links in an answer look right. The kit runs the list and the box; your page sends the message and writes the reply.
 
-The chat and the quiz live in `xsenze-apps.min.js`. Load it after the main script, on the pages that use them.
+The chat and the quiz live in the apps files: load `xsenze-apps.min.css` after the main stylesheet and `xsenze-apps.min.js` after the main script, on the pages that use them.
 
 ```html
 <section class="xz-chat" data-xz-chat aria-label="Course helper" id="chat-demo" style="max-width: 42rem; --xz-chat-height: 24rem; border: 1px solid var(--xz-border); border-radius: var(--xz-radius-surface)">

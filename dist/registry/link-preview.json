@@ -1,0 +1,30 @@
+{
+ "name": "link-preview",
+ "type": "component",
+ "title": "Link preview",
+ "family": "Effects › Parts for pages",
+ "description": "A hover card that shows what a link opens: a picture, a title, a line and the address.",
+ "needs": [
+  "fx"
+ ],
+ "docs": "https://xsenze-ui.vercel.app/docs/effects/link-preview.html",
+ "markdown": "https://xsenze-ui.vercel.app/docs/effects/link-preview.md",
+ "examples": [
+  {
+   "title": "Link preview",
+   "html": "<p class=\"xz-body\">Read about the <span class=\"xz-hovercard\" data-xz-hovercard><a class=\"xz-link\" href=\"#link-preview\">annual science fair</a><span class=\"xz-hovercard__panel xz-linkpreview\"><img src=\"https://xsenze-ui.vercel.app/docs/effects/media/cover-analytics.svg\" alt=\"\"><span class=\"xz-linkpreview__body\"><strong>Science fair 2026</strong><span class=\"xz-small xz-text-muted\">Forty projects, from water filters to a solar oven.</span><span class=\"xz-linkpreview__url\">sunrise.school/news/science-fair</span></span></span></span> before you visit.</p>"
+  }
+ ],
+ "guide": "# Link preview\n\nEffects › Parts for pages. Page with live previews: https://xsenze-ui.vercel.app/docs/effects/link-preview.html\n\nA [hover card](https://xsenze-ui.vercel.app/docs/components/hover-card.html) that shows what a link opens: a picture, a title, a line and the address. It opens after the pointer rests on the link, or on keyboard focus.\n\n```html\n<p class=\"xz-body\">Read about the <span class=\"xz-hovercard\" data-xz-hovercard><a class=\"xz-link\" href=\"#link-preview\">annual science fair</a><span class=\"xz-hovercard__panel xz-linkpreview\"><img src=\"media/cover-analytics.svg\" alt=\"\"><span class=\"xz-linkpreview__body\"><strong>Science fair 2026</strong><span class=\"xz-small xz-text-muted\">Forty projects, from water filters to a solar oven.</span><span class=\"xz-linkpreview__url\">sunrise.school/news/science-fair</span></span></span></span> before you visit.</p>\n```\n\n| Class or attribute | Use |\n| --- | --- |\n| `xz-linkpreview` | On the hover card's panel. |\n| `xz-linkpreview__body` | Holds the title, line and address under the picture. |\n| `xz-linkpreview__url` | The address, in small mono. |\n\nThe preview repeats what the page behind the link says, so nothing is lost on touch screens, where a tap simply follows the link.\n",
+ "version": "0.14.0",
+ "files": {
+  "css": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-fx.min.css"
+  ],
+  "js": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-fx.min.js"
+  ]
+ }
+}

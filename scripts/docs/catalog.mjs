@@ -4,17 +4,20 @@
 //   pages      every whole template, the same way.
 //   classes    the class names each stylesheet defines, for the checker; and the icon names: `icons` built into
 //              the main script, `iconsAll` every name the optional icons file draws (old names included).
+// And dist/registry/: one JSON file per component, section, screen and page (its markup, the files it needs and, for
+// components, its whole Markdown page), with index.json listing them all. AI tools read it from the CDN, and the
+// xsenze mcp server reads it from the package.
 // Written by scripts/docs/build.mjs, so it always matches the templates.
 import fs from 'node:fs';
 import path from 'node:path';
 
 const LINK = /\s(src|href|poster|action)="([^"]*)"/g;
 
-export function buildCatalog(root, splits, urls, version, icons) {
+export function buildCatalog(root, splits, urls, version, icons, sources = {}) {
   const r = (...p) => path.join(root, ...p);
   const read = (p) => fs.readFileSync(r(p), 'utf8').replace(/\r\n/g, '\n');
   const classesOf = (file) => [...new Set([...read(file).matchAll(/\.(xz-[a-z0-9_-]+)/g)].map((m) => m[1]))].sort();
-  const classes = { core: classesOf('dist/xsenze.css'), fx: classesOf('dist/xsenze-fx.css'), tools: classesOf('dist/xsenze-tools.css') };
+  const classes = { core: classesOf('dist/xsenze.css'), fx: classesOf('dist/xsenze-fx.css'), tools: classesOf('dist/xsenze-tools.css'), apps: classesOf('dist/xsenze-apps.css') };
   // Classes the kit's scripts look for or add without a rule of their own. (Not the docs or templates: a typo there
   // must still be caught.)
   const hooks = new Set();
@@ -26,10 +29,11 @@ export function buildCatalog(root, splits, urls, version, icons) {
   };
   scan('src/js', /\.js$/, /['".\s](xz-[a-z0-9_-]+)/g);
   scan('src/blocks', /\.js$/, /['".\s](xz-[a-z0-9_-]+)/g);
-  classes.hooks = [...hooks].filter((c) => !classes.core.includes(c) && !classes.fx.includes(c) && !classes.tools.includes(c) && !/-$/.test(c)).sort();
+  classes.hooks = [...hooks].filter((c) => !classes.core.includes(c) && !classes.fx.includes(c) && !classes.tools.includes(c) && !classes.apps.includes(c) && !/-$/.test(c)).sort();
   const core = new Set(classes.core);
   const fx = new Set(classes.fx.filter((c) => !core.has(c)));
   const tools = new Set(classes.tools.filter((c) => !core.has(c)));
+  const apps = new Set(classes.apps.filter((c) => !core.has(c)));
   const builtIn = new Set(icons);
   const lucide = r('node_modules/lucide-static/icons');
   const iconsAll = fs.existsSync(lucide) ? fs.readdirSync(lucide).filter((f) => f.endsWith('.svg')).map((f) => f.slice(0, -4)).sort() : [...icons];
@@ -49,7 +53,7 @@ export function buildCatalog(root, splits, urls, version, icons) {
     if ([...used].some((c) => tools.has(c))) out.push('tools');
     if (attrs(/data-xz-chart\b/)) out.push('charts');
     if ([...html.matchAll(/data-xz-icon="([^"]+)"/g)].some((m) => !builtIn.has(m[1]))) out.push('icons');
-    if (attrs(/data-xz-(?:chat|prompt|quiz|calendar|tree|editor|lesson|attendance|swipe|pull)\b/)) out.push('apps');
+    if ([...used].some((c) => apps.has(c)) || attrs(/data-xz-(?:chat|prompt|quiz|calendar|tree|editor|lesson|attendance|swipe|pull)\b/)) out.push('apps');
     return out;
   };
   const cut = (tpl, sec) => {
@@ -76,7 +80,84 @@ export function buildCatalog(root, splits, urls, version, icons) {
     const title = (/<title>([^<]*)<\/title>/.exec(html) || [, f])[1];
     pages[f.replace(/\.html$/, '')] = { title, needs: needs(html), html };
   }
-  const catalog = { version, site: urls.site, docs: urls.docs, cdn: urls.cdn, files: { core: ['xsenze.min.css', 'xsenze.min.js'], fx: ['xsenze-fx.min.css', 'xsenze-fx.min.js'], tools: ['xsenze-tools.min.css', 'xsenze-tools.min.js'], charts: ['xsenze-charts.min.js'], apps: ['xsenze-apps.min.js'], icons: ['xsenze-icons.min.js'] }, icons, iconsAll, classes, parts, pages };
+  const catalog = { version, site: urls.site, docs: urls.docs, cdn: urls.cdn, files: { core: ['xsenze.min.css', 'xsenze.min.js'], fx: ['xsenze-fx.min.css', 'xsenze-fx.min.js'], tools: ['xsenze-tools.min.css', 'xsenze-tools.min.js'], charts: ['xsenze-charts.min.js'], apps: ['xsenze-apps.min.css', 'xsenze-apps.min.js'], icons: ['xsenze-icons.min.js'] }, icons, iconsAll, classes, parts, pages };
   fs.writeFileSync(r('dist/catalog.json'), JSON.stringify(catalog));
-  return { parts: Object.keys(parts).length, pages: Object.keys(pages).length };
+  const registry = buildRegistry({ r, read, urls, version, site, catalog, needs, absolute, sources });
+  return { parts: Object.keys(parts).length, pages: Object.keys(pages).length, registry };
+}
+
+// The registry. Components, form fields, tools and effects come from their Markdown copies (docs/<page>/<id>.md, written
+// just before this), so an entry has the same examples and settings as the part's page.
+const AREAS = { components: 'component', forms: 'component', tools: 'component', effects: 'component' };
+const PACK = { tools: 'tools', effects: 'fx' };
+
+function buildRegistry({ r, read, urls, version, site, catalog, needs, absolute, sources }) {
+  const dir = r('dist/registry');
+  fs.rmSync(dir, { recursive: true, force: true });
+  fs.mkdirSync(dir, { recursive: true });
+  const order = ['core', 'charts', 'icons', 'apps', 'tools', 'fx'];
+  const load = (list) => {
+    const packs = ['core', ...order.filter((k) => k !== 'core' && list.includes(k))];
+    const files = packs.flatMap((k) => catalog.files[k] || []);
+    return { css: files.filter((f) => f.endsWith('.css')).map((f) => `${urls.cdn}/${f}`), js: files.filter((f) => f.endsWith('.js')).map((f) => `${urls.cdn}/${f}`) };
+  };
+  const items = [];
+  const taken = new Set();
+  const put = (entry) => {
+    let name = entry.name;
+    if (taken.has(name)) name = `${entry.area}-${name}`;
+    if (taken.has(name)) throw new Error(`registry: two entries are called ${name}`);
+    taken.add(name);
+    const { area, ...rest } = entry;
+    const full = { ...rest, name, version, files: load(rest.needs) };
+    fs.writeFileSync(path.join(dir, `${name}.json`), `${JSON.stringify(full, null, 1)}\n`);
+    items.push({ name, type: full.type, title: full.title, family: full.family, description: full.description, needs: full.needs, url: `${urls.cdn}/registry/${name}.json` });
+  };
+  const mdUrl = (area, id) => (fs.existsSync(r(`docs/${area}/${id}.md`)) ? `${urls.docs}${area}/${id}.md` : undefined);
+
+  for (const area of Object.keys(AREAS)) {
+    const src = sources[area];
+    if (!src) continue;
+    for (const fam of src.families) {
+      if (fam.id === 'family-start-here') continue;
+      for (const p of fam.parts) {
+        const file = `docs/${area}/${p.id}.md`;
+        if (!fs.existsSync(r(file))) continue;
+        const md = read(file);
+        // Each ```html block, with the heading above it as its title.
+        const examples = [];
+        let heading = p.title;
+        for (const m of md.matchAll(/^(#{2,4}) (.+)$|^```html\n([\s\S]*?)\n```$/gm)) {
+          if (m[2]) heading = m[2].trim();
+          else examples.push({ title: heading, html: absolute(m[3], `docs/${area}`) });
+        }
+        const list = new Set(needs(examples.map((e) => e.html).join('\n')));
+        if (p.file) list.add(p.file);
+        if (PACK[area]) list.add(PACK[area]);
+        put({ area, name: p.id, type: AREAS[area], title: p.title, family: `${src.key === 'components' ? '' : `${area[0].toUpperCase()}${area.slice(1)} › `}${fam.label}`, description: p.blurb, needs: [...list], docs: `${urls.docs}${area}/${p.id}.html`, markdown: mdUrl(area, p.id), examples, guide: md });
+      }
+    }
+  }
+  for (const [id, p] of Object.entries(catalog.parts)) {
+    const area = p.kind === 'section' ? 'sections' : 'screens';
+    put({ area, name: id, type: p.kind, title: p.title, family: p.family, description: p.about, needs: p.needs, docs: p.docs, markdown: mdUrl(area, id), html: p.html });
+  }
+  for (const [id, p] of Object.entries(catalog.pages)) put({ area: 'page', name: id, type: 'page', title: p.title, family: 'Templates', description: `A whole page to start from: ${p.title}.`, needs: p.needs, docs: `${site}templates/${id}.html`, html: p.html });
+
+  const guideFile = r('docs/ai/xsenze-skill.md');
+  const index = {
+    name: 'xsenze-ui',
+    version,
+    about: 'Every component, section, app screen and page of the Xsenze UI Kit. Each entry links to its own JSON file: its markup, the files it needs, and for components the whole Markdown page with settings.',
+    docs: urls.docs,
+    cdn: urls.cdn,
+    llms: `${urls.docs}llms.txt`,
+    files: catalog.files,
+    tokens: { css: `${urls.cdn}/tokens/tokens.css`, json: `${urls.cdn}/tokens/tokens.json`, dtcg: `${urls.cdn}/tokens/tokens.dtcg.json` },
+    setup: load([]),
+    guide: fs.existsSync(guideFile) ? read('docs/ai/xsenze-skill.md') : '',
+    items,
+  };
+  fs.writeFileSync(path.join(dir, 'index.json'), `${JSON.stringify(index, null, 1)}\n`);
+  return items.length;
 }

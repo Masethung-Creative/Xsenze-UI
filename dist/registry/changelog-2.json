@@ -1,0 +1,20 @@
+{
+ "name": "changelog-2",
+ "type": "section",
+ "title": "Changelog 2",
+ "family": "Changelog",
+ "description": "The latest three changes as cards with a badge, a date and a link to read more.",
+ "needs": [],
+ "docs": "https://xsenze-ui.vercel.app/docs/sections/changelog-2.html",
+ "markdown": "https://xsenze-ui.vercel.app/docs/sections/changelog-2.md",
+ "html": "<section class=\"xz-band xz-band--muted\" aria-labelledby=\"changelog-2-title\">\n  <div class=\"xz-container\">\n    <header class=\"xz-band__header\">\n      <p class=\"xz-overline\">Latest updates</p>\n      <h2 class=\"xz-band__title\" id=\"changelog-2-title\">New this <em>month.</em></h2>\n    </header>\n    <div class=\"xz-grid\">\n      <article class=\"xz-card xz-card--interactive xz-col-12 xz-col-md-4\">\n        <div class=\"xz-card__body xz-stack xz-gap-3\">\n          <div class=\"xz-row xz-row--between\"><span class=\"xz-badge xz-badge--success\">New</span><time class=\"xz-small xz-text-muted\">Nov 2026</time></div>\n          <h3 class=\"xz-card__title\">Report cards for state boards</h3>\n          <p class=\"xz-text-muted\" style=\"margin: 0\">Marks entered once now print as the report card your board asks for, in English or the state language.</p>\n          <a class=\"xz-link xz-link--standalone\" href=\"#\">Read more</a>\n        </div>\n      </article>\n      <article class=\"xz-card xz-card--interactive xz-col-12 xz-col-md-4\">\n        <div class=\"xz-card__body xz-stack xz-gap-3\">\n          <div class=\"xz-row xz-row--between\"><span class=\"xz-badge xz-badge--info\">Better</span><time class=\"xz-small xz-text-muted\">Oct 2026</time></div>\n          <h3 class=\"xz-card__title\">Faster fee screen</h3>\n          <p class=\"xz-text-muted\" style=\"margin: 0\">The dues list opens in under a second for schools with 5,000 students.</p>\n          <a class=\"xz-link xz-link--standalone\" href=\"#\">Read more</a>\n        </div>\n      </article>\n      <article class=\"xz-card xz-card--interactive xz-col-12 xz-col-md-4\">\n        <div class=\"xz-card__body xz-stack xz-gap-3\">\n          <div class=\"xz-row xz-row--between\"><span class=\"xz-badge xz-badge--warning\">Fixed</span><time class=\"xz-small xz-text-muted\">Sep 2026</time></div>\n          <h3 class=\"xz-card__title\">Late fees on holidays</h3>\n          <p class=\"xz-text-muted\" style=\"margin: 0\">Late fees no longer start on a bank holiday.</p>\n          <a class=\"xz-link xz-link--standalone\" href=\"#\">Read more</a>\n        </div>\n      </article>\n    </div>\n  </div>\n</section>",
+ "version": "0.14.0",
+ "files": {
+  "css": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css"
+  ],
+  "js": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js"
+  ]
+ }
+}

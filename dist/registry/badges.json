@@ -1,0 +1,50 @@
+{
+ "name": "badges",
+ "type": "component",
+ "title": "Badges, tags, chips",
+ "family": "Labels and status",
+ "description": "Three small labels with three different jobs.",
+ "needs": [],
+ "docs": "https://xsenze-ui.vercel.app/docs/components/badges.html",
+ "markdown": "https://xsenze-ui.vercel.app/docs/components/badges.md",
+ "examples": [
+  {
+   "title": "Badges, tags, chips",
+   "html": "<span class=\"xz-badge xz-badge--success\">Paid</span>"
+  },
+  {
+   "title": "Badges",
+   "html": "<span class=\"xz-badge\">Draft</span>\n<span class=\"xz-badge xz-badge--accent\">New</span>\n<span class=\"xz-badge xz-badge--success\">Paid</span>\n<span class=\"xz-badge xz-badge--warning\">Due in 3 days</span>\n<span class=\"xz-badge xz-badge--danger\">Overdue</span>\n<span class=\"xz-badge xz-badge--info\">In review</span>\n<span class=\"xz-badge xz-badge--solid\">Pro</span>"
+  },
+  {
+   "title": "Badges",
+   "html": "<span class=\"xz-badge xz-badge--dot xz-badge--success\">Active</span>\n<span class=\"xz-badge xz-badge--dot xz-badge--warning\">On hold</span>\n<span class=\"xz-badge xz-badge--dot xz-badge--danger\">Suspended</span>\n<span class=\"xz-badge xz-badge--dot\">Archived</span>\n<span class=\"xz-badge xz-badge--count xz-badge--solid\">8</span>\n<span class=\"xz-badge xz-badge--count\">24</span>\n<span class=\"xz-badge xz-badge--count xz-badge--danger\">99+</span>"
+  },
+  {
+   "title": "Tags",
+   "html": "<span class=\"xz-tag\">python</span>\n<span class=\"xz-tag\">data-science</span>\n<span class=\"xz-tag\"><i data-xz-icon=\"tag\" data-size=\"xs\"></i>beginner</span>\n<a class=\"xz-tag\" href=\"#badges\">weekend-batch</a>"
+  },
+  {
+   "title": "Chips",
+   "html": "<button class=\"xz-chip\" type=\"button\" aria-pressed=\"true\">All</button>\n<button class=\"xz-chip\" type=\"button\" aria-pressed=\"false\">Live classes</button>\n<button class=\"xz-chip\" type=\"button\" aria-pressed=\"false\">Recorded</button>\n<button class=\"xz-chip\" type=\"button\" aria-pressed=\"false\"><i data-xz-icon=\"star\" data-size=\"sm\"></i>Top rated</button>\n<button class=\"xz-chip\" type=\"button\" disabled>Offline</button>"
+  },
+  {
+   "title": "Chips",
+   "html": "<span class=\"xz-chip\">Bengaluru <button class=\"xz-chip__remove\" type=\"button\" data-xz-dismiss aria-label=\"Remove Bengaluru\"><i data-xz-icon=\"x\" data-size=\"xs\"></i></button></span>\n<span class=\"xz-chip\">Chennai <button class=\"xz-chip__remove\" type=\"button\" data-xz-dismiss aria-label=\"Remove Chennai\"><i data-xz-icon=\"x\" data-size=\"xs\"></i></button></span>\n<span class=\"xz-chip\">Fee under ₹25,000 <button class=\"xz-chip__remove\" type=\"button\" data-xz-dismiss aria-label=\"Remove fee filter\"><i data-xz-icon=\"x\" data-size=\"xs\"></i></button></span>"
+  },
+  {
+   "title": "Keyboard keys",
+   "html": "<kbd class=\"xz-kbd\">Esc</kbd>\n<kbd class=\"xz-kbd\">Enter</kbd>\n<span class=\"xz-kbd-group\"><kbd class=\"xz-kbd\">Ctrl</kbd>+<kbd class=\"xz-kbd\">K</kbd></span>\n<span class=\"xz-kbd-group\"><kbd class=\"xz-kbd\">Shift</kbd>+<kbd class=\"xz-kbd\">Enter</kbd></span>\n<span class=\"xz-small\">Press <kbd class=\"xz-kbd\">/</kbd> to search</span>"
+  }
+ ],
+ "guide": "# Badges, tags, chips\n\nComponents › Labels and status. Page with live previews: https://xsenze-ui.vercel.app/docs/components/badges.html\n\nThree small labels with three different jobs. A **badge** shows status and cannot be clicked. A **tag** names a category. A **chip** is a control: it can be selected or removed.\n\n```html\n<span class=\"xz-badge xz-badge--success\">Paid</span>\n```\n\n## Every status mark\n\n## Badges\n\nNever rely on colour alone. The text carries the meaning; the colour supports it.\n\n```html\n<span class=\"xz-badge\">Draft</span>\n<span class=\"xz-badge xz-badge--accent\">New</span>\n<span class=\"xz-badge xz-badge--success\">Paid</span>\n<span class=\"xz-badge xz-badge--warning\">Due in 3 days</span>\n<span class=\"xz-badge xz-badge--danger\">Overdue</span>\n<span class=\"xz-badge xz-badge--info\">In review</span>\n<span class=\"xz-badge xz-badge--solid\">Pro</span>\n```\n\n```html\n<span class=\"xz-badge xz-badge--dot xz-badge--success\">Active</span>\n<span class=\"xz-badge xz-badge--dot xz-badge--warning\">On hold</span>\n<span class=\"xz-badge xz-badge--dot xz-badge--danger\">Suspended</span>\n<span class=\"xz-badge xz-badge--dot\">Archived</span>\n<span class=\"xz-badge xz-badge--count xz-badge--solid\">8</span>\n<span class=\"xz-badge xz-badge--count\">24</span>\n<span class=\"xz-badge xz-badge--count xz-badge--danger\">99+</span>\n```\n\n## Tags\n\n```html\n<span class=\"xz-tag\">python</span>\n<span class=\"xz-tag\">data-science</span>\n<span class=\"xz-tag\"><i data-xz-icon=\"tag\" data-size=\"xs\"></i>beginner</span>\n<a class=\"xz-tag\" href=\"#badges\">weekend-batch</a>\n```\n\n## Chips\n\nA toggle chip is a `button` with `aria-pressed`. A removable chip is a `span` with a remove button inside.\n\n```html\n<button class=\"xz-chip\" type=\"button\" aria-pressed=\"true\">All</button>\n<button class=\"xz-chip\" type=\"button\" aria-pressed=\"false\">Live classes</button>\n<button class=\"xz-chip\" type=\"button\" aria-pressed=\"false\">Recorded</button>\n<button class=\"xz-chip\" type=\"button\" aria-pressed=\"false\"><i data-xz-icon=\"star\" data-size=\"sm\"></i>Top rated</button>\n<button class=\"xz-chip\" type=\"button\" disabled>Offline</button>\n```\n\n```html\n<span class=\"xz-chip\">Bengaluru <button class=\"xz-chip__remove\" type=\"button\" data-xz-dismiss aria-label=\"Remove Bengaluru\"><i data-xz-icon=\"x\" data-size=\"xs\"></i></button></span>\n<span class=\"xz-chip\">Chennai <button class=\"xz-chip__remove\" type=\"button\" data-xz-dismiss aria-label=\"Remove Chennai\"><i data-xz-icon=\"x\" data-size=\"xs\"></i></button></span>\n<span class=\"xz-chip\">Fee under ₹25,000 <button class=\"xz-chip__remove\" type=\"button\" data-xz-dismiss aria-label=\"Remove fee filter\"><i data-xz-icon=\"x\" data-size=\"xs\"></i></button></span>\n```\n\n## Keyboard keys\n\nShow a key or a shortcut with `kbd.xz-kbd`. Keys pressed together go in `xz-kbd-group` with a plus between them. Write the key as it is printed on the keyboard.\n\n```html\n<kbd class=\"xz-kbd\">Esc</kbd>\n<kbd class=\"xz-kbd\">Enter</kbd>\n<span class=\"xz-kbd-group\"><kbd class=\"xz-kbd\">Ctrl</kbd>+<kbd class=\"xz-kbd\">K</kbd></span>\n<span class=\"xz-kbd-group\"><kbd class=\"xz-kbd\">Shift</kbd>+<kbd class=\"xz-kbd\">Enter</kbd></span>\n<span class=\"xz-small\">Press <kbd class=\"xz-kbd\">/</kbd> to search</span>\n```\n\n| Class or attribute | What it does |\n| --- | --- |\n| `xz-kbd` `xz-kbd-group` | A key on `kbd`, and keys pressed together. |\n| `xz-badge` | Neutral status. Colours: `--accent` `--success` `--warning` `--danger` `--info` `--solid`. |\n| `xz-badge--dot` `xz-badge--count` | Leading dot. Centred number. |\n| `xz-tag` | Monospace category label. Use `a` to make it a link. |\n| `xz-chip` + `aria-pressed` | Toggle chip. The script flips `aria-pressed` on click. |\n| `xz-chip__remove` + `data-xz-dismiss` | Removes the chip from the page. |\n",
+ "version": "0.14.0",
+ "files": {
+  "css": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css"
+  ],
+  "js": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js"
+  ]
+ }
+}

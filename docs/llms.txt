@@ -11,6 +11,8 @@ Version 0.14.0. Add the main files from the CDN:
 
 Parts are plain HTML with `xz-` classes and `data-xz-` attributes; the script starts them when the page loads (call `Xsenze.init(root)` after adding markup later). Some parts need an optional pair of files as well, named in their entry: `xsenze-tools`, `xsenze-fx`, `xsenze-charts` or `xsenze-apps`. Each link below is a Markdown copy of the part's page, with its markup and settings.
 
+The same parts are JSON files in the registry (https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/index.json lists them), and the kit's MCP server (`npx -y -p github:Masethung-Creative/Xsenze-UI#v0.14.0 xsenze mcp`) lets a coding tool search them, read them and check a page: https://xsenze-ui.vercel.app/docs/ai.html.
+
 ## Guides
 
 - [Get started](https://xsenze-ui.vercel.app/docs/getting-started.md): Two files give you everything: one stylesheet and one script. Link them from the CDN, install them with npm, or copy them into your project. There is no build step for HTML and PHP projects.
@@ -119,9 +121,9 @@ Parts are plain HTML with `xz-` classes and `data-xz-` attributes; the script st
 
 - [Table](https://xsenze-ui.vercel.app/docs/components/table.md): Use a table to compare rows of the same kind of data.
 - [Charts](https://xsenze-ui.vercel.app/docs/components/charts.md): Bar, line, area, donut, pie, radar and radial charts, and for business screens bars with a line, funnel, waterfall, gauge, heatmap and cohort, calendar, scatter and bubble, treemap and sankey, drawn from a table in the page. (Charts file)
-- [Calendar](https://xsenze-ui.vercel.app/docs/components/calendar.md): It lives in xsenze-apps.min.js, with the chat and the quiz: load it after the main script on the pages that use it. (Apps file)
+- [Calendar](https://xsenze-ui.vercel.app/docs/components/calendar.md): It lives in the apps files, with the chat and the quiz: load xsenze-apps.min.css after the main stylesheet and xsenze-apps.min.js after the main script, on the pages that use it. (Apps file)
 - [Timeline](https://xsenze-ui.vercel.app/docs/components/timeline.md): What happened, in order: a learner's activity, an application's progress, an order's history.
-- [Tree view](https://xsenze-ui.vercel.app/docs/components/tree-view.md): It lives in xsenze-apps.min.js, with the chat and the quiz: load it after the main script on the pages that use it. (Apps file)
+- [Tree view](https://xsenze-ui.vercel.app/docs/components/tree-view.md): It lives in the apps files, with the chat and the quiz: load xsenze-apps.min.css after the main stylesheet and xsenze-apps.min.js after the main script, on the pages that use it. (Apps file)
 
 ### Media
 
@@ -173,7 +175,7 @@ Parts are plain HTML with `xz-` classes and `data-xz-` attributes; the script st
 
 - [One-time code](https://xsenze-ui.vercel.app/docs/forms/otp.md): One box per digit.
 - [Tag input](https://xsenze-ui.vercel.app/docs/forms/tags.md): Type a word and press Enter or comma to add it.
-- [Rich text editor](https://xsenze-ui.vercel.app/docs/forms/editor.md): It lives in xsenze-apps.min.js, with the chat and the quiz: load it after the main script on the pages that use it. (Apps file)
+- [Rich text editor](https://xsenze-ui.vercel.app/docs/forms/editor.md): It lives in the apps files, with the chat and the quiz: load xsenze-apps.min.css after the main stylesheet and xsenze-apps.min.js after the main script, on the pages that use it. (Apps file)
 
 ### Files
 

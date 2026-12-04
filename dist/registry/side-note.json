@@ -1,0 +1,34 @@
+{
+ "name": "side-note",
+ "type": "component",
+ "title": "Side note",
+ "family": "Effects › Notes and marks",
+ "description": "A short block of words with a dotted line down its start edge and a small arrow head at each end, for an \"about\" paragraph beside a picture.",
+ "needs": [
+  "fx"
+ ],
+ "docs": "https://xsenze-ui.vercel.app/docs/effects/side-note.html",
+ "markdown": "https://xsenze-ui.vercel.app/docs/effects/side-note.md",
+ "examples": [
+  {
+   "title": "Side note",
+   "html": "<aside class=\"xz-sidenote\" aria-labelledby=\"sn-label\" style=\"margin-inline: auto\">\n  <p class=\"xz-sidenote__label\" id=\"sn-label\">About the studio</p>\n  <p class=\"xz-sidenote__lead\">We design and build websites people remember.</p>\n  <p>Most sites either look striking or work well. Ours do both, with motion that stays smooth on every phone.</p>\n  <a class=\"xz-link--prompt\" href=\"#side-note\">Learn more</a>\n</aside>"
+  },
+  {
+   "title": "On a picture",
+   "html": "<div class=\"xz-crt xz-crt--soft\" style=\"aspect-ratio: 16 / 9; max-width: 44rem\">\n  <img src=\"https://xsenze-ui.vercel.app/docs/effects/assets/photos/night-street.jpg\" alt=\"\" loading=\"lazy\">\n  <div class=\"xz-crt__over xz-crt__over--start\">\n    <aside class=\"xz-sidenote\" aria-label=\"Who we work with\">\n      <p class=\"xz-sidenote__label\">Who we work with</p>\n      <p>Schools, colleges and the people who teach in them, in every Indian language.</p>\n      <a class=\"xz-link--prompt\" href=\"#side-note--on-a-picture\">Learn more</a>\n    </aside>\n  </div>\n</div>"
+  }
+ ],
+ "guide": "# Side note\n\nEffects › Notes and marks. Page with live previews: https://xsenze-ui.vercel.app/docs/effects/side-note.html\n\nA short block of words with a dotted line down its start edge and a small arrow head at each end, for an \"about\" paragraph beside a picture. A label, a lead line, the text and a prompt link fit inside.\n\n```html\n<aside class=\"xz-sidenote\" aria-labelledby=\"sn-label\" style=\"margin-inline: auto\">\n  <p class=\"xz-sidenote__label\" id=\"sn-label\">About the studio</p>\n  <p class=\"xz-sidenote__lead\">We design and build websites people remember.</p>\n  <p>Most sites either look striking or work well. Ours do both, with motion that stays smooth on every phone.</p>\n  <a class=\"xz-link--prompt\" href=\"#side-note\">Learn more</a>\n</aside>\n```\n\n## On a picture\n\n```html\n<div class=\"xz-crt xz-crt--soft\" style=\"aspect-ratio: 16 / 9; max-width: 44rem\">\n  <img src=\"assets/photos/night-street.jpg\" alt=\"\" loading=\"lazy\">\n  <div class=\"xz-crt__over xz-crt__over--start\">\n    <aside class=\"xz-sidenote\" aria-label=\"Who we work with\">\n      <p class=\"xz-sidenote__label\">Who we work with</p>\n      <p>Schools, colleges and the people who teach in them, in every Indian language.</p>\n      <a class=\"xz-link--prompt\" href=\"#side-note--on-a-picture\">Learn more</a>\n    </aside>\n  </div>\n</div>\n```\n",
+ "version": "0.14.0",
+ "files": {
+  "css": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-fx.min.css"
+  ],
+  "js": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-fx.min.js"
+  ]
+ }
+}

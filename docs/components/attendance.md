@@ -1,10 +1,10 @@
 # Attendance grid
 
-Components › Learning. Needs xsenze-apps.min.js as well as the main files. Page with live previews: https://xsenze-ui.vercel.app/docs/components/attendance.html
+Components › Learning. Needs xsenze-apps.min.css and xsenze-apps.min.js as well as the main files. Page with live previews: https://xsenze-ui.vercel.app/docs/components/attendance.html
 
 A class's attendance for the week: each cell is Present, Absent, Late or not marked yet. Click a cell to go round them, or type P, A or L. The share present for each student updates as you mark, and the grid posts with a normal form.
 
-Its behaviour lives in `xsenze-apps.min.js`, with the chat and the quiz: load it after the main script. Without it, the table shows the letters as they are.
+It lives in the apps files, with the chat and the quiz: load `xsenze-apps.min.css` after the main stylesheet and `xsenze-apps.min.js` after the main script. Without it, the table shows the letters as they are.
 
 ```html
 <div class="xz-table-wrap" style="width: 100%">

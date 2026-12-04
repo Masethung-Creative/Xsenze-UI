@@ -1,0 +1,30 @@
+{
+ "name": "shine",
+ "type": "component",
+ "title": "Shine",
+ "family": "Effects › Text",
+ "description": "A band of light that runs across a heading now and then, to draw the eye to one line.",
+ "needs": [
+  "fx"
+ ],
+ "docs": "https://xsenze-ui.vercel.app/docs/effects/shine.html",
+ "markdown": "https://xsenze-ui.vercel.app/docs/effects/shine.md",
+ "examples": [
+  {
+   "title": "Shine",
+   "html": "<p class=\"xz-shine xz-h1\" style=\"margin: 0\">Admissions open</p>"
+  }
+ ],
+ "guide": "# Shine\n\nEffects › Text. Page with live previews: https://xsenze-ui.vercel.app/docs/effects/shine.html\n\nA band of light that runs across a heading now and then, to draw the eye to one line.\n\n```html\n<p class=\"xz-shine xz-h1\" style=\"margin: 0\">Admissions open</p>\n```\n\n| Class or attribute | Use |\n| --- | --- |\n| `xz-shine` | On a heading or short line of text. |\n\nWith less motion, or in forced colours, the text shows plainly.\n",
+ "version": "0.14.0",
+ "files": {
+  "css": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-fx.min.css"
+  ],
+  "js": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-fx.min.js"
+  ]
+ }
+}

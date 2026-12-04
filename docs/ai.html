@@ -21,8 +21,67 @@
 <header class="doc-hero">
   <p class="xz-overline">For AI tools</p>
   <h1 class="xz-h1">Help your coding tool build with the kit</h1>
-  <p class="xz-lead">Plain Markdown files to hand to an AI coding tool. Start with the setup file, then add a look for the style, a brief for the kind of site, or a recipe that lists the sections of a whole page in order. Copy for AI puts a file on your clipboard, ready to paste.</p>
+  <p class="xz-lead">Connect your coding tool to the kit's MCP server, so it can look up parts and check its own work. Or hand it plain Markdown files: the setup file first, then a look for the style, a brief for the kind of site, or a recipe that lists the sections of a whole page in order.</p>
 </header>
+
+<section class="doc-section" id="mcp">
+  <h2>Connect your coding tool</h2>
+  <p>The kit comes with an MCP server: <code class="xz-code">xsenze mcp</code>. Once your coding tool is connected, it can search every component, section, app screen and page, read the markup and settings of the one it needs, find icons and tokens, and check the page before handing it back. It runs on your computer from the kit's own files, so it works offline and always matches the version you use.</p>
+  <h3 id="mcp-claude-code">Claude Code</h3>
+  <pre class="doc-snippet" data-lang="text">
+    claude mcp add xsenze -- npx -y -p __XZ_NPM__ xsenze mcp
+  </pre>
+  <h3 id="mcp-vs-code">VS Code</h3>
+  <p>In <code class="xz-code">.vscode/mcp.json</code>:</p>
+  <pre class="doc-snippet" data-lang="text">
+    {
+      "servers": {
+        "xsenze": {
+          "type": "stdio",
+          "command": "npx",
+          "args": ["-y", "-p", "__XZ_NPM__", "xsenze", "mcp"]
+        }
+      }
+    }
+  </pre>
+  <h3 id="mcp-other">Other tools</h3>
+  <p>Tools that keep their servers in an <code class="xz-code">mcpServers</code> list take the same command:</p>
+  <pre class="doc-snippet" data-lang="text">
+    {
+      "mcpServers": {
+        "xsenze": {
+          "command": "npx",
+          "args": ["-y", "-p", "__XZ_NPM__", "xsenze", "mcp"]
+        }
+      }
+    }
+  </pre>
+  <p>If the kit is already installed in your project with npm, the command is just <code class="xz-code">npx xsenze mcp</code>. Node.js 18 or later and Git are needed, because npm fetches the kit from its GitHub release.</p>
+  <h3 id="mcp-tools">What the tool can do</h3>
+  <div class="doc-table-wrap"><table class="doc-table">
+    <thead><tr><th>Tool</th><th>What it gives back</th></tr></thead>
+    <tbody>
+      <tr><td><code class="xz-code">get_setup</code></td><td>The files to load for this version, the optional packs, how classes, attributes, tokens and themes work, and the checks to run. The tool reads it once, first.</td></tr>
+      <tr><td><code class="xz-code">search_parts</code></td><td>Components, sections, app screens and whole pages that match some words, such as "pricing" or "date picker", each with a line about it and the optional files it needs.</td></tr>
+      <tr><td><code class="xz-code">get_part</code></td><td>One part by name: the lines to put in <code class="xz-code">&lt;head&gt;</code>, and its markup. For components, every example with its settings, attributes, events and keys.</td></tr>
+      <tr><td><code class="xz-code">find_icons</code></td><td>Icon names by meaning, such as "money" or "warning", and which of them need the icons file.</td></tr>
+      <tr><td><code class="xz-code">get_tokens</code></td><td>The CSS variables for colour, type, space, corners and motion, with their light and dark values.</td></tr>
+      <tr><td><code class="xz-code">check_page</code></td><td>The same checks as <code class="xz-code">xsenze check</code>: class names the kit does not have, unknown icons, missing labels and alt text, repeated ids, low contrast and files the page forgets to load.</td></tr>
+    </tbody>
+  </table></div>
+  <p>Every tool only reads. It never changes a file in your project.</p>
+</section>
+
+<section class="doc-section" id="registry">
+  <h2>Parts as JSON</h2>
+  <p>Every component, section, app screen and page also has its own JSON file, for tools and scripts that read the kit without the MCP server. <a class="xz-link" href="__XZ_CDN__/registry/index.json">registry/index.json</a> lists them all with a line about each and the address of its file. Each file holds the part's markup (for components, every example and the whole settings page), the optional files it needs and the lines to load them.</p>
+  <pre class="doc-snippet" data-lang="text">
+    __XZ_CDN__/registry/index.json
+    __XZ_CDN__/registry/accordion.json
+    __XZ_CDN__/registry/hero-3.json
+  </pre>
+  <p>The design tokens are in the Design Tokens format too, ready for design tools and token converters: <a class="xz-link" href="__XZ_CDN__/tokens/tokens.dtcg.json">tokens/tokens.dtcg.json</a>. The same files are in the npm package, under <code class="xz-code">dist/registry</code> and <code class="xz-code">dist/tokens</code>.</p>
+</section>
 
 <section class="doc-section" id="kit">
   <h2>The kit</h2>

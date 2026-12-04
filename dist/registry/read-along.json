@@ -1,0 +1,30 @@
+{
+ "name": "read-along",
+ "type": "component",
+ "title": "Read along",
+ "family": "Effects › Scroll and sound",
+ "description": "A paragraph whose lines brighten from top to bottom as it moves up the screen, for one strong statement on a page.",
+ "needs": [
+  "fx"
+ ],
+ "docs": "https://xsenze-ui.vercel.app/docs/effects/read-along.html",
+ "markdown": "https://xsenze-ui.vercel.app/docs/effects/read-along.md",
+ "examples": [
+  {
+   "title": "Read along",
+   "html": "<div data-xz-scroller style=\"width: 100%; height: 24rem; overflow-y: auto; border: 1px solid var(--xz-border); border-radius: var(--xz-radius-surface)\">\n  <div style=\"padding: 18rem var(--xz-space-6)\"><p class=\"xz-h3 xz-readalong\" style=\"margin: 0\">We started with one classroom and twelve children. Today the school has nine hundred, and every one of them is still known by name.</p></div>\n</div>"
+  }
+ ],
+ "guide": "# Read along\n\nEffects › Scroll and sound. Page with live previews: https://xsenze-ui.vercel.app/docs/effects/read-along.html\n\nA paragraph whose lines brighten from top to bottom as it moves up the screen, for one strong statement on a page.\n\n```html\n<div data-xz-scroller style=\"width: 100%; height: 24rem; overflow-y: auto; border: 1px solid var(--xz-border); border-radius: var(--xz-radius-surface)\">\n  <div style=\"padding: 18rem var(--xz-space-6)\"><p class=\"xz-h3 xz-readalong\" style=\"margin: 0\">We started with one classroom and twelve children. Today the school has nine hundred, and every one of them is still known by name.</p></div>\n</div>\n```\n\n| Class or attribute | Use |\n| --- | --- |\n| `xz-readalong` | On a paragraph or heading. |\n\nWith less motion, or where the browser cannot time animation to scrolling, the text shows at full strength.\n",
+ "version": "0.14.0",
+ "files": {
+  "css": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-fx.min.css"
+  ],
+  "js": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-fx.min.js"
+  ]
+ }
+}

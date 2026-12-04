@@ -1,0 +1,2940 @@
+{
+ "name": "xsenze-ui",
+ "version": "0.14.0",
+ "about": "Every component, section, app screen and page of the Xsenze UI Kit. Each entry links to its own JSON file: its markup, the files it needs, and for components the whole Markdown page with settings.",
+ "docs": "https://xsenze-ui.vercel.app/docs/",
+ "cdn": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist",
+ "llms": "https://xsenze-ui.vercel.app/docs/llms.txt",
+ "files": {
+  "core": [
+   "xsenze.min.css",
+   "xsenze.min.js"
+  ],
+  "fx": [
+   "xsenze-fx.min.css",
+   "xsenze-fx.min.js"
+  ],
+  "tools": [
+   "xsenze-tools.min.css",
+   "xsenze-tools.min.js"
+  ],
+  "charts": [
+   "xsenze-charts.min.js"
+  ],
+  "apps": [
+   "xsenze-apps.min.css",
+   "xsenze-apps.min.js"
+  ],
+  "icons": [
+   "xsenze-icons.min.js"
+  ]
+ },
+ "tokens": {
+  "css": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/tokens/tokens.css",
+  "json": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/tokens/tokens.json",
+  "dtcg": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/tokens/tokens.dtcg.json"
+ },
+ "setup": {
+  "css": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css"
+  ],
+  "js": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js"
+  ]
+ },
+ "guide": "# Xsenze skill\n\n> Teaches an AI coding tool to build with the Xsenze UI Kit correctly on the first try: the files, the class and attribute names, tokens, themes and the checks to run.\n\nGive this file to your coding tool before you ask it for a page. Then add a look, a brief or a recipe from the same kit.\n\n## Load the kit\n\n- Every page needs one stylesheet and one script: `xsenze.min.css` and `xsenze.min.js` (with `defer`). Copy the current lines from https://xsenze-ui.vercel.app/docs/getting-started.md.\n- Some parts need an optional pair as well. Each part's page says which: `xsenze-charts` (charts), `xsenze-icons` (any icon beyond the common ones in the main script; see the Icons page), `xsenze-apps` (chat, quiz, lesson player, attendance grid, swipe actions, pull to refresh, calendar month view, tree view, rich text editor), `xsenze-tools` (panels, colour, maths, print) or `xsenze-fx` (effects).\n- No build step. Markup added after the page loads starts with `Xsenze.init(root)`.\n\n## Write markup the kit's way\n\n- Look up each part in the index before writing it: https://xsenze-ui.vercel.app/docs/llms.txt. Every link there is a Markdown copy with the part's markup and settings. Copy that markup, then change the words.\n- Classes start with `xz-` and follow block, element, modifier: `xz-card`, `xz-card__body`, `xz-btn--primary`.\n- Behaviour is switched on with `data-xz-` attributes, such as `data-xz-table`, `data-xz-reveal` or `data-xz-theme-toggle`. Do not write your own script for something a part already does.\n- Use real elements: `button` for actions, `a` for links, `label` for every field, `table` for tables. Keep the `aria-` attributes from the part's markup.\n\n## Colour, type and space\n\n- Never type a colour, size or font into a component. Use the tokens: `var(--xz-text)`, `var(--xz-surface)`, `var(--xz-accent)`, `var(--xz-space-4)`, `var(--xz-radius-surface)`. The list is in https://xsenze-ui.vercel.app/docs/theming.md.\n- Brand colours go in a separate stylesheet after the kit's, with a value for the light and the dark theme for each token you change.\n- Set `data-theme=\"light\"`, `\"dark\"` or `\"auto\"` on `html`. A dark band on a light page is `data-theme=\"dark\"` on that band, with `background: var(--xz-bg)`.\n\n## For India\n\n- Money with `₹` and lakh and crore grouping, dates day first (`DD/MM/YYYY` or `1 Dec 2026`), mobile numbers as `+91` and ten digits. `Xsenze.format` has the helpers.\n- Keep Noto Sans in the font stack when the page has Indian-language text.\n\n## Before you hand the page back\n\n1. Every field has a label, every icon-only button has an `aria-label`, every image has `alt`.\n2. Text keeps 4.5:1 contrast in both themes. Do not put light grey text on white.\n3. The page works at 390px wide with no sideways scroll.\n4. Motion stops with \"reduce motion\": the kit's parts already do, so do not add your own animation without the same check.\n5. Forms post as plain HTML forms: set `action`, `method` and each field's `name`.\n",
+ "items": [
+  {
+   "name": "buttons",
+   "type": "component",
+   "title": "Buttons",
+   "family": "Actions",
+   "description": "Use a button for an action and a link for navigation.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/buttons.json"
+  },
+  {
+   "name": "links",
+   "type": "component",
+   "title": "Links and dividers",
+   "family": "Actions",
+   "description": "Links take people somewhere; they are underlined so they do not depend on colour.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/links.json"
+  },
+  {
+   "name": "prompt-link",
+   "type": "component",
+   "title": "Prompt link",
+   "family": "Actions",
+   "description": "A link with a \">\" before it, like a line in a terminal.",
+   "needs": [
+    "fx"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/prompt-link.json"
+  },
+  {
+   "name": "badges",
+   "type": "component",
+   "title": "Badges, tags, chips",
+   "family": "Labels and status",
+   "description": "Three small labels with three different jobs.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/badges.json"
+  },
+  {
+   "name": "avatars",
+   "type": "component",
+   "title": "Avatars",
+   "family": "Labels and status",
+   "description": "Use an avatar to represent a person or a team.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/avatars.json"
+  },
+  {
+   "name": "live-dot",
+   "type": "component",
+   "title": "Live dot",
+   "family": "Labels and status",
+   "description": "A small blinking light next to a word, for \"taking new work\", \"on air\" or \"class is live\".",
+   "needs": [
+    "fx"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/live-dot.json"
+  },
+  {
+   "name": "alerts",
+   "type": "component",
+   "title": "Alerts and banners",
+   "family": "Messages",
+   "description": "An alert is a message inside the page about that page's content.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/alerts.json"
+  },
+  {
+   "name": "notifications",
+   "type": "component",
+   "title": "Notification centre",
+   "family": "Messages",
+   "description": "A bell button with an unread count that opens a list of recent updates.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/notifications.json"
+  },
+  {
+   "name": "cookie-consent",
+   "type": "component",
+   "title": "Cookie consent",
+   "family": "Messages",
+   "description": "Asks once which cookies a visitor allows, keeps the answer on their device, and stays out of the way after that.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/cookie-consent.json"
+  },
+  {
+   "name": "empty-states",
+   "type": "component",
+   "title": "Empty states",
+   "family": "Messages",
+   "description": "An empty state says why there is nothing here and what to do next.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/empty-states.json"
+  },
+  {
+   "name": "loading",
+   "type": "component",
+   "title": "Spinners, progress, skeleton",
+   "family": "Loading",
+   "description": "Use a spinner for a short wait with no known length, a progress bar when you can measure it, and a skeleton when a whole block of content is loading.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/loading.json"
+  },
+  {
+   "name": "loaders",
+   "type": "component",
+   "title": "Pixel loaders",
+   "family": "Loading",
+   "description": "Nine cells that light up in a pattern while something loads, for tool screens where a spinner feels out of place.",
+   "needs": [
+    "tools"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/loaders.json"
+  },
+  {
+   "name": "preloader",
+   "type": "component",
+   "title": "Pixel preloader",
+   "family": "Loading",
+   "description": "A cover for a page that needs a moment, such as one full of large photos: a pixel picture lights up square by square, with the word \"Loading\" and a thin bar, over a faint grid.",
+   "needs": [
+    "fx"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/preloader.json"
+  },
+  {
+   "name": "cards",
+   "type": "component",
+   "title": "Cards",
+   "family": "Cards and numbers",
+   "description": "Use a card to group one subject: a course, an invoice, a setting.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/cards.json"
+  },
+  {
+   "name": "rich-cards",
+   "type": "component",
+   "title": "Media, profile and pricing cards",
+   "family": "Cards and numbers",
+   "description": "Variants of the card for things people browse and compare.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/rich-cards.json"
+  },
+  {
+   "name": "readouts",
+   "type": "component",
+   "title": "Readouts and timer",
+   "family": "Cards and numbers",
+   "description": "Numbers and states that people read at a glance: a countdown, live class lights, a week's figures, a file before and after compression.",
+   "needs": [
+    "tools"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/readouts.json"
+  },
+  {
+   "name": "odometer",
+   "type": "component",
+   "title": "Odometer",
+   "family": "Cards and numbers",
+   "description": "A number that rolls into place like a meter when it comes into view: every digit is a wheel that spins past zero twice and stops, the last digit first, each a little after the one to its right.",
+   "needs": [
+    "fx"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/odometer.json"
+  },
+  {
+   "name": "list-rows",
+   "type": "component",
+   "title": "List rows",
+   "family": "Lists",
+   "description": "A row with a picture or icon, a title and a line of detail, and actions at the end: files, lessons, people, payments.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/list-rows.json"
+  },
+  {
+   "name": "index-list",
+   "type": "component",
+   "title": "Index list",
+   "family": "Lists",
+   "description": "Rows numbered [01], [02] and on, counted by the stylesheet, so you never type the numbers.",
+   "needs": [
+    "fx"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/index-list.json"
+  },
+  {
+   "name": "swipe-actions",
+   "type": "component",
+   "title": "Swipe actions",
+   "family": "Lists",
+   "description": "Drag a list row sideways to show the actions behind it, as in a phone's mail app.",
+   "needs": [
+    "apps"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/swipe-actions.json"
+  },
+  {
+   "name": "pull-to-refresh",
+   "type": "component",
+   "title": "Pull to refresh",
+   "family": "Lists",
+   "description": "Pull a list down from its top to load what is new, as in a phone app.",
+   "needs": [
+    "apps"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/pull-to-refresh.json"
+  },
+  {
+   "name": "navigation",
+   "type": "component",
+   "title": "Navigation",
+   "family": "Navigation",
+   "description": "Use the top navbar for a handful of top-level sections and the sidebar when a product has many.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/navigation.json"
+  },
+  {
+   "name": "wayfinding",
+   "type": "component",
+   "title": "Breadcrumbs and pagination",
+   "family": "Navigation",
+   "description": "Breadcrumbs show where a page sits and let people step back up.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/wayfinding.json"
+  },
+  {
+   "name": "bottom-nav",
+   "type": "component",
+   "title": "Bottom navigation",
+   "family": "Navigation",
+   "description": "Three to five top-level places for a phone app, fixed to the bottom of the screen where thumbs reach.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/bottom-nav.json"
+  },
+  {
+   "name": "mega-menu",
+   "type": "component",
+   "title": "Mega menu",
+   "family": "Navigation",
+   "description": "A navigation bar item that opens a wide panel of grouped links, for sites with many sections.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/mega-menu.json"
+  },
+  {
+   "name": "rail",
+   "type": "component",
+   "title": "Rail sidebar",
+   "family": "Navigation",
+   "description": "The sidebar as a column of icons, for tool screens that need the room.",
+   "needs": [
+    "tools"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/rail.json"
+  },
+  {
+   "name": "index-menu",
+   "type": "component",
+   "title": "Index menu",
+   "family": "Navigation",
+   "description": "Big numbered rows for a site's main pages, the name at the start and its number at the end.",
+   "needs": [
+    "fx"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/index-menu.json"
+  },
+  {
+   "name": "tabs",
+   "type": "component",
+   "title": "Tabs",
+   "family": "Panels",
+   "description": "Use tabs to switch between views of the same thing without leaving the page.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/tabs.json"
+  },
+  {
+   "name": "accordion",
+   "type": "component",
+   "title": "Accordion and collapsible",
+   "family": "Panels",
+   "description": "Use an accordion for content people scan and open selectively, such as FAQs, and a collapsible for one section that shows and hides, such as \"Show 4 more lessons\".",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/accordion.json"
+  },
+  {
+   "name": "scroll-area",
+   "type": "component",
+   "title": "Scroll area",
+   "family": "Panels",
+   "description": "A box with its own thin scrollbar, for a long list inside a card, a menu or a side panel, so the page around it stays put.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/scroll-area.json"
+  },
+  {
+   "name": "menu",
+   "type": "component",
+   "title": "Dropdown menu",
+   "family": "Menus",
+   "description": "Use a menu for a short list of actions on one item, such as row actions in a table.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/menu.json"
+  },
+  {
+   "name": "context-menu",
+   "type": "component",
+   "title": "Context menu",
+   "family": "Menus",
+   "description": "Actions for one item, opened with a right click, a long press on touch screens, or the Menu key (Shift+F10) from the keyboard.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/context-menu.json"
+  },
+  {
+   "name": "command-palette",
+   "type": "component",
+   "title": "Command palette",
+   "family": "Menus",
+   "description": "A search box in a dialog that finds pages and runs actions as people type.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/command-palette.json"
+  },
+  {
+   "name": "menu-bar",
+   "type": "component",
+   "title": "Menu bar",
+   "family": "Menus",
+   "description": "File, Edit and View menus for editor screens, such as a question paper or a certificate.",
+   "needs": [
+    "tools"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/menu-bar.json"
+  },
+  {
+   "name": "overlays",
+   "type": "component",
+   "title": "Modal, drawer, toast",
+   "family": "Overlays",
+   "description": "Use a modal for a short task or a decision that must be made before going on.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/overlays.json"
+  },
+  {
+   "name": "bottom-sheet",
+   "type": "component",
+   "title": "Bottom sheet",
+   "family": "Overlays",
+   "description": "A panel that slides up from the bottom of the screen.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/bottom-sheet.json"
+  },
+  {
+   "name": "action-sheet",
+   "type": "component",
+   "title": "Action sheet",
+   "family": "Overlays",
+   "description": "A short list of choices that rises from the bottom of the screen, with Cancel set apart at the end: change a photo, share a receipt, leave a class.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/action-sheet.json"
+  },
+  {
+   "name": "popover",
+   "type": "component",
+   "title": "Popover",
+   "family": "Overlays",
+   "description": "A small panel that opens from a button and holds a few controls or details.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/popover.json"
+  },
+  {
+   "name": "hover-card",
+   "type": "component",
+   "title": "Hover card",
+   "family": "Overlays",
+   "description": "A preview of what a link leads to: a learner, a course, an invoice.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/hover-card.json"
+  },
+  {
+   "name": "tooltips",
+   "type": "component",
+   "title": "Tooltips",
+   "family": "Overlays",
+   "description": "Use a tooltip to name an icon button or add a short hint.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/tooltips.json"
+  },
+  {
+   "name": "table",
+   "type": "component",
+   "title": "Table",
+   "family": "Data",
+   "description": "Use a table to compare rows of the same kind of data.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/table.json"
+  },
+  {
+   "name": "charts",
+   "type": "component",
+   "title": "Charts",
+   "family": "Data",
+   "description": "Bar, line, area, donut, pie, radar and radial charts, and for business screens bars with a line, funnel, waterfall, gauge, heatmap and cohort, calendar, scatter and bubble, treemap and sankey, drawn from a table in the page.",
+   "needs": [
+    "charts"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/charts.json"
+  },
+  {
+   "name": "calendar",
+   "type": "component",
+   "title": "Calendar",
+   "family": "Data",
+   "description": "It lives in the apps files, with the chat and the quiz: load xsenze-apps.min.css after the main stylesheet and xsenze-apps.min.js after the main script, on the pages that use it.",
+   "needs": [
+    "apps"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/calendar.json"
+  },
+  {
+   "name": "timeline",
+   "type": "component",
+   "title": "Timeline",
+   "family": "Data",
+   "description": "What happened, in order: a learner's activity, an application's progress, an order's history.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/timeline.json"
+  },
+  {
+   "name": "tree-view",
+   "type": "component",
+   "title": "Tree view",
+   "family": "Data",
+   "description": "It lives in the apps files, with the chat and the quiz: load xsenze-apps.min.css after the main stylesheet and xsenze-apps.min.js after the main script, on the pages that use it.",
+   "needs": [
+    "apps"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/tree-view.json"
+  },
+  {
+   "name": "carousel",
+   "type": "component",
+   "title": "Carousel",
+   "family": "Media",
+   "description": "A row of cards that scrolls sideways, with arrows and dots.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/carousel.json"
+  },
+  {
+   "name": "lightbox",
+   "type": "component",
+   "title": "Gallery and lightbox",
+   "family": "Media",
+   "description": "Thumbnails that open a full-screen viewer.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/lightbox.json"
+  },
+  {
+   "name": "player",
+   "type": "component",
+   "title": "Video and audio player",
+   "family": "Media",
+   "description": "Kit controls over the browser's own player: play, time, seek, volume, speed, captions and full screen.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/player.json"
+  },
+  {
+   "name": "voice-note",
+   "type": "component",
+   "title": "Voice note",
+   "family": "Media",
+   "description": "A round photo of the person speaking that plays a short recording: a play button sits on its edge, a ring round the photo fills as it plays, and the time shows beside it.",
+   "needs": [
+    "fx"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/voice-note.json"
+  },
+  {
+   "name": "before-after",
+   "type": "component",
+   "title": "Before and after",
+   "family": "Media",
+   "description": "Two pictures in one frame with a line between them: a scan before and after clean-up, a photo before and after a filter, a design before and after feedback.",
+   "needs": [
+    "tools"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/before-after.json"
+  },
+  {
+   "name": "wizard",
+   "type": "component",
+   "title": "Wizard",
+   "family": "Flows and apps",
+   "description": "A long form split into short steps.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/wizard.json"
+  },
+  {
+   "name": "chat",
+   "type": "component",
+   "title": "Chat and AI",
+   "family": "Flows and apps",
+   "description": "A message list and a prompt box, for a help desk, a mentor chat or an AI assistant.",
+   "needs": [
+    "apps"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/chat.json"
+  },
+  {
+   "name": "quiz",
+   "type": "component",
+   "title": "Quiz and questionnaire",
+   "family": "Flows and apps",
+   "description": "A test or a survey, one question at a time, with a count, a progress bar, Flag for review and a review grid before submitting.",
+   "needs": [
+    "apps"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/quiz.json"
+  },
+  {
+   "name": "course-card",
+   "type": "component",
+   "title": "Course card",
+   "family": "Learning",
+   "description": "A course in a catalogue or on a learner's dashboard: its cover and level, title, trainer, length and lessons, and either the learner's progress with Continue, or the price with Enrol.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/course-card.json"
+  },
+  {
+   "name": "lesson-player",
+   "type": "component",
+   "title": "Lesson player",
+   "family": "Learning",
+   "description": "A course's lessons beside the video: choose a lesson and it plays, mark it as done, and see how many are done.",
+   "needs": [
+    "apps"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/lesson-player.json"
+  },
+  {
+   "name": "attendance",
+   "type": "component",
+   "title": "Attendance grid",
+   "family": "Learning",
+   "description": "A class's attendance for the week: each cell is Present, Absent, Late or not marked yet.",
+   "needs": [
+    "apps"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/attendance.json"
+  },
+  {
+   "name": "leaderboard",
+   "type": "component",
+   "title": "Leaderboard",
+   "family": "Learning",
+   "description": "A ranked list for a class or a quiz: the top three stand out, each row shows the points as a bar and the change since last week, and the learner's own row is marked.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/leaderboard.json"
+  },
+  {
+   "name": "inputs",
+   "type": "component",
+   "title": "Inputs",
+   "family": "Forms › Fields",
+   "description": "Use an input for short free text and a textarea for longer answers.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/inputs.json"
+  },
+  {
+   "name": "select",
+   "type": "component",
+   "title": "Select and combobox",
+   "family": "Forms › Fields",
+   "description": "Use a native select for up to about ten options.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/select.json"
+  },
+  {
+   "name": "search",
+   "type": "component",
+   "title": "Search with suggestions",
+   "family": "Forms › Fields",
+   "description": "A search field that suggests matches as people type, grouped by kind, and remembers the last five searches on this device.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/search.json"
+  },
+  {
+   "name": "validation",
+   "type": "component",
+   "title": "Form validation",
+   "family": "Forms › Fields",
+   "description": "Add data-xz-validate to a form to check it on submit with the browser's own rules (required, type, minlength, pattern).",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/validation.json"
+  },
+  {
+   "name": "choices",
+   "type": "component",
+   "title": "Checkbox, radio, toggle",
+   "family": "Forms › Choices",
+   "description": "Use checkboxes to pick any number of options, radios to pick exactly one, and a toggle for a setting that takes effect straight away.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/choices.json"
+  },
+  {
+   "name": "segmented",
+   "type": "component",
+   "title": "Segmented control",
+   "family": "Forms › Choices",
+   "description": "Two to five choices shown side by side, where one is always picked, such as a view or a time range.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/segmented.json"
+  },
+  {
+   "name": "date",
+   "type": "component",
+   "title": "Date picker",
+   "family": "Forms › Dates and times",
+   "description": "People can type a date as DD/MM/YYYY or pick it from the calendar.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/date.json"
+  },
+  {
+   "name": "time",
+   "type": "component",
+   "title": "Time picker",
+   "family": "Forms › Dates and times",
+   "description": "A list of times at a fixed step.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/time.json"
+  },
+  {
+   "name": "slider",
+   "type": "component",
+   "title": "Slider",
+   "family": "Forms › Numbers and ranges",
+   "description": "Use a slider when the rough position matters more than the exact number, such as a budget or a pass mark.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/slider.json"
+  },
+  {
+   "name": "stepper",
+   "type": "component",
+   "title": "Number stepper",
+   "family": "Forms › Numbers and ranges",
+   "description": "For small whole numbers that people adjust by one or two, such as seats or copies.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/stepper.json"
+  },
+  {
+   "name": "rating",
+   "type": "component",
+   "title": "Rating",
+   "family": "Forms › Numbers and ranges",
+   "description": "Five radio buttons drawn as stars, so it works with the keyboard and in a form post.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/rating.json"
+  },
+  {
+   "name": "otp",
+   "type": "component",
+   "title": "One-time code",
+   "family": "Forms › Text entry",
+   "description": "One box per digit.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/otp.json"
+  },
+  {
+   "name": "tags",
+   "type": "component",
+   "title": "Tag input",
+   "family": "Forms › Text entry",
+   "description": "Type a word and press Enter or comma to add it.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/tags.json"
+  },
+  {
+   "name": "editor",
+   "type": "component",
+   "title": "Rich text editor",
+   "family": "Forms › Text entry",
+   "description": "It lives in the apps files, with the chat and the quiz: load xsenze-apps.min.css after the main stylesheet and xsenze-apps.min.js after the main script, on the pages that use it.",
+   "needs": [
+    "apps"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/editor.json"
+  },
+  {
+   "name": "upload",
+   "type": "component",
+   "title": "File upload",
+   "family": "Forms › Files",
+   "description": "People can drag files in or browse for them.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/upload.json"
+  },
+  {
+   "name": "dual-list",
+   "type": "component",
+   "title": "Dual list",
+   "family": "Forms › Lists",
+   "description": "Pick items into a second list and put them in order: the columns a table shows, the learners in a batch, the subjects on a report card.",
+   "needs": [
+    "tools"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/dual-list.json"
+  },
+  {
+   "name": "panel",
+   "type": "component",
+   "title": "Panel",
+   "family": "Tools › Layout",
+   "description": "A box of rows with hairlines between them, for settings, side inspectors and tool screens.",
+   "needs": [
+    "tools"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/panel.json"
+  },
+  {
+   "name": "split-view",
+   "type": "component",
+   "title": "Split view",
+   "family": "Tools › Layout",
+   "description": "Two panes with a handle between them: a list and its detail, a question and its answer, a form and its preview.",
+   "needs": [
+    "fx",
+    "tools"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/split-view.json"
+  },
+  {
+   "name": "measure",
+   "type": "component",
+   "title": "Measure and paper",
+   "family": "Tools › Print",
+   "description": "For print set-ups and previews: certificates, report cards, ID cards and slides.",
+   "needs": [
+    "tools"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/measure.json"
+  },
+  {
+   "name": "colour",
+   "type": "component",
+   "title": "Colour",
+   "family": "Tools › Colour, maths and text",
+   "description": "For brand colours, themes and anything people colour in: a field that takes any colour, swatches, shades worked out from one colour, a contrast check and a full picker.",
+   "needs": [
+    "tools"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/colour.json"
+  },
+  {
+   "name": "maths",
+   "type": "component",
+   "title": "Maths",
+   "family": "Tools › Colour, maths and text",
+   "description": "Maths typed as plain text, such as sqrt(x^2+1)/(2x), shown as real notation.",
+   "needs": [
+    "tools"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/maths.json"
+  },
+  {
+   "name": "text-tools",
+   "type": "component",
+   "title": "Text tools",
+   "family": "Tools › Colour, maths and text",
+   "description": "Code for lessons, a text box with the buttons people reach for, and letter tiles.",
+   "needs": [
+    "tools"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/text-tools.json"
+  },
+  {
+   "name": "screens",
+   "type": "component",
+   "title": "Tool screens",
+   "family": "Tools › Whole pages",
+   "description": "Whole pages built from these parts, in the templates folder.",
+   "needs": [
+    "fx",
+    "tools"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/screens.json"
+  },
+  {
+   "name": "aurora",
+   "type": "component",
+   "title": "Aurora",
+   "family": "Effects › Backgrounds",
+   "description": "Soft clouds of colour that drift slowly behind a section, for a hero or a launch.",
+   "needs": [
+    "fx"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/aurora.json"
+  },
+  {
+   "name": "gridlines",
+   "type": "component",
+   "title": "Grid lines",
+   "family": "Effects › Backgrounds",
+   "description": "A fine grid that fades out from the middle, for a technical or tidy look behind a heading.",
+   "needs": [
+    "fx"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/gridlines.json"
+  },
+  {
+   "name": "beams",
+   "type": "component",
+   "title": "Light beams",
+   "family": "Effects › Backgrounds",
+   "description": "Slanted bands of light that sweep across a section, slowly, from one side.",
+   "needs": [
+    "fx"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/beams.json"
+  },
+  {
+   "name": "mesh",
+   "type": "component",
+   "title": "Mesh",
+   "family": "Effects › Backgrounds",
+   "description": "A still blend of the accent colours in three soft corners, for a calm card or hero that does not move.",
+   "needs": [
+    "fx"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/mesh.json"
+  },
+  {
+   "name": "stripes",
+   "type": "component",
+   "title": "Moving stripes",
+   "family": "Effects › Backgrounds",
+   "description": "Diagonal stripes in the text colour that move along, for a banner that is waiting or a bar that is busy.",
+   "needs": [
+    "fx"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/stripes.json"
+  },
+  {
+   "name": "rings",
+   "type": "component",
+   "title": "Rings",
+   "family": "Effects › Backgrounds",
+   "description": "Circles that spread out from the middle, like a signal, behind a single big number or a call to action.",
+   "needs": [
+    "fx"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/rings.json"
+  },
+  {
+   "name": "stars",
+   "type": "component",
+   "title": "Stars",
+   "family": "Effects › Backgrounds",
+   "description": "Small points of light that twinkle, for a dark band or a night scene.",
+   "needs": [
+    "fx"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/stars.json"
+  },
+  {
+   "name": "spotlight",
+   "type": "component",
+   "title": "Spotlight",
+   "family": "Effects › Backgrounds",
+   "description": "A soft light follows the pointer over a section or card, so the area under the mouse glows a little.",
+   "needs": [
+    "fx"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/spotlight.json"
+  },
+  {
+   "name": "canvas-backgrounds",
+   "type": "component",
+   "title": "Canvas backgrounds",
+   "family": "Effects › Backgrounds",
+   "description": "Light moving backgrounds drawn on a canvas behind a box: soft waves, flowing lines or a surface of dots.",
+   "needs": [
+    "fx"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/canvas-backgrounds.json"
+  },
+  {
+   "name": "crt",
+   "type": "component",
+   "title": "Old-TV screen",
+   "family": "Effects › Pictures",
+   "description": "Lays scan lines, dark corners and moving grain over a picture, a video or a whole section, so it looks like it plays on an old television.",
+   "needs": [
+    "fx"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/crt.json"
+  },
+  {
+   "name": "dot-picture",
+   "type": "component",
+   "title": "Dot-matrix picture",
+   "family": "Effects › Pictures",
+   "description": "Redraws a photo as dots, or squares, in the photo's own colours.",
+   "needs": [
+    "fx"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/dot-picture.json"
+  },
+  {
+   "name": "split",
+   "type": "component",
+   "title": "Photo and dots",
+   "family": "Effects › Pictures",
+   "description": "One picture, two ways: to the left of a line, the photo; to the right, the same picture in fine ink dots on paper, darker where the photo is darker, each dot wandering a little now and then.",
+   "needs": [
+    "fx"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/split.json"
+  },
+  {
+   "name": "glitch",
+   "type": "component",
+   "title": "Glitch band",
+   "family": "Effects › Pictures",
+   "description": "For a moment, a few thin bands of a picture or a title slide sideways with a red and blue split, like a bad signal.",
+   "needs": [
+    "fx"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/glitch.json"
+  },
+  {
+   "name": "water",
+   "type": "component",
+   "title": "Water reflection",
+   "family": "Effects › Pictures",
+   "description": "The bottom of a photo becomes water: it mirrors the part above it, a little darker, and ripples.",
+   "needs": [
+    "fx"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/water.json"
+  },
+  {
+   "name": "roll",
+   "type": "component",
+   "title": "Roll-away pictures",
+   "family": "Effects › Pictures",
+   "description": "As the page scrolls, each picture curls back over a fold line near the top of the window, like paper going round a drum, darkening and fading as it turns, instead of sliding out under a fixed header.",
+   "needs": [
+    "fx"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/roll.json"
+  },
+  {
+   "name": "scene",
+   "type": "component",
+   "title": "2.5D scene",
+   "family": "Effects › Pictures",
+   "description": "Flat photos and words on layers at different depths, seen through one camera.",
+   "needs": [
+    "fx"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/scene.json"
+  },
+  {
+   "name": "zoom",
+   "type": "component",
+   "title": "Hover zoom",
+   "family": "Effects › Pictures and cards",
+   "description": "A picture that grows a little inside its frame on hover or focus, with its caption sliding up, for a gallery of links.",
+   "needs": [
+    "fx"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/zoom.json"
+  },
+  {
+   "name": "wipe",
+   "type": "component",
+   "title": "Wipe",
+   "family": "Effects › Pictures and cards",
+   "description": "A picture uncovered from one side when it comes on screen, for a calm, editorial entrance.",
+   "needs": [
+    "fx"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/wipe.json"
+  },
+  {
+   "name": "deck",
+   "type": "component",
+   "title": "Deck",
+   "family": "Effects › Pictures and cards",
+   "description": "Cards in a pile: a click, Enter or the right arrow sends the top card to the back, and the left arrow brings the last one back.",
+   "needs": [
+    "fx"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/deck.json"
+  },
+  {
+   "name": "flip-card",
+   "type": "component",
+   "title": "Flip card",
+   "family": "Effects › Pictures and cards",
+   "description": "A card with a back that turns over on hover or keyboard focus, for a fact and its answer, or a person and their bio.",
+   "needs": [
+    "fx"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/flip-card.json"
+  },
+  {
+   "name": "fan",
+   "type": "component",
+   "title": "Fan",
+   "family": "Effects › Pictures and cards",
+   "description": "Up to five pictures or cards in a neat pile that spread out into a fan on hover or keyboard focus, for a team, a set of courses or the best of a portfolio.",
+   "needs": [
+    "fx"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/fan.json"
+  },
+  {
+   "name": "slices",
+   "type": "component",
+   "title": "Slices",
+   "family": "Effects › Pictures and cards",
+   "description": "A row of tall picture slices; the one under the pointer or keyboard focus opens wide and shows its caption.",
+   "needs": [
+    "fx"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/slices.json"
+  },
+  {
+   "name": "drift",
+   "type": "component",
+   "title": "Drift",
+   "family": "Effects › Pictures and cards",
+   "description": "Columns of pictures that move slowly up and then down, each the other way to its neighbour, and stop under the pointer.",
+   "needs": [
+    "fx"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/drift.json"
+  },
+  {
+   "name": "orbit",
+   "type": "component",
+   "title": "Orbit",
+   "family": "Effects › Pictures and cards",
+   "description": "Cards on a ring that turns to bring one to the front.",
+   "needs": [
+    "fx"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/orbit.json"
+  },
+  {
+   "name": "rise-depth",
+   "type": "component",
+   "title": "Rise in depth",
+   "family": "Effects › Pictures and cards",
+   "description": "A box that tips up out of the page as it scrolls into view, driven by the scroll itself, with no script.",
+   "needs": [
+    "fx"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/rise-depth.json"
+  },
+  {
+   "name": "beads",
+   "type": "component",
+   "title": "Bead trail",
+   "family": "Effects › Pointer photo",
+   "description": "Move the pointer across the photo.",
+   "needs": [
+    "fx"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/beads.json"
+  },
+  {
+   "name": "voxels",
+   "type": "component",
+   "title": "Voxel relief",
+   "family": "Effects › Pointer photo",
+   "description": "The whole photo rebuilt in depth from a fine grid of cells drawn on the graphics card, so at rest it reads as the photo.",
+   "needs": [
+    "fx"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/voxels.json"
+  },
+  {
+   "name": "voxels-portrait",
+   "type": "component",
+   "title": "Voxel portrait",
+   "family": "Effects › Pointer photo",
+   "description": "A head or an object, cut from a dark background and built from small rounded cubes in depth, in front of a curved grid.",
+   "needs": [
+    "fx"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/voxels-portrait.json"
+  },
+  {
+   "name": "ink",
+   "type": "component",
+   "title": "Ink brush",
+   "family": "Effects › Pointer photo",
+   "description": "Move the pointer over the photo: it wears away in a rough ink stroke along the pointer's path, and the same picture shows underneath as grey dust on near black.",
+   "needs": [
+    "fx"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/ink.json"
+  },
+  {
+   "name": "lanyard",
+   "type": "component",
+   "title": "Hanging pass",
+   "family": "Effects › Pointer and play",
+   "description": "An ID card on a strap that hangs from the top of its box.",
+   "needs": [
+    "fx"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/lanyard.json"
+  },
+  {
+   "name": "dot-trail",
+   "type": "component",
+   "title": "Dot trail",
+   "family": "Effects › Pointer and play",
+   "description": "The pointer leaves a ring of halftone dots behind it that thins out and fades in about a second, and a press or tap sends out a wave: a ring of dots that runs out like a ripple on water to the far edges of the box, thinning as it goes.",
+   "needs": [
+    "fx"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/dot-trail.json"
+  },
+  {
+   "name": "payment-card",
+   "type": "component",
+   "title": "Payment card",
+   "family": "Effects › Pointer and play",
+   "description": "A bank card that leans towards the pointer, with a soft glare that follows it, and turns over on a click, Enter or Space to show the signature strip and security code.",
+   "needs": [
+    "fx"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/payment-card.json"
+  },
+  {
+   "name": "tilt",
+   "type": "component",
+   "title": "Tilt",
+   "family": "Effects › Pointer and play",
+   "description": "Any card that leans towards the pointer, with a glare where the pointer is, like holding it in your hand.",
+   "needs": [
+    "fx"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/tilt.json"
+  },
+  {
+   "name": "magnet",
+   "type": "component",
+   "title": "Magnet",
+   "family": "Effects › Pointer and play",
+   "description": "A button or link that leans towards the pointer as it comes near, for one main action on a page.",
+   "needs": [
+    "fx"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/magnet.json"
+  },
+  {
+   "name": "ring-cursor",
+   "type": "component",
+   "title": "Ring cursor",
+   "family": "Effects › Pointer and play",
+   "description": "A ring that follows the pointer over a section and grows over links and buttons, for a portfolio or a showcase.",
+   "needs": [
+    "fx"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/ring-cursor.json"
+  },
+  {
+   "name": "keycap",
+   "type": "component",
+   "title": "Keycap",
+   "family": "Effects › Pointer and play",
+   "description": "A key that presses down, for keyboard shortcuts in a guide, or a toggle that should feel physical.",
+   "needs": [
+    "fx"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/keycap.json"
+  },
+  {
+   "name": "picture-trail",
+   "type": "component",
+   "title": "Picture trail",
+   "family": "Effects › Pointer and play",
+   "description": "The pointer leaves pictures behind it that pop in and fade, taken in turn from a list.",
+   "needs": [
+    "fx"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/picture-trail.json"
+  },
+  {
+   "name": "cursor-label",
+   "type": "component",
+   "title": "Cursor label",
+   "family": "Effects › Pointer and play",
+   "description": "A small label that follows the pointer over a link or a picture, such as View or Play, in place of the arrow.",
+   "needs": [
+    "fx"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/cursor-label.json"
+  },
+  {
+   "name": "progress-line",
+   "type": "component",
+   "title": "Reading line",
+   "family": "Effects › Scroll and sound",
+   "description": "A thin line along the top of the page that fills as you read.",
+   "needs": [
+    "fx"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/progress-line.json"
+  },
+  {
+   "name": "read-along",
+   "type": "component",
+   "title": "Read along",
+   "family": "Effects › Scroll and sound",
+   "description": "A paragraph whose lines brighten from top to bottom as it moves up the screen, for one strong statement on a page.",
+   "needs": [
+    "fx"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/read-along.json"
+  },
+  {
+   "name": "unveil",
+   "type": "component",
+   "title": "Unveil",
+   "family": "Effects › Scroll and sound",
+   "description": "A picture that opens out from a smaller window as it scrolls into view, for the first picture of a project or a campus.",
+   "needs": [
+    "fx"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/unveil.json"
+  },
+  {
+   "name": "stacked-cards",
+   "type": "component",
+   "title": "Stacked cards",
+   "family": "Effects › Scroll and sound",
+   "description": "Cards that stick near the top one after another as the page scrolls, so they pile up like a stack of paper.",
+   "needs": [
+    "fx"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/stacked-cards.json"
+  },
+  {
+   "name": "scroll-story",
+   "type": "component",
+   "title": "Scroll story",
+   "family": "Effects › Scroll and sound",
+   "description": "Steps of text scroll past a picture that stays on screen and changes with the step in the middle.",
+   "needs": [
+    "fx"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/scroll-story.json"
+  },
+  {
+   "name": "side-scroll",
+   "type": "component",
+   "title": "Side scroll",
+   "family": "Effects › Scroll and sound",
+   "description": "Scrolling down moves a row of cards sideways while the section stays on screen, for a set of projects or courses.",
+   "needs": [
+    "fx"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/side-scroll.json"
+  },
+  {
+   "name": "sound",
+   "type": "component",
+   "title": "Sound",
+   "family": "Effects › Scroll and sound",
+   "description": "A short sound when a button is pressed, made in the browser with no audio file.",
+   "needs": [
+    "fx"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/sound.json"
+  },
+  {
+   "name": "announce",
+   "type": "component",
+   "title": "Announcement pill",
+   "family": "Effects › Parts for pages",
+   "description": "The small link above a hero title that points to news: a tag, a few words and an arrow.",
+   "needs": [
+    "fx"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/announce.json"
+  },
+  {
+   "name": "link-preview",
+   "type": "component",
+   "title": "Link preview",
+   "family": "Effects › Parts for pages",
+   "description": "A hover card that shows what a link opens: a picture, a title, a line and the address.",
+   "needs": [
+    "fx"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/link-preview.json"
+  },
+  {
+   "name": "dock",
+   "type": "component",
+   "title": "Dock",
+   "family": "Effects › Parts for pages",
+   "description": "A row of icon links that grow as the pointer passes along them, for an app launcher or the foot of a portfolio.",
+   "needs": [
+    "fx"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/dock.json"
+  },
+  {
+   "name": "ring-timeline",
+   "type": "component",
+   "title": "Ring timeline",
+   "family": "Effects › Parts for pages",
+   "description": "Steps placed around a circle, such as a school year or a process that repeats.",
+   "needs": [
+    "fx"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/ring-timeline.json"
+  },
+  {
+   "name": "globe",
+   "type": "component",
+   "title": "Globe",
+   "family": "Effects › Maps and globes",
+   "description": "A sphere of dots that turns slowly, with a pin for each place, for \"where our students are\" or where the offices are.",
+   "needs": [
+    "fx"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/globe.json"
+  },
+  {
+   "name": "state-map",
+   "type": "component",
+   "title": "State map",
+   "family": "Effects › Maps and globes",
+   "description": "India's states and union territories as tiles in roughly their places, shaded by a number, for learners, branches or sales by state.",
+   "needs": [
+    "fx"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/state-map.json"
+  },
+  {
+   "name": "special-buttons",
+   "type": "component",
+   "title": "Special buttons",
+   "family": "Effects › Buttons and fields",
+   "description": "Kit buttons with one extra touch, for the one action a page is about: a shimmer that passes now and then, a light running round the edge, a fill that rises on hover, or an arrow that slides in.",
+   "needs": [
+    "fx"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/special-buttons.json"
+  },
+  {
+   "name": "hold-confirm",
+   "type": "component",
+   "title": "Hold to confirm",
+   "family": "Effects › Buttons and fields",
+   "description": "A button that acts only after it is held down, for something hard to undo, such as cancelling a batch.",
+   "needs": [
+    "fx"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/hold-confirm.json"
+  },
+  {
+   "name": "border-light",
+   "type": "component",
+   "title": "Border light",
+   "family": "Effects › Buttons and fields",
+   "description": "A light that runs round the edge of a card or a field.",
+   "needs": [
+    "fx"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/border-light.json"
+  },
+  {
+   "name": "glow-search",
+   "type": "component",
+   "title": "Glowing search",
+   "family": "Effects › Buttons and fields",
+   "description": "A search box that lights up softly while it has focus, and types out examples of what to search for while it is empty.",
+   "needs": [
+    "fx"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/glow-search.json"
+  },
+  {
+   "name": "voice-input",
+   "type": "component",
+   "title": "Voice input",
+   "family": "Effects › Buttons and fields",
+   "description": "A microphone button beside a field that writes what is said into it, with a sound wave while it listens.",
+   "needs": [
+    "fx"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/voice-input.json"
+  },
+  {
+   "name": "thinking",
+   "type": "component",
+   "title": "Thinking",
+   "family": "Effects › Buttons and fields",
+   "description": "What an assistant shows while it works on an answer: a turning mark and words that shimmer.",
+   "needs": [
+    "fx"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/thinking.json"
+  },
+  {
+   "name": "showcase",
+   "type": "component",
+   "title": "Showcase",
+   "family": "Effects › Showcases",
+   "description": "An index list beside a curved screen.",
+   "needs": [
+    "fx"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/showcase.json"
+  },
+  {
+   "name": "strip",
+   "type": "component",
+   "title": "Project strip",
+   "family": "Effects › Showcases",
+   "description": "A list of projects in two views.",
+   "needs": [
+    "fx"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/strip.json"
+  },
+  {
+   "name": "browser",
+   "type": "component",
+   "title": "Browser frame",
+   "family": "Effects › Mockups",
+   "description": "A browser window with its address, around a screenshot or a live part, to show a product the way people will see it.",
+   "needs": [
+    "fx"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/browser.json"
+  },
+  {
+   "name": "phone",
+   "type": "component",
+   "title": "Phone frame",
+   "family": "Effects › Mockups",
+   "description": "A phone around a screen, for an app's page or a screenshot of a mobile view.",
+   "needs": [
+    "fx"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/phone.json"
+  },
+  {
+   "name": "glow",
+   "type": "component",
+   "title": "Glowing heading",
+   "family": "Effects › Text",
+   "description": "A big title with a thin bright edge and a wide soft glow in its own colour, like lettering on film.",
+   "needs": [
+    "fx"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/glow.json"
+  },
+  {
+   "name": "scramble",
+   "type": "component",
+   "title": "Text scramble",
+   "family": "Effects › Text",
+   "description": "data-xz-scramble on a link or a short word shuffles its letters for a moment when the pointer or focus arrives, then settles back from the start; screen readers always hear the real word.",
+   "needs": [
+    "fx"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/scramble.json"
+  },
+  {
+   "name": "shine",
+   "type": "component",
+   "title": "Shine",
+   "family": "Effects › Text",
+   "description": "A band of light that runs across a heading now and then, to draw the eye to one line.",
+   "needs": [
+    "fx"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/shine.json"
+  },
+  {
+   "name": "words-letters",
+   "type": "component",
+   "title": "Words and letters",
+   "family": "Effects › Text",
+   "description": "A heading whose words or letters arrive in turn when it comes on screen: rising, or coming into focus from a blur.",
+   "needs": [
+    "fx"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/words-letters.json"
+  },
+  {
+   "name": "marker",
+   "type": "component",
+   "title": "Marker",
+   "family": "Effects › Text",
+   "description": "A highlighter stroke that draws itself under a few words when they come on screen.",
+   "needs": [
+    "fx"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/marker.json"
+  },
+  {
+   "name": "gradient-text",
+   "type": "component",
+   "title": "Gradient text",
+   "family": "Effects › Text",
+   "description": "Words in a band of the brand orange and the text colour, for one word in a heading.",
+   "needs": [
+    "fx"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/gradient-text.json"
+  },
+  {
+   "name": "highlight",
+   "type": "component",
+   "title": "Highlight",
+   "family": "Effects › Text",
+   "description": "A marker stroke that sweeps under words when the pointer is on them or their link, or when the script adds is-on.",
+   "needs": [
+    "fx"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/highlight.json"
+  },
+  {
+   "name": "weight",
+   "type": "component",
+   "title": "Weight near the pointer",
+   "family": "Effects › Text",
+   "description": "Letters that grow heavier as the pointer comes near, for a large, short heading.",
+   "needs": [
+    "fx"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/weight.json"
+  },
+  {
+   "name": "count-up",
+   "type": "component",
+   "title": "Count-up",
+   "family": "Effects › Text",
+   "description": "A number that counts up to its value when it comes on screen, in Indian grouping.",
+   "needs": [
+    "fx"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/count-up.json"
+  },
+  {
+   "name": "side-note",
+   "type": "component",
+   "title": "Side note",
+   "family": "Effects › Notes and marks",
+   "description": "A short block of words with a dotted line down its start edge and a small arrow head at each end, for an \"about\" paragraph beside a picture.",
+   "needs": [
+    "fx"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/side-note.json"
+  },
+  {
+   "name": "corner-marks",
+   "type": "component",
+   "title": "Corner marks",
+   "family": "Effects › Notes and marks",
+   "description": "A thin \"+\" on each corner of a box, like crop marks, to frame a title or a picture without drawing a border.",
+   "needs": [
+    "fx"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/corner-marks.json"
+  },
+  {
+   "name": "paper",
+   "type": "component",
+   "title": "Paper colours",
+   "family": "Effects › Page parts",
+   "description": "Cream paper, dark brown ink and a terracotta accent, for pages that sit beside a dark one, such as a project page or a contact page.",
+   "needs": [
+    "fx"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/paper.json"
+  },
+  {
+   "name": "paper-texture",
+   "type": "component",
+   "title": "Paper texture",
+   "family": "Effects › Page parts",
+   "description": "A faint grain behind any box, like printed paper, with fold lines or fine halftone dots on top if you like.",
+   "needs": [
+    "fx"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/paper-texture.json"
+  },
+  {
+   "name": "small-print",
+   "type": "component",
+   "title": "Small print",
+   "family": "Effects › Page parts",
+   "description": "Three short lines along the bottom of a footer or a full-screen section: one at the start, one in the centre, one at the end.",
+   "needs": [
+    "fx"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/small-print.json"
+  },
+  {
+   "name": "page-cover",
+   "type": "component",
+   "title": "Page cover",
+   "family": "Effects › Page parts",
+   "description": "When someone follows a link to another page of your site, a thin line runs along the bottom and a cover wipes up over the page.",
+   "needs": [
+    "fx"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/page-cover.json"
+  },
+  {
+   "name": "page-transitions",
+   "type": "component",
+   "title": "Page transitions",
+   "family": "Effects › Page parts",
+   "description": "When someone follows a link to another page of your site, the browser animates the change: the old page goes and the new one arrives.",
+   "needs": [
+    "fx"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/page-transitions.json"
+  },
+  {
+   "name": "status-strip",
+   "type": "component",
+   "title": "Status strip",
+   "family": "Effects › Page parts",
+   "description": "A row of small mono chips in KEY::value form along the top of a page: the time where you are, the frame rate, how many people are on the site, what is playing, when you are next free.",
+   "needs": [
+    "fx"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/status-strip.json"
+  },
+  {
+   "name": "closing",
+   "type": "component",
+   "title": "Closing section",
+   "family": "Effects › Page parts",
+   "description": "The last screen of a page: a full-height photo that boils into beads under the pointer and drifts with it, water at the bottom, a big title in corner marks that glitches now and then, a short line, links whose letters scramble on hover, and small print.",
+   "needs": [
+    "fx"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/closing.json"
+  },
+  {
+   "name": "navigation-1",
+   "type": "section",
+   "title": "Navigation 1",
+   "family": "Navigation",
+   "description": "A bar that sits over the hero and turns frosted as the page scrolls, with a reading-progress line, a motion button and a theme button.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/navigation-1.json"
+  },
+  {
+   "name": "navigation-2",
+   "type": "section",
+   "title": "Navigation 2",
+   "family": "Navigation",
+   "description": "A thin bar for a studio site over dark pictures: the name on the left, and on the right a \"Let's talk\" link with a live dot and a Menu word that opens the full-screen menu.",
+   "needs": [
+    "fx"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/navigation-2.json"
+  },
+  {
+   "name": "hero-1",
+   "type": "section",
+   "title": "Hero 1",
+   "family": "Hero",
+   "description": "A hero on a dot field: an eyebrow line, a headline with a word that changes, two buttons, an install command with a copy button, and a flow of small cards that shows the product working.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/hero-1.json"
+  },
+  {
+   "name": "hero-2",
+   "type": "section",
+   "title": "Hero 2",
+   "family": "Hero",
+   "description": "A full-screen portrait built from small cubes on an old-TV screen, with a glitching headline, a short line and a hint to scroll.",
+   "needs": [
+    "fx"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/hero-2.json"
+  },
+  {
+   "name": "hero-3",
+   "type": "section",
+   "title": "Hero 3",
+   "family": "Hero",
+   "description": "A split hero for a school: a badge, the promise, two buttons and three facts beside a card for the next open day with its picture.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/hero-3.json"
+  },
+  {
+   "name": "social-proof-1",
+   "type": "section",
+   "title": "Social proof 1",
+   "family": "Social proof and numbers",
+   "description": "A row of names that slides past and four numbers that rise in turn, for the strip under a hero.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/social-proof-1.json"
+  },
+  {
+   "name": "proof-1",
+   "type": "section",
+   "title": "Proof 1",
+   "family": "Social proof and numbers",
+   "description": "A dark command window that types out a line once, beside a few facts, to show something real instead of describing it.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/proof-1.json"
+  },
+  {
+   "name": "features-1",
+   "type": "section",
+   "title": "Features 1",
+   "family": "Features",
+   "description": "Feature rows that alternate sides, each with a working demo: a command palette, a comparison and a ledger that play when they come on screen.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/features-1.json"
+  },
+  {
+   "name": "showcase-1",
+   "type": "section",
+   "title": "Showcase 1",
+   "family": "Features",
+   "description": "Tabs that open one group of cards at a time, with cards that tip slightly near the screen edges, for showing who a product is for.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/showcase-1.json"
+  },
+  {
+   "name": "features-2",
+   "type": "section",
+   "title": "Features 2",
+   "family": "Features",
+   "description": "Six modules in a grid, each with a round icon, a name and one line, for a quick tour of what is inside.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/features-2.json"
+  },
+  {
+   "name": "features-3",
+   "type": "section",
+   "title": "Features 3",
+   "family": "Features",
+   "description": "A split feature: a checklist of what gets done for you beside a small window with a live total and a progress bar.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/features-3.json"
+  },
+  {
+   "name": "pricing-1",
+   "type": "section",
+   "title": "Pricing 1",
+   "family": "Pricing",
+   "description": "Three plans as cards with a monthly and yearly switch, the middle one marked as most chosen, with GST stated under them.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/pricing-1.json"
+  },
+  {
+   "name": "pricing-2",
+   "type": "section",
+   "title": "Pricing 2",
+   "family": "Pricing",
+   "description": "Every plan side by side in a table, with ticks and dashes that screen readers hear as words, and a button under each plan.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/pricing-2.json"
+  },
+  {
+   "name": "faq-1",
+   "type": "section",
+   "title": "FAQ 1",
+   "family": "Questions",
+   "description": "Five questions and answers in an accordion, centred under a heading, the first one open.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/faq-1.json"
+  },
+  {
+   "name": "faq-2",
+   "type": "section",
+   "title": "FAQ 2",
+   "family": "Questions",
+   "description": "A heading and a contact card with a named person on one side, the questions on the other.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/faq-2.json"
+  },
+  {
+   "name": "stats-1",
+   "type": "section",
+   "title": "Stats 1",
+   "family": "Numbers",
+   "description": "Four big numbers on a muted band, each with what it counts, rising in turn as they come on screen.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/stats-1.json"
+  },
+  {
+   "name": "stats-2",
+   "type": "section",
+   "title": "Stats 2",
+   "family": "Numbers",
+   "description": "Results beside their source: a short claim with facts on one side, progress bars with counts on the other.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/stats-2.json"
+  },
+  {
+   "name": "logos-1",
+   "type": "section",
+   "title": "Logos 1",
+   "family": "Logos",
+   "description": "Customer names in a quiet grid of eight, each with a small icon, under one line.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/logos-1.json"
+  },
+  {
+   "name": "logos-2",
+   "type": "section",
+   "title": "Logos 2",
+   "family": "Logos",
+   "description": "Two rows of names sliding in opposite directions, which pause for anyone who turns motion off.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/logos-2.json"
+  },
+  {
+   "name": "testimonials-1",
+   "type": "section",
+   "title": "Testimonials 1",
+   "family": "Testimonials",
+   "description": "Three quotes as cards, each with stars, the words and the person's name, role and school.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/testimonials-1.json"
+  },
+  {
+   "name": "testimonials-2",
+   "type": "section",
+   "title": "Testimonials 2",
+   "family": "Testimonials",
+   "description": "One large quote with the person under it and three facts that back it up.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/testimonials-2.json"
+  },
+  {
+   "name": "comparison-1",
+   "type": "section",
+   "title": "Comparison 1",
+   "family": "Comparison",
+   "description": "The old way and the new way, task by task, in a table with crosses and ticks.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/comparison-1.json"
+  },
+  {
+   "name": "comparison-2",
+   "type": "section",
+   "title": "Comparison 2",
+   "family": "Comparison",
+   "description": "Before and after as two cards of short points, the after card standing out.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/comparison-2.json"
+  },
+  {
+   "name": "product-tour-1",
+   "type": "section",
+   "title": "Product tour 1",
+   "family": "Product company",
+   "description": "Tabs that switch between the main screens of the product, each with a few words and a picture of the screen built from the kit, so it stays sharp and themed.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/product-tour-1.json"
+  },
+  {
+   "name": "use-cases-1",
+   "type": "section",
+   "title": "Use cases 1",
+   "family": "Product company",
+   "description": "One card per kind of customer, each with what it does for them and a link to its own page.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/use-cases-1.json"
+  },
+  {
+   "name": "case-study-1",
+   "type": "section",
+   "title": "Case study 1",
+   "family": "Product company",
+   "description": "One customer's story: the headline result, a quote, three numbers, then the problem, what changed and the result.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/case-study-1.json"
+  },
+  {
+   "name": "trust-1",
+   "type": "section",
+   "title": "Security and trust 1",
+   "family": "Product company",
+   "description": "Certificates as badges, six ways the data is kept safe, and links to the trust centre and a security pack.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/trust-1.json"
+  },
+  {
+   "name": "plan-table-1",
+   "type": "section",
+   "title": "Plan table 1",
+   "family": "Product company",
+   "description": "Every feature of every plan in one table, grouped, with ticks that screen readers read as Included or Not included, and a button under each plan.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/plan-table-1.json"
+  },
+  {
+   "name": "demo-1",
+   "type": "section",
+   "title": "Book a demo 1",
+   "family": "Product company",
+   "description": "What the demo shows beside a short form: name, work email, mobile, organisation, size, a day and a time slot.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/demo-1.json"
+  },
+  {
+   "name": "roi-1",
+   "type": "section",
+   "title": "Savings calculator 1",
+   "family": "Product company",
+   "description": "Three sliders for a customer's own numbers and what they would save, updated as the sliders move.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/roi-1.json"
+  },
+  {
+   "name": "how-it-works-1",
+   "type": "section",
+   "title": "How it works 1",
+   "family": "How it works",
+   "description": "Three numbered steps in a row, each with an icon, a title and a sentence.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/how-it-works-1.json"
+  },
+  {
+   "name": "how-it-works-2",
+   "type": "section",
+   "title": "How it works 2",
+   "family": "How it works",
+   "description": "A first week day by day as numbered steps, beside a short promise and a button.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/how-it-works-2.json"
+  },
+  {
+   "name": "integrations-1",
+   "type": "section",
+   "title": "Integrations 1",
+   "family": "Integrations",
+   "description": "The tools it works with as a grid of tiles with icons.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/integrations-1.json"
+  },
+  {
+   "name": "integrations-2",
+   "type": "section",
+   "title": "Integrations 2",
+   "family": "Integrations",
+   "description": "Connections as a list with switches and a Connected badge on the ones in use.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/integrations-2.json"
+  },
+  {
+   "name": "bento-1",
+   "type": "section",
+   "title": "Bento 1",
+   "family": "Bento grids",
+   "description": "Five feature cards of different widths, the large one with a number and a trend line, one card in dark.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/bento-1.json"
+  },
+  {
+   "name": "bento-2",
+   "type": "section",
+   "title": "Bento 2",
+   "family": "Bento grids",
+   "description": "A term in numbers as a mixed grid: stats, a progress bar, a quote and a checklist.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/bento-2.json"
+  },
+  {
+   "name": "work-1",
+   "type": "section",
+   "title": "Work 1",
+   "family": "Work and projects",
+   "description": "Selected work on a curved screen: a numbered list of projects on one side, and the picture of the chosen one on a bulging glass screen that glitches as it changes.",
+   "needs": [
+    "fx"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/work-1.json"
+  },
+  {
+   "name": "projects-1",
+   "type": "section",
+   "title": "Projects 1",
+   "family": "Work and projects",
+   "description": "Every project on a strip seen through a wide lens, with filters by kind and a switch to a grid whose pictures roll away as it scrolls.",
+   "needs": [
+    "fx"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/projects-1.json"
+  },
+  {
+   "name": "studio-1",
+   "type": "section",
+   "title": "Studio 1",
+   "family": "Work and projects",
+   "description": "A full-screen room on warm film that the pointer wears away like an ink brush, with titles that melt into view.",
+   "needs": [
+    "fx"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/studio-1.json"
+  },
+  {
+   "name": "about-1",
+   "type": "section",
+   "title": "About 1",
+   "family": "About",
+   "description": "A side note beside a photo drawn in ink dots: a label, a lead line, a short paragraph and a link.",
+   "needs": [
+    "fx"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/about-1.json"
+  },
+  {
+   "name": "team-1",
+   "type": "section",
+   "title": "Team 1",
+   "family": "Team",
+   "description": "Four people as profile cards with initials, role, city and one line about each.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/team-1.json"
+  },
+  {
+   "name": "team-2",
+   "type": "section",
+   "title": "Team 2",
+   "family": "Team",
+   "description": "A short promise beside a list of the people a customer will talk to, with an email button for each.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/team-2.json"
+  },
+  {
+   "name": "careers-1",
+   "type": "section",
+   "title": "Careers 1",
+   "family": "Careers",
+   "description": "Open roles as a list with team, type and place, and an Apply button on each.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/careers-1.json"
+  },
+  {
+   "name": "careers-2",
+   "type": "section",
+   "title": "Careers 2",
+   "family": "Careers",
+   "description": "Six things that come with the job, each with an icon, then a button to the open roles.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/careers-2.json"
+  },
+  {
+   "name": "timeline-1",
+   "type": "section",
+   "title": "Timeline 1",
+   "family": "Timeline",
+   "description": "A history in four years, each with an icon, a title and a sentence, for an about page.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/timeline-1.json"
+  },
+  {
+   "name": "timeline-2",
+   "type": "section",
+   "title": "Timeline 2",
+   "family": "Timeline",
+   "description": "Numbered steps with the finished ones ticked, such as an admission process, and a button to start.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/timeline-2.json"
+  },
+  {
+   "name": "profile-1",
+   "type": "section",
+   "title": "Profile 1",
+   "family": "Profile",
+   "description": "A person as a profile card with a cover, initials, role, three numbers and two buttons.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/profile-1.json"
+  },
+  {
+   "name": "profile-2",
+   "type": "section",
+   "title": "Profile 2",
+   "family": "Profile",
+   "description": "A teacher's bio: a large avatar beside the name, what they teach and how, facts and topics as tags.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/profile-2.json"
+  },
+  {
+   "name": "cta-1",
+   "type": "section",
+   "title": "Call to action 1",
+   "family": "Call to action and closing",
+   "description": "A dark band that opens out like a curtain as it scrolls in, on a dot field, with the main button, a second one and three short facts.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/cta-1.json"
+  },
+  {
+   "name": "closing-1",
+   "type": "section",
+   "title": "Closing 1",
+   "family": "Call to action and closing",
+   "description": "The last screen of a studio site: the whole photo in depth behind a glitching question, contact links that shuffle their letters, and the small print.",
+   "needs": [
+    "fx"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/closing-1.json"
+  },
+  {
+   "name": "cta-2",
+   "type": "section",
+   "title": "Call to action 2",
+   "family": "Call to action and closing",
+   "description": "A raised card across the band with one line, a sentence and two buttons, quieter than a full dark band.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/cta-2.json"
+  },
+  {
+   "name": "waitlist-1",
+   "type": "section",
+   "title": "Waitlist 1",
+   "family": "Waitlist",
+   "description": "A centred launch note on a fine dot field: a badge with the date, the promise, an email field and how many are waiting.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/waitlist-1.json"
+  },
+  {
+   "name": "waitlist-2",
+   "type": "section",
+   "title": "Waitlist 2",
+   "family": "Waitlist",
+   "description": "What early users get as a checklist, beside a short form for name, school and size.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/waitlist-2.json"
+  },
+  {
+   "name": "newsletter-1",
+   "type": "section",
+   "title": "Newsletter 1",
+   "family": "Newsletter",
+   "description": "One line and an email field with a button, in a ruled strip that fits between other sections.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/newsletter-1.json"
+  },
+  {
+   "name": "newsletter-2",
+   "type": "section",
+   "title": "Newsletter 2",
+   "family": "Newsletter",
+   "description": "A card where people choose topics with checkboxes before they give their email.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/newsletter-2.json"
+  },
+  {
+   "name": "banner-1",
+   "type": "section",
+   "title": "Banner 1",
+   "family": "Banners",
+   "description": "A one-line announcement across the top of the page with a link and a close button.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/banner-1.json"
+  },
+  {
+   "name": "banner-2",
+   "type": "section",
+   "title": "Banner 2",
+   "family": "Banners",
+   "description": "An event as a dark card: the date as a block, the name, the place and time, and a button to book.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/banner-2.json"
+  },
+  {
+   "name": "download-1",
+   "type": "section",
+   "title": "Download 1",
+   "family": "Download",
+   "description": "An app download block: the promise, Android and iPhone buttons, facts, and a card with a code to scan.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/download-1.json"
+  },
+  {
+   "name": "download-2",
+   "type": "section",
+   "title": "Download 2",
+   "family": "Download",
+   "description": "Files to download as a list with type and size, such as a prospectus and fee structure.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/download-2.json"
+  },
+  {
+   "name": "contact-1",
+   "type": "section",
+   "title": "Contact 1",
+   "family": "Contact",
+   "description": "A whole contact screen on paper colours in a film frame: the city and its live time, a face drawn in dots, big links and a short form.",
+   "needs": [
+    "fx"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/contact-1.json"
+  },
+  {
+   "name": "contact-2",
+   "type": "section",
+   "title": "Contact 2",
+   "family": "Contact",
+   "description": "Phone, email and address in a list beside a short enquiry form with a +91 mobile field and a class to choose.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/contact-2.json"
+  },
+  {
+   "name": "changelog-1",
+   "type": "section",
+   "title": "Changelog 1",
+   "family": "Changelog",
+   "description": "Releases on a timeline, each marked New, Better or Fixed, with a date and one sentence.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/changelog-1.json"
+  },
+  {
+   "name": "changelog-2",
+   "type": "section",
+   "title": "Changelog 2",
+   "family": "Changelog",
+   "description": "The latest three changes as cards with a badge, a date and a link to read more.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/changelog-2.json"
+  },
+  {
+   "name": "blog-1",
+   "type": "section",
+   "title": "Blog 1",
+   "family": "Blog",
+   "description": "Three articles as picture cards with topic, title, reading time and date.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/blog-1.json"
+  },
+  {
+   "name": "blog-2",
+   "type": "section",
+   "title": "Blog 2",
+   "family": "Blog",
+   "description": "One featured article large, with a list of the next four beside it.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/blog-2.json"
+  },
+  {
+   "name": "shop-1",
+   "type": "section",
+   "title": "Shop 1",
+   "family": "Shop",
+   "description": "Products as cards with a stock badge, the price in rupees and an Add button, disabled when out of stock.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/shop-1.json"
+  },
+  {
+   "name": "shop-2",
+   "type": "section",
+   "title": "Shop 2",
+   "family": "Shop",
+   "description": "One product with its picture, rating, price with GST, a choice of class, how many, and an add button.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/shop-2.json"
+  },
+  {
+   "name": "gallery-1",
+   "type": "section",
+   "title": "Gallery 1",
+   "family": "Gallery",
+   "description": "A grid of pictures that open larger with their caption, moved between with the arrow keys.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/gallery-1.json"
+  },
+  {
+   "name": "gallery-2",
+   "type": "section",
+   "title": "Gallery 2",
+   "family": "Gallery",
+   "description": "Events as picture cards in a carousel, three at a time on wide screens and one on phones.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/gallery-2.json"
+  },
+  {
+   "name": "footer-1",
+   "type": "section",
+   "title": "Footer 1",
+   "family": "Footer",
+   "description": "Link columns, a big wordmark and a theme switch, for the foot of a product site.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/footer-1.json"
+  },
+  {
+   "name": "footer-2",
+   "type": "section",
+   "title": "Footer 2",
+   "family": "Footer",
+   "description": "One line of footer: the school's name, its affiliation number and four links.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/footer-2.json"
+  },
+  {
+   "name": "error-1",
+   "type": "section",
+   "title": "Error 1",
+   "family": "Error pages",
+   "description": "Page not found: a large 404, one line that says what happened, and the ways back.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/error-1.json"
+  },
+  {
+   "name": "error-2",
+   "type": "section",
+   "title": "Error 2",
+   "family": "Error pages",
+   "description": "Something went wrong on the server: a 500 with a calm line, a retry button and a place for the request id to quote to support.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/error-2.json"
+  },
+  {
+   "name": "ai-chat",
+   "type": "screen",
+   "title": "AI chat",
+   "family": "AI and assistant",
+   "description": "An assistant that answers from the school's own records, with sources, copy and feedback on each reply, suggestions and a prompt box.",
+   "needs": [
+    "apps"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/ai-chat.json"
+  },
+  {
+   "name": "prompt-bar",
+   "type": "screen",
+   "title": "Prompt bar",
+   "family": "AI and assistant",
+   "description": "The empty start of an assistant: a short welcome, a large prompt box with an attach button and three suggestions.",
+   "needs": [
+    "apps"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/prompt-bar.json"
+  },
+  {
+   "name": "agent-activity",
+   "type": "screen",
+   "title": "Agent activity",
+   "family": "AI and assistant",
+   "description": "A job the assistant is running, step by step: finished steps ticked, the current one spinning, the next one waiting, and a progress bar.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/agent-activity.json"
+  },
+  {
+   "name": "tool-calls",
+   "type": "screen",
+   "title": "Tool calls",
+   "family": "AI and assistant",
+   "description": "What the assistant did to answer: each step as a card with its name, what it asked for and its result, done, waiting or failed.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/tool-calls.json"
+  },
+  {
+   "name": "approval",
+   "type": "screen",
+   "title": "Approval",
+   "family": "AI and assistant",
+   "description": "The assistant asks before it acts: what it will send, to whom, the cost, whether it can be undone, and two clear buttons.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/approval.json"
+  },
+  {
+   "name": "task-plan",
+   "type": "screen",
+   "title": "Task plan",
+   "family": "AI and assistant",
+   "description": "A plan as a checklist with the steps done so far, a warning about something to check, and buttons to edit or continue.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/task-plan.json"
+  },
+  {
+   "name": "ai-usage",
+   "type": "screen",
+   "title": "Usage",
+   "family": "AI and assistant",
+   "description": "What the assistant cost this month: three numbers, the monthly limit as a bar with a warning, and use by person.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/ai-usage.json"
+  },
+  {
+   "name": "sidebar",
+   "type": "screen",
+   "title": "Sidebar",
+   "family": "App shell",
+   "description": "The app sidebar on its own: the product name, grouped links with counts and the signed-in person at the foot.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/sidebar.json"
+  },
+  {
+   "name": "page-header",
+   "type": "screen",
+   "title": "Page header",
+   "family": "App shell",
+   "description": "The title row at the top of an app page: a title and a line under it, with the page's main actions on the right.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/page-header.json"
+  },
+  {
+   "name": "screens-notifications",
+   "type": "screen",
+   "title": "Notifications",
+   "family": "App basics",
+   "description": "A full notifications page with filters, unread items marked, and Mark all as read.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/screens-notifications.json"
+  },
+  {
+   "name": "onboarding",
+   "type": "screen",
+   "title": "Onboarding",
+   "family": "App basics",
+   "description": "A set-up checklist with progress: done steps ticked, the next one with a Start button.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/onboarding.json"
+  },
+  {
+   "name": "upgrade",
+   "type": "screen",
+   "title": "Upgrade prompt",
+   "family": "App basics",
+   "description": "A card that explains what a higher plan adds, with the price on the button and a link to compare.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/upgrade.json"
+  },
+  {
+   "name": "screens-empty-states",
+   "type": "screen",
+   "title": "Empty states",
+   "family": "App basics",
+   "description": "Three empty screens side by side: nothing added yet, no search results, and all done.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/screens-empty-states.json"
+  },
+  {
+   "name": "feedback",
+   "type": "screen",
+   "title": "Feedback",
+   "family": "App basics",
+   "description": "A short feedback card: stars, chips for what stood out, an optional note and Send.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/feedback.json"
+  },
+  {
+   "name": "numbers",
+   "type": "screen",
+   "title": "Key numbers",
+   "family": "Data",
+   "description": "Four numbers in a row with their change since last month and a small trend line, in two columns on tablets and one on phones.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/numbers.json"
+  },
+  {
+   "name": "screens-charts",
+   "type": "screen",
+   "title": "Charts",
+   "family": "Data",
+   "description": "A revenue chart, a course mix ring and an enrolments chart in cards, each drawn from a table inside it, so the numbers are still there without the script.",
+   "needs": [
+    "charts"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/screens-charts.json"
+  },
+  {
+   "name": "data-table",
+   "type": "screen",
+   "title": "Data table",
+   "family": "Data",
+   "description": "Recent enrolments as one card: a toolbar with search and filters, a table that sorts, selects and pages, and a message when a search finds nothing.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/data-table.json"
+  },
+  {
+   "name": "progress-activity",
+   "type": "screen",
+   "title": "Progress and activity",
+   "family": "Data",
+   "description": "Batch progress bars and a list of recent activity, for the narrow column beside a table.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/progress-activity.json"
+  },
+  {
+   "name": "analytics",
+   "type": "screen",
+   "title": "Report",
+   "family": "Data",
+   "description": "A report with three numbers and their trend, a period switch and a bar chart drawn from a table.",
+   "needs": [
+    "charts"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/analytics.json"
+  },
+  {
+   "name": "filters",
+   "type": "screen",
+   "title": "Filter builder",
+   "family": "Data",
+   "description": "Rules to narrow a list, joined by \"and\": a field, a rule and values as chips, with Add a rule and Save as view.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/filters.json"
+  },
+  {
+   "name": "kanban",
+   "type": "screen",
+   "title": "Kanban board",
+   "family": "Workflows",
+   "description": "Applications in three columns by stage, each card with a tag, a person and a date, and an Add button per column.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/kanban.json"
+  },
+  {
+   "name": "screens-wizard",
+   "type": "screen",
+   "title": "Wizard",
+   "family": "Workflows",
+   "description": "A three-step form with the steps across the top and Back and Next under each part.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/screens-wizard.json"
+  },
+  {
+   "name": "comments",
+   "type": "screen",
+   "title": "Comments",
+   "family": "Workflows",
+   "description": "A thread of comments with a reply indented, likes, and a box to add one that mentions people.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/comments.json"
+  },
+  {
+   "name": "scheduling",
+   "type": "screen",
+   "title": "Scheduling",
+   "family": "Workflows",
+   "description": "A month of meetings beside free time slots for the chosen day and a button to book one.",
+   "needs": [
+    "apps"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/scheduling.json"
+  },
+  {
+   "name": "billing",
+   "type": "screen",
+   "title": "Billing",
+   "family": "Workflows",
+   "description": "The plan and what it costs this year, how it is paid, and invoices with their status and downloads.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/billing.json"
+  },
+  {
+   "name": "help-centre",
+   "type": "screen",
+   "title": "Help centre",
+   "family": "Workflows",
+   "description": "A help home: a search box, topics as tiles, popular articles and a card to reach a person.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/help-centre.json"
+  },
+  {
+   "name": "file-manager",
+   "type": "screen",
+   "title": "File manager",
+   "family": "Workflows",
+   "description": "Files in a folder with a breadcrumb, who added them, dates and sizes, and a drop area to upload more.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/file-manager.json"
+  },
+  {
+   "name": "appearance",
+   "type": "screen",
+   "title": "Appearance panel",
+   "family": "Settings and admin",
+   "description": "A settings panel with a theme choice in cells and rows of switches and fields, each with its label on the left.",
+   "needs": [
+    "tools"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/appearance.json"
+  },
+  {
+   "name": "formats",
+   "type": "screen",
+   "title": "Formats panel",
+   "family": "Settings and admin",
+   "description": "Number and date formats chosen in cells: Indian lakh grouping or international, and day-first dates.",
+   "needs": [
+    "tools"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/formats.json"
+  },
+  {
+   "name": "brand",
+   "type": "screen",
+   "title": "Brand panel",
+   "family": "Settings and admin",
+   "description": "A logo, a brand colour with its shades, and the institute code and UPI id.",
+   "needs": [
+    "tools"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/brand.json"
+  },
+  {
+   "name": "profile-form",
+   "type": "screen",
+   "title": "Profile form",
+   "family": "Settings and admin",
+   "description": "A person's own profile: photo, name, +91 mobile, message language and an email summary switch.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/profile-form.json"
+  },
+  {
+   "name": "staff-roles",
+   "type": "screen",
+   "title": "Staff and roles",
+   "family": "Settings and admin",
+   "description": "People in a table with a role to choose in each row, their status and an invite button.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/staff-roles.json"
+  },
+  {
+   "name": "api-keys",
+   "type": "screen",
+   "title": "API keys",
+   "family": "Settings and admin",
+   "description": "Keys shown only by their last four characters with what each can do and when it was used, a Revoke button, and webhooks with a test button.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/api-keys.json"
+  },
+  {
+   "name": "monitoring",
+   "type": "screen",
+   "title": "System status",
+   "family": "Settings and admin",
+   "description": "Each service with its state and uptime, an alert for a current problem, and recent incidents.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/monitoring.json"
+  },
+  {
+   "name": "course-page",
+   "type": "screen",
+   "title": "Course page",
+   "family": "Learning",
+   "description": "A learner inside a course: where they are, the lesson playing beside the module's lessons, Mark as done, and notes and files for the lesson in tabs.",
+   "needs": [
+    "apps"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/course-page.json"
+  },
+  {
+   "name": "attendance-day",
+   "type": "screen",
+   "title": "Attendance day",
+   "family": "Learning",
+   "description": "A class teacher's attendance for the week so far: today's numbers, a warning for students not yet marked, the grid to mark them, and the students to follow up with a call.",
+   "needs": [
+    "apps"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/attendance-day.json"
+  },
+  {
+   "name": "class-leaderboard",
+   "type": "screen",
+   "title": "Class leaderboard",
+   "family": "Learning",
+   "description": "A batch's leaderboard for the week, term or all time, beside the learner's own standing, the points to the next place, and how points are earned.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/class-leaderboard.json"
+  },
+  {
+   "name": "phone-home",
+   "type": "screen",
+   "title": "Phone home",
+   "family": "Phone",
+   "description": "A parent app's home screen: a greeting, the fee due with a Pay button, today's list and a tab bar.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/phone-home.json"
+  },
+  {
+   "name": "phone-pay",
+   "type": "screen",
+   "title": "Phone payment",
+   "family": "Phone",
+   "description": "A payment screen on a phone: what the fee is made of, the total, UPI or card as choice cards, and one big button.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/phone-pay.json"
+  },
+  {
+   "name": "phone-notices",
+   "type": "screen",
+   "title": "Phone notices",
+   "family": "Phone",
+   "description": "A parent app's notices: pull the list down to refresh it, swipe a notice right to mark it read or left to flag or delete it, and the menu opens an action sheet.",
+   "needs": [
+    "apps"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/phone-notices.json"
+  },
+  {
+   "name": "404",
+   "type": "page",
+   "title": "Page not found · Xsenze",
+   "family": "Templates",
+   "description": "A whole page to start from: Page not found · Xsenze.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/404.json"
+  },
+  {
+   "name": "500",
+   "type": "page",
+   "title": "Something went wrong · Xsenze",
+   "family": "Templates",
+   "description": "A whole page to start from: Something went wrong · Xsenze.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/500.json"
+  },
+  {
+   "name": "about",
+   "type": "page",
+   "title": "About · Xsenze Studio",
+   "family": "Templates",
+   "description": "A whole page to start from: About · Xsenze Studio.",
+   "needs": [
+    "fx"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/about.json"
+  },
+  {
+   "name": "blog",
+   "type": "page",
+   "title": "Notes for school offices · Xsenze",
+   "family": "Templates",
+   "description": "A whole page to start from: Notes for school offices · Xsenze.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/blog.json"
+  },
+  {
+   "name": "careers",
+   "type": "page",
+   "title": "Careers at Xsenze",
+   "family": "Templates",
+   "description": "A whole page to start from: Careers at Xsenze.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/careers.json"
+  },
+  {
+   "name": "certificate",
+   "type": "page",
+   "title": "Certificate maker · Xsenze",
+   "family": "Templates",
+   "description": "A whole page to start from: Certificate maker · Xsenze.",
+   "needs": [
+    "fx",
+    "tools"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/certificate.json"
+  },
+  {
+   "name": "contact",
+   "type": "page",
+   "title": "Contact · Xsenze Studio",
+   "family": "Templates",
+   "description": "A whole page to start from: Contact · Xsenze Studio.",
+   "needs": [
+    "fx"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/contact.json"
+  },
+  {
+   "name": "dashboard",
+   "type": "page",
+   "title": "Dashboard · Xsenze",
+   "family": "Templates",
+   "description": "A whole page to start from: Dashboard · Xsenze.",
+   "needs": [
+    "charts"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/dashboard.json"
+  },
+  {
+   "name": "forgot-password",
+   "type": "page",
+   "title": "Reset password · Xsenze",
+   "family": "Templates",
+   "description": "A whole page to start from: Reset password · Xsenze.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/forgot-password.json"
+  },
+  {
+   "name": "landing",
+   "type": "page",
+   "title": "Xsenze · One screen for your whole campus",
+   "family": "Templates",
+   "description": "A whole page to start from: Xsenze · One screen for your whole campus.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/landing.json"
+  },
+  {
+   "name": "login",
+   "type": "page",
+   "title": "Sign in · Xsenze",
+   "family": "Templates",
+   "description": "A whole page to start from: Sign in · Xsenze.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/login.json"
+  },
+  {
+   "name": "portfolio",
+   "type": "page",
+   "title": "Xsenze Studio · Websites people remember",
+   "family": "Templates",
+   "description": "A whole page to start from: Xsenze Studio · Websites people remember.",
+   "needs": [
+    "fx"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/portfolio.json"
+  },
+  {
+   "name": "product",
+   "type": "page",
+   "title": "Xsenze · School software, priced per student",
+   "family": "Templates",
+   "description": "A whole page to start from: Xsenze · School software, priced per student.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/product.json"
+  },
+  {
+   "name": "project",
+   "type": "page",
+   "title": "Night school, website and timetable · Xsenze Studio",
+   "family": "Templates",
+   "description": "A whole page to start from: Night school, website and timetable · Xsenze Studio.",
+   "needs": [
+    "fx"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/project.json"
+  },
+  {
+   "name": "school",
+   "type": "page",
+   "title": "Sunrise Public School · Admissions 2026",
+   "family": "Templates",
+   "description": "A whole page to start from: Sunrise Public School · Admissions 2026.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/school.json"
+  },
+  {
+   "name": "settings",
+   "type": "page",
+   "title": "Settings · Xsenze",
+   "family": "Templates",
+   "description": "A whole page to start from: Settings · Xsenze.",
+   "needs": [
+    "tools"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/settings.json"
+  },
+  {
+   "name": "shop",
+   "type": "page",
+   "title": "Sunrise School Shop",
+   "family": "Templates",
+   "description": "A whole page to start from: Sunrise School Shop.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/shop.json"
+  },
+  {
+   "name": "signup",
+   "type": "page",
+   "title": "Create account · Xsenze",
+   "family": "Templates",
+   "description": "A whole page to start from: Create account · Xsenze.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/signup.json"
+  },
+  {
+   "name": "verify",
+   "type": "page",
+   "title": "Enter the code · Xsenze",
+   "family": "Templates",
+   "description": "A whole page to start from: Enter the code · Xsenze.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/verify.json"
+  }
+ ]
+}

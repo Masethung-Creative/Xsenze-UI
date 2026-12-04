@@ -1,0 +1,24 @@
+{
+ "name": "formats",
+ "type": "screen",
+ "title": "Formats panel",
+ "family": "Settings and admin",
+ "description": "Number and date formats chosen in cells: Indian lakh grouping or international, and day-first dates.",
+ "needs": [
+  "tools"
+ ],
+ "docs": "https://xsenze-ui.vercel.app/docs/screens/formats.html",
+ "markdown": "https://xsenze-ui.vercel.app/docs/screens/formats.md",
+ "html": "        <section class=\"xz-panel\" aria-labelledby=\"st-formats\">\n          <header class=\"xz-panel__head\"><i data-xz-icon=\"indian-rupee\" data-size=\"sm\"></i><h2 class=\"xz-panel__title\" id=\"st-formats\">Formats</h2></header>\n          <p class=\"xz-panel__label\" id=\"st-number-label\">Numbers</p>\n          <div class=\"xz-segmented xz-segmented--cells\" role=\"radiogroup\" aria-labelledby=\"st-number-label\">\n            <label><input type=\"radio\" name=\"numbers\" value=\"indian\" checked><span>12,34,567</span></label>\n            <label><input type=\"radio\" name=\"numbers\" value=\"international\"><span>1,234,567</span></label>\n          </div>\n          <p class=\"xz-panel__label\" id=\"st-date-label\">Dates</p>\n          <div class=\"xz-segmented xz-segmented--cells\" role=\"radiogroup\" aria-labelledby=\"st-date-label\">\n            <label><input type=\"radio\" name=\"dates\" value=\"dmy\" checked><span>17/11/2026</span></label>\n            <label><input type=\"radio\" name=\"dates\" value=\"iso\"><span>2026-11-17</span></label>\n          </div>\n          <div class=\"xz-panel__cells\">\n            <div class=\"xz-panel__row\"><label for=\"st-currency\">Currency</label><select class=\"xz-select xz-select--sm\" id=\"st-currency\" name=\"currency\"><option>₹ INR</option><option>$ USD</option><option>د.إ AED</option></select></div>\n            <div class=\"xz-panel__row\"><label for=\"st-week\">Week starts</label><select class=\"xz-select xz-select--sm\" id=\"st-week\" name=\"week_start\"><option>Monday</option><option>Sunday</option></select></div>\n          </div>\n        </section>",
+ "version": "0.14.0",
+ "files": {
+  "css": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-tools.min.css"
+  ],
+  "js": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-tools.min.js"
+  ]
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "name": "beams",
+ "type": "component",
+ "title": "Light beams",
+ "family": "Effects › Backgrounds",
+ "description": "Slanted bands of light that sweep across a section, slowly, from one side.",
+ "needs": [
+  "fx"
+ ],
+ "docs": "https://xsenze-ui.vercel.app/docs/effects/beams.html",
+ "markdown": "https://xsenze-ui.vercel.app/docs/effects/beams.md",
+ "examples": [
+  {
+   "title": "Light beams",
+   "html": "<section class=\"xz-beams\" style=\"display: grid; place-items: center; min-height: 16rem; padding: var(--xz-space-8); border-radius: var(--xz-radius-surface); background-color: var(--xz-bg); text-align: center\">\n  <div class=\"xz-stack xz-gap-3\" style=\"justify-items: center; max-width: 30rem\">\n    <h3 class=\"xz-h2\" style=\"margin: 0\">Light from the side</h3>\n    <p class=\"xz-text-muted\" style=\"margin: 0\">Bands of the second accent colour pass across and fade towards the foot.</p>\n  </div>\n</section>"
+  }
+ ],
+ "guide": "# Light beams\n\nEffects › Backgrounds. Page with live previews: https://xsenze-ui.vercel.app/docs/effects/beams.html\n\nSlanted bands of light that sweep across a section, slowly, from one side.\n\n```html\n<section class=\"xz-beams\" style=\"display: grid; place-items: center; min-height: 16rem; padding: var(--xz-space-8); border-radius: var(--xz-radius-surface); background-color: var(--xz-bg); text-align: center\">\n  <div class=\"xz-stack xz-gap-3\" style=\"justify-items: center; max-width: 30rem\">\n    <h3 class=\"xz-h2\" style=\"margin: 0\">Light from the side</h3>\n    <p class=\"xz-text-muted\" style=\"margin: 0\">Bands of the second accent colour pass across and fade towards the foot.</p>\n  </div>\n</section>\n```\n\n| Class or attribute | Use |\n| --- | --- |\n| `xz-beams` | On the section. |\n\nIt is drawn in CSS from the theme's colours, so it suits light and dark, holds still with less motion and steps back in forced colours. Keep text on top of it in a box with its own background if the words must stay crisp.\n",
+ "version": "0.14.0",
+ "files": {
+  "css": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-fx.min.css"
+  ],
+  "js": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-fx.min.js"
+  ]
+ }
+}

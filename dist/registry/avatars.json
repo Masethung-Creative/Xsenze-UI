@@ -1,0 +1,42 @@
+{
+ "name": "avatars",
+ "type": "component",
+ "title": "Avatars",
+ "family": "Labels and status",
+ "description": "Use an avatar to represent a person or a team.",
+ "needs": [],
+ "docs": "https://xsenze-ui.vercel.app/docs/components/avatars.html",
+ "markdown": "https://xsenze-ui.vercel.app/docs/components/avatars.md",
+ "examples": [
+  {
+   "title": "Avatars",
+   "html": "<span class=\"xz-avatar xz-avatar--lg\" role=\"img\" aria-label=\"Meera Iyer\">MI</span>"
+  },
+  {
+   "title": "Sizes",
+   "html": "<span class=\"xz-avatar xz-avatar--xs\" aria-hidden=\"true\">AK</span>\n<span class=\"xz-avatar xz-avatar--sm\" aria-hidden=\"true\">AK</span>\n<span class=\"xz-avatar\" aria-hidden=\"true\">AK</span>\n<span class=\"xz-avatar xz-avatar--lg\" aria-hidden=\"true\">AK</span>\n<span class=\"xz-avatar xz-avatar--xl\" aria-hidden=\"true\">AK</span>"
+  },
+  {
+   "title": "Shape and colour",
+   "html": "<span class=\"xz-avatar\" role=\"img\" aria-label=\"Meera Iyer\">MI</span>\n<span class=\"xz-avatar xz-avatar--round\" role=\"img\" aria-label=\"Rohan Deshmukh\">RD</span>\n<span class=\"xz-avatar xz-avatar--accent\" role=\"img\" aria-label=\"Sana Qureshi\">SQ</span>\n<span class=\"xz-avatar xz-avatar--accent xz-avatar--round\" role=\"img\" aria-label=\"Vikram Singh\">VS</span>\n<span class=\"xz-avatar\" role=\"img\" aria-label=\"Guest\"><i data-xz-icon=\"user\"></i></span>"
+  },
+  {
+   "title": "Status",
+   "html": "<span class=\"xz-avatar\" role=\"img\" aria-label=\"Meera Iyer, online\">MI<span class=\"xz-avatar__status\"></span></span>\n<span class=\"xz-avatar\" role=\"img\" aria-label=\"Rohan Deshmukh, away\">RD<span class=\"xz-avatar__status xz-avatar__status--away\"></span></span>\n<span class=\"xz-avatar\" role=\"img\" aria-label=\"Sana Qureshi, offline\">SQ<span class=\"xz-avatar__status xz-avatar__status--offline\"></span></span>"
+  },
+  {
+   "title": "Group and with text",
+   "html": "<div class=\"xz-avatar-group\" role=\"img\" aria-label=\"Meera, Rohan, Sana and 5 others\">\n  <span class=\"xz-avatar xz-avatar--sm\">MI</span>\n  <span class=\"xz-avatar xz-avatar--sm xz-avatar--accent\">RD</span>\n  <span class=\"xz-avatar xz-avatar--sm\">SQ</span>\n  <span class=\"xz-avatar xz-avatar--sm\">+5</span>\n</div>\n<div class=\"xz-row xz-row--nowrap\">\n  <span class=\"xz-avatar xz-avatar--accent\" aria-hidden=\"true\">AK</span>\n  <div>\n    <div class=\"xz-small\"><strong>Ananya Krishnan</strong></div>\n    <div class=\"xz-caption\">Trainer, Coimbatore</div>\n  </div>\n</div>"
+  }
+ ],
+ "guide": "# Avatars\n\nComponents › Labels and status. Page with live previews: https://xsenze-ui.vercel.app/docs/components/avatars.html\n\nUse an avatar to represent a person or a team. Show a photo when there is one, and fall back to one or two initials.\n\n```html\n<span class=\"xz-avatar xz-avatar--lg\" role=\"img\" aria-label=\"Meera Iyer\">MI</span>\n```\n\n## Sizes\n\n```html\n<span class=\"xz-avatar xz-avatar--xs\" aria-hidden=\"true\">AK</span>\n<span class=\"xz-avatar xz-avatar--sm\" aria-hidden=\"true\">AK</span>\n<span class=\"xz-avatar\" aria-hidden=\"true\">AK</span>\n<span class=\"xz-avatar xz-avatar--lg\" aria-hidden=\"true\">AK</span>\n<span class=\"xz-avatar xz-avatar--xl\" aria-hidden=\"true\">AK</span>\n```\n\n## Shape and colour\n\n```html\n<span class=\"xz-avatar\" role=\"img\" aria-label=\"Meera Iyer\">MI</span>\n<span class=\"xz-avatar xz-avatar--round\" role=\"img\" aria-label=\"Rohan Deshmukh\">RD</span>\n<span class=\"xz-avatar xz-avatar--accent\" role=\"img\" aria-label=\"Sana Qureshi\">SQ</span>\n<span class=\"xz-avatar xz-avatar--accent xz-avatar--round\" role=\"img\" aria-label=\"Vikram Singh\">VS</span>\n<span class=\"xz-avatar\" role=\"img\" aria-label=\"Guest\"><i data-xz-icon=\"user\"></i></span>\n```\n\n## Status\n\n```html\n<span class=\"xz-avatar\" role=\"img\" aria-label=\"Meera Iyer, online\">MI<span class=\"xz-avatar__status\"></span></span>\n<span class=\"xz-avatar\" role=\"img\" aria-label=\"Rohan Deshmukh, away\">RD<span class=\"xz-avatar__status xz-avatar__status--away\"></span></span>\n<span class=\"xz-avatar\" role=\"img\" aria-label=\"Sana Qureshi, offline\">SQ<span class=\"xz-avatar__status xz-avatar__status--offline\"></span></span>\n```\n\n## Group and with text\n\n```html\n<div class=\"xz-avatar-group\" role=\"img\" aria-label=\"Meera, Rohan, Sana and 5 others\">\n  <span class=\"xz-avatar xz-avatar--sm\">MI</span>\n  <span class=\"xz-avatar xz-avatar--sm xz-avatar--accent\">RD</span>\n  <span class=\"xz-avatar xz-avatar--sm\">SQ</span>\n  <span class=\"xz-avatar xz-avatar--sm\">+5</span>\n</div>\n<div class=\"xz-row xz-row--nowrap\">\n  <span class=\"xz-avatar xz-avatar--accent\" aria-hidden=\"true\">AK</span>\n  <div>\n    <div class=\"xz-small\"><strong>Ananya Krishnan</strong></div>\n    <div class=\"xz-caption\">Trainer, Coimbatore</div>\n  </div>\n</div>\n```\n\n| Class | What it does |\n| --- | --- |\n| `xz-avatar` | 40px square. Put initials, an `img` or an icon inside. |\n| `--xs` `--sm` `--lg` `--xl` | 24, 32, 48 and 64px. |\n| `--round` `--accent` | Circle. Brand fill. |\n| `xz-avatar__status` | Status dot. Add `--away` or `--offline`. Say the status in the label too. |\n| `xz-avatar-group` | Overlapping stack. |\n",
+ "version": "0.14.0",
+ "files": {
+  "css": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css"
+  ],
+  "js": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js"
+  ]
+ }
+}

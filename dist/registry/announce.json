@@ -1,0 +1,30 @@
+{
+ "name": "announce",
+ "type": "component",
+ "title": "Announcement pill",
+ "family": "Effects › Parts for pages",
+ "description": "The small link above a hero title that points to news: a tag, a few words and an arrow.",
+ "needs": [
+  "fx"
+ ],
+ "docs": "https://xsenze-ui.vercel.app/docs/effects/announce.html",
+ "markdown": "https://xsenze-ui.vercel.app/docs/effects/announce.md",
+ "examples": [
+  {
+   "title": "Announcement pill",
+   "html": "<div class=\"xz-stack xz-gap-3\" style=\"align-items: center; width: 100%\">\n  <a class=\"xz-announce\" href=\"#announce\"><span class=\"xz-announce__tag\">New</span><span class=\"xz-announce__text\">Admissions for 2027 are open</span><i data-xz-icon=\"arrow-right\" data-size=\"sm\"></i></a>\n  <a class=\"xz-announce xz-announce--glow\" href=\"#announce\"><span class=\"xz-announce__tag\">Live</span><span class=\"xz-announce__text\">Results for Class 10 are out</span><i data-xz-icon=\"arrow-right\" data-size=\"sm\"></i></a>\n</div>"
+  }
+ ],
+ "guide": "# Announcement pill\n\nEffects › Parts for pages. Page with live previews: https://xsenze-ui.vercel.app/docs/effects/announce.html\n\nThe small link above a hero title that points to news: a tag, a few words and an arrow. `xz-announce--glow` sends a light around its edge.\n\n```html\n<div class=\"xz-stack xz-gap-3\" style=\"align-items: center; width: 100%\">\n  <a class=\"xz-announce\" href=\"#announce\"><span class=\"xz-announce__tag\">New</span><span class=\"xz-announce__text\">Admissions for 2027 are open</span><i data-xz-icon=\"arrow-right\" data-size=\"sm\"></i></a>\n  <a class=\"xz-announce xz-announce--glow\" href=\"#announce\"><span class=\"xz-announce__tag\">Live</span><span class=\"xz-announce__text\">Results for Class 10 are out</span><i data-xz-icon=\"arrow-right\" data-size=\"sm\"></i></a>\n</div>\n```\n\n| Class or attribute | Use |\n| --- | --- |\n| `xz-announce` | On a link. |\n| `xz-announce__tag` | The short tag at the start. |\n| `xz-announce__text` | The words; they cut off with an ellipsis on a narrow screen. |\n| `xz-announce--glow` | A light that runs around the edge. |\n\nCSS only. The glow stands still with less motion.\n",
+ "version": "0.14.0",
+ "files": {
+  "css": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-fx.min.css"
+  ],
+  "js": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-fx.min.js"
+  ]
+ }
+}

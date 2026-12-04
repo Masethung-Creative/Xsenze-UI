@@ -1,0 +1,30 @@
+{
+ "name": "stripes",
+ "type": "component",
+ "title": "Moving stripes",
+ "family": "Effects › Backgrounds",
+ "description": "Diagonal stripes in the text colour that move along, for a banner that is waiting or a bar that is busy.",
+ "needs": [
+  "fx"
+ ],
+ "docs": "https://xsenze-ui.vercel.app/docs/effects/stripes.html",
+ "markdown": "https://xsenze-ui.vercel.app/docs/effects/stripes.md",
+ "examples": [
+  {
+   "title": "Moving stripes",
+   "html": "<div class=\"xz-stack xz-gap-4\" style=\"width: 100%\">\n  <div class=\"xz-stripes\" style=\"padding: var(--xz-space-4); border: 1px solid var(--xz-border); border-radius: var(--xz-radius-control)\"><strong>Importing 1,240 students…</strong></div>\n  <div class=\"xz-progress\"><div class=\"xz-progress__bar xz-stripes\" style=\"width: 60%; color: var(--xz-on-accent)\"></div></div>\n</div>"
+  }
+ ],
+ "guide": "# Moving stripes\n\nEffects › Backgrounds. Page with live previews: https://xsenze-ui.vercel.app/docs/effects/stripes.html\n\nDiagonal stripes in the text colour that move along, for a banner that is waiting or a bar that is busy.\n\n```html\n<div class=\"xz-stack xz-gap-4\" style=\"width: 100%\">\n  <div class=\"xz-stripes\" style=\"padding: var(--xz-space-4); border: 1px solid var(--xz-border); border-radius: var(--xz-radius-control)\"><strong>Importing 1,240 students…</strong></div>\n  <div class=\"xz-progress\"><div class=\"xz-progress__bar xz-stripes\" style=\"width: 60%; color: var(--xz-on-accent)\"></div></div>\n</div>\n```\n\n| Class or attribute | Use |\n| --- | --- |\n| `xz-stripes` | On the box or bar. The stripes take the text colour; set `color` to change them. |\n\nWith less motion the stripes stand still.\n",
+ "version": "0.14.0",
+ "files": {
+  "css": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-fx.min.css"
+  ],
+  "js": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-fx.min.js"
+  ]
+ }
+}

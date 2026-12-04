@@ -1,4 +1,4 @@
-/* ---------- Learning: course card, lesson player, attendance grid, leaderboard ---------- */
+/* ---------- Learning: course card and leaderboard (the lesson player and attendance grid are in the apps stylesheet) ---------- */
 /* Course card (xz-course on an xz-card): cover, level, title, trainer, facts, progress or price, and the action. */
 .xz-course { display: flex; flex-direction: column; overflow: hidden; }
 .xz-course > .xz-card__media { border-radius: 0; }
@@ -15,33 +15,6 @@
 .xz-course__price { font-family: var(--xz-font-display); font-weight: var(--xz-font-weight-semibold); font-variant-numeric: tabular-nums; }
 .xz-course__price s { margin-inline-start: var(--xz-space-1); color: var(--xz-text-subtle); font-weight: var(--xz-font-weight-regular); }
 .xz-course__progress { display: grid; gap: var(--xz-space-1); font-size: var(--xz-font-size-xs); color: var(--xz-text-muted); }
-
-/* Lesson player (data-xz-lesson): the video beside the list of lessons, with notes and "Mark as done". */
-.xz-lesson { display: grid; grid-template-columns: minmax(0, 1fr) minmax(15rem, 20rem); gap: var(--xz-space-4); align-items: start; }
-.xz-lesson__main { display: grid; gap: var(--xz-space-3); min-width: 0; }
-.xz-lesson__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--xz-space-2); }
-.xz-lesson__title { margin: 0; font-family: var(--xz-font-display); font-size: var(--xz-font-size-lg); }
-.xz-lesson__side { display: grid; gap: var(--xz-space-2); padding: var(--xz-space-3); background: var(--xz-surface); border: 1px solid var(--xz-border); border-radius: var(--xz-radius-surface); }
-.xz-lesson__count { margin: 0; color: var(--xz-text-muted); font-size: var(--xz-font-size-xs); }
-.xz-lesson__list { display: grid; gap: 2px; max-height: 24rem; margin: 0; padding: 0; overflow-y: auto; list-style: none; counter-reset: xz-lesson; }
-.xz-lesson__list a { display: grid; grid-template-columns: 1.5rem minmax(0, 1fr) auto; align-items: center; gap: var(--xz-space-2); padding: var(--xz-space-2); border-radius: var(--xz-radius-control); color: var(--xz-text); font-size: var(--xz-font-size-sm); text-decoration: none; counter-increment: xz-lesson; }
-.xz-lesson__list a::before { content: counter(xz-lesson); display: grid; place-items: center; width: 1.5rem; height: 1.5rem; border: 1px solid var(--xz-border-control); border-radius: 50%; color: var(--xz-text-muted); font-size: var(--xz-font-size-xs); font-variant-numeric: tabular-nums; }
-.xz-lesson__list a:hover { background: var(--xz-surface-2); }
-.xz-lesson__list a[aria-current] { background: var(--xz-surface-2); font-weight: var(--xz-font-weight-semibold); }
-.xz-lesson__list a.is-done::before { content: "✓"; background: var(--xz-success); border-color: var(--xz-success); color: var(--xz-on-success, #fff); }
-.xz-lesson__time { color: var(--xz-text-subtle); font-size: var(--xz-font-size-xs); font-variant-numeric: tabular-nums; }
-@media (max-width: 56rem) { .xz-lesson { grid-template-columns: minmax(0, 1fr); } }
-
-/* Attendance grid (data-xz-attendance): students by dates; each cell is Present, Absent, Late or not marked. */
-.xz-attendance { font-variant-numeric: tabular-nums; }
-.xz-attendance td[data-date], .xz-attendance th[data-date] { width: 2.75rem; padding: var(--xz-space-1); text-align: center; }
-.xz-attendance__mark { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; margin-inline: auto; padding: 0; border: 1px solid var(--xz-border-control); border-radius: var(--xz-radius-control); background: var(--xz-surface); color: var(--xz-text-subtle); font: inherit; font-weight: var(--xz-font-weight-semibold); cursor: pointer; }
-.xz-attendance__mark:focus-visible { outline: 2px solid var(--xz-focus); outline-offset: 1px; }
-.xz-attendance__mark[data-value="P"] { background: var(--xz-success-soft); border-color: var(--xz-success-border); color: var(--xz-success-text); }
-.xz-attendance__mark[data-value="A"] { background: var(--xz-danger-soft); border-color: var(--xz-danger-border); color: var(--xz-danger-text); }
-.xz-attendance__mark[data-value="L"] { background: var(--xz-warning-soft); border-color: var(--xz-warning-border); color: var(--xz-warning-text); }
-.xz-attendance__total { white-space: nowrap; }
-.xz-attendance__legend { display: flex; flex-wrap: wrap; gap: var(--xz-space-3); margin: var(--xz-space-2) 0 0; color: var(--xz-text-muted); font-size: var(--xz-font-size-xs); }
 
 /* Leaderboard (xz-leaderboard): ranks, names, points as bars and the change since last time; the reader's row stands out. */
 .xz-leaderboard { display: grid; gap: var(--xz-space-1); margin: 0; padding: 0; list-style: none; }

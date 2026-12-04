@@ -1,0 +1,20 @@
+{
+ "name": "profile-2",
+ "type": "section",
+ "title": "Profile 2",
+ "family": "Profile",
+ "description": "A teacher's bio: a large avatar beside the name, what they teach and how, facts and topics as tags.",
+ "needs": [],
+ "docs": "https://xsenze-ui.vercel.app/docs/sections/profile-2.html",
+ "markdown": "https://xsenze-ui.vercel.app/docs/sections/profile-2.md",
+ "html": "<section class=\"xz-band xz-band--muted\" aria-labelledby=\"profile-2-title\">\n  <div class=\"xz-container\">\n    <div class=\"xz-grid\" style=\"align-items: center\">\n      <div class=\"xz-col-12 xz-col-lg-4\" style=\"display: grid; justify-items: center\"><span class=\"xz-avatar xz-avatar--xl xz-avatar--round xz-avatar--accent\" style=\"width: 10rem; height: 10rem; font-size: var(--xz-font-size-3xl)\" aria-hidden=\"true\">RD</span></div>\n      <div class=\"xz-col-12 xz-col-lg-8 xz-stack xz-gap-4\">\n        <p class=\"xz-overline\">Your teacher</p>\n        <h2 class=\"xz-h2\" id=\"profile-2-title\" style=\"margin: 0\">Rohan Deshmukh</h2>\n        <p class=\"xz-lead xz-text-muted\" style=\"margin: 0\">Taught physics for JEE for eleven years in Nagpur and Kota. He explains each idea with a problem first and the formula after.</p>\n        <ul class=\"xz-facts\"><li><b>11 years</b> teaching</li><li><b>3,800</b> students</li><li><b>4.9</b> from 640 reviews</li></ul>\n        <div class=\"xz-row\"><span class=\"xz-tag\">Mechanics</span><span class=\"xz-tag\">Electricity</span><span class=\"xz-tag\">Optics</span></div>\n      </div>\n    </div>\n  </div>\n</section>",
+ "version": "0.14.0",
+ "files": {
+  "css": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css"
+  ],
+  "js": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js"
+  ]
+ }
+}

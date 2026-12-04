@@ -5,6 +5,7 @@
 <link rel="icon" href="data:,">
 <title>Components · Xsenze UI Kit</title>
 <link rel="stylesheet" href="../dist/xsenze.css">
+<link rel="stylesheet" href="../dist/xsenze-apps.css">
 <link rel="stylesheet" href="../dist/xsenze-tools.css">
 <link rel="stylesheet" href="../dist/xsenze-fx.css">
 <link rel="stylesheet" href="docs.css">
@@ -1284,7 +1285,7 @@
 <section class="doc-section" id="swipe-actions" data-doc-file="apps">
   <h2>Swipe actions</h2>
   <p>Drag a list row sideways to show the actions behind it, as in a phone's mail app. Let go past half the actions and they stay open; a long swipe runs the action marked for it at once, such as Delete. Tap the row or anywhere else to close it. Try it with a finger, a pen or the mouse.</p>
-  <p>Its behaviour lives in <code class="xz-code">xsenze-apps.min.js</code>: load it after the main script. Without it, the actions are plain buttons at the end of each row.</p>
+  <p>It lives in the apps files: load <code class="xz-code">xsenze-apps.min.css</code> after the main stylesheet and <code class="xz-code">xsenze-apps.min.js</code> after the main script. Without it, the actions are plain buttons at the end of each row.</p>
   <div class="doc-example" data-layout="stack" data-widths="on" data-doc-custom='[{"label":"First row","type":"text","el":".xz-list__item:first-child .xz-list__title","text":true},{"label":"List","type":"select","el":".xz-list","options":[["xz-list--boxed","Boxed"],["xz-list--framed","Framed"],["","Plain"]],"class":true}]'>
     <ul class="xz-list xz-list--boxed" aria-label="Notices" style="width: min(100%, 26rem)" id="swipe-demo">
       <li class="xz-list__item" data-xz-swipe>
@@ -1345,7 +1346,7 @@
 <section class="doc-section" id="pull-to-refresh" data-doc-file="apps">
   <h2>Pull to refresh</h2>
   <p>Pull a list down from its top to load what is new, as in a phone app. A line at the top says "Pull to refresh", then "Let go to refresh", and shows a spinner while the page fetches; then it slides away. It works with a finger, and with the mouse so it can be tried on a computer.</p>
-  <p>Its behaviour lives in <code class="xz-code">xsenze-apps.min.js</code>: load it after the main script. Without it, the box scrolls as usual and the Refresh button can reload the page.</p>
+  <p>It lives in the apps files: load <code class="xz-code">xsenze-apps.min.css</code> after the main stylesheet and <code class="xz-code">xsenze-apps.min.js</code> after the main script. Without it, the box scrolls as usual and the Refresh button can reload the page.</p>
   <div class="doc-example" data-widths="on" data-doc-custom='[{"label":"Button","type":"text","el":"[data-xz-pull-refresh]","text":true}]'>
     <div class="xz-card" style="width: min(100%, 24rem); overflow: hidden">
       <div class="xz-row xz-row--between" style="padding: var(--xz-space-3) var(--xz-space-4); border-bottom: 1px solid var(--xz-border)">
@@ -3504,7 +3505,7 @@
 <!-- ================= CALENDAR ================= -->
 <section class="doc-section" id="calendar" data-doc-file="apps">
   <h2>Calendar</h2>
-  <p>It lives in <code class="xz-code">xsenze-apps.min.js</code>, with the chat and the quiz: load it after the main script on the pages that use it. Without it, the markup still works as a list of events by date.</p>
+  <p>It lives in the apps files, with the chat and the quiz: load <code class="xz-code">xsenze-apps.min.css</code> after the main stylesheet and <code class="xz-code">xsenze-apps.min.js</code> after the main script, on the pages that use it. Without it, the markup still works as a list of events by date.</p>
   <p>A month of events: classes, tests, fee dates and holidays. Write the events as a list and the script draws the month from it. Picking a day lists its events under the grid. Every month shows six weeks at the same height, so moving between months or days never moves the page. On phones the month shows as an agenda, and without the script the list itself reads as one.</p>
   <div class="doc-example" data-doc-custom='[{"label":"Month","type":"select","el":"[data-xz-calendar]","options":[["2026-10","October 2026"],["2026-11","November 2026"],["2026-12","December 2026"]],"attr":"data-xz-month"}]' data-layout="block">
     <section class="xz-calendar-view" data-xz-calendar data-xz-month="2026-11" aria-label="Batch B-14 schedule" id="calendar-demo">
@@ -3625,7 +3626,7 @@
 <!-- ================= TREE VIEW ================= -->
 <section class="doc-section" id="tree-view" data-doc-file="apps">
   <h2>Tree view</h2>
-  <p>It lives in <code class="xz-code">xsenze-apps.min.js</code>, with the chat and the quiz: load it after the main script on the pages that use it. Without it, the markup still works as nested lists, all open.</p>
+  <p>It lives in the apps files, with the chat and the quiz: load <code class="xz-code">xsenze-apps.min.css</code> after the main stylesheet and <code class="xz-code">xsenze-apps.min.js</code> after the main script, on the pages that use it. Without it, the markup still works as nested lists, all open.</p>
   <p>Folders that open and close: course modules and lessons, departments and teams, files. Write nested lists; the script adds the arrows and the keys people know from file managers. Without it every level shows.</p>
   <div class="doc-example" data-doc-custom='[{"label":"Counts","type":"switch","el":".xz-tree__meta","remove":true}]' data-layout="block">
     <ul class="xz-tree" data-xz-tree="docs-modules" aria-label="Course modules" style="max-width: 24rem">
@@ -3889,7 +3890,7 @@
 <section class="doc-section" id="chat" data-doc-file="apps">
   <h2>Chat and AI</h2>
   <p>A message list and a prompt box, for a help desk, a mentor chat or an AI assistant. People's messages sit in a filled bubble. Replies read as plain text with the kit's prose styles, so lists, code and links in an answer look right. The kit runs the list and the box; your page sends the message and writes the reply.</p>
-  <p>The chat and the quiz live in <code class="xz-code">xsenze-apps.min.js</code>. Load it after the main script, on the pages that use them.</p>
+  <p>The chat and the quiz live in the apps files: load <code class="xz-code">xsenze-apps.min.css</code> after the main stylesheet and <code class="xz-code">xsenze-apps.min.js</code> after the main script, on the pages that use them.</p>
   <div class="doc-example" data-layout="block">
     <section class="xz-chat" data-xz-chat aria-label="Course helper" id="chat-demo" style="max-width: 42rem; --xz-chat-height: 24rem; border: 1px solid var(--xz-border); border-radius: var(--xz-radius-surface)">
       <ol class="xz-chat__list">
@@ -4234,7 +4235,7 @@
 <section class="doc-section" id="lesson-player" data-doc-file="apps">
   <h2>Lesson player</h2>
   <p>A course's lessons beside the video: choose a lesson and it plays, mark it as done, and see how many are done. A lesson watched to the end counts as done and the next one is ready. Progress stays on the learner's device for each course.</p>
-  <p>Its behaviour lives in <code class="xz-code">xsenze-apps.min.js</code>, with the chat and the quiz: load it after the main script. Without it, each lesson in the list is a plain link to its own page.</p>
+  <p>It lives in the apps files, with the chat and the quiz: load <code class="xz-code">xsenze-apps.min.css</code> after the main stylesheet and <code class="xz-code">xsenze-apps.min.js</code> after the main script. Without it, each lesson in the list is a plain link to its own page.</p>
   <div class="doc-example" data-layout="block" data-widths="on">
     <div data-xz-lesson="docs-data-analytics" style="width: 100%">
       <div class="xz-lesson__main">
@@ -4280,7 +4281,7 @@
 <section class="doc-section" id="attendance" data-doc-file="apps">
   <h2>Attendance grid</h2>
   <p>A class's attendance for the week: each cell is Present, Absent, Late or not marked yet. Click a cell to go round them, or type P, A or L. The share present for each student updates as you mark, and the grid posts with a normal form.</p>
-  <p>Its behaviour lives in <code class="xz-code">xsenze-apps.min.js</code>, with the chat and the quiz: load it after the main script. Without it, the table shows the letters as they are.</p>
+  <p>It lives in the apps files, with the chat and the quiz: load <code class="xz-code">xsenze-apps.min.css</code> after the main stylesheet and <code class="xz-code">xsenze-apps.min.js</code> after the main script. Without it, the table shows the letters as they are.</p>
   <div class="doc-example" data-layout="block" data-widths="on">
     <div class="xz-table-wrap" style="width: 100%">
       <table class="xz-table" data-xz-attendance>

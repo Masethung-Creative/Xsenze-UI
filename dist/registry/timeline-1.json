@@ -1,0 +1,20 @@
+{
+ "name": "timeline-1",
+ "type": "section",
+ "title": "Timeline 1",
+ "family": "Timeline",
+ "description": "A history in four years, each with an icon, a title and a sentence, for an about page.",
+ "needs": [],
+ "docs": "https://xsenze-ui.vercel.app/docs/sections/timeline-1.html",
+ "markdown": "https://xsenze-ui.vercel.app/docs/sections/timeline-1.md",
+ "html": "<section class=\"xz-band\" aria-labelledby=\"timeline-1-title\">\n  <div class=\"xz-container\">\n    <header class=\"xz-band__header\">\n      <p class=\"xz-overline\">Our story</p>\n      <h2 class=\"xz-band__title\" id=\"timeline-1-title\">From one school <em>to twelve hundred.</em></h2>\n    </header>\n    <ol class=\"xz-timeline\" style=\"max-width: 40rem; margin-inline: auto\">\n      <li class=\"xz-timeline__item xz-timeline__item--info\">\n        <span class=\"xz-timeline__marker\"><i data-xz-icon=\"flag\" data-size=\"sm\"></i></span>\n        <div class=\"xz-timeline__body\">\n          <p class=\"xz-timeline__title\">Started in one school <time class=\"xz-timeline__time\" datetime=\"2019\">2019</time></p>\n          <p class=\"xz-timeline__meta\">Attendance and fees for Sunrise Public School in Pune, 600 students.</p>\n        </div>\n      </li>\n      <li class=\"xz-timeline__item xz-timeline__item--info\">\n        <span class=\"xz-timeline__marker\"><i data-xz-icon=\"smartphone\" data-size=\"sm\"></i></span>\n        <div class=\"xz-timeline__body\">\n          <p class=\"xz-timeline__title\">The parent app <time class=\"xz-timeline__time\" datetime=\"2021\">2021</time></p>\n          <p class=\"xz-timeline__meta\">Parents could pay and see attendance on their phones. 120 schools by the year end.</p>\n        </div>\n      </li>\n      <li class=\"xz-timeline__item xz-timeline__item--info\">\n        <span class=\"xz-timeline__marker\"><i data-xz-icon=\"graduation-cap\" data-size=\"sm\"></i></span>\n        <div class=\"xz-timeline__body\">\n          <p class=\"xz-timeline__title\">Colleges and exams <time class=\"xz-timeline__time\" datetime=\"2023\">2023</time></p>\n          <p class=\"xz-timeline__meta\">Departments, exams, results and transcripts for colleges.</p>\n        </div>\n      </li>\n      <li class=\"xz-timeline__item xz-timeline__item--success\">\n        <span class=\"xz-timeline__marker\"><i data-xz-icon=\"award\" data-size=\"sm\"></i></span>\n        <div class=\"xz-timeline__body\">\n          <p class=\"xz-timeline__title\">1,200 institutes <time class=\"xz-timeline__time\" datetime=\"2026\">2026</time></p>\n          <p class=\"xz-timeline__meta\">3.2 lakh students in 22 states, and support in five languages.</p>\n        </div>\n      </li>\n    </ol>\n  </div>\n</section>",
+ "version": "0.14.0",
+ "files": {
+  "css": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css"
+  ],
+  "js": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js"
+  ]
+ }
+}

@@ -5,8 +5,9 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:,">
 <title>Calendar · Components · Xsenze UI Kit</title>
-<meta name="description" content="It lives in xsenze-apps.min.js, with the chat and the quiz: load it after the main script on the pages that use it. Without it, the markup still works as a…">
+<meta name="description" content="It lives in the apps files, with the chat and the quiz: load xsenze-apps.min.css after the main stylesheet and xsenze-apps.min.js after the main script, on…">
 <link rel="stylesheet" href="../../dist/xsenze.css">
+<link rel="stylesheet" href="../../dist/xsenze-apps.css">
 <link rel="stylesheet" href="../../dist/xsenze-tools.css">
 <link rel="stylesheet" href="../../dist/xsenze-fx.css">
 <link rel="stylesheet" href="../docs.css">
@@ -43,7 +44,7 @@
 
 <section class="doc-section" id="calendar" data-doc-file="apps">
   <h1>Calendar</h1>
-  <p>It lives in <code class="xz-code">xsenze-apps.min.js</code>, with the chat and the quiz: load it after the main script on the pages that use it. Without it, the markup still works as a list of events by date.</p>
+  <p>It lives in the apps files, with the chat and the quiz: load <code class="xz-code">xsenze-apps.min.css</code> after the main stylesheet and <code class="xz-code">xsenze-apps.min.js</code> after the main script, on the pages that use it. Without it, the markup still works as a list of events by date.</p>
   <p>A month of events: classes, tests, fee dates and holidays. Write the events as a list and the script draws the month from it. Picking a day lists its events under the grid. Every month shows six weeks at the same height, so moving between months or days never moves the page. On phones the month shows as an agenda, and without the script the list itself reads as one.</p>
   <div class="doc-example" data-doc-custom='[{"label":"Month","type":"select","el":"[data-xz-calendar]","options":[["2026-10","October 2026"],["2026-11","November 2026"],["2026-12","December 2026"]],"attr":"data-xz-month"}]' data-layout="block">
     <section class="xz-calendar-view" data-xz-calendar data-xz-month="2026-11" aria-label="Batch B-14 schedule" id="calendar-demo">
@@ -86,7 +87,7 @@
     <li><a class="doc-more__link" href="table.html"><span class="doc-more__name">Table</span><span class="doc-more__text">Use a table to compare rows of the same kind of data.</span></a></li>
     <li><a class="doc-more__link" href="charts.html"><span class="doc-more__name">Charts</span><span class="doc-file">Charts file</span><span class="doc-more__text">Bar, line, area, donut, pie, radar and radial charts, and for business screens bars with a line, funnel, waterfall, gauge, heatmap and cohort, calendar, scatter and bubble, treemap and sankey, drawn from a table in the page.</span></a></li>
     <li><a class="doc-more__link" href="timeline.html"><span class="doc-more__name">Timeline</span><span class="doc-more__text">What happened, in order: a learner's activity, an application's progress, an order's history.</span></a></li>
-    <li><a class="doc-more__link" href="tree-view.html"><span class="doc-more__name">Tree view</span><span class="doc-file">Apps file</span><span class="doc-more__text">It lives in xsenze-apps.min.js, with the chat and the quiz: load it after the main script on the pages that use it.</span></a></li>
+    <li><a class="doc-more__link" href="tree-view.html"><span class="doc-more__name">Tree view</span><span class="doc-file">Apps file</span><span class="doc-more__text">It lives in the apps files, with the chat and the quiz: load xsenze-apps.min.css after the main stylesheet and xsenze-apps.min.js after the main script, on the pages that use it.</span></a></li>
   </ul>
 </aside>
 

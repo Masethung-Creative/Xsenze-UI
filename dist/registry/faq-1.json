@@ -1,0 +1,20 @@
+{
+ "name": "faq-1",
+ "type": "section",
+ "title": "FAQ 1",
+ "family": "Questions",
+ "description": "Five questions and answers in an accordion, centred under a heading, the first one open.",
+ "needs": [],
+ "docs": "https://xsenze-ui.vercel.app/docs/sections/faq-1.html",
+ "markdown": "https://xsenze-ui.vercel.app/docs/sections/faq-1.md",
+ "html": "<section class=\"xz-band\" aria-labelledby=\"faq-1-title\">\n  <div class=\"xz-container\">\n    <header class=\"xz-band__header\">\n      <p class=\"xz-overline\">Questions</p>\n      <h2 class=\"xz-band__title\" id=\"faq-1-title\">Good to know <em>before you start.</em></h2>\n    </header>\n    <div class=\"xz-accordion\" style=\"max-width: 46rem; margin-inline: auto\">\n      <details class=\"xz-accordion__item\" open>\n        <summary class=\"xz-accordion__trigger\">How do parents pay the fees?</summary>\n        <div class=\"xz-accordion__content\">By UPI, card or net banking from a link in the SMS or the parent app. The receipt and GST invoice arrive by email within a few minutes.</div>\n      </details>\n      <details class=\"xz-accordion__item\">\n        <summary class=\"xz-accordion__trigger\">Can a family pay in instalments?</summary>\n        <div class=\"xz-accordion__content\">Yes. Set the number of instalments per course, and reminders go out three days before each one is due.</div>\n      </details>\n      <details class=\"xz-accordion__item\">\n        <summary class=\"xz-accordion__trigger\">Where is our data kept?</summary>\n        <div class=\"xz-accordion__content\">On servers in Mumbai and Hyderabad, backed up every night. You can download everything as a spreadsheet at any time.</div>\n      </details>\n      <details class=\"xz-accordion__item\">\n        <summary class=\"xz-accordion__trigger\">Do you move our old records across?</summary>\n        <div class=\"xz-accordion__content\">Yes, for free. Send us your spreadsheets and we will have your students, batches and fees in place within a week.</div>\n      </details>\n      <details class=\"xz-accordion__item\">\n        <summary class=\"xz-accordion__trigger\">Is there a contract?</summary>\n        <div class=\"xz-accordion__content\">No. Pay month by month or for a year, and stop when you like. Yearly plans are refunded for the months you have not used.</div>\n      </details>\n    </div>\n  </div>\n</section>",
+ "version": "0.14.0",
+ "files": {
+  "css": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css"
+  ],
+  "js": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js"
+  ]
+ }
+}

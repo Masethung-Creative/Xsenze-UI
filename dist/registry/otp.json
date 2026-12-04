@@ -1,0 +1,26 @@
+{
+ "name": "otp",
+ "type": "component",
+ "title": "One-time code",
+ "family": "Forms › Text entry",
+ "description": "One box per digit.",
+ "needs": [],
+ "docs": "https://xsenze-ui.vercel.app/docs/forms/otp.html",
+ "markdown": "https://xsenze-ui.vercel.app/docs/forms/otp.md",
+ "examples": [
+  {
+   "title": "One-time code",
+   "html": "<div class=\"xz-field\">\n  <span class=\"xz-label\" id=\"otp-label\">Enter the 6-digit code sent to +91 98765 43210</span>\n  <div class=\"xz-otp\" data-xz-otp role=\"group\" aria-labelledby=\"otp-label\">\n    <input class=\"xz-input xz-otp__cell\" type=\"text\" inputmode=\"numeric\" autocomplete=\"one-time-code\" aria-label=\"Digit 1\">\n    <input class=\"xz-input xz-otp__cell\" type=\"text\" inputmode=\"numeric\" aria-label=\"Digit 2\">\n    <input class=\"xz-input xz-otp__cell\" type=\"text\" inputmode=\"numeric\" aria-label=\"Digit 3\">\n    <input class=\"xz-input xz-otp__cell\" type=\"text\" inputmode=\"numeric\" aria-label=\"Digit 4\">\n    <input class=\"xz-input xz-otp__cell\" type=\"text\" inputmode=\"numeric\" aria-label=\"Digit 5\">\n    <input class=\"xz-input xz-otp__cell\" type=\"text\" inputmode=\"numeric\" aria-label=\"Digit 6\">\n    <input type=\"hidden\" name=\"otp\">\n  </div>\n  <p class=\"xz-help\">Did not get it? <a class=\"xz-link\" href=\"#otp\">Send the code again</a></p>\n</div>"
+  }
+ ],
+ "guide": "# One-time code\n\nForms › Text entry. Page with live previews: https://xsenze-ui.vercel.app/docs/forms/otp.html\n\nOne box per digit. Typing moves to the next box, Backspace moves back, and a pasted or auto-filled code fills every box. The hidden field holds the full code.\n\n```html\n<div class=\"xz-field\">\n  <span class=\"xz-label\" id=\"otp-label\">Enter the 6-digit code sent to +91 98765 43210</span>\n  <div class=\"xz-otp\" data-xz-otp role=\"group\" aria-labelledby=\"otp-label\">\n    <input class=\"xz-input xz-otp__cell\" type=\"text\" inputmode=\"numeric\" autocomplete=\"one-time-code\" aria-label=\"Digit 1\">\n    <input class=\"xz-input xz-otp__cell\" type=\"text\" inputmode=\"numeric\" aria-label=\"Digit 2\">\n    <input class=\"xz-input xz-otp__cell\" type=\"text\" inputmode=\"numeric\" aria-label=\"Digit 3\">\n    <input class=\"xz-input xz-otp__cell\" type=\"text\" inputmode=\"numeric\" aria-label=\"Digit 4\">\n    <input class=\"xz-input xz-otp__cell\" type=\"text\" inputmode=\"numeric\" aria-label=\"Digit 5\">\n    <input class=\"xz-input xz-otp__cell\" type=\"text\" inputmode=\"numeric\" aria-label=\"Digit 6\">\n    <input type=\"hidden\" name=\"otp\">\n  </div>\n  <p class=\"xz-help\">Did not get it? <a class=\"xz-link\" href=\"#otp\">Send the code again</a></p>\n</div>\n```\n\nThe wrapper fires `xz:otp-complete` with `event.detail.value` when every box is filled, so you can submit the form at once.\n",
+ "version": "0.14.0",
+ "files": {
+  "css": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css"
+  ],
+  "js": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js"
+  ]
+ }
+}

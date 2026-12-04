@@ -1,0 +1,20 @@
+{
+ "name": "integrations-2",
+ "type": "section",
+ "title": "Integrations 2",
+ "family": "Integrations",
+ "description": "Connections as a list with switches and a Connected badge on the ones in use.",
+ "needs": [],
+ "docs": "https://xsenze-ui.vercel.app/docs/sections/integrations-2.html",
+ "markdown": "https://xsenze-ui.vercel.app/docs/sections/integrations-2.md",
+ "html": "<section class=\"xz-band xz-band--muted\" aria-labelledby=\"integrations-2-title\">\n  <div class=\"xz-container\">\n    <header class=\"xz-band__header\">\n      <p class=\"xz-overline\">Connections</p>\n      <h2 class=\"xz-band__title\" id=\"integrations-2-title\">Switch on <em>what you need.</em></h2>\n    </header>\n    <ul class=\"xz-list xz-list--boxed\" aria-label=\"Connections\" style=\"max-width: 46rem; margin-inline: auto\">\n      <li class=\"xz-list__item\">\n        <span class=\"xz-list__media\"><i data-xz-icon=\"indian-rupee\"></i></span>\n        <div class=\"xz-list__body\"><div class=\"xz-list__title\">UPI payments <span class=\"xz-badge xz-badge--success\">Connected</span></div><div class=\"xz-list__text\">Fees go to your bank account the next working day.</div></div>\n        <div class=\"xz-list__actions\"><label class=\"xz-toggle\"><input type=\"checkbox\" role=\"switch\" checked><span class=\"xz-sr-only\">UPI payments</span></label></div>\n      </li>\n      <li class=\"xz-list__item\">\n        <span class=\"xz-list__media\"><i data-xz-icon=\"send\"></i></span>\n        <div class=\"xz-list__body\"><div class=\"xz-list__title\">WhatsApp messages <span class=\"xz-badge xz-badge--success\">Connected</span></div><div class=\"xz-list__text\">Reminders and receipts from your school's number.</div></div>\n        <div class=\"xz-list__actions\"><label class=\"xz-toggle\"><input type=\"checkbox\" role=\"switch\" checked><span class=\"xz-sr-only\">WhatsApp messages</span></label></div>\n      </li>\n      <li class=\"xz-list__item\">\n        <span class=\"xz-list__media\"><i data-xz-icon=\"receipt\"></i></span>\n        <div class=\"xz-list__body\"><div class=\"xz-list__title\">Tally export </div><div class=\"xz-list__text\">Every receipt as a voucher, once a day.</div></div>\n        <div class=\"xz-list__actions\"><label class=\"xz-toggle\"><input type=\"checkbox\" role=\"switch\"><span class=\"xz-sr-only\">Tally export</span></label></div>\n      </li>\n      <li class=\"xz-list__item\">\n        <span class=\"xz-list__media\"><i data-xz-icon=\"table-2\"></i></span>\n        <div class=\"xz-list__body\"><div class=\"xz-list__title\">Google Sheets </div><div class=\"xz-list__text\">A live copy of dues for your accountant.</div></div>\n        <div class=\"xz-list__actions\"><label class=\"xz-toggle\"><input type=\"checkbox\" role=\"switch\"><span class=\"xz-sr-only\">Google Sheets</span></label></div>\n      </li>\n    </ul>\n  </div>\n</section>",
+ "version": "0.14.0",
+ "files": {
+  "css": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css"
+  ],
+  "js": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js"
+  ]
+ }
+}

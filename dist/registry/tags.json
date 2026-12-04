@@ -1,0 +1,26 @@
+{
+ "name": "tags",
+ "type": "component",
+ "title": "Tag input",
+ "family": "Forms › Text entry",
+ "description": "Type a word and press Enter or comma to add it.",
+ "needs": [],
+ "docs": "https://xsenze-ui.vercel.app/docs/forms/tags.html",
+ "markdown": "https://xsenze-ui.vercel.app/docs/forms/tags.md",
+ "examples": [
+  {
+   "title": "Tag input",
+   "html": "<div class=\"xz-field\" style=\"max-width: 28rem\">\n  <label class=\"xz-label\" for=\"tg-skills\">Skills covered</label>\n  <div class=\"xz-tag-input\" data-xz-tag-input data-xz-max=\"6\">\n    <input class=\"xz-tag-input__field\" id=\"tg-skills\" type=\"text\" placeholder=\"Add a skill\" aria-describedby=\"tg-skills-help\">\n    <input type=\"hidden\" name=\"skills\" value=\"Excel,Pivot tables,Dashboards\">\n  </div>\n  <p class=\"xz-help\" id=\"tg-skills-help\">Up to 6. Press Enter after each one.</p>\n</div>"
+  }
+ ],
+ "guide": "# Tag input\n\nForms › Text entry. Page with live previews: https://xsenze-ui.vercel.app/docs/forms/tags.html\n\nType a word and press Enter or comma to add it. Backspace in an empty field removes the last tag. The hidden field holds the tags separated by commas.\n\n```html\n<div class=\"xz-field\" style=\"max-width: 28rem\">\n  <label class=\"xz-label\" for=\"tg-skills\">Skills covered</label>\n  <div class=\"xz-tag-input\" data-xz-tag-input data-xz-max=\"6\">\n    <input class=\"xz-tag-input__field\" id=\"tg-skills\" type=\"text\" placeholder=\"Add a skill\" aria-describedby=\"tg-skills-help\">\n    <input type=\"hidden\" name=\"skills\" value=\"Excel,Pivot tables,Dashboards\">\n  </div>\n  <p class=\"xz-help\" id=\"tg-skills-help\">Up to 6. Press Enter after each one.</p>\n</div>\n```\n",
+ "version": "0.14.0",
+ "files": {
+  "css": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css"
+  ],
+  "js": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js"
+  ]
+ }
+}

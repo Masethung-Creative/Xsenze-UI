@@ -1,0 +1,20 @@
+{
+ "name": "how-it-works-2",
+ "type": "section",
+ "title": "How it works 2",
+ "family": "How it works",
+ "description": "A first week day by day as numbered steps, beside a short promise and a button.",
+ "needs": [],
+ "docs": "https://xsenze-ui.vercel.app/docs/sections/how-it-works-2.html",
+ "markdown": "https://xsenze-ui.vercel.app/docs/sections/how-it-works-2.md",
+ "html": "<section class=\"xz-band xz-band--muted\" aria-labelledby=\"how-it-works-2-title\">\n  <div class=\"xz-container\">\n    <div class=\"xz-grid\" style=\"align-items: center\">\n      <div class=\"xz-col-12 xz-col-lg-5 xz-stack xz-gap-4\">\n        <p class=\"xz-overline\">Your first week</p>\n        <h2 class=\"xz-h2\" id=\"how-it-works-2-title\">What happens after you sign up</h2>\n        <p class=\"xz-text-muted\">A named person walks your office through each day. Most schools collect their first fees on day five.</p>\n        <a class=\"xz-btn xz-btn--primary\" href=\"#\" style=\"justify-self: start\">Book the first call</a>\n      </div>\n      <div class=\"xz-col-12 xz-col-lg-7\">\n        <ol class=\"xz-timeline xz-timeline--steps\">\n          <li class=\"xz-timeline__item\">\n            <span class=\"xz-timeline__marker\">1</span>\n            <div class=\"xz-timeline__body\"><p class=\"xz-timeline__title\">Day 1: a call</p><p class=\"xz-timeline__meta\">We look at your spreadsheets together and agree your fee rules.</p></div>\n          </li>\n          <li class=\"xz-timeline__item\">\n            <span class=\"xz-timeline__marker\">2</span>\n            <div class=\"xz-timeline__body\"><p class=\"xz-timeline__title\">Day 2 and 3: your data</p><p class=\"xz-timeline__meta\">Students, batches and dues appear in your account to check.</p></div>\n          </li>\n          <li class=\"xz-timeline__item\">\n            <span class=\"xz-timeline__marker\">4</span>\n            <div class=\"xz-timeline__body\"><p class=\"xz-timeline__title\">Day 4: staff training</p><p class=\"xz-timeline__meta\">One hour for the office, one for teachers, in your language.</p></div>\n          </li>\n          <li class=\"xz-timeline__item\">\n            <span class=\"xz-timeline__marker\">5</span>\n            <div class=\"xz-timeline__body\"><p class=\"xz-timeline__title\">Day 5: parents invited</p><p class=\"xz-timeline__meta\">An SMS goes to every family, and the first fees come in.</p></div>\n          </li>\n        </ol>\n      </div>\n    </div>\n  </div>\n</section>",
+ "version": "0.14.0",
+ "files": {
+  "css": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css"
+  ],
+  "js": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js"
+  ]
+ }
+}

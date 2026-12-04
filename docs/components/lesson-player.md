@@ -1,10 +1,10 @@
 # Lesson player
 
-Components › Learning. Needs xsenze-apps.min.js as well as the main files. Page with live previews: https://xsenze-ui.vercel.app/docs/components/lesson-player.html
+Components › Learning. Needs xsenze-apps.min.css and xsenze-apps.min.js as well as the main files. Page with live previews: https://xsenze-ui.vercel.app/docs/components/lesson-player.html
 
 A course's lessons beside the video: choose a lesson and it plays, mark it as done, and see how many are done. A lesson watched to the end counts as done and the next one is ready. Progress stays on the learner's device for each course.
 
-Its behaviour lives in `xsenze-apps.min.js`, with the chat and the quiz: load it after the main script. Without it, each lesson in the list is a plain link to its own page.
+It lives in the apps files, with the chat and the quiz: load `xsenze-apps.min.css` after the main stylesheet and `xsenze-apps.min.js` after the main script. Without it, each lesson in the list is a plain link to its own page.
 
 ```html
 <div data-xz-lesson="docs-data-analytics" style="width: 100%">

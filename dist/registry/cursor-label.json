@@ -1,0 +1,30 @@
+{
+ "name": "cursor-label",
+ "type": "component",
+ "title": "Cursor label",
+ "family": "Effects › Pointer and play",
+ "description": "A small label that follows the pointer over a link or a picture, such as View or Play, in place of the arrow.",
+ "needs": [
+  "fx"
+ ],
+ "docs": "https://xsenze-ui.vercel.app/docs/effects/cursor-label.html",
+ "markdown": "https://xsenze-ui.vercel.app/docs/effects/cursor-label.md",
+ "examples": [
+  {
+   "title": "Cursor label",
+   "html": "<div class=\"xz-grid\" style=\"width: 100%\">\n  <a class=\"xz-zoom xz-col-12 xz-col-md-6\" href=\"#cursor-label\" data-xz-cursor-label=\"View\" style=\"aspect-ratio: 16 / 10\"><img src=\"https://xsenze-ui.vercel.app/docs/effects/media/cover-design.svg\" alt=\"\"><span class=\"xz-zoom__caption\"><strong>Design studio</strong></span></a>\n  <a class=\"xz-zoom xz-col-12 xz-col-md-6\" href=\"#cursor-label\" data-xz-cursor-label=\"Play\" style=\"aspect-ratio: 16 / 10\"><img src=\"https://xsenze-ui.vercel.app/docs/effects/media/cover-analytics.svg\" alt=\"\"><span class=\"xz-zoom__caption\"><strong>Results film</strong></span></a>\n</div>"
+  }
+ ],
+ "guide": "# Cursor label\n\nEffects › Pointer and play. Page with live previews: https://xsenze-ui.vercel.app/docs/effects/cursor-label.html\n\nA small label that follows the pointer over a link or a picture, such as View or Play, in place of the arrow.\n\n```html\n<div class=\"xz-grid\" style=\"width: 100%\">\n  <a class=\"xz-zoom xz-col-12 xz-col-md-6\" href=\"#cursor-label\" data-xz-cursor-label=\"View\" style=\"aspect-ratio: 16 / 10\"><img src=\"media/cover-design.svg\" alt=\"\"><span class=\"xz-zoom__caption\"><strong>Design studio</strong></span></a>\n  <a class=\"xz-zoom xz-col-12 xz-col-md-6\" href=\"#cursor-label\" data-xz-cursor-label=\"Play\" style=\"aspect-ratio: 16 / 10\"><img src=\"media/cover-analytics.svg\" alt=\"\"><span class=\"xz-zoom__caption\"><strong>Results film</strong></span></a>\n</div>\n```\n\n| Class or attribute | Use |\n| --- | --- |\n| `data-xz-cursor-label` | On a link or box, with the words to show. |\n\nThe label repeats what the link already says, so it is hidden from screen readers. A mouse or pen only; with less motion the normal pointer stays.\n",
+ "version": "0.14.0",
+ "files": {
+  "css": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-fx.min.css"
+  ],
+  "js": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-fx.min.js"
+  ]
+ }
+}

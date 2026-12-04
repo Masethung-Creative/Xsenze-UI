@@ -1,0 +1,24 @@
+{
+ "name": "about-1",
+ "type": "section",
+ "title": "About 1",
+ "family": "About",
+ "description": "A side note beside a photo drawn in ink dots: a label, a lead line, a short paragraph and a link.",
+ "needs": [
+  "fx"
+ ],
+ "docs": "https://xsenze-ui.vercel.app/docs/sections/about-1.html",
+ "markdown": "https://xsenze-ui.vercel.app/docs/sections/about-1.md",
+ "html": "  <section class=\"pf-section\" id=\"about\" aria-labelledby=\"pf-about\">\n    <div class=\"pf-about\">\n      <aside class=\"xz-sidenote\">\n        <h2 class=\"xz-sidenote__label\" id=\"pf-about\">About the studio</h2>\n        <p class=\"xz-sidenote__lead\">We design and build websites people remember.</p>\n        <p>Most sites either look striking or work well. Ours do both: motion and depth where they help, plain fast pages where they do not, and every page smooth on a five-year-old phone.</p>\n        <p>We work with schools, colleges, studios and small companies, in English and in Indian languages.</p>\n        <dl class=\"pf-numbers\">\n          <div><dt class=\"xz-overline\">Projects delivered</dt><dd class=\"xz-glow\"><span data-xz-odometer>47+</span></dd></div>\n          <div><dt class=\"xz-overline\">Languages</dt><dd class=\"xz-glow\"><span data-xz-odometer>6</span></dd></div>\n          <div><dt class=\"xz-overline\">Years</dt><dd class=\"xz-glow\"><span data-xz-odometer>7+</span></dd></div>\n        </dl>\n        <ul class=\"xz-prompts\" aria-label=\"Next\">\n          <li><a class=\"xz-link--prompt\" href=\"https://xsenze-ui.vercel.app/templates/about.html\">More about the studio</a></li>\n          <li><a class=\"xz-link--prompt\" href=\"https://xsenze-ui.vercel.app/templates/contact.html\">Start a project</a></li>\n        </ul>\n      </aside>\n      <div data-xz-dotimage data-xz-cell=\"7\" style=\"aspect-ratio: 4 / 3\">\n        <img src=\"https://xsenze-ui.vercel.app/docs/assets/photos/night-street.jpg\" alt=\"A city street at night under neon signs, drawn in coloured dots\">\n      </div>\n    </div>\n  </section>",
+ "version": "0.14.0",
+ "files": {
+  "css": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-fx.min.css"
+  ],
+  "js": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-fx.min.js"
+  ]
+ }
+}

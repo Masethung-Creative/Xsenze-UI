@@ -1,0 +1,30 @@
+{
+ "name": "thinking",
+ "type": "component",
+ "title": "Thinking",
+ "family": "Effects › Buttons and fields",
+ "description": "What an assistant shows while it works on an answer: a turning mark and words that shimmer.",
+ "needs": [
+  "fx"
+ ],
+ "docs": "https://xsenze-ui.vercel.app/docs/effects/thinking.html",
+ "markdown": "https://xsenze-ui.vercel.app/docs/effects/thinking.md",
+ "examples": [
+  {
+   "title": "Thinking",
+   "html": "<p class=\"xz-thinking\" role=\"status\"><span class=\"xz-thinking__text\">Checking the fee records for Class 6…</span></p>"
+  }
+ ],
+ "guide": "# Thinking\n\nEffects › Buttons and fields. Page with live previews: https://xsenze-ui.vercel.app/docs/effects/thinking.html\n\nWhat an assistant shows while it works on an answer: a turning mark and words that shimmer. Put it where the answer will appear.\n\n```html\n<p class=\"xz-thinking\" role=\"status\"><span class=\"xz-thinking__text\">Checking the fee records for Class 6…</span></p>\n```\n\n| Class or attribute | Use |\n| --- | --- |\n| `xz-thinking` | On the line, with `role=\"status\"` so the words are read once. |\n| `xz-thinking__text` | The words, which shimmer. |\n\nSay what is happening, not just \"Loading\". With less motion both stand still.\n",
+ "version": "0.14.0",
+ "files": {
+  "css": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-fx.min.css"
+  ],
+  "js": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-fx.min.js"
+  ]
+ }
+}

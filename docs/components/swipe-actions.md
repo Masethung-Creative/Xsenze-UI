@@ -1,10 +1,10 @@
 # Swipe actions
 
-Components › Lists. Needs xsenze-apps.min.js as well as the main files. Page with live previews: https://xsenze-ui.vercel.app/docs/components/swipe-actions.html
+Components › Lists. Needs xsenze-apps.min.css and xsenze-apps.min.js as well as the main files. Page with live previews: https://xsenze-ui.vercel.app/docs/components/swipe-actions.html
 
 Drag a list row sideways to show the actions behind it, as in a phone's mail app. Let go past half the actions and they stay open; a long swipe runs the action marked for it at once, such as Delete. Tap the row or anywhere else to close it. Try it with a finger, a pen or the mouse.
 
-Its behaviour lives in `xsenze-apps.min.js`: load it after the main script. Without it, the actions are plain buttons at the end of each row.
+It lives in the apps files: load `xsenze-apps.min.css` after the main stylesheet and `xsenze-apps.min.js` after the main script. Without it, the actions are plain buttons at the end of each row.
 
 ```html
 <ul class="xz-list xz-list--boxed" aria-label="Notices" style="width: min(100%, 26rem)" id="swipe-demo">

@@ -1,0 +1,20 @@
+{
+ "name": "page-header",
+ "type": "screen",
+ "title": "Page header",
+ "family": "App shell",
+ "description": "The title row at the top of an app page: a title and a line under it, with the page's main actions on the right.",
+ "needs": [],
+ "docs": "https://xsenze-ui.vercel.app/docs/screens/page-header.html",
+ "markdown": "https://xsenze-ui.vercel.app/docs/screens/page-header.md",
+ "html": "      <div class=\"xz-page-header\">\n        <div>\n          <h1 class=\"xz-page-header__title\">Dashboard</h1>\n          <p class=\"xz-page-header__text\">1 Nov to 15 Nov 2026 · FY 2026-27</p>\n        </div>\n        <div class=\"xz-page-header__actions\">\n          <button class=\"xz-btn\" type=\"button\" data-xz-toast=\"Your export is being prepared. We will email it to you.\" data-xz-toast-title=\"Export started\"><i data-xz-icon=\"download\"></i> Export</button>\n          <button class=\"xz-btn xz-btn--primary\" type=\"button\" data-xz-open=\"#new-course\"><i data-xz-icon=\"plus\"></i> New course</button>\n        </div>\n      </div>",
+ "version": "0.14.0",
+ "files": {
+  "css": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css"
+  ],
+  "js": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js"
+  ]
+ }
+}

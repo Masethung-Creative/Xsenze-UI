@@ -1,0 +1,20 @@
+{
+ "name": "billing",
+ "type": "screen",
+ "title": "Billing",
+ "family": "Workflows",
+ "description": "The plan and what it costs this year, how it is paid, and invoices with their status and downloads.",
+ "needs": [],
+ "docs": "https://xsenze-ui.vercel.app/docs/screens/billing.html",
+ "markdown": "https://xsenze-ui.vercel.app/docs/screens/billing.md",
+ "html": "<div class=\"xz-container\" style=\"padding-block: var(--xz-space-8)\">\n  <div class=\"xz-stack xz-gap-6\">\n    <div class=\"xz-page-header\">\n      <div><h1 class=\"xz-page-header__title\">Billing</h1><p class=\"xz-page-header__text\">School plan · 1,240 students · renews 1 April 2027</p></div><div class=\"xz-page-header__actions\"><button class=\"xz-btn\" type=\"button\">Change plan</button></div>\n    </div>\n    <div class=\"xz-grid\">\n      <div class=\"xz-card xz-col-12 xz-col-md-6\"><div class=\"xz-card__body xz-stack xz-gap-2\"><span class=\"xz-overline\">This year</span><span class=\"xz-h3\" style=\"margin: 0\">₹2,67,840</span><span class=\"xz-small xz-text-muted\">₹18 × 1,240 students × 12 months, GST included</span></div></div>\n      <div class=\"xz-card xz-col-12 xz-col-md-6\"><div class=\"xz-card__body xz-stack xz-gap-2\"><span class=\"xz-overline\">Pays by</span><span class=\"xz-row xz-row--nowrap\"><i data-xz-icon=\"building-2\"></i><strong>NACH from HDFC Bank ·· 4821</strong></span><a class=\"xz-link xz-small\" href=\"#\">Change</a></div></div>\n    </div>\n    <div class=\"xz-table-wrap\"><table class=\"xz-table\">\n      <caption class=\"xz-sr-only\">Invoices</caption>\n      <thead><tr><th scope=\"col\">Invoice</th><th scope=\"col\">Date</th><th scope=\"col\" class=\"xz-table__num\">Amount</th><th scope=\"col\">Status</th><th scope=\"col\"><span class=\"xz-sr-only\">Download</span></th></tr></thead>\n      <tbody>\n        <tr><td class=\"xz-table__primary\">INV-2026-11</td><td>1 Nov 2026</td><td class=\"xz-table__num\">₹22,320</td><td><span class=\"xz-badge xz-badge--success\">Paid</span></td><td><a class=\"xz-btn xz-btn--ghost xz-btn--icon xz-btn--sm\" href=\"#\" aria-label=\"Download INV-2026-11\"><i data-xz-icon=\"download\" data-size=\"sm\"></i></a></td></tr>\n        <tr><td class=\"xz-table__primary\">INV-2026-10</td><td>1 Oct 2026</td><td class=\"xz-table__num\">₹22,320</td><td><span class=\"xz-badge xz-badge--success\">Paid</span></td><td><a class=\"xz-btn xz-btn--ghost xz-btn--icon xz-btn--sm\" href=\"#\" aria-label=\"Download INV-2026-10\"><i data-xz-icon=\"download\" data-size=\"sm\"></i></a></td></tr>\n        <tr><td class=\"xz-table__primary\">INV-2026-12</td><td>1 Dec 2026</td><td class=\"xz-table__num\">₹22,320</td><td><span class=\"xz-badge xz-badge--warning\">Due 10 Dec</span></td><td><a class=\"xz-btn xz-btn--ghost xz-btn--icon xz-btn--sm\" href=\"#\" aria-label=\"Download INV-2026-12\"><i data-xz-icon=\"download\" data-size=\"sm\"></i></a></td></tr>\n      </tbody>\n    </table></div>\n  </div>\n</div>",
+ "version": "0.14.0",
+ "files": {
+  "css": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css"
+  ],
+  "js": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js"
+  ]
+ }
+}

@@ -46,7 +46,8 @@ The files are served from the kit's GitHub repository by jsDelivr, a free public
 <!-- Only on pages with charts -->
 <script src="https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-charts.min.js" defer></script>
 
-<!-- Only on pages with a chat, a quiz, the calendar month view, the tree view or the rich text editor -->
+<!-- Only on pages with app parts: chat, quiz, lesson player, attendance grid, calendar month view, tree view, rich text editor, swipe actions, pull to refresh -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-apps.min.css">
 <script src="https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-apps.min.js" defer></script>
 
 <!-- Only on pages that use icons beyond the common ones built into the main script -->
@@ -229,6 +230,7 @@ npx xsenze check admissions.html
 | `xsenze list [sections\|screens\|pages] [words]` | Lists everything, or searches it, with a line about each and the optional files it needs. |
 | `xsenze add <name>… [--into page.html]` | Prints the markup of one or more sections or screens. With `--into`, puts them before the page's `</main>` (or `</body>`) and adds any of the kit's files the page does not load yet. |
 | `xsenze page <name> [--out file.html] [--force]` | Writes a whole template as a new page. It never replaces a file unless you add `--force`. |
+| `xsenze mcp` | Runs an MCP server, so an AI coding tool can search the parts, read their markup and settings, find icons and tokens, and check its page. [For AI tools](https://xsenze-ui.vercel.app/docs/ai.html#mcp) shows how to connect one. |
 | `xsenze check <page.html>…` | Finds class names the kit does not have (and suggests the right one), unknown icons, pictures without alt text, fields without labels, buttons and links without words, ids used twice or missing, inline colours below AA contrast, and kit files the page uses but does not load. It ends with an error code when it finds errors, so it can run in CI. |
 
 The markup comes from the same templates as these docs, with pictures linked from this site and the kit's files from the CDN. Change the words and pictures to your own before you publish.
@@ -243,7 +245,7 @@ The markup comes from the same templates as these docs, with pictures linked fro
 | `xsenze.min.js` | Behaviours and icons for pages loaded with a script tag. Adds the global `Xsenze`. |
 | `xsenze.esm.js` | The same as an ES module, for bundlers. |
 | `xsenze-charts.min.js` | Charts. Optional: load it after the main script, only on pages with charts. `xsenze-charts.esm.js` is the module version. |
-| `xsenze-apps.min.js` | Chat, quiz, lesson player, attendance grid, swipe actions, pull to refresh, calendar month view, tree view and rich text editor. Optional: load it after the main script, only on pages that use them. `xsenze-apps.esm.js` is the module version. |
+| `xsenze-apps.min.css`, `xsenze-apps.min.js` | Chat, quiz, lesson player, attendance grid, swipe actions, pull to refresh, calendar month view, tree view and rich text editor. Optional: load the stylesheet after the main one and the script after the main script, only on pages that use them. `xsenze-apps.css` and `xsenze-apps.esm.js` are the full and module versions. |
 | `xsenze-icons.min.js` | Every icon (over two thousand) by name, beyond the common ones in the main script. Optional and large (about 94 KB gzipped): load it only where you need it, before or after the main script. `xsenze-icons.esm.js` is the module version. |
 | `icons/` | Every icon as its own SVG file, with `tags.json` (the words each is known by) and the icons' licence. |
 | `xsenze-tools.min.css`, `xsenze-tools.min.js` | The [tools](https://xsenze-ui.vercel.app/docs/tools.html): panels, split view, menu bar, dual list, readouts, colour and maths. Optional: load both after the main files, only on pages that use them. `xsenze-tools.css` and `xsenze-tools.esm.js` are the readable and module versions. |

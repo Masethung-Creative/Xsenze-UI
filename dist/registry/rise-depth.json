@@ -1,0 +1,30 @@
+{
+ "name": "rise-depth",
+ "type": "component",
+ "title": "Rise in depth",
+ "family": "Effects › Pictures and cards",
+ "description": "A box that tips up out of the page as it scrolls into view, driven by the scroll itself, with no script.",
+ "needs": [
+  "fx"
+ ],
+ "docs": "https://xsenze-ui.vercel.app/docs/effects/rise-depth.html",
+ "markdown": "https://xsenze-ui.vercel.app/docs/effects/rise-depth.md",
+ "examples": [
+  {
+   "title": "Rise in depth",
+   "html": "<div class=\"xz-grid xz-grid--auto\" style=\"width: 100%; --xz-grid-min: 12rem\">\n  <article class=\"xz-card xz-rise3d\"><div class=\"xz-card__body\"><p class=\"xz-overline\">Step 1</p><strong class=\"xz-h4\">Fill the form</strong></div></article>\n  <article class=\"xz-card xz-rise3d\"><div class=\"xz-card__body\"><p class=\"xz-overline\">Step 2</p><strong class=\"xz-h4\">Visit the school</strong></div></article>\n  <article class=\"xz-card xz-rise3d\"><div class=\"xz-card__body\"><p class=\"xz-overline\">Step 3</p><strong class=\"xz-h4\">Pay the fee</strong></div></article>\n</div>"
+  }
+ ],
+ "guide": "# Rise in depth\n\nEffects › Pictures and cards. Page with live previews: https://xsenze-ui.vercel.app/docs/effects/rise-depth.html\n\nA box that tips up out of the page as it scrolls into view, driven by the scroll itself, with no script. Browsers without scroll timing show it still.\n\n```html\n<div class=\"xz-grid xz-grid--auto\" style=\"width: 100%; --xz-grid-min: 12rem\">\n  <article class=\"xz-card xz-rise3d\"><div class=\"xz-card__body\"><p class=\"xz-overline\">Step 1</p><strong class=\"xz-h4\">Fill the form</strong></div></article>\n  <article class=\"xz-card xz-rise3d\"><div class=\"xz-card__body\"><p class=\"xz-overline\">Step 2</p><strong class=\"xz-h4\">Visit the school</strong></div></article>\n  <article class=\"xz-card xz-rise3d\"><div class=\"xz-card__body\"><p class=\"xz-overline\">Step 3</p><strong class=\"xz-h4\">Pay the fee</strong></div></article>\n</div>\n```\n\n| Class or attribute | Use |\n| --- | --- |\n| `xz-rise3d` | On each box that should rise. |\n\nScroll the page to see it. With less motion the boxes stay still.\n",
+ "version": "0.14.0",
+ "files": {
+  "css": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-fx.min.css"
+  ],
+  "js": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-fx.min.js"
+  ]
+ }
+}

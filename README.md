@@ -37,7 +37,7 @@ Add two tags to any HTML or PHP page. They load the kit from jsDelivr, straight 
 </html>
 ```
 
-On pages with charts, add `xsenze-charts.min.js` from the same address after the main script. On pages with a chat, a quiz, the calendar month view, the tree view or the rich text editor, add `xsenze-apps.min.js` the same way. The main script draws the common icons; for any other icon, add `xsenze-icons.min.js` (or use its SVG file from `dist/icons/`). On pages with tools (panels, split views, colour and maths), add `xsenze-tools.min.css` after the main stylesheet and `xsenze-tools.min.js` after the main script. For effects (old-TV screen, index list and menu, prompt links, side notes, corner marks, live dot, small print), add `xsenze-fx.min.css` after the main stylesheet; the moving effects (dot-matrix picture, bead trail, sway, text scramble, glitch, water reflection, pixel preloader, showcase, 2.5D scene) also need `xsenze-fx.min.js` after the main script.
+On pages with charts, add `xsenze-charts.min.js` from the same address after the main script. On pages with app parts (chat, quiz, lesson player, attendance grid, calendar month view, tree view, rich text editor, swipe actions, pull to refresh), add `xsenze-apps.min.css` after the main stylesheet and `xsenze-apps.min.js` after the main script. The main script draws the common icons; for any other icon, add `xsenze-icons.min.js` (or use its SVG file from `dist/icons/`). On pages with tools (panels, split views, colour and maths), add `xsenze-tools.min.css` after the main stylesheet and `xsenze-tools.min.js` after the main script. For effects (old-TV screen, index list and menu, prompt links, side notes, corner marks, live dot, small print), add `xsenze-fx.min.css` after the main stylesheet; the moving effects (dot-matrix picture, bead trail, sway, text scramble, glitch, water reflection, pixel preloader, showcase, 2.5D scene) also need `xsenze-fx.min.js` after the main script.
 
 With npm, install the release from GitHub; the import name is `xsenze-ui`:
 
@@ -94,7 +94,7 @@ Then open <http://localhost:4173/docs/>. The docs cover installation, foundation
 | `dist/xsenze.min.js` | Behaviours and icons, global `Xsenze` |
 | `dist/xsenze.esm.js` | ES module build |
 | `dist/xsenze-charts.min.js` | Charts (bar, line, area, bars with a line, donut, pie, radar, radial, funnel, waterfall, gauge, heatmap, calendar, scatter, treemap, sankey), optional. `dist/xsenze-charts.esm.js` for bundlers (`import charts from 'xsenze-ui/charts'`) |
-| `dist/xsenze-apps.min.js` | Chat, quiz, lesson player, attendance grid, swipe actions, pull to refresh, calendar month view, tree view and rich text editor, optional. `dist/xsenze-apps.esm.js` for bundlers (`import apps from 'xsenze-ui/apps'`) |
+| `dist/xsenze-apps.min.css`, `dist/xsenze-apps.min.js` | Chat, quiz, lesson player, attendance grid, swipe actions, pull to refresh, calendar month view, tree view and rich text editor, optional. `dist/xsenze-apps.esm.js` for bundlers (`import apps from 'xsenze-ui/apps'`) |
 | `dist/xsenze-icons.min.js` | Every icon (over two thousand) by name, optional and large (about 94 KB gzipped). `dist/xsenze-icons.esm.js` for bundlers (`import 'xsenze-ui/icons'`) |
 | `dist/icons/` | Every icon as an SVG file, with `tags.json` and the icons' licence |
 | `dist/xsenze-tools.min.css`, `dist/xsenze-tools.min.js` | The tools pack, optional. `dist/xsenze-tools.css` and `dist/xsenze-tools.esm.js` for bundlers (`xsenze-ui/tools.css`, `import tools from 'xsenze-ui/tools'`) |
@@ -102,7 +102,9 @@ Then open <http://localhost:4173/docs/>. The docs cover installation, foundation
 | `dist/xsenze-satoshi.css` | Optional: switches headings to Satoshi, for projects with their own copy of the font |
 | `dist/tokens/tokens.css` | CSS variables only |
 | `dist/tokens/tokens.json` | Flat values for each theme |
-| `dist/tokens/tokens.dtcg.json` | Design Tokens format, for Figma variables |
+| `dist/tokens/tokens.dtcg.json` | Design Tokens format, for Figma variables and token tools |
+| `dist/registry/` | Every component, section, app screen and page as its own JSON file (markup, needed files, settings), with `index.json` listing them, for AI tools |
+| `dist/catalog.json` | What the `xsenze` command reads |
 | `dist/icons/` | SVG files and `sprite.svg` |
 | `dist/fonts/`, `dist/brand/` | Self-hosted fonts, logo and mark |
 
@@ -121,6 +123,16 @@ docs/                   Documentation site
 templates/              Page templates
 tests/                  Pages for checking behaviour in a browser
 ```
+
+## For AI coding tools
+
+The kit has an MCP server, so a coding tool can search the parts, read their markup and settings, find icons and tokens, and check a page. For Claude Code:
+
+```sh
+claude mcp add xsenze -- npx -y -p github:Masethung-Creative/Xsenze-UI#v0.14.0 xsenze mcp
+```
+
+Other tools take the same command (`npx` with those arguments) in their MCP settings; in a project that already has the kit installed, it is `npx xsenze mcp`. The same parts are in `dist/registry/` as JSON, and every docs page has a Markdown copy listed in [llms.txt](https://xsenze-ui.vercel.app/docs/llms.txt). See [For AI tools](https://xsenze-ui.vercel.app/docs/ai.html).
 
 ## Commands
 

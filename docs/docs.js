@@ -236,7 +236,7 @@
   const WIDE = '.xz-table-wrap, .xz-table, .xz-panel, .xz-split, .xz-duallist, .xz-calendar-view, .xz-chat, .xz-quiz, .xz-tabs, .xz-wizard, .xz-navbar, .xz-sidebar, .xz-hero, .xz-band, .xz-feature, .xz-footer, .xz-codeblock, .xz-readings, .xz-shades, .xz-colorpicker, .xz-contrast, .xz-beforeafter, .xz-pagestrip, .xz-carousel, .xz-player, .xz-editor, .xz-dropzone, .xz-chart, .xz-menubar, .xz-stage, .xz-card, .xz-pricing, .xz-profile, .xz-notifications, .xz-bottom-nav, .xz-megamenu, .xz-flow, .xz-ledger, .xz-compare, .xz-window, .xz-tiles, .xz-facts, .xz-grid, .xz-auth, .xz-gallery, .xz-crt, .xz-fineprint, .xz-dotimage, .xz-ripple';
   const WIDTHS = { desktop: ['Desktop', 'monitor', 0], tablet: ['Tablet', 'tablet', 768], phone: ['Phone', 'smartphone', 390] };
   const kitFiles = {
-    css: ['xsenze.css', 'xsenze-tools.css', 'xsenze-fx.css'].map((f) => `${base}../dist/${f}`),
+    css: ['xsenze.css', 'xsenze-apps.css', 'xsenze-tools.css', 'xsenze-fx.css'].map((f) => `${base}../dist/${f}`),
     js: ['xsenze.js', 'xsenze-charts.js', 'xsenze-apps.js', 'xsenze-tools.js', 'xsenze-fx.js'].map((f) => `${base}../dist/${f}`),
   };
   const pageTheme = () => document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';

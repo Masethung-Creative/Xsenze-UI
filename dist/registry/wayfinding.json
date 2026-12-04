@@ -1,0 +1,34 @@
+{
+ "name": "wayfinding",
+ "type": "component",
+ "title": "Breadcrumbs and pagination",
+ "family": "Navigation",
+ "description": "Breadcrumbs show where a page sits and let people step back up.",
+ "needs": [],
+ "docs": "https://xsenze-ui.vercel.app/docs/components/wayfinding.html",
+ "markdown": "https://xsenze-ui.vercel.app/docs/components/wayfinding.md",
+ "examples": [
+  {
+   "title": "Breadcrumbs",
+   "html": "<nav aria-label=\"Breadcrumb\">\n  <ol class=\"xz-breadcrumbs\">\n    <li><a href=\"#wayfinding\">Home</a></li>\n    <li><a href=\"#wayfinding\">Courses</a></li>\n    <li><a href=\"#wayfinding\">Data Analytics</a></li>\n    <li><span aria-current=\"page\">Batch B-14</span></li>\n  </ol>\n</nav>"
+  },
+  {
+   "title": "Pagination",
+   "html": "<nav class=\"xz-pagination\" aria-label=\"Pagination\">\n  <span class=\"xz-pagination__info\">Showing 41 to 50 of 196</span>\n  <button class=\"xz-pagination__item\" type=\"button\" aria-label=\"Previous page\">←</button>\n  <button class=\"xz-pagination__item\" type=\"button\" aria-label=\"Page 1\">1</button>\n  <span class=\"xz-pagination__gap\">…</span>\n  <button class=\"xz-pagination__item\" type=\"button\" aria-label=\"Page 4\">4</button>\n  <button class=\"xz-pagination__item\" type=\"button\" aria-label=\"Page 5\" aria-current=\"page\">5</button>\n  <button class=\"xz-pagination__item\" type=\"button\" aria-label=\"Page 6\">6</button>\n  <span class=\"xz-pagination__gap\">…</span>\n  <button class=\"xz-pagination__item\" type=\"button\" aria-label=\"Page 20\">20</button>\n  <button class=\"xz-pagination__item\" type=\"button\" aria-label=\"Next page\">→</button>\n</nav>"
+  },
+  {
+   "title": "Pagination",
+   "html": "<nav class=\"xz-pagination\" aria-label=\"Pagination, first page\">\n  <span class=\"xz-pagination__info\">Showing 1 to 10 of 24</span>\n  <button class=\"xz-pagination__item\" type=\"button\" aria-label=\"Previous page\" disabled>←</button>\n  <button class=\"xz-pagination__item\" type=\"button\" aria-label=\"Page 1\" aria-current=\"page\">1</button>\n  <button class=\"xz-pagination__item\" type=\"button\" aria-label=\"Page 2\">2</button>\n  <button class=\"xz-pagination__item\" type=\"button\" aria-label=\"Page 3\">3</button>\n  <button class=\"xz-pagination__item\" type=\"button\" aria-label=\"Next page\">→</button>\n</nav>"
+  }
+ ],
+ "guide": "# Breadcrumbs and pagination\n\nComponents › Navigation. Page with live previews: https://xsenze-ui.vercel.app/docs/components/wayfinding.html\n\nBreadcrumbs show where a page sits and let people step back up. Pagination splits a long list into pages. For tables, the table script builds the pagination for you.\n\n> See also: Part of the [navigation family](https://xsenze-ui.vercel.app/docs/components/navigation.html#navigation--family): every way to move around.\n\n## Breadcrumbs\n\n```html\n<nav aria-label=\"Breadcrumb\">\n  <ol class=\"xz-breadcrumbs\">\n    <li><a href=\"#wayfinding\">Home</a></li>\n    <li><a href=\"#wayfinding\">Courses</a></li>\n    <li><a href=\"#wayfinding\">Data Analytics</a></li>\n    <li><span aria-current=\"page\">Batch B-14</span></li>\n  </ol>\n</nav>\n```\n\n## Pagination\n\n```html\n<nav class=\"xz-pagination\" aria-label=\"Pagination\">\n  <span class=\"xz-pagination__info\">Showing 41 to 50 of 196</span>\n  <button class=\"xz-pagination__item\" type=\"button\" aria-label=\"Previous page\">←</button>\n  <button class=\"xz-pagination__item\" type=\"button\" aria-label=\"Page 1\">1</button>\n  <span class=\"xz-pagination__gap\">…</span>\n  <button class=\"xz-pagination__item\" type=\"button\" aria-label=\"Page 4\">4</button>\n  <button class=\"xz-pagination__item\" type=\"button\" aria-label=\"Page 5\" aria-current=\"page\">5</button>\n  <button class=\"xz-pagination__item\" type=\"button\" aria-label=\"Page 6\">6</button>\n  <span class=\"xz-pagination__gap\">…</span>\n  <button class=\"xz-pagination__item\" type=\"button\" aria-label=\"Page 20\">20</button>\n  <button class=\"xz-pagination__item\" type=\"button\" aria-label=\"Next page\">→</button>\n</nav>\n```\n\n```html\n<nav class=\"xz-pagination\" aria-label=\"Pagination, first page\">\n  <span class=\"xz-pagination__info\">Showing 1 to 10 of 24</span>\n  <button class=\"xz-pagination__item\" type=\"button\" aria-label=\"Previous page\" disabled>←</button>\n  <button class=\"xz-pagination__item\" type=\"button\" aria-label=\"Page 1\" aria-current=\"page\">1</button>\n  <button class=\"xz-pagination__item\" type=\"button\" aria-label=\"Page 2\">2</button>\n  <button class=\"xz-pagination__item\" type=\"button\" aria-label=\"Page 3\">3</button>\n  <button class=\"xz-pagination__item\" type=\"button\" aria-label=\"Next page\">→</button>\n</nav>\n```\n\n| Class or attribute | What it does |\n| --- | --- |\n| `ol.xz-breadcrumbs` | Inside `nav aria-label=\"Breadcrumb\"`. Separators are added for you. |\n| `aria-current=\"page\"` | The current page, in breadcrumbs and pagination. |\n| `xz-pagination` | Wrapper. Parts: `__info`, `__item`, `__gap`. |\n| `disabled` | On Previous for the first page and Next for the last. |\n",
+ "version": "0.14.0",
+ "files": {
+  "css": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css"
+  ],
+  "js": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js"
+  ]
+ }
+}

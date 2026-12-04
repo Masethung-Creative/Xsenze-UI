@@ -1,0 +1,20 @@
+{
+ "name": "footer-2",
+ "type": "section",
+ "title": "Footer 2",
+ "family": "Footer",
+ "description": "One line of footer: the school's name, its affiliation number and four links.",
+ "needs": [],
+ "docs": "https://xsenze-ui.vercel.app/docs/sections/footer-2.html",
+ "markdown": "https://xsenze-ui.vercel.app/docs/sections/footer-2.md",
+ "html": "<footer class=\"xz-footer xz-footer--simple\">\n  <div class=\"xz-container\">\n    <div class=\"xz-footer__bottom\">\n      <span>© 2026 Sunrise Public School, Pune. Affiliated to CBSE, no. 1130000.</span>\n      <span><a class=\"xz-link xz-link--quiet\" href=\"#\">Fees</a> · <a class=\"xz-link xz-link--quiet\" href=\"#\">Admissions</a> · <a class=\"xz-link xz-link--quiet\" href=\"#\">Privacy</a> · <a class=\"xz-link xz-link--quiet\" href=\"#\">Contact</a></span>\n    </div>\n  </div>\n</footer>",
+ "version": "0.14.0",
+ "files": {
+  "css": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css"
+  ],
+  "js": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js"
+  ]
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "name": "ring-cursor",
+ "type": "component",
+ "title": "Ring cursor",
+ "family": "Effects › Pointer and play",
+ "description": "A ring that follows the pointer over a section and grows over links and buttons, for a portfolio or a showcase.",
+ "needs": [
+  "fx"
+ ],
+ "docs": "https://xsenze-ui.vercel.app/docs/effects/ring-cursor.html",
+ "markdown": "https://xsenze-ui.vercel.app/docs/effects/ring-cursor.md",
+ "examples": [
+  {
+   "title": "Ring cursor",
+   "html": "<section data-xz-cursor style=\"display: grid; place-items: center; gap: var(--xz-space-4); min-height: 14rem; padding: var(--xz-space-6); border: 1px dashed var(--xz-border-control); border-radius: var(--xz-radius-surface)\">\n  <p class=\"xz-text-muted\" style=\"margin: 0\">Move the pointer here, then over the button.</p>\n  <a class=\"xz-btn\" href=\"#ring-cursor\">See the work</a>\n</section>"
+  }
+ ],
+ "guide": "# Ring cursor\n\nEffects › Pointer and play. Page with live previews: https://xsenze-ui.vercel.app/docs/effects/ring-cursor.html\n\nA ring that follows the pointer over a section and grows over links and buttons, for a portfolio or a showcase.\n\n```html\n<section data-xz-cursor style=\"display: grid; place-items: center; gap: var(--xz-space-4); min-height: 14rem; padding: var(--xz-space-6); border: 1px dashed var(--xz-border-control); border-radius: var(--xz-radius-surface)\">\n  <p class=\"xz-text-muted\" style=\"margin: 0\">Move the pointer here, then over the button.</p>\n  <a class=\"xz-btn\" href=\"#ring-cursor\">See the work</a>\n</section>\n```\n\n| Class or attribute | Use |\n| --- | --- |\n| `data-xz-cursor` | On a section, or on `body` for the whole page. |\n\nThe normal pointer stays, so nobody loses it; the ring follows a little behind. It does not show for touch or with less motion.\n",
+ "version": "0.14.0",
+ "files": {
+  "css": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-fx.min.css"
+  ],
+  "js": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-fx.min.js"
+  ]
+ }
+}

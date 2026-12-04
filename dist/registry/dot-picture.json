@@ -1,0 +1,34 @@
+{
+ "name": "dot-picture",
+ "type": "component",
+ "title": "Dot-matrix picture",
+ "family": "Effects › Pictures",
+ "description": "Redraws a photo as dots, or squares, in the photo's own colours.",
+ "needs": [
+  "fx"
+ ],
+ "docs": "https://xsenze-ui.vercel.app/docs/effects/dot-picture.html",
+ "markdown": "https://xsenze-ui.vercel.app/docs/effects/dot-picture.md",
+ "examples": [
+  {
+   "title": "Dot-matrix picture",
+   "html": "<div data-xz-dotimage style=\"aspect-ratio: 16 / 9; max-width: 44rem\">\n  <img src=\"https://xsenze-ui.vercel.app/docs/effects/assets/photos/night-street.jpg\" alt=\"A city street at night under neon signs, drawn in coloured dots\">\n</div>"
+  },
+  {
+   "title": "Squares, size and one colour",
+   "html": "<div style=\"display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: var(--xz-space-4); width: 100%\">\n  <figure style=\"margin: 0\"><div data-xz-dotimage=\"square\" data-xz-cell=\"10\" style=\"aspect-ratio: 4 / 3\"><img src=\"https://xsenze-ui.vercel.app/docs/effects/assets/photos/alley.jpg\" alt=\"A night alley drawn in coloured squares\"></div><figcaption class=\"xz-caption\">square, cell 10</figcaption></figure>\n  <figure style=\"margin: 0\"><div data-xz-dotimage data-xz-cell=\"6\" data-xz-lift=\"2\" style=\"aspect-ratio: 4 / 3\"><img src=\"https://xsenze-ui.vercel.app/docs/effects/assets/photos/alley.jpg\" alt=\"A night alley drawn in fine dots\"></div><figcaption class=\"xz-caption\">cell 6, lift 2</figcaption></figure>\n  <figure style=\"margin: 0\"><div data-xz-dotimage data-xz-mono data-xz-cell=\"7\" style=\"aspect-ratio: 4 / 3\"><img src=\"https://xsenze-ui.vercel.app/docs/effects/assets/photos/alley.jpg\" alt=\"A night alley drawn in dots of one colour\"></div><figcaption class=\"xz-caption\">mono</figcaption></figure>\n</div>"
+  }
+ ],
+ "guide": "# Dot-matrix picture\n\nEffects › Pictures. Page with live previews: https://xsenze-ui.vercel.app/docs/effects/dot-picture.html\n\n> See also: A picture style of the [dot field](https://xsenze-ui.vercel.app/docs/blocks.html#dotfield): the plain dot field drifts behind a section; this one draws a photo.\n\nRedraws a photo as dots, or squares, in the photo's own colours. Brighter dots stand higher, so as the pointer moves over the picture it tilts and the bright dots shift further than the dark ones: a 2.5D look from a flat photo. The dots grow outwards from the middle the first time it comes into view. The photo stays in the page for its alt text, and shows as it is without the script.\n\n```html\n<div data-xz-dotimage style=\"aspect-ratio: 16 / 9; max-width: 44rem\">\n  <img src=\"assets/photos/night-street.jpg\" alt=\"A city street at night under neon signs, drawn in coloured dots\">\n</div>\n```\n\n## Squares, size and one colour\n\n`data-xz-dotimage=\"square\"` draws squares. `data-xz-cell` sets the distance between dots in pixels; `data-xz-lift` how far the bright dots move (0 keeps them still). `data-xz-mono` draws every dot in the text colour on the page background, so it follows the theme.\n\n```html\n<div style=\"display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: var(--xz-space-4); width: 100%\">\n  <figure style=\"margin: 0\"><div data-xz-dotimage=\"square\" data-xz-cell=\"10\" style=\"aspect-ratio: 4 / 3\"><img src=\"assets/photos/alley.jpg\" alt=\"A night alley drawn in coloured squares\"></div><figcaption class=\"xz-caption\">square, cell 10</figcaption></figure>\n  <figure style=\"margin: 0\"><div data-xz-dotimage data-xz-cell=\"6\" data-xz-lift=\"2\" style=\"aspect-ratio: 4 / 3\"><img src=\"assets/photos/alley.jpg\" alt=\"A night alley drawn in fine dots\"></div><figcaption class=\"xz-caption\">cell 6, lift 2</figcaption></figure>\n  <figure style=\"margin: 0\"><div data-xz-dotimage data-xz-mono data-xz-cell=\"7\" style=\"aspect-ratio: 4 / 3\"><img src=\"assets/photos/alley.jpg\" alt=\"A night alley drawn in dots of one colour\"></div><figcaption class=\"xz-caption\">mono</figcaption></figure>\n</div>\n```\n\n| Attribute | Use | Default |\n| --- | --- | --- |\n| `data-xz-dotimage` | On a box holding one `img`. `=\"square\"` for squares. | Round dots |\n| `data-xz-cell` | Distance between dots, in pixels (3 or more) | 8 |\n| `data-xz-lift` | How far bright dots move with the pointer; 0 for none | 1 |\n| `data-xz-floor` | Brightness below which no dot is drawn, 0 to 1 | 0.06 |\n| `data-xz-mono` | One colour: the text colour, on the page background | Off |\n| `el.xzDotImage.redraw()` | Draw again, for example after changing the photo |   |\n\nThe tilt follows a mouse or pen, never touch, and stays still with less motion.\n",
+ "version": "0.14.0",
+ "files": {
+  "css": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-fx.min.css"
+  ],
+  "js": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-fx.min.js"
+  ]
+ }
+}

@@ -1,0 +1,38 @@
+{
+ "name": "page-transitions",
+ "type": "component",
+ "title": "Page transitions",
+ "family": "Effects › Page parts",
+ "description": "When someone follows a link to another page of your site, the browser animates the change: the old page goes and the new one arrives.",
+ "needs": [
+  "fx"
+ ],
+ "docs": "https://xsenze-ui.vercel.app/docs/effects/page-transitions.html",
+ "markdown": "https://xsenze-ui.vercel.app/docs/effects/page-transitions.md",
+ "examples": [
+  {
+   "title": "Page transitions",
+   "html": "<div class=\"xz-card\" style=\"max-width: 32rem; margin-inline: auto\">\n  <div class=\"xz-card__body xz-stack xz-gap-3\">\n    <p class=\"xz-overline\" style=\"margin: 0\">Three linked pages</p>\n    <p style=\"margin: 0\">A small school site: Home, Courses, and one course whose photo and title move into place. Pick Fade, Slide, Rise or Zoom at the foot of each page, then follow the links and use Back.</p>\n    <p style=\"margin: 0\"><a class=\"xz-btn xz-btn--primary\" href=\"https://xsenze-ui.vercel.app/docs/templates/transitions/index.html\" target=\"_blank\" rel=\"noopener\"><i data-xz-icon=\"external-link\" data-size=\"sm\"></i>Open the demo</a></p>\n  </div>\n</div>"
+  },
+  {
+   "title": "Add it to a site",
+   "html": "<html lang=\"en\" data-xz-transition=\"slide\">\n<head>\n  <link rel=\"stylesheet\" href=\"https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css\">\n  <link rel=\"stylesheet\" href=\"https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-transitions.min.css\">\n  <!-- After the stylesheets: shows the new page once its main content is in -->\n  <link rel=\"expect\" href=\"#main\" blocking=\"render\">\n  <!-- Optional: Slide goes the other way when someone goes Back -->\n  <script>\n    addEventListener('pagereveal', (e) => {\n      const a = window.navigation?.activation;\n      if (e.viewTransition && a?.navigationType === 'traverse' && a.from && a.entry.index < a.from.index) e.viewTransition.types.add('back');\n    });\n  </script>\n</head>"
+  },
+  {
+   "title": "Add it to a site",
+   "html": "<!-- courses.html -->\n<img src=\"https://xsenze-ui.vercel.app/docs/effects/data-club.jpg\" alt=\"\" style=\"view-transition-name: course-photo\">\n<!-- course.html -->\n<img src=\"https://xsenze-ui.vercel.app/docs/effects/data-club.jpg\" alt=\"The Data club at work\" style=\"view-transition-name: course-photo\">"
+  }
+ ],
+ "guide": "# Page transitions\n\nEffects › Page parts. Page with live previews: https://xsenze-ui.vercel.app/docs/effects/page-transitions.html\n\nWhen someone follows a link to another page of your site, the browser animates the change: the old page goes and the new one arrives. A photo or a title that is on both pages can move from its place on one to its place on the other. It needs no script, only one small stylesheet on each page, and pages change as usual in browsers without it or for anyone who asks for less motion.\n\n> See also: The [page cover](https://xsenze-ui.vercel.app/docs/effects/page-cover.html) joins pages with a cover that wipes over them, in every browser, using the effects script; this one uses the browser's own view transitions, in Chrome, Edge and Safari.\n\n```html\n<div class=\"xz-card\" style=\"max-width: 32rem; margin-inline: auto\">\n  <div class=\"xz-card__body xz-stack xz-gap-3\">\n    <p class=\"xz-overline\" style=\"margin: 0\">Three linked pages</p>\n    <p style=\"margin: 0\">A small school site: Home, Courses, and one course whose photo and title move into place. Pick Fade, Slide, Rise or Zoom at the foot of each page, then follow the links and use Back.</p>\n    <p style=\"margin: 0\"><a class=\"xz-btn xz-btn--primary\" href=\"../templates/transitions/index.html\" target=\"_blank\" rel=\"noopener\"><i data-xz-icon=\"external-link\" data-size=\"sm\"></i>Open the demo</a></p>\n  </div>\n</div>\n```\n\n## Add it to a site\n\nLoad `xsenze-transitions.min.css` on every page that should animate, and pick the kind on `<html>`. Both pages of a change need the stylesheet. Put the stylesheets before any script in `<head>`, and add the `expect` line after them, pointing at your main content: without it, some changes are skipped when the new page is slow to arrive.\n\n```html\n<html lang=\"en\" data-xz-transition=\"slide\">\n<head>\n  <link rel=\"stylesheet\" href=\"https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css\">\n  <link rel=\"stylesheet\" href=\"https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-transitions.min.css\">\n  <!-- After the stylesheets: shows the new page once its main content is in -->\n  <link rel=\"expect\" href=\"#main\" blocking=\"render\">\n  <!-- Optional: Slide goes the other way when someone goes Back -->\n  <script>\n    addEventListener('pagereveal', (e) => {\n      const a = window.navigation?.activation;\n      if (e.viewTransition && a?.navigationType === 'traverse' && a.from && a.entry.index < a.from.index) e.viewTransition.types.add('back');\n    });\n  </script>\n</head>\n```\n\nTo move one element from page to page, give it the same `view-transition-name` on both, once per page:\n\n```html\n<!-- courses.html -->\n<img src=\"data-club.jpg\" alt=\"\" style=\"view-transition-name: course-photo\">\n<!-- course.html -->\n<img src=\"data-club.jpg\" alt=\"The Data club at work\" style=\"view-transition-name: course-photo\">\n```\n\n| Attribute or property | Use |\n| --- | --- |\n| `data-xz-transition` | On `<html>`: `fade`, `slide` (from the end side; the other way on Back and in right-to-left pages), `rise` or `zoom`. Without it, pages cross-fade. |\n| `view-transition-name` | On an element that is on both pages, with the same name, used once per page: it moves between its two places. |\n| `--xz-page-time` | On `<html>`: how long the change takes (0.32s). |\n| `data-xz-motion=\"off\"` | Set by the kit's motion button: no animation. |\n\nIt works only between pages of the same site. The file is about half a kilobyte, gzipped. Keep the change short: people move between pages often, and a slow change makes a site feel slow.\n",
+ "version": "0.14.0",
+ "files": {
+  "css": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-fx.min.css"
+  ],
+  "js": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-fx.min.js"
+  ]
+ }
+}

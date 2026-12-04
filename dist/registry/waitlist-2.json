@@ -1,0 +1,20 @@
+{
+ "name": "waitlist-2",
+ "type": "section",
+ "title": "Waitlist 2",
+ "family": "Waitlist",
+ "description": "What early users get as a checklist, beside a short form for name, school and size.",
+ "needs": [],
+ "docs": "https://xsenze-ui.vercel.app/docs/sections/waitlist-2.html",
+ "markdown": "https://xsenze-ui.vercel.app/docs/sections/waitlist-2.md",
+ "html": "<section class=\"xz-band xz-band--muted\" aria-labelledby=\"waitlist-2-title\">\n  <div class=\"xz-container\">\n    <div class=\"xz-grid\" style=\"align-items: center\">\n      <div class=\"xz-col-12 xz-col-lg-6 xz-stack xz-gap-4\">\n        <p class=\"xz-overline\">Early access</p>\n        <h2 class=\"xz-h2\" id=\"waitlist-2-title\">Try exams online before everyone else</h2>\n        <ol class=\"xz-checklist\" aria-label=\"What you get\">\n          <li class=\"xz-checklist__item is-done\"><span class=\"xz-checklist__icon\"><i data-xz-icon=\"clipboard-list\"></i></span>question banks for every board</li>\n          <li class=\"xz-checklist__item is-done\"><span class=\"xz-checklist__icon\"><i data-xz-icon=\"timer\"></i></span>timed tests that save as they go</li>\n          <li class=\"xz-checklist__item is-done\"><span class=\"xz-checklist__icon\"><i data-xz-icon=\"award\"></i></span>results and report cards in one click</li>\n        </ol>\n      </div>\n      <form class=\"xz-card xz-col-12 xz-col-lg-6\" action=\"#\" method=\"post\">\n        <div class=\"xz-card__body xz-stack xz-gap-4\">\n          <div class=\"xz-field\"><label class=\"xz-label\" for=\"wl2-name\">Your name</label><input class=\"xz-input\" id=\"wl2-name\" name=\"name\" autocomplete=\"name\" required></div>\n          <div class=\"xz-field\"><label class=\"xz-label\" for=\"wl2-school\">School or college</label><input class=\"xz-input\" id=\"wl2-school\" name=\"school\" autocomplete=\"organization\" required></div>\n          <div class=\"xz-field\"><label class=\"xz-label\" for=\"wl2-students\">Students</label><select class=\"xz-select\" id=\"wl2-students\" name=\"students\"><option>Under 500</option><option>500 to 2,000</option><option>Over 2,000</option></select></div>\n          <button class=\"xz-btn xz-btn--primary xz-btn--block\" type=\"submit\">Ask for early access</button>\n          <p class=\"xz-help\" style=\"margin: 0\">We open 50 schools a month, in the order they asked.</p>\n        </div>\n      </form>\n    </div>\n  </div>\n</section>",
+ "version": "0.14.0",
+ "files": {
+  "css": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css"
+  ],
+  "js": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js"
+  ]
+ }
+}

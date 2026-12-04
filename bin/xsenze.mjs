@@ -4,7 +4,8 @@
 //   xsenze add <name>… [--into page.html]          a section or screen: printed, or put into a page
 //   xsenze page <name> [--out file.html] [--force] a whole template as a new file
 //   xsenze check <page.html>…                      classes, icons, labels, ids, files and contrast
-// It reads dist/catalog.json from this package, so it works offline and needs nothing else.
+//   xsenze mcp                                      an MCP server for AI coding tools (bin/mcp.mjs)
+// It reads dist/catalog.json (and, for mcp, dist/registry) from this package, so it works offline and needs nothing else.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -39,6 +40,7 @@ const HELP = `Xsenze UI Kit ${cat.version}
   xsenze add <name>… [--into page.html]          print a section or screen, or put it into a page
   xsenze page <name> [--out file.html] [--force] write a whole template to a new file
   xsenze check <page.html>…                      check a page for mistakes
+  xsenze mcp                                     run an MCP server for AI coding tools
 
 Examples
   xsenze list sections pricing
@@ -128,6 +130,9 @@ if (!cmd || cmd === 'help' || cmd === '--help' || cmd === '-h') {
     }
   }
   process.exit(errors ? 1 : 0);
+} else if (cmd === 'mcp') {
+  const { serve } = await import('./mcp.mjs');
+  serve({ cat, check, dist: path.join(here, '..', 'dist') });
 } else {
   fail(`no command called ${cmd}. Run xsenze help.`);
 }
@@ -185,7 +190,7 @@ function check(html) {
   const { all } = parse(html);
   const found = [];
   const say = (level, el, text) => found.push({ level, line: el?.line || 1, text });
-  const known = new Set([...cat.classes.core, ...cat.classes.fx, ...cat.classes.tools, ...(cat.classes.hooks || [])]);
+  const known = new Set([...cat.classes.core, ...cat.classes.fx, ...cat.classes.tools, ...(cat.classes.apps || []), ...(cat.classes.hooks || [])]);
   const coreSet = new Set(cat.classes.core);
   const icons = new Set(cat.icons);
   const allIcons = new Set([...(cat.iconsAll || []), ...cat.icons]);
@@ -213,6 +218,7 @@ function check(html) {
   };
   let usesFx = false;
   let usesTools = false;
+  let usesApps = false;
   let usesKit = false;
   const seenBad = new Set();
   // A block name is right when the kit has its parts or kinds (xz-tabs, for xz-tabs__list and xz-tabs--boxed).
@@ -228,6 +234,7 @@ function check(html) {
       // A class only the effects (or tools) stylesheet defines means the page needs that file.
       if (!coreSet.has(c) && cat.classes.fx.includes(c) && !cat.classes.tools.includes(c)) usesFx = true;
       if (!coreSet.has(c) && cat.classes.tools.includes(c) && !cat.classes.fx.includes(c)) usesTools = true;
+      if (!coreSet.has(c) && (cat.classes.apps || []).includes(c)) usesApps = true;
       if (!known.has(c) && !blocks.has(c) && !seenBad.has(c)) {
         seenBad.add(c);
         const best = [...known].map((k) => [k, distance(c, k)]).sort((a, b) => a[1] - b[1])[0];
@@ -273,6 +280,7 @@ function check(html) {
   const loads = (name) => all.some((x) => (x.tag === 'link' && (x.attrs.href || '').includes(name)) || (x.tag === 'script' && (x.attrs.src || '').includes(name)));
   if (html0 && usesKit && !loads('xsenze.min.css') && !loads('xsenze.css')) say('note', html0, 'The page uses kit classes but does not load xsenze.min.css.');
   if (html0 && usesFx && !loads('xsenze-fx')) say('note', html0, 'The page uses effects classes; load xsenze-fx.min.css and xsenze-fx.min.js after the kit\'s files.');
+  if (html0 && usesApps && !loads('xsenze-apps.min.css') && !loads('xsenze-apps.css')) say('note', html0, 'The page uses app parts; load xsenze-apps.min.css after the kit\'s stylesheet and xsenze-apps.min.js after its script.');
   if (html0 && usesTools && !loads('xsenze-tools')) say('note', html0, 'The page uses tools classes; load xsenze-tools.min.css and xsenze-tools.min.js after the kit\'s files.');
   return found.sort((a, b) => a.line - b.line);
 }

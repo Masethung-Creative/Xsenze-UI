@@ -1,0 +1,20 @@
+{
+ "name": "comparison-2",
+ "type": "section",
+ "title": "Comparison 2",
+ "family": "Comparison",
+ "description": "Before and after as two cards of short points, the after card standing out.",
+ "needs": [],
+ "docs": "https://xsenze-ui.vercel.app/docs/sections/comparison-2.html",
+ "markdown": "https://xsenze-ui.vercel.app/docs/sections/comparison-2.md",
+ "html": "<section class=\"xz-band xz-band--muted\" aria-labelledby=\"comparison-2-title\">\n  <div class=\"xz-container\">\n    <header class=\"xz-band__header\">\n      <p class=\"xz-overline\">Before and after</p>\n      <h2 class=\"xz-band__title\" id=\"comparison-2-title\">The same office, <em>one term later.</em></h2>\n      <p class=\"xz-band__lead\">What the office at Sunrise Public School told us after their first term.</p>\n    </header>\n    <div class=\"xz-grid\">\n      <div class=\"xz-card xz-card--muted xz-col-12 xz-col-md-6\">\n        <div class=\"xz-card__body xz-stack xz-gap-4\">\n          <h3 class=\"xz-h4\" style=\"margin: 0\">Before</h3>\n          <ul class=\"xz-stack xz-gap-3\" style=\"list-style: none; margin: 0; padding: 0\">\n            <li class=\"xz-row xz-row--nowrap\" style=\"align-items: start\"><i data-xz-icon=\"circle-x\" data-size=\"sm\" class=\"xz-text-danger\" aria-hidden=\"true\"></i><span>Fee day queues out of the gate</span></li>\n            <li class=\"xz-row xz-row--nowrap\" style=\"align-items: start\"><i data-xz-icon=\"circle-x\" data-size=\"sm\" class=\"xz-text-danger\" aria-hidden=\"true\"></i><span>Three days a month adding up registers</span></li>\n            <li class=\"xz-row xz-row--nowrap\" style=\"align-items: start\"><i data-xz-icon=\"circle-x\" data-size=\"sm\" class=\"xz-text-danger\" aria-hidden=\"true\"></i><span>Parents calling to ask about dues</span></li>\n            <li class=\"xz-row xz-row--nowrap\" style=\"align-items: start\"><i data-xz-icon=\"circle-x\" data-size=\"sm\" class=\"xz-text-danger\" aria-hidden=\"true\"></i><span>Receipts lost or written twice</span></li>\n          </ul>\n        </div>\n      </div>\n      <div class=\"xz-card xz-col-12 xz-col-md-6\">\n        <div class=\"xz-card__body xz-stack xz-gap-4\">\n          <h3 class=\"xz-h4\" style=\"margin: 0\">After</h3>\n          <ul class=\"xz-stack xz-gap-3\" style=\"list-style: none; margin: 0; padding: 0\">\n            <li class=\"xz-row xz-row--nowrap\" style=\"align-items: start\"><i data-xz-icon=\"circle-check\" data-size=\"sm\" class=\"xz-text-success\" aria-hidden=\"true\"></i><span>91% of fees paid online before the due date</span></li>\n            <li class=\"xz-row xz-row--nowrap\" style=\"align-items: start\"><i data-xz-icon=\"circle-check\" data-size=\"sm\" class=\"xz-text-success\" aria-hidden=\"true\"></i><span>Attendance reports in one click</span></li>\n            <li class=\"xz-row xz-row--nowrap\" style=\"align-items: start\"><i data-xz-icon=\"circle-check\" data-size=\"sm\" class=\"xz-text-success\" aria-hidden=\"true\"></i><span>Parents see dues in the app</span></li>\n            <li class=\"xz-row xz-row--nowrap\" style=\"align-items: start\"><i data-xz-icon=\"circle-check\" data-size=\"sm\" class=\"xz-text-success\" aria-hidden=\"true\"></i><span>Every receipt matched to a bank credit</span></li>\n          </ul>\n        </div>\n      </div>\n    </div>\n  </div>\n</section>",
+ "version": "0.14.0",
+ "files": {
+  "css": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css"
+  ],
+  "js": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js"
+  ]
+ }
+}

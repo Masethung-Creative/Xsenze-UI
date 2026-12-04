@@ -11,6 +11,8 @@ Version 0.14.0. Add the main files from the CDN:
 
 Parts are plain HTML with `xz-` classes and `data-xz-` attributes; the script starts them when the page loads (call `Xsenze.init(root)` after adding markup later). Some parts need an optional pair of files as well, named in their entry: `xsenze-tools`, `xsenze-fx`, `xsenze-charts` or `xsenze-apps`. Each link below is a Markdown copy of the part's page, with its markup and settings.
 
+The same parts are JSON files in the registry (https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/registry/index.json lists them), and the kit's MCP server (`npx -y -p github:Masethung-Creative/Xsenze-UI#v0.14.0 xsenze mcp`) lets a coding tool search them, read them and check a page: https://xsenze-ui.vercel.app/docs/ai.html.
+
 ---
 
 # Get started: Install the kit
@@ -61,7 +63,8 @@ The files are served from the kit's GitHub repository by jsDelivr, a free public
 <!-- Only on pages with charts -->
 <script src="https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-charts.min.js" defer></script>
 
-<!-- Only on pages with a chat, a quiz, the calendar month view, the tree view or the rich text editor -->
+<!-- Only on pages with app parts: chat, quiz, lesson player, attendance grid, calendar month view, tree view, rich text editor, swipe actions, pull to refresh -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-apps.min.css">
 <script src="https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-apps.min.js" defer></script>
 
 <!-- Only on pages that use icons beyond the common ones built into the main script -->
@@ -244,6 +247,7 @@ npx xsenze check admissions.html
 | `xsenze list [sections\|screens\|pages] [words]` | Lists everything, or searches it, with a line about each and the optional files it needs. |
 | `xsenze add <name>… [--into page.html]` | Prints the markup of one or more sections or screens. With `--into`, puts them before the page's `</main>` (or `</body>`) and adds any of the kit's files the page does not load yet. |
 | `xsenze page <name> [--out file.html] [--force]` | Writes a whole template as a new page. It never replaces a file unless you add `--force`. |
+| `xsenze mcp` | Runs an MCP server, so an AI coding tool can search the parts, read their markup and settings, find icons and tokens, and check its page. [For AI tools](https://xsenze-ui.vercel.app/docs/ai.html#mcp) shows how to connect one. |
 | `xsenze check <page.html>…` | Finds class names the kit does not have (and suggests the right one), unknown icons, pictures without alt text, fields without labels, buttons and links without words, ids used twice or missing, inline colours below AA contrast, and kit files the page uses but does not load. It ends with an error code when it finds errors, so it can run in CI. |
 
 The markup comes from the same templates as these docs, with pictures linked from this site and the kit's files from the CDN. Change the words and pictures to your own before you publish.
@@ -258,7 +262,7 @@ The markup comes from the same templates as these docs, with pictures linked fro
 | `xsenze.min.js` | Behaviours and icons for pages loaded with a script tag. Adds the global `Xsenze`. |
 | `xsenze.esm.js` | The same as an ES module, for bundlers. |
 | `xsenze-charts.min.js` | Charts. Optional: load it after the main script, only on pages with charts. `xsenze-charts.esm.js` is the module version. |
-| `xsenze-apps.min.js` | Chat, quiz, lesson player, attendance grid, swipe actions, pull to refresh, calendar month view, tree view and rich text editor. Optional: load it after the main script, only on pages that use them. `xsenze-apps.esm.js` is the module version. |
+| `xsenze-apps.min.css`, `xsenze-apps.min.js` | Chat, quiz, lesson player, attendance grid, swipe actions, pull to refresh, calendar month view, tree view and rich text editor. Optional: load the stylesheet after the main one and the script after the main script, only on pages that use them. `xsenze-apps.css` and `xsenze-apps.esm.js` are the full and module versions. |
 | `xsenze-icons.min.js` | Every icon (over two thousand) by name, beyond the common ones in the main script. Optional and large (about 94 KB gzipped): load it only where you need it, before or after the main script. `xsenze-icons.esm.js` is the module version. |
 | `icons/` | Every icon as its own SVG file, with `tags.json` (the words each is known by) and the icons' licence. |
 | `xsenze-tools.min.css`, `xsenze-tools.min.js` | The [tools](https://xsenze-ui.vercel.app/docs/tools.html): panels, split view, menu bar, dual list, readouts, colour and maths. Optional: load both after the main files, only on pages that use them. `xsenze-tools.css` and `xsenze-tools.esm.js` are the readable and module versions. |
@@ -2798,12 +2802,12 @@ Rows numbered [01], [02] and on, counted by the stylesheet, so you never type th
 
 # Swipe actions
 
-Components › Lists. Needs xsenze-apps.min.js as well as the main files. Page with live previews: https://xsenze-ui.vercel.app/docs/components/swipe-actions.html
+Components › Lists. Needs xsenze-apps.min.css and xsenze-apps.min.js as well as the main files. Page with live previews: https://xsenze-ui.vercel.app/docs/components/swipe-actions.html
 
 
 Drag a list row sideways to show the actions behind it, as in a phone's mail app. Let go past half the actions and they stay open; a long swipe runs the action marked for it at once, such as Delete. Tap the row or anywhere else to close it. Try it with a finger, a pen or the mouse.
 
-Its behaviour lives in `xsenze-apps.min.js`: load it after the main script. Without it, the actions are plain buttons at the end of each row.
+It lives in the apps files: load `xsenze-apps.min.css` after the main stylesheet and `xsenze-apps.min.js` after the main script. Without it, the actions are plain buttons at the end of each row.
 
 ```html
 <ul class="xz-list xz-list--boxed" aria-label="Notices" style="width: min(100%, 26rem)" id="swipe-demo">
@@ -2846,12 +2850,12 @@ The swipe is never the only way: the actions are real buttons in the row, and mo
 
 # Pull to refresh
 
-Components › Lists. Needs xsenze-apps.min.js as well as the main files. Page with live previews: https://xsenze-ui.vercel.app/docs/components/pull-to-refresh.html
+Components › Lists. Needs xsenze-apps.min.css and xsenze-apps.min.js as well as the main files. Page with live previews: https://xsenze-ui.vercel.app/docs/components/pull-to-refresh.html
 
 
 Pull a list down from its top to load what is new, as in a phone app. A line at the top says "Pull to refresh", then "Let go to refresh", and shows a spinner while the page fetches; then it slides away. It works with a finger, and with the mouse so it can be tried on a computer.
 
-Its behaviour lives in `xsenze-apps.min.js`: load it after the main script. Without it, the box scrolls as usual and the Refresh button can reload the page.
+It lives in the apps files: load `xsenze-apps.min.css` after the main stylesheet and `xsenze-apps.min.js` after the main script. Without it, the box scrolls as usual and the Refresh button can reload the page.
 
 ```html
 <div class="xz-card" style="width: min(100%, 24rem); overflow: hidden">
@@ -5055,10 +5059,10 @@ Two small pieces in the main file, for stat cards and table cells. They need no 
 
 # Calendar
 
-Components › Data. Needs xsenze-apps.min.js as well as the main files. Page with live previews: https://xsenze-ui.vercel.app/docs/components/calendar.html
+Components › Data. Needs xsenze-apps.min.css and xsenze-apps.min.js as well as the main files. Page with live previews: https://xsenze-ui.vercel.app/docs/components/calendar.html
 
 
-It lives in `xsenze-apps.min.js`, with the chat and the quiz: load it after the main script on the pages that use it. Without it, the markup still works as a list of events by date.
+It lives in the apps files, with the chat and the quiz: load `xsenze-apps.min.css` after the main stylesheet and `xsenze-apps.min.js` after the main script, on the pages that use it. Without it, the markup still works as a list of events by date.
 
 A month of events: classes, tests, fee dates and holidays. Write the events as a list and the script draws the month from it. Picking a day lists its events under the grid. Every month shows six weeks at the same height, so moving between months or days never moves the page. On phones the month shows as an agenda, and without the script the list itself reads as one.
 
@@ -5183,10 +5187,10 @@ What a job or an assistant did, step by step: what it read, what it checked, wha
 
 # Tree view
 
-Components › Data. Needs xsenze-apps.min.js as well as the main files. Page with live previews: https://xsenze-ui.vercel.app/docs/components/tree-view.html
+Components › Data. Needs xsenze-apps.min.css and xsenze-apps.min.js as well as the main files. Page with live previews: https://xsenze-ui.vercel.app/docs/components/tree-view.html
 
 
-It lives in `xsenze-apps.min.js`, with the chat and the quiz: load it after the main script on the pages that use it. Without it, the markup still works as nested lists, all open.
+It lives in the apps files, with the chat and the quiz: load `xsenze-apps.min.css` after the main stylesheet and `xsenze-apps.min.js` after the main script, on the pages that use it. Without it, the markup still works as nested lists, all open.
 
 Folders that open and close: course modules and lessons, departments and teams, files. Write nested lists; the script adds the arrows and the keys people know from file managers. Without it every level shows.
 
@@ -5459,12 +5463,12 @@ A long form split into short steps. Next checks the fields on the current step b
 
 # Chat and AI
 
-Components › Flows and apps. Needs xsenze-apps.min.js as well as the main files. Page with live previews: https://xsenze-ui.vercel.app/docs/components/chat.html
+Components › Flows and apps. Needs xsenze-apps.min.css and xsenze-apps.min.js as well as the main files. Page with live previews: https://xsenze-ui.vercel.app/docs/components/chat.html
 
 
 A message list and a prompt box, for a help desk, a mentor chat or an AI assistant. People's messages sit in a filled bubble. Replies read as plain text with the kit's prose styles, so lists, code and links in an answer look right. The kit runs the list and the box; your page sends the message and writes the reply.
 
-The chat and the quiz live in `xsenze-apps.min.js`. Load it after the main script, on the pages that use them.
+The chat and the quiz live in the apps files: load `xsenze-apps.min.css` after the main stylesheet and `xsenze-apps.min.js` after the main script, on the pages that use them.
 
 ```html
 <section class="xz-chat" data-xz-chat aria-label="Course helper" id="chat-demo" style="max-width: 42rem; --xz-chat-height: 24rem; border: 1px solid var(--xz-border); border-radius: var(--xz-radius-surface)">
@@ -5636,7 +5640,7 @@ With `data-xz-fold` on the chat, or on one message, a long message folds behind 
 
 # Quiz and questionnaire
 
-Components › Flows and apps. Needs xsenze-apps.min.js as well as the main files. Page with live previews: https://xsenze-ui.vercel.app/docs/components/quiz.html
+Components › Flows and apps. Needs xsenze-apps.min.css and xsenze-apps.min.js as well as the main files. Page with live previews: https://xsenze-ui.vercel.app/docs/components/quiz.html
 
 
 A test or a survey, one question at a time, with a count, a progress bar, Flag for review and a review grid before submitting. Choose a mode:
@@ -5746,12 +5750,12 @@ CSS only. The buttons in the foot stay clickable above the card's link. Write th
 
 # Lesson player
 
-Components › Learning. Needs xsenze-apps.min.js as well as the main files. Page with live previews: https://xsenze-ui.vercel.app/docs/components/lesson-player.html
+Components › Learning. Needs xsenze-apps.min.css and xsenze-apps.min.js as well as the main files. Page with live previews: https://xsenze-ui.vercel.app/docs/components/lesson-player.html
 
 
 A course's lessons beside the video: choose a lesson and it plays, mark it as done, and see how many are done. A lesson watched to the end counts as done and the next one is ready. Progress stays on the learner's device for each course.
 
-Its behaviour lives in `xsenze-apps.min.js`, with the chat and the quiz: load it after the main script. Without it, each lesson in the list is a plain link to its own page.
+It lives in the apps files, with the chat and the quiz: load `xsenze-apps.min.css` after the main stylesheet and `xsenze-apps.min.js` after the main script. Without it, each lesson in the list is a plain link to its own page.
 
 ```html
 <div data-xz-lesson="docs-data-analytics" style="width: 100%">
@@ -5796,12 +5800,12 @@ Each lesson is announced with its name and, once ticked, "done". On a narrow scr
 
 # Attendance grid
 
-Components › Learning. Needs xsenze-apps.min.js as well as the main files. Page with live previews: https://xsenze-ui.vercel.app/docs/components/attendance.html
+Components › Learning. Needs xsenze-apps.min.css and xsenze-apps.min.js as well as the main files. Page with live previews: https://xsenze-ui.vercel.app/docs/components/attendance.html
 
 
 A class's attendance for the week: each cell is Present, Absent, Late or not marked yet. Click a cell to go round them, or type P, A or L. The share present for each student updates as you mark, and the grid posts with a normal form.
 
-Its behaviour lives in `xsenze-apps.min.js`, with the chat and the quiz: load it after the main script. Without it, the table shows the letters as they are.
+It lives in the apps files, with the chat and the quiz: load `xsenze-apps.min.css` after the main stylesheet and `xsenze-apps.min.js` after the main script. Without it, the table shows the letters as they are.
 
 ```html
 <div class="xz-table-wrap" style="width: 100%">
@@ -6670,10 +6674,10 @@ Type a word and press Enter or comma to add it. Backspace in an empty field remo
 
 # Rich text editor
 
-Forms › Text entry. Needs xsenze-apps.min.js as well as the main files. Page with live previews: https://xsenze-ui.vercel.app/docs/forms/editor.html
+Forms › Text entry. Needs xsenze-apps.min.css and xsenze-apps.min.js as well as the main files. Page with live previews: https://xsenze-ui.vercel.app/docs/forms/editor.html
 
 
-It lives in `xsenze-apps.min.js`, with the chat and the quiz: load it after the main script on the pages that use it. Without it, the markup still works as a plain text box.
+It lives in the apps files, with the chat and the quiz: load `xsenze-apps.min.css` after the main stylesheet and `xsenze-apps.min.js` after the main script, on the pages that use it. Without it, the markup still works as a plain text box.
 
 A small editor for descriptions and notes: bold, italic, underline, a heading, lists and links. The hidden textarea holds clean HTML with only those tags. Pasted text comes in as plain text.
 

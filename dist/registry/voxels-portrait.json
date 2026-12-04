@@ -1,0 +1,30 @@
+{
+ "name": "voxels-portrait",
+ "type": "component",
+ "title": "Voxel portrait",
+ "family": "Effects › Pointer photo",
+ "description": "A head or an object, cut from a dark background and built from small rounded cubes in depth, in front of a curved grid.",
+ "needs": [
+  "fx"
+ ],
+ "docs": "https://xsenze-ui.vercel.app/docs/effects/voxels-portrait.html",
+ "markdown": "https://xsenze-ui.vercel.app/docs/effects/voxels-portrait.md",
+ "examples": [
+  {
+   "title": "Voxel portrait",
+   "html": "<div class=\"xz-crt xz-crt--curve xz-crt--tape\" data-xz-voxels=\"portrait\" style=\"aspect-ratio: 16 / 10; max-width: 48rem\">\n  <img src=\"https://xsenze-ui.vercel.app/docs/effects/assets/photos/bust.jpg\" alt=\"A marble head of a bearded man with curly hair, on black\">\n</div>"
+  }
+ ],
+ "guide": "# Voxel portrait\n\nEffects › Pointer photo. Page with live previews: https://xsenze-ui.vercel.app/docs/effects/voxels-portrait.html\n\n> See also: [bead trail](https://xsenze-ui.vercel.app/docs/effects/beads.html), [voxel relief](https://xsenze-ui.vercel.app/docs/effects/voxels.html) and [ink brush](https://xsenze-ui.vercel.app/docs/effects/ink.html).\n\nA head or an object, cut from a dark background and built from small rounded cubes in depth, in front of a curved grid. Where the outline crosses the grid, its squares break into smaller and smaller ones. The first time it shows, it builds itself from the nearest point back, with a teal edge running through it. The pointer does nothing until it is half built; coming in after that sends one gentle ring outwards (`data-xz-no-wave` turns it off). It drifts a little on its own and turns with the pointer. A moving pointer pushes the cubes near it along its path: a slow one carries a shimmering disc of cubes with rainbow edges, a fast one throws a burst of streaks, and the picture closes behind it.\n\nHow it works: like the voxel relief, with cubes. Cells darker than `data-xz-threshold` are background and are left out; the rest are rounded like a head, so the middle comes forward, and lit from the top left. A pushed cube is pulled home; one pushed past its own limit starts again at home and fades in. Use a photo with a dark, plain background, and add `xz-crt--tape` for the worn tape over it.\n\n```html\n<div class=\"xz-crt xz-crt--curve xz-crt--tape\" data-xz-voxels=\"portrait\" style=\"aspect-ratio: 16 / 10; max-width: 48rem\">\n  <img src=\"assets/photos/bust.jpg\" alt=\"A marble head of a bearded man with curly hair, on black\">\n</div>\n```\n\n| Attribute | Use | Default |\n| --- | --- | --- |\n| `data-xz-voxels` | On a box holding one `img`: the relief variant, the photo as beads in depth. `data-xz-voxels=\"relief\"` is the same. |   |\n| `data-xz-voxels=\"portrait\"` | The portrait variant: the subject as cubes in front of a curved grid. |   |\n| `data-xz-cell` | Size of one cell or cube, in pixels (3 or more). | 4, portrait about a hundredth of the height |\n| `data-xz-relief` | How deep the picture is; 0 is flat, 2 is twice as deep. | 1 |\n| `data-xz-pan` | Relief: how far the picture pans against the pointer; 0 keeps it still. | 1 |\n| `data-xz-tilt` | Portrait: how far the view turns with the pointer, in degrees. | 9 |\n| `data-xz-radius` | How far around the pointer cells are moved, in pixels on screen. | A fifth of the height (an eighth with a finger), portrait 0.15 of it |\n| `data-xz-push` | How hard the pointer pushes. | 1 |\n| `data-xz-shimmer` | Portrait: how much rainbow colour pushed cubes catch, 0 to 1. | 1 |\n| `data-xz-threshold` | Portrait: how dark the background is, 0 to 1. Darker cells are left out. | 0.1 |\n| `data-xz-grid` | Portrait: size of the grid squares behind, in pixels. | 48 |\n| `data-xz-no-reveal` | Portrait: show it whole at once, without building from the front. | Builds over 3 s |\n| `data-xz-no-wave` | Portrait: no ring when the pointer comes in. | Ring on |\n\nBoth follow a mouse or pen; the relief also follows a finger while it is down, and the page still scrolls up and down over it. With less motion the picture stands still in depth, shows whole at once and nothing moves. The photo stays in the page, hidden under the canvas, so screen readers still read its `alt`.\n",
+ "version": "0.14.0",
+ "files": {
+  "css": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-fx.min.css"
+  ],
+  "js": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-fx.min.js"
+  ]
+ }
+}

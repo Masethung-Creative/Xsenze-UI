@@ -1,0 +1,30 @@
+{
+ "name": "links",
+ "type": "component",
+ "title": "Links and dividers",
+ "family": "Actions",
+ "description": "Links take people somewhere; they are underlined so they do not depend on colour.",
+ "needs": [],
+ "docs": "https://xsenze-ui.vercel.app/docs/components/links.html",
+ "markdown": "https://xsenze-ui.vercel.app/docs/components/links.md",
+ "examples": [
+  {
+   "title": "Links",
+   "html": "<p class=\"xz-body\">Read the <a class=\"xz-link\" href=\"#links\">refund policy</a> before you cancel a batch.</p>\n<p class=\"xz-body xz-text-muted\">Need help? <a class=\"xz-link xz-link--quiet\" href=\"#links\">Contact support</a>, Monday to Saturday.</p>\n<p><a class=\"xz-link xz-link--standalone\" href=\"#links\">View all courses <i data-xz-icon=\"arrow-right\" data-size=\"sm\"></i></a></p>\n<p><a class=\"xz-link xz-link--standalone\" href=\"#links\" target=\"_blank\" rel=\"noopener\">GST portal <i data-xz-icon=\"external-link\" data-size=\"sm\"></i><span class=\"xz-sr-only\">(opens in a new tab)</span></a></p>\n<p><a class=\"xz-link\" aria-disabled=\"true\">Download certificate</a> <span class=\"xz-caption\">Available after you finish the course</span></p>"
+  },
+  {
+   "title": "Dividers",
+   "html": "<hr class=\"xz-divider\">\n<hr class=\"xz-divider xz-divider--strong\">\n<div class=\"xz-divider xz-divider--label\" role=\"separator\">or</div>\n<div class=\"xz-row\">\n  <span class=\"xz-small\">12 lessons</span>\n  <span class=\"xz-divider xz-divider--vertical\" role=\"separator\" aria-orientation=\"vertical\"></span>\n  <span class=\"xz-small\">6 hours</span>\n  <span class=\"xz-divider xz-divider--vertical\" role=\"separator\" aria-orientation=\"vertical\"></span>\n  <span class=\"xz-small\">Certificate included</span>\n</div>"
+  }
+ ],
+ "guide": "# Links and dividers\n\nComponents › Actions. Page with live previews: https://xsenze-ui.vercel.app/docs/components/links.html\n\nLinks take people somewhere; they are underlined so they do not depend on colour. Dividers separate groups of content when spacing alone is not enough.\n\n## Links\n\n```html\n<p class=\"xz-body\">Read the <a class=\"xz-link\" href=\"#links\">refund policy</a> before you cancel a batch.</p>\n<p class=\"xz-body xz-text-muted\">Need help? <a class=\"xz-link xz-link--quiet\" href=\"#links\">Contact support</a>, Monday to Saturday.</p>\n<p><a class=\"xz-link xz-link--standalone\" href=\"#links\">View all courses <i data-xz-icon=\"arrow-right\" data-size=\"sm\"></i></a></p>\n<p><a class=\"xz-link xz-link--standalone\" href=\"#links\" target=\"_blank\" rel=\"noopener\">GST portal <i data-xz-icon=\"external-link\" data-size=\"sm\"></i><span class=\"xz-sr-only\">(opens in a new tab)</span></a></p>\n<p><a class=\"xz-link\" aria-disabled=\"true\">Download certificate</a> <span class=\"xz-caption\">Available after you finish the course</span></p>\n```\n\n## Dividers\n\n```html\n<hr class=\"xz-divider\">\n<hr class=\"xz-divider xz-divider--strong\">\n<div class=\"xz-divider xz-divider--label\" role=\"separator\">or</div>\n<div class=\"xz-row\">\n  <span class=\"xz-small\">12 lessons</span>\n  <span class=\"xz-divider xz-divider--vertical\" role=\"separator\" aria-orientation=\"vertical\"></span>\n  <span class=\"xz-small\">6 hours</span>\n  <span class=\"xz-divider xz-divider--vertical\" role=\"separator\" aria-orientation=\"vertical\"></span>\n  <span class=\"xz-small\">Certificate included</span>\n</div>\n```\n\n| Class | What it does |\n| --- | --- |\n| `xz-link` | Brand-coloured, underlined link. |\n| `xz-link--quiet` | Takes the text colour. For links inside muted text. |\n| `xz-link--standalone` | No underline until hover. For a link on its own line, with an icon. |\n| `xz-divider` | Horizontal rule. Variants: `--strong`, `--vertical`, `--label`. |\n",
+ "version": "0.14.0",
+ "files": {
+  "css": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css"
+  ],
+  "js": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js"
+  ]
+ }
+}

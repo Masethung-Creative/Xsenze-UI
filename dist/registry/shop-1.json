@@ -1,0 +1,20 @@
+{
+ "name": "shop-1",
+ "type": "section",
+ "title": "Shop 1",
+ "family": "Shop",
+ "description": "Products as cards with a stock badge, the price in rupees and an Add button, disabled when out of stock.",
+ "needs": [],
+ "docs": "https://xsenze-ui.vercel.app/docs/sections/shop-1.html",
+ "markdown": "https://xsenze-ui.vercel.app/docs/sections/shop-1.md",
+ "html": "<section class=\"xz-band\" aria-labelledby=\"shop-1-title\">\n  <div class=\"xz-container\">\n    <header class=\"xz-band__header\">\n      <p class=\"xz-overline\">School shop</p>\n      <h2 class=\"xz-band__title\" id=\"shop-1-title\">Uniforms and books, <em>delivered to class.</em></h2>\n      <p class=\"xz-band__lead\">Order by Thursday and it reaches your child's class on Monday. Pay with the term fees or by UPI.</p>\n    </header>\n    <div class=\"xz-grid xz-grid--auto\" style=\"--xz-grid-min: 14rem\">\n      <article class=\"xz-card\">\n        <div class=\"xz-card__media\"><img src=\"https://xsenze-ui.vercel.app/docs/media/cover-design.svg\" alt=\"\" width=\"800\" height=\"450\" loading=\"lazy\"><span class=\"xz-badge xz-badge--success xz-card__media-badge\">In stock</span></div>\n        <div class=\"xz-card__body xz-stack xz-gap-3\">\n          <h3 class=\"xz-card__title\">School diary 2026</h3>\n          <div class=\"xz-row xz-row--between\"><strong class=\"xz-h5\" style=\"margin: 0\">₹180</strong><button class=\"xz-btn xz-btn--sm xz-btn--primary\" type=\"button\"><i data-xz-icon=\"plus\" data-size=\"sm\"></i>Add</button></div>\n        </div>\n      </article>\n      <article class=\"xz-card\">\n        <div class=\"xz-card__media\"><img src=\"https://xsenze-ui.vercel.app/docs/media/cover-code.svg\" alt=\"\" width=\"800\" height=\"450\" loading=\"lazy\"><span class=\"xz-badge xz-badge--warning xz-card__media-badge\">Few left</span></div>\n        <div class=\"xz-card__body xz-stack xz-gap-3\">\n          <h3 class=\"xz-card__title\">Science lab coat</h3>\n          <div class=\"xz-row xz-row--between\"><strong class=\"xz-h5\" style=\"margin: 0\">₹420</strong><button class=\"xz-btn xz-btn--sm xz-btn--primary\" type=\"button\"><i data-xz-icon=\"plus\" data-size=\"sm\"></i>Add</button></div>\n        </div>\n      </article>\n      <article class=\"xz-card\">\n        <div class=\"xz-card__media\"><img src=\"https://xsenze-ui.vercel.app/docs/media/cover-campus.svg\" alt=\"\" width=\"800\" height=\"450\" loading=\"lazy\"><span class=\"xz-badge xz-badge--success xz-card__media-badge\">In stock</span></div>\n        <div class=\"xz-card__body xz-stack xz-gap-3\">\n          <h3 class=\"xz-card__title\">Sports T-shirt, house colours</h3>\n          <div class=\"xz-row xz-row--between\"><strong class=\"xz-h5\" style=\"margin: 0\">₹350</strong><button class=\"xz-btn xz-btn--sm xz-btn--primary\" type=\"button\"><i data-xz-icon=\"plus\" data-size=\"sm\"></i>Add</button></div>\n        </div>\n      </article>\n      <article class=\"xz-card\">\n        <div class=\"xz-card__media\"><img src=\"https://xsenze-ui.vercel.app/docs/media/cover-finance.svg\" alt=\"\" width=\"800\" height=\"450\" loading=\"lazy\"><span class=\"xz-badge xz-badge--danger xz-card__media-badge\">Out of stock</span></div>\n        <div class=\"xz-card__body xz-stack xz-gap-3\">\n          <h3 class=\"xz-card__title\">Geometry box</h3>\n          <div class=\"xz-row xz-row--between\"><strong class=\"xz-h5\" style=\"margin: 0\">₹120</strong><button class=\"xz-btn xz-btn--sm\" type=\"button\" disabled><i data-xz-icon=\"plus\" data-size=\"sm\"></i>Add</button></div>\n        </div>\n      </article>\n    </div>\n  </div>\n</section>",
+ "version": "0.14.0",
+ "files": {
+  "css": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css"
+  ],
+  "js": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js"
+  ]
+ }
+}

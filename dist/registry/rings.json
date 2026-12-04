@@ -1,0 +1,30 @@
+{
+ "name": "rings",
+ "type": "component",
+ "title": "Rings",
+ "family": "Effects › Backgrounds",
+ "description": "Circles that spread out from the middle, like a signal, behind a single big number or a call to action.",
+ "needs": [
+  "fx"
+ ],
+ "docs": "https://xsenze-ui.vercel.app/docs/effects/rings.html",
+ "markdown": "https://xsenze-ui.vercel.app/docs/effects/rings.md",
+ "examples": [
+  {
+   "title": "Rings",
+   "html": "<section class=\"xz-rings\" style=\"display: grid; place-items: center; min-height: 16rem; padding: var(--xz-space-8); border-radius: var(--xz-radius-surface); background-color: var(--xz-bg); text-align: center\">\n  <div class=\"xz-stack xz-gap-3\" style=\"justify-items: center; max-width: 30rem\">\n    <h3 class=\"xz-h2\" style=\"margin: 0\">Live in 22 states</h3>\n    <p class=\"xz-text-muted\" style=\"margin: 0\">Rings spread from the middle and fade.</p>\n  </div>\n</section>"
+  }
+ ],
+ "guide": "# Rings\n\nEffects › Backgrounds. Page with live previews: https://xsenze-ui.vercel.app/docs/effects/rings.html\n\nCircles that spread out from the middle, like a signal, behind a single big number or a call to action.\n\n```html\n<section class=\"xz-rings\" style=\"display: grid; place-items: center; min-height: 16rem; padding: var(--xz-space-8); border-radius: var(--xz-radius-surface); background-color: var(--xz-bg); text-align: center\">\n  <div class=\"xz-stack xz-gap-3\" style=\"justify-items: center; max-width: 30rem\">\n    <h3 class=\"xz-h2\" style=\"margin: 0\">Live in 22 states</h3>\n    <p class=\"xz-text-muted\" style=\"margin: 0\">Rings spread from the middle and fade.</p>\n  </div>\n</section>\n```\n\n| Class or attribute | Use |\n| --- | --- |\n| `xz-rings` | On the section. |\n\nIt is drawn in CSS from the theme's colours, so it suits light and dark, holds still with less motion and steps back in forced colours. Keep text on top of it in a box with its own background if the words must stay crisp.\n",
+ "version": "0.14.0",
+ "files": {
+  "css": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-fx.min.css"
+  ],
+  "js": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-fx.min.js"
+  ]
+ }
+}

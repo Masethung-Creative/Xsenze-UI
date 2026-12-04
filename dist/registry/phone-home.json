@@ -1,0 +1,20 @@
+{
+ "name": "phone-home",
+ "type": "screen",
+ "title": "Phone home",
+ "family": "Phone",
+ "description": "A parent app's home screen: a greeting, the fee due with a Pay button, today's list and a tab bar.",
+ "needs": [],
+ "docs": "https://xsenze-ui.vercel.app/docs/screens/phone-home.html",
+ "markdown": "https://xsenze-ui.vercel.app/docs/screens/phone-home.md",
+ "html": "<div style=\"padding-block: var(--xz-space-8)\">\n  <div style=\"width: 24rem; max-width: 100%; margin-inline: auto; border: 1px solid var(--xz-border-control); border-radius: 1.5rem; overflow: hidden; background: var(--xz-bg)\">\n    <div class=\"xz-stack xz-gap-4\" style=\"padding: var(--xz-space-5)\">\n      <div class=\"xz-row xz-row--between\"><div><span class=\"xz-small xz-text-muted\">Good morning</span><h1 class=\"xz-h4\" style=\"margin: 0\">Riya's dashboard</h1></div><span class=\"xz-avatar xz-avatar--round\" aria-hidden=\"true\">RN</span></div>\n      <div class=\"xz-card xz-card--raised\"><div class=\"xz-card__body xz-stack xz-gap-2\"><span class=\"xz-overline\">Fee due 10 Dec</span><span class=\"xz-h3\" style=\"margin: 0\">₹9,000</span><a class=\"xz-btn xz-btn--primary xz-btn--block\" href=\"#\">Pay by UPI</a></div></div>\n      <ul class=\"xz-list\" aria-label=\"Today\">\n        <li class=\"xz-list__item\"><span class=\"xz-list__media\"><i data-xz-icon=\"circle-check\" class=\"xz-text-success\"></i></span><div class=\"xz-list__body\"><div class=\"xz-list__title\">Present today</div><div class=\"xz-list__text\">Marked at 8:05 am</div></div></li>\n        <li class=\"xz-list__item\"><span class=\"xz-list__media\"><i data-xz-icon=\"book-open\"></i></span><div class=\"xz-list__body\"><div class=\"xz-list__title\">Homework: Maths</div><div class=\"xz-list__text\">Exercise 4.2, due tomorrow</div></div></li>\n        <li class=\"xz-list__item\"><span class=\"xz-list__media\"><i data-xz-icon=\"calendar\"></i></span><div class=\"xz-list__body\"><div class=\"xz-list__title\">Parent meeting</div><div class=\"xz-list__text\">Saturday 13 Dec, 9:30 am</div></div></li>\n      </ul>\n    </div>\n    <nav class=\"xz-bottom-nav xz-bottom-nav--static\" aria-label=\"Main\">\n      <a class=\"xz-bottom-nav__item\" href=\"#\" aria-current=\"page\"><i data-xz-icon=\"house\"></i>Home</a>\n      <a class=\"xz-bottom-nav__item\" href=\"#\"><i data-xz-icon=\"wallet\"></i>Fees</a>\n      <a class=\"xz-bottom-nav__item\" href=\"#\"><i data-xz-icon=\"calendar\"></i>Diary</a>\n      <a class=\"xz-bottom-nav__item\" href=\"#\"><i data-xz-icon=\"bell\"></i>Alerts<span class=\"xz-notify-count\">2</span><span class=\"xz-sr-only\">, 2 new</span></a>\n    </nav>\n  </div>\n</div>",
+ "version": "0.14.0",
+ "files": {
+  "css": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css"
+  ],
+  "js": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js"
+  ]
+ }
+}

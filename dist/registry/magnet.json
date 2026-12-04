@@ -1,0 +1,30 @@
+{
+ "name": "magnet",
+ "type": "component",
+ "title": "Magnet",
+ "family": "Effects › Pointer and play",
+ "description": "A button or link that leans towards the pointer as it comes near, for one main action on a page.",
+ "needs": [
+  "fx"
+ ],
+ "docs": "https://xsenze-ui.vercel.app/docs/effects/magnet.html",
+ "markdown": "https://xsenze-ui.vercel.app/docs/effects/magnet.md",
+ "examples": [
+  {
+   "title": "Magnet",
+   "html": "<a class=\"xz-btn xz-btn--primary xz-btn--lg\" href=\"#magnet\" data-xz-magnet=\"10\">Book a visit</a>"
+  }
+ ],
+ "guide": "# Magnet\n\nEffects › Pointer and play. Page with live previews: https://xsenze-ui.vercel.app/docs/effects/magnet.html\n\nA button or link that leans towards the pointer as it comes near, for one main action on a page.\n\n```html\n<a class=\"xz-btn xz-btn--primary xz-btn--lg\" href=\"#magnet\" data-xz-magnet=\"10\">Book a visit</a>\n```\n\n| Class or attribute | Use |\n| --- | --- |\n| `data-xz-magnet` | On the button or link. A number sets how far it moves, in pixels (8). |\n\nUse it on one thing at most. It stays put for touch and with less motion.\n",
+ "version": "0.14.0",
+ "files": {
+  "css": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-fx.min.css"
+  ],
+  "js": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-fx.min.js"
+  ]
+ }
+}

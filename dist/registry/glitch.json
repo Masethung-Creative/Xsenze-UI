@@ -1,0 +1,30 @@
+{
+ "name": "glitch",
+ "type": "component",
+ "title": "Glitch band",
+ "family": "Effects › Pictures",
+ "description": "For a moment, a few thin bands of a picture or a title slide sideways with a red and blue split, like a bad signal.",
+ "needs": [
+  "fx"
+ ],
+ "docs": "https://xsenze-ui.vercel.app/docs/effects/glitch.html",
+ "markdown": "https://xsenze-ui.vercel.app/docs/effects/glitch.md",
+ "examples": [
+  {
+   "title": "Glitch band",
+   "html": "<div style=\"display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: var(--xz-space-4); width: 100%; align-items: center\">\n  <div class=\"xz-crt xz-crt--soft\" data-xz-glitch style=\"aspect-ratio: 4 / 3\"><img src=\"https://xsenze-ui.vercel.app/docs/effects/assets/photos/night-street.jpg\" alt=\"A city street at night under neon signs\"></div>\n  <div style=\"display: grid; place-items: center; gap: var(--xz-space-4)\">\n    <p class=\"xz-h2\" data-xz-glitch=\"auto\" style=\"margin: 0; text-transform: uppercase\">Signal lost</p>\n    <button class=\"xz-btn\" type=\"button\" id=\"gl-run\">Run the glitch</button>\n  </div>\n</div>"
+  }
+ ],
+ "guide": "# Glitch band\n\nEffects › Pictures. Page with live previews: https://xsenze-ui.vercel.app/docs/effects/glitch.html\n\nFor a moment, a few thin bands of a picture or a title slide sideways with a red and blue split, like a bad signal. It plays when the pointer arrives or the part gets focus, now and then while it is on screen with `data-xz-glitch=\"auto\"`, or only when your script calls `el.xzGlitch.run()` with `data-xz-glitch=\"manual\"`. It never plays with less motion.\n\n```html\n<div style=\"display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: var(--xz-space-4); width: 100%; align-items: center\">\n  <div class=\"xz-crt xz-crt--soft\" data-xz-glitch style=\"aspect-ratio: 4 / 3\"><img src=\"assets/photos/night-street.jpg\" alt=\"A city street at night under neon signs\"></div>\n  <div style=\"display: grid; place-items: center; gap: var(--xz-space-4)\">\n    <p class=\"xz-h2\" data-xz-glitch=\"auto\" style=\"margin: 0; text-transform: uppercase\">Signal lost</p>\n    <button class=\"xz-btn\" type=\"button\" id=\"gl-run\">Run the glitch</button>\n  </div>\n</div>\n```\n\n| Attribute | Use |\n| --- | --- |\n| `data-xz-glitch` | On a picture box or a title. Plays on hover and focus. |\n| `data-xz-glitch=\"auto\"` | Plays every few seconds while on screen. Use one per screen at most. |\n| `data-xz-glitch=\"manual\"`, `el.xzGlitch.run()` | Plays only when your script asks, for example when a slide changes. |\n",
+ "version": "0.14.0",
+ "files": {
+  "css": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-fx.min.css"
+  ],
+  "js": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-fx.min.js"
+  ]
+ }
+}

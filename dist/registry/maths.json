@@ -1,0 +1,34 @@
+{
+ "name": "maths",
+ "type": "component",
+ "title": "Maths",
+ "family": "Tools › Colour, maths and text",
+ "description": "Maths typed as plain text, such as sqrt(x^2+1)/(2x), shown as real notation.",
+ "needs": [
+  "tools"
+ ],
+ "docs": "https://xsenze-ui.vercel.app/docs/tools/maths.html",
+ "markdown": "https://xsenze-ui.vercel.app/docs/tools/maths.md",
+ "examples": [
+  {
+   "title": "Maths in text",
+   "html": "<p class=\"xz-math--block\" data-xz-math>x = (-b ± sqrt(b^2 - 4ac))/(2a)</p>"
+  },
+  {
+   "title": "Maths field and keypad",
+   "html": "<div class=\"xz-mathfield\" data-xz-mathfield style=\"max-width: 32rem\">\n  <label class=\"xz-label\" for=\"mf-answer\">Question 3: expand <span data-xz-math>(x+1)^2</span></label>\n  <div class=\"xz-mathfield__box\">\n    <output class=\"xz-mathfield__preview\" for=\"mf-answer\" data-empty=\"Your answer shows here\"></output>\n    <div class=\"xz-mathfield__bar\">\n      <input class=\"xz-mathfield__input\" id=\"mf-answer\" name=\"answer\" type=\"text\" value=\"x^2 + 2x + 1\" autocomplete=\"off\" autocapitalize=\"off\" spellcheck=\"false\">\n      <button class=\"xz-btn xz-btn--ghost xz-btn--sm\" type=\"button\" data-xz-mathpad-toggle><i data-xz-icon=\"keyboard\" data-size=\"sm\"></i>Keypad</button>\n    </div>\n  </div>\n  <div data-xz-mathpad=\"mf-answer\" aria-label=\"Maths keypad\"></div>\n</div>"
+  }
+ ],
+ "guide": "# Maths\n\nTools › Colour, maths and text. Page with live previews: https://xsenze-ui.vercel.app/docs/tools/maths.html\n\nMaths typed as plain text, such as `sqrt(x^2+1)/(2x)`, shown as real notation. It uses MathML, which every current browser draws and screen readers can speak. Without the script, the text stays as typed and still reads correctly.\n\n## Maths in text\n\nThe area of a circle is pi r^2, and its roots are\n\n```html\n<p class=\"xz-math--block\" data-xz-math>x = (-b ± sqrt(b^2 - 4ac))/(2a)</p>\n```\n\n| Type | Shows as |\n| --- | --- |\n| `(x+1)/(x-1)` | (x+1)/(x-1) |\n| `x^2 + 2x + 1` | x^2 + 2x + 1 |\n| `root(3, 27) = 3` | root(3, 27) = 3 |\n| `x_1 + x_2` | x_1 + x_2 |\n| `\\|x - 3\\| <= 2` | \\|x - 3\\| <= 2 |\n| `log_2(8) = 3` | log_2(8) = 3 |\n| `sum(k=1, n, k) = (n(n+1))/2` | sum(k=1, n, k) = (n(n+1))/2 |\n| `int(0, 1, x^2, x) = 1/3` | int(0, 1, x^2, x) = 1/3 |\n| `lim(x->0, sin(x)/x) = 1` | lim(x->0, sin(x)/x) = 1 |\n| `diff(x^3, x) = 3x^2` | diff(x^3, x) = 3x^2 |\n| `ncr(5, 2) = 10` | ncr(5, 2) = 10 |\n| `theta = 45°`, `5! = 120` | theta = 45°, 5! = 120 |\n\n## Maths field and keypad\n\n> See also: Part of the [inputs family](https://xsenze-ui.vercel.app/docs/forms/inputs.html#inputs--family): every input side by side.\n\nAn answer box that draws the notation as you type, and a keypad for phones and for anyone who does not know the typed forms. Keys type at the caret; a selection goes inside the brackets of a key such as √. While the keypad is open, phones keep their own keyboard away.\n\n```html\n<div class=\"xz-mathfield\" data-xz-mathfield style=\"max-width: 32rem\">\n  <label class=\"xz-label\" for=\"mf-answer\">Question 3: expand <span data-xz-math>(x+1)^2</span></label>\n  <div class=\"xz-mathfield__box\">\n    <output class=\"xz-mathfield__preview\" for=\"mf-answer\" data-empty=\"Your answer shows here\"></output>\n    <div class=\"xz-mathfield__bar\">\n      <input class=\"xz-mathfield__input\" id=\"mf-answer\" name=\"answer\" type=\"text\" value=\"x^2 + 2x + 1\" autocomplete=\"off\" autocapitalize=\"off\" spellcheck=\"false\">\n      <button class=\"xz-btn xz-btn--ghost xz-btn--sm\" type=\"button\" data-xz-mathpad-toggle><i data-xz-icon=\"keyboard\" data-size=\"sm\"></i>Keypad</button>\n    </div>\n  </div>\n  <div data-xz-mathpad=\"mf-answer\" aria-label=\"Maths keypad\"></div>\n</div>\n```\n\n| Attribute or class | What it does |\n| --- | --- |\n| `data-xz-math` | Draws the element's text as maths. `xz-math--block` centres it on its own line. Text it cannot read stays as typed, with the reason as a tooltip. |\n| What it reads | `+ - * / ^ = < > <= >= != ± ! %` and `°`; brackets; `x_1`; `\\|x\\|`; `sqrt`, `cbrt`, `root(n, x)`, `abs`; `sin`, `cos`, `tan` and their inverses (`asin`), `ln`, `log`, `log_2`; `sum`, `prod`, `int`, `lim`, `diff`, `ncr`, `npr`; `pi`, `theta` and other Greek names; `inf`. `2x` means 2 times x. |\n| `data-xz-mathfield` | Around `xz-mathfield__box` with `__preview` (an `output`; `data-empty` is shown while it is empty), `__bar`, `__input` and a `data-xz-mathpad-toggle` button. `element.xzMathfield` has `value()` and `set()`. |\n| `data-xz-mathpad=\"input-id\"` | The keypad for that input: four key sets in tabs, then move, delete, clear and Done. Add `hidden` to start it closed. Done fires `xz:done` with `event.detail.value`. |\n| `Xsenze.tools.math` | `toMathML(text, { block })` returns MathML; `parse(text)` returns the tree, or throws with a short reason. |\n",
+ "version": "0.14.0",
+ "files": {
+  "css": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-tools.min.css"
+  ],
+  "js": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-tools.min.js"
+  ]
+ }
+}

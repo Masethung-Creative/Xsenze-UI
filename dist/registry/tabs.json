@@ -1,0 +1,30 @@
+{
+ "name": "tabs",
+ "type": "component",
+ "title": "Tabs",
+ "family": "Panels",
+ "description": "Use tabs to switch between views of the same thing without leaving the page.",
+ "needs": [],
+ "docs": "https://xsenze-ui.vercel.app/docs/components/tabs.html",
+ "markdown": "https://xsenze-ui.vercel.app/docs/components/tabs.md",
+ "examples": [
+  {
+   "title": "Underline",
+   "html": "<div class=\"xz-tabs\" data-xz-tabs>\n  <div class=\"xz-tabs__list\" aria-label=\"Course sections\">\n    <button class=\"xz-tabs__tab\" aria-selected=\"true\">Overview</button>\n    <button class=\"xz-tabs__tab\">Lessons <span class=\"xz-badge xz-badge--count\">12</span></button>\n    <button class=\"xz-tabs__tab\">Learners</button>\n    <button class=\"xz-tabs__tab\" disabled>Certificates</button>\n  </div>\n  <div class=\"xz-tabs__panel\"><p class=\"xz-small xz-text-muted\">A 6-week course on spreadsheets and dashboards for working professionals.</p></div>\n  <div class=\"xz-tabs__panel\"><p class=\"xz-small xz-text-muted\">12 lessons, 6 hours of video and 4 graded quizzes.</p></div>\n  <div class=\"xz-tabs__panel\"><p class=\"xz-small xz-text-muted\">28 learners enrolled. 24 attended the last session.</p></div>\n  <div class=\"xz-tabs__panel\"><p class=\"xz-small xz-text-muted\">Certificates open when the batch ends.</p></div>\n</div>"
+  },
+  {
+   "title": "Boxed",
+   "html": "<div class=\"xz-tabs xz-tabs--boxed\" data-xz-tabs>\n  <div class=\"xz-tabs__list\" aria-label=\"Billing period\">\n    <button class=\"xz-tabs__tab\" aria-selected=\"true\">Monthly</button>\n    <button class=\"xz-tabs__tab\">Quarterly</button>\n    <button class=\"xz-tabs__tab\">Yearly</button>\n  </div>\n  <div class=\"xz-tabs__panel\"><p class=\"xz-h3\">₹2,499 <span class=\"xz-small xz-text-muted\">a month</span></p></div>\n  <div class=\"xz-tabs__panel\"><p class=\"xz-h3\">₹6,999 <span class=\"xz-small xz-text-muted\">a quarter</span></p></div>\n  <div class=\"xz-tabs__panel\"><p class=\"xz-h3\">₹24,999 <span class=\"xz-small xz-text-muted\">a year</span></p></div>\n</div>"
+  }
+ ],
+ "guide": "# Tabs\n\nComponents › Panels. Page with live previews: https://xsenze-ui.vercel.app/docs/components/tabs.html\n\nUse tabs to switch between views of the same thing without leaving the page. If each view is its own page, use navigation links.\n\nKeyboard: Tab moves into the list, Left and Right arrows move between tabs, Home and End jump to the first and last.\n\n## Underline\n\n```html\n<div class=\"xz-tabs\" data-xz-tabs>\n  <div class=\"xz-tabs__list\" aria-label=\"Course sections\">\n    <button class=\"xz-tabs__tab\" aria-selected=\"true\">Overview</button>\n    <button class=\"xz-tabs__tab\">Lessons <span class=\"xz-badge xz-badge--count\">12</span></button>\n    <button class=\"xz-tabs__tab\">Learners</button>\n    <button class=\"xz-tabs__tab\" disabled>Certificates</button>\n  </div>\n  <div class=\"xz-tabs__panel\"><p class=\"xz-small xz-text-muted\">A 6-week course on spreadsheets and dashboards for working professionals.</p></div>\n  <div class=\"xz-tabs__panel\"><p class=\"xz-small xz-text-muted\">12 lessons, 6 hours of video and 4 graded quizzes.</p></div>\n  <div class=\"xz-tabs__panel\"><p class=\"xz-small xz-text-muted\">28 learners enrolled. 24 attended the last session.</p></div>\n  <div class=\"xz-tabs__panel\"><p class=\"xz-small xz-text-muted\">Certificates open when the batch ends.</p></div>\n</div>\n```\n\n## Boxed\n\n```html\n<div class=\"xz-tabs xz-tabs--boxed\" data-xz-tabs>\n  <div class=\"xz-tabs__list\" aria-label=\"Billing period\">\n    <button class=\"xz-tabs__tab\" aria-selected=\"true\">Monthly</button>\n    <button class=\"xz-tabs__tab\">Quarterly</button>\n    <button class=\"xz-tabs__tab\">Yearly</button>\n  </div>\n  <div class=\"xz-tabs__panel\"><p class=\"xz-h3\">₹2,499 <span class=\"xz-small xz-text-muted\">a month</span></p></div>\n  <div class=\"xz-tabs__panel\"><p class=\"xz-h3\">₹6,999 <span class=\"xz-small xz-text-muted\">a quarter</span></p></div>\n  <div class=\"xz-tabs__panel\"><p class=\"xz-h3\">₹24,999 <span class=\"xz-small xz-text-muted\">a year</span></p></div>\n</div>\n```\n\n| Class, attribute or event | What it does |\n| --- | --- |\n| `data-xz-tabs` | On the wrapper. Adds roles, ids and keyboard support. |\n| `xz-tabs__list` > `xz-tabs__tab` | The tab buttons. Give the list an `aria-label`. |\n| `xz-tabs__panel` | One per tab, in the same order, as direct children of the wrapper. |\n| `aria-selected=\"true\"` | The tab that starts open. Defaults to the first. |\n| `xz-tabs--boxed` | Segmented style. |\n| `xz:tab` | Event on the wrapper. `event.detail.index` is the new tab. |\n",
+ "version": "0.14.0",
+ "files": {
+  "css": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css"
+  ],
+  "js": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js"
+  ]
+ }
+}

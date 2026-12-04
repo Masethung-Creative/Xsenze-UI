@@ -1,0 +1,20 @@
+{
+ "name": "newsletter-2",
+ "type": "section",
+ "title": "Newsletter 2",
+ "family": "Newsletter",
+ "description": "A card where people choose topics with checkboxes before they give their email.",
+ "needs": [],
+ "docs": "https://xsenze-ui.vercel.app/docs/sections/newsletter-2.html",
+ "markdown": "https://xsenze-ui.vercel.app/docs/sections/newsletter-2.md",
+ "html": "<section class=\"xz-band xz-band--muted\" aria-labelledby=\"newsletter-2-title\">\n  <div class=\"xz-container xz-container--sm\">\n    <form class=\"xz-card\" action=\"#\" method=\"post\">\n      <div class=\"xz-card__body xz-stack xz-gap-4\">\n        <i data-xz-icon=\"mail\" data-size=\"lg\" class=\"xz-text-accent\"></i>\n        <h2 class=\"xz-h3\" id=\"newsletter-2-title\" style=\"margin: 0\">Choose what we send you</h2>\n        <fieldset class=\"xz-fieldset xz-stack xz-gap-2\" style=\"border: 0; padding: 0; margin: 0\">\n          <legend class=\"xz-label\">Topics</legend>\n          <label class=\"xz-check\"><input type=\"checkbox\" name=\"topics\" value=\"fees\" checked><span>Fees and GST</span></label>\n          <label class=\"xz-check\"><input type=\"checkbox\" name=\"topics\" value=\"exams\" checked><span>Exams and boards</span></label>\n          <label class=\"xz-check\"><input type=\"checkbox\" name=\"topics\" value=\"product\"><span>New features</span></label>\n        </fieldset>\n        <div class=\"xz-field\"><label class=\"xz-label\" for=\"nl2-email\">Email</label><input class=\"xz-input\" id=\"nl2-email\" name=\"email\" type=\"email\" autocomplete=\"email\" required></div>\n        <button class=\"xz-btn xz-btn--primary\" type=\"submit\">Subscribe</button>\n        <p class=\"xz-help\" style=\"margin: 0\">Once a month. Leave with one click from any letter.</p>\n      </div>\n    </form>\n  </div>\n</section>",
+ "version": "0.14.0",
+ "files": {
+  "css": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css"
+  ],
+  "js": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js"
+  ]
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "name": "water",
+ "type": "component",
+ "title": "Water reflection",
+ "family": "Effects › Pictures",
+ "description": "The bottom of a photo becomes water: it mirrors the part above it, a little darker, and ripples.",
+ "needs": [
+  "fx"
+ ],
+ "docs": "https://xsenze-ui.vercel.app/docs/effects/water.html",
+ "markdown": "https://xsenze-ui.vercel.app/docs/effects/water.md",
+ "examples": [
+  {
+   "title": "Water reflection",
+   "html": "<div class=\"xz-crt xz-crt--soft\" data-xz-ripple=\"0.35\" style=\"aspect-ratio: 16 / 9; max-width: 44rem\">\n  <img src=\"https://xsenze-ui.vercel.app/docs/effects/assets/photos/night-street.jpg\" alt=\"A city street at night under neon signs, reflected in water at the bottom\">\n</div>"
+  }
+ ],
+ "guide": "# Water reflection\n\nEffects › Pictures. Page with live previews: https://xsenze-ui.vercel.app/docs/effects/water.html\n\nThe bottom of a photo becomes water: it mirrors the part above it, a little darker, and ripples. It runs only while the photo is on screen, and with less motion the water is still. `data-xz-ripple=\"0.3\"` sets the share of the height under water, from 0.1 to 0.6.\n\n```html\n<div class=\"xz-crt xz-crt--soft\" data-xz-ripple=\"0.35\" style=\"aspect-ratio: 16 / 9; max-width: 44rem\">\n  <img src=\"assets/photos/night-street.jpg\" alt=\"A city street at night under neon signs, reflected in water at the bottom\">\n</div>\n```\n",
+ "version": "0.14.0",
+ "files": {
+  "css": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-fx.min.css"
+  ],
+  "js": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-fx.min.js"
+  ]
+ }
+}

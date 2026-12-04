@@ -1,0 +1,30 @@
+{
+ "name": "index-list",
+ "type": "component",
+ "title": "Index list",
+ "family": "Lists",
+ "description": "Rows numbered [01], [02] and on, counted by the stylesheet, so you never type the numbers.",
+ "needs": [
+  "fx"
+ ],
+ "docs": "https://xsenze-ui.vercel.app/docs/components/index-list.html",
+ "markdown": "https://xsenze-ui.vercel.app/docs/components/index-list.md",
+ "examples": [
+  {
+   "title": "Index list",
+   "html": "<div style=\"display: flex; flex-wrap: wrap; align-items: center; gap: var(--xz-space-8)\">\n  <nav aria-labelledby=\"ix-title\">\n    <h3 class=\"xz-index__title\" id=\"ix-title\">Selected work</h3>\n    <ol class=\"xz-index\" id=\"ix-demo\">\n      <li><button class=\"xz-index__item\" type=\"button\" aria-pressed=\"true\" data-shows=\"A map of a city's trees\">Tree map</button></li>\n      <li><button class=\"xz-index__item\" type=\"button\" aria-pressed=\"false\" data-shows=\"A shop for a pottery studio\">Pottery studio</button></li>\n      <li><button class=\"xz-index__item\" type=\"button\" aria-pressed=\"false\" data-shows=\"A course catalogue for a college\">Course catalogue</button></li>\n      <li><button class=\"xz-index__item\" type=\"button\" aria-pressed=\"false\" data-shows=\"A gallery of scanned paintings\">Painting scans</button></li>\n    </ol>\n  </nav>\n  <p class=\"xz-text-muted\" id=\"ix-shows\" aria-live=\"polite\" style=\"margin: 0; max-width: 16rem\">A map of a city's trees</p>\n</div>"
+  }
+ ],
+ "guide": "# Index list\n\nComponents › Lists. Needs xsenze-fx.min.css and xsenze-fx.min.js as well as the main files. Page with live previews: https://xsenze-ui.vercel.app/docs/components/index-list.html\n\n> See also: the everyday [list rows](https://xsenze-ui.vercel.app/docs/components/list-rows.html) are in Components, and the [dual list](https://xsenze-ui.vercel.app/docs/forms/dual-list.html) is in Tools.\n\nRows numbered [01], [02] and on, counted by the stylesheet, so you never type the numbers. The current row gets a dot and full-strength words. Use links with `aria-current` to move between pages, or buttons with `aria-pressed` when the list switches what the page shows.\n\n```html\n<div style=\"display: flex; flex-wrap: wrap; align-items: center; gap: var(--xz-space-8)\">\n  <nav aria-labelledby=\"ix-title\">\n    <h3 class=\"xz-index__title\" id=\"ix-title\">Selected work</h3>\n    <ol class=\"xz-index\" id=\"ix-demo\">\n      <li><button class=\"xz-index__item\" type=\"button\" aria-pressed=\"true\" data-shows=\"A map of a city's trees\">Tree map</button></li>\n      <li><button class=\"xz-index__item\" type=\"button\" aria-pressed=\"false\" data-shows=\"A shop for a pottery studio\">Pottery studio</button></li>\n      <li><button class=\"xz-index__item\" type=\"button\" aria-pressed=\"false\" data-shows=\"A course catalogue for a college\">Course catalogue</button></li>\n      <li><button class=\"xz-index__item\" type=\"button\" aria-pressed=\"false\" data-shows=\"A gallery of scanned paintings\">Painting scans</button></li>\n    </ol>\n  </nav>\n  <p class=\"xz-text-muted\" id=\"ix-shows\" aria-live=\"polite\" style=\"margin: 0; max-width: 16rem\">A map of a city's trees</p>\n</div>\n```\n\n| Class | Use |\n| --- | --- |\n| `ol.xz-index` | The list. Numbers come from the stylesheet, two digits each. |\n| `xz-index__item` | On each link or button. `aria-current=\"page\"` or `aria-pressed=\"true\"` marks the current row. |\n| `xz-index__title` | A heading above the list. |\n",
+ "version": "0.14.0",
+ "files": {
+  "css": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-fx.min.css"
+  ],
+  "js": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-fx.min.js"
+  ]
+ }
+}

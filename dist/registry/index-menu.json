@@ -1,0 +1,34 @@
+{
+ "name": "index-menu",
+ "type": "component",
+ "title": "Index menu",
+ "family": "Navigation",
+ "description": "Big numbered rows for a site's main pages, the name at the start and its number at the end.",
+ "needs": [
+  "fx"
+ ],
+ "docs": "https://xsenze-ui.vercel.app/docs/components/index-menu.html",
+ "markdown": "https://xsenze-ui.vercel.app/docs/components/index-menu.md",
+ "examples": [
+  {
+   "title": "Index menu",
+   "html": "<div style=\"display: flex; justify-content: flex-end; width: 100%\">\n  <button class=\"xz-closeword\" type=\"button\" data-xz-open=\"#ix-menu\">Menu<i data-xz-icon=\"menu\" data-size=\"sm\"></i></button>\n<dialog class=\"xz-drawer xz-drawer--index\" id=\"ix-menu\" aria-label=\"Menu\">\n  <div class=\"xz-drawer__header\">\n    <button class=\"xz-closeword\" type=\"button\" data-xz-close>Close<i data-xz-icon=\"x\" data-size=\"sm\"></i></button>\n  </div>\n  <div class=\"xz-drawer__body\">\n    <ol class=\"xz-indexmenu\">\n      <li><a class=\"xz-indexmenu__link\" href=\"#index-menu\" aria-current=\"page\">Home<span class=\"xz-indexmenu__num\">01</span></a></li>\n      <li><a class=\"xz-indexmenu__link\" href=\"#index-menu\">About<span class=\"xz-indexmenu__num\">02</span></a></li>\n      <li><a class=\"xz-indexmenu__link\" href=\"#index-menu\">Work<span class=\"xz-indexmenu__num\">03</span></a></li>\n      <li><a class=\"xz-indexmenu__link\" href=\"#index-menu\">Notes<span class=\"xz-indexmenu__num\">04</span></a></li>\n      <li><a class=\"xz-indexmenu__link\" href=\"#index-menu\">Contact<span class=\"xz-indexmenu__num\">05</span></a></li>\n    </ol>\n    <ul class=\"xz-prompts\" aria-label=\"Elsewhere\">\n      <li><a class=\"xz-link--prompt\" href=\"#index-menu\">Mail</a></li>\n      <li><a class=\"xz-link--prompt\" href=\"#index-menu\">LinkedIn</a></li>\n      <li><a class=\"xz-link--prompt\" href=\"#index-menu\">Instagram</a></li>\n    </ul>\n  </div>\n</dialog>\n</div>"
+  },
+  {
+   "title": "On the page",
+   "html": "<nav aria-label=\"Pages\" style=\"width: min(100%, 20rem); margin-inline: auto\">\n  <ol class=\"xz-indexmenu\">\n    <li><a class=\"xz-indexmenu__link\" href=\"#index-menu--inline\">Home<span class=\"xz-indexmenu__num\">01</span></a></li>\n    <li><a class=\"xz-indexmenu__link\" href=\"#index-menu--inline\" aria-current=\"page\">About<span class=\"xz-indexmenu__num\">02</span></a></li>\n    <li><a class=\"xz-indexmenu__link\" href=\"#index-menu--inline\">Work<span class=\"xz-indexmenu__num\">03</span></a></li>\n    <li><a class=\"xz-indexmenu__link\" href=\"#index-menu--inline\">Contact<span class=\"xz-indexmenu__num\">04</span></a></li>\n  </ol>\n</nav>"
+  }
+ ],
+ "guide": "# Index menu\n\nComponents › Navigation. Needs xsenze-fx.min.css and xsenze-fx.min.js as well as the main files. Page with live previews: https://xsenze-ui.vercel.app/docs/components/index-menu.html\n\n> See also: Part of the [navigation family](https://xsenze-ui.vercel.app/docs/components/navigation.html#navigation--family): every way to move around.\n\nBig numbered rows for a site's main pages, the name at the start and its number at the end. The current page, and the row under the pointer, turn to reverse colours. Prompt links for elsewhere go underneath. Open it in `xz-drawer--index`, a drawer without a box that dims the page behind it, with a \"Close\" button in words.\n\n```html\n<div style=\"display: flex; justify-content: flex-end; width: 100%\">\n  <button class=\"xz-closeword\" type=\"button\" data-xz-open=\"#ix-menu\">Menu<i data-xz-icon=\"menu\" data-size=\"sm\"></i></button>\n<dialog class=\"xz-drawer xz-drawer--index\" id=\"ix-menu\" aria-label=\"Menu\">\n  <div class=\"xz-drawer__header\">\n    <button class=\"xz-closeword\" type=\"button\" data-xz-close>Close<i data-xz-icon=\"x\" data-size=\"sm\"></i></button>\n  </div>\n  <div class=\"xz-drawer__body\">\n    <ol class=\"xz-indexmenu\">\n      <li><a class=\"xz-indexmenu__link\" href=\"#index-menu\" aria-current=\"page\">Home<span class=\"xz-indexmenu__num\">01</span></a></li>\n      <li><a class=\"xz-indexmenu__link\" href=\"#index-menu\">About<span class=\"xz-indexmenu__num\">02</span></a></li>\n      <li><a class=\"xz-indexmenu__link\" href=\"#index-menu\">Work<span class=\"xz-indexmenu__num\">03</span></a></li>\n      <li><a class=\"xz-indexmenu__link\" href=\"#index-menu\">Notes<span class=\"xz-indexmenu__num\">04</span></a></li>\n      <li><a class=\"xz-indexmenu__link\" href=\"#index-menu\">Contact<span class=\"xz-indexmenu__num\">05</span></a></li>\n    </ol>\n    <ul class=\"xz-prompts\" aria-label=\"Elsewhere\">\n      <li><a class=\"xz-link--prompt\" href=\"#index-menu\">Mail</a></li>\n      <li><a class=\"xz-link--prompt\" href=\"#index-menu\">LinkedIn</a></li>\n      <li><a class=\"xz-link--prompt\" href=\"#index-menu\">Instagram</a></li>\n    </ul>\n  </div>\n</dialog>\n</div>\n```\n\n## On the page\n\nThe same list works without the drawer, for a site map or a footer.\n\n```html\n<nav aria-label=\"Pages\" style=\"width: min(100%, 20rem); margin-inline: auto\">\n  <ol class=\"xz-indexmenu\">\n    <li><a class=\"xz-indexmenu__link\" href=\"#index-menu--inline\">Home<span class=\"xz-indexmenu__num\">01</span></a></li>\n    <li><a class=\"xz-indexmenu__link\" href=\"#index-menu--inline\" aria-current=\"page\">About<span class=\"xz-indexmenu__num\">02</span></a></li>\n    <li><a class=\"xz-indexmenu__link\" href=\"#index-menu--inline\">Work<span class=\"xz-indexmenu__num\">03</span></a></li>\n    <li><a class=\"xz-indexmenu__link\" href=\"#index-menu--inline\">Contact<span class=\"xz-indexmenu__num\">04</span></a></li>\n  </ol>\n</nav>\n```\n\n| Class | Use |\n| --- | --- |\n| `ol.xz-indexmenu` | The list of pages. |\n| `xz-indexmenu__link`, `xz-indexmenu__num` | Each row and its number. `aria-current=\"page\"` marks the page you are on. |\n| `xz-drawer--index` | On a `dialog.xz-drawer`: no box, the page dimmed, the menu at the top end corner. Opens with `data-xz-open`, closes with Escape or `data-xz-close`. |\n| `xz-closeword` | A button in words, such as \"Menu\" or \"Close\", with an icon after it. |\n",
+ "version": "0.14.0",
+ "files": {
+  "css": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-fx.min.css"
+  ],
+  "js": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-fx.min.js"
+  ]
+ }
+}

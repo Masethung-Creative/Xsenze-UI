@@ -1,0 +1,30 @@
+{
+ "name": "phone",
+ "type": "component",
+ "title": "Phone frame",
+ "family": "Effects › Mockups",
+ "description": "A phone around a screen, for an app's page or a screenshot of a mobile view.",
+ "needs": [
+  "fx"
+ ],
+ "docs": "https://xsenze-ui.vercel.app/docs/effects/phone.html",
+ "markdown": "https://xsenze-ui.vercel.app/docs/effects/phone.md",
+ "examples": [
+  {
+   "title": "Phone frame",
+   "html": "<div class=\"xz-device\" style=\"margin-inline: auto\">\n  <div class=\"xz-device__screen\"><img src=\"https://xsenze-ui.vercel.app/docs/effects/media/cover-campus.svg\" alt=\"The parent app home screen\"></div>\n</div>"
+  }
+ ],
+ "guide": "# Phone frame\n\nEffects › Mockups. Page with live previews: https://xsenze-ui.vercel.app/docs/effects/phone.html\n\nA phone around a screen, for an app's page or a screenshot of a mobile view.\n\n```html\n<div class=\"xz-device\" style=\"margin-inline: auto\">\n  <div class=\"xz-device__screen\"><img src=\"media/cover-campus.svg\" alt=\"The parent app home screen\"></div>\n</div>\n```\n\n| Class or attribute | Use |\n| --- | --- |\n| `xz-device` | The phone. |\n| `xz-device__screen` | The screen, 9 by 19.5. Put a picture or live markup inside. |\n| `--xz-device-width` | The phone's width (17rem). |\n\nCSS only.\n",
+ "version": "0.14.0",
+ "files": {
+  "css": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-fx.min.css"
+  ],
+  "js": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-fx.min.js"
+  ]
+ }
+}

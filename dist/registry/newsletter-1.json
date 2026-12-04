@@ -1,0 +1,20 @@
+{
+ "name": "newsletter-1",
+ "type": "section",
+ "title": "Newsletter 1",
+ "family": "Newsletter",
+ "description": "One line and an email field with a button, in a ruled strip that fits between other sections.",
+ "needs": [],
+ "docs": "https://xsenze-ui.vercel.app/docs/sections/newsletter-1.html",
+ "markdown": "https://xsenze-ui.vercel.app/docs/sections/newsletter-1.md",
+ "html": "<section class=\"xz-band xz-band--tight xz-band--ruled\" aria-labelledby=\"newsletter-1-title\">\n  <div class=\"xz-container\">\n    <div class=\"xz-row xz-row--between\" style=\"align-items: center; gap: var(--xz-space-6)\">\n      <div class=\"xz-stack xz-gap-2\" style=\"flex: 1 1 22rem\">\n        <h2 class=\"xz-h4\" id=\"newsletter-1-title\" style=\"margin: 0\">One useful letter a month</h2>\n        <p class=\"xz-text-muted\" style=\"margin: 0\">Fee rules, exam dates and what other schools are trying. No sales mail.</p>\n      </div>\n      <form class=\"xz-row xz-row--nowrap\" action=\"#\" method=\"post\" style=\"flex: 1 1 22rem\">\n        <label class=\"xz-sr-only\" for=\"nl1-email\">Email</label>\n        <input class=\"xz-input\" style=\"flex: 1; min-width: 0\" id=\"nl1-email\" name=\"email\" type=\"email\" autocomplete=\"email\" placeholder=\"you@example.com\" required>\n        <button class=\"xz-btn xz-btn--primary\" type=\"submit\">Subscribe</button>\n      </form>\n    </div>\n  </div>\n</section>",
+ "version": "0.14.0",
+ "files": {
+  "css": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css"
+  ],
+  "js": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js"
+  ]
+ }
+}

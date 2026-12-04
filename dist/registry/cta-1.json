@@ -1,0 +1,20 @@
+{
+ "name": "cta-1",
+ "type": "section",
+ "title": "Call to action 1",
+ "family": "Call to action and closing",
+ "description": "A dark band that opens out like a curtain as it scrolls in, on a dot field, with the main button, a second one and three short facts.",
+ "needs": [],
+ "docs": "https://xsenze-ui.vercel.app/docs/sections/cta-1.html",
+ "markdown": "https://xsenze-ui.vercel.app/docs/sections/cta-1.md",
+ "html": "<section class=\"xz-band\" data-theme=\"dark\" data-xz-curtain id=\"demo\" aria-labelledby=\"cta-title\">\n  <div class=\"xz-dotfield xz-dotfield--even\"></div>\n  <div class=\"xz-container\">\n    <header class=\"xz-band__header\">\n      <h2 class=\"xz-band__title\" id=\"cta-title\">Bring your whole campus <em>online.</em></h2>\n      <p class=\"xz-band__lead\">Start with one module this week and add the rest when you are ready. We move your records across for free.</p>\n      <div class=\"xz-band__actions\">\n        <a class=\"xz-btn xz-btn--primary xz-btn--lg\" href=\"https://xsenze-ui.vercel.app/templates/signup.html\">Start free</a>\n        <a class=\"xz-btn xz-btn--lg\" href=\"mailto:hello@example.com\">Book a demo</a>\n      </div>\n      <ul class=\"xz-facts xz-facts--center\"><li><b>4.8 / 5</b> from 900 reviews</li><li><b>Your data</b> stays in India</li><li>cancel any time</li></ul>\n    </header>\n  </div>\n</section>",
+ "version": "0.14.0",
+ "files": {
+  "css": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css"
+  ],
+  "js": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js"
+  ]
+ }
+}

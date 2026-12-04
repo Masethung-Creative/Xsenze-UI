@@ -7,6 +7,7 @@
 <title>Pull to refresh · Components · Xsenze UI Kit</title>
 <meta name="description" content="Pull a list down from its top to load what is new, as in a phone app. A line at the top says &quot;Pull to refresh&quot;, then &quot;Let go to refresh&quot;, and shows a…">
 <link rel="stylesheet" href="../../dist/xsenze.css">
+<link rel="stylesheet" href="../../dist/xsenze-apps.css">
 <link rel="stylesheet" href="../../dist/xsenze-tools.css">
 <link rel="stylesheet" href="../../dist/xsenze-fx.css">
 <link rel="stylesheet" href="../docs.css">
@@ -45,7 +46,7 @@
 <section class="doc-section" id="pull-to-refresh" data-doc-file="apps">
   <h1>Pull to refresh</h1>
   <p>Pull a list down from its top to load what is new, as in a phone app. A line at the top says "Pull to refresh", then "Let go to refresh", and shows a spinner while the page fetches; then it slides away. It works with a finger, and with the mouse so it can be tried on a computer.</p>
-  <p>Its behaviour lives in <code class="xz-code">xsenze-apps.min.js</code>: load it after the main script. Without it, the box scrolls as usual and the Refresh button can reload the page.</p>
+  <p>It lives in the apps files: load <code class="xz-code">xsenze-apps.min.css</code> after the main stylesheet and <code class="xz-code">xsenze-apps.min.js</code> after the main script. Without it, the box scrolls as usual and the Refresh button can reload the page.</p>
   <div class="doc-example" data-widths="on" data-doc-custom='[{"label":"Button","type":"text","el":"[data-xz-pull-refresh]","text":true}]'>
     <div class="xz-card" style="width: min(100%, 24rem); overflow: hidden">
       <div class="xz-row xz-row--between" style="padding: var(--xz-space-3) var(--xz-space-4); border-bottom: 1px solid var(--xz-border)">

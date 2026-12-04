@@ -1,0 +1,30 @@
+{
+ "name": "wipe",
+ "type": "component",
+ "title": "Wipe",
+ "family": "Effects › Pictures and cards",
+ "description": "A picture uncovered from one side when it comes on screen, for a calm, editorial entrance.",
+ "needs": [
+  "fx"
+ ],
+ "docs": "https://xsenze-ui.vercel.app/docs/effects/wipe.html",
+ "markdown": "https://xsenze-ui.vercel.app/docs/effects/wipe.md",
+ "examples": [
+  {
+   "title": "Wipe",
+   "html": "<img class=\"xz-wipe\" src=\"https://xsenze-ui.vercel.app/docs/effects/media/cover-analytics.svg\" alt=\"The analytics lab\" width=\"800\" height=\"450\" style=\"width: 100%; max-width: 36rem; height: auto; border-radius: var(--xz-radius-surface)\">"
+  }
+ ],
+ "guide": "# Wipe\n\nEffects › Pictures and cards. Page with live previews: https://xsenze-ui.vercel.app/docs/effects/wipe.html\n\nA picture uncovered from one side when it comes on screen, for a calm, editorial entrance.\n\n```html\n<img class=\"xz-wipe\" src=\"media/cover-analytics.svg\" alt=\"The analytics lab\" width=\"800\" height=\"450\" style=\"width: 100%; max-width: 36rem; height: auto; border-radius: var(--xz-radius-surface)\">\n```\n\n| Class or attribute | Use |\n| --- | --- |\n| `xz-wipe` | On an image or box. Without the effects script, or with less motion, it simply shows. |\n",
+ "version": "0.14.0",
+ "files": {
+  "css": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-fx.min.css"
+  ],
+  "js": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-fx.min.js"
+  ]
+ }
+}

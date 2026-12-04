@@ -1,0 +1,30 @@
+{
+ "name": "gradient-text",
+ "type": "component",
+ "title": "Gradient text",
+ "family": "Effects › Text",
+ "description": "Words in a band of the brand orange and the text colour, for one word in a heading.",
+ "needs": [
+  "fx"
+ ],
+ "docs": "https://xsenze-ui.vercel.app/docs/effects/gradient-text.html",
+ "markdown": "https://xsenze-ui.vercel.app/docs/effects/gradient-text.md",
+ "examples": [
+  {
+   "title": "Gradient text",
+   "html": "<h3 class=\"xz-h1\" style=\"margin: 0\">Every child <span class=\"xz-gradtext xz-gradtext--move\">known by name</span></h3>"
+  }
+ ],
+ "guide": "# Gradient text\n\nEffects › Text. Page with live previews: https://xsenze-ui.vercel.app/docs/effects/gradient-text.html\n\nWords in a band of the brand orange and the text colour, for one word in a heading. `xz-gradtext--move` lets the band drift.\n\n```html\n<h3 class=\"xz-h1\" style=\"margin: 0\">Every child <span class=\"xz-gradtext xz-gradtext--move\">known by name</span></h3>\n```\n\n| Class or attribute | Use |\n| --- | --- |\n| `xz-gradtext` | On a few words. |\n| `xz-gradtext--move` | The band drifts slowly. |\n\nKeep it to a few large words, so they stay easy to read. In high contrast mode the words take the plain text colour.\n",
+ "version": "0.14.0",
+ "files": {
+  "css": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-fx.min.css"
+  ],
+  "js": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-fx.min.js"
+  ]
+ }
+}

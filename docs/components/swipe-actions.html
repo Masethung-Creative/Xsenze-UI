@@ -7,6 +7,7 @@
 <title>Swipe actions · Components · Xsenze UI Kit</title>
 <meta name="description" content="Drag a list row sideways to show the actions behind it, as in a phone's mail app. Let go past half the actions and they stay open; a long swipe runs the…">
 <link rel="stylesheet" href="../../dist/xsenze.css">
+<link rel="stylesheet" href="../../dist/xsenze-apps.css">
 <link rel="stylesheet" href="../../dist/xsenze-tools.css">
 <link rel="stylesheet" href="../../dist/xsenze-fx.css">
 <link rel="stylesheet" href="../docs.css">
@@ -45,7 +46,7 @@
 <section class="doc-section" id="swipe-actions" data-doc-file="apps">
   <h1>Swipe actions</h1>
   <p>Drag a list row sideways to show the actions behind it, as in a phone's mail app. Let go past half the actions and they stay open; a long swipe runs the action marked for it at once, such as Delete. Tap the row or anywhere else to close it. Try it with a finger, a pen or the mouse.</p>
-  <p>Its behaviour lives in <code class="xz-code">xsenze-apps.min.js</code>: load it after the main script. Without it, the actions are plain buttons at the end of each row.</p>
+  <p>It lives in the apps files: load <code class="xz-code">xsenze-apps.min.css</code> after the main stylesheet and <code class="xz-code">xsenze-apps.min.js</code> after the main script. Without it, the actions are plain buttons at the end of each row.</p>
   <div class="doc-example" data-layout="stack" data-widths="on" data-doc-custom='[{"label":"First row","type":"text","el":".xz-list__item:first-child .xz-list__title","text":true},{"label":"List","type":"select","el":".xz-list","options":[["xz-list--boxed","Boxed"],["xz-list--framed","Framed"],["","Plain"]],"class":true}]'>
     <ul class="xz-list xz-list--boxed" aria-label="Notices" style="width: min(100%, 26rem)" id="swipe-demo">
       <li class="xz-list__item" data-xz-swipe>

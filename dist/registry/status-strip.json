@@ -1,0 +1,38 @@
+{
+ "name": "status-strip",
+ "type": "component",
+ "title": "Status strip",
+ "family": "Effects › Page parts",
+ "description": "A row of small mono chips in KEY::value form along the top of a page: the time where you are, the frame rate, how many people are on the site, what is playing, when you are next free.",
+ "needs": [
+  "fx"
+ ],
+ "docs": "https://xsenze-ui.vercel.app/docs/effects/status-strip.html",
+ "markdown": "https://xsenze-ui.vercel.app/docs/effects/status-strip.md",
+ "examples": [
+  {
+   "title": "Status strip",
+   "html": "<div data-xz-hud aria-label=\"Studio status\" id=\"hud-demo\">\n  <span class=\"xz-hud__chip\"><span class=\"xz-hud__key\">Pune</span> <time class=\"xz-hud__value\" data-xz-hud-value=\"clock\" data-zone=\"Asia/Kolkata\" data-zone-name=\"IST\">10:30 IST</time></span>\n  <span class=\"xz-hud__chip\" aria-hidden=\"true\"><span class=\"xz-hud__key\">FPS</span><span class=\"xz-hud__value\" data-xz-hud-value=\"fps\">60</span></span>\n  <span class=\"xz-hud__chip\"><span class=\"xz-hud__key\">Online</span> <span class=\"xz-hud__value\" data-xz-hud-value=\"online\">128</span></span>\n  <button class=\"xz-hud__chip\" type=\"button\" aria-pressed=\"true\" data-name=\"cursors\"><span class=\"xz-hud__key\">Cursors</span> <span class=\"xz-hud__value\">On</span></button>\n  <span class=\"xz-hud__chip\"><span class=\"xz-hud__key\">Playing</span> <span class=\"xz-hud__value xz-hud__value--trunc\">Raag Yaman, evening</span></span>\n  <span class=\"xz-hud__chip\"><span class=\"xz-hud__key\">Booking</span> <span class=\"xz-hud__value\">Q2 2027</span></span>\n</div>\n<p style=\"margin-block: var(--xz-space-4) 0\"><button class=\"xz-btn xz-btn--sm\" type=\"button\" id=\"hud-join\">Someone joins</button></p>"
+  },
+  {
+   "title": "Without chips",
+   "html": "<div class=\"xz-hud xz-hud--plain\" data-xz-hud aria-label=\"Office hours\">\n  <span class=\"xz-hud__chip\"><span class=\"xz-hud__key\">Delhi</span> <time class=\"xz-hud__value\" data-xz-hud-value=\"clock\" data-zone=\"Asia/Kolkata\" data-zone-name=\"IST\">10:30 IST</time></span>\n  <span class=\"xz-hud__chip\"><span class=\"xz-hud__key\">London</span> <time class=\"xz-hud__value\" data-xz-hud-value=\"clock\" data-zone=\"Europe/London\">05:00 GMT</time></span>\n  <span class=\"xz-hud__chip\"><span class=\"xz-hud__key\">Replies</span> <span class=\"xz-hud__value\">Within a day</span></span>\n</div>"
+  },
+  {
+   "title": "Without chips",
+   "html": "const strip = document.querySelector('#hud-demo');\nstrip.xzHud.set('online', 131);   // numbers count to the new value\nstrip.addEventListener('xz:change', (e) => console.log(e.detail)); // { name: 'cursors', on: false }"
+  }
+ ],
+ "guide": "# Status strip\n\nEffects › Page parts. Page with live previews: https://xsenze-ui.vercel.app/docs/effects/status-strip.html\n\n> See also: see also the [readouts](https://xsenze-ui.vercel.app/docs/components/readouts.html), the [live dot](https://xsenze-ui.vercel.app/docs/components/live-dot.html) and the [live toast](https://xsenze-ui.vercel.app/docs/components/overlays.html#overlays--live-toast).\n\nA row of small mono chips in `KEY::value` form along the top of a page: the time where you are, the frame rate, how many people are on the site, what is playing, when you are next free. A chip can also be a switch. On a narrow screen the chips wrap.\n\n```html\n<div data-xz-hud aria-label=\"Studio status\" id=\"hud-demo\">\n  <span class=\"xz-hud__chip\"><span class=\"xz-hud__key\">Pune</span> <time class=\"xz-hud__value\" data-xz-hud-value=\"clock\" data-zone=\"Asia/Kolkata\" data-zone-name=\"IST\">10:30 IST</time></span>\n  <span class=\"xz-hud__chip\" aria-hidden=\"true\"><span class=\"xz-hud__key\">FPS</span><span class=\"xz-hud__value\" data-xz-hud-value=\"fps\">60</span></span>\n  <span class=\"xz-hud__chip\"><span class=\"xz-hud__key\">Online</span> <span class=\"xz-hud__value\" data-xz-hud-value=\"online\">128</span></span>\n  <button class=\"xz-hud__chip\" type=\"button\" aria-pressed=\"true\" data-name=\"cursors\"><span class=\"xz-hud__key\">Cursors</span> <span class=\"xz-hud__value\">On</span></button>\n  <span class=\"xz-hud__chip\"><span class=\"xz-hud__key\">Playing</span> <span class=\"xz-hud__value xz-hud__value--trunc\">Raag Yaman, evening</span></span>\n  <span class=\"xz-hud__chip\"><span class=\"xz-hud__key\">Booking</span> <span class=\"xz-hud__value\">Q2 2027</span></span>\n</div>\n<p style=\"margin-block: var(--xz-space-4) 0\"><button class=\"xz-btn xz-btn--sm\" type=\"button\" id=\"hud-join\">Someone joins</button></p>\n```\n\n## Without chips\n\n```html\n<div class=\"xz-hud xz-hud--plain\" data-xz-hud aria-label=\"Office hours\">\n  <span class=\"xz-hud__chip\"><span class=\"xz-hud__key\">Delhi</span> <time class=\"xz-hud__value\" data-xz-hud-value=\"clock\" data-zone=\"Asia/Kolkata\" data-zone-name=\"IST\">10:30 IST</time></span>\n  <span class=\"xz-hud__chip\"><span class=\"xz-hud__key\">London</span> <time class=\"xz-hud__value\" data-xz-hud-value=\"clock\" data-zone=\"Europe/London\">05:00 GMT</time></span>\n  <span class=\"xz-hud__chip\"><span class=\"xz-hud__key\">Replies</span> <span class=\"xz-hud__value\">Within a day</span></span>\n</div>\n```\n\n```html\nconst strip = document.querySelector('#hud-demo');\nstrip.xzHud.set('online', 131);   // numbers count to the new value\nstrip.addEventListener('xz:change', (e) => console.log(e.detail)); // { name: 'cursors', on: false }\n```\n\n| Class or attribute | Use |\n| --- | --- |\n| `data-xz-hud` with `aria-label` | The strip. `xz-hud--plain` drops the chip backgrounds. |\n| `xz-hud__chip`, `__key`, `__value` | One chip: the key in capitals, then `::`, then the value. Leave a space between key and value in the markup, so screen readers hear two words. A `button` chip with `aria-pressed` is a switch; `data-on` and `data-off` set its words. |\n| `xz-hud__value--trunc` | Cuts a long value with \"…\". |\n| `data-xz-hud-value=\"clock\"` | The time, kept up to date. `data-zone` takes a time zone, such as `Asia/Kolkata`, and `data-zone-name` the short name to show, such as `IST`; otherwise the browser names it. |\n| `data-xz-hud-value=\"fps\"` | The frame rate, measured only while the strip is on screen. Hide that chip from screen readers with `aria-hidden=\"true\"`. |\n| `data-xz-hud-value=\"name\"` | Any other value, set with `strip.xzHud.set(name, value)`. |\n",
+ "version": "0.14.0",
+ "files": {
+  "css": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-fx.min.css"
+  ],
+  "js": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-fx.min.js"
+  ]
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "name": "globe",
+ "type": "component",
+ "title": "Globe",
+ "family": "Effects › Maps and globes",
+ "description": "A sphere of dots that turns slowly, with a pin for each place, for \"where our students are\" or where the offices are.",
+ "needs": [
+  "fx"
+ ],
+ "docs": "https://xsenze-ui.vercel.app/docs/effects/globe.html",
+ "markdown": "https://xsenze-ui.vercel.app/docs/effects/globe.md",
+ "examples": [
+  {
+   "title": "Globe",
+   "html": "<div data-xz-globe style=\"width: 100%\">\n  <ul class=\"xz-globe__places\" aria-label=\"Where our alumni work\">\n    <li data-lat=\"12.97\" data-lon=\"77.59\">Bengaluru</li>\n    <li data-lat=\"18.52\" data-lon=\"73.86\">Pune</li>\n    <li data-lat=\"22.57\" data-lon=\"88.36\">Kolkata</li>\n    <li data-lat=\"25.2\" data-lon=\"55.27\">Dubai</li>\n    <li data-lat=\"1.35\" data-lon=\"103.82\">Singapore</li>\n    <li data-lat=\"51.51\" data-lon=\"-0.13\">London</li>\n  </ul>\n</div>"
+  }
+ ],
+ "guide": "# Globe\n\nEffects › Maps and globes. Page with live previews: https://xsenze-ui.vercel.app/docs/effects/globe.html\n\nA sphere of dots that turns slowly, with a pin for each place, for \"where our students are\" or where the offices are. Drag it to turn it.\n\n```html\n<div data-xz-globe style=\"width: 100%\">\n  <ul class=\"xz-globe__places\" aria-label=\"Where our alumni work\">\n    <li data-lat=\"12.97\" data-lon=\"77.59\">Bengaluru</li>\n    <li data-lat=\"18.52\" data-lon=\"73.86\">Pune</li>\n    <li data-lat=\"22.57\" data-lon=\"88.36\">Kolkata</li>\n    <li data-lat=\"25.2\" data-lon=\"55.27\">Dubai</li>\n    <li data-lat=\"1.35\" data-lon=\"103.82\">Singapore</li>\n    <li data-lat=\"51.51\" data-lon=\"-0.13\">London</li>\n  </ul>\n</div>\n```\n\n| Class or attribute | Use |\n| --- | --- |\n| `data-xz-globe` | On the holder. |\n| `xz-globe__places` | The list of places, which stays under the globe as its text version. |\n| `data-lat, data-lon` | On each place: latitude and longitude in degrees. |\n| `--xz-globe-size` | Width of the globe (18rem). |\n\nThe globe is a picture for the eye only; the list says the same thing. It turns only while on screen, and stands still with less motion.\n",
+ "version": "0.14.0",
+ "files": {
+  "css": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-fx.min.css"
+  ],
+  "js": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-fx.min.js"
+  ]
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "name": "gallery-2",
+ "type": "section",
+ "title": "Gallery 2",
+ "family": "Gallery",
+ "description": "Events as picture cards in a carousel, three at a time on wide screens and one on phones.",
+ "needs": [],
+ "docs": "https://xsenze-ui.vercel.app/docs/sections/gallery-2.html",
+ "markdown": "https://xsenze-ui.vercel.app/docs/sections/gallery-2.md",
+ "html": "<section class=\"xz-band xz-band--muted\" aria-labelledby=\"gallery-2-title\">\n  <div class=\"xz-container\">\n    <header class=\"xz-band__header\">\n      <p class=\"xz-overline\">Events</p>\n      <h2 class=\"xz-band__title\" id=\"gallery-2-title\">This term <em>at school.</em></h2>\n    </header>\n    <section class=\"xz-carousel xz-carousel--3\" data-xz-carousel aria-label=\"Events this term\">\n      <div class=\"xz-carousel__track\">\n        <article class=\"xz-card\">\n          <div class=\"xz-card__media\"><img src=\"https://xsenze-ui.vercel.app/docs/media/cover-campus.svg\" alt=\"\" width=\"800\" height=\"450\" loading=\"lazy\"></div>\n          <div class=\"xz-card__body\"><p class=\"xz-card__eyebrow\">14 Nov 2026</p><h3 class=\"xz-card__title\">Children's Day fair</h3></div>\n        </article>\n        <article class=\"xz-card\">\n          <div class=\"xz-card__media\"><img src=\"https://xsenze-ui.vercel.app/docs/media/cover-analytics.svg\" alt=\"\" width=\"800\" height=\"450\" loading=\"lazy\"></div>\n          <div class=\"xz-card__body\"><p class=\"xz-card__eyebrow\">2 Dec 2026</p><h3 class=\"xz-card__title\">Science exhibition</h3></div>\n        </article>\n        <article class=\"xz-card\">\n          <div class=\"xz-card__media\"><img src=\"https://xsenze-ui.vercel.app/docs/media/cover-design.svg\" alt=\"\" width=\"800\" height=\"450\" loading=\"lazy\"></div>\n          <div class=\"xz-card__body\"><p class=\"xz-card__eyebrow\">9 Dec 2026</p><h3 class=\"xz-card__title\">Art week</h3></div>\n        </article>\n        <article class=\"xz-card\">\n          <div class=\"xz-card__media\"><img src=\"https://xsenze-ui.vercel.app/docs/media/cover-code.svg\" alt=\"\" width=\"800\" height=\"450\" loading=\"lazy\"></div>\n          <div class=\"xz-card__body\"><p class=\"xz-card__eyebrow\">16 Dec 2026</p><h3 class=\"xz-card__title\">Coding club demo day</h3></div>\n        </article>\n        <article class=\"xz-card\">\n          <div class=\"xz-card__media\"><img src=\"https://xsenze-ui.vercel.app/docs/media/cover-finance.svg\" alt=\"\" width=\"800\" height=\"450\" loading=\"lazy\"></div>\n          <div class=\"xz-card__body\"><p class=\"xz-card__eyebrow\">20 Dec 2026</p><h3 class=\"xz-card__title\">Annual day</h3></div>\n        </article>\n      </div>\n    </section>\n  </div>\n</section>",
+ "version": "0.14.0",
+ "files": {
+  "css": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css"
+  ],
+  "js": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js"
+  ]
+ }
+}

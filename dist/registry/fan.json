@@ -1,0 +1,30 @@
+{
+ "name": "fan",
+ "type": "component",
+ "title": "Fan",
+ "family": "Effects › Pictures and cards",
+ "description": "Up to five pictures or cards in a neat pile that spread out into a fan on hover or keyboard focus, for a team, a set of courses or the best of a portfolio.",
+ "needs": [
+  "fx"
+ ],
+ "docs": "https://xsenze-ui.vercel.app/docs/effects/fan.html",
+ "markdown": "https://xsenze-ui.vercel.app/docs/effects/fan.md",
+ "examples": [
+  {
+   "title": "Fan",
+   "html": "<div class=\"xz-fan\" style=\"width: 100%\">\n  <a href=\"#fan\" aria-label=\"Campus\"><img src=\"https://xsenze-ui.vercel.app/docs/effects/media/cover-campus.svg\" alt=\"\"></a>\n  <a href=\"#fan\" aria-label=\"Design studio\"><img src=\"https://xsenze-ui.vercel.app/docs/effects/media/cover-design.svg\" alt=\"\"></a>\n  <a href=\"#fan\" aria-label=\"Fees and finance\"><img src=\"https://xsenze-ui.vercel.app/docs/effects/media/cover-finance.svg\" alt=\"\"></a>\n  <a href=\"#fan\" aria-label=\"Reports\"><img src=\"https://xsenze-ui.vercel.app/docs/effects/media/cover-analytics.svg\" alt=\"\"></a>\n  <a href=\"#fan\" aria-label=\"Code club\"><img src=\"https://xsenze-ui.vercel.app/docs/effects/media/cover-code.svg\" alt=\"\"></a>\n</div>"
+  }
+ ],
+ "guide": "# Fan\n\nEffects › Pictures and cards. Page with live previews: https://xsenze-ui.vercel.app/docs/effects/fan.html\n\nUp to five pictures or cards in a neat pile that spread out into a fan on hover or keyboard focus, for a team, a set of courses or the best of a portfolio.\n\n```html\n<div class=\"xz-fan\" style=\"width: 100%\">\n  <a href=\"#fan\" aria-label=\"Campus\"><img src=\"media/cover-campus.svg\" alt=\"\"></a>\n  <a href=\"#fan\" aria-label=\"Design studio\"><img src=\"media/cover-design.svg\" alt=\"\"></a>\n  <a href=\"#fan\" aria-label=\"Fees and finance\"><img src=\"media/cover-finance.svg\" alt=\"\"></a>\n  <a href=\"#fan\" aria-label=\"Reports\"><img src=\"media/cover-analytics.svg\" alt=\"\"></a>\n  <a href=\"#fan\" aria-label=\"Code club\"><img src=\"media/cover-code.svg\" alt=\"\"></a>\n</div>\n```\n\n| Class or attribute | Use |\n| --- | --- |\n| `xz-fan` | On the holder. Each child, up to five, is a picture or a card. |\n| `is-open` | Keeps it spread. |\n| `--xz-fan-width` | Width of each child (9rem, less on a phone). |\n| `--xz-fan-spread` | How far apart they spread, as a share of a width (48%). |\n\nWith less motion the pile spreads at once.\n",
+ "version": "0.14.0",
+ "files": {
+  "css": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-fx.min.css"
+  ],
+  "js": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-fx.min.js"
+  ]
+ }
+}

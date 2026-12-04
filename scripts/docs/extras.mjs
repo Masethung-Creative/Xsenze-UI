@@ -107,7 +107,7 @@ ${sections.join('\n\n')}
 
 // ---------- Markdown copies ----------
 
-const NEEDS = { tools: 'xsenze-tools.min.css and xsenze-tools.min.js', fx: 'xsenze-fx.min.css and xsenze-fx.min.js', charts: 'xsenze-charts.min.js', apps: 'xsenze-apps.min.js' };
+const NEEDS = { tools: 'xsenze-tools.min.css and xsenze-tools.min.js', fx: 'xsenze-fx.min.css and xsenze-fx.min.js', charts: 'xsenze-charts.min.js', apps: 'xsenze-apps.min.css and xsenze-apps.min.js' };
 const VOID = new Set(['br', 'hr', 'img', 'input', 'meta', 'link', 'source', 'col', 'wbr', 'area', 'track', 'embed']);
 // The elements directly inside a piece of HTML, in order.
 function* children(html) {
@@ -285,6 +285,8 @@ Version ${version}. Add the main files from the CDN:
 \`\`\`
 
 Parts are plain HTML with \`xz-\` classes and \`data-xz-\` attributes; the script starts them when the page loads (call \`Xsenze.init(root)\` after adding markup later). Some parts need an optional pair of files as well, named in their entry: \`xsenze-tools\`, \`xsenze-fx\`, \`xsenze-charts\` or \`xsenze-apps\`. Each link below is a Markdown copy of the part's page, with its markup and settings.
+
+The same parts are JSON files in the registry (${urls.cdn}/registry/index.json lists them), and the kit's MCP server (\`npx -y -p ${urls.npm} xsenze mcp\`) lets a coding tool search them, read them and check a page: ${abs('ai.html')}.
 `;
   const llms = `${intro}
 ## Guides

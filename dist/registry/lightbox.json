@@ -1,0 +1,26 @@
+{
+ "name": "lightbox",
+ "type": "component",
+ "title": "Gallery and lightbox",
+ "family": "Media",
+ "description": "Thumbnails that open a full-screen viewer.",
+ "needs": [],
+ "docs": "https://xsenze-ui.vercel.app/docs/components/lightbox.html",
+ "markdown": "https://xsenze-ui.vercel.app/docs/components/lightbox.md",
+ "examples": [
+  {
+   "title": "Gallery and lightbox",
+   "html": "<div class=\"xz-gallery\" data-xz-lightbox>\n  <a href=\"https://xsenze-ui.vercel.app/docs/components/media/cover-campus.svg\" data-caption=\"Main campus, Bengaluru\"><img src=\"https://xsenze-ui.vercel.app/docs/components/media/cover-campus.svg\" alt=\"Campus building\" loading=\"lazy\"></a>\n  <a href=\"https://xsenze-ui.vercel.app/docs/components/media/cover-analytics.svg\" data-caption=\"Analytics lab with 40 seats\"><img src=\"https://xsenze-ui.vercel.app/docs/components/media/cover-analytics.svg\" alt=\"Analytics lab\" loading=\"lazy\"></a>\n  <a href=\"https://xsenze-ui.vercel.app/docs/components/media/cover-design.svg\" data-caption=\"Design studio\"><img src=\"https://xsenze-ui.vercel.app/docs/components/media/cover-design.svg\" alt=\"Design studio\" loading=\"lazy\"></a>\n  <a href=\"https://xsenze-ui.vercel.app/docs/components/media/cover-code.svg\" data-caption=\"Coding lab\"><img src=\"https://xsenze-ui.vercel.app/docs/components/media/cover-code.svg\" alt=\"Coding lab\" loading=\"lazy\"></a>\n</div>"
+  }
+ ],
+ "guide": "# Gallery and lightbox\n\nComponents › Media. Page with live previews: https://xsenze-ui.vercel.app/docs/components/lightbox.html\n\nThumbnails that open a full-screen viewer. Use the arrows, the Left and Right keys, or a swipe to move between pictures. Without the script, each thumbnail is a plain link to the full picture.\n\n```html\n<div class=\"xz-gallery\" data-xz-lightbox>\n  <a href=\"media/cover-campus.svg\" data-caption=\"Main campus, Bengaluru\"><img src=\"media/cover-campus.svg\" alt=\"Campus building\" loading=\"lazy\"></a>\n  <a href=\"media/cover-analytics.svg\" data-caption=\"Analytics lab with 40 seats\"><img src=\"media/cover-analytics.svg\" alt=\"Analytics lab\" loading=\"lazy\"></a>\n  <a href=\"media/cover-design.svg\" data-caption=\"Design studio\"><img src=\"media/cover-design.svg\" alt=\"Design studio\" loading=\"lazy\"></a>\n  <a href=\"media/cover-code.svg\" data-caption=\"Coding lab\"><img src=\"media/cover-code.svg\" alt=\"Coding lab\" loading=\"lazy\"></a>\n</div>\n```\n\n| Class or attribute | What it does |\n| --- | --- |\n| `data-xz-lightbox` | On a wrapper of links. Each link's `href` is the full picture. |\n| `data-caption` | Caption shown under the picture. The thumbnail's `alt` text is used for the full picture. |\n| `xz-gallery` | Optional grid of 4:3 thumbnails. |\n",
+ "version": "0.14.0",
+ "files": {
+  "css": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css"
+  ],
+  "js": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js"
+  ]
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "name": "highlight",
+ "type": "component",
+ "title": "Highlight",
+ "family": "Effects › Text",
+ "description": "A marker stroke that sweeps under words when the pointer is on them or their link, or when the script adds is-on.",
+ "needs": [
+  "fx"
+ ],
+ "docs": "https://xsenze-ui.vercel.app/docs/effects/highlight.html",
+ "markdown": "https://xsenze-ui.vercel.app/docs/effects/highlight.md",
+ "examples": [
+  {
+   "title": "Highlight",
+   "html": "<p class=\"xz-h3\" style=\"margin: 0\">Fees are <a href=\"#highlight\" style=\"color: inherit; text-decoration: none\"><span class=\"xz-hilite\">paid in three parts</span></a>, with no extra charge.</p>"
+  }
+ ],
+ "guide": "# Highlight\n\nEffects › Text. Page with live previews: https://xsenze-ui.vercel.app/docs/effects/highlight.html\n\nA marker stroke that sweeps under words when the pointer is on them or their link, or when the script adds `is-on`.\n\n```html\n<p class=\"xz-h3\" style=\"margin: 0\">Fees are <a href=\"#highlight\" style=\"color: inherit; text-decoration: none\"><span class=\"xz-hilite\">paid in three parts</span></a>, with no extra charge.</p>\n```\n\n| Class or attribute | Use |\n| --- | --- |\n| `xz-hilite` | On the words. |\n| `is-on` | Shows the stroke without a hover. |\n\nCSS only. With less motion the stroke appears at once.\n",
+ "version": "0.14.0",
+ "files": {
+  "css": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-fx.min.css"
+  ],
+  "js": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-fx.min.js"
+  ]
+ }
+}

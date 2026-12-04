@@ -1,0 +1,30 @@
+{
+ "name": "special-buttons",
+ "type": "component",
+ "title": "Special buttons",
+ "family": "Effects › Buttons and fields",
+ "description": "Kit buttons with one extra touch, for the one action a page is about: a shimmer that passes now and then, a light running round the edge, a fill that rises on hover, or an arrow that slides in.",
+ "needs": [
+  "fx"
+ ],
+ "docs": "https://xsenze-ui.vercel.app/docs/effects/special-buttons.html",
+ "markdown": "https://xsenze-ui.vercel.app/docs/effects/special-buttons.md",
+ "examples": [
+  {
+   "title": "Special buttons",
+   "html": "<div class=\"xz-row xz-gap-3\" style=\"flex-wrap: wrap; justify-content: center\">\n  <button class=\"xz-btn xz-btn--primary xz-btn--shimmer\" type=\"button\">Apply now</button>\n  <button class=\"xz-btn xz-btn--glow\" type=\"button\"><i data-xz-icon=\"zap\" data-size=\"sm\"></i>Try it free</button>\n  <button class=\"xz-btn xz-btn--fill\" type=\"button\">Book a visit</button>\n  <a class=\"xz-btn xz-btn--ghost xz-btn--slide\" href=\"#special-buttons\">See all courses<i data-xz-icon=\"arrow-right\" data-size=\"sm\"></i></a>\n</div>"
+  }
+ ],
+ "guide": "# Special buttons\n\nEffects › Buttons and fields. Page with live previews: https://xsenze-ui.vercel.app/docs/effects/special-buttons.html\n\nKit buttons with one extra touch, for the one action a page is about: a shimmer that passes now and then, a light running round the edge, a fill that rises on hover, or an arrow that slides in.\n\n```html\n<div class=\"xz-row xz-gap-3\" style=\"flex-wrap: wrap; justify-content: center\">\n  <button class=\"xz-btn xz-btn--primary xz-btn--shimmer\" type=\"button\">Apply now</button>\n  <button class=\"xz-btn xz-btn--glow\" type=\"button\"><i data-xz-icon=\"zap\" data-size=\"sm\"></i>Try it free</button>\n  <button class=\"xz-btn xz-btn--fill\" type=\"button\">Book a visit</button>\n  <a class=\"xz-btn xz-btn--ghost xz-btn--slide\" href=\"#special-buttons\">See all courses<i data-xz-icon=\"arrow-right\" data-size=\"sm\"></i></a>\n</div>\n```\n\n| Class or attribute | Use |\n| --- | --- |\n| `xz-btn--shimmer` | A band of light crosses the button every few seconds. Best on a primary button. |\n| `xz-btn--glow` | A light runs round the edge, and a glow on hover. |\n| `xz-btn--fill` | The brand colour rises from the bottom on hover or focus. |\n| `xz-btn--slide` | The last icon slides in on hover or focus. |\n\nOne of these per screen is plenty. All stand still with less motion, and keep the normal button's focus ring and contrast.\n",
+ "version": "0.14.0",
+ "files": {
+  "css": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.css",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-fx.min.css"
+  ],
+  "js": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze.min.js",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.14.0/dist/xsenze-fx.min.js"
+  ]
+ }
+}
