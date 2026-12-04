@@ -82,10 +82,37 @@ Wrap a normal select in `data-xz-combobox`. Without script it stays a working se
 </div>
 ```
 
+## Multi-select
+
+Put a `select multiple` in the combobox to choose several items from a long list. The choices show as chips in the box, each with its own remove button; the list stays open while people pick, Enter or a click adds or removes the item under the cursor, and Backspace in the empty box removes the last chip. Each change is said aloud. The select keeps every choice, so the form posts them all, and without the script it is the browser's own multiple select.
+
+```html
+<div class="xz-field" style="max-width: 28rem">
+  <label class="xz-label" for="sel-skills">Skills taught</label>
+  <div data-xz-combobox data-empty="No skill matches.">
+    <select class="xz-select" id="sel-skills" name="skills" multiple aria-describedby="sel-skills-help">
+      <option value="">Search skills</option>
+      <option value="excel" selected>Excel</option>
+      <option value="tally" selected>Tally Prime</option>
+      <option value="gst">GST filing</option>
+      <option value="python">Python</option>
+      <option value="sql">SQL</option>
+      <option value="powerbi">Power BI</option>
+      <option value="english">Spoken English</option>
+      <option value="design">Graphic design</option>
+      <option value="marketing">Digital marketing</option>
+      <option value="accounts">Accounts basics</option>
+    </select>
+  </div>
+  <p class="xz-help" id="sel-skills-help">Choose all that apply.</p>
+</div>
+```
+
 | Class or attribute | What it does |
 | --- | --- |
 | `xz-select` | Styled native select. Sizes: `xz-select--sm`, `xz-select--lg`. |
 | `data-xz-combobox` | On a wrapper around the select. Turns it into a searchable list. |
 | `option value=""` | Its text becomes the combobox placeholder. |
 | `data-empty` | Message shown when nothing matches. |
+| `select multiple` | Inside `data-xz-combobox`: a multi-select, below. |
 | `change` event | Fires on the select when the choice changes. |

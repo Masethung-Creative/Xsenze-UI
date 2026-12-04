@@ -1,0 +1,38 @@
+/* ---------- Data pack: data grid (behaviour in xsenze-data.js) ----------
+   One scrolling box; the headings stay at the top and pinned columns at the sides. Rows keep one height, so the
+   script can show only the rows on screen. */
+.xz-datagrid { position: relative; max-height: var(--xz-datagrid-height, 28rem); overflow: auto; overscroll-behavior: contain; background: var(--xz-surface); border: 1px solid var(--xz-border); border-radius: var(--xz-radius-control); }
+.xz-datagrid:focus-visible { outline: 2px solid var(--xz-focus); outline-offset: 2px; }
+.xz-datagrid > table { min-width: 100%; border-collapse: separate; border-spacing: 0; font-size: var(--xz-font-size-sm); font-variant-numeric: tabular-nums; }
+.xz-datagrid > table.is-fixed { table-layout: fixed; }
+.xz-datagrid :is(th, td) { box-sizing: border-box; height: var(--xz-datagrid-row, 2.5rem); padding: 0 var(--xz-space-3); overflow: hidden; background: var(--xz-surface); border-block-end: 1px solid var(--xz-border); text-align: start; text-overflow: ellipsis; white-space: nowrap; }
+.xz-datagrid :is(th, td) + :is(th, td) { border-inline-start: 1px solid var(--xz-border); }
+.xz-datagrid thead th { position: sticky; top: 0; z-index: 2; background: var(--xz-surface-2); color: var(--xz-text-muted); font-size: var(--xz-font-size-xs); font-weight: var(--xz-font-weight-semibold); cursor: pointer; user-select: none; }
+.xz-datagrid thead th:hover { color: var(--xz-text); }
+.xz-datagrid .xz-num { text-align: end; }
+.xz-datagrid .is-pinned { position: sticky; z-index: 1; }
+.xz-datagrid thead .is-pinned { z-index: 3; }
+/* A firmer line where the pinned columns meet the ones that scroll. */
+.xz-datagrid .is-pin-edge.is-pinned-start { border-inline-end: 2px solid var(--xz-border-strong); }
+.xz-datagrid .is-pin-edge.is-pinned-end { border-inline-start: 2px solid var(--xz-border-strong); }
+.xz-datagrid tbody tr:hover > td { background: var(--xz-surface-2); }
+.xz-datagrid :is(th, td):focus-visible { outline: 2px solid var(--xz-focus); outline-offset: -2px; }
+.xz-datagrid td.is-editable { cursor: cell; }
+.xz-datagrid td.is-editing { padding: 0; }
+.xz-datagrid__input { box-sizing: border-box; width: 100%; height: 100%; padding: 0 var(--xz-space-3); background: var(--xz-surface); border: 2px solid var(--xz-focus); color: var(--xz-text); font: inherit; text-align: inherit; }
+.xz-datagrid__input:focus { outline: none; }
+.xz-datagrid tr.xz-datagrid__spacer > td { height: auto; padding: 0; border: 0; background: none; }
+.xz-datagrid__label { overflow: hidden; text-overflow: ellipsis; }
+.xz-datagrid__sort { display: inline-block; min-width: 1ch; margin-inline-start: var(--xz-space-1); }
+.xz-datagrid th[aria-sort="ascending"] .xz-datagrid__sort::after { content: "↑"; }
+.xz-datagrid th[aria-sort="descending"] .xz-datagrid__sort::after { content: "↓"; }
+.xz-datagrid th[aria-sort="ascending"], .xz-datagrid th[aria-sort="descending"] { color: var(--xz-text); }
+.xz-datagrid__resize { position: absolute; inset-block: 0; inset-inline-end: 0; width: 8px; cursor: col-resize; touch-action: none; }
+.xz-datagrid__resize::after { content: ""; position: absolute; inset-block: 25%; inset-inline-end: 3px; width: 2px; border-radius: 1px; background: transparent; }
+.xz-datagrid th:hover .xz-datagrid__resize::after { background: var(--xz-border-strong); }
+.xz-datagrid__resize:hover::after, .xz-datagrid.is-resizing .xz-datagrid__resize::after { background: var(--xz-accent) !important; }
+.xz-datagrid.is-resizing, .xz-datagrid.is-resizing * { cursor: col-resize; user-select: none; }
+.xz-datagrid__probe { position: absolute; visibility: hidden; font-size: var(--xz-font-size-sm); white-space: nowrap; }
+.xz-datagrid__empty { height: 6rem !important; color: var(--xz-text-muted); text-align: center !important; }
+.xz-datagrid[aria-busy="true"] tbody { opacity: 0.5; }
+@media (pointer: coarse) { .xz-datagrid__resize { width: 16px; } }

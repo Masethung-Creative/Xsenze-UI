@@ -44,6 +44,8 @@ document.addEventListener('DOMContentLoaded', () => {
     ['xsenze-apps.min.js', 'Pages with app parts', sizes.apps],
     ['xsenze-india.min.css', 'Pages with India parts', sizes.indiaCss],
     ['xsenze-india.min.js', 'Pages with India parts', sizes.india],
+    ['xsenze-data.min.css', 'Pages with the data grid, boards, Gantt or org chart', sizes.dataCss],
+    ['xsenze-data.min.js', 'Pages with the data grid, boards, Gantt or org chart', sizes.data],
     ['xsenze-tools.min.css', 'Pages with tools', sizes.toolsCss],
     ['xsenze-tools.min.js', 'Pages with tools', sizes.tools],
     ['tokens.css', 'Tokens only', sizes.tokens],

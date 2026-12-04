@@ -1,0 +1,39 @@
+/* ---------- Gantt chart (data-xz-gantt) ----------
+   The names stay at the start while the time line scrolls; the table is one button away. */
+.xz-gantt { --xz-gantt-name: 11rem; display: grid; gap: var(--xz-space-2); min-width: 0; margin: 0; }
+.xz-gantt > figcaption { font-weight: var(--xz-font-weight-semibold); }
+.xz-gantt__toggle { justify-self: end; }
+.xz-gantt__scroll { overflow-x: auto; border: 1px solid var(--xz-border); border-radius: var(--xz-radius-control); background: var(--xz-surface); }
+.xz-gantt__chart { position: relative; min-width: calc(var(--xz-gantt-name) + var(--xz-gantt-width, 40rem)); font-size: var(--xz-font-size-sm); }
+.xz-gantt__chart[hidden], .xz-gantt table[hidden] { display: none; }
+.xz-gantt__head, .xz-gantt__row, .xz-gantt__group { display: grid; grid-template-columns: var(--xz-gantt-name) minmax(var(--xz-gantt-width, 40rem), 1fr); }
+.xz-gantt__name { position: sticky; inset-inline-start: 0; z-index: 2; display: grid; align-content: center; min-width: 0; padding: 0 var(--xz-space-3); overflow: hidden; background: var(--xz-surface); border-inline-end: 1px solid var(--xz-border); text-overflow: ellipsis; white-space: nowrap; }
+.xz-gantt__name small { color: var(--xz-text-muted); font-size: var(--xz-font-size-xs); }
+.xz-gantt__track { position: relative; min-height: 2.75rem; }
+.xz-gantt__row + .xz-gantt__row, .xz-gantt__group + .xz-gantt__row, .xz-gantt__row + .xz-gantt__group { border-block-start: 1px solid var(--xz-border); }
+.xz-gantt__group > * { min-height: 2rem; background: var(--xz-surface-2); color: var(--xz-text-muted); font-size: var(--xz-font-size-xs); font-weight: var(--xz-font-weight-semibold); letter-spacing: 0.04em; text-transform: uppercase; }
+.xz-gantt__head { position: sticky; top: 0; z-index: 3; border-block-end: 1px solid var(--xz-border); background: var(--xz-surface-2); color: var(--xz-text-muted); font-size: var(--xz-font-size-xs); }
+.xz-gantt__head .xz-gantt__name { background: var(--xz-surface-2); }
+.xz-gantt__head .xz-gantt__track { min-height: 3rem; }
+.xz-gantt__months, .xz-gantt__ticks { position: absolute; inset-inline: 0; height: 50%; }
+.xz-gantt__months { top: 0; }
+.xz-gantt__ticks { bottom: 0; }
+.xz-gantt__month { position: absolute; top: 0.35rem; padding-inline-start: var(--xz-space-2); border-inline-start: 1px solid var(--xz-border); color: var(--xz-text); font-weight: var(--xz-font-weight-semibold); white-space: nowrap; }
+.xz-gantt__tick { position: absolute; bottom: 0.3rem; font-variant-numeric: tabular-nums; text-align: center; }
+.xz-gantt__tick.is-weekend { color: var(--xz-text-subtle); }
+.xz-gantt__bar { position: absolute; top: 50%; translate: 0 -50%; display: flex; align-items: center; min-width: 6px; height: 1.75rem; padding: 0 var(--xz-space-2); overflow: hidden; background: linear-gradient(to var(--xz-gantt-to, right), var(--xz-gantt-fill, var(--xz-accent)) var(--xz-done, 0%), var(--xz-gantt-rest, var(--xz-accent-soft)) var(--xz-done, 0%)); border: 1px solid var(--xz-gantt-fill, var(--xz-accent)); border-radius: var(--xz-radius-sm); color: var(--xz-text); font: inherit; font-size: var(--xz-font-size-xs); cursor: pointer; }
+[dir="rtl"] .xz-gantt__bar { --xz-gantt-to: left; }
+.xz-gantt__bar-text { overflow: hidden; padding: 0 var(--xz-space-1); background: var(--xz-surface); border-radius: 2px; text-overflow: ellipsis; white-space: nowrap; }
+.xz-gantt__bar.is-success { --xz-gantt-fill: var(--xz-success); --xz-gantt-rest: var(--xz-success-soft); }
+.xz-gantt__bar.is-warning { --xz-gantt-fill: var(--xz-warning); --xz-gantt-rest: var(--xz-warning-soft); }
+.xz-gantt__bar.is-danger { --xz-gantt-fill: var(--xz-danger); --xz-gantt-rest: var(--xz-danger-soft); }
+.xz-gantt__milestone { position: absolute; top: 50%; width: 1rem; height: 1rem; padding: 0; translate: -50% -50%; rotate: 45deg; background: var(--xz-accent-2); border: 2px solid var(--xz-surface); border-radius: 2px; box-shadow: 0 0 0 1px var(--xz-accent-2); cursor: pointer; }
+[dir="rtl"] .xz-gantt__milestone { translate: 50% -50%; }
+.xz-gantt__milestone.is-danger { background: var(--xz-danger); box-shadow: 0 0 0 1px var(--xz-danger); }
+.xz-gantt__milestone.is-success { background: var(--xz-success); box-shadow: 0 0 0 1px var(--xz-success); }
+.xz-gantt :is(.xz-gantt__bar, .xz-gantt__milestone):focus-visible { outline: 2px solid var(--xz-focus); outline-offset: 2px; }
+.xz-gantt__today { position: absolute; inset-block: 0; z-index: 1; width: 0; border-inline-start: 2px solid var(--xz-danger); pointer-events: none; }
+.xz-gantt__today > span { position: absolute; bottom: 0.25rem; inset-inline-start: 4px; z-index: 4; padding: 0 var(--xz-space-1); background: var(--xz-danger); border-radius: 2px; color: var(--xz-on-accent, #fff); font-size: var(--xz-font-size-xs); font-weight: var(--xz-font-weight-semibold); }
+.xz-gantt__links { position: absolute; inset: 0 auto auto 0; z-index: 0; overflow: visible; pointer-events: none; fill: none; stroke: var(--xz-text-muted); stroke-width: 1.5; }
+@media (max-width: 40rem) { .xz-gantt { --xz-gantt-name: 7.5rem; } }
+@media print { .xz-gantt__toggle { display: none; } .xz-gantt__scroll { overflow: visible; } }

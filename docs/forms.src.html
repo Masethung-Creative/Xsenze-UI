@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="../dist/xsenze.css">
 <link rel="stylesheet" href="../dist/xsenze-apps.css">
 <link rel="stylesheet" href="../dist/xsenze-india.css">
+<link rel="stylesheet" href="../dist/xsenze-data.css">
 <link rel="stylesheet" href="../dist/xsenze-tools.css">
 <link rel="stylesheet" href="docs.css">
 <script src="data.generated.js" defer></script>
@@ -17,6 +18,7 @@
 <script src="../dist/xsenze-tools.js" defer></script>
 <script src="../dist/xsenze-apps.js" defer></script>
 <script src="../dist/xsenze-india.js" defer></script>
+<script src="../dist/xsenze-data.js" defer></script>
 </head>
 <body class="doc" data-page="forms" data-doc-source>
 <a class="xz-skip-link" href="#main">Skip to content</a>
@@ -319,6 +321,30 @@
     </div>
   </div>
 
+  <h3 id="select--multiple">Multi-select</h3>
+  <p>Put a <code class="xz-code">select multiple</code> in the combobox to choose several items from a long list. The choices show as chips in the box, each with its own remove button; the list stays open while people pick, Enter or a click adds or removes the item under the cursor, and Backspace in the empty box removes the last chip. Each change is said aloud. The select keeps every choice, so the form posts them all, and without the script it is the browser's own multiple select.</p>
+  <div class="doc-example" data-layout="stack">
+    <div class="xz-field" style="max-width: 28rem">
+      <label class="xz-label" for="sel-skills">Skills taught</label>
+      <div data-xz-combobox data-empty="No skill matches.">
+        <select class="xz-select" id="sel-skills" name="skills" multiple aria-describedby="sel-skills-help">
+          <option value="">Search skills</option>
+          <option value="excel" selected>Excel</option>
+          <option value="tally" selected>Tally Prime</option>
+          <option value="gst">GST filing</option>
+          <option value="python">Python</option>
+          <option value="sql">SQL</option>
+          <option value="powerbi">Power BI</option>
+          <option value="english">Spoken English</option>
+          <option value="design">Graphic design</option>
+          <option value="marketing">Digital marketing</option>
+          <option value="accounts">Accounts basics</option>
+        </select>
+      </div>
+      <p class="xz-help" id="sel-skills-help">Choose all that apply.</p>
+    </div>
+  </div>
+
   <div class="doc-table-wrap"><table class="doc-table">
     <thead><tr><th>Class or attribute</th><th>What it does</th></tr></thead>
     <tbody>
@@ -326,6 +352,7 @@
       <tr><td><code>data-xz-combobox</code></td><td>On a wrapper around the select. Turns it into a searchable list.</td></tr>
       <tr><td><code>option value=""</code></td><td>Its text becomes the combobox placeholder.</td></tr>
       <tr><td><code>data-empty</code></td><td>Message shown when nothing matches.</td></tr>
+      <tr><td><code>select multiple</code></td><td>Inside <code>data-xz-combobox</code>: a multi-select, below.</td></tr>
       <tr><td><code>change</code> event</td><td>Fires on the select when the choice changes.</td></tr>
     </tbody>
   </table></div>
@@ -621,6 +648,28 @@
     </div>
   </div>
 
+  <h3 id="date--presets">Quick ranges</h3>
+  <p>Add <code class="xz-code">data-xz-presets</code> to a range and the calendar gets quick choices beside it: last 7 or 30 days, this month, last month, this quarter and India's April to March financial year. They sit in a column on wide screens and in a row that scrolls on phones. Name the ones you want, in order, or leave the value empty for a useful set.</p>
+  <div class="doc-example" data-layout="stack">
+    <div class="xz-field" style="max-width: 20rem">
+      <label class="xz-label" for="dp-report">Report period</label>
+      <div class="xz-datepicker" data-xz-datepicker="range" data-xz-presets="7d 30d month last-month quarter fy last-fy">
+        <div class="xz-input-group xz-input-group--action">
+          <input class="xz-input" id="dp-report" type="text" placeholder="DD/MM/YYYY – DD/MM/YYYY">
+          <button type="button" class="xz-input-group__action" aria-label="Choose dates"><i data-xz-icon="calendar-range" data-size="sm"></i></button>
+        </div>
+        <input type="hidden" name="report_from">
+        <input type="hidden" name="report_to">
+      </div>
+    </div>
+  </div>
+  <div class="doc-example">
+    <div class="xz-datepicker" data-xz-datepicker="range" data-xz-inline data-xz-presets role="group" aria-label="Sales period">
+      <input type="hidden" name="sales_from">
+      <input type="hidden" name="sales_to">
+    </div>
+  </div>
+
   <h3 id="date--inline">Calendar in the page</h3>
   <p>Add <code class="xz-code">data-xz-inline</code> and the calendar is drawn in the page and stays open, with or without a text box: for booking pages and side panels. It takes the same values and keys as the date picker.</p>
   <div class="doc-example">
@@ -648,6 +697,7 @@
       <tr><td><code>data-xz-inline</code></td><td>Draws the calendar in the page, always open. The text box is optional.</td></tr>
       <tr><td><code>data-xz-min</code>, <code>data-xz-max</code></td><td>Earliest and latest allowed date, as YYYY-MM-DD. Days outside are struck through and cannot be chosen.</td></tr>
       <tr><td><code>data-xz-week-start="0"</code></td><td>Starts the week on Sunday. The default is Monday.</td></tr>
+      <tr><td><code>data-xz-presets</code></td><td>On a range: quick choices beside the calendar. Any of <code>today</code>, <code>yesterday</code>, <code>7d</code>, <code>30d</code>, <code>90d</code>, <code>month</code>, <code>last-month</code>, <code>quarter</code>, <code>fy</code> and <code>last-fy</code>, in the order given; empty gives <code>7d 30d month last-month quarter fy</code>. The chosen one is pressed.</td></tr>
       <tr><td><code>xz:date</code> event</td><td>Fires on the wrapper when the value changes. <code>event.detail</code> has <code>start</code> and <code>end</code>, or <code>dates</code> for several dates.</td></tr>
     </tbody>
   </table></div>

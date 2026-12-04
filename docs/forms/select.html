@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="../../dist/xsenze.css">
 <link rel="stylesheet" href="../../dist/xsenze-apps.css">
 <link rel="stylesheet" href="../../dist/xsenze-india.css">
+<link rel="stylesheet" href="../../dist/xsenze-data.css">
 <link rel="stylesheet" href="../../dist/xsenze-tools.css">
 <link rel="stylesheet" href="../docs.css">
 <script src="../data.generated.js" defer></script>
@@ -19,6 +20,7 @@
 <script src="../../dist/xsenze-tools.js" defer></script>
 <script src="../../dist/xsenze-apps.js" defer></script>
 <script src="../../dist/xsenze-india.js" defer></script>
+<script src="../../dist/xsenze-data.js" defer></script>
 </head>
 <body class="doc doc--part" data-page="forms" data-part="select" data-base="../">
 <a class="xz-skip-link" href="#main">Skip to content</a>
@@ -120,6 +122,30 @@
     </div>
   </div>
 
+  <h3 id="select--multiple">Multi-select</h3>
+  <p>Put a <code class="xz-code">select multiple</code> in the combobox to choose several items from a long list. The choices show as chips in the box, each with its own remove button; the list stays open while people pick, Enter or a click adds or removes the item under the cursor, and Backspace in the empty box removes the last chip. Each change is said aloud. The select keeps every choice, so the form posts them all, and without the script it is the browser's own multiple select.</p>
+  <div class="doc-example" data-layout="stack">
+    <div class="xz-field" style="max-width: 28rem">
+      <label class="xz-label" for="sel-skills">Skills taught</label>
+      <div data-xz-combobox data-empty="No skill matches.">
+        <select class="xz-select" id="sel-skills" name="skills" multiple aria-describedby="sel-skills-help">
+          <option value="">Search skills</option>
+          <option value="excel" selected>Excel</option>
+          <option value="tally" selected>Tally Prime</option>
+          <option value="gst">GST filing</option>
+          <option value="python">Python</option>
+          <option value="sql">SQL</option>
+          <option value="powerbi">Power BI</option>
+          <option value="english">Spoken English</option>
+          <option value="design">Graphic design</option>
+          <option value="marketing">Digital marketing</option>
+          <option value="accounts">Accounts basics</option>
+        </select>
+      </div>
+      <p class="xz-help" id="sel-skills-help">Choose all that apply.</p>
+    </div>
+  </div>
+
   <div class="doc-table-wrap"><table class="doc-table">
     <thead><tr><th>Class or attribute</th><th>What it does</th></tr></thead>
     <tbody>
@@ -127,6 +153,7 @@
       <tr><td><code>data-xz-combobox</code></td><td>On a wrapper around the select. Turns it into a searchable list.</td></tr>
       <tr><td><code>option value=""</code></td><td>Its text becomes the combobox placeholder.</td></tr>
       <tr><td><code>data-empty</code></td><td>Message shown when nothing matches.</td></tr>
+      <tr><td><code>select multiple</code></td><td>Inside <code>data-xz-combobox</code>: a multi-select, below.</td></tr>
       <tr><td><code>change</code> event</td><td>Fires on the select when the choice changes.</td></tr>
     </tbody>
   </table></div>

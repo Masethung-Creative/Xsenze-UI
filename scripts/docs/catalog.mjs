@@ -17,7 +17,7 @@ export function buildCatalog(root, splits, urls, version, icons, sources = {}) {
   const r = (...p) => path.join(root, ...p);
   const read = (p) => fs.readFileSync(r(p), 'utf8').replace(/\r\n/g, '\n');
   const classesOf = (file) => [...new Set([...read(file).matchAll(/\.(xz-[a-z0-9_-]+)/g)].map((m) => m[1]))].sort();
-  const classes = { core: classesOf('dist/xsenze.css'), fx: classesOf('dist/xsenze-fx.css'), tools: classesOf('dist/xsenze-tools.css'), apps: classesOf('dist/xsenze-apps.css'), india: classesOf('dist/xsenze-india.css') };
+  const classes = { core: classesOf('dist/xsenze.css'), fx: classesOf('dist/xsenze-fx.css'), tools: classesOf('dist/xsenze-tools.css'), apps: classesOf('dist/xsenze-apps.css'), india: classesOf('dist/xsenze-india.css'), data: classesOf('dist/xsenze-data.css') };
   // Classes the kit's scripts look for or add without a rule of their own. (Not the docs or templates: a typo there
   // must still be caught.)
   const hooks = new Set();
@@ -29,12 +29,13 @@ export function buildCatalog(root, splits, urls, version, icons, sources = {}) {
   };
   scan('src/js', /\.js$/, /['".\s](xz-[a-z0-9_-]+)/g);
   scan('src/blocks', /\.js$/, /['".\s](xz-[a-z0-9_-]+)/g);
-  classes.hooks = [...hooks].filter((c) => !classes.core.includes(c) && !classes.fx.includes(c) && !classes.tools.includes(c) && !classes.apps.includes(c) && !classes.india.includes(c) && !/-$/.test(c)).sort();
+  classes.hooks = [...hooks].filter((c) => !classes.core.includes(c) && !classes.fx.includes(c) && !classes.tools.includes(c) && !classes.apps.includes(c) && !classes.india.includes(c) && !classes.data.includes(c) && !/-$/.test(c)).sort();
   const core = new Set(classes.core);
   const fx = new Set(classes.fx.filter((c) => !core.has(c)));
   const tools = new Set(classes.tools.filter((c) => !core.has(c)));
   const apps = new Set(classes.apps.filter((c) => !core.has(c)));
   const india = new Set(classes.india.filter((c) => !core.has(c)));
+  const dataSet = new Set(classes.data.filter((c) => !core.has(c)));
   const builtIn = new Set(icons);
   const lucide = r('node_modules/lucide-static/icons');
   const iconsAll = fs.existsSync(lucide) ? fs.readdirSync(lucide).filter((f) => f.endsWith('.svg')).map((f) => f.slice(0, -4)).sort() : [...icons];
@@ -56,6 +57,7 @@ export function buildCatalog(root, splits, urls, version, icons, sources = {}) {
     if ([...html.matchAll(/data-xz-icon="([^"]+)"/g)].some((m) => !builtIn.has(m[1]))) out.push('icons');
     if ([...used].some((c) => apps.has(c)) || attrs(/data-xz-(?:chat|prompt|quiz|calendar|tree|editor|lesson|attendance|swipe|pull|approval)\b/)) out.push('apps');
     if ([...used].some((c) => india.has(c)) || attrs(/data-xz-(?:id|address|states|upi|invoice)\b/)) out.push('india');
+    if ([...used].some((c) => dataSet.has(c)) || attrs(/data-xz-(?:datagrid|sortable|gantt|org)\b/)) out.push('data');
     return out;
   };
   const cut = (tpl, sec) => {
@@ -82,7 +84,7 @@ export function buildCatalog(root, splits, urls, version, icons, sources = {}) {
     const title = (/<title>([^<]*)<\/title>/.exec(html) || [, f])[1];
     pages[f.replace(/\.html$/, '')] = { title, needs: needs(html), html };
   }
-  const catalog = { version, site: urls.site, docs: urls.docs, cdn: urls.cdn, files: { core: ['xsenze.min.css', 'xsenze.min.js'], fx: ['xsenze-fx.min.css', 'xsenze-fx.min.js'], tools: ['xsenze-tools.min.css', 'xsenze-tools.min.js'], charts: ['xsenze-charts.min.js'], apps: ['xsenze-apps.min.css', 'xsenze-apps.min.js'], india: ['xsenze-india.min.css', 'xsenze-india.min.js'], icons: ['xsenze-icons.min.js'] }, icons, iconsAll, classes, parts, pages };
+  const catalog = { version, site: urls.site, docs: urls.docs, cdn: urls.cdn, files: { core: ['xsenze.min.css', 'xsenze.min.js'], fx: ['xsenze-fx.min.css', 'xsenze-fx.min.js'], tools: ['xsenze-tools.min.css', 'xsenze-tools.min.js'], charts: ['xsenze-charts.min.js'], apps: ['xsenze-apps.min.css', 'xsenze-apps.min.js'], india: ['xsenze-india.min.css', 'xsenze-india.min.js'], data: ['xsenze-data.min.css', 'xsenze-data.min.js'], icons: ['xsenze-icons.min.js'] }, icons, iconsAll, classes, parts, pages };
   fs.writeFileSync(r('dist/catalog.json'), JSON.stringify(catalog));
   const registry = buildRegistry({ r, read, urls, version, site, catalog, needs, absolute, sources });
   return { parts: Object.keys(parts).length, pages: Object.keys(pages).length, registry };
@@ -97,7 +99,7 @@ function buildRegistry({ r, read, urls, version, site, catalog, needs, absolute,
   const dir = r('dist/registry');
   fs.rmSync(dir, { recursive: true, force: true });
   fs.mkdirSync(dir, { recursive: true });
-  const order = ['core', 'charts', 'icons', 'apps', 'india', 'tools', 'fx'];
+  const order = ['core', 'charts', 'icons', 'apps', 'india', 'data', 'tools', 'fx'];
   const load = (list) => {
     const packs = ['core', ...order.filter((k) => k !== 'core' && list.includes(k))];
     const files = packs.flatMap((k) => catalog.files[k] || []);

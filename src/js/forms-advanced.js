@@ -285,6 +285,20 @@ function initDropzones(root, icon) {
 
 // data-xz-datepicker: one date; "range": a start and an end; "multiple": any number of dates, kept as a comma list.
 // data-xz-inline draws the calendar in the page, always open, with or without a text box.
+// data-xz-presets on a range adds quick choices beside the calendar: "today yesterday 7d 30d 90d month last-month
+// quarter fy last-fy" (fy is India's April to March financial year). With no value it shows a useful set.
+const PRESETS = {
+  today: ['Today', (t) => [t, t]],
+  yesterday: ['Yesterday', (t) => [addDays(t, -1), addDays(t, -1)]],
+  '7d': ['Last 7 days', (t) => [addDays(t, -6), t]],
+  '30d': ['Last 30 days', (t) => [addDays(t, -29), t]],
+  '90d': ['Last 90 days', (t) => [addDays(t, -89), t]],
+  month: ['This month', (t) => [new Date(t.getFullYear(), t.getMonth(), 1), t]],
+  'last-month': ['Last month', (t) => [new Date(t.getFullYear(), t.getMonth() - 1, 1), new Date(t.getFullYear(), t.getMonth(), 0)]],
+  quarter: ['This quarter', (t) => [new Date(t.getFullYear(), t.getMonth() - (t.getMonth() % 3), 1), t]],
+  fy: ['This financial year', (t) => [new Date(t.getFullYear() - (t.getMonth() < 3 ? 1 : 0), 3, 1), t]],
+  'last-fy': ['Last financial year', (t) => [new Date(t.getFullYear() - (t.getMonth() < 3 ? 2 : 1), 3, 1), new Date(t.getFullYear() - (t.getMonth() < 3 ? 1 : 0), 2, 31)]],
+};
 function initDatepickers(root, icon) {
   for (const el of $$('[data-xz-datepicker]', root)) {
     if (ready(el)) continue;
@@ -306,6 +320,8 @@ function initDatepickers(root, icon) {
     let start = fromIso(hidden[0]?.value);
     let end = range ? fromIso(hidden[1]?.value) : null;
     let cursor = clamp(start || today);
+    const presetAttr = range && el.getAttribute('data-xz-presets');
+    const presets = presetAttr == null || presetAttr === false ? [] : (presetAttr.trim() || '7d 30d month last-month quarter fy').split(/\s+/).filter((k) => PRESETS[k]);
 
     const panel = document.createElement('div');
     panel.className = 'xz-picker xz-calendar';
@@ -350,7 +366,16 @@ function initDatepickers(root, icon) {
       }
       const heads = Array.from({ length: 7 }, (_, i) => DAYS[(i + weekStart) % 7]).map((n) => `<th scope="col"><abbr title="${n}" style="text-decoration:none">${n.slice(0, 2)}</abbr></th>`).join('');
       const hint = range ? (start && !end ? 'Now pick the end date' : 'Pick the start date') : many ? (picks.size ? `${picks.size} chosen` : 'Pick one or more dates') : '';
-      panel.innerHTML = `
+      const presetList = presets.length
+        ? `<div class="xz-calendar__presets" role="group" aria-label="Quick ranges">${presets
+            .map((k) => {
+              const [a, b] = PRESETS[k][1](today);
+              return `<button type="button" class="xz-btn xz-btn--ghost xz-btn--sm" data-preset="${k}" aria-pressed="${Boolean(sameDay(a, start) && sameDay(b, end))}">${PRESETS[k][0]}</button>`;
+            })
+            .join('')}</div>`
+        : '';
+      panel.classList.toggle('xz-calendar--presets', Boolean(presets.length));
+      panel.innerHTML = `${presetList}
         <div class="xz-calendar__header">
           <button type="button" class="xz-btn xz-btn--ghost xz-btn--icon xz-btn--sm" data-nav="-1" aria-label="Previous month">${icon('chevron-left', { size: 'sm' })}</button>
           <div class="xz-calendar__title" aria-live="polite">${MONTHS[cursor.getMonth()]} ${cursor.getFullYear()}</div>
@@ -435,8 +460,17 @@ function initDatepickers(root, icon) {
     panel.addEventListener('click', (e) => {
       const day = e.target.closest('[data-date]');
       const nav = e.target.closest('[data-nav]');
+      const preset = e.target.closest('[data-preset]');
       if (day) choose(fromIso(day.dataset.date));
-      else if (nav) {
+      else if (preset) {
+        [start, end] = PRESETS[preset.dataset.preset][1](today).map(clamp);
+        cursor = end;
+        write();
+        if (inline) {
+          draw();
+          panel.querySelector(`[data-preset="${preset.dataset.preset}"]`)?.focus({ preventScroll: true });
+        } else api.close(true);
+      } else if (nav) {
         cursor = clamp(new Date(cursor.getFullYear(), cursor.getMonth() + Number(nav.dataset.nav), 1));
         draw();
         panel.querySelector(`[data-nav="${nav.dataset.nav}"]`).focus({ preventScroll: true });

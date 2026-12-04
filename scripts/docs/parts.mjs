@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const r = (...p) => path.join(root, ...p);
 
-const FILES = { tools: 'Tools file', fx: 'Effects file', charts: 'Charts file', apps: 'Apps file', india: 'India file' };
+const FILES = { tools: 'Tools file', fx: 'Effects file', charts: 'Charts file', apps: 'Apps file', india: 'India file', data: 'Data file' };
 const strip = (s) =>
   s
     .replace(/<[^>]+>/g, '')

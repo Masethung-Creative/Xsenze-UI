@@ -9,7 +9,7 @@ Version 0.15.0. Add the main files from the CDN:
 <script src="https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.js" defer></script>
 ```
 
-Parts are plain HTML with `xz-` classes and `data-xz-` attributes; the script starts them when the page loads (call `Xsenze.init(root)` after adding markup later). Some parts need an optional pair of files as well, named in their entry: `xsenze-tools`, `xsenze-fx`, `xsenze-charts`, `xsenze-apps` or `xsenze-india`. Each link below is a Markdown copy of the part's page, with its markup and settings.
+Parts are plain HTML with `xz-` classes and `data-xz-` attributes; the script starts them when the page loads (call `Xsenze.init(root)` after adding markup later). Some parts need an optional pair of files as well, named in their entry: `xsenze-tools`, `xsenze-fx`, `xsenze-charts`, `xsenze-apps`, `xsenze-india` or `xsenze-data`. Each link below is a Markdown copy of the part's page, with its markup and settings.
 
 The same parts are JSON files in the registry (https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/registry/index.json lists them), and the kit's MCP server (`npx -y -p github:Masethung-Creative/Xsenze-UI#v0.15.0 xsenze mcp`) lets a coding tool search them, read them and check a page: https://xsenze-ui.vercel.app/docs/ai.html.
 
@@ -70,6 +70,10 @@ The files are served from the kit's GitHub repository by jsDelivr, a free public
 <!-- Only on pages with Indian ID fields, the address, UPI payment or the GST invoice -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze-india.min.css">
 <script src="https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze-india.min.js" defer></script>
+
+<!-- Only on pages with the data grid, a board, lists to put in order, a Gantt chart or an org chart -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze-data.min.css">
+<script src="https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze-data.min.js" defer></script>
 
 <!-- Only on pages that use icons beyond the common ones built into the main script -->
 <script src="https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze-icons.min.js" defer></script>
@@ -268,6 +272,7 @@ The markup comes from the same templates as these docs, with pictures linked fro
 | `xsenze-charts.min.js` | Charts. Optional: load it after the main script, only on pages with charts. `xsenze-charts.esm.js` is the module version. |
 | `xsenze-apps.min.css`, `xsenze-apps.min.js` | Chat, quiz, lesson player, attendance grid, swipe actions, pull to refresh, calendar month view, tree view and rich text editor. Optional: load the stylesheet after the main one and the script after the main script, only on pages that use them. `xsenze-apps.css` and `xsenze-apps.esm.js` are the full and module versions. |
 | `xsenze-india.min.css`, `xsenze-india.min.js` | PAN, GSTIN, Aadhaar, IFSC and PIN fields, the states list, the address with PIN lookup, UPI payment with its QR code, and the GST invoice. Optional: load the stylesheet after the main one and the script after the main script. `xsenze-india.css` and `xsenze-india.esm.js` are the full and module versions. |
+| `xsenze-data.min.css`, `xsenze-data.min.js` | The data grid, the board and lists to put in order, the Gantt chart and the org chart. Optional: load the stylesheet after the main one and the script after the main script. `xsenze-data.css` and `xsenze-data.esm.js` are the full and module versions. |
 | `xsenze-icons.min.js` | Every icon (over two thousand) by name, beyond the common ones in the main script. Optional and large (about 94 KB gzipped): load it only where you need it, before or after the main script. `xsenze-icons.esm.js` is the module version. |
 | `icons/` | Every icon as its own SVG file, with `tags.json` (the words each is known by) and the icons' licence. |
 | `xsenze-tools.min.css`, `xsenze-tools.min.js` | The [tools](https://xsenze-ui.vercel.app/docs/tools.html): panels, split view, menu bar, dual list, readouts, colour and maths. Optional: load both after the main files, only on pages that use them. `xsenze-tools.css` and `xsenze-tools.esm.js` are the readable and module versions. |
@@ -890,10 +895,10 @@ Built and in the [changelog](https://xsenze-ui.vercel.app/docs/changelog.html#un
 
 - AI parts: reasoning, tool steps, citations, an approval card, and the AI label and summary, with streamed chat replies that show their reasoning and steps
 - The India pack: PAN, GSTIN, Aadhaar, IFSC and PIN fields, an address that fills in from the PIN code, UPI payment with its QR code, and a GST invoice
+- The data pack: a data grid for thousands of rows, a board and lists to put in order by drag or keyboard, a Gantt chart and an org chart; plus a multi-select and quick date ranges
 
 ## Next
 
-- Gantt chart and org chart
 - Templates: onboarding, profile, list and detail, search results and inbox
 - Receipts, and CSV import
 
@@ -5233,6 +5238,207 @@ Folders that open and close: course modules and lessons, departments and teams, 
 
 ---
 
+# Data grid
+
+Components › Data. Needs xsenze-data.min.css and xsenze-data.min.js as well as the main files. Page with live previews: https://xsenze-ui.vercel.app/docs/components/data-grid.html
+
+
+A spreadsheet-like grid for thousands of rows: only the rows on screen are drawn, so scrolling 5,000 learners stays smooth. Columns can be resized, pinned to the start or end, sorted and edited in place, and the arrow keys move from cell to cell. Use the [table](https://xsenze-ui.vercel.app/docs/components/table.html) for pages of records with filters and bulk actions; use the grid when people scan and correct many rows at once.
+
+```html
+<div class="xz-stack xz-gap-3" style="width: 100%">
+  <div class="xz-row" style="justify-content: space-between">
+    <div class="xz-input-group" style="max-width: 18rem">
+      <i data-xz-icon="search" data-size="sm" class="xz-input-group__icon"></i>
+      <input class="xz-input" id="grid-search" type="search" placeholder="Search learners" aria-label="Search learners">
+    </div>
+    <p class="xz-small" id="grid-count" style="margin: 0">5,000 learners</p>
+  </div>
+  <div class="xz-datagrid" id="grid-demo" data-xz-datagrid data-xz-search="#grid-search" aria-label="Learners and fees" style="--xz-datagrid-height: 24rem">
+    <table>
+      <thead><tr>
+        <th data-key="roll" data-pin="start" data-width="6.5rem">Roll no.</th>
+        <th data-key="name" data-pin="start" data-width="11rem" data-edit>Name</th>
+        <th data-key="batch" data-width="7rem">Batch</th>
+        <th data-key="course" data-width="11rem">Course</th>
+        <th data-key="city" data-width="8rem" data-edit>City</th>
+        <th data-key="fee" data-type="inr" data-width="7rem">Fee</th>
+        <th data-key="paid" data-type="inr" data-width="7rem" data-edit>Paid</th>
+        <th data-key="due" data-type="date" data-width="8rem">Due</th>
+        <th data-key="status" data-pin="end" data-width="6.5rem">Status</th>
+      </tr></thead>
+      <tbody>
+        <tr><td>B14-001</td><td>Ananya Iyer</td><td>B-14</td><td>Excel for business</td><td>Chennai</td><td>12000</td><td>12000</td><td>2026-11-15</td><td>Paid</td></tr>
+        <tr><td>B14-002</td><td>Rahul Verma</td><td>B-14</td><td>Excel for business</td><td>Pune</td><td>12000</td><td>6000</td><td>2026-12-15</td><td>Part paid</td></tr>
+        <tr><td>B15-003</td><td>Fatima Shaikh</td><td>B-15</td><td>Tally Prime with GST</td><td>Mumbai</td><td>9500</td><td>0</td><td>2026-12-20</td><td>Due</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+```
+
+| Class or attribute | What it does |
+| --- | --- |
+| `xz-datagrid` + `data-xz-datagrid` | On a box around a `table` with a heading row. Give it an `aria-label`. `--xz-datagrid-height` sets how tall it is (28rem unless set) and `--xz-datagrid-row` the height of every row (2.5rem). |
+| `th data-key` | The field each column shows, for `setRows()` and the events. |
+| `data-type="number"`, `"inr"`, `"date"` | Numbers line up at the end and sort as numbers; `inr` shows ₹ with Indian grouping; `date` shows yyyy-mm-dd as "15 Nov 2026". |
+| `data-pin="start"` or `"end"` | Keeps the column in view while the others scroll sideways. |
+| `data-width` | The starting width, such as `8rem`. People change it by dragging the edge of the heading, or with Alt and Left or Right on the heading; a double-click on the edge fits the longest value. |
+| `data-edit` | The column can be edited: Enter, F2, a double-click or just typing starts; Enter saves and moves down, Tab saves and moves along, Escape cancels. |
+| `data-xz-search="#id"` | A search box that narrows the rows as people type. |
+| `data-xz-datagrid-src` | A web address that answers with a JSON array of rows, loaded when the page opens. |
+| `xz:edit` | Before an edit is kept, with `row`, `key`, `value` and `old`. Call `preventDefault()` to refuse it, for example when your server says no. |
+| `xz:sort`, `xz:resize` | When the order changes (`key`, `dir`) and when a column's width changes (`key`, `width`), so you can save them. |
+| `element.xzGrid` | `setRows([...])`, `rows()` with edits, `visible()`, `search('text')`, `filter(row => …)`, `sort('fee', 'desc')`, `scrollTo(index)`. |
+
+**Keyboard:** Tab moves into the grid and out of it. Inside, the arrow keys move by cell, Page Up and Page Down by a screen, Home and End to the ends of the row, Ctrl with Home or End to the first and last cell. On a heading, Enter sorts. Without the script, the rows written in the page show as a plain table that scrolls; write the first page of rows there and load the rest.
+
+---
+
+# Board and lists in order
+
+Components › Data. Needs xsenze-data.min.css and xsenze-data.min.js as well as the main files. Page with live previews: https://xsenze-ui.vercel.app/docs/components/board.html
+
+
+Cards in columns to move from stage to stage, such as enquiries from "To call" to "Enrolled", and lists to put in order, such as the lessons of a course. Drag with a mouse or a finger (hold a moment on a card), or use the keyboard: Space picks a card up, the arrow keys move it (Left and Right to the next column), Space puts it down and Escape puts it back. Every move is said aloud, and the page's own order is the result.
+
+```html
+<div class="xz-board" aria-label="Enquiries" role="group" style="width: 100%">
+  <section class="xz-board__column">
+    <div class="xz-board__head"><h3 id="board-call">To call</h3><span class="xz-board__count">3</span></div>
+    <ul class="xz-board__list" data-xz-sortable="enquiries" aria-labelledby="board-call">
+      <li class="xz-board__card" data-id="e1"><p class="xz-board__title">Arjun Nair</p><div class="xz-board__meta"><span class="xz-badge">Python basics</span><span>Kochi</span></div></li>
+      <li class="xz-board__card" data-id="e2"><p class="xz-board__title">Sneha Joshi</p><div class="xz-board__meta"><span class="xz-badge">Power BI</span><span>Pune</span></div></li>
+      <li class="xz-board__card" data-id="e3"><p class="xz-board__title">Imran Khan</p><div class="xz-board__meta"><span class="xz-badge">Excel</span><span>Lucknow</span></div></li>
+    </ul>
+  </section>
+  <section class="xz-board__column">
+    <div class="xz-board__head"><h3 id="board-called">Called back</h3><span class="xz-board__count">1</span></div>
+    <ul class="xz-board__list" data-xz-sortable="enquiries" aria-labelledby="board-called">
+      <li class="xz-board__card" data-id="e4"><p class="xz-board__title">Divya Menon</p><div class="xz-board__meta"><span class="xz-badge xz-badge--warning">Demo on Sat</span><span>Chennai</span></div></li>
+    </ul>
+  </section>
+  <section class="xz-board__column">
+    <div class="xz-board__head"><h3 id="board-enrolled">Enrolled</h3><span class="xz-board__count">0</span></div>
+    <ul class="xz-board__list" data-xz-sortable="enquiries" aria-labelledby="board-enrolled" data-empty="Drop a card here when they pay"></ul>
+  </section>
+</div>
+```
+
+## A list in order
+
+Add `xz-sortable--rows` for a plain list, and a handle button with `data-xz-handle` in each row when the rows hold links or buttons of their own. Hidden inputs in the rows post in the new order.
+
+```html
+<form style="width: 100%; max-width: 28rem" action="#board--rows">
+  <ol class="xz-sortable--rows" data-xz-sortable="lessons" aria-label="Lessons in Module 1">
+    <li><button type="button" data-xz-handle aria-label="Move Cells and ranges"><i data-xz-icon="grip-vertical" data-size="sm"></i></button>Cells and ranges<input type="hidden" name="lessons[]" value="cells"></li>
+    <li><button type="button" data-xz-handle aria-label="Move Formulas"><i data-xz-icon="grip-vertical" data-size="sm"></i></button>Formulas<input type="hidden" name="lessons[]" value="formulas"></li>
+    <li><button type="button" data-xz-handle aria-label="Move Charts"><i data-xz-icon="grip-vertical" data-size="sm"></i></button>Charts<input type="hidden" name="lessons[]" value="charts"></li>
+    <li><button type="button" data-xz-handle aria-label="Move Pivot tables"><i data-xz-icon="grip-vertical" data-size="sm"></i></button>Pivot tables<input type="hidden" name="lessons[]" value="pivots"></li>
+  </ol>
+</form>
+```
+
+| Class or attribute | What it does |
+| --- | --- |
+| `data-xz-sortable="name"` | On a `ul` or `ol`: its items can be put in order. Lists with the same name trade items, in the order they are in the page. Label each list with `aria-label` or `aria-labelledby`, so moves can be said aloud. |
+| `data-xz-handle` | A button in the item to drag it by and to pick it up with Space. Without one, the whole item is dragged and takes focus. |
+| `data-empty` | What an empty list says. "Drop here" unless set. |
+| `xz-board`, `__column`, `__head`, `__count`, `__list`, `__card`, `__title`, `__meta` | The board. Columns scroll sideways on narrow screens; `__count` shows how many cards the column holds. `--xz-board-height` makes long columns scroll. |
+| `xz-sortable--rows` | A plain list of rows with lines between them. |
+| `xz:sort` | Fires on the list an item was put down in, with `item`, `id` (its `data-id`), `from`, `to`, `index` and `oldIndex`. Call `preventDefault()` to put it back, for example when your server says no. |
+
+---
+
+# Gantt chart
+
+Components › Data. Needs xsenze-data.min.css and xsenze-data.min.js as well as the main files. Page with live previews: https://xsenze-ui.vercel.app/docs/components/gantt.html
+
+
+Tasks on a time line: when each starts and ends, how much is done, which task waits for which, and where today falls. Write the tasks as a table; the script draws the chart and keeps the table one button away, for screen readers and for printing.
+
+```html
+<figure class="xz-gantt" data-xz-gantt data-today="2026-12-09" style="width: 100%">
+  <figcaption>Batch B-15 launch</figcaption>
+  <table class="xz-table">
+    <thead><tr><th data-key="task">Task</th><th data-key="start">Start</th><th data-key="end">End</th><th data-key="progress">Done</th><th data-key="after">After</th><th data-key="owner">Owner</th></tr></thead>
+    <tbody>
+      <tr data-group="Plan"><td>Syllabus</td><td>2026-12-01</td><td>2026-12-05</td><td>100%</td><td></td><td>Meera</td></tr>
+      <tr data-group="Plan"><td>Fees and offers</td><td>2026-12-03</td><td>2026-12-08</td><td>100%</td><td></td><td>Rahul</td></tr>
+      <tr data-group="Prepare" data-status="warning"><td>Lesson videos</td><td>2026-12-06</td><td>2026-12-22</td><td>40%</td><td>Syllabus</td><td>Kabir</td></tr>
+      <tr data-group="Prepare"><td>Practice sets</td><td>2026-12-14</td><td>2026-12-26</td><td>10%</td><td>Syllabus</td><td>Priya</td></tr>
+      <tr data-group="Sell"><td>Ads and posts</td><td>2026-12-09</td><td>2027-01-05</td><td>15%</td><td>Fees and offers</td><td>Neha</td></tr>
+      <tr data-group="Sell"><td>Demo classes</td><td>2026-12-19</td><td>2026-12-28</td><td>0%</td><td>Lesson videos</td><td>Meera</td></tr>
+      <tr data-group="Sell"><td>Batch starts</td><td>2027-01-04</td><td></td><td></td><td>Demo classes, Practice sets</td><td></td></tr>
+    </tbody>
+  </table>
+</figure>
+```
+
+| Class or attribute | What it does |
+| --- | --- |
+| `xz-gantt` + `data-xz-gantt` | On a `figure` with a `figcaption` and the table of tasks. |
+| `th data-key` | `task`, `start`, `end` (yyyy-mm-dd), `progress` (a share done), `after` (the names of the tasks it waits for, with commas) and `owner`. Without them, the columns are read in that order. |
+| `tr data-group` | Starts a group heading when it changes. |
+| `tr data-status` | `success`, `warning` or `danger` colours the bar. Say the same in words in the table, too. |
+| A task with no end, or `data-milestone` | A milestone, shown as a diamond. |
+| `data-start`, `data-end`, `data-today`, `data-scale` | The dates the time line covers (the tasks' own dates unless set), the day marked as today, and the marks: `day`, `week` or `month` (chosen by the length unless set). |
+| `xz:task` | Fires when a bar is chosen, with its table `row`, to open the task. |
+| `element.xzGantt.update()` | Draws the chart again after you change the table. |
+
+---
+
+# Org chart
+
+Components › Data. Needs xsenze-data.min.css and xsenze-data.min.js as well as the main files. Page with live previews: https://xsenze-ui.vercel.app/docs/components/org-chart.html
+
+
+Who reports to whom, as a tree of cards from the top down. Write a nested list; the stylesheet draws the lines, and the script adds a button to fold away each person's team. On phones it becomes an indented list that reads top to bottom.
+
+```html
+<ul class="xz-org" data-xz-org aria-label="Academy team" style="width: 100%">
+  <li>
+    <div class="xz-org__card"><span class="xz-avatar xz-avatar--sm" aria-hidden="true">MI</span><strong>Meera Iyer</strong><span>Founder</span></div>
+    <ul>
+      <li>
+        <div class="xz-org__card"><span class="xz-avatar xz-avatar--sm" aria-hidden="true">RV</span><strong>Rahul Verma</strong><span>Head of sales</span></div>
+        <ul>
+          <li><div class="xz-org__card"><span class="xz-avatar xz-avatar--sm" aria-hidden="true">NJ</span><strong>Neha Joshi</strong><span>Counsellor</span></div></li>
+          <li><div class="xz-org__card"><span class="xz-avatar xz-avatar--sm" aria-hidden="true">IK</span><strong>Imran Khan</strong><span>Counsellor</span></div></li>
+        </ul>
+      </li>
+      <li>
+        <div class="xz-org__card is-you"><span class="xz-avatar xz-avatar--sm" aria-hidden="true">KS</span><strong>Kabir Singh</strong><span>Head of teaching</span></div>
+        <ul>
+          <li><div class="xz-org__card"><span class="xz-avatar xz-avatar--sm" aria-hidden="true">PD</span><strong>Priya Das</strong><span>Trainer, Excel</span></div></li>
+          <li><div class="xz-org__card"><span class="xz-avatar xz-avatar--sm" aria-hidden="true">JT</span><strong>Joseph Thomas</strong><span>Trainer, Python</span></div></li>
+          <li><div class="xz-org__card"><span class="xz-avatar xz-avatar--sm" aria-hidden="true">HK</span><strong>Harpreet Kaur</strong><span>Trainer, English</span></div></li>
+        </ul>
+      </li>
+      <li data-collapsed>
+        <div class="xz-org__card"><span class="xz-avatar xz-avatar--sm" aria-hidden="true">LR</span><strong>Lakshmi Rao</strong><span>Accounts</span></div>
+        <ul>
+          <li><div class="xz-org__card"><span class="xz-avatar xz-avatar--sm" aria-hidden="true">SP</span><strong>Sanjay Patel</strong><span>Fees desk</span></div></li>
+        </ul>
+      </li>
+    </ul>
+  </li>
+</ul>
+```
+
+| Class or attribute | What it does |
+| --- | --- |
+| `xz-org` + `data-xz-org` | On the top `ul`, with an `aria-label`. Each `li` holds a card and, for a person with a team, a nested `ul`. |
+| `xz-org__card` | The person: an `xz-avatar`, the name in `strong` and the role in a `span`. `is-you` or `aria-current` marks one. |
+| `xz-org__toggle` | Added by the script to each card with a team: how many report to them, and a button to fold the team away. |
+| `li data-collapsed` | Starts that team folded. |
+| `xz:toggle` | Fires on the `li` with `open`. |
+
+Wide trees scroll sideways. For a large company, show one or two levels and link each card to that person's own chart.
+
+---
+
 # Carousel
 
 Components › Media. Page with live previews: https://xsenze-ui.vercel.app/docs/components/carousel.html
@@ -6549,12 +6755,39 @@ Wrap a normal select in `data-xz-combobox`. Without script it stays a working se
 </div>
 ```
 
+## Multi-select
+
+Put a `select multiple` in the combobox to choose several items from a long list. The choices show as chips in the box, each with its own remove button; the list stays open while people pick, Enter or a click adds or removes the item under the cursor, and Backspace in the empty box removes the last chip. Each change is said aloud. The select keeps every choice, so the form posts them all, and without the script it is the browser's own multiple select.
+
+```html
+<div class="xz-field" style="max-width: 28rem">
+  <label class="xz-label" for="sel-skills">Skills taught</label>
+  <div data-xz-combobox data-empty="No skill matches.">
+    <select class="xz-select" id="sel-skills" name="skills" multiple aria-describedby="sel-skills-help">
+      <option value="">Search skills</option>
+      <option value="excel" selected>Excel</option>
+      <option value="tally" selected>Tally Prime</option>
+      <option value="gst">GST filing</option>
+      <option value="python">Python</option>
+      <option value="sql">SQL</option>
+      <option value="powerbi">Power BI</option>
+      <option value="english">Spoken English</option>
+      <option value="design">Graphic design</option>
+      <option value="marketing">Digital marketing</option>
+      <option value="accounts">Accounts basics</option>
+    </select>
+  </div>
+  <p class="xz-help" id="sel-skills-help">Choose all that apply.</p>
+</div>
+```
+
 | Class or attribute | What it does |
 | --- | --- |
 | `xz-select` | Styled native select. Sizes: `xz-select--sm`, `xz-select--lg`. |
 | `data-xz-combobox` | On a wrapper around the select. Turns it into a searchable list. |
 | `option value=""` | Its text becomes the combobox placeholder. |
 | `data-empty` | Message shown when nothing matches. |
+| `select multiple` | Inside `data-xz-combobox`: a multi-select, below. |
 | `change` event | Fires on the select when the choice changes. |
 
 ---
@@ -6834,6 +7067,31 @@ Add `data-xz-datepicker="range"` and a second hidden field. The first click sets
 </div>
 ```
 
+## Quick ranges
+
+Add `data-xz-presets` to a range and the calendar gets quick choices beside it: last 7 or 30 days, this month, last month, this quarter and India's April to March financial year. They sit in a column on wide screens and in a row that scrolls on phones. Name the ones you want, in order, or leave the value empty for a useful set.
+
+```html
+<div class="xz-field" style="max-width: 20rem">
+  <label class="xz-label" for="dp-report">Report period</label>
+  <div class="xz-datepicker" data-xz-datepicker="range" data-xz-presets="7d 30d month last-month quarter fy last-fy">
+    <div class="xz-input-group xz-input-group--action">
+      <input class="xz-input" id="dp-report" type="text" placeholder="DD/MM/YYYY – DD/MM/YYYY">
+      <button type="button" class="xz-input-group__action" aria-label="Choose dates"><i data-xz-icon="calendar-range" data-size="sm"></i></button>
+    </div>
+    <input type="hidden" name="report_from">
+    <input type="hidden" name="report_to">
+  </div>
+</div>
+```
+
+```html
+<div class="xz-datepicker" data-xz-datepicker="range" data-xz-inline data-xz-presets role="group" aria-label="Sales period">
+  <input type="hidden" name="sales_from">
+  <input type="hidden" name="sales_to">
+</div>
+```
+
 ## Calendar in the page
 
 Add `data-xz-inline` and the calendar is drawn in the page and stays open, with or without a text box: for booking pages and side panels. It takes the same values and keys as the date picker.
@@ -6864,6 +7122,7 @@ With `data-xz-datepicker="multiple"` each click adds or removes a day, such as t
 | `data-xz-inline` | Draws the calendar in the page, always open. The text box is optional. |
 | `data-xz-min`, `data-xz-max` | Earliest and latest allowed date, as YYYY-MM-DD. Days outside are struck through and cannot be chosen. |
 | `data-xz-week-start="0"` | Starts the week on Sunday. The default is Monday. |
+| `data-xz-presets` | On a range: quick choices beside the calendar. Any of `today`, `yesterday`, `7d`, `30d`, `90d`, `month`, `last-month`, `quarter`, `fy` and `last-fy`, in the order given; empty gives `7d 30d month last-month quarter fy`. The chosen one is pressed. |
 | `xz:date` event | Fires on the wrapper when the value changes. `event.detail` has `start` and `end`, or `dates` for several dates. |
 
 **Keyboard:** Down arrow in the field opens the calendar. Arrow keys move by day and week, Page Up and Page Down by month, Home and End to the ends of the week, Enter chooses, Escape closes.

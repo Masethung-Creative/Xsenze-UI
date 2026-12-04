@@ -10,10 +10,10 @@ Built and in the [changelog](https://xsenze-ui.vercel.app/docs/changelog.html#un
 
 - AI parts: reasoning, tool steps, citations, an approval card, and the AI label and summary, with streamed chat replies that show their reasoning and steps
 - The India pack: PAN, GSTIN, Aadhaar, IFSC and PIN fields, an address that fills in from the PIN code, UPI payment with its QR code, and a GST invoice
+- The data pack: a data grid for thousands of rows, a board and lists to put in order by drag or keyboard, a Gantt chart and an org chart; plus a multi-select and quick date ranges
 
 ## Next
 
-- Gantt chart and org chart
 - Templates: onboarding, profile, list and detail, search results and inbox
 - Receipts, and CSV import
 

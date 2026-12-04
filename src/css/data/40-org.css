@@ -1,0 +1,49 @@
+/* ---------- Org chart (data-xz-org) ----------
+   A tree of cards joined by lines from the top down; on narrow screens an indented list with lines at the start. */
+.xz-org, .xz-org ul { display: flex; justify-content: center; margin: 0; padding: 0; list-style: none; }
+/* The top card is centred with auto margins, so a tree wider than its box still scrolls to its start. */
+.xz-org { justify-content: flex-start; padding-block: var(--xz-space-2); overflow-x: auto; }
+.xz-org > li { margin-inline: auto; }
+.xz-org ul { position: relative; padding-block-start: var(--xz-space-5); }
+.xz-org li { position: relative; display: flex; flex-direction: column; align-items: center; padding: var(--xz-space-5) var(--xz-space-2) 0; }
+.xz-org > li { padding-block-start: 0; }
+/* The lines: across the top of each group of children, and down to each card. */
+.xz-org li::before, .xz-org li::after { content: ""; position: absolute; top: 0; width: 50%; height: var(--xz-space-5); border-block-start: 1px solid var(--xz-border-strong); }
+.xz-org li::before { inset-inline-start: 0; }
+.xz-org li::after { inset-inline-end: 0; }
+.xz-org li::after { border-inline-start: 1px solid var(--xz-border-strong); inset-inline-end: auto; inset-inline-start: 50%; }
+.xz-org li:first-child::before, .xz-org li:last-child::after { border-block-start: 0; }
+.xz-org li:only-child::before { display: none; }
+.xz-org li:only-child::after { border-block-start: 0; }
+.xz-org li:last-child::before { border-inline-end: 1px solid var(--xz-border-strong); border-start-end-radius: var(--xz-radius-sm); width: 50%; }
+.xz-org li:first-child::after { border-start-start-radius: var(--xz-radius-sm); }
+.xz-org > li::before, .xz-org > li::after { display: none; }
+.xz-org ul::before { content: ""; position: absolute; top: 0; inset-inline-start: 50%; height: var(--xz-space-5); border-inline-start: 1px solid var(--xz-border-strong); }
+.xz-org__card { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0 var(--xz-space-2); min-width: 11rem; max-width: 15rem; padding: var(--xz-space-2) var(--xz-space-3); background: var(--xz-surface); border: 1px solid var(--xz-border); border-radius: var(--xz-radius-control); text-align: start; }
+.xz-org__card > .xz-avatar { grid-row: span 2; }
+.xz-org__card strong { overflow: hidden; font-size: var(--xz-font-size-sm); text-overflow: ellipsis; white-space: nowrap; }
+.xz-org__card span:not(.xz-avatar):not(.xz-badge) { overflow: hidden; color: var(--xz-text-muted); font-size: var(--xz-font-size-xs); text-overflow: ellipsis; white-space: nowrap; }
+.xz-org__card.is-you, .xz-org__card[aria-current] { border-color: var(--xz-accent); box-shadow: 0 0 0 1px var(--xz-accent); }
+.xz-org__toggle { position: absolute; bottom: -0.75rem; inset-inline-start: 50%; translate: -50% 0; z-index: 1; display: inline-flex; align-items: center; gap: 2px; height: 1.5rem; padding: 0 var(--xz-space-2); background: var(--xz-surface); border: 1px solid var(--xz-border-strong); border-radius: var(--xz-radius-full); color: var(--xz-text-muted); font: inherit; font-size: var(--xz-font-size-xs); font-variant-numeric: tabular-nums; cursor: pointer; }
+[dir="rtl"] .xz-org__toggle { translate: 50% 0; }
+.xz-org__toggle:hover { color: var(--xz-text); border-color: var(--xz-text); }
+.xz-org__toggle:focus-visible { outline: 2px solid var(--xz-focus); outline-offset: 2px; }
+.xz-org__toggle svg { transition: rotate var(--xz-duration-fast) var(--xz-ease-out); }
+.xz-org__toggle[aria-expanded="false"] svg { rotate: -90deg; }
+.xz-org ul[hidden] { display: none; }
+
+/* Narrow screens: an indented list, with a line down each team and a tick to each card. */
+@media (max-width: 40rem) {
+  .xz-org, .xz-org ul { display: grid; justify-content: stretch; }
+  .xz-org > li { margin-inline: 0; }
+  .xz-org ul { padding-block-start: 0; padding-inline-start: 1.5rem; }
+  .xz-org li { align-items: stretch; padding: var(--xz-space-2) 0 0; }
+  .xz-org ul > li::before, .xz-org ul > li::after { content: ""; display: block; position: absolute; inset-inline-start: -0.875rem; width: 0.875rem; height: auto; border: 0; border-radius: 0; }
+  .xz-org ul > li::before { top: 0; bottom: 0; border-inline-start: 1px solid var(--xz-border-strong); }
+  .xz-org ul > li:last-child::before { bottom: auto; height: calc(var(--xz-space-2) + 1.5rem); }
+  .xz-org ul > li::after { top: calc(var(--xz-space-2) + 1.5rem); border-block-start: 1px solid var(--xz-border-strong); }
+  .xz-org ul::before, .xz-org > li::before, .xz-org > li::after { display: none; }
+  .xz-org__card { max-width: none; min-width: 0; }
+  .xz-org__toggle { position: static; grid-column: 3; grid-row: 1 / span 2; translate: none; }
+  .xz-org__card:has(.xz-org__toggle) { grid-template-columns: auto minmax(0, 1fr) auto; }
+}

@@ -1,0 +1,30 @@
+{
+ "name": "org-chart",
+ "type": "component",
+ "title": "Org chart",
+ "family": "Data",
+ "description": "Who reports to whom, as a tree of cards from the top down.",
+ "needs": [
+  "data"
+ ],
+ "docs": "https://xsenze-ui.vercel.app/docs/components/org-chart.html",
+ "markdown": "https://xsenze-ui.vercel.app/docs/components/org-chart.md",
+ "examples": [
+  {
+   "title": "Org chart",
+   "html": "<ul class=\"xz-org\" data-xz-org aria-label=\"Academy team\" style=\"width: 100%\">\n  <li>\n    <div class=\"xz-org__card\"><span class=\"xz-avatar xz-avatar--sm\" aria-hidden=\"true\">MI</span><strong>Meera Iyer</strong><span>Founder</span></div>\n    <ul>\n      <li>\n        <div class=\"xz-org__card\"><span class=\"xz-avatar xz-avatar--sm\" aria-hidden=\"true\">RV</span><strong>Rahul Verma</strong><span>Head of sales</span></div>\n        <ul>\n          <li><div class=\"xz-org__card\"><span class=\"xz-avatar xz-avatar--sm\" aria-hidden=\"true\">NJ</span><strong>Neha Joshi</strong><span>Counsellor</span></div></li>\n          <li><div class=\"xz-org__card\"><span class=\"xz-avatar xz-avatar--sm\" aria-hidden=\"true\">IK</span><strong>Imran Khan</strong><span>Counsellor</span></div></li>\n        </ul>\n      </li>\n      <li>\n        <div class=\"xz-org__card is-you\"><span class=\"xz-avatar xz-avatar--sm\" aria-hidden=\"true\">KS</span><strong>Kabir Singh</strong><span>Head of teaching</span></div>\n        <ul>\n          <li><div class=\"xz-org__card\"><span class=\"xz-avatar xz-avatar--sm\" aria-hidden=\"true\">PD</span><strong>Priya Das</strong><span>Trainer, Excel</span></div></li>\n          <li><div class=\"xz-org__card\"><span class=\"xz-avatar xz-avatar--sm\" aria-hidden=\"true\">JT</span><strong>Joseph Thomas</strong><span>Trainer, Python</span></div></li>\n          <li><div class=\"xz-org__card\"><span class=\"xz-avatar xz-avatar--sm\" aria-hidden=\"true\">HK</span><strong>Harpreet Kaur</strong><span>Trainer, English</span></div></li>\n        </ul>\n      </li>\n      <li data-collapsed>\n        <div class=\"xz-org__card\"><span class=\"xz-avatar xz-avatar--sm\" aria-hidden=\"true\">LR</span><strong>Lakshmi Rao</strong><span>Accounts</span></div>\n        <ul>\n          <li><div class=\"xz-org__card\"><span class=\"xz-avatar xz-avatar--sm\" aria-hidden=\"true\">SP</span><strong>Sanjay Patel</strong><span>Fees desk</span></div></li>\n        </ul>\n      </li>\n    </ul>\n  </li>\n</ul>"
+  }
+ ],
+ "guide": "# Org chart\n\nComponents › Data. Needs xsenze-data.min.css and xsenze-data.min.js as well as the main files. Page with live previews: https://xsenze-ui.vercel.app/docs/components/org-chart.html\n\nWho reports to whom, as a tree of cards from the top down. Write a nested list; the stylesheet draws the lines, and the script adds a button to fold away each person's team. On phones it becomes an indented list that reads top to bottom.\n\n```html\n<ul class=\"xz-org\" data-xz-org aria-label=\"Academy team\" style=\"width: 100%\">\n  <li>\n    <div class=\"xz-org__card\"><span class=\"xz-avatar xz-avatar--sm\" aria-hidden=\"true\">MI</span><strong>Meera Iyer</strong><span>Founder</span></div>\n    <ul>\n      <li>\n        <div class=\"xz-org__card\"><span class=\"xz-avatar xz-avatar--sm\" aria-hidden=\"true\">RV</span><strong>Rahul Verma</strong><span>Head of sales</span></div>\n        <ul>\n          <li><div class=\"xz-org__card\"><span class=\"xz-avatar xz-avatar--sm\" aria-hidden=\"true\">NJ</span><strong>Neha Joshi</strong><span>Counsellor</span></div></li>\n          <li><div class=\"xz-org__card\"><span class=\"xz-avatar xz-avatar--sm\" aria-hidden=\"true\">IK</span><strong>Imran Khan</strong><span>Counsellor</span></div></li>\n        </ul>\n      </li>\n      <li>\n        <div class=\"xz-org__card is-you\"><span class=\"xz-avatar xz-avatar--sm\" aria-hidden=\"true\">KS</span><strong>Kabir Singh</strong><span>Head of teaching</span></div>\n        <ul>\n          <li><div class=\"xz-org__card\"><span class=\"xz-avatar xz-avatar--sm\" aria-hidden=\"true\">PD</span><strong>Priya Das</strong><span>Trainer, Excel</span></div></li>\n          <li><div class=\"xz-org__card\"><span class=\"xz-avatar xz-avatar--sm\" aria-hidden=\"true\">JT</span><strong>Joseph Thomas</strong><span>Trainer, Python</span></div></li>\n          <li><div class=\"xz-org__card\"><span class=\"xz-avatar xz-avatar--sm\" aria-hidden=\"true\">HK</span><strong>Harpreet Kaur</strong><span>Trainer, English</span></div></li>\n        </ul>\n      </li>\n      <li data-collapsed>\n        <div class=\"xz-org__card\"><span class=\"xz-avatar xz-avatar--sm\" aria-hidden=\"true\">LR</span><strong>Lakshmi Rao</strong><span>Accounts</span></div>\n        <ul>\n          <li><div class=\"xz-org__card\"><span class=\"xz-avatar xz-avatar--sm\" aria-hidden=\"true\">SP</span><strong>Sanjay Patel</strong><span>Fees desk</span></div></li>\n        </ul>\n      </li>\n    </ul>\n  </li>\n</ul>\n```\n\n| Class or attribute | What it does |\n| --- | --- |\n| `xz-org` + `data-xz-org` | On the top `ul`, with an `aria-label`. Each `li` holds a card and, for a person with a team, a nested `ul`. |\n| `xz-org__card` | The person: an `xz-avatar`, the name in `strong` and the role in a `span`. `is-you` or `aria-current` marks one. |\n| `xz-org__toggle` | Added by the script to each card with a team: how many report to them, and a button to fold the team away. |\n| `li data-collapsed` | Starts that team folded. |\n| `xz:toggle` | Fires on the `li` with `open`. |\n\nWide trees scroll sideways. For a large company, show one or two levels and link each card to that person's own chart.\n",
+ "version": "0.15.0",
+ "files": {
+  "css": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.css",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze-data.min.css"
+  ],
+  "js": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.js",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze-data.min.js"
+  ]
+ }
+}

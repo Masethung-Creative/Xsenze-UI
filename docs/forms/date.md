@@ -40,6 +40,31 @@ Add `data-xz-datepicker="range"` and a second hidden field. The first click sets
 </div>
 ```
 
+## Quick ranges
+
+Add `data-xz-presets` to a range and the calendar gets quick choices beside it: last 7 or 30 days, this month, last month, this quarter and India's April to March financial year. They sit in a column on wide screens and in a row that scrolls on phones. Name the ones you want, in order, or leave the value empty for a useful set.
+
+```html
+<div class="xz-field" style="max-width: 20rem">
+  <label class="xz-label" for="dp-report">Report period</label>
+  <div class="xz-datepicker" data-xz-datepicker="range" data-xz-presets="7d 30d month last-month quarter fy last-fy">
+    <div class="xz-input-group xz-input-group--action">
+      <input class="xz-input" id="dp-report" type="text" placeholder="DD/MM/YYYY – DD/MM/YYYY">
+      <button type="button" class="xz-input-group__action" aria-label="Choose dates"><i data-xz-icon="calendar-range" data-size="sm"></i></button>
+    </div>
+    <input type="hidden" name="report_from">
+    <input type="hidden" name="report_to">
+  </div>
+</div>
+```
+
+```html
+<div class="xz-datepicker" data-xz-datepicker="range" data-xz-inline data-xz-presets role="group" aria-label="Sales period">
+  <input type="hidden" name="sales_from">
+  <input type="hidden" name="sales_to">
+</div>
+```
+
 ## Calendar in the page
 
 Add `data-xz-inline` and the calendar is drawn in the page and stays open, with or without a text box: for booking pages and side panels. It takes the same values and keys as the date picker.
@@ -70,6 +95,7 @@ With `data-xz-datepicker="multiple"` each click adds or removes a day, such as t
 | `data-xz-inline` | Draws the calendar in the page, always open. The text box is optional. |
 | `data-xz-min`, `data-xz-max` | Earliest and latest allowed date, as YYYY-MM-DD. Days outside are struck through and cannot be chosen. |
 | `data-xz-week-start="0"` | Starts the week on Sunday. The default is Monday. |
+| `data-xz-presets` | On a range: quick choices beside the calendar. Any of `today`, `yesterday`, `7d`, `30d`, `90d`, `month`, `last-month`, `quarter`, `fy` and `last-fy`, in the order given; empty gives `7d 30d month last-month quarter fy`. The chosen one is pressed. |
 | `xz:date` event | Fires on the wrapper when the value changes. `event.detail` has `start` and `end`, or `dates` for several dates. |
 
 **Keyboard:** Down arrow in the field opens the calendar. Arrow keys move by day and week, Page Up and Page Down by month, Home and End to the ends of the week, Enter chooses, Escape closes.

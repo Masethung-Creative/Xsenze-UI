@@ -201,6 +201,15 @@
 .xz-combobox__option[aria-selected="true"] { font-weight: var(--xz-font-weight-semibold); color: var(--xz-accent-text); }
 .xz-combobox__option[aria-selected="true"]::after { content: "✓"; }
 .xz-combobox__empty { padding: var(--xz-space-3); font-size: var(--xz-font-size-sm); color: var(--xz-text-muted); }
+/* Multi-select: the chosen items as chips, then the search box, in one box that grows a line at a time. */
+.xz-combobox__control { display: flex; flex-wrap: wrap; align-items: center; gap: var(--xz-space-1); height: auto; padding: var(--xz-space-1) var(--xz-space-2); cursor: text; }
+.xz-combobox__control:focus-within { border-color: var(--xz-focus); box-shadow: 0 0 0 1px var(--xz-focus); }
+.xz-combobox__chips { display: flex; flex-wrap: wrap; gap: var(--xz-space-1); margin: 0; padding: 0; list-style: none; }
+.xz-combobox__chips:empty { display: none; }
+.xz-combobox__chips .xz-chip { min-height: 1.75rem; padding-inline-start: var(--xz-space-2); font-size: var(--xz-font-size-xs); }
+.xz-combobox__search { flex: 1 1 6rem; min-width: 6rem; min-height: 1.75rem; padding: 0 var(--xz-space-1); background: transparent; border: 0; color: inherit; font: inherit; }
+.xz-combobox__search:focus { outline: none; }
+.xz-combobox__search::placeholder { color: var(--xz-text-subtle); opacity: 1; }
 
 @media (pointer: coarse) {
   .xz-input, .xz-select, .xz-input--sm, .xz-select--sm { min-height: var(--xz-control-touch); font-size: var(--xz-font-size-md); }

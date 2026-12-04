@@ -311,6 +311,8 @@ function hideTip() {
 }
 
 // ---------- searchable select (combobox) ----------
+// A <select multiple> inside makes a multi-select: the choices show as chips in the box, the list stays open while
+// people pick, Backspace in the empty box removes the last chip, and the select posts every choice.
 function initComboboxes(root) {
   for (const box of $$('[data-xz-combobox]', root)) {
     if (box.xzReady) continue;
@@ -318,7 +320,9 @@ function initComboboxes(root) {
     if (!select) continue;
     box.xzReady = true;
     box.classList.add('xz-combobox');
-    const options = $$('option', select).filter((o) => o.value !== '').map((o) => ({ value: o.value, label: o.textContent.trim() }));
+    const multi = select.multiple;
+    const options = $$('option', select).filter((o) => o.value !== '').map((o) => ({ value: o.value, label: o.textContent.trim(), opt: o }));
+    const picked = (o) => (multi ? o.opt.selected : o.value === select.value);
     const placeholder = $('option[value=""]', select)?.textContent.trim() || box.getAttribute('data-placeholder') || 'Search';
     const input = document.createElement('input');
     const list = document.createElement('ul');
@@ -340,10 +344,38 @@ function initComboboxes(root) {
     }
     for (const a of ['aria-describedby', 'aria-invalid', 'aria-label']) if (select.hasAttribute(a)) input.setAttribute(a, select.getAttribute(a));
     input.disabled = select.disabled;
-    input.value = select.selectedOptions[0]?.value ? select.selectedOptions[0].textContent.trim() : '';
+    input.value = !multi && select.selectedOptions[0]?.value ? select.selectedOptions[0].textContent.trim() : '';
     select.hidden = true;
     select.tabIndex = -1;
-    box.append(input, list);
+    let chips = null;
+    let said = null;
+    if (multi) {
+      // The chips and the search box sit together in one bordered box.
+      const control = Object.assign(document.createElement('div'), { className: `${input.className.replace(' xz-select', '')} xz-combobox__control` });
+      chips = Object.assign(document.createElement('ul'), { className: 'xz-combobox__chips' });
+      chips.setAttribute('aria-label', 'Chosen');
+      said = Object.assign(document.createElement('span'), { className: 'xz-sr-only' });
+      said.setAttribute('aria-live', 'polite');
+      input.className = 'xz-combobox__search';
+      list.setAttribute('aria-multiselectable', 'true');
+      control.append(chips, input);
+      box.classList.add('xz-combobox--multiple');
+      box.append(control, list, said);
+      control.addEventListener('click', (e) => e.target === control && input.focus());
+      chips.addEventListener('click', (e) => {
+        const b = e.target.closest('[data-value]');
+        const o = b && options.find((x) => x.value === b.dataset.value);
+        if (o) choose(o);
+        input.focus();
+      });
+    } else box.append(input, list);
+    const drawChips = () => {
+      if (!multi) return;
+      const on = options.filter(picked);
+      chips.innerHTML = on.map((o) => `<li><span class="xz-chip">${esc(o.label)}<button type="button" class="xz-chip__remove" data-value="${esc(o.value)}" aria-label="Remove ${esc(o.label)}">${icon('x', { size: 'xs' })}</button></span></li>`).join('');
+      input.placeholder = on.length ? '' : placeholder;
+    };
+    drawChips();
 
     let active = -1;
     let shown = [];
@@ -359,14 +391,14 @@ function initComboboxes(root) {
       shown.forEach((o, i) => {
         const li = Object.assign(document.createElement('li'), { className: 'xz-combobox__option', textContent: o.label, id: `${list.id}-${i}` });
         li.setAttribute('role', 'option');
-        li.setAttribute('aria-selected', String(o.value === select.value));
+        li.setAttribute('aria-selected', String(picked(o)));
         li.addEventListener('mousedown', (e) => {
           e.preventDefault();
           choose(o);
         });
         list.append(li);
       });
-      setActive(shown.length ? Math.max(0, shown.findIndex((o) => o.value === select.value)) : -1);
+      setActive(shown.length ? Math.max(0, multi ? Math.min(active, shown.length - 1) : shown.findIndex(picked)) : -1);
     };
     const setActive = (i) => {
       active = i;
@@ -387,12 +419,25 @@ function initComboboxes(root) {
       input.removeAttribute('aria-activedescendant');
     };
     const choose = (o) => {
+      if (multi) {
+        o.opt.selected = !o.opt.selected;
+        said.textContent = `${o.label} ${o.opt.selected ? 'added' : 'removed'}`;
+        select.dispatchEvent(new Event('change', { bubbles: true }));
+        drawChips();
+        if (!list.hidden) {
+          const i = active;
+          input.value = '';
+          render('');
+          setActive(Math.min(i, shown.length - 1));
+        }
+        return;
+      }
       select.value = o.value;
       input.value = o.label;
       select.dispatchEvent(new Event('change', { bubbles: true }));
       close();
     };
-    input.addEventListener('focus', () => input.select());
+    input.addEventListener('focus', () => !multi && input.select());
     input.addEventListener('click', () => (list.hidden ? open() : close()));
     input.addEventListener('input', () => open(input.value));
     input.addEventListener('keydown', (e) => {
@@ -406,10 +451,14 @@ function initComboboxes(root) {
       } else if (e.key === 'Escape' && !list.hidden) {
         e.preventDefault();
         close();
+      } else if (multi && e.key === 'Backspace' && !input.value) {
+        const last = options.filter(picked).pop();
+        if (last) choose(last);
       }
     });
     input.addEventListener('blur', () => {
       close();
+      if (multi) return void (input.value = '');
       // Typed text that is not an option falls back to the current selection.
       const current = options.find((o) => o.value === select.value);
       if (!input.value.trim()) {

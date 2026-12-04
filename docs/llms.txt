@@ -9,7 +9,7 @@ Version 0.15.0. Add the main files from the CDN:
 <script src="https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.js" defer></script>
 ```
 
-Parts are plain HTML with `xz-` classes and `data-xz-` attributes; the script starts them when the page loads (call `Xsenze.init(root)` after adding markup later). Some parts need an optional pair of files as well, named in their entry: `xsenze-tools`, `xsenze-fx`, `xsenze-charts`, `xsenze-apps` or `xsenze-india`. Each link below is a Markdown copy of the part's page, with its markup and settings.
+Parts are plain HTML with `xz-` classes and `data-xz-` attributes; the script starts them when the page loads (call `Xsenze.init(root)` after adding markup later). Some parts need an optional pair of files as well, named in their entry: `xsenze-tools`, `xsenze-fx`, `xsenze-charts`, `xsenze-apps`, `xsenze-india` or `xsenze-data`. Each link below is a Markdown copy of the part's page, with its markup and settings.
 
 The same parts are JSON files in the registry (https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/registry/index.json lists them), and the kit's MCP server (`npx -y -p github:Masethung-Creative/Xsenze-UI#v0.15.0 xsenze mcp`) lets a coding tool search them, read them and check a page: https://xsenze-ui.vercel.app/docs/ai.html.
 
@@ -124,6 +124,10 @@ The same parts are JSON files in the registry (https://cdn.jsdelivr.net/gh/Maset
 - [Calendar](https://xsenze-ui.vercel.app/docs/components/calendar.md): It lives in the apps files, with the chat and the quiz: load xsenze-apps.min.css after the main stylesheet and xsenze-apps.min.js after the main script, on the pages that use it. (Apps file)
 - [Timeline](https://xsenze-ui.vercel.app/docs/components/timeline.md): What happened, in order: a learner's activity, an application's progress, an order's history.
 - [Tree view](https://xsenze-ui.vercel.app/docs/components/tree-view.md): It lives in the apps files, with the chat and the quiz: load xsenze-apps.min.css after the main stylesheet and xsenze-apps.min.js after the main script, on the pages that use it. (Apps file)
+- [Data grid](https://xsenze-ui.vercel.app/docs/components/data-grid.md): A spreadsheet-like grid for thousands of rows: only the rows on screen are drawn, so scrolling 5,000 learners stays smooth. (Data file)
+- [Board and lists in order](https://xsenze-ui.vercel.app/docs/components/board.md): Cards in columns to move from stage to stage, such as enquiries from "To call" to "Enrolled", and lists to put in order, such as the lessons of a course. (Data file)
+- [Gantt chart](https://xsenze-ui.vercel.app/docs/components/gantt.md): Tasks on a time line: when each starts and ends, how much is done, which task waits for which, and where today falls. (Data file)
+- [Org chart](https://xsenze-ui.vercel.app/docs/components/org-chart.md): Who reports to whom, as a tree of cards from the top down. (Data file)
 
 ### Media
 
