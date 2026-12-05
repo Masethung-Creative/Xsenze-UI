@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Screens: working together · Xsenze UI Kit</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../../dist/xsenze.min.css">
+<link rel="stylesheet" href="../../dist/xsenze-data.min.css">
+<link rel="stylesheet" href="../../dist/xsenze-work.min.css">
+<script src="../../dist/xsenze.min.js" defer></script>
+<script src="../../dist/xsenze-data.min.js" defer></script>
+<script src="../../dist/xsenze-work.min.js" defer></script>
+</head>
+<body>
+<!-- Screen library: working together. They need the work file (and the data file for the shared styles).
+     Each part between its section comments has its own page in the docs, with a live preview and its code. -->
+
+<!-- section:idea-board -->
+<div class="xz-container" style="padding-block: var(--xz-space-8)">
+  <div class="xz-stack xz-gap-6">
+    <div class="xz-page-header">
+      <div><h1 class="xz-page-header__title">Ideas</h1><p class="xz-page-header__text">Bus company · ideas from drivers, conductors and the depot</p></div>
+      <div class="xz-page-header__actions"><button class="xz-btn xz-btn--primary" type="button"><i data-xz-icon="plus" data-size="sm"></i>Share an idea</button></div>
+    </div>
+    <div class="xz-row xz-row--between" style="gap: var(--xz-space-3)">
+      <div class="xz-segmented" role="radiogroup" aria-label="Sort ideas" data-xz-vote-sort="#ib-list"><label><input type="radio" name="ib-sort" value="top" checked><span>Top</span></label><label><input type="radio" name="ib-sort" value="new"><span>New</span></label></div>
+      <div class="xz-row"><select class="xz-select" aria-label="Status" style="width: auto"><option>Any status</option><option>New</option><option>Looking at it</option><option>Planned</option><option>Done</option></select><select class="xz-select" aria-label="Area" style="width: auto"><option>All areas</option><option>Routes</option><option>Tickets</option><option>Depot</option><option>Safety</option></select></div>
+    </div>
+    <div class="xz-grid" style="align-items: start">
+      <ol class="xz-stack xz-gap-3 xz-col-12 xz-col-lg-8" id="ib-list" style="margin: 0; padding: 0; list-style: none">
+        <li data-date="2026-11-12"><article class="xz-idea"><button class="xz-vote xz-vote--stack" type="button" data-xz-vote="screen-ib-1"><i data-xz-icon="arrow-up"></i><span class="xz-vote__count">214</span></button><div class="xz-idea__body"><h2 class="xz-idea__title">UPI on every conductor's ticket machine</h2><p class="xz-idea__text">Half the change problems on route 335E would go away. The machines on two depots already take it.</p><div class="xz-idea__meta"><span class="xz-badge xz-badge--success">Planned</span><span><i data-xz-icon="tag"></i>Tickets</span><span><i data-xz-icon="message-square"></i>36</span><span>Shivakumar, conductor · 12 Nov</span></div></div></article></li>
+        <li data-date="2026-12-03"><article class="xz-idea"><button class="xz-vote xz-vote--stack" type="button" data-xz-vote="screen-ib-2"><i data-xz-icon="arrow-up"></i><span class="xz-vote__count">58</span></button><div class="xz-idea__body"><h2 class="xz-idea__title">Shade and water at the Silk Board stop</h2><p class="xz-idea__text">People wait 20 minutes in the sun at peak hour. A roof and a water cooler would do.</p><div class="xz-idea__meta"><span class="xz-badge xz-badge--info">Looking at it</span><span><i data-xz-icon="tag"></i>Routes</span><span><i data-xz-icon="message-square"></i>9</span><span>Mary D'Souza, depot · 3 Dec</span></div></div></article></li>
+        <li data-date="2026-11-25"><article class="xz-idea"><button class="xz-vote xz-vote--stack" type="button" data-xz-vote="screen-ib-3"><i data-xz-icon="arrow-up"></i><span class="xz-vote__count">121</span></button><div class="xz-idea__body"><h2 class="xz-idea__title">Live bus position in Kannada and English</h2><p class="xz-idea__text">The app shows English only, and many of our riders read Kannada first.</p><div class="xz-idea__meta"><span class="xz-badge xz-badge--success">Planned</span><span><i data-xz-icon="tag"></i>Routes</span><span><i data-xz-icon="message-square"></i>22</span><span>Yamuna H., control room · 25 Nov</span></div></div></article></li>
+        <li data-date="2026-12-05"><article class="xz-idea"><button class="xz-vote xz-vote--stack" type="button" data-xz-vote="screen-ib-4"><i data-xz-icon="arrow-up"></i><span class="xz-vote__count">7</span></button><div class="xz-idea__body"><h2 class="xz-idea__title">Rest room at the Electronic City terminus</h2><p class="xz-idea__text">Drivers on the night run have nowhere to sit between trips.</p><div class="xz-idea__meta"><span class="xz-badge">New</span><span><i data-xz-icon="tag"></i>Depot</span><span><i data-xz-icon="message-square"></i>2</span><span>Pradeep N., driver · yesterday</span></div></div></article></li>
+      </ol>
+      <aside class="xz-stack xz-gap-4 xz-col-12 xz-col-lg-4">
+        <div class="xz-card"><div class="xz-card__body xz-stack xz-gap-3">
+          <h2 style="margin: 0; font-size: var(--xz-font-size-md)">How ideas move</h2>
+          <ol class="xz-milestones" aria-label="Stages of an idea">
+            <li class="is-done"><span class="xz-milestones__dot"></span><span class="xz-milestones__name">New</span><span class="xz-milestones__date">38</span></li>
+            <li class="is-done"><span class="xz-milestones__dot"></span><span class="xz-milestones__name">Looking at it</span><span class="xz-milestones__date">12</span></li>
+            <li class="is-next"><span class="xz-milestones__dot"></span><span class="xz-milestones__name">Planned</span><span class="xz-milestones__date">6</span></li>
+            <li><span class="xz-milestones__dot"></span><span class="xz-milestones__name">Done</span><span class="xz-milestones__date">19</span></li>
+          </ol>
+        </div></div>
+        <div class="xz-card"><div class="xz-card__body xz-stack xz-gap-2"><h2 style="margin: 0; font-size: var(--xz-font-size-md)">You have 3 votes left this month</h2><p class="xz-small xz-text-muted" style="margin: 0">Votes come back on the 1st. Spend them on what would help riders most.</p></div></div>
+      </aside>
+    </div>
+  </div>
+</div>
+<!-- /section:idea-board -->
+
+<!-- section:share-dialog -->
+<div class="xz-container" style="padding-block: var(--xz-space-8)">
+  <section class="xz-card" style="max-width: 34rem; margin-inline: auto; box-shadow: 0 24px 48px -24px var(--xz-shadow-color)" aria-labelledby="sh-title">
+    <div class="xz-card__body xz-stack xz-gap-5">
+      <div class="xz-row xz-row--nowrap xz-row--between" style="align-items: start"><h1 id="sh-title" style="margin: 0; font-size: var(--xz-font-size-lg)">Share “Monsoon menu costing”</h1><button class="xz-btn xz-btn--ghost xz-btn--icon xz-btn--sm" type="button" aria-label="Close"><i data-xz-icon="x" data-size="sm"></i></button></div>
+      <form class="xz-row" style="gap: var(--xz-space-2); align-items: start" action="#" method="post" onsubmit="return false">
+        <div style="flex: 1 1 14rem; min-width: 0" data-xz-combobox="people" data-empty="Nobody by that name. Type an email to invite them.">
+          <select class="xz-select" multiple name="invite" aria-label="Add people">
+            <option value="">Add people or email</option>
+            <option value="gopal" data-meta="Head chef, Indiranagar">Gopal Krishnan</option>
+            <option value="sneha" data-meta="Purchase">Sneha Reddy</option>
+            <option value="wasim" data-meta="Kitchen, Koramangala">Wasim Akram Khan</option>
+            <option value="lata" data-meta="Accounts">Lata Hegde</option>
+          </select>
+        </div>
+        <select class="xz-select" aria-label="Access for new people" style="width: auto"><option>Can view</option><option selected>Can comment</option><option>Can edit</option></select>
+        <button class="xz-btn xz-btn--primary" type="submit">Invite</button>
+      </form>
+      <div class="xz-stack xz-gap-1">
+        <h2 class="xz-small xz-text-muted" style="margin: 0; font-weight: var(--xz-font-weight-semibold)">People with access</h2>
+        <ul class="xz-stack" style="margin: 0; padding: 0; list-style: none; gap: 0">
+          <li class="xz-row xz-row--between" style="padding-block: var(--xz-space-2)"><span class="xz-row xz-row--nowrap"><span class="xz-avatar xz-avatar--round xz-avatar--accent" aria-hidden="true">AM</span><span>Ananya Murthy (you)<br><small class="xz-text-muted">ananya@example.com</small></span></span><span class="xz-small xz-text-muted">Owner</span></li>
+          <li class="xz-row xz-row--between" style="padding-block: var(--xz-space-2)"><span class="xz-row xz-row--nowrap"><span class="xz-avatar xz-avatar--round" aria-hidden="true">GK</span><span>Gopal Krishnan<br><small class="xz-text-muted">Head chef, Indiranagar</small></span></span><select class="xz-select xz-select--sm" aria-label="Access for Gopal Krishnan" style="width: auto"><option>Can view</option><option>Can comment</option><option selected>Can edit</option><option>Remove</option></select></li>
+          <li class="xz-row xz-row--between" style="padding-block: var(--xz-space-2)"><span class="xz-row xz-row--nowrap"><span class="xz-avatar xz-avatar--round" aria-hidden="true">LH</span><span>Lata Hegde<br><small class="xz-text-muted">Accounts</small></span></span><select class="xz-select xz-select--sm" aria-label="Access for Lata Hegde" style="width: auto"><option selected>Can view</option><option>Can comment</option><option>Can edit</option><option>Remove</option></select></li>
+          <li class="xz-row xz-row--between" style="padding-block: var(--xz-space-2)"><span class="xz-row xz-row--nowrap"><span class="xz-avatar xz-avatar--round" aria-hidden="true"><i data-xz-icon="mail" data-size="sm"></i></span><span>vendor@freshfarms.example<br><small class="xz-text-muted">Invited · not opened yet</small></span></span><button class="xz-btn xz-btn--link xz-btn--sm" type="button">Resend</button></li>
+        </ul>
+      </div>
+      <div class="xz-stack xz-gap-2">
+        <h2 class="xz-small xz-text-muted" style="margin: 0; font-weight: var(--xz-font-weight-semibold)">Anyone with the link</h2>
+        <div class="xz-row xz-row--nowrap" style="gap: var(--xz-space-3)"><span class="xz-avatar xz-avatar--round" aria-hidden="true"><i data-xz-icon="building-2" data-size="sm"></i></span><select class="xz-select" aria-label="Who can open the link" style="flex: 1"><option>Only people added above</option><option selected>Anyone at the restaurant group</option><option>Anyone, no sign-in</option></select></div>
+      </div>
+      <div class="xz-row xz-row--between" style="padding-block-start: var(--xz-space-4); border-block-start: 1px solid var(--xz-border)">
+        <button class="xz-btn" type="button" data-xz-copy="https://example.com/s/monsoon-costing"><i data-xz-icon="link" data-size="sm"></i>Copy link</button>
+        <button class="xz-btn xz-btn--primary" type="button">Done</button>
+      </div>
+    </div>
+  </section>
+</div>
+<!-- /section:share-dialog -->
+
+<!-- section:team-feed -->
+<div class="xz-container" style="padding-block: var(--xz-space-8)">
+  <div class="xz-grid" style="align-items: start">
+    <div class="xz-stack xz-gap-5 xz-col-12 xz-col-lg-8">
+      <div class="xz-page-header">
+        <div><h1 class="xz-page-header__title">Team news</h1><p class="xz-page-header__text">Hotel, Udaipur · front office, kitchen and housekeeping</p></div>
+        <div class="xz-page-header__actions">
+          <div class="xz-presence" data-xz-presence data-max="4"><span class="xz-presence__faces"><span class="xz-avatar xz-avatar--sm xz-avatar--round" data-name="Bhavna Rathore">BR</span><span class="xz-avatar xz-avatar--sm xz-avatar--round" data-name="Imtiaz Ali">IA</span><span class="xz-avatar xz-avatar--sm xz-avatar--round" data-name="Kailash Meena" data-state="typing">KM</span><span class="xz-avatar xz-avatar--sm xz-avatar--round" data-name="Chetna Joshi">CJ</span><span class="xz-avatar xz-avatar--sm xz-avatar--round" data-name="Rohit Paliwal" data-state="idle">RP</span></span><span class="xz-presence__text"></span></div>
+        </div>
+      </div>
+      <datalist id="tf-people">
+        <option value="bhavna" data-meta="Front office">Bhavna Rathore</option>
+        <option value="imtiaz" data-meta="Kitchen">Imtiaz Ali</option>
+        <option value="kailash" data-meta="Housekeeping">Kailash Meena</option>
+        <option value="chetna" data-meta="Guest relations">Chetna Joshi</option>
+        <option value="rohit" data-meta="Maintenance">Rohit Paliwal</option>
+      </datalist>
+      <form class="xz-card" action="#" method="post" onsubmit="return false"><div class="xz-card__body xz-stack xz-gap-3">
+        <label class="xz-sr-only" for="tf-post">Write a post</label>
+        <textarea class="xz-textarea" id="tf-post" rows="2" data-xz-mention="#tf-people" placeholder="Share an update. Type @ to mention someone."></textarea>
+        <div class="xz-row xz-row--between"><div class="xz-row"><button class="xz-btn xz-btn--ghost xz-btn--icon xz-btn--sm" type="button" aria-label="Add a photo"><i data-xz-icon="image" data-size="sm"></i></button><button class="xz-btn xz-btn--ghost xz-btn--icon xz-btn--sm" type="button" aria-label="Attach a file"><i data-xz-icon="paperclip" data-size="sm"></i></button></div><button class="xz-btn xz-btn--primary xz-btn--sm" type="submit">Post</button></div>
+      </div></form>
+      <article class="xz-card" style="border-color: var(--xz-warning-border)"><div class="xz-card__body xz-stack xz-gap-3">
+        <div class="xz-row xz-row--between"><span class="xz-row xz-row--nowrap"><span class="xz-avatar xz-avatar--round xz-avatar--accent" aria-hidden="true">GM</span><span><b>General manager</b><br><small class="xz-text-muted">Pinned · 2 days ago</small></span></span><span class="xz-badge xz-badge--warning"><i data-xz-icon="flag" data-size="xs"></i>Announcement</span></div>
+        <h2 style="margin: 0; font-size: var(--xz-font-size-lg)">Wedding season: 3 weddings from 12 to 18 December</h2>
+        <p style="margin: 0">All leave in that week is on hold. The banquet team gets two extra hands from the Jaipur property; <a class="xz-mention" href="#">@Bhavna Rathore</a> has the rota.</p>
+        <div class="xz-row"><span class="xz-small xz-text-muted">Read by 46 of 52</span><button class="xz-btn xz-btn--sm" type="button"><i data-xz-icon="check" data-size="sm"></i>Got it</button></div>
+      </div></article>
+      <article class="xz-card"><div class="xz-card__body xz-stack xz-gap-3">
+        <div class="xz-row xz-row--nowrap"><span class="xz-avatar xz-avatar--round" aria-hidden="true">IA</span><span><b>Imtiaz Ali</b> · Kitchen<br><small class="xz-text-muted">Today, 9:20 am</small></span></div>
+        <p style="margin: 0">New breakfast counter for dal baati is ready. Thanks <a class="xz-mention" href="#">@Rohit Paliwal</a> for the gas line over the weekend.</p>
+        <div class="xz-row"><button class="xz-vote" type="button" data-xz-vote="screen-tf-1" data-label="Imtiaz's post"><i data-xz-icon="thumbs-up"></i><span class="xz-vote__count">23</span></button><button class="xz-btn xz-btn--ghost xz-btn--sm" type="button"><i data-xz-icon="message-square" data-size="sm"></i>4 replies</button></div>
+      </div></article>
+      <article class="xz-card"><div class="xz-card__body xz-stack xz-gap-3">
+        <div class="xz-row xz-row--nowrap"><span class="xz-avatar xz-avatar--round" aria-hidden="true">CJ</span><span><b>Chetna Joshi</b> · Guest relations<br><small class="xz-text-muted">Yesterday, 6:05 pm</small></span></div>
+        <p style="margin: 0">A guest from room 214 wrote to say Kailash found her grandmother's ring in the laundry and brought it back the same hour. 🙏</p>
+        <div class="xz-row"><button class="xz-vote" type="button" data-xz-vote="screen-tf-2" data-label="Chetna's post" aria-pressed="true"><i data-xz-icon="thumbs-up"></i><span class="xz-vote__count">61</span></button><button class="xz-btn xz-btn--ghost xz-btn--sm" type="button"><i data-xz-icon="message-square" data-size="sm"></i>12 replies</button></div>
+      </div></article>
+    </div>
+    <aside class="xz-stack xz-gap-4 xz-col-12 xz-col-lg-4">
+      <div class="xz-card"><div class="xz-card__body xz-stack xz-gap-3">
+        <h2 style="margin: 0; font-size: var(--xz-font-size-md)">This week</h2>
+        <ul class="xz-stack xz-gap-2" style="margin: 0; padding: 0; list-style: none">
+          <li class="xz-small"><b>Tue</b> · Fire drill, 11 am, all floors</li>
+          <li class="xz-small"><b>Thu</b> · Rajasthani cooking class for guests</li>
+          <li class="xz-small"><b>Sat</b> · Pay day</li>
+        </ul>
+      </div></div>
+      <div class="xz-card"><div class="xz-card__body xz-stack xz-gap-3">
+        <h2 style="margin: 0; font-size: var(--xz-font-size-md)">Birthdays</h2>
+        <p class="xz-small" style="margin: 0">Kailash Meena turns 30 on Friday.</p>
+      </div></div>
+    </aside>
+  </div>
+</div>
+<!-- /section:team-feed -->
+
+<!-- section:audit-log -->
+<div class="xz-container" style="padding-block: var(--xz-space-8)">
+  <div class="xz-stack xz-gap-6">
+    <div class="xz-page-header">
+      <div><h1 class="xz-page-header__title">Audit log</h1><p class="xz-page-header__text">Payments company · every change to accounts, keys and money, kept for 7 years</p></div>
+      <div class="xz-page-header__actions"><button class="xz-btn" type="button"><i data-xz-icon="download" data-size="sm"></i>Export CSV</button></div>
+    </div>
+    <section class="xz-activity" data-xz-activity aria-label="Changes">
+      <div class="xz-activity__bar">
+        <select class="xz-select" style="width: auto" data-xz-activity-filter="person" aria-label="Who"><option value="">Anyone</option><option value="deepak">Deepak Saxena</option><option value="harini">Harini V.</option><option value="system">System</option></select>
+        <select class="xz-select" style="width: auto" data-xz-activity-filter="kind" aria-label="What"><option value="">Any change</option><option value="access">Access</option><option value="keys">Keys</option><option value="money">Money</option><option value="settings">Settings</option></select>
+        <select class="xz-select" style="width: auto" data-xz-activity-filter="since" aria-label="When"><option value="" selected>Any time</option><option value="1">Last day</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option></select>
+        <span class="xz-activity__count"></span>
+      </div>
+      <div class="xz-card"><div class="xz-card__body">
+        <ol class="xz-activity__days">
+          <li>
+            <h2 class="xz-activity__day">Saturday, 6 December</h2>
+            <ol class="xz-activity__items">
+              <li data-person="harini" data-kind="keys"><span class="xz-activity__icon xz-activity__icon--warning"><i data-xz-icon="key-round"></i></span><p class="xz-activity__text"><b>Harini V.</b> made a new live API key <code class="xz-code">pk_live_…9c2f</code> from <b>103.21.58.14</b>, Chennai</p><time datetime="2026-12-06T09:12">9:12 am</time></li>
+              <li data-person="system" data-kind="access"><span class="xz-activity__icon xz-activity__icon--danger"><i data-xz-icon="lock"></i></span><p class="xz-activity__text"><b>System</b> locked <b>ops-bot@</b> after 5 wrong passwords</p><time datetime="2026-12-06T03:47">3:47 am</time></li>
+            </ol>
+          </li>
+          <li>
+            <h2 class="xz-activity__day">Thursday, 4 December</h2>
+            <ol class="xz-activity__items">
+              <li data-person="deepak" data-kind="money settings"><span class="xz-avatar xz-avatar--sm xz-avatar--round" aria-hidden="true">DS</span><p class="xz-activity__text"><b>Deepak Saxena</b> changed the daily payout limit <span class="xz-activity__change"><del>₹5,00,000</del><i data-xz-icon="arrow-right"></i><ins>₹10,00,000</ins></span></p><time datetime="2026-12-04T15:30">3:30 pm</time></li>
+              <li data-person="deepak" data-kind="access"><span class="xz-avatar xz-avatar--sm xz-avatar--round" aria-hidden="true">DS</span><p class="xz-activity__text"><b>Deepak Saxena</b> changed <b>Harini V.</b>'s role <span class="xz-activity__change"><del>Developer</del><i data-xz-icon="arrow-right"></i><ins>Admin</ins></span></p><time datetime="2026-12-04T15:22">3:22 pm</time></li>
+            </ol>
+          </li>
+          <li>
+            <h2 class="xz-activity__day">Monday, 1 December</h2>
+            <ol class="xz-activity__items">
+              <li data-person="harini" data-kind="settings"><span class="xz-avatar xz-avatar--sm xz-avatar--round" aria-hidden="true">HV</span><p class="xz-activity__text"><b>Harini V.</b> turned on two-step sign-in for everyone</p><time datetime="2026-12-01T11:00">11:00 am</time></li>
+            </ol>
+          </li>
+          <li>
+            <h2 class="xz-activity__day">Thursday, 20 November</h2>
+            <ol class="xz-activity__items">
+              <li data-person="system" data-kind="keys"><span class="xz-activity__icon xz-activity__icon--info"><i data-xz-icon="refresh-cw"></i></span><p class="xz-activity__text"><b>System</b> rotated the webhook signing secret, as planned every 90 days</p><time datetime="2026-11-20T00:00">12:00 am</time></li>
+            </ol>
+          </li>
+        </ol>
+        <p class="xz-activity__empty" hidden>Nothing changed that matches. Try a longer time.</p>
+      </div></div>
+    </section>
+  </div>
+</div>
+<!-- /section:audit-log -->
+
+</body>
+</html>

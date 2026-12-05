@@ -277,7 +277,7 @@ The markup comes from the same templates as these docs, with pictures linked fro
 | `xsenze-apps.min.css`, `xsenze-apps.min.js` | Chat, quiz, lesson player, attendance grid, swipe actions, pull to refresh, calendar month view, tree view and rich text editor. Optional: load the stylesheet after the main one and the script after the main script, only on pages that use them. `xsenze-apps.css` and `xsenze-apps.esm.js` are the full and module versions. |
 | `xsenze-india.min.css`, `xsenze-india.min.js` | PAN, GSTIN, Aadhaar, IFSC and PIN fields, the states list, the address with PIN lookup, UPI payment with its QR code, and the GST invoice. Optional: load the stylesheet after the main one and the script after the main script. `xsenze-india.css` and `xsenze-india.esm.js` are the full and module versions. |
 | `xsenze-data.min.css`, `xsenze-data.min.js` | The data grid, the board and lists to put in order, the Gantt chart and the org chart. Optional: load the stylesheet after the main one and the script after the main script. `xsenze-data.css` and `xsenze-data.esm.js` are the full and module versions. |
-| `xsenze-work.min.css`, `xsenze-work.min.js` | Parts of work software: the task panel, totals for backlogs and sprints, roadmaps and goals, timesheets, a time tracker, permissions, an approval chain, shifts and load. Optional: load the stylesheet after the main one and the script after the main script. `xsenze-work.css` and `xsenze-work.esm.js` are the full and module versions. |
+| `xsenze-work.min.css`, `xsenze-work.min.js` | Parts of work software: the task panel, totals for backlogs and sprints, roadmaps and goals, timesheets, a time tracker, permissions, an approval chain, shifts and load, mentions, an activity log, votes and presence. Optional: load the stylesheet after the main one and the script after the main script. `xsenze-work.css` and `xsenze-work.esm.js` are the full and module versions. |
 | `xsenze-icons.min.js` | Every icon (over two thousand) by name, beyond the common ones in the main script. Optional and large (about 94 KB gzipped): load it only where you need it, before or after the main script. `xsenze-icons.esm.js` is the module version. |
 | `icons/` | Every icon as its own SVG file, with `tags.json` (the words each is known by) and the icons' licence. |
 | `xsenze-tools.min.css`, `xsenze-tools.min.js` | The [tools](https://xsenze-ui.vercel.app/docs/tools.html): panels, split view, menu bar, dual list, readouts, colour and maths. Optional: load both after the main files, only on pages that use them. `xsenze-tools.css` and `xsenze-tools.esm.js` are the readable and module versions. |
@@ -902,6 +902,7 @@ Built and in the [changelog](https://xsenze-ui.vercel.app/docs/changelog.html#un
 - The India pack: PAN, GSTIN, Aadhaar, IFSC and PIN fields, an address that fills in from the PIN code, UPI payment with its QR code, and a GST invoice
 - The data pack: a data grid for thousands of rows, a board and lists to put in order by drag or keyboard, a Gantt chart and an org chart; plus a multi-select and quick date ranges
 - Less script where the browser can do the work: panels that stay beside their button as the page scrolls, a select whose list is styled and can show icons, content that rises into view as it scrolls, parts that fit the box they are in, and text boxes that grow
+- Working together: mentions with @ in any language, an activity log and audit trail, votes and presence; screens for ideas, sharing, a team feed and an audit log
 - Time and people: a timesheet, a time tracker, a permissions grid, an approval chain, shifts and load; screens for tracked time, rosters, capacity, a people directory, expense claims and roles
 - The work pack: a task panel, a backlog that totals its points, sprints with a burndown, a roadmap, goals with key results and milestones; a people picker, and screens for projects, goals and planning
 - Diagrams and launch-page parts: a path diagram, a radial map, a top-to-bottom flow, a pause button for anything that moves by itself, a sign-up form, a welcome dialog, a toolbar, an editorial serif heading and big figures
@@ -7314,6 +7315,167 @@ Pieces for rosters and planning people's time. **Shifts** are blocks with their 
 | `xz-load`, `style="--load: 85"` | A cell coloured by how full, in per cent. Add `is-high` from about 80 (an edge, for nearly full), `is-over` past 100 and `is-free` for little or none. `xz-load-legend` is a key. |
 
 - **Accessibility:** write the shift, the per cent and the shortage in words, as above; the colours repeat what the words say. A gap with no words of its own needs a hidden line, as in the roster.
+
+---
+
+# Mentions
+
+Components › Work. Needs xsenze-work.min.css and xsenze-work.min.js as well as the main files. Page with live previews: https://xsenze-ui.vercel.app/docs/components/mentions.html
+
+
+Type `@` and the first letters of a name to bring someone into a conversation. A list opens under the caret with each person's face and team; the arrow keys move, Enter or Tab chooses and Escape closes. Names match from the start of any word, in any script, and while a Hindi, Tamil or other keyboard is still putting a word together, the list waits for it. It works in a plain text box and in an editable area, where the mention becomes a link that deletes as one piece.
+
+```html
+<datalist id="newsroom-people">
+  <option value="kavya" data-meta="City desk · Bengaluru">Kavya Ramesh</option>
+  <option value="arjun" data-meta="Photo desk">Arjun Bhat</option>
+  <option value="farzana" data-meta="Copy editor">Farzana Sheikh</option>
+  <option value="raghav" data-meta="Night editor">Raghav Iyer</option>
+  <option value="tsering" data-meta="Sports">Tsering Dolma</option>
+  <option value="priyanka" data-meta="Data and graphics">प्रियंका शर्मा</option>
+</datalist>
+<div class="xz-field" style="width: 100%; max-width: 34rem">
+  <label class="xz-label" for="mention-note">Note on the flood story</label>
+  <textarea class="xz-textarea" id="mention-note" rows="3" data-xz-mention="#newsroom-people" placeholder="Type @ to mention someone">Photos from Mahadevapura are in. </textarea>
+  <p class="xz-help">Try @ka, @ra or @प्रि.</p>
+</div>
+<div class="xz-field" style="width: 100%; max-width: 34rem">
+  <span class="xz-label" id="mention-rich-label">In an editable area</span>
+  <div class="xz-textarea" contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="mention-rich-label" data-xz-mention="#newsroom-people" style="min-height: 5rem">Can <a class="xz-mention" href="#" data-id="farzana" contenteditable="false">@Farzana Sheikh</a>&nbsp;check the headline before 9? </div>
+</div>
+```
+
+| Class or attribute | What it does |
+| --- | --- |
+| `data-xz-mention="#people"` | On a `textarea`, a text `input` or an element with `contenteditable`, such as the rich text editor's content. Points at the people. |
+| `datalist` of `option`s | One person each: `value` is their id, the text is their name, `data-meta` a line such as their team and `data-avatar` a photo (initials otherwise). |
+| `a.xz-mention` | A mention inside an editable area, with `data-id`. Use the class on your own links to mentions in posted text. |
+| `element.xzMention` | `people` (read or set an array of `{ id, name, meta, avatar }`), `search = async (query) => people` to ask your server as people type, `mentioned()` for the ids in the text, `close()`. |
+| `xz:mention` | Fires with `id`, `name` and `meta` when someone is chosen, so you can tell them. |
+
+- **Keyboard:** arrow up and down move through the list; Enter or Tab chooses; Escape closes and keeps what you typed. Backspace after a mention in an editable area removes the whole mention.
+- **Accessibility:** the field says the list is open and which person is chosen (`aria-expanded`, `aria-activedescendant`), and a polite message reads the number of matches and the chosen name.
+- **Languages:** nothing happens while an input method is composing; the list opens when the word is finished.
+
+---
+
+# Activity log
+
+Components › Work. Needs xsenze-work.min.css and xsenze-work.min.js as well as the main files. Page with live previews: https://xsenze-ui.vercel.app/docs/components/activity-log.html
+
+
+Who did what and when, grouped by day: changes show the old value struck through beside the new one, comments show as quotes, and anything new arrives at the top with a short glide. Filters for the person, the kind of change and how far back hide what does not match and any day left empty; times from the last week read as "2 hours ago" with the full date in a tooltip. Use it for an audit trail as well as for a feed of recent work.
+
+```html
+<section class="xz-activity" id="act-demo" data-xz-activity aria-labelledby="act-title" style="width: 100%; max-width: 40rem">
+  <div class="xz-activity__bar">
+    <h3 id="act-title" style="margin: 0; font-size: var(--xz-font-size-md)">Claim MC-20419 · two-wheeler, Pune</h3>
+  </div>
+  <div class="xz-activity__bar">
+    <select class="xz-select xz-select--sm" style="width: auto" data-xz-activity-filter="person" aria-label="Person"><option value="">Everyone</option><option value="nandini">Nandini Rao</option><option value="omkar">Omkar Jadhav</option><option value="system">System</option></select>
+    <select class="xz-select xz-select--sm" style="width: auto" data-xz-activity-filter="kind" aria-label="Kind of change"><option value="">All changes</option><option value="status">Status</option><option value="comment">Comments</option><option value="file">Files</option><option value="money">Amounts</option></select>
+    <span class="xz-activity__count"></span>
+  </div>
+  <ol class="xz-activity__days">
+    <li data-today>
+      <h4 class="xz-activity__day">Today</h4>
+      <ol class="xz-activity__items">
+        <li data-person="nandini" data-kind="status"><span class="xz-avatar xz-avatar--sm xz-avatar--round" aria-hidden="true">NR</span><p class="xz-activity__text"><b>Nandini Rao</b> changed status <span class="xz-activity__change"><del>Survey done</del><i data-xz-icon="arrow-right"></i><ins>Approved</ins></span></p><time datetime="2026-12-06T10:42">10:42 am</time></li>
+        <li data-person="nandini" data-kind="money"><span class="xz-avatar xz-avatar--sm xz-avatar--round" aria-hidden="true">NR</span><p class="xz-activity__text"><b>Nandini Rao</b> changed the amount to pay <span class="xz-activity__change"><del>₹18,400</del><i data-xz-icon="arrow-right"></i><ins>₹16,950</ins></span></p><time datetime="2026-12-06T10:40">10:40 am</time></li>
+      </ol>
+    </li>
+    <li>
+      <h4 class="xz-activity__day">Yesterday</h4>
+      <ol class="xz-activity__items">
+        <li data-person="omkar" data-kind="comment"><span class="xz-avatar xz-avatar--sm xz-avatar--round" aria-hidden="true">OJ</span><p class="xz-activity__text"><b>Omkar Jadhav</b> commented</p><time datetime="2026-12-05T17:15">5:15 pm</time><blockquote class="xz-activity__quote">The rear light was already cracked in the policy photos, so it is not part of this claim.</blockquote></li>
+        <li data-person="omkar" data-kind="file"><span class="xz-avatar xz-avatar--sm xz-avatar--round" aria-hidden="true">OJ</span><p class="xz-activity__text"><b>Omkar Jadhav</b> added 6 photos from the garage survey</p><time datetime="2026-12-05T16:58">4:58 pm</time></li>
+        <li data-person="system" data-kind="status"><span class="xz-activity__icon xz-activity__icon--info"><i data-xz-icon="bot"></i></span><p class="xz-activity__text"><b>System</b> assigned the survey to <b>Omkar Jadhav</b> by nearest garage</p><time datetime="2026-12-05T09:05">9:05 am</time></li>
+      </ol>
+    </li>
+  </ol>
+  <p class="xz-activity__empty" hidden>No changes match these filters.</p>
+  <button class="xz-btn xz-btn--sm" type="button" id="act-add" style="justify-self: start"><i data-xz-icon="plus" data-size="sm"></i>Add a change</button>
+</section>
+```
+
+| Class or attribute | What it does |
+| --- | --- |
+| `xz-activity` + `data-xz-activity` | The log. Inside, `ol.xz-activity__days` with one `li` per day: a heading (`.xz-activity__day`) and `ol.xz-activity__items`. |
+| `data-person`, `data-kind` | On each item, for the filters. An item can have more than one kind, with spaces between. |
+| `time[datetime]` | When. Within a week it reads "2 hours ago" and keeps the full date in a tooltip; add `data-fixed` to keep your own words. |
+| `__text`, `__change` with `del` and `ins`, `__quote` | The sentence, an old and new value (read as "was" and "now" by screen readers), and a quoted comment. |
+| `__icon` (`--success`, `--danger`, `--warning`, `--info`) | An icon in place of a face, for changes made by the system. |
+| `data-xz-activity-filter` | On a `select` or a radio group: `person`, `kind` or `since` (days). Empty means everything. |
+| `__bar`, `__count`, `__empty` | A row for the filters, how many show ("Showing 2 of 5"), and what shows when none match. |
+| `element.xzActivity` | `add({ who, kind, html, person, time })` puts a change at the top of today; `filter({ person, kind, since })`. |
+| `xz:activity` | Fires after filtering, with `shown` and `total`. |
+
+- **Accessibility:** days are headed lists in order; each change is a sentence, so it reads well aloud; the count after filtering is in words.
+- An audit trail should come from your server and not be editable in the page; this part only shows it.
+
+---
+
+# Votes
+
+Components › Work. Needs xsenze-work.min.css and xsenze-work.min.js as well as the main files. Page with live previews: https://xsenze-ui.vercel.app/docs/components/votes.html
+
+
+A button that adds your vote and takes it back on a second press, with a count that rolls up or down. Your vote is kept on the device. A select or a pair of radio buttons sorts a list by the most votes or the newest, and items glide to their new places.
+
+```html
+<div class="xz-stack xz-gap-3" style="width: 100%; max-width: 38rem">
+  <div class="xz-row xz-row--between"><strong>Menu ideas for the winter</strong><div class="xz-segmented" role="radiogroup" aria-label="Sort ideas" data-xz-vote-sort="#vote-list"><label><input type="radio" name="vote-sort" value="top" checked><span>Top</span></label><label><input type="radio" name="vote-sort" value="new"><span>New</span></label></div></div>
+  <ol class="xz-stack xz-gap-3" id="vote-list" style="margin: 0; padding: 0; list-style: none">
+    <li data-date="2026-11-20"><article class="xz-idea"><button class="xz-vote xz-vote--stack" type="button" data-xz-vote="docs-idea-1"><i data-xz-icon="arrow-up"></i><span class="xz-vote__count">42</span></button><div class="xz-idea__body"><h3 class="xz-idea__title">Millet khichdi bowl at lunch</h3><p class="xz-idea__text">Lighter than the thali, and the office crowd keeps asking.</p><div class="xz-idea__meta"><span><i data-xz-icon="message-square"></i>8</span><span class="xz-badge xz-badge--info">Trying out</span></div></div></article></li>
+    <li data-date="2026-12-04"><article class="xz-idea"><button class="xz-vote xz-vote--stack" type="button" data-xz-vote="docs-idea-2"><i data-xz-icon="arrow-up"></i><span class="xz-vote__count">17</span></button><div class="xz-idea__body"><h3 class="xz-idea__title">Ginger jaggery tea in a flask for two</h3><p class="xz-idea__text">For delivery orders after 7 pm.</p><div class="xz-idea__meta"><span><i data-xz-icon="message-square"></i>3</span><span class="xz-badge">New</span></div></div></article></li>
+    <li data-date="2026-11-28"><article class="xz-idea"><button class="xz-vote xz-vote--stack" type="button" data-xz-vote="docs-idea-3"><i data-xz-icon="arrow-up"></i><span class="xz-vote__count">29</span></button><div class="xz-idea__body"><h3 class="xz-idea__title">Sarson ka saag on weekends only</h3><p class="xz-idea__text">Greens are best in January; keep it small so nothing goes to waste.</p><div class="xz-idea__meta"><span><i data-xz-icon="message-square"></i>11</span><span class="xz-badge xz-badge--success">Planned</span></div></div></article></li>
+  </ol>
+  <p class="xz-row" style="gap: var(--xz-space-3)"><span class="xz-small xz-text-muted">On one line:</span><button class="xz-vote" type="button" data-xz-vote="docs-idea-inline" data-label="Late-night biryani"><i data-xz-icon="arrow-up"></i><span class="xz-vote__count">9</span></button></p>
+</div>
+```
+
+| Class or attribute | What it does |
+| --- | --- |
+| `button.xz-vote` + `data-xz-vote="id"` | The vote. The id keeps your vote on this device. `.xz-vote__count` holds the count; `aria-pressed="true"` if you had already voted. |
+| `xz-vote--stack` | The count under the arrow, for the side of a card. |
+| `data-label` | What the vote is for, if there is no heading near it. The button reads "Vote for Late-night biryani, 9 votes". |
+| `data-xz-vote-sort="#list"` | On a `select` or radio group with the values `top`, `new` or `old`. Items give their date in `data-date`. |
+| `xz-idea`, `__body`, `__title`, `__text`, `__meta` | A card with the vote at its side. |
+| `button.xzVote`, `list.xzVoteSort(by)` | `set(on)`, `count`, `voted`; sort a list from your own code. |
+| `xz:vote` | Fires with `id`, `voted` and `count`. Cancel it to refuse (for example, someone not signed in). |
+
+- **Accessibility:** a toggle button with `aria-pressed` and its count in its name. Sorting moves the items in the page, so reading order follows what you see.
+- Count votes on your server; the device only remembers your own.
+
+---
+
+# Presence
+
+Components › Work. Needs xsenze-work.min.css and xsenze-work.min.js as well as the main files. Page with live previews: https://xsenze-ui.vercel.app/docs/components/presence.html
+
+
+Who else is looking at the same thing right now: overlapping faces with a green dot, amber for away and a beating dot for someone typing, then the words "Rehana and 3 others are here". Past a set number of faces, the rest fold into "+3". Feed it from your live connection and people fade in and out as they come and go.
+
+```html
+<div class="xz-presence" id="presence-demo" data-xz-presence data-max="4">
+  <span class="xz-presence__faces"><span class="xz-avatar xz-avatar--sm xz-avatar--round" data-name="Rehana Kapoor">RK</span><span class="xz-avatar xz-avatar--sm xz-avatar--round" data-name="Yash Thakkar">YT</span><span class="xz-avatar xz-avatar--sm xz-avatar--round" data-name="Lin Wei" data-state="idle">LW</span></span>
+  <span class="xz-presence__text"></span>
+</div>
+<div class="xz-row" role="group" aria-label="Try it">
+  <button class="xz-btn xz-btn--sm" type="button" data-presence="join">Someone joins</button>
+  <button class="xz-btn xz-btn--sm" type="button" data-presence="type">Yash types</button>
+  <button class="xz-btn xz-btn--sm" type="button" data-presence="leave">Someone leaves</button>
+</div>
+```
+
+| Class or attribute | What it does |
+| --- | --- |
+| `xz-presence` + `data-xz-presence` | The row. `data-max` is the most faces before "+N" (4 unless set); `data-me` is your own id, left out of the words. |
+| `__faces`, `__text` | The avatars and the words. Each avatar has `data-name` and may have `data-state`: `active`, `idle` or `typing`. |
+| `element.xzPresence` | `set(people)` with `[{ id, name, initials, avatar, state }]`, `join(person)`, `leave(id)`, `people`. |
+| `xz:presence` | Fires with `people` after each change. |
+
+- **Accessibility:** the group is named with the sentence and every name, so the faces are not read one by one. The dots repeat what the words say.
 
 ---
 
@@ -18492,6 +18654,240 @@ What each role may see and do, by area, with whole columns and areas switched at
 **Built from** [permissions](https://xsenze-ui.vercel.app/docs/components/permissions.html).
 
 From the [screen library](https://xsenze-ui.vercel.app/templates/screens/people.html). It needs the [work file](https://xsenze-ui.vercel.app/docs/components/timesheet.html).
+
+---
+
+# Idea board
+
+App screens › Working together. Page with live previews: https://xsenze-ui.vercel.app/docs/screens/idea-board.html
+
+
+Ideas from across a company, each with a vote at its side, sorted by the most votes or the newest, with their stage and how ideas move from new to done.
+
+```html
+<div class="xz-container" style="padding-block: var(--xz-space-8)">
+  <div class="xz-stack xz-gap-6">
+    <div class="xz-page-header">
+      <div><h1 class="xz-page-header__title">Ideas</h1><p class="xz-page-header__text">Bus company · ideas from drivers, conductors and the depot</p></div>
+      <div class="xz-page-header__actions"><button class="xz-btn xz-btn--primary" type="button"><i data-xz-icon="plus" data-size="sm"></i>Share an idea</button></div>
+    </div>
+    <div class="xz-row xz-row--between" style="gap: var(--xz-space-3)">
+      <div class="xz-segmented" role="radiogroup" aria-label="Sort ideas" data-xz-vote-sort="#ib-list"><label><input type="radio" name="ib-sort" value="top" checked><span>Top</span></label><label><input type="radio" name="ib-sort" value="new"><span>New</span></label></div>
+      <div class="xz-row"><select class="xz-select" aria-label="Status" style="width: auto"><option>Any status</option><option>New</option><option>Looking at it</option><option>Planned</option><option>Done</option></select><select class="xz-select" aria-label="Area" style="width: auto"><option>All areas</option><option>Routes</option><option>Tickets</option><option>Depot</option><option>Safety</option></select></div>
+    </div>
+    <div class="xz-grid" style="align-items: start">
+      <ol class="xz-stack xz-gap-3 xz-col-12 xz-col-lg-8" id="ib-list" style="margin: 0; padding: 0; list-style: none">
+        <li data-date="2026-11-12"><article class="xz-idea"><button class="xz-vote xz-vote--stack" type="button" data-xz-vote="screen-ib-1"><i data-xz-icon="arrow-up"></i><span class="xz-vote__count">214</span></button><div class="xz-idea__body"><h2 class="xz-idea__title">UPI on every conductor's ticket machine</h2><p class="xz-idea__text">Half the change problems on route 335E would go away. The machines on two depots already take it.</p><div class="xz-idea__meta"><span class="xz-badge xz-badge--success">Planned</span><span><i data-xz-icon="tag"></i>Tickets</span><span><i data-xz-icon="message-square"></i>36</span><span>Shivakumar, conductor · 12 Nov</span></div></div></article></li>
+        <li data-date="2026-12-03"><article class="xz-idea"><button class="xz-vote xz-vote--stack" type="button" data-xz-vote="screen-ib-2"><i data-xz-icon="arrow-up"></i><span class="xz-vote__count">58</span></button><div class="xz-idea__body"><h2 class="xz-idea__title">Shade and water at the Silk Board stop</h2><p class="xz-idea__text">People wait 20 minutes in the sun at peak hour. A roof and a water cooler would do.</p><div class="xz-idea__meta"><span class="xz-badge xz-badge--info">Looking at it</span><span><i data-xz-icon="tag"></i>Routes</span><span><i data-xz-icon="message-square"></i>9</span><span>Mary D'Souza, depot · 3 Dec</span></div></div></article></li>
+        <li data-date="2026-11-25"><article class="xz-idea"><button class="xz-vote xz-vote--stack" type="button" data-xz-vote="screen-ib-3"><i data-xz-icon="arrow-up"></i><span class="xz-vote__count">121</span></button><div class="xz-idea__body"><h2 class="xz-idea__title">Live bus position in Kannada and English</h2><p class="xz-idea__text">The app shows English only, and many of our riders read Kannada first.</p><div class="xz-idea__meta"><span class="xz-badge xz-badge--success">Planned</span><span><i data-xz-icon="tag"></i>Routes</span><span><i data-xz-icon="message-square"></i>22</span><span>Yamuna H., control room · 25 Nov</span></div></div></article></li>
+        <li data-date="2026-12-05"><article class="xz-idea"><button class="xz-vote xz-vote--stack" type="button" data-xz-vote="screen-ib-4"><i data-xz-icon="arrow-up"></i><span class="xz-vote__count">7</span></button><div class="xz-idea__body"><h2 class="xz-idea__title">Rest room at the Electronic City terminus</h2><p class="xz-idea__text">Drivers on the night run have nowhere to sit between trips.</p><div class="xz-idea__meta"><span class="xz-badge">New</span><span><i data-xz-icon="tag"></i>Depot</span><span><i data-xz-icon="message-square"></i>2</span><span>Pradeep N., driver · yesterday</span></div></div></article></li>
+      </ol>
+      <aside class="xz-stack xz-gap-4 xz-col-12 xz-col-lg-4">
+        <div class="xz-card"><div class="xz-card__body xz-stack xz-gap-3">
+          <h2 style="margin: 0; font-size: var(--xz-font-size-md)">How ideas move</h2>
+          <ol class="xz-milestones" aria-label="Stages of an idea">
+            <li class="is-done"><span class="xz-milestones__dot"></span><span class="xz-milestones__name">New</span><span class="xz-milestones__date">38</span></li>
+            <li class="is-done"><span class="xz-milestones__dot"></span><span class="xz-milestones__name">Looking at it</span><span class="xz-milestones__date">12</span></li>
+            <li class="is-next"><span class="xz-milestones__dot"></span><span class="xz-milestones__name">Planned</span><span class="xz-milestones__date">6</span></li>
+            <li><span class="xz-milestones__dot"></span><span class="xz-milestones__name">Done</span><span class="xz-milestones__date">19</span></li>
+          </ol>
+        </div></div>
+        <div class="xz-card"><div class="xz-card__body xz-stack xz-gap-2"><h2 style="margin: 0; font-size: var(--xz-font-size-md)">You have 3 votes left this month</h2><p class="xz-small xz-text-muted" style="margin: 0">Votes come back on the 1st. Spend them on what would help riders most.</p></div></div>
+      </aside>
+    </div>
+  </div>
+</div>
+```
+
+**Built from** [votes and idea cards](https://xsenze-ui.vercel.app/docs/components/votes.html), [segmented control](https://xsenze-ui.vercel.app/docs/forms/segmented.html), [milestones](https://xsenze-ui.vercel.app/docs/components/milestones.html).
+
+From the [screen library](https://xsenze-ui.vercel.app/templates/screens/together.html). It needs the [work file](https://xsenze-ui.vercel.app/docs/components/mentions.html).
+
+---
+
+# Share
+
+App screens › Working together. Page with live previews: https://xsenze-ui.vercel.app/docs/screens/share-dialog.html
+
+
+Who can open a document and what they may do: add people by name with their faces, change or remove access, see who has not opened an invite, set who may use the link and copy it.
+
+```html
+<div class="xz-container" style="padding-block: var(--xz-space-8)">
+  <section class="xz-card" style="max-width: 34rem; margin-inline: auto; box-shadow: 0 24px 48px -24px var(--xz-shadow-color)" aria-labelledby="sh-title">
+    <div class="xz-card__body xz-stack xz-gap-5">
+      <div class="xz-row xz-row--nowrap xz-row--between" style="align-items: start"><h1 id="sh-title" style="margin: 0; font-size: var(--xz-font-size-lg)">Share “Monsoon menu costing”</h1><button class="xz-btn xz-btn--ghost xz-btn--icon xz-btn--sm" type="button" aria-label="Close"><i data-xz-icon="x" data-size="sm"></i></button></div>
+      <form class="xz-row" style="gap: var(--xz-space-2); align-items: start" action="#" method="post" onsubmit="return false">
+        <div style="flex: 1 1 14rem; min-width: 0" data-xz-combobox="people" data-empty="Nobody by that name. Type an email to invite them.">
+          <select class="xz-select" multiple name="invite" aria-label="Add people">
+            <option value="">Add people or email</option>
+            <option value="gopal" data-meta="Head chef, Indiranagar">Gopal Krishnan</option>
+            <option value="sneha" data-meta="Purchase">Sneha Reddy</option>
+            <option value="wasim" data-meta="Kitchen, Koramangala">Wasim Akram Khan</option>
+            <option value="lata" data-meta="Accounts">Lata Hegde</option>
+          </select>
+        </div>
+        <select class="xz-select" aria-label="Access for new people" style="width: auto"><option>Can view</option><option selected>Can comment</option><option>Can edit</option></select>
+        <button class="xz-btn xz-btn--primary" type="submit">Invite</button>
+      </form>
+      <div class="xz-stack xz-gap-1">
+        <h2 class="xz-small xz-text-muted" style="margin: 0; font-weight: var(--xz-font-weight-semibold)">People with access</h2>
+        <ul class="xz-stack" style="margin: 0; padding: 0; list-style: none; gap: 0">
+          <li class="xz-row xz-row--between" style="padding-block: var(--xz-space-2)"><span class="xz-row xz-row--nowrap"><span class="xz-avatar xz-avatar--round xz-avatar--accent" aria-hidden="true">AM</span><span>Ananya Murthy (you)<br><small class="xz-text-muted">ananya@example.com</small></span></span><span class="xz-small xz-text-muted">Owner</span></li>
+          <li class="xz-row xz-row--between" style="padding-block: var(--xz-space-2)"><span class="xz-row xz-row--nowrap"><span class="xz-avatar xz-avatar--round" aria-hidden="true">GK</span><span>Gopal Krishnan<br><small class="xz-text-muted">Head chef, Indiranagar</small></span></span><select class="xz-select xz-select--sm" aria-label="Access for Gopal Krishnan" style="width: auto"><option>Can view</option><option>Can comment</option><option selected>Can edit</option><option>Remove</option></select></li>
+          <li class="xz-row xz-row--between" style="padding-block: var(--xz-space-2)"><span class="xz-row xz-row--nowrap"><span class="xz-avatar xz-avatar--round" aria-hidden="true">LH</span><span>Lata Hegde<br><small class="xz-text-muted">Accounts</small></span></span><select class="xz-select xz-select--sm" aria-label="Access for Lata Hegde" style="width: auto"><option selected>Can view</option><option>Can comment</option><option>Can edit</option><option>Remove</option></select></li>
+          <li class="xz-row xz-row--between" style="padding-block: var(--xz-space-2)"><span class="xz-row xz-row--nowrap"><span class="xz-avatar xz-avatar--round" aria-hidden="true"><i data-xz-icon="mail" data-size="sm"></i></span><span>vendor@freshfarms.example<br><small class="xz-text-muted">Invited · not opened yet</small></span></span><button class="xz-btn xz-btn--link xz-btn--sm" type="button">Resend</button></li>
+        </ul>
+      </div>
+      <div class="xz-stack xz-gap-2">
+        <h2 class="xz-small xz-text-muted" style="margin: 0; font-weight: var(--xz-font-weight-semibold)">Anyone with the link</h2>
+        <div class="xz-row xz-row--nowrap" style="gap: var(--xz-space-3)"><span class="xz-avatar xz-avatar--round" aria-hidden="true"><i data-xz-icon="building-2" data-size="sm"></i></span><select class="xz-select" aria-label="Who can open the link" style="flex: 1"><option>Only people added above</option><option selected>Anyone at the restaurant group</option><option>Anyone, no sign-in</option></select></div>
+      </div>
+      <div class="xz-row xz-row--between" style="padding-block-start: var(--xz-space-4); border-block-start: 1px solid var(--xz-border)">
+        <button class="xz-btn" type="button" data-xz-copy="https://example.com/s/monsoon-costing"><i data-xz-icon="link" data-size="sm"></i>Copy link</button>
+        <button class="xz-btn xz-btn--primary" type="button">Done</button>
+      </div>
+    </div>
+  </section>
+</div>
+```
+
+**Built from** [people picker](https://xsenze-ui.vercel.app/docs/forms/select.html), [avatars](https://xsenze-ui.vercel.app/docs/components/avatars.html), [copy button](https://xsenze-ui.vercel.app/docs/components/buttons.html).
+
+From the [screen library](https://xsenze-ui.vercel.app/templates/screens/together.html). It needs the [work file](https://xsenze-ui.vercel.app/docs/components/mentions.html).
+
+---
+
+# Team feed
+
+App screens › Working together. Page with live previews: https://xsenze-ui.vercel.app/docs/screens/team-feed.html
+
+
+News for a team: who is here now, a post box that mentions people with @, a pinned announcement with how many have read it, and posts with thanks and replies.
+
+```html
+<div class="xz-container" style="padding-block: var(--xz-space-8)">
+  <div class="xz-grid" style="align-items: start">
+    <div class="xz-stack xz-gap-5 xz-col-12 xz-col-lg-8">
+      <div class="xz-page-header">
+        <div><h1 class="xz-page-header__title">Team news</h1><p class="xz-page-header__text">Hotel, Udaipur · front office, kitchen and housekeeping</p></div>
+        <div class="xz-page-header__actions">
+          <div class="xz-presence" data-xz-presence data-max="4"><span class="xz-presence__faces"><span class="xz-avatar xz-avatar--sm xz-avatar--round" data-name="Bhavna Rathore">BR</span><span class="xz-avatar xz-avatar--sm xz-avatar--round" data-name="Imtiaz Ali">IA</span><span class="xz-avatar xz-avatar--sm xz-avatar--round" data-name="Kailash Meena" data-state="typing">KM</span><span class="xz-avatar xz-avatar--sm xz-avatar--round" data-name="Chetna Joshi">CJ</span><span class="xz-avatar xz-avatar--sm xz-avatar--round" data-name="Rohit Paliwal" data-state="idle">RP</span></span><span class="xz-presence__text"></span></div>
+        </div>
+      </div>
+      <datalist id="tf-people">
+        <option value="bhavna" data-meta="Front office">Bhavna Rathore</option>
+        <option value="imtiaz" data-meta="Kitchen">Imtiaz Ali</option>
+        <option value="kailash" data-meta="Housekeeping">Kailash Meena</option>
+        <option value="chetna" data-meta="Guest relations">Chetna Joshi</option>
+        <option value="rohit" data-meta="Maintenance">Rohit Paliwal</option>
+      </datalist>
+      <form class="xz-card" action="#" method="post" onsubmit="return false"><div class="xz-card__body xz-stack xz-gap-3">
+        <label class="xz-sr-only" for="tf-post">Write a post</label>
+        <textarea class="xz-textarea" id="tf-post" rows="2" data-xz-mention="#tf-people" placeholder="Share an update. Type @ to mention someone."></textarea>
+        <div class="xz-row xz-row--between"><div class="xz-row"><button class="xz-btn xz-btn--ghost xz-btn--icon xz-btn--sm" type="button" aria-label="Add a photo"><i data-xz-icon="image" data-size="sm"></i></button><button class="xz-btn xz-btn--ghost xz-btn--icon xz-btn--sm" type="button" aria-label="Attach a file"><i data-xz-icon="paperclip" data-size="sm"></i></button></div><button class="xz-btn xz-btn--primary xz-btn--sm" type="submit">Post</button></div>
+      </div></form>
+      <article class="xz-card" style="border-color: var(--xz-warning-border)"><div class="xz-card__body xz-stack xz-gap-3">
+        <div class="xz-row xz-row--between"><span class="xz-row xz-row--nowrap"><span class="xz-avatar xz-avatar--round xz-avatar--accent" aria-hidden="true">GM</span><span><b>General manager</b><br><small class="xz-text-muted">Pinned · 2 days ago</small></span></span><span class="xz-badge xz-badge--warning"><i data-xz-icon="flag" data-size="xs"></i>Announcement</span></div>
+        <h2 style="margin: 0; font-size: var(--xz-font-size-lg)">Wedding season: 3 weddings from 12 to 18 December</h2>
+        <p style="margin: 0">All leave in that week is on hold. The banquet team gets two extra hands from the Jaipur property; <a class="xz-mention" href="#">@Bhavna Rathore</a> has the rota.</p>
+        <div class="xz-row"><span class="xz-small xz-text-muted">Read by 46 of 52</span><button class="xz-btn xz-btn--sm" type="button"><i data-xz-icon="check" data-size="sm"></i>Got it</button></div>
+      </div></article>
+      <article class="xz-card"><div class="xz-card__body xz-stack xz-gap-3">
+        <div class="xz-row xz-row--nowrap"><span class="xz-avatar xz-avatar--round" aria-hidden="true">IA</span><span><b>Imtiaz Ali</b> · Kitchen<br><small class="xz-text-muted">Today, 9:20 am</small></span></div>
+        <p style="margin: 0">New breakfast counter for dal baati is ready. Thanks <a class="xz-mention" href="#">@Rohit Paliwal</a> for the gas line over the weekend.</p>
+        <div class="xz-row"><button class="xz-vote" type="button" data-xz-vote="screen-tf-1" data-label="Imtiaz's post"><i data-xz-icon="thumbs-up"></i><span class="xz-vote__count">23</span></button><button class="xz-btn xz-btn--ghost xz-btn--sm" type="button"><i data-xz-icon="message-square" data-size="sm"></i>4 replies</button></div>
+      </div></article>
+      <article class="xz-card"><div class="xz-card__body xz-stack xz-gap-3">
+        <div class="xz-row xz-row--nowrap"><span class="xz-avatar xz-avatar--round" aria-hidden="true">CJ</span><span><b>Chetna Joshi</b> · Guest relations<br><small class="xz-text-muted">Yesterday, 6:05 pm</small></span></div>
+        <p style="margin: 0">A guest from room 214 wrote to say Kailash found her grandmother's ring in the laundry and brought it back the same hour. 🙏</p>
+        <div class="xz-row"><button class="xz-vote" type="button" data-xz-vote="screen-tf-2" data-label="Chetna's post" aria-pressed="true"><i data-xz-icon="thumbs-up"></i><span class="xz-vote__count">61</span></button><button class="xz-btn xz-btn--ghost xz-btn--sm" type="button"><i data-xz-icon="message-square" data-size="sm"></i>12 replies</button></div>
+      </div></article>
+    </div>
+    <aside class="xz-stack xz-gap-4 xz-col-12 xz-col-lg-4">
+      <div class="xz-card"><div class="xz-card__body xz-stack xz-gap-3">
+        <h2 style="margin: 0; font-size: var(--xz-font-size-md)">This week</h2>
+        <ul class="xz-stack xz-gap-2" style="margin: 0; padding: 0; list-style: none">
+          <li class="xz-small"><b>Tue</b> · Fire drill, 11 am, all floors</li>
+          <li class="xz-small"><b>Thu</b> · Rajasthani cooking class for guests</li>
+          <li class="xz-small"><b>Sat</b> · Pay day</li>
+        </ul>
+      </div></div>
+      <div class="xz-card"><div class="xz-card__body xz-stack xz-gap-3">
+        <h2 style="margin: 0; font-size: var(--xz-font-size-md)">Birthdays</h2>
+        <p class="xz-small" style="margin: 0">Kailash Meena turns 30 on Friday.</p>
+      </div></div>
+    </aside>
+  </div>
+</div>
+```
+
+**Built from** [mentions](https://xsenze-ui.vercel.app/docs/components/mentions.html), [presence](https://xsenze-ui.vercel.app/docs/components/presence.html), [votes](https://xsenze-ui.vercel.app/docs/components/votes.html).
+
+From the [screen library](https://xsenze-ui.vercel.app/templates/screens/together.html). It needs the [work file](https://xsenze-ui.vercel.app/docs/components/mentions.html).
+
+---
+
+# Audit log
+
+App screens › Working together. Page with live previews: https://xsenze-ui.vercel.app/docs/screens/audit-log.html
+
+
+Every change to accounts, keys and money, by day: who, from where, the old and new values, and filters for who, what and when.
+
+```html
+<div class="xz-container" style="padding-block: var(--xz-space-8)">
+  <div class="xz-stack xz-gap-6">
+    <div class="xz-page-header">
+      <div><h1 class="xz-page-header__title">Audit log</h1><p class="xz-page-header__text">Payments company · every change to accounts, keys and money, kept for 7 years</p></div>
+      <div class="xz-page-header__actions"><button class="xz-btn" type="button"><i data-xz-icon="download" data-size="sm"></i>Export CSV</button></div>
+    </div>
+    <section class="xz-activity" data-xz-activity aria-label="Changes">
+      <div class="xz-activity__bar">
+        <select class="xz-select" style="width: auto" data-xz-activity-filter="person" aria-label="Who"><option value="">Anyone</option><option value="deepak">Deepak Saxena</option><option value="harini">Harini V.</option><option value="system">System</option></select>
+        <select class="xz-select" style="width: auto" data-xz-activity-filter="kind" aria-label="What"><option value="">Any change</option><option value="access">Access</option><option value="keys">Keys</option><option value="money">Money</option><option value="settings">Settings</option></select>
+        <select class="xz-select" style="width: auto" data-xz-activity-filter="since" aria-label="When"><option value="" selected>Any time</option><option value="1">Last day</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option></select>
+        <span class="xz-activity__count"></span>
+      </div>
+      <div class="xz-card"><div class="xz-card__body">
+        <ol class="xz-activity__days">
+          <li>
+            <h2 class="xz-activity__day">Saturday, 6 December</h2>
+            <ol class="xz-activity__items">
+              <li data-person="harini" data-kind="keys"><span class="xz-activity__icon xz-activity__icon--warning"><i data-xz-icon="key-round"></i></span><p class="xz-activity__text"><b>Harini V.</b> made a new live API key <code class="xz-code">pk_live_…9c2f</code> from <b>103.21.58.14</b>, Chennai</p><time datetime="2026-12-06T09:12">9:12 am</time></li>
+              <li data-person="system" data-kind="access"><span class="xz-activity__icon xz-activity__icon--danger"><i data-xz-icon="lock"></i></span><p class="xz-activity__text"><b>System</b> locked <b>ops-bot@</b> after 5 wrong passwords</p><time datetime="2026-12-06T03:47">3:47 am</time></li>
+            </ol>
+          </li>
+          <li>
+            <h2 class="xz-activity__day">Thursday, 4 December</h2>
+            <ol class="xz-activity__items">
+              <li data-person="deepak" data-kind="money settings"><span class="xz-avatar xz-avatar--sm xz-avatar--round" aria-hidden="true">DS</span><p class="xz-activity__text"><b>Deepak Saxena</b> changed the daily payout limit <span class="xz-activity__change"><del>₹5,00,000</del><i data-xz-icon="arrow-right"></i><ins>₹10,00,000</ins></span></p><time datetime="2026-12-04T15:30">3:30 pm</time></li>
+              <li data-person="deepak" data-kind="access"><span class="xz-avatar xz-avatar--sm xz-avatar--round" aria-hidden="true">DS</span><p class="xz-activity__text"><b>Deepak Saxena</b> changed <b>Harini V.</b>'s role <span class="xz-activity__change"><del>Developer</del><i data-xz-icon="arrow-right"></i><ins>Admin</ins></span></p><time datetime="2026-12-04T15:22">3:22 pm</time></li>
+            </ol>
+          </li>
+          <li>
+            <h2 class="xz-activity__day">Monday, 1 December</h2>
+            <ol class="xz-activity__items">
+              <li data-person="harini" data-kind="settings"><span class="xz-avatar xz-avatar--sm xz-avatar--round" aria-hidden="true">HV</span><p class="xz-activity__text"><b>Harini V.</b> turned on two-step sign-in for everyone</p><time datetime="2026-12-01T11:00">11:00 am</time></li>
+            </ol>
+          </li>
+          <li>
+            <h2 class="xz-activity__day">Thursday, 20 November</h2>
+            <ol class="xz-activity__items">
+              <li data-person="system" data-kind="keys"><span class="xz-activity__icon xz-activity__icon--info"><i data-xz-icon="refresh-cw"></i></span><p class="xz-activity__text"><b>System</b> rotated the webhook signing secret, as planned every 90 days</p><time datetime="2026-11-20T00:00">12:00 am</time></li>
+            </ol>
+          </li>
+        </ol>
+        <p class="xz-activity__empty" hidden>Nothing changed that matches. Try a longer time.</p>
+      </div></div>
+    </section>
+  </div>
+</div>
+```
+
+**Built from** [activity log](https://xsenze-ui.vercel.app/docs/components/activity-log.html).
+
+From the [screen library](https://xsenze-ui.vercel.app/templates/screens/together.html). It needs the [work file](https://xsenze-ui.vercel.app/docs/components/mentions.html).
 
 ---
 

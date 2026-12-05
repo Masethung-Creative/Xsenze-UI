@@ -12,6 +12,8 @@ var ready = (el, key) => {
 var fire = (el, type, detail, cancelable = false) => el.dispatchEvent(new CustomEvent(type, { bubbles: true, cancelable, detail }));
 var esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 var clamp = (v, min = 0, max = 1) => Math.min(max, Math.max(min, v));
+var uid = 0;
+var nextId = (p) => `xz-${p}-s${++uid}`;
 var query = (q) => typeof matchMedia === "function" ? matchMedia(q) : { matches: false, addEventListener() {
 } };
 var reducedQuery = query("(prefers-reduced-motion: reduce)");
@@ -74,8 +76,19 @@ function inrCompact(value, options) {
 function date(value) {
   return new Intl.DateTimeFormat(LOCALE, { day: "numeric", month: "short", year: "numeric" }).format(toDate(value));
 }
+function dateTime(value) {
+  return new Intl.DateTimeFormat(LOCALE, { day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit", hour12: true }).format(toDate(value));
+}
 function time(value) {
   return new Intl.DateTimeFormat(LOCALE, { hour: "numeric", minute: "2-digit", hour12: true }).format(toDate(value));
+}
+function relative(value, now = /* @__PURE__ */ new Date()) {
+  const diff = (toDate(value) - toDate(now)) / 1e3;
+  const rtf = new Intl.RelativeTimeFormat(LOCALE, { numeric: "auto" });
+  for (const [unitName, seconds] of [["year", 31536e3], ["month", 2592e3], ["week", 604800], ["day", 86400], ["hour", 3600], ["minute", 60]]) {
+    if (Math.abs(diff) >= seconds) return rtf.format(Math.round(diff / seconds), unitName);
+  }
+  return "just now";
 }
 
 // src/js/work/sum.js
@@ -871,6 +884,495 @@ function initChains(root) {
   }
 }
 
+// src/js/work/mention.js
+var fold = (s) => String(s).normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase();
+var initials2 = (name) => name.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => [...w][0]).join("").toUpperCase();
+var TRIGGER = /(^|[\s([{"'“‘])@([\p{L}\p{M}\p{N}._-]{0,40})$/u;
+function caretRect(field) {
+  const cs = getComputedStyle(field);
+  const box = document.createElement("div");
+  for (const p of ["boxSizing", "width", "paddingTop", "paddingRight", "paddingBottom", "paddingLeft", "borderTopWidth", "borderRightWidth", "borderBottomWidth", "borderLeftWidth", "fontFamily", "fontSize", "fontWeight", "fontStyle", "letterSpacing", "lineHeight", "textTransform", "wordSpacing", "textIndent", "direction", "tabSize"]) box.style[p] = cs[p];
+  Object.assign(box.style, { position: "absolute", visibility: "hidden", top: "0", left: "-9999px", overflow: "hidden", whiteSpace: field.tagName === "TEXTAREA" ? "pre-wrap" : "pre", overflowWrap: "break-word" });
+  box.textContent = field.value.slice(0, field.selectionEnd);
+  const mark = document.createElement("span");
+  mark.textContent = "\u200B";
+  box.append(mark);
+  document.body.append(box);
+  const r = field.getBoundingClientRect();
+  const top = r.top + mark.offsetTop - field.scrollTop;
+  const left = r.left + mark.offsetLeft - field.scrollLeft;
+  const h = parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.4;
+  box.remove();
+  return { top, left, bottom: top + h };
+}
+function initMentions(root) {
+  for (const field of $$("[data-xz-mention]", root)) {
+    if (ready(field, "Mention")) continue;
+    const editable = field.isContentEditable;
+    const srcSel = field.getAttribute("data-xz-mention");
+    const read = () => {
+      const src = srcSel && document.querySelector(srcSel);
+      return src ? $$("option", src).map((o) => ({ id: o.value || o.textContent.trim(), name: o.label || o.textContent.trim(), meta: o.getAttribute("data-meta") || "", avatar: o.getAttribute("data-avatar") || "" })) : [];
+    };
+    let people = read();
+    let search = null;
+    const list = document.createElement("ul");
+    list.className = "xz-mention__list";
+    list.id = nextId("mention");
+    list.setAttribute("role", "listbox");
+    list.setAttribute("aria-label", "People");
+    list.hidden = true;
+    document.body.append(list);
+    const live = document.createElement("p");
+    live.className = "xz-sr-only";
+    live.setAttribute("aria-live", "polite");
+    field.after(live);
+    field.setAttribute("aria-autocomplete", "list");
+    field.setAttribute("aria-controls", list.id);
+    field.setAttribute("aria-expanded", "false");
+    let found = [];
+    let active = 0;
+    let query2 = null;
+    let composingNow = false;
+    let ask = 0;
+    const close = () => {
+      list.hidden = true;
+      query2 = null;
+      field.setAttribute("aria-expanded", "false");
+      field.removeAttribute("aria-activedescendant");
+    };
+    const before = () => {
+      var _a;
+      if (!editable) return { text: field.value.slice(0, field.selectionEnd), node: null };
+      const sel = document.getSelection();
+      if (!sel || !sel.rangeCount || !sel.isCollapsed || !field.contains(sel.anchorNode)) return null;
+      const node = sel.anchorNode;
+      if (node.nodeType !== 3 || ((_a = node.parentElement) == null ? void 0 : _a.closest(".xz-mention"))) return null;
+      return { text: node.data.slice(0, sel.anchorOffset), node, offset: sel.anchorOffset };
+    };
+    const place = () => {
+      let r;
+      if (editable) {
+        const sel = document.getSelection();
+        r = sel && sel.rangeCount ? sel.getRangeAt(0).getBoundingClientRect() : field.getBoundingClientRect();
+        if (!r.width && !r.height && !r.top) r = field.getBoundingClientRect();
+      } else r = caretRect(field);
+      const w = Math.min(320, innerWidth - 16);
+      const left = Math.max(8, Math.min(r.left - 12, innerWidth - w - 8));
+      const below = r.bottom + 6;
+      const tall = list.offsetHeight || 240;
+      const top = below + tall > innerHeight - 8 && r.top - tall - 6 > 8 ? r.top - tall - 6 : below;
+      Object.assign(list.style, { left: `${left}px`, top: `${top}px`, width: `${w}px` });
+    };
+    const paint = () => {
+      var _a;
+      if (!found.length) {
+        list.innerHTML = `<li class="xz-mention__empty" role="option" aria-disabled="true">Nobody called \u201C${esc(query2.text)}\u201D</li>`;
+        live.textContent = "No one found.";
+        field.removeAttribute("aria-activedescendant");
+      } else {
+        list.innerHTML = found.map((p2, i) => {
+          const face = p2.avatar ? `<img class="xz-avatar xz-avatar--sm xz-avatar--round" src="${esc(p2.avatar)}" alt="">` : `<span class="xz-avatar xz-avatar--sm xz-avatar--round" aria-hidden="true">${esc(initials2(p2.name))}</span>`;
+          return `<li class="xz-mention__option" role="option" id="${list.id}-${i}" aria-selected="${i === active}" data-i="${i}">${face}<span><span class="xz-mention__name">${esc(p2.name)}</span>${p2.meta ? `<small>${esc(p2.meta)}</small>` : ""}</span></li>`;
+        }).join("");
+        field.setAttribute("aria-activedescendant", `${list.id}-${active}`);
+        const p = found[active];
+        live.textContent = `${found.length} ${found.length === 1 ? "person" : "people"}. ${p.name}${p.meta ? `, ${p.meta}` : ""}.`;
+      }
+      list.hidden = false;
+      field.setAttribute("aria-expanded", "true");
+      place();
+      (_a = list.querySelector('[aria-selected="true"]')) == null ? void 0 : _a.scrollIntoView({ block: "nearest" });
+    };
+    const filter = async (text) => {
+      const q = fold(text);
+      const id = ++ask;
+      let pool = people;
+      if (search) {
+        try {
+          pool = await search(text) || [];
+        } catch {
+          pool = [];
+        }
+        if (id !== ask || !query2) return;
+      }
+      found = pool.filter((p) => !q || fold(p.name).split(/\s+/).some((w) => w.startsWith(q)) || fold(p.id).startsWith(q) || fold(p.name).startsWith(q)).slice(0, 8);
+      active = 0;
+      paint();
+    };
+    const check = () => {
+      if (composingNow) return;
+      const b = before();
+      const m = b && b.text.match(TRIGGER);
+      if (!m) return close();
+      query2 = { text: m[2], start: b.text.length - m[2].length - 1, node: b.node };
+      filter(m[2]);
+    };
+    const choose = (p) => {
+      if (!p || !query2) return;
+      if (!editable) {
+        const end = field.selectionEnd;
+        const head = field.value.slice(0, query2.start);
+        const tail = field.value.slice(end);
+        const word = `@${p.name} `;
+        field.value = head + word + tail.replace(/^ /, "");
+        const at = head.length + word.length;
+        field.setSelectionRange(at, at);
+        field.dispatchEvent(new Event("input", { bubbles: true }));
+      } else {
+        const sel = document.getSelection();
+        const node = query2.node;
+        const range = document.createRange();
+        range.setStart(node, query2.start);
+        range.setEnd(node, sel.anchorNode === node ? sel.anchorOffset : node.data.length);
+        range.deleteContents();
+        const a = document.createElement("a");
+        a.className = "xz-mention";
+        a.href = "#";
+        a.setAttribute("data-id", p.id);
+        a.contentEditable = "false";
+        a.textContent = `@${p.name}`;
+        const space = document.createTextNode("\xA0");
+        range.insertNode(space);
+        range.insertNode(a);
+        const after = document.createRange();
+        after.setStart(space, 1);
+        after.collapse(true);
+        sel.removeAllRanges();
+        sel.addRange(after);
+        field.dispatchEvent(new Event("input", { bubbles: true }));
+      }
+      live.textContent = `Mentioned ${p.name}.`;
+      fire(field, "xz:mention", { id: p.id, name: p.name, meta: p.meta });
+      close();
+    };
+    field.addEventListener("compositionstart", () => composingNow = true);
+    field.addEventListener("compositionend", () => {
+      composingNow = false;
+      check();
+    });
+    field.addEventListener("input", check);
+    field.addEventListener("click", check);
+    field.addEventListener("blur", () => setTimeout(() => document.activeElement !== field && close(), 150));
+    field.addEventListener("keydown", (e) => {
+      if (list.hidden || composing(e)) return;
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+        e.preventDefault();
+        if (!found.length) return;
+        active = (active + (e.key === "ArrowDown" ? 1 : -1) + found.length) % found.length;
+        paint();
+      } else if ((e.key === "Enter" || e.key === "Tab") && found.length) {
+        e.preventDefault();
+        choose(found[active]);
+      } else if (e.key === "Escape") {
+        e.preventDefault();
+        e.stopPropagation();
+        close();
+      }
+    });
+    if (editable) {
+      field.addEventListener("keydown", (e) => {
+        var _a;
+        if (e.key !== "Backspace" || !list.hidden) return;
+        const sel = document.getSelection();
+        if (!sel.isCollapsed) return;
+        let prev = null;
+        const n = sel.anchorNode;
+        if (n.nodeType === 3 && sel.anchorOffset === 0) prev = n.previousSibling;
+        else if (n.nodeType === 3 && sel.anchorOffset === 1 && n.data[0] === "\xA0") prev = n.previousSibling;
+        else if (n.nodeType === 1) prev = n.childNodes[sel.anchorOffset - 1];
+        if ((_a = prev == null ? void 0 : prev.classList) == null ? void 0 : _a.contains("xz-mention")) {
+          e.preventDefault();
+          if (n.nodeType === 3 && sel.anchorOffset === 1) n.deleteData(0, 1);
+          prev.remove();
+          field.dispatchEvent(new Event("input", { bubbles: true }));
+        }
+      });
+    }
+    list.addEventListener("mousedown", (e) => e.preventDefault());
+    list.addEventListener("click", (e) => {
+      const li = e.target.closest(".xz-mention__option");
+      if (li) choose(found[Number(li.getAttribute("data-i"))]);
+    });
+    addEventListener("scroll", () => !list.hidden && place(), true);
+    addEventListener("resize", () => !list.hidden && place());
+    field.xzMention = {
+      get people() {
+        return people;
+      },
+      set people(v) {
+        people = Array.isArray(v) ? v : [];
+      },
+      set search(fn) {
+        search = typeof fn === "function" ? fn : null;
+      },
+      get search() {
+        return search;
+      },
+      mentioned() {
+        if (editable) return $$(".xz-mention", field).map((a) => a.getAttribute("data-id"));
+        return people.filter((p) => field.value.includes(`@${p.name}`)).map((p) => p.id);
+      },
+      close
+    };
+    if (!people.length && srcSel) {
+      queueMicrotask(() => people = read());
+    }
+  }
+}
+
+// src/js/work/activity.js
+var DAY = 864e5;
+function initActivity(root) {
+  for (const box of $$("[data-xz-activity]", root)) {
+    if (ready(box, "Activity")) continue;
+    box.classList.add("xz-activity");
+    const days = $(".xz-activity__days", box);
+    const countEl = $(".xz-activity__count", box);
+    const emptyEl = $(".xz-activity__empty", box);
+    const controls = $$("[data-xz-activity-filter]", box.closest("section, .xz-card, main") || box);
+    const items = () => $$(".xz-activity__items > li", box);
+    const want = { person: "", kind: "", since: "" };
+    const times = () => {
+      const now = Date.now();
+      for (const t of $$("time[datetime]", box)) {
+        const d = new Date(t.getAttribute("datetime"));
+        if (Number.isNaN(+d)) continue;
+        if (!t.hasAttribute("title")) t.title = dateTime(d);
+        if (now - d >= -6e4 && now - d < 7 * DAY && !t.hasAttribute("data-fixed")) t.textContent = relative(Math.min(+d, now));
+      }
+    };
+    const apply = () => {
+      let shown = 0;
+      const all = items();
+      const now = Date.now();
+      for (const li of all) {
+        const time2 = $("time[datetime]", li);
+        const when = time2 ? new Date(time2.getAttribute("datetime")) : null;
+        const ok = (!want.person || li.getAttribute("data-person") === want.person) && (!want.kind || (li.getAttribute("data-kind") || "").split(/\s+/).includes(want.kind)) && (!want.since || !when || now - when <= Number(want.since) * DAY);
+        li.hidden = !ok;
+        if (ok) shown++;
+      }
+      for (const day of $$(":scope > li", days || box)) day.hidden = !$$(".xz-activity__items > li", day).some((li) => !li.hidden);
+      if (countEl) countEl.textContent = shown === all.length ? `${all.length} ${all.length === 1 ? "change" : "changes"}` : `Showing ${shown} of ${all.length}`;
+      if (emptyEl) emptyEl.hidden = shown > 0;
+      fire(box, "xz:activity", { shown, total: all.length });
+    };
+    const readControl = (c) => {
+      var _a;
+      const k = c.getAttribute("data-xz-activity-filter");
+      if (c.tagName === "SELECT" || c.tagName === "INPUT") want[k] = c.value;
+      else want[k] = ((_a = $("input:checked", c)) == null ? void 0 : _a.value) || "";
+    };
+    for (const c of controls) {
+      readControl(c);
+      c.addEventListener("change", () => {
+        readControl(c);
+        apply();
+      });
+    }
+    const add = ({ who = "Someone", initials: initials3, kind = "", html = "", text = "", person = "", time: time2 = /* @__PURE__ */ new Date() } = {}) => {
+      if (!days) return null;
+      let today = $(".xz-activity__days > li[data-today]", box);
+      if (!today) {
+        today = document.createElement("li");
+        today.setAttribute("data-today", "");
+        today.innerHTML = '<h3 class="xz-activity__day">Today</h3><ol class="xz-activity__items"></ol>';
+        days.prepend(today);
+      }
+      const li = document.createElement("li");
+      li.className = "is-new";
+      li.setAttribute("data-person", person);
+      li.setAttribute("data-kind", kind);
+      const ini = initials3 || who.split(/\s+/).map((w) => [...w][0]).slice(0, 2).join("").toUpperCase();
+      li.innerHTML = `<span class="xz-avatar xz-avatar--sm xz-avatar--round" aria-hidden="true">${esc(ini)}</span><p class="xz-activity__text"><b>${esc(who)}</b> ${html || esc(text)}</p><time datetime="${new Date(time2).toISOString()}"></time>`;
+      $(".xz-activity__items", today).prepend(li);
+      times();
+      apply();
+      return li;
+    };
+    box.xzActivity = {
+      add,
+      filter(f = {}) {
+        Object.assign(want, f);
+        apply();
+      }
+    };
+    times();
+    apply();
+    setInterval(times, 6e4);
+  }
+}
+
+// src/js/work/vote.js
+var KEY = "xz-votes";
+function initVotes(root) {
+  var _a;
+  const saved = store.get(KEY, {});
+  for (const btn of $$("[data-xz-vote]", root)) {
+    if (ready(btn, "Vote")) continue;
+    btn.classList.add("xz-vote");
+    const id = btn.getAttribute("data-xz-vote");
+    const countEl = $(".xz-vote__count", btn);
+    const item = btn.closest("li, article, tr, .xz-card");
+    const label = btn.getAttribute("data-label") || ((_a = $("h2, h3, h4, .xz-card__title", item || btn.parentElement)) == null ? void 0 : _a.textContent.trim()) || "this";
+    let count = Number(countEl == null ? void 0 : countEl.textContent.replace(/[^\d]/g, "")) || 0;
+    let voted = btn.getAttribute("aria-pressed") === "true";
+    if (id && id in saved && saved[id] !== voted) {
+      count += saved[id] ? 1 : -1;
+      voted = saved[id];
+    }
+    const paint = (bump) => {
+      btn.setAttribute("aria-pressed", String(voted));
+      btn.setAttribute("aria-label", `Vote for ${label}, ${number(count)} ${count === 1 ? "vote" : "votes"}`);
+      if (countEl) {
+        countEl.textContent = number(count);
+        countEl.setAttribute("data-count", String(count));
+      }
+      if (item) item.setAttribute("data-votes", String(count));
+      if (bump && motionOn()) {
+        btn.classList.remove("is-bumped", "is-dropped");
+        void btn.offsetWidth;
+        btn.classList.add(voted ? "is-bumped" : "is-dropped");
+      }
+    };
+    const set = (on) => {
+      if (on === voted) return;
+      if (!fire(btn, "xz:vote", { id, voted: on, count: count + (on ? 1 : -1) }, true)) return;
+      voted = on;
+      count += on ? 1 : -1;
+      if (id) {
+        const all = store.get(KEY, {});
+        all[id] = on;
+        store.set(KEY, all);
+      }
+      paint(true);
+    };
+    btn.addEventListener("click", () => set(!voted));
+    btn.addEventListener("animationend", () => btn.classList.remove("is-bumped", "is-dropped"));
+    btn.xzVote = { set, get count() {
+      return count;
+    }, get voted() {
+      return voted;
+    } };
+    paint(false);
+  }
+  for (const ctl of $$("[data-xz-vote-sort]", root)) {
+    if (ready(ctl, "VoteSort")) continue;
+    const list = document.querySelector(ctl.getAttribute("data-xz-vote-sort"));
+    if (!list) continue;
+    const votes = (li) => {
+      var _a2, _b;
+      return Number((_b = li.getAttribute("data-votes")) != null ? _b : (_a2 = $(".xz-vote__count", li)) == null ? void 0 : _a2.textContent.replace(/[^\d]/g, "")) || 0;
+    };
+    const date2 = (li) => new Date(li.getAttribute("data-date") || 0).getTime() || 0;
+    const sort = (by) => {
+      const kids = [...list.children];
+      const first = new Map(kids.map((k) => [k, k.getBoundingClientRect()]));
+      kids.sort((a, b) => by === "new" ? date2(b) - date2(a) : by === "old" ? date2(a) - date2(b) : votes(b) - votes(a) || date2(b) - date2(a));
+      list.append(...kids);
+      if (!motionOn()) return;
+      for (const k of kids) {
+        const a = first.get(k);
+        const b = k.getBoundingClientRect();
+        const dx = a.left - b.left;
+        const dy = a.top - b.top;
+        if (dx || dy) k.animate([{ translate: `${dx}px ${dy}px` }, { translate: "0 0" }], { duration: 320, easing: "cubic-bezier(.2,.8,.2,1)" });
+      }
+    };
+    const read = () => {
+      var _a2;
+      return ctl.tagName === "SELECT" ? ctl.value : ((_a2 = $("input:checked", ctl)) == null ? void 0 : _a2.value) || "top";
+    };
+    ctl.addEventListener("change", () => sort(read()));
+    list.xzVoteSort = sort;
+    sort(read());
+  }
+}
+
+// src/js/work/presence.js
+var initialsOf = (n) => n.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => [...w][0]).join("").toUpperCase();
+function initPresence(root) {
+  for (const box of $$("[data-xz-presence]", root)) {
+    if (ready(box, "Presence")) continue;
+    box.classList.add("xz-presence");
+    const faces = $(".xz-presence__faces", box) || box;
+    const words2 = $(".xz-presence__text", box);
+    const max = Number(box.getAttribute("data-max")) || 4;
+    const me = box.getAttribute("data-me") || "";
+    for (const a of $$(".xz-avatar[data-name]", faces)) if (!a.hasAttribute("data-id")) a.setAttribute("data-id", a.getAttribute("data-name"));
+    let people = $$(".xz-avatar[data-name]", faces).map((a) => {
+      var _a;
+      return { id: a.getAttribute("data-id") || a.getAttribute("data-name"), name: a.getAttribute("data-name"), initials: a.textContent.trim(), avatar: ((_a = $("img", a)) == null ? void 0 : _a.src) || "", state: a.getAttribute("data-state") || "active" };
+    });
+    const sentence = () => {
+      const others = people.filter((p) => p.id !== me);
+      const typing = others.filter((p) => p.state === "typing");
+      if (typing.length === 1) return `${typing[0].name} is typing`;
+      if (typing.length > 1) return `${typing.length} people are typing`;
+      if (!others.length) return "Only you are here";
+      if (others.length === 1) return `${others[0].name} is here`;
+      if (others.length === 2) return `${others[0].name} and ${others[1].name} are here`;
+      return `${others[0].name.split(" ")[0]} and ${others.length - 1} others are here`;
+    };
+    const draw = () => {
+      var _a;
+      const keep = new Map($$(".xz-avatar[data-id]", faces).map((a) => [a.getAttribute("data-id"), a]));
+      const show2 = people.slice(0, people.length > max ? max - 1 : max);
+      const frag = document.createDocumentFragment();
+      for (const p of show2) {
+        let a = keep.get(p.id);
+        if (!a) {
+          a = document.createElement("span");
+          a.className = "xz-avatar xz-avatar--sm xz-avatar--round is-joining";
+          a.setAttribute("data-id", p.id);
+          a.innerHTML = p.avatar ? `<img src="${esc(p.avatar)}" alt="">` : esc(p.initials || initialsOf(p.name));
+          a.addEventListener("animationend", () => a.classList.remove("is-joining"), { once: true });
+        }
+        keep.delete(p.id);
+        a.setAttribute("data-name", p.name);
+        a.setAttribute("data-state", p.state || "active");
+        a.title = `${p.name}${p.state === "idle" ? ", away" : p.state === "typing" ? ", typing" : ""}`;
+        a.setAttribute("aria-hidden", "true");
+        frag.append(a);
+      }
+      for (const a of keep.values()) a.remove();
+      (_a = $(".xz-presence__more", faces)) == null ? void 0 : _a.remove();
+      faces.replaceChildren(frag);
+      if (people.length > max) {
+        const more = document.createElement("span");
+        more.className = "xz-avatar xz-avatar--sm xz-avatar--round xz-presence__more";
+        more.textContent = `+${people.length - (max - 1)}`;
+        more.title = people.slice(max - 1).map((p) => p.name).join(", ");
+        more.setAttribute("aria-hidden", "true");
+        faces.append(more);
+      }
+      const text = sentence();
+      if (words2) words2.textContent = text;
+      box.setAttribute("aria-label", `${text}: ${people.map((p) => p.name).join(", ")}`);
+      box.classList.toggle("is-typing", people.some((p) => p.state === "typing" && p.id !== me));
+    };
+    box.setAttribute("role", "group");
+    box.xzPresence = {
+      set(list) {
+        people = (list || []).map((p) => ({ ...p, id: p.id || p.name }));
+        draw();
+        fire(box, "xz:presence", { people });
+      },
+      join(p) {
+        this.set([...people.filter((x) => x.id !== (p.id || p.name)), p]);
+      },
+      leave(id) {
+        this.set(people.filter((p) => p.id !== id));
+      },
+      get people() {
+        return people;
+      }
+    };
+    if (people.length) draw();
+  }
+}
+
 // src/js/work/index.js
 var plugin = {
   name: "work",
@@ -882,6 +1384,10 @@ var plugin = {
     initTrackers(root);
     initPermissions(root);
     initChains(root);
+    initMentions(root);
+    initActivity(root);
+    initVotes(root);
+    initPresence(root);
   }
 };
 var index_default = plugin;

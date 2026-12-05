@@ -174,6 +174,10 @@ The same parts are JSON files in the registry (https://cdn.jsdelivr.net/gh/Maset
 - [Permissions](https://xsenze-ui.vercel.app/docs/components/permissions.md): Who may do what: roles across the top, actions down the side, grouped by area. (Work file)
 - [Approval chain](https://xsenze-ui.vercel.app/docs/components/approval-chain.md): The people who must agree, in order: who has approved, who is deciding now, who comes later, and who sent it back with their reason. (Work file)
 - [Shifts and load](https://xsenze-ui.vercel.app/docs/components/shifts.md): Pieces for rosters and planning people's time. (Work file)
+- [Mentions](https://xsenze-ui.vercel.app/docs/components/mentions.md): Type @ and the first letters of a name to bring someone into a conversation. (Work file)
+- [Activity log](https://xsenze-ui.vercel.app/docs/components/activity-log.md): Who did what and when, grouped by day: changes show the old value struck through beside the new one, comments show as quotes, and anything new arrives at the top with a short glide. (Work file)
+- [Votes](https://xsenze-ui.vercel.app/docs/components/votes.md): A button that adds your vote and takes it back on a second press, with a count that rolls up or down. (Work file)
+- [Presence](https://xsenze-ui.vercel.app/docs/components/presence.md): Who else is looking at the same thing right now: overlapping faces with a green dot, amber for away and a beating dot for someone typing, then the words "Rehana and 3 others are here". (Work file)
 
 ### India
 
@@ -621,6 +625,13 @@ The same parts are JSON files in the registry (https://cdn.jsdelivr.net/gh/Maset
 - [Person profile](https://xsenze-ui.vercel.app/docs/screens/person-profile.md): One person: who they are and how to reach them, their manager and reports, and the leave they have left, in tabs.
 - [Expense claim](https://xsenze-ui.vercel.app/docs/screens/expense-claim.md): A claim as lines with a running total against the trip limit, which lines need a bill, an upload for bills and photos, and who will approve it.
 - [Roles and access](https://xsenze-ui.vercel.app/docs/screens/access-roles.md): What each role may see and do, by area, with whole columns and areas switched at once, actions that need others, and the changes counted until saved.
+
+### Working together
+
+- [Idea board](https://xsenze-ui.vercel.app/docs/screens/idea-board.md): Ideas from across a company, each with a vote at its side, sorted by the most votes or the newest, with their stage and how ideas move from new to done.
+- [Share](https://xsenze-ui.vercel.app/docs/screens/share-dialog.md): Who can open a document and what they may do: add people by name with their faces, change or remove access, see who has not opened an invite, set who may use the link and copy it.
+- [Team feed](https://xsenze-ui.vercel.app/docs/screens/team-feed.md): News for a team: who is here now, a post box that mentions people with @, a pinned announcement with how many have read it, and posts with thanks and replies.
+- [Audit log](https://xsenze-ui.vercel.app/docs/screens/audit-log.md): Every change to accounts, keys and money, by day: who, from where, the old and new values, and filters for who, what and when.
 
 ### Settings and admin
 
