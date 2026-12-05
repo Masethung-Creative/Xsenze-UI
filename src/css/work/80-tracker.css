@@ -1,0 +1,50 @@
+/* Time tracker: a bar with what you are doing, the project, the clock and a start or stop button, then today's
+   entries. While it runs, the clock turns the accent colour and a dot beside it breathes (still when motion is off). */
+.xz-tracker { display: grid; gap: var(--xz-space-4); container-type: inline-size; }
+.xz-tracker__bar { display: grid; grid-template-columns: minmax(0, 1fr) minmax(8rem, 15rem) auto auto; align-items: center; gap: var(--xz-space-2) var(--xz-space-3); padding: var(--xz-space-2); padding-inline-start: var(--xz-space-3); border: 1px solid var(--xz-border); border-radius: var(--xz-radius-surface); background: var(--xz-surface); transition: border-color var(--xz-duration-base) var(--xz-ease-out), box-shadow var(--xz-duration-base) var(--xz-ease-out); }
+.xz-tracker.is-running .xz-tracker__bar { border-color: var(--xz-accent-border); box-shadow: 0 0 0 3px color-mix(in srgb, var(--xz-accent) 14%, transparent); }
+.xz-tracker__task { min-width: 0; height: 2.5rem; padding: 0 var(--xz-space-1); border: 0; background: transparent; color: var(--xz-text); font: inherit; font-size: var(--xz-font-size-md); }
+.xz-tracker__task::placeholder { color: var(--xz-text-subtle); }
+.xz-tracker__task:focus { outline: none; }
+.xz-tracker__bar:focus-within:not(:has(.xz-btn:focus-visible, select:focus-visible)) { border-color: var(--xz-focus); }
+.xz-tracker__clock { display: inline-flex; align-items: center; gap: var(--xz-space-2); min-width: 6.5rem; justify-content: flex-end; color: var(--xz-text-muted); font-family: var(--xz-font-mono); font-size: var(--xz-font-size-lg); font-variant-numeric: tabular-nums; }
+.xz-tracker.is-running .xz-tracker__clock { color: var(--xz-text); }
+.xz-tracker.is-running .xz-tracker__clock::before { content: ""; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--xz-danger); animation: xz-tracker-beat 1.6s var(--xz-ease-in-out) infinite; }
+@keyframes xz-tracker-beat { 50% { opacity: 0.35; scale: 0.8; } }
+.xz-tracker__project { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.xz-tracker__toggle { min-width: 6rem; }
+.xz-tracker.is-running .xz-tracker__toggle { background: var(--xz-danger); border-color: var(--xz-danger); color: var(--xz-on-danger); }
+.xz-tracker.is-running .xz-tracker__toggle:hover { background: color-mix(in srgb, var(--xz-danger) 88%, var(--xz-text)); }
+
+/* Today: a heading with the total, then the entries. */
+.xz-tracker__day { display: flex; align-items: baseline; justify-content: space-between; gap: var(--xz-space-3); margin: 0; font-size: var(--xz-font-size-sm); }
+.xz-tracker__day > :first-child { margin: 0; font-family: var(--xz-font-display); font-size: var(--xz-font-size-md); font-weight: var(--xz-font-weight-semibold); }
+.xz-tracker__total { font-weight: var(--xz-font-weight-semibold); font-variant-numeric: tabular-nums; }
+.xz-tracker__entries { display: grid; margin: 0; padding: 0; list-style: none; border: 1px solid var(--xz-border); border-radius: var(--xz-radius-surface); background: var(--xz-surface); }
+.xz-tracker__entries > li { display: grid; grid-template-columns: minmax(0, 1fr) auto 5.5rem auto; align-items: center; gap: var(--xz-space-3); min-height: 3rem; padding: var(--xz-space-1) var(--xz-space-2); padding-inline-start: var(--xz-space-4); }
+.xz-tracker__entries > li + li { border-block-start: 1px solid var(--xz-border); }
+.xz-tracker__entries > li.is-new { animation: xz-tracker-in var(--xz-duration-slow) var(--xz-ease-out); }
+@keyframes xz-tracker-in { from { opacity: 0; translate: 0 -0.5rem; background: var(--xz-accent-soft); } }
+.xz-tracker__entries:empty::before { content: attr(data-empty); display: block; padding: var(--xz-space-5); color: var(--xz-text-muted); font-size: var(--xz-font-size-sm); text-align: center; }
+.xz-tracker__what { display: flex; flex-wrap: wrap; align-items: center; gap: var(--xz-space-1) var(--xz-space-3); min-width: 0; }
+.xz-tracker__name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--xz-font-size-sm); }
+.xz-tracker__tag { display: inline-flex; align-items: center; gap: var(--xz-space-1); color: var(--xz-text-muted); font-size: var(--xz-font-size-xs); white-space: nowrap; }
+.xz-tracker__tag::before { content: ""; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--_c, var(--xz-accent)); }
+.xz-tracker__when { color: var(--xz-text-muted); font-size: var(--xz-font-size-xs); white-space: nowrap; }
+.xz-tracker__length { font-size: var(--xz-font-size-sm); font-weight: var(--xz-font-weight-semibold); font-variant-numeric: tabular-nums; text-align: end; white-space: nowrap; }
+.xz-tracker__again { opacity: 0.6; }
+.xz-tracker__entries > li:is(:hover, :focus-within) .xz-tracker__again { opacity: 1; }
+
+@container (max-width: 560px) {
+  .xz-tracker__bar { grid-template-columns: minmax(0, 1fr) auto; }
+  .xz-tracker__task { grid-column: 1 / -1; }
+  .xz-tracker__project { grid-column: 1 / -1; }
+  .xz-tracker__clock { justify-content: flex-start; }
+  .xz-tracker__entries > li { grid-template-columns: minmax(0, 1fr) auto auto; row-gap: 0; padding-block: var(--xz-space-2); }
+  .xz-tracker__name { white-space: normal; }
+  .xz-tracker__when { grid-column: 1; grid-row: 2; }
+  .xz-tracker__length { grid-column: 2; grid-row: 1 / span 2; }
+  .xz-tracker__again { grid-column: 3; grid-row: 1 / span 2; }
+}
+:root[data-xz-motion="off"] .xz-tracker__clock::before, :root[data-xz-motion="off"] .xz-tracker__entries > li { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { .xz-tracker .xz-tracker__clock::before, .xz-tracker__entries > li { animation: none !important; } }

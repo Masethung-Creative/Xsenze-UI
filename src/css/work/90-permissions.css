@@ -1,0 +1,33 @@
+/* Permissions: roles across the top, actions down the side, a box in every cell. Use with xz-table inside
+   xz-table-wrap. Group rows (tr.xz-permissions__group) head each area; a changed cell gets a soft accent until saved;
+   a fixed (disabled) box shows a lock instead of a box. */
+.xz-permissions { min-width: 36rem; }
+.xz-permissions thead th { text-align: center; vertical-align: bottom; }
+.xz-permissions thead th:first-child { text-align: start; }
+.xz-permissions__role { display: block; margin-block-end: var(--xz-space-2); color: var(--xz-text); font-size: var(--xz-font-size-sm); letter-spacing: 0; text-transform: none; }
+.xz-permissions__role small { display: block; color: var(--xz-text-muted); font-family: var(--xz-font-sans); font-size: var(--xz-font-size-xs); font-weight: var(--xz-font-weight-regular); }
+.xz-permissions td { width: 7.5rem; text-align: center; transition: background var(--xz-duration-fast) var(--xz-ease-out); }
+.xz-permissions :is(td, thead th) .xz-check { justify-content: center; vertical-align: middle; }
+.xz-permissions tbody th { position: sticky; inset-inline-start: 0; z-index: 1; min-width: 14rem; background: var(--xz-surface); font-weight: var(--xz-font-weight-regular); text-align: start; }
+.xz-permissions tbody tr:hover th { background: var(--xz-surface-2); }
+.xz-permissions tbody th .xz-check { margin-inline-end: var(--xz-space-2); }
+.xz-permissions__head { display: flex; align-items: flex-start; gap: var(--xz-space-3); }
+.xz-permissions__name { display: block; font-size: var(--xz-font-size-sm); }
+.xz-permissions__about { display: block; color: var(--xz-text-muted); font-size: var(--xz-font-size-xs); }
+.xz-permissions__group > * { padding-block: var(--xz-space-2); background: var(--xz-surface-2); }
+.xz-permissions__group th { color: var(--xz-text); font-family: var(--xz-font-display); font-size: var(--xz-font-size-xs); font-weight: var(--xz-font-weight-semibold); letter-spacing: var(--xz-letter-spacing-label); text-transform: uppercase; }
+.xz-permissions tbody tr.xz-permissions__group:hover { background: none; }
+.xz-permissions tbody tr.xz-permissions__group:hover th { background: var(--xz-surface-2); }
+.xz-permissions td.is-changed { background: var(--xz-accent-soft); }
+.xz-permissions td.is-changed .xz-check input:not(:checked) { border-color: var(--xz-accent-border); border-style: dashed; }
+/* A fixed box: a small lock in place of the box. */
+.xz-permissions td .xz-check:has(input:disabled) { cursor: not-allowed; }
+.xz-permissions td .xz-check input:disabled { border-color: transparent; background: transparent; }
+.xz-permissions td .xz-check input:disabled:checked::before { background: var(--xz-text-muted); --_mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round'%3E%3Crect x='5' y='9' width='10' height='7.5' rx='1.5'/%3E%3Cpath d='M7.5 9V6.8a2.5 2.5 0 0 1 5 0V9'/%3E%3C/svg%3E"); }
+.xz-permissions td .xz-check input:disabled:not(:checked)::before { content: "–"; position: absolute; inset: 0; display: grid; place-items: center; color: var(--xz-text-subtle); font-size: var(--xz-font-size-sm); line-height: 1; }
+
+/* Unsaved changes: the count and its buttons, in a bar under the table. */
+.xz-permissions-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--xz-space-3); }
+.xz-permissions__changes { color: var(--xz-text-muted); font-size: var(--xz-font-size-sm); }
+.xz-permissions__changes.is-dirty { color: var(--xz-accent-text); font-weight: var(--xz-font-weight-semibold); }
+.xz-permissions__changes.is-dirty::before { content: ""; display: inline-block; width: 0.5rem; height: 0.5rem; margin-inline-end: var(--xz-space-2); border-radius: 50%; background: var(--xz-accent); vertical-align: 0.0625rem; }

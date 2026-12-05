@@ -1,0 +1,43 @@
+/* Approval chain: the people who must agree, in order, down a line. Each step's data-state colours its mark and the
+   line on to the next: approved (a tick, solid line), current (a ring that glows), waiting (quiet), returned (a
+   cross, red) or skipped (struck through). Notes show as a quote under the person. */
+.xz-chain { --_mark: 2.25rem; display: grid; margin: 0; padding: 0; list-style: none; }
+.xz-chain > li { position: relative; display: grid; grid-template-columns: var(--_mark) minmax(0, 1fr); gap: var(--xz-space-3); padding-block-end: var(--xz-space-5); }
+.xz-chain > li:last-child { padding-block-end: 0; }
+/* The line from this step to the next. */
+.xz-chain > li:not(:last-child)::before { content: ""; position: absolute; inset-block: calc(var(--_mark) + 4px) 4px; inset-inline-start: calc(var(--_mark) / 2 - 1px); width: 2px; border-radius: 1px; background: repeating-linear-gradient(to bottom, var(--xz-border-strong) 0 4px, transparent 4px 8px); }
+.xz-chain > li:is([data-state="approved"], [data-state="skipped"]):not(:last-child)::before { background: var(--xz-success); }
+.xz-chain__mark { position: relative; display: grid; place-items: center; width: var(--_mark); height: var(--_mark); }
+.xz-chain__mark > .xz-avatar { width: 100%; height: 100%; }
+.xz-chain__mark::after { position: absolute; inset-block-end: -3px; inset-inline-end: -3px; display: grid; place-items: center; width: 1rem; height: 1rem; border: 2px solid var(--xz-surface); border-radius: 50%; font-size: 0.625rem; font-weight: var(--xz-font-weight-bold); line-height: 1; }
+.xz-chain > li[data-state="approved"] .xz-chain__mark::after { content: "✓"; background: var(--xz-success); color: var(--xz-on-success); }
+.xz-chain > li[data-state="returned"] .xz-chain__mark::after { content: "✕"; background: var(--xz-danger); color: var(--xz-on-danger); }
+.xz-chain > li[data-state="current"] .xz-chain__mark > .xz-avatar { box-shadow: 0 0 0 2px var(--xz-surface), 0 0 0 4px var(--xz-warning); }
+.xz-chain > li:is([data-state="waiting"], :not([data-state])) .xz-chain__mark > .xz-avatar { opacity: 0.55; }
+.xz-chain > li[data-state="skipped"] .xz-chain__mark > .xz-avatar { opacity: 0.45; filter: grayscale(1); }
+.xz-chain__body { display: grid; gap: var(--xz-space-2); min-width: 0; padding-block-start: 2px; }
+.xz-chain__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--xz-space-1) var(--xz-space-3); }
+.xz-chain__who { min-width: 0; font-size: var(--xz-font-size-sm); }
+.xz-chain__name { font-weight: var(--xz-font-weight-semibold); }
+.xz-chain__role { color: var(--xz-text-muted); }
+.xz-chain__role::before { content: "· "; }
+.xz-chain__state { padding: 1px var(--xz-space-2); border-radius: var(--xz-radius-full); background: var(--xz-surface-3); color: var(--xz-text-muted); font-size: var(--xz-font-size-xs); font-weight: var(--xz-font-weight-semibold); white-space: nowrap; }
+.xz-chain > li[data-state="approved"] .xz-chain__state { background: var(--xz-success-soft); color: var(--xz-success-text); }
+.xz-chain > li[data-state="current"] .xz-chain__state { background: var(--xz-warning-soft); color: var(--xz-warning-text); }
+.xz-chain > li[data-state="returned"] .xz-chain__state { background: var(--xz-danger-soft); color: var(--xz-danger-text); }
+.xz-chain > li[data-state="skipped"] .xz-chain__name { text-decoration: line-through; text-decoration-color: var(--xz-text-subtle); }
+.xz-chain__when { margin-inline-start: auto; color: var(--xz-text-muted); font-size: var(--xz-font-size-xs); white-space: nowrap; }
+.xz-chain__note { margin: 0; padding: var(--xz-space-2) var(--xz-space-3); border-inline-start: 2px solid var(--xz-border-strong); border-radius: 0 var(--xz-radius-control) var(--xz-radius-control) 0; background: var(--xz-surface-2); color: var(--xz-text); font-size: var(--xz-font-size-sm); }
+.xz-chain__note p { margin: 0; }
+.xz-chain > li[data-state="returned"] .xz-chain__note { border-inline-start-color: var(--xz-danger); background: var(--xz-danger-soft); }
+.xz-chain__act { display: grid; gap: var(--xz-space-2); margin-block-start: var(--xz-space-1); }
+.xz-chain__act > div { display: flex; flex-wrap: wrap; gap: var(--xz-space-2); }
+.xz-chain__act[hidden] { display: none; }
+/* Where things stand: a pill coloured by data-tone. */
+.xz-chain__status { display: inline-flex; align-items: center; gap: var(--xz-space-2); padding: var(--xz-space-1) var(--xz-space-3); border-radius: var(--xz-radius-full); background: var(--_soft, var(--xz-surface-3)); color: var(--_text, var(--xz-text)); font-size: var(--xz-font-size-sm); font-weight: var(--xz-font-weight-semibold); }
+.xz-chain__status::before { content: ""; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: currentColor; }
+.xz-chain__status[data-tone="success"] { --_soft: var(--xz-success-soft); --_text: var(--xz-success-text); }
+.xz-chain__status[data-tone="warning"] { --_soft: var(--xz-warning-soft); --_text: var(--xz-warning-text); }
+.xz-chain__status[data-tone="danger"] { --_soft: var(--xz-danger-soft); --_text: var(--xz-danger-text); }
+.xz-chain__status[data-tone="info"] { --_soft: var(--xz-info-soft); --_text: var(--xz-info-text); }
+[dir="rtl"] .xz-chain__note { border-radius: var(--xz-radius-control) 0 0 var(--xz-radius-control); }

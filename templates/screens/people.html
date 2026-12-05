@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Screens: people and time · Xsenze UI Kit</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../../dist/xsenze.min.css">
+<link rel="stylesheet" href="../../dist/xsenze-data.min.css">
+<link rel="stylesheet" href="../../dist/xsenze-work.min.css">
+<script src="../../dist/xsenze.min.js" defer></script>
+<script src="../../dist/xsenze-data.min.js" defer></script>
+<script src="../../dist/xsenze-work.min.js" defer></script>
+</head>
+<body>
+<!-- Screen library: people and time. They need the work file (and the data file for the shared styles).
+     Each part between its section comments has its own page in the docs, with a live preview and its code. -->
+
+<!-- section:my-time -->
+<div class="xz-container" style="padding-block: var(--xz-space-8)">
+  <div class="xz-stack xz-gap-6">
+    <div class="xz-page-header">
+      <div><h1 class="xz-page-header__title">My time</h1><p class="xz-page-header__text">Law chambers · Aditi Kulkarni, associate</p></div>
+      <div class="xz-page-header__actions"><div class="xz-segmented" role="radiogroup" aria-label="Show"><label><input type="radio" name="mt-view" value="day" checked><span>Day</span></label><label><input type="radio" name="mt-view" value="week"><span>Week</span></label></div></div>
+    </div>
+    <div class="xz-grid">
+      <div class="xz-stat xz-col-6 xz-col-md-3"><span class="xz-stat__label">Today</span><span class="xz-stat__value">4 h 50 min</span><span class="xz-stat__meta">3 entries</span></div>
+      <div class="xz-stat xz-col-6 xz-col-md-3"><span class="xz-stat__label">This week</span><span class="xz-stat__value">26 h 10 min</span><span class="xz-stat__meta">of 40 h</span></div>
+      <div class="xz-stat xz-col-6 xz-col-md-3"><span class="xz-stat__label">Billable</span><span class="xz-stat__value">82%</span><span class="xz-stat__meta">Aim 75%</span></div>
+      <div class="xz-stat xz-col-6 xz-col-md-3"><span class="xz-stat__label">To bill</span><span class="xz-stat__value">₹1.84 L</span><span class="xz-stat__meta">At client rates</span></div>
+    </div>
+    <section class="xz-tracker" data-xz-tracker="screen-my-time" aria-label="Time tracker">
+      <div class="xz-tracker__bar">
+        <input class="xz-tracker__task" aria-label="What are you working on?" placeholder="What are you working on?">
+        <select class="xz-select xz-tracker__project" aria-label="Matter"><option value="lease" data-color="viz-1">Warehouse lease, Chakan</option><option value="trademark" data-color="viz-2">Trademark filing, tea brand</option><option value="arbitration" data-color="viz-3">Supply contract arbitration</option><option value="internal" data-color="viz-5">Chambers (not billed)</option></select>
+        <span class="xz-tracker__clock">0:00:00</span>
+        <button class="xz-btn xz-btn--primary xz-tracker__toggle" type="button"><i data-xz-icon="play" data-size="sm"></i><span class="xz-tracker__label">Start</span></button>
+      </div>
+      <div class="xz-tracker__day"><h2>Today, Tuesday 9 December</h2><span>Total <span class="xz-tracker__total"></span></span></div>
+      <ol class="xz-tracker__entries" data-empty="Nothing tracked today yet.">
+        <li data-seconds="3600" data-task="Call with the landlord's counsel" data-project="lease"><span class="xz-tracker__what"><span class="xz-tracker__name">Call with the landlord's counsel</span><span class="xz-tracker__tag" style="--_c: var(--xz-viz-1)">Warehouse lease, Chakan</span></span><span class="xz-tracker__when">2:00 pm to 3:00 pm</span><span class="xz-tracker__length">1 h</span><button class="xz-btn xz-btn--ghost xz-btn--icon xz-btn--sm xz-tracker__again" type="button" aria-label="Start Call with the landlord's counsel again"><i data-xz-icon="play" data-size="sm"></i></button></li>
+        <li data-seconds="9000" data-task="Draft statement of claim" data-project="arbitration"><span class="xz-tracker__what"><span class="xz-tracker__name">Draft statement of claim</span><span class="xz-tracker__tag" style="--_c: var(--xz-viz-3)">Supply contract arbitration</span></span><span class="xz-tracker__when">10:30 am to 1:00 pm</span><span class="xz-tracker__length">2 h 30 min</span><button class="xz-btn xz-btn--ghost xz-btn--icon xz-btn--sm xz-tracker__again" type="button" aria-label="Start Draft statement of claim again"><i data-xz-icon="play" data-size="sm"></i></button></li>
+        <li data-seconds="4800" data-task="Search earlier marks in class 30" data-project="trademark"><span class="xz-tracker__what"><span class="xz-tracker__name">Search earlier marks in class 30</span><span class="xz-tracker__tag" style="--_c: var(--xz-viz-2)">Trademark filing, tea brand</span></span><span class="xz-tracker__when">9:00 am to 10:20 am</span><span class="xz-tracker__length">1 h 20 min</span><button class="xz-btn xz-btn--ghost xz-btn--icon xz-btn--sm xz-tracker__again" type="button" aria-label="Start Search earlier marks in class 30 again"><i data-xz-icon="play" data-size="sm"></i></button></li>
+      </ol>
+    </section>
+  </div>
+</div>
+<!-- /section:my-time -->
+
+<!-- section:timesheet-week -->
+<div class="xz-container" style="padding-block: var(--xz-space-8)">
+  <form class="xz-stack xz-gap-6" action="#" method="post">
+    <div class="xz-page-header">
+      <div><h1 class="xz-page-header__title">Timesheet</h1><p class="xz-page-header__text">Solar installation team · Rahul Verma</p></div>
+      <div class="xz-page-header__actions">
+        <div class="xz-row xz-row--nowrap"><button class="xz-btn xz-btn--ghost xz-btn--icon" type="button" aria-label="Last week"><i data-xz-icon="chevron-left" data-size="sm"></i></button><strong style="white-space: nowrap">8 to 14 Dec</strong><button class="xz-btn xz-btn--ghost xz-btn--icon" type="button" aria-label="Next week"><i data-xz-icon="chevron-right" data-size="sm"></i></button></div>
+        <button class="xz-btn" type="button" data-xz-timesheet-copy="#tw-table"><i data-xz-icon="copy" data-size="sm"></i>Copy last week</button>
+        <button class="xz-btn xz-btn--primary" type="submit">Send for approval</button>
+      </div>
+    </div>
+    <div class="xz-card"><div class="xz-card__body xz-stack xz-gap-2">
+      <div class="xz-row xz-row--between"><span class="xz-text-muted xz-small">Hours this week</span><strong class="xz-timesheet__week"></strong></div>
+      <span class="xz-timesheet-meter"></span>
+      <p class="xz-small xz-text-muted" style="margin: 0">Overtime past 48 hours needs your supervisor's note.</p>
+    </div></div>
+    <div class="xz-table-wrap"><table class="xz-table xz-timesheet" id="tw-table" data-xz-timesheet data-week="48" data-day-max="12" aria-label="Hours by site, 8 to 14 December">
+      <thead><tr><th scope="col">Site</th><th scope="col">Mon <small>8</small></th><th scope="col">Tue <small>9</small></th><th scope="col">Wed <small>10</small></th><th scope="col">Thu <small>11</small></th><th scope="col">Fri <small>12</small></th><th scope="col">Sat <small>13</small></th><th scope="col" class="is-weekend">Sun <small>14</small></th><th scope="col">Total</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><span class="xz-timesheet__project" style="--_c: var(--xz-viz-1)">Rooftop, Hadapsar school</span><small>120 panels</small></th><td><input class="xz-timesheet__cell" name="h[hadapsar][]" value="8:00" data-last="8"></td><td><input class="xz-timesheet__cell" name="h[hadapsar][]" value="9:00" data-last="8"></td><td><input class="xz-timesheet__cell" name="h[hadapsar][]" value="4:00" data-last="8"></td><td><input class="xz-timesheet__cell" name="h[hadapsar][]" data-last="6"></td><td><input class="xz-timesheet__cell" name="h[hadapsar][]" data-last="4"></td><td><input class="xz-timesheet__cell" name="h[hadapsar][]"></td><td class="is-weekend"><input class="xz-timesheet__cell" name="h[hadapsar][]"></td><td class="xz-timesheet__total"></td></tr>
+        <tr><th scope="row"><span class="xz-timesheet__project" style="--_c: var(--xz-viz-2)">Cold store, Talegaon</span><small>Inverter swap</small></th><td><input class="xz-timesheet__cell" name="h[talegaon][]"></td><td><input class="xz-timesheet__cell" name="h[talegaon][]"></td><td><input class="xz-timesheet__cell" name="h[talegaon][]" value="5:00" data-last="2"></td><td><input class="xz-timesheet__cell" name="h[talegaon][]" data-last="4"></td><td><input class="xz-timesheet__cell" name="h[talegaon][]" data-last="6"></td><td><input class="xz-timesheet__cell" name="h[talegaon][]" data-last="4"></td><td class="is-weekend"><input class="xz-timesheet__cell" name="h[talegaon][]"></td><td class="xz-timesheet__total"></td></tr>
+        <tr><th scope="row"><span class="xz-timesheet__project" style="--_c: var(--xz-viz-4)">Travel</span><small>Between sites</small></th><td><input class="xz-timesheet__cell" name="h[travel][]" value="1:30" data-last="1:30"></td><td><input class="xz-timesheet__cell" name="h[travel][]" value="1:30" data-last="1:30"></td><td><input class="xz-timesheet__cell" name="h[travel][]" value="2:00" data-last="2"></td><td><input class="xz-timesheet__cell" name="h[travel][]" data-last="2"></td><td><input class="xz-timesheet__cell" name="h[travel][]" data-last="1:30"></td><td><input class="xz-timesheet__cell" name="h[travel][]" data-last="1"></td><td class="is-weekend"><input class="xz-timesheet__cell" name="h[travel][]"></td><td class="xz-timesheet__total"></td></tr>
+        <tr><th scope="row"><span class="xz-timesheet__project" style="--_c: var(--xz-viz-5)">Safety training</span><small>Working at height</small></th><td><input class="xz-timesheet__cell" name="h[training][]"></td><td><input class="xz-timesheet__cell" name="h[training][]"></td><td><input class="xz-timesheet__cell" name="h[training][]"></td><td><input class="xz-timesheet__cell" name="h[training][]"></td><td><input class="xz-timesheet__cell" name="h[training][]" data-last="2"></td><td><input class="xz-timesheet__cell" name="h[training][]"></td><td class="is-weekend"><input class="xz-timesheet__cell" name="h[training][]"></td><td class="xz-timesheet__total"></td></tr>
+      </tbody>
+      <tfoot><tr><th scope="row">Day</th><td data-day="0"></td><td data-day="1"></td><td data-day="2"></td><td data-day="3"></td><td data-day="4"></td><td data-day="5"></td><td data-day="6" class="is-weekend"></td><td class="xz-timesheet__week"></td></tr></tfoot>
+    </table></div>
+  </form>
+</div>
+<!-- /section:timesheet-week -->
+
+<!-- section:shift-roster -->
+<div class="xz-container" style="padding-block: var(--xz-space-8)">
+  <div class="xz-stack xz-gap-6">
+    <div class="xz-page-header">
+      <div><h1 class="xz-page-header__title">Kitchen roster</h1><p class="xz-page-header__text">Cloud kitchen, HSR Layout · Week of 8 December</p></div>
+      <div class="xz-page-header__actions"><button class="xz-btn" type="button"><i data-xz-icon="copy" data-size="sm"></i>Copy last week</button><button class="xz-btn xz-btn--primary" type="button"><i data-xz-icon="send" data-size="sm"></i>Publish</button></div>
+    </div>
+    <div class="xz-alert xz-alert--warning" role="status"><i data-xz-icon="triangle-alert"></i><div><strong>Two shifts are short.</strong> Tuesday evening needs one more cook and Friday night prep has nobody.</div></div>
+    <div class="xz-row" style="gap: var(--xz-space-4)" aria-hidden="true"><span class="xz-shift xz-shift--morning" style="display: inline-grid"><b>Morning</b></span><span class="xz-shift xz-shift--evening" style="display: inline-grid"><b>Evening</b></span><span class="xz-shift xz-shift--night" style="display: inline-grid"><b>Night prep</b></span><span class="xz-shift xz-shift--leave" style="display: inline-grid"><b>Leave</b></span></div>
+    <div class="xz-table-wrap"><table class="xz-table xz-roster" aria-label="Kitchen roster, 8 to 14 December">
+      <thead><tr><th scope="col">Cook</th><th scope="col">Mon <small>8</small></th><th scope="col" class="is-today">Tue <small>9 · today</small></th><th scope="col">Wed <small>10</small></th><th scope="col">Thu <small>11</small></th><th scope="col">Fri <small>12</small></th><th scope="col">Sat <small>13</small></th><th scope="col">Sun <small>14</small></th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><span class="xz-row xz-row--nowrap"><span class="xz-avatar xz-avatar--sm xz-avatar--round" aria-hidden="true">IQ</span>Imran Qureshi</span></th><td><span class="xz-shift xz-shift--morning"><b>Morning</b><small>6 to 2</small></span></td><td class="is-today"><span class="xz-shift xz-shift--morning"><b>Morning</b><small>6 to 2</small></span></td><td><span class="xz-shift xz-shift--off">Off</span></td><td><span class="xz-shift xz-shift--evening"><b>Evening</b><small>2 to 10</small></span></td><td><span class="xz-shift xz-shift--evening"><b>Evening</b><small>2 to 10</small></span></td><td><span class="xz-shift xz-shift--evening"><b>Evening</b><small>2 to 10</small></span></td><td><span class="xz-shift xz-shift--off">Off</span></td></tr>
+        <tr><th scope="row"><span class="xz-row xz-row--nowrap"><span class="xz-avatar xz-avatar--sm xz-avatar--round" aria-hidden="true">LS</span>Lalitha S.</span></th><td><span class="xz-shift xz-shift--evening"><b>Evening</b><small>2 to 10</small></span></td><td class="is-today"><span class="xz-shift xz-shift--leave"><b>Leave</b><small>Wedding</small></span></td><td><span class="xz-shift xz-shift--morning"><b>Morning</b><small>6 to 2</small></span></td><td><span class="xz-shift xz-shift--morning"><b>Morning</b><small>6 to 2</small></span></td><td><span class="xz-shift xz-shift--off">Off</span></td><td><span class="xz-shift xz-shift--morning"><b>Morning</b><small>6 to 2</small></span></td><td><span class="xz-shift xz-shift--morning"><b>Morning</b><small>6 to 2</small></span></td></tr>
+        <tr><th scope="row"><span class="xz-row xz-row--nowrap"><span class="xz-avatar xz-avatar--sm xz-avatar--round" aria-hidden="true">DM</span>Dev Malhotra</span></th><td><span class="xz-shift xz-shift--night"><b>Night prep</b><small>10 to 4</small></span></td><td class="is-today is-gap"><span class="xz-shift xz-shift--off">Off</span><span class="xz-sr-only">, evening is one cook short</span></td><td><span class="xz-shift xz-shift--evening"><b>Evening</b><small>2 to 10</small></span></td><td><span class="xz-shift xz-shift--night"><b>Night prep</b><small>10 to 4</small></span></td><td class="is-gap"><span class="xz-shift xz-shift--off">Off</span><span class="xz-sr-only">, night prep has nobody</span></td><td><span class="xz-shift xz-shift--off">Off</span></td><td><span class="xz-shift xz-shift--evening"><b>Evening</b><small>2 to 10</small></span></td></tr>
+        <tr><th scope="row"><span class="xz-row xz-row--nowrap"><span class="xz-avatar xz-avatar--sm xz-avatar--round" aria-hidden="true">RB</span>Ritu Bhatia</span></th><td><span class="xz-shift xz-shift--morning"><b>Morning</b><small>6 to 2</small></span></td><td class="is-today"><span class="xz-shift xz-shift--evening"><b>Evening</b><small>2 to 10</small></span></td><td><span class="xz-shift xz-shift--night"><b>Night prep</b><small>10 to 4</small></span></td><td><span class="xz-shift xz-shift--off">Off</span></td><td><span class="xz-shift xz-shift--morning"><b>Morning</b><small>6 to 2</small></span></td><td><span class="xz-shift xz-shift--night"><b>Night prep</b><small>10 to 4</small></span></td><td><span class="xz-shift xz-shift--off">Off</span></td></tr>
+      </tbody>
+      <tfoot>
+        <tr><th scope="row">Evening, need 2</th><td><span class="xz-cover">2 of 2</span></td><td class="is-today"><span class="xz-cover is-short">1 of 2</span></td><td><span class="xz-cover">2 of 2</span></td><td><span class="xz-cover">2 of 2</span></td><td><span class="xz-cover">2 of 2</span></td><td><span class="xz-cover">2 of 2</span></td><td><span class="xz-cover">2 of 2</span></td></tr>
+        <tr><th scope="row">Night, need 1</th><td><span class="xz-cover">1 of 1</span></td><td class="is-today"><span class="xz-cover">1 of 1</span></td><td><span class="xz-cover">1 of 1</span></td><td><span class="xz-cover">1 of 1</span></td><td><span class="xz-cover is-short">0 of 1</span></td><td><span class="xz-cover">1 of 1</span></td><td><span class="xz-cover">1 of 1</span></td></tr>
+      </tfoot>
+    </table></div>
+  </div>
+</div>
+<!-- /section:shift-roster -->
+
+<!-- section:team-capacity -->
+<div class="xz-container" style="padding-block: var(--xz-space-8)">
+  <div class="xz-stack xz-gap-6">
+    <div class="xz-page-header">
+      <div><h1 class="xz-page-header__title">Team capacity</h1><p class="xz-page-header__text">Brand and packaging studio · 6 people · next 6 weeks</p></div>
+      <div class="xz-page-header__actions"><select class="xz-select" aria-label="Team" style="width: auto"><option>Everyone</option><option>Design</option><option>Copy</option></select><button class="xz-btn xz-btn--primary" type="button"><i data-xz-icon="plus" data-size="sm"></i>Book time</button></div>
+    </div>
+    <div class="xz-grid">
+      <div class="xz-stat xz-col-6 xz-col-md-3"><span class="xz-stat__label">Booked</span><span class="xz-stat__value">78%</span><span class="xz-stat__meta">Of hours we have</span></div>
+      <div class="xz-stat xz-col-6 xz-col-md-3"><span class="xz-stat__label">Over</span><span class="xz-stat__value">2 people</span><span class="xz-stat__meta">In the week of 22 Dec</span></div>
+      <div class="xz-stat xz-col-6 xz-col-md-3"><span class="xz-stat__label">Free</span><span class="xz-stat__value">94 h</span><span class="xz-stat__meta">Mostly in January</span></div>
+      <div class="xz-stat xz-col-6 xz-col-md-3"><span class="xz-stat__label">Billable</span><span class="xz-stat__value">71%</span><span class="xz-stat__meta">Aim 70%</span></div>
+    </div>
+    <div class="xz-table-wrap"><table class="xz-table" aria-label="Load by person and week" style="min-width: 44rem">
+      <thead><tr><th scope="col">Person</th><th scope="col">8 Dec</th><th scope="col">15 Dec</th><th scope="col">22 Dec</th><th scope="col">29 Dec</th><th scope="col">5 Jan</th><th scope="col">12 Jan</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><span class="xz-row xz-row--nowrap"><span class="xz-avatar xz-avatar--sm xz-avatar--round" aria-hidden="true">MB</span><span>Meghna Bose<br><small class="xz-text-muted">Design lead</small></span></span></th><td class="xz-load is-high" style="--load: 90">90%</td><td class="xz-load is-high" style="--load: 100">100%</td><td class="xz-load is-over" style="--load: 125">125%</td><td class="xz-load is-free" style="--load: 0">Leave</td><td class="xz-load" style="--load: 60">60%</td><td class="xz-load" style="--load: 40">40%</td></tr>
+        <tr><th scope="row"><span class="xz-row xz-row--nowrap"><span class="xz-avatar xz-avatar--sm xz-avatar--round" aria-hidden="true">TN</span><span>Tenzin Norbu<br><small class="xz-text-muted">Packaging</small></span></span></th><td class="xz-load" style="--load: 70">70%</td><td class="xz-load is-high" style="--load: 85">85%</td><td class="xz-load is-over" style="--load: 110">110%</td><td class="xz-load" style="--load: 50">50%</td><td class="xz-load" style="--load: 30">30%</td><td class="xz-load is-free" style="--load: 10">10%</td></tr>
+        <tr><th scope="row"><span class="xz-row xz-row--nowrap"><span class="xz-avatar xz-avatar--sm xz-avatar--round" aria-hidden="true">SR</span><span>Sara Rebello<br><small class="xz-text-muted">Copy</small></span></span></th><td class="xz-load" style="--load: 55">55%</td><td class="xz-load" style="--load: 60">60%</td><td class="xz-load is-high" style="--load: 80">80%</td><td class="xz-load" style="--load: 40">40%</td><td class="xz-load is-free" style="--load: 20">20%</td><td class="xz-load is-free" style="--load: 20">20%</td></tr>
+        <tr><th scope="row"><span class="xz-row xz-row--nowrap"><span class="xz-avatar xz-avatar--sm xz-avatar--round" aria-hidden="true">KP</span><span>Karan Pandit<br><small class="xz-text-muted">Illustration</small></span></span></th><td class="xz-load is-high" style="--load: 95">95%</td><td class="xz-load" style="--load: 75">75%</td><td class="xz-load" style="--load: 60">60%</td><td class="xz-load" style="--load: 60">60%</td><td class="xz-load" style="--load: 50">50%</td><td class="xz-load is-free" style="--load: 0">0%</td></tr>
+        <tr><th scope="row"><span class="xz-row xz-row--nowrap"><span class="xz-avatar xz-avatar--sm xz-avatar--round" aria-hidden="true">AJ</span><span>Aisha Jaffer<br><small class="xz-text-muted">Motion</small></span></span></th><td class="xz-load" style="--load: 45">45%</td><td class="xz-load" style="--load: 65">65%</td><td class="xz-load is-high" style="--load: 90">90%</td><td class="xz-load is-high" style="--load: 85">85%</td><td class="xz-load" style="--load: 70">70%</td><td class="xz-load" style="--load: 40">40%</td></tr>
+      </tbody>
+    </table></div>
+    <div class="xz-load-legend" aria-hidden="true"><span><i class="xz-load" style="--load: 20"></i>Free</span><span><i class="xz-load" style="--load: 60"></i>Busy</span><span><i class="xz-load" style="--load: 100"></i>Full</span><span><i class="xz-load is-over"></i>Over</span></div>
+  </div>
+</div>
+<!-- /section:team-capacity -->
+
+<!-- section:people-directory -->
+<div class="xz-container" style="padding-block: var(--xz-space-8)">
+  <div class="xz-stack xz-gap-6">
+    <div class="xz-page-header">
+      <div><h1 class="xz-page-header__title">People</h1><p class="xz-page-header__text">Freight company · 312 people in 9 cities</p></div>
+      <div class="xz-page-header__actions"><button class="xz-btn" type="button"><i data-xz-icon="download" data-size="sm"></i>Export</button><button class="xz-btn xz-btn--primary" type="button"><i data-xz-icon="plus" data-size="sm"></i>Add person</button></div>
+    </div>
+    <div class="xz-row" style="gap: var(--xz-space-3)">
+      <div class="xz-input-group" style="flex: 1 1 16rem"><span class="xz-input-group__addon"><i data-xz-icon="search" data-size="sm"></i></span><input class="xz-input" type="search" aria-label="Search people" placeholder="Name, role or city"></div>
+      <select class="xz-select" aria-label="Team" style="width: auto"><option>All teams</option><option>Operations</option><option>Drivers</option><option>Finance</option><option>Sales</option></select>
+      <select class="xz-select" aria-label="City" style="width: auto"><option>All cities</option><option>Mumbai</option><option>Nagpur</option><option>Guwahati</option><option>Vizag</option></select>
+    </div>
+    <div class="xz-grid">
+      <article class="xz-person xz-col-12 xz-col-md-6 xz-col-lg-4"><span class="xz-avatar xz-avatar--lg xz-avatar--round xz-avatar--accent" aria-hidden="true">RK<span class="xz-avatar__status"></span></span><a class="xz-person__name" href="#">Rekha Kamath</a><span class="xz-person__role">Head of operations</span><ul class="xz-person__facts"><li><i data-xz-icon="building-2"></i>Operations</li><li><i data-xz-icon="map-pin"></i>Mumbai</li><li><i data-xz-icon="users"></i>14 reports</li></ul></article>
+      <article class="xz-person xz-col-12 xz-col-md-6 xz-col-lg-4"><span class="xz-avatar xz-avatar--lg xz-avatar--round" aria-hidden="true">GS<span class="xz-avatar__status xz-avatar__status--away"></span></span><a class="xz-person__name" href="#">Gurdeep Singh</a><span class="xz-person__role">Fleet supervisor</span><ul class="xz-person__facts"><li><i data-xz-icon="building-2"></i>Drivers</li><li><i data-xz-icon="map-pin"></i>Nagpur</li><li><i data-xz-icon="phone"></i>On the road</li></ul></article>
+      <article class="xz-person xz-col-12 xz-col-md-6 xz-col-lg-4"><span class="xz-avatar xz-avatar--lg xz-avatar--round" aria-hidden="true">BD<span class="xz-avatar__status"></span></span><a class="xz-person__name" href="#">Bitopan Das</a><span class="xz-person__role">Hub manager</span><ul class="xz-person__facts"><li><i data-xz-icon="building-2"></i>Operations</li><li><i data-xz-icon="map-pin"></i>Guwahati</li><li><i data-xz-icon="users"></i>22 reports</li></ul></article>
+      <article class="xz-person xz-col-12 xz-col-md-6 xz-col-lg-4"><span class="xz-avatar xz-avatar--lg xz-avatar--round" aria-hidden="true">SN<span class="xz-avatar__status xz-avatar__status--offline"></span></span><a class="xz-person__name" href="#">Swathi Naidu</a><span class="xz-person__role">Accounts payable</span><ul class="xz-person__facts"><li><i data-xz-icon="building-2"></i>Finance</li><li><i data-xz-icon="map-pin"></i>Vizag</li><li><i data-xz-icon="calendar"></i>On leave till 15 Dec</li></ul></article>
+      <article class="xz-person xz-col-12 xz-col-md-6 xz-col-lg-4"><span class="xz-avatar xz-avatar--lg xz-avatar--round" aria-hidden="true">JF<span class="xz-avatar__status"></span></span><a class="xz-person__name" href="#">Joel Fernandes</a><span class="xz-person__role">Key accounts</span><ul class="xz-person__facts"><li><i data-xz-icon="building-2"></i>Sales</li><li><i data-xz-icon="map-pin"></i>Mumbai</li><li><i data-xz-icon="briefcase"></i>9 clients</li></ul></article>
+      <article class="xz-person xz-col-12 xz-col-md-6 xz-col-lg-4"><span class="xz-avatar xz-avatar--lg xz-avatar--round" aria-hidden="true">MP<span class="xz-avatar__status"></span></span><a class="xz-person__name" href="#">Mahesh Patil</a><span class="xz-person__role">Warehouse lead</span><ul class="xz-person__facts"><li><i data-xz-icon="building-2"></i>Operations</li><li><i data-xz-icon="map-pin"></i>Nagpur</li><li><i data-xz-icon="clock"></i>Night shift</li></ul></article>
+    </div>
+    <p class="xz-small xz-text-muted" style="margin: 0">Showing 6 of 312 · Green is at work now, amber is away.</p>
+  </div>
+</div>
+<!-- /section:people-directory -->
+
+<!-- section:person-profile -->
+<div class="xz-container" style="padding-block: var(--xz-space-8)">
+  <div class="xz-stack xz-gap-6">
+    <nav aria-label="Breadcrumb"><ol class="xz-breadcrumbs"><li><a href="#">People</a></li><li><a href="#">Operations</a></li><li aria-current="page">Rekha Kamath</li></ol></nav>
+    <div class="xz-row xz-row--between" style="align-items: center">
+      <div class="xz-row xz-row--nowrap" style="gap: var(--xz-space-4)"><span class="xz-avatar xz-avatar--xl xz-avatar--round xz-avatar--accent" aria-hidden="true">RK</span><div class="xz-stack xz-gap-1"><h1 style="margin: 0; font-size: var(--xz-font-size-2xl)">Rekha Kamath</h1><span class="xz-text-muted">Head of operations · Mumbai · with us since 2019</span><span class="xz-row"><span class="xz-badge xz-badge--success">At work</span><span class="xz-badge">Full time</span></span></div></div>
+      <div class="xz-row"><a class="xz-btn" href="#"><i data-xz-icon="mail" data-size="sm"></i>Email</a><a class="xz-btn" href="#"><i data-xz-icon="phone" data-size="sm"></i>Call</a><button class="xz-btn xz-btn--ghost xz-btn--icon" type="button" aria-label="More"><i data-xz-icon="ellipsis" data-size="sm"></i></button></div>
+    </div>
+    <div class="xz-tabs" data-xz-tabs>
+      <div class="xz-tabs__list" role="tablist" aria-label="About Rekha"><button class="xz-tabs__tab" role="tab" type="button">Overview</button><button class="xz-tabs__tab" role="tab" type="button">Time off</button><button class="xz-tabs__tab" role="tab" type="button">Documents</button></div>
+      <div class="xz-tabs__panel" role="tabpanel">
+        <div class="xz-grid" style="align-items: start">
+          <div class="xz-card xz-col-12 xz-col-lg-7"><div class="xz-card__body xz-stack xz-gap-4">
+            <h2 style="margin: 0; font-size: var(--xz-font-size-md)">Work</h2>
+            <dl class="xz-task__props">
+              <div class="xz-task__prop"><dt>Team</dt><dd>Operations</dd></div>
+              <div class="xz-task__prop"><dt>Reports to</dt><dd><span class="xz-avatar xz-avatar--xs xz-avatar--round" aria-hidden="true">VS</span>Vivek Shenoy, COO</dd></div>
+              <div class="xz-task__prop"><dt>Employee ID</dt><dd><code class="xz-code">FR-00412</code></dd></div>
+              <div class="xz-task__prop"><dt>Work hours</dt><dd>9:30 am to 6:30 pm, Mon to Sat</dd></div>
+              <div class="xz-task__prop"><dt>Languages</dt><dd>Konkani, Marathi, Hindi, English</dd></div>
+            </dl>
+            <h2 style="margin: 0; font-size: var(--xz-font-size-md)">Reports · 14</h2>
+            <div class="xz-avatar-group"><span class="xz-avatar xz-avatar--sm xz-avatar--round" aria-hidden="true">GS</span><span class="xz-avatar xz-avatar--sm xz-avatar--round" aria-hidden="true">BD</span><span class="xz-avatar xz-avatar--sm xz-avatar--round" aria-hidden="true">MP</span><span class="xz-avatar xz-avatar--sm xz-avatar--round" aria-hidden="true">+11</span></div>
+          </div></div>
+          <div class="xz-stack xz-gap-4 xz-col-12 xz-col-lg-5">
+            <div class="xz-card"><div class="xz-card__body xz-stack xz-gap-3">
+              <h2 style="margin: 0; font-size: var(--xz-font-size-md)">Leave left this year</h2>
+              <div class="xz-capacity" style="--xz-fill: 58%"><span class="xz-capacity__label">Earned</span><span class="xz-capacity__value">7 of 12 days</span><span class="xz-capacity__bar"></span></div>
+              <div class="xz-capacity" style="--xz-fill: 33%"><span class="xz-capacity__label">Sick</span><span class="xz-capacity__value">2 of 6 days</span><span class="xz-capacity__bar"></span></div>
+            </div></div>
+            <div class="xz-card"><div class="xz-card__body xz-stack xz-gap-3">
+              <h2 style="margin: 0; font-size: var(--xz-font-size-md)">Contact</h2>
+              <p style="margin: 0" class="xz-small"><i data-xz-icon="mail" data-size="sm"></i> rekha.kamath@example.com</p>
+              <p style="margin: 0" class="xz-small"><i data-xz-icon="phone" data-size="sm"></i> +91 98200 41275</p>
+              <p style="margin: 0" class="xz-small"><i data-xz-icon="map-pin" data-size="sm"></i> Bhiwandi hub, desk 2-14</p>
+            </div></div>
+          </div>
+        </div>
+      </div>
+      <div class="xz-tabs__panel" role="tabpanel"><p>Diwali leave, 20 to 24 October, approved by Vivek Shenoy. Next: 26 to 31 December, waiting.</p></div>
+      <div class="xz-tabs__panel" role="tabpanel"><p>Offer letter, PAN card and the latest appraisal are on file.</p></div>
+    </div>
+  </div>
+</div>
+<!-- /section:person-profile -->
+
+<!-- section:expense-claim -->
+<div class="xz-container" style="padding-block: var(--xz-space-8)">
+  <form class="xz-stack xz-gap-6" action="#" method="post">
+    <div class="xz-page-header">
+      <div><h1 class="xz-page-header__title">New expense claim</h1><p class="xz-page-header__text">Solar sales · Field visits in Kolhapur and Sangli</p></div>
+      <div class="xz-page-header__actions"><button class="xz-btn" type="button">Save draft</button><button class="xz-btn xz-btn--primary" type="submit">Send for approval</button></div>
+    </div>
+    <div class="xz-grid" style="align-items: start">
+      <div class="xz-stack xz-gap-4 xz-col-12 xz-col-lg-8">
+        <div class="xz-table-wrap"><table class="xz-table" aria-label="Expense lines" style="min-width: 44rem">
+          <thead><tr><th scope="col">Date</th><th scope="col">Kind</th><th scope="col">What for</th><th scope="col" style="text-align: end">Amount</th><th scope="col"><span class="xz-sr-only">Receipt</span></th></tr></thead>
+          <tbody id="ec-lines">
+            <tr><td><input class="xz-input xz-input--sm" type="date" name="date[]" value="2026-12-02" aria-label="Date, line 1"></td><td><select class="xz-select xz-select--sm" style="min-width: 7rem" name="kind[]" aria-label="Kind, line 1"><option selected>Travel</option><option>Stay</option><option>Meals</option><option>Other</option></select></td><td><input class="xz-input xz-input--sm" name="what[]" value="Bus, Pune to Kolhapur" aria-label="What for, line 1"></td><td><input class="xz-input xz-input--sm" name="amount[]" inputmode="decimal" value="1150" aria-label="Amount in rupees, line 1" style="text-align: end; width: 7rem"></td><td><span class="xz-badge xz-badge--success"><i data-xz-icon="paperclip" data-size="xs"></i>Ticket</span></td></tr>
+            <tr><td><input class="xz-input xz-input--sm" type="date" name="date[]" value="2026-12-02" aria-label="Date, line 2"></td><td><select class="xz-select xz-select--sm" style="min-width: 7rem" name="kind[]" aria-label="Kind, line 2"><option>Travel</option><option selected>Stay</option><option>Meals</option><option>Other</option></select></td><td><input class="xz-input xz-input--sm" name="what[]" value="Hotel, 2 nights" aria-label="What for, line 2"></td><td><input class="xz-input xz-input--sm" name="amount[]" inputmode="decimal" value="4800" aria-label="Amount in rupees, line 2" style="text-align: end; width: 7rem"></td><td><span class="xz-badge xz-badge--success"><i data-xz-icon="paperclip" data-size="xs"></i>Bill</span></td></tr>
+            <tr><td><input class="xz-input xz-input--sm" type="date" name="date[]" value="2026-12-03" aria-label="Date, line 3"></td><td><select class="xz-select xz-select--sm" style="min-width: 7rem" name="kind[]" aria-label="Kind, line 3"><option>Travel</option><option>Stay</option><option selected>Meals</option><option>Other</option></select></td><td><input class="xz-input xz-input--sm" name="what[]" value="Lunch with the dairy co-operative" aria-label="What for, line 3"></td><td><input class="xz-input xz-input--sm" name="amount[]" inputmode="decimal" value="1860" aria-label="Amount in rupees, line 3" aria-describedby="ec-meal-note" style="text-align: end; width: 7rem"></td><td><span class="xz-badge xz-badge--warning"><i data-xz-icon="triangle-alert" data-size="xs"></i>Needs bill</span></td></tr>
+            <tr><td><input class="xz-input xz-input--sm" type="date" name="date[]" value="2026-12-03" aria-label="Date, line 4"></td><td><select class="xz-select xz-select--sm" style="min-width: 7rem" name="kind[]" aria-label="Kind, line 4"><option selected>Travel</option><option>Stay</option><option>Meals</option><option>Other</option></select></td><td><input class="xz-input xz-input--sm" name="what[]" value="Taxi to Sangli sites" aria-label="What for, line 4"></td><td><input class="xz-input xz-input--sm" name="amount[]" inputmode="decimal" value="2400" aria-label="Amount in rupees, line 4" style="text-align: end; width: 7rem"></td><td><span class="xz-text-muted xz-small">None</span></td></tr>
+          </tbody>
+        </table></div>
+        <p class="xz-small xz-text-muted" id="ec-meal-note" style="margin: 0">Meals over ₹1,500 need a bill. Taxis under ₹3,000 do not.</p>
+        <button class="xz-btn xz-btn--soft" type="button" style="align-self: flex-start"><i data-xz-icon="plus" data-size="sm"></i>Add a line</button>
+        <div class="xz-field">
+          <span class="xz-label" id="ec-files-label">Bills and tickets</span>
+          <div class="xz-dropzone" data-xz-dropzone data-xz-max-size="10" data-xz-max-files="10">
+            <input class="xz-sr-only" id="ec-files" name="receipts[]" type="file" multiple accept=".pdf,image/*" aria-labelledby="ec-files-label">
+            <label class="xz-dropzone__area" for="ec-files"><i data-xz-icon="cloud-upload" data-size="lg"></i><span class="xz-dropzone__title">Drag bills here or <u>take a photo</u></span><span class="xz-dropzone__hint">PDF or a photo, up to 10 MB each.</span></label>
+            <ul class="xz-dropzone__list"></ul>
+          </div>
+        </div>
+      </div>
+      <aside class="xz-stack xz-gap-4 xz-col-12 xz-col-lg-4">
+        <div class="xz-card"><div class="xz-card__body xz-stack xz-gap-3">
+          <div class="xz-capacity" data-xz-sum="#ec-lines" data-xz-sum-key="amount" data-xz-sum-max="15000" data-xz-sum-format="inr"><span class="xz-capacity__label">Claim total</span><span class="xz-capacity__value"></span><span class="xz-capacity__bar"></span></div>
+          <p class="xz-small xz-text-muted" style="margin: 0">Your trip limit is ₹15,000. Past it, your regional head approves as well.</p>
+        </div></div>
+        <section class="xz-card" aria-labelledby="ec-chain"><div class="xz-card__body xz-stack xz-gap-4">
+          <div class="xz-row xz-row--between"><h2 id="ec-chain" style="margin: 0; font-size: var(--xz-font-size-md)">Who approves</h2></div>
+          <ol class="xz-chain" aria-labelledby="ec-chain">
+            <li data-state="waiting"><span class="xz-chain__mark"><span class="xz-avatar xz-avatar--round" aria-hidden="true">PS</span></span><div class="xz-chain__body"><div class="xz-chain__head"><span class="xz-chain__who"><span class="xz-chain__name">Pooja Shinde</span> <span class="xz-chain__role">Sales manager</span></span></div></div></li>
+            <li data-state="waiting"><span class="xz-chain__mark"><span class="xz-avatar xz-avatar--round" aria-hidden="true">AN</span></span><div class="xz-chain__body"><div class="xz-chain__head"><span class="xz-chain__who"><span class="xz-chain__name">Accounts</span> <span class="xz-chain__role">Pays in 5 working days</span></span></div></div></li>
+          </ol>
+        </div></section>
+      </aside>
+    </div>
+  </form>
+</div>
+<!-- /section:expense-claim -->
+
+<!-- section:access-roles -->
+<div class="xz-container" style="padding-block: var(--xz-space-8)">
+  <form class="xz-stack xz-gap-6" action="#" method="post">
+    <div class="xz-page-header">
+      <div><h1 class="xz-page-header__title">Roles and access</h1><p class="xz-page-header__text">Diagnostic lab chain · what each role may see and do</p></div>
+      <div class="xz-page-header__actions"><button class="xz-btn" type="button"><i data-xz-icon="plus" data-size="sm"></i>New role</button></div>
+    </div>
+    <div class="xz-table-wrap"><table class="xz-table xz-permissions" data-xz-permissions aria-label="What each role may do">
+      <thead><tr>
+        <th scope="col">Action</th>
+        <th scope="col"><span class="xz-permissions__role">Admin<small>3 people</small></span></th>
+        <th scope="col"><span class="xz-permissions__role">Pathologist<small>8 people</small></span><label class="xz-check"><input type="checkbox" class="xz-permissions__all"></label></th>
+        <th scope="col"><span class="xz-permissions__role">Front desk<small>21 people</small></span><label class="xz-check"><input type="checkbox" class="xz-permissions__all"></label></th>
+        <th scope="col"><span class="xz-permissions__role">Home collection<small>40 people</small></span><label class="xz-check"><input type="checkbox" class="xz-permissions__all"></label></th>
+      </tr></thead>
+      <tbody>
+        <tr class="xz-permissions__group"><th scope="rowgroup">Patients</th><td></td><td><label class="xz-check"><input type="checkbox"></label></td><td><label class="xz-check"><input type="checkbox"></label></td><td><label class="xz-check"><input type="checkbox"></label></td></tr>
+        <tr data-key="pt-see"><th scope="row"><span class="xz-permissions__name">See patient details</span><span class="xz-permissions__about">Name, age, phone, address</span></th><td><label class="xz-check"><input type="checkbox" checked disabled></label></td><td><label class="xz-check"><input type="checkbox" checked></label></td><td><label class="xz-check"><input type="checkbox" checked></label></td><td><label class="xz-check"><input type="checkbox" checked></label></td></tr>
+        <tr data-key="pt-book" data-needs="pt-see"><th scope="row"><span class="xz-permissions__name">Book tests</span></th><td><label class="xz-check"><input type="checkbox" checked disabled></label></td><td><label class="xz-check"><input type="checkbox"></label></td><td><label class="xz-check"><input type="checkbox" checked></label></td><td><label class="xz-check"><input type="checkbox" checked></label></td></tr>
+        <tr data-key="pt-refund" data-needs="pt-book"><th scope="row"><span class="xz-permissions__name">Give refunds</span><span class="xz-permissions__about">Up to ₹5,000 without a second person</span></th><td><label class="xz-check"><input type="checkbox" checked disabled></label></td><td><label class="xz-check"><input type="checkbox"></label></td><td><label class="xz-check"><input type="checkbox" checked></label></td><td><label class="xz-check"><input type="checkbox"></label></td></tr>
+        <tr class="xz-permissions__group"><th scope="rowgroup">Reports</th><td></td><td><label class="xz-check"><input type="checkbox"></label></td><td><label class="xz-check"><input type="checkbox"></label></td><td><label class="xz-check"><input type="checkbox"></label></td></tr>
+        <tr data-key="rp-see"><th scope="row"><span class="xz-permissions__name">See results</span></th><td><label class="xz-check"><input type="checkbox" checked disabled></label></td><td><label class="xz-check"><input type="checkbox" checked></label></td><td><label class="xz-check"><input type="checkbox" checked></label></td><td><label class="xz-check"><input type="checkbox"></label></td></tr>
+        <tr data-key="rp-sign" data-needs="rp-see"><th scope="row"><span class="xz-permissions__name">Sign reports</span><span class="xz-permissions__about">Only registered doctors</span></th><td><label class="xz-check"><input type="checkbox" disabled></label></td><td><label class="xz-check"><input type="checkbox" checked></label></td><td><label class="xz-check"><input type="checkbox" disabled></label></td><td><label class="xz-check"><input type="checkbox" disabled></label></td></tr>
+        <tr data-key="rp-send" data-needs="rp-see"><th scope="row"><span class="xz-permissions__name">Send reports on WhatsApp</span></th><td><label class="xz-check"><input type="checkbox" checked disabled></label></td><td><label class="xz-check"><input type="checkbox" checked></label></td><td><label class="xz-check"><input type="checkbox" checked></label></td><td><label class="xz-check"><input type="checkbox"></label></td></tr>
+      </tbody>
+    </table></div>
+    <div class="xz-permissions-bar"><span class="xz-permissions__changes" aria-live="polite"></span><div class="xz-row"><button class="xz-btn" type="reset">Undo changes</button><button class="xz-btn xz-btn--primary" type="submit">Save</button></div></div>
+  </form>
+</div>
+<!-- /section:access-roles -->
+
+</body>
+</html>

@@ -1,11 +1,16 @@
 // Optional work pack: the parts of work software. A task panel with sub-tasks, history and comments; totals that
-// keep up with a backlog or sprint (and warn past a capacity); goals with key results and check-ins. The backlog and
+// keep up with a backlog or sprint (and warn past a capacity); goals with key results and check-ins; a timesheet,
+// a time tracker, a permissions grid and an approval chain. The backlog and
 // roadmap themselves are the data pack's lists in order. CSS: dist/xsenze-work.css.
 // Browser: load dist/xsenze-work.min.js after dist/xsenze.min.js.
 // Bundlers: import Xsenze from 'xsenze-ui'; import work from 'xsenze-ui/work'; Xsenze.use(work);
 import { initSums } from './sum.js';
 import { initTasks } from './task.js';
 import { initOkrs } from './okr.js';
+import { initTimesheets } from './timesheet.js';
+import { initTrackers } from './tracker.js';
+import { initPermissions } from './permissions.js';
+import { initChains } from './chain.js';
 
 const plugin = {
   name: 'work',
@@ -13,6 +18,10 @@ const plugin = {
     initTasks(root);
     initSums(root);
     initOkrs(root);
+    initTimesheets(root);
+    initTrackers(root);
+    initPermissions(root);
+    initChains(root);
   },
 };
 

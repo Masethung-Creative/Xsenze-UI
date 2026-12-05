@@ -169,6 +169,11 @@ The same parts are JSON files in the registry (https://cdn.jsdelivr.net/gh/Maset
 - [Roadmap](https://xsenze-ui.vercel.app/docs/components/roadmap.md): What a team will build and roughly when: columns for Now, Next and Later (or for quarters), and a card for each piece of work, marked with the colour of its theme, how far along it is and who leads it. (Work file)
 - [Goals and key results](https://xsenze-ui.vercel.app/docs/components/goals.md): A goal and the measures that show it is being met. (Work file)
 - [Milestones](https://xsenze-ui.vercel.app/docs/components/milestones.md): The points a project has to pass, in order along a line: done ones are filled, the next one is ringed and a late one turns red with its date. (Work file)
+- [Timesheet](https://xsenze-ui.vercel.app/docs/components/timesheet.md): A week of work as a table: each row is a project or kind of work, each day a field. (Work file)
+- [Time tracker](https://xsenze-ui.vercel.app/docs/components/time-tracker.md): Start a timer as you begin a piece of work and stop it when you finish: what you are doing, the project, a clock that counts, and today's entries under it with their times. (Work file)
+- [Permissions](https://xsenze-ui.vercel.app/docs/components/permissions.md): Who may do what: roles across the top, actions down the side, grouped by area. (Work file)
+- [Approval chain](https://xsenze-ui.vercel.app/docs/components/approval-chain.md): The people who must agree, in order: who has approved, who is deciding now, who comes later, and who sent it back with their reason. (Work file)
+- [Shifts and load](https://xsenze-ui.vercel.app/docs/components/shifts.md): Pieces for rosters and planning people's time. (Work file)
 
 ### India
 
@@ -605,6 +610,17 @@ The same parts are JSON files in the registry (https://cdn.jsdelivr.net/gh/Maset
 - [Sprint planning](https://xsenze-ui.vercel.app/docs/screens/sprint-planning.md): The next sprint and the backlog side by side: drag work into the sprint and its load counts itself again, warning past what the team usually finishes.
 - [Product roadmap](https://xsenze-ui.vercel.app/docs/screens/product-roadmap.md): A roadmap by quarter with a column for what has shipped: cards in their theme colours, with progress and a lead, that move between quarters.
 - [Task page](https://xsenze-ui.vercel.app/docs/screens/task-page.md): A task on a page of its own: the description, sub-tasks, comments and history on the left, and its facts in a column at the side that stays in view.
+
+### People and time
+
+- [My time](https://xsenze-ui.vercel.app/docs/screens/my-time.md): A person's day: four numbers for the day and week, a timer to start on a piece of work, and today's entries, each one ready to start again.
+- [Weekly timesheet](https://xsenze-ui.vercel.app/docs/screens/timesheet-week.md): A week of hours by site, with a bar for the week against its target, last week copied in with one button, and a day over its limit turning red.
+- [Shift roster](https://xsenze-ui.vercel.app/docs/screens/shift-roster.md): Who works which shift through the week, today shaded, gaps boxed in amber, and a foot that counts who is on against who is needed.
+- [Team capacity](https://xsenze-ui.vercel.app/docs/screens/team-capacity.md): How full each person is over the next six weeks, as cells that deepen as they fill and turn red when someone is booked past their time.
+- [People directory](https://xsenze-ui.vercel.app/docs/screens/people-directory.md): Everyone in the company as cards, with their role, team, city and whether they are at work now, and a search with filters.
+- [Person profile](https://xsenze-ui.vercel.app/docs/screens/person-profile.md): One person: who they are and how to reach them, their manager and reports, and the leave they have left, in tabs.
+- [Expense claim](https://xsenze-ui.vercel.app/docs/screens/expense-claim.md): A claim as lines with a running total against the trip limit, which lines need a bill, an upload for bills and photos, and who will approve it.
+- [Roles and access](https://xsenze-ui.vercel.app/docs/screens/access-roles.md): What each role may see and do, by area, with whole columns and areas switched at once, actions that need others, and the changes counted until saved.
 
 ### Settings and admin
 

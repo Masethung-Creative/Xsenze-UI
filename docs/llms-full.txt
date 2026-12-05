@@ -277,7 +277,7 @@ The markup comes from the same templates as these docs, with pictures linked fro
 | `xsenze-apps.min.css`, `xsenze-apps.min.js` | Chat, quiz, lesson player, attendance grid, swipe actions, pull to refresh, calendar month view, tree view and rich text editor. Optional: load the stylesheet after the main one and the script after the main script, only on pages that use them. `xsenze-apps.css` and `xsenze-apps.esm.js` are the full and module versions. |
 | `xsenze-india.min.css`, `xsenze-india.min.js` | PAN, GSTIN, Aadhaar, IFSC and PIN fields, the states list, the address with PIN lookup, UPI payment with its QR code, and the GST invoice. Optional: load the stylesheet after the main one and the script after the main script. `xsenze-india.css` and `xsenze-india.esm.js` are the full and module versions. |
 | `xsenze-data.min.css`, `xsenze-data.min.js` | The data grid, the board and lists to put in order, the Gantt chart and the org chart. Optional: load the stylesheet after the main one and the script after the main script. `xsenze-data.css` and `xsenze-data.esm.js` are the full and module versions. |
-| `xsenze-work.min.css`, `xsenze-work.min.js` | Parts of work software: the task panel, totals for backlogs and sprints, roadmaps and goals. Optional: load the stylesheet after the main one and the script after the main script. `xsenze-work.css` and `xsenze-work.esm.js` are the full and module versions. |
+| `xsenze-work.min.css`, `xsenze-work.min.js` | Parts of work software: the task panel, totals for backlogs and sprints, roadmaps and goals, timesheets, a time tracker, permissions, an approval chain, shifts and load. Optional: load the stylesheet after the main one and the script after the main script. `xsenze-work.css` and `xsenze-work.esm.js` are the full and module versions. |
 | `xsenze-icons.min.js` | Every icon (over two thousand) by name, beyond the common ones in the main script. Optional and large (about 94 KB gzipped): load it only where you need it, before or after the main script. `xsenze-icons.esm.js` is the module version. |
 | `icons/` | Every icon as its own SVG file, with `tags.json` (the words each is known by) and the icons' licence. |
 | `xsenze-tools.min.css`, `xsenze-tools.min.js` | The [tools](https://xsenze-ui.vercel.app/docs/tools.html): panels, split view, menu bar, dual list, readouts, colour and maths. Optional: load both after the main files, only on pages that use them. `xsenze-tools.css` and `xsenze-tools.esm.js` are the readable and module versions. |
@@ -902,6 +902,7 @@ Built and in the [changelog](https://xsenze-ui.vercel.app/docs/changelog.html#un
 - The India pack: PAN, GSTIN, Aadhaar, IFSC and PIN fields, an address that fills in from the PIN code, UPI payment with its QR code, and a GST invoice
 - The data pack: a data grid for thousands of rows, a board and lists to put in order by drag or keyboard, a Gantt chart and an org chart; plus a multi-select and quick date ranges
 - Less script where the browser can do the work: panels that stay beside their button as the page scrolls, a select whose list is styled and can show icons, content that rises into view as it scrolls, parts that fit the box they are in, and text boxes that grow
+- Time and people: a timesheet, a time tracker, a permissions grid, an approval chain, shifts and load; screens for tracked time, rosters, capacity, a people directory, expense claims and roles
 - The work pack: a task panel, a backlog that totals its points, sprints with a burndown, a roadmap, goals with key results and milestones; a people picker, and screens for projects, goals and planning
 - Diagrams and launch-page parts: a path diagram, a radial map, a top-to-bottom flow, a pause button for anything that moves by itself, a sign-up form, a welcome dialog, a toolbar, an editorial serif heading and big figures
 
@@ -7091,6 +7092,228 @@ The points a project has to pass, in order along a line: done ones are filled, t
 | `is-done` `is-next` `is-late` | Passed (filled, and the line on to the next is filled); the next one (ringed); late (red, with the delay in its date). |
 
 - **Accessibility:** say the state in words where it matters, as "7 days late" above; the fill alone is not enough.
+
+---
+
+# Timesheet
+
+Components › Work. Needs xsenze-work.min.css and xsenze-work.min.js as well as the main files. Page with live previews: https://xsenze-ui.vercel.app/docs/components/timesheet.html
+
+
+A week of work as a table: each row is a project or kind of work, each day a field. People type hours the way they think of them, `7.5`, `7:30`, `7h 30m` or `45m`, and every entry is written the same way when they leave the cell. Row, day and week totals keep up as they type; the arrow keys and Enter move between cells as in a spreadsheet; one button fills the empty cells from last week. Without the script, it is a form that posts every cell.
+
+```html
+<form class="xz-stack xz-gap-4" id="ts-demo" style="width: 100%" action="#" method="post" onsubmit="return false">
+  <div class="xz-row xz-row--between" style="align-items: end">
+    <div class="xz-stack xz-gap-1"><strong>8 to 14 December</strong><span class="xz-text-muted xz-small">Architecture studio · Anjali Pillai</span></div>
+    <div class="xz-row"><button class="xz-btn xz-btn--sm" type="button" data-xz-timesheet-copy="#ts-table"><i data-xz-icon="copy" data-size="sm"></i>Copy last week</button><button class="xz-btn xz-btn--primary xz-btn--sm" type="button" id="ts-submit">Submit week</button></div>
+  </div>
+  <div class="xz-stack xz-gap-1"><div class="xz-row xz-row--between xz-small"><span class="xz-text-muted">This week</span><span class="xz-timesheet__week"></span></div><span class="xz-timesheet-meter"></span></div>
+  <div class="xz-table-wrap"><table class="xz-table xz-timesheet" id="ts-table" data-xz-timesheet data-week="40" aria-label="Hours, 8 to 14 December">
+    <thead><tr><th scope="col">Work</th><th scope="col">Mon <small>8</small></th><th scope="col">Tue <small>9</small></th><th scope="col">Wed <small>10</small></th><th scope="col">Thu <small>11</small></th><th scope="col">Fri <small>12</small></th><th scope="col" class="is-weekend">Sat <small>13</small></th><th scope="col" class="is-weekend">Sun <small>14</small></th><th scope="col">Total</th></tr></thead>
+    <tbody>
+      <tr data-row="kochi-library"><th scope="row"><span class="xz-timesheet__project" style="--_c: var(--xz-viz-1)">Kochi library</span><small>Working drawings</small></th><td><input class="xz-timesheet__cell" name="h[kochi][]" value="4:00" data-last="4"></td><td><input class="xz-timesheet__cell" name="h[kochi][]" value="5:30" data-last="5"></td><td><input class="xz-timesheet__cell" name="h[kochi][]" value="3:00" data-last="4"></td><td><input class="xz-timesheet__cell" name="h[kochi][]" data-last="4"></td><td><input class="xz-timesheet__cell" name="h[kochi][]" data-last="3"></td><td class="is-weekend"><input class="xz-timesheet__cell" name="h[kochi][]"></td><td class="is-weekend"><input class="xz-timesheet__cell" name="h[kochi][]"></td><td class="xz-timesheet__total"></td></tr>
+      <tr data-row="pune-housing"><th scope="row"><span class="xz-timesheet__project" style="--_c: var(--xz-viz-2)">Pune housing</span><small>Site visits</small></th><td><input class="xz-timesheet__cell" name="h[pune][]" value="2:30" data-last="2"></td><td><input class="xz-timesheet__cell" name="h[pune][]" data-last="1:30"></td><td><input class="xz-timesheet__cell" name="h[pune][]" value="4:00" data-last="3"></td><td><input class="xz-timesheet__cell" name="h[pune][]" data-last="2"></td><td><input class="xz-timesheet__cell" name="h[pune][]" data-last="3"></td><td class="is-weekend"><input class="xz-timesheet__cell" name="h[pune][]"></td><td class="is-weekend"><input class="xz-timesheet__cell" name="h[pune][]"></td><td class="xz-timesheet__total"></td></tr>
+      <tr data-row="internal"><th scope="row"><span class="xz-timesheet__project" style="--_c: var(--xz-viz-4)">Studio</span><small>Reviews and admin</small></th><td><input class="xz-timesheet__cell" name="h[studio][]" value="1:30" data-last="1:30"></td><td><input class="xz-timesheet__cell" name="h[studio][]" value="1:00" data-last="1:30"></td><td><input class="xz-timesheet__cell" name="h[studio][]" value="1:00" data-last="1"></td><td><input class="xz-timesheet__cell" name="h[studio][]" data-last="1:30"></td><td><input class="xz-timesheet__cell" name="h[studio][]" data-last="2"></td><td class="is-weekend"><input class="xz-timesheet__cell" name="h[studio][]"></td><td class="is-weekend"><input class="xz-timesheet__cell" name="h[studio][]"></td><td class="xz-timesheet__total"></td></tr>
+    </tbody>
+    <tfoot><tr><th scope="row">Day</th><td data-day="0"></td><td data-day="1"></td><td data-day="2"></td><td data-day="3"></td><td data-day="4"></td><td data-day="5" class="is-weekend"></td><td data-day="6" class="is-weekend"></td><td class="xz-timesheet__week"></td></tr></tfoot>
+  </table></div>
+</form>
+```
+
+| Class or attribute | What it does |
+| --- | --- |
+| `xz-timesheet` + `data-xz-timesheet` | On an `xz-table`. The first cell of each row is a `th` naming the work; each day is an `input.xz-timesheet__cell`; the row's total goes in `.xz-timesheet__total`. `data-xz-timesheet="decimal"` writes 7.5 in place of 7:30. |
+| `tfoot [data-day="0"]` … `"6"` | Each day's total, by its column (0 is the first day). |
+| `.xz-timesheet__week`, `data-week="40"` | The week's total, in the table or anywhere in the same form; with `data-week` it reads "29:00 of 40:00" and is amber until the week is full. `xz-timesheet-meter` is a bar for it. |
+| `data-day-max="12"` | Most hours in a day (24 unless set); a day over it turns red. |
+| `data-last` on a cell, `data-xz-timesheet-copy="#id"` | Last week's hours for that cell; the button fills every empty cell from them. |
+| `is-weekend` | On the day's `th` and `td`s, to shade the weekend. |
+| `data-state="submitted"` | Makes the cells read-only. `element.xzTimesheet.lock(true)` does the same. |
+| `element.xzTimesheet` | `total()`, `copyLast()`, `lock(on)`, `value()` (each row's hours by day). |
+| `xz:timesheet` | Fires as the totals change, with `total`, `days` and `rows` in hours. |
+
+- **Keyboard:** arrow up and down move between rows; left and right move between days once the caret is at the end of the text (or the whole entry is chosen); Enter moves down and Shift+Enter up. Tab still goes through every cell.
+- **Accessibility:** each field gets a name from its row and day, such as "Kochi library, Tue 9". A cell that cannot be read as hours is marked invalid. Copying last week says how many cells it filled.
+
+---
+
+# Time tracker
+
+Components › Work. Needs xsenze-work.min.css and xsenze-work.min.js as well as the main files. Page with live previews: https://xsenze-ui.vercel.app/docs/components/time-tracker.html
+
+
+Start a timer as you begin a piece of work and stop it when you finish: what you are doing, the project, a clock that counts, and today's entries under it with their times. A running timer is kept on the device, so a reload carries on counting. Each entry can be started again with one button.
+
+```html
+<section class="xz-tracker" data-xz-tracker="docs-demo" aria-label="Time tracker" style="width: 100%">
+  <div class="xz-tracker__bar">
+    <input class="xz-tracker__task" aria-label="What are you working on?" placeholder="What are you working on?">
+    <select class="xz-select xz-tracker__project" aria-label="Project"><option value="bakery" data-color="viz-1">Bakery menu cards</option><option value="gym" data-color="viz-2">Gym app screens</option><option value="clinic" data-color="viz-3">Clinic signage</option></select>
+    <span class="xz-tracker__clock">0:00:00</span>
+    <button class="xz-btn xz-btn--primary xz-tracker__toggle" type="button"><i data-xz-icon="play" data-size="sm"></i><span class="xz-tracker__label">Start</span></button>
+  </div>
+  <div class="xz-tracker__day"><h3>Today</h3><span>Total <span class="xz-tracker__total"></span></span></div>
+  <ol class="xz-tracker__entries" data-empty="Nothing tracked today yet.">
+    <li data-seconds="4500" data-task="Festive menu, second round" data-project="bakery"><span class="xz-tracker__what"><span class="xz-tracker__name">Festive menu, second round</span><span class="xz-tracker__tag" style="--_c: var(--xz-viz-1)">Bakery menu cards</span></span><span class="xz-tracker__when">11:40 am to 12:55 pm</span><span class="xz-tracker__length">1 h 15 min</span><button class="xz-btn xz-btn--ghost xz-btn--icon xz-btn--sm xz-tracker__again" type="button" aria-label="Start Festive menu, second round again"><i data-xz-icon="play" data-size="sm"></i></button></li>
+    <li data-seconds="6300" data-task="Class booking flow" data-project="gym"><span class="xz-tracker__what"><span class="xz-tracker__name">Class booking flow</span><span class="xz-tracker__tag" style="--_c: var(--xz-viz-2)">Gym app screens</span></span><span class="xz-tracker__when">9:30 am to 11:15 am</span><span class="xz-tracker__length">1 h 45 min</span><button class="xz-btn xz-btn--ghost xz-btn--icon xz-btn--sm xz-tracker__again" type="button" aria-label="Start Class booking flow again"><i data-xz-icon="play" data-size="sm"></i></button></li>
+  </ol>
+</section>
+```
+
+| Class or attribute | What it does |
+| --- | --- |
+| `xz-tracker` + `data-xz-tracker="name"` | The tracker. The name keeps a running timer on this device; use one name per tracker. |
+| `__bar`, `__task`, `__project`, `__clock`, `__toggle` | The bar: what, which project (`data-color="viz-2"` on an option picks its dot), the clock and the button. Put the words in `.xz-tracker__label` inside the button so it can say Start or Stop. |
+| `__day`, `__total`, `ol.__entries` | Today's heading and total, and the entries. Each `li` gives its length in `data-seconds`, and `data-task` and `data-project` for starting again; `data-empty` on the list says what shows when it has none. |
+| `__what`, `__name`, `__tag`, `__when`, `__length`, `__again` | The parts of an entry. |
+| `element.xzTracker` | `start(task, project)`, `stop()` and `running`. |
+| `xz:tracker` | Fires with `state` (`start` or `stop`), `task`, `project`, `start`, `end` and `seconds`. Cancel the stop to keep the entry out of the list, for example while your server saves it. |
+
+- **Keyboard:** type what you are doing and press Enter to start. The button is a toggle with `aria-pressed`.
+- **Accessibility:** the clock is a timer that is not read out every second; starting and stopping are said once ("Timer stopped: 1 h 15 min on Festive menu").
+
+---
+
+# Permissions
+
+Components › Work. Needs xsenze-work.min.css and xsenze-work.min.js as well as the main files. Page with live previews: https://xsenze-ui.vercel.app/docs/components/permissions.html
+
+
+Who may do what: roles across the top, actions down the side, grouped by area. A box in a role's heading switches the whole column, one in a group's row switches that area for the role, and each shows "some" when only part of what it covers is on. Actions can need others: allowing someone to approve claims also lets them see claims, and taking away "see" takes away what depends on it. Changed cells stay marked until saved. Without the script, it is a form of checkboxes.
+
+```html
+<form class="xz-stack xz-gap-3" style="width: 100%" action="#" method="post" onsubmit="return false" id="perm-demo">
+  <div class="xz-table-wrap"><table class="xz-table xz-permissions" id="perm-table" data-xz-permissions aria-label="What each role may do">
+    <thead><tr>
+      <th scope="col">Action</th>
+      <th scope="col"><span class="xz-permissions__role">Owner<small>2 people</small></span></th>
+      <th scope="col"><span class="xz-permissions__role">Finance<small>4 people</small></span><label class="xz-check"><input type="checkbox" class="xz-permissions__all"></label></th>
+      <th scope="col"><span class="xz-permissions__role">Manager<small>11 people</small></span><label class="xz-check"><input type="checkbox" class="xz-permissions__all"></label></th>
+      <th scope="col"><span class="xz-permissions__role">Driver<small>86 people</small></span><label class="xz-check"><input type="checkbox" class="xz-permissions__all"></label></th>
+    </tr></thead>
+    <tbody>
+      <tr class="xz-permissions__group"><th scope="rowgroup">Expense claims</th><td></td><td><label class="xz-check"><input type="checkbox"></label></td><td><label class="xz-check"><input type="checkbox"></label></td><td><label class="xz-check"><input type="checkbox"></label></td></tr>
+      <tr data-key="claims-see"><th scope="row"><span class="xz-permissions__name">See claims</span><span class="xz-permissions__about">Their own, or their team's for managers</span></th><td><label class="xz-check"><input type="checkbox" name="perm[owner][]" value="claims-see" checked disabled></label></td><td><label class="xz-check"><input type="checkbox" name="perm[finance][]" value="claims-see" checked></label></td><td><label class="xz-check"><input type="checkbox" name="perm[manager][]" value="claims-see" checked></label></td><td><label class="xz-check"><input type="checkbox" name="perm[driver][]" value="claims-see" checked></label></td></tr>
+      <tr data-key="claims-add" data-needs="claims-see"><th scope="row"><span class="xz-permissions__name">Make a claim</span><span class="xz-permissions__about">Fuel, tolls, meals on the road</span></th><td><label class="xz-check"><input type="checkbox" name="perm[owner][]" value="claims-add" checked disabled></label></td><td><label class="xz-check"><input type="checkbox" name="perm[finance][]" value="claims-add" checked></label></td><td><label class="xz-check"><input type="checkbox" name="perm[manager][]" value="claims-add" checked></label></td><td><label class="xz-check"><input type="checkbox" name="perm[driver][]" value="claims-add" checked></label></td></tr>
+      <tr data-key="claims-approve" data-needs="claims-see"><th scope="row"><span class="xz-permissions__name">Approve claims</span><span class="xz-permissions__about">Up to their limit</span></th><td><label class="xz-check"><input type="checkbox" name="perm[owner][]" value="claims-approve" checked disabled></label></td><td><label class="xz-check"><input type="checkbox" name="perm[finance][]" value="claims-approve" checked></label></td><td><label class="xz-check"><input type="checkbox" name="perm[manager][]" value="claims-approve" checked></label></td><td><label class="xz-check"><input type="checkbox" name="perm[driver][]" value="claims-approve"></label></td></tr>
+      <tr data-key="claims-pay" data-needs="claims-approve"><th scope="row"><span class="xz-permissions__name">Pay claims</span><span class="xz-permissions__about">Sends money to the bank</span></th><td><label class="xz-check"><input type="checkbox" name="perm[owner][]" value="claims-pay" checked disabled></label></td><td><label class="xz-check"><input type="checkbox" name="perm[finance][]" value="claims-pay" checked></label></td><td><label class="xz-check"><input type="checkbox" name="perm[manager][]" value="claims-pay"></label></td><td><label class="xz-check"><input type="checkbox" name="perm[driver][]" value="claims-pay"></label></td></tr>
+      <tr class="xz-permissions__group"><th scope="rowgroup">Fleet</th><td></td><td><label class="xz-check"><input type="checkbox"></label></td><td><label class="xz-check"><input type="checkbox"></label></td><td><label class="xz-check"><input type="checkbox"></label></td></tr>
+      <tr data-key="fleet-see"><th scope="row"><span class="xz-permissions__name">See trucks and routes</span></th><td><label class="xz-check"><input type="checkbox" name="perm[owner][]" value="fleet-see" checked disabled></label></td><td><label class="xz-check"><input type="checkbox" name="perm[finance][]" value="fleet-see"></label></td><td><label class="xz-check"><input type="checkbox" name="perm[manager][]" value="fleet-see" checked></label></td><td><label class="xz-check"><input type="checkbox" name="perm[driver][]" value="fleet-see" checked></label></td></tr>
+      <tr data-key="fleet-edit" data-needs="fleet-see"><th scope="row"><span class="xz-permissions__name">Change routes</span></th><td><label class="xz-check"><input type="checkbox" name="perm[owner][]" value="fleet-edit" checked disabled></label></td><td><label class="xz-check"><input type="checkbox" name="perm[finance][]" value="fleet-edit"></label></td><td><label class="xz-check"><input type="checkbox" name="perm[manager][]" value="fleet-edit" checked></label></td><td><label class="xz-check"><input type="checkbox" name="perm[driver][]" value="fleet-edit"></label></td></tr>
+    </tbody>
+  </table></div>
+  <div class="xz-permissions-bar"><span class="xz-permissions__changes" aria-live="polite"></span><div class="xz-row"><button class="xz-btn xz-btn--sm" type="button" id="perm-reset">Undo changes</button><button class="xz-btn xz-btn--primary xz-btn--sm" type="button" id="perm-save">Save</button></div></div>
+</form>
+```
+
+| Class or attribute | What it does |
+| --- | --- |
+| `xz-permissions` + `data-xz-permissions` | On an `xz-table`. Each role is a `th` in the head (with `.xz-permissions__role` for its name and a `small` line); each action is a row whose `th` holds `__name` and an optional `__about`, then a checkbox per role. |
+| `.xz-permissions__all` | A checkbox in a role's heading: switches the role's whole column. |
+| `tr.xz-permissions__group` | A heading row for an area; a checkbox in its cells switches that area for each role. |
+| `.xz-permissions__row` | A checkbox in an action's heading: switches the action for every role. |
+| `data-key`, `data-needs="claims-see"` | Names a row, and says which rows it needs (space or comma between several). Switching on brings what it needs; switching off takes away what depends on it. |
+| `disabled` | A fixed cell: a lock when allowed, a dash when not. |
+| `.xz-permissions__changes`, `xz-permissions-bar` | Counts the changes not yet saved; the bar holds it and your buttons. |
+| `element.xzPermissions` | `value()` (each role's allowed keys), `changes()`, `reset()`, and `save()` to take the current boxes as saved. |
+| `xz:permissions` | Fires with `role`, `key`, `on` and `changes`. |
+
+- **Keyboard:** the grid is one Tab stop; the arrow keys move between boxes, Home and End go to the ends of a row, and Space switches a box.
+- **Accessibility:** each box is named "Manager: Approve claims", and switches say what they cover ("Everything for Finance"). Mixed switches are announced as mixed.
+- Check permissions on your server as well; this grid only sets them.
+
+---
+
+# Approval chain
+
+Components › Work. Needs xsenze-work.min.css and xsenze-work.min.js as well as the main files. Page with live previews: https://xsenze-ui.vercel.app/docs/components/approval-chain.html
+
+
+The people who must agree, in order: who has approved, who is deciding now, who comes later, and who sent it back with their reason. The person whose turn it is gets a note field and two buttons; sending back needs a reason. The line fills as each person approves, and the status above it always says where things stand.
+
+```html
+<section class="xz-stack xz-gap-4" style="width: 100%; max-width: 34rem" aria-labelledby="chain-title">
+  <div class="xz-row xz-row--between"><div class="xz-stack xz-gap-1"><strong id="chain-title">Travel claim · ₹18,460</strong><span class="xz-text-muted xz-small">Field visit to Nagpur and Wardha · Rakesh Sahu</span></div><span class="xz-chain__status"></span></div>
+  <ol class="xz-chain" data-xz-chain aria-label="Who approves this claim">
+    <li data-state="approved"><span class="xz-chain__mark"><span class="xz-avatar xz-avatar--round" aria-hidden="true">NJ</span></span><div class="xz-chain__body"><div class="xz-chain__head"><span class="xz-chain__who"><span class="xz-chain__name">Nisha Joshi</span> <span class="xz-chain__role">Area manager</span></span><span class="xz-chain__when">Mon, 2:10 pm</span></div><blockquote class="xz-chain__note"><p>Visits match the doctors' list for the week.</p></blockquote></div></li>
+    <li data-state="current"><span class="xz-chain__mark"><span class="xz-avatar xz-avatar--round" aria-hidden="true">VK</span></span><div class="xz-chain__body"><div class="xz-chain__head"><span class="xz-chain__who"><span class="xz-chain__name">Vikram Kale</span> <span class="xz-chain__role">Regional head</span></span><span class="xz-chain__when">Since Tue</span></div>
+      <form class="xz-chain__act" action="#" method="post"><label class="xz-sr-only" for="chain-note">Note</label><textarea class="xz-textarea" id="chain-note" rows="2" placeholder="Add a note (needed to send back)"></textarea><div><button class="xz-btn xz-btn--primary xz-btn--sm" type="button" data-xz-chain-do="approve"><i data-xz-icon="check" data-size="sm"></i>Approve</button><button class="xz-btn xz-btn--sm" type="button" data-xz-chain-do="return">Send back</button></div></form>
+    </div></li>
+    <li data-state="waiting"><span class="xz-chain__mark"><span class="xz-avatar xz-avatar--round" aria-hidden="true">FA</span></span><div class="xz-chain__body"><div class="xz-chain__head"><span class="xz-chain__who"><span class="xz-chain__name">Farah Ali</span> <span class="xz-chain__role">Finance</span></span><span class="xz-chain__when">Pays on Friday</span></div></div></li>
+  </ol>
+</section>
+```
+
+## Every state
+
+Approved, sent back and skipped, as they show once a decision is made. CSS alone draws these from `data-state`.
+
+```html
+<ol class="xz-chain" style="width: 100%; max-width: 34rem" aria-label="A purchase that was sent back">
+  <li data-state="approved"><span class="xz-chain__mark"><span class="xz-avatar xz-avatar--round" aria-hidden="true">SG</span></span><div class="xz-chain__body"><div class="xz-chain__head"><span class="xz-chain__who"><span class="xz-chain__name">Sanjay Gupta</span> <span class="xz-chain__role">Kitchen head</span></span><span class="xz-chain__state">Approved</span><span class="xz-chain__when">3 Dec</span></div></div></li>
+  <li data-state="skipped"><span class="xz-chain__mark"><span class="xz-avatar xz-avatar--round" aria-hidden="true">PM</span></span><div class="xz-chain__body"><div class="xz-chain__head"><span class="xz-chain__who"><span class="xz-chain__name">Priya Menon</span> <span class="xz-chain__role">Outlet manager, on leave</span></span><span class="xz-chain__state">Skipped</span><span class="xz-chain__when">3 Dec</span></div></div></li>
+  <li data-state="returned"><span class="xz-chain__mark"><span class="xz-avatar xz-avatar--round" aria-hidden="true">AD</span></span><div class="xz-chain__body"><div class="xz-chain__head"><span class="xz-chain__who"><span class="xz-chain__name">Arun Dutta</span> <span class="xz-chain__role">Purchase</span></span><span class="xz-chain__state">Sent back</span><span class="xz-chain__when">4 Dec</span></div><blockquote class="xz-chain__note"><p>The second quote is ₹6,000 lower for the same oven. Please attach it and send again.</p></blockquote></div></li>
+  <li data-state="waiting"><span class="xz-chain__mark"><span class="xz-avatar xz-avatar--round" aria-hidden="true">KR</span></span><div class="xz-chain__body"><div class="xz-chain__head"><span class="xz-chain__who"><span class="xz-chain__name">Kiran Rao</span> <span class="xz-chain__role">Owner</span></span><span class="xz-chain__state">Waiting</span></div></div></li>
+</ol>
+```
+
+| Class or attribute | What it does |
+| --- | --- |
+| `xz-chain` (+ `data-xz-chain`) | On an `ol`, one `li` per person. The attribute adds the decision form and the status. |
+| `data-state` | On each `li`: `approved`, `current`, `waiting`, `returned` or `skipped`. |
+| `__mark`, `__body`, `__head`, `__who`, `__name`, `__role`, `__when`, `__note` | The parts: the avatar with its tick or cross, then the name, role and time, and a note as a quote. The script adds `__state`, the state in words; without it, write it yourself. |
+| `.xz-chain__act`, `data-xz-chain-do` | The decision form, placed with the current person: a `textarea` and buttons with `data-xz-chain-do="approve"` or `"return"`. It moves to the next person after an approval. |
+| `.xz-chain__status` | Where things stand, coloured by tone: "Waiting for Vikram Kale · 1 of 3 done", "Approved by everyone" or "Sent back by …". `data-xz-chain-status="#id"` on the list points to one elsewhere. |
+| `element.xzChain` | `approve(note)`, `back(note)`, `status()`. |
+| `xz:approval` | Fires before a decision is shown, with `action`, `step`, `note` and `by`. Cancel it if your server refuses. |
+
+- **Accessibility:** the list is in order; the current step has `aria-current="step"`; each state is written in words, not only shown by colour; a decision is announced with the new status.
+
+---
+
+# Shifts and load
+
+Components › Work. Needs xsenze-work.min.css and xsenze-work.min.js as well as the main files. Page with live previews: https://xsenze-ui.vercel.app/docs/components/shifts.html
+
+
+Pieces for rosters and planning people's time. **Shifts** are blocks with their times, coloured by part of the day. A **roster** lays them out by person and day, marks a shift short of people with a dashed amber box, and counts who is on against who is needed in its foot. **Load** cells colour how full someone is, deeper as they fill and red past 100%. CSS only.
+
+```html
+<div class="xz-table-wrap" style="width: 100%"><table class="xz-table xz-roster" aria-label="Kitchen roster, 8 to 12 December">
+  <thead><tr><th scope="col">Cook</th><th scope="col">Mon <small>8</small></th><th scope="col" class="is-today">Tue <small>9 · today</small></th><th scope="col">Wed <small>10</small></th><th scope="col">Thu <small>11</small></th><th scope="col">Fri <small>12</small></th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Imran Qureshi</th><td><span class="xz-shift xz-shift--morning"><b>Morning</b><small>6 am to 2 pm</small></span></td><td class="is-today"><span class="xz-shift xz-shift--morning"><b>Morning</b><small>6 am to 2 pm</small></span></td><td><span class="xz-shift xz-shift--off">Off</span></td><td><span class="xz-shift xz-shift--evening"><b>Evening</b><small>2 to 10 pm</small></span></td><td><span class="xz-shift xz-shift--evening"><b>Evening</b><small>2 to 10 pm</small></span></td></tr>
+    <tr><th scope="row">Lalitha Subramanian</th><td><span class="xz-shift xz-shift--evening"><b>Evening</b><small>2 to 10 pm</small></span></td><td class="is-today"><span class="xz-shift xz-shift--leave"><b>Leave</b><small>Approved</small></span></td><td><span class="xz-shift xz-shift--morning"><b>Morning</b><small>6 am to 2 pm</small></span></td><td><span class="xz-shift xz-shift--morning"><b>Morning</b><small>6 am to 2 pm</small></span></td><td><span class="xz-shift xz-shift--off">Off</span></td></tr>
+    <tr><th scope="row">Dev Malhotra</th><td><span class="xz-shift xz-shift--night"><b>Night prep</b><small>10 pm to 4 am</small></span></td><td class="is-today is-gap"><span class="xz-shift xz-shift--off">Off</span><span class="xz-sr-only">, evening is one cook short</span></td><td><span class="xz-shift xz-shift--evening"><b>Evening</b><small>2 to 10 pm</small></span></td><td><span class="xz-shift xz-shift--night"><b>Night prep</b><small>10 pm to 4 am</small></span></td><td><span class="xz-shift xz-shift--morning"><b>Morning</b><small>6 am to 2 pm</small></span></td></tr>
+  </tbody>
+  <tfoot><tr><th scope="row">Evening cover</th><td><span class="xz-cover">1 of 1</span></td><td class="is-today"><span class="xz-cover is-short">0 of 1</span></td><td><span class="xz-cover">1 of 1</span></td><td><span class="xz-cover">1 of 1</span></td><td><span class="xz-cover">1 of 1</span></td></tr></tfoot>
+</table></div>
+```
+
+## Load
+
+```html
+<div class="xz-stack xz-gap-3" style="width: 100%">
+  <div class="xz-table-wrap"><table class="xz-table" aria-label="Load by week" style="min-width: 32rem">
+    <thead><tr><th scope="col">Consultant</th><th scope="col">8 Dec</th><th scope="col">15 Dec</th><th scope="col">22 Dec</th><th scope="col">29 Dec</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Meghna Bose</th><td class="xz-load" style="--load: 60">60%</td><td class="xz-load is-high" style="--load: 95">95%</td><td class="xz-load is-over" style="--load: 120">120%</td><td class="xz-load is-free" style="--load: 20">20%</td></tr>
+      <tr><th scope="row">Tenzin Norbu</th><td class="xz-load is-high" style="--load: 85">85%</td><td class="xz-load" style="--load: 70">70%</td><td class="xz-load" style="--load: 40">40%</td><td class="xz-load is-free" style="--load: 0">Leave</td></tr>
+    </tbody>
+  </table></div>
+  <div class="xz-load-legend" aria-hidden="true"><span><i class="xz-load" style="--load: 20"></i>Free</span><span><i class="xz-load" style="--load: 60"></i>Busy</span><span><i class="xz-load" style="--load: 100"></i>Full</span><span><i class="xz-load is-over"></i>Over</span></div>
+</div>
+```
+
+| Class or attribute | What it does |
+| --- | --- |
+| `xz-shift` | A shift: `b` for its name and `small` for the times. `--morning`, `--day`, `--evening`, `--night`, `--off`, `--leave`. |
+| `xz-roster` | On an `xz-table` of people by days; the names stay in place as the days scroll. `is-today` on a day's cells shades it; `is-gap` on a cell marks a shift short of people. |
+| `xz-cover`, `is-short` | Who is on against who is needed, for the foot; amber with a mark when short. |
+| `xz-load`, `style="--load: 85"` | A cell coloured by how full, in per cent. Add `is-high` from about 80 (an edge, for nearly full), `is-over` past 100 and `is-free` for little or none. `xz-load-legend` is a key. |
+
+- **Accessibility:** write the shift, the per cent and the shortage in words, as above; the colours repeat what the words say. A gap with no words of its own needs a hidden line, as in the roster.
 
 ---
 
@@ -17901,6 +18124,374 @@ A task on a page of its own: the description, sub-tasks, comments and history on
 **Built from** [task panel](https://xsenze-ui.vercel.app/docs/components/task-panel.html), [people picker](https://xsenze-ui.vercel.app/docs/forms/select.html), [breadcrumbs](https://xsenze-ui.vercel.app/docs/components/wayfinding.html).
 
 From the [screen library](https://xsenze-ui.vercel.app/templates/screens/projects.html). It needs the main files, the [data file](https://xsenze-ui.vercel.app/docs/components/board.html) and the [work file](https://xsenze-ui.vercel.app/docs/components/task-panel.html).
+
+---
+
+# My time
+
+App screens › People and time. Page with live previews: https://xsenze-ui.vercel.app/docs/screens/my-time.html
+
+
+A person's day: four numbers for the day and week, a timer to start on a piece of work, and today's entries, each one ready to start again.
+
+```html
+<div class="xz-container" style="padding-block: var(--xz-space-8)">
+  <div class="xz-stack xz-gap-6">
+    <div class="xz-page-header">
+      <div><h1 class="xz-page-header__title">My time</h1><p class="xz-page-header__text">Law chambers · Aditi Kulkarni, associate</p></div>
+      <div class="xz-page-header__actions"><div class="xz-segmented" role="radiogroup" aria-label="Show"><label><input type="radio" name="mt-view" value="day" checked><span>Day</span></label><label><input type="radio" name="mt-view" value="week"><span>Week</span></label></div></div>
+    </div>
+    <div class="xz-grid">
+      <div class="xz-stat xz-col-6 xz-col-md-3"><span class="xz-stat__label">Today</span><span class="xz-stat__value">4 h 50 min</span><span class="xz-stat__meta">3 entries</span></div>
+      <div class="xz-stat xz-col-6 xz-col-md-3"><span class="xz-stat__label">This week</span><span class="xz-stat__value">26 h 10 min</span><span class="xz-stat__meta">of 40 h</span></div>
+      <div class="xz-stat xz-col-6 xz-col-md-3"><span class="xz-stat__label">Billable</span><span class="xz-stat__value">82%</span><span class="xz-stat__meta">Aim 75%</span></div>
+      <div class="xz-stat xz-col-6 xz-col-md-3"><span class="xz-stat__label">To bill</span><span class="xz-stat__value">₹1.84 L</span><span class="xz-stat__meta">At client rates</span></div>
+    </div>
+    <section class="xz-tracker" data-xz-tracker="screen-my-time" aria-label="Time tracker">
+      <div class="xz-tracker__bar">
+        <input class="xz-tracker__task" aria-label="What are you working on?" placeholder="What are you working on?">
+        <select class="xz-select xz-tracker__project" aria-label="Matter"><option value="lease" data-color="viz-1">Warehouse lease, Chakan</option><option value="trademark" data-color="viz-2">Trademark filing, tea brand</option><option value="arbitration" data-color="viz-3">Supply contract arbitration</option><option value="internal" data-color="viz-5">Chambers (not billed)</option></select>
+        <span class="xz-tracker__clock">0:00:00</span>
+        <button class="xz-btn xz-btn--primary xz-tracker__toggle" type="button"><i data-xz-icon="play" data-size="sm"></i><span class="xz-tracker__label">Start</span></button>
+      </div>
+      <div class="xz-tracker__day"><h2>Today, Tuesday 9 December</h2><span>Total <span class="xz-tracker__total"></span></span></div>
+      <ol class="xz-tracker__entries" data-empty="Nothing tracked today yet.">
+        <li data-seconds="3600" data-task="Call with the landlord's counsel" data-project="lease"><span class="xz-tracker__what"><span class="xz-tracker__name">Call with the landlord's counsel</span><span class="xz-tracker__tag" style="--_c: var(--xz-viz-1)">Warehouse lease, Chakan</span></span><span class="xz-tracker__when">2:00 pm to 3:00 pm</span><span class="xz-tracker__length">1 h</span><button class="xz-btn xz-btn--ghost xz-btn--icon xz-btn--sm xz-tracker__again" type="button" aria-label="Start Call with the landlord's counsel again"><i data-xz-icon="play" data-size="sm"></i></button></li>
+        <li data-seconds="9000" data-task="Draft statement of claim" data-project="arbitration"><span class="xz-tracker__what"><span class="xz-tracker__name">Draft statement of claim</span><span class="xz-tracker__tag" style="--_c: var(--xz-viz-3)">Supply contract arbitration</span></span><span class="xz-tracker__when">10:30 am to 1:00 pm</span><span class="xz-tracker__length">2 h 30 min</span><button class="xz-btn xz-btn--ghost xz-btn--icon xz-btn--sm xz-tracker__again" type="button" aria-label="Start Draft statement of claim again"><i data-xz-icon="play" data-size="sm"></i></button></li>
+        <li data-seconds="4800" data-task="Search earlier marks in class 30" data-project="trademark"><span class="xz-tracker__what"><span class="xz-tracker__name">Search earlier marks in class 30</span><span class="xz-tracker__tag" style="--_c: var(--xz-viz-2)">Trademark filing, tea brand</span></span><span class="xz-tracker__when">9:00 am to 10:20 am</span><span class="xz-tracker__length">1 h 20 min</span><button class="xz-btn xz-btn--ghost xz-btn--icon xz-btn--sm xz-tracker__again" type="button" aria-label="Start Search earlier marks in class 30 again"><i data-xz-icon="play" data-size="sm"></i></button></li>
+      </ol>
+    </section>
+  </div>
+</div>
+```
+
+**Built from** [time tracker](https://xsenze-ui.vercel.app/docs/components/time-tracker.html), [stat cards](https://xsenze-ui.vercel.app/docs/components/cards.html), [segmented control](https://xsenze-ui.vercel.app/docs/forms/segmented.html).
+
+From the [screen library](https://xsenze-ui.vercel.app/templates/screens/people.html). It needs the [work file](https://xsenze-ui.vercel.app/docs/components/timesheet.html).
+
+---
+
+# Weekly timesheet
+
+App screens › People and time. Page with live previews: https://xsenze-ui.vercel.app/docs/screens/timesheet-week.html
+
+
+A week of hours by site, with a bar for the week against its target, last week copied in with one button, and a day over its limit turning red.
+
+```html
+<div class="xz-container" style="padding-block: var(--xz-space-8)">
+  <form class="xz-stack xz-gap-6" action="#" method="post">
+    <div class="xz-page-header">
+      <div><h1 class="xz-page-header__title">Timesheet</h1><p class="xz-page-header__text">Solar installation team · Rahul Verma</p></div>
+      <div class="xz-page-header__actions">
+        <div class="xz-row xz-row--nowrap"><button class="xz-btn xz-btn--ghost xz-btn--icon" type="button" aria-label="Last week"><i data-xz-icon="chevron-left" data-size="sm"></i></button><strong style="white-space: nowrap">8 to 14 Dec</strong><button class="xz-btn xz-btn--ghost xz-btn--icon" type="button" aria-label="Next week"><i data-xz-icon="chevron-right" data-size="sm"></i></button></div>
+        <button class="xz-btn" type="button" data-xz-timesheet-copy="#tw-table"><i data-xz-icon="copy" data-size="sm"></i>Copy last week</button>
+        <button class="xz-btn xz-btn--primary" type="submit">Send for approval</button>
+      </div>
+    </div>
+    <div class="xz-card"><div class="xz-card__body xz-stack xz-gap-2">
+      <div class="xz-row xz-row--between"><span class="xz-text-muted xz-small">Hours this week</span><strong class="xz-timesheet__week"></strong></div>
+      <span class="xz-timesheet-meter"></span>
+      <p class="xz-small xz-text-muted" style="margin: 0">Overtime past 48 hours needs your supervisor's note.</p>
+    </div></div>
+    <div class="xz-table-wrap"><table class="xz-table xz-timesheet" id="tw-table" data-xz-timesheet data-week="48" data-day-max="12" aria-label="Hours by site, 8 to 14 December">
+      <thead><tr><th scope="col">Site</th><th scope="col">Mon <small>8</small></th><th scope="col">Tue <small>9</small></th><th scope="col">Wed <small>10</small></th><th scope="col">Thu <small>11</small></th><th scope="col">Fri <small>12</small></th><th scope="col">Sat <small>13</small></th><th scope="col" class="is-weekend">Sun <small>14</small></th><th scope="col">Total</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><span class="xz-timesheet__project" style="--_c: var(--xz-viz-1)">Rooftop, Hadapsar school</span><small>120 panels</small></th><td><input class="xz-timesheet__cell" name="h[hadapsar][]" value="8:00" data-last="8"></td><td><input class="xz-timesheet__cell" name="h[hadapsar][]" value="9:00" data-last="8"></td><td><input class="xz-timesheet__cell" name="h[hadapsar][]" value="4:00" data-last="8"></td><td><input class="xz-timesheet__cell" name="h[hadapsar][]" data-last="6"></td><td><input class="xz-timesheet__cell" name="h[hadapsar][]" data-last="4"></td><td><input class="xz-timesheet__cell" name="h[hadapsar][]"></td><td class="is-weekend"><input class="xz-timesheet__cell" name="h[hadapsar][]"></td><td class="xz-timesheet__total"></td></tr>
+        <tr><th scope="row"><span class="xz-timesheet__project" style="--_c: var(--xz-viz-2)">Cold store, Talegaon</span><small>Inverter swap</small></th><td><input class="xz-timesheet__cell" name="h[talegaon][]"></td><td><input class="xz-timesheet__cell" name="h[talegaon][]"></td><td><input class="xz-timesheet__cell" name="h[talegaon][]" value="5:00" data-last="2"></td><td><input class="xz-timesheet__cell" name="h[talegaon][]" data-last="4"></td><td><input class="xz-timesheet__cell" name="h[talegaon][]" data-last="6"></td><td><input class="xz-timesheet__cell" name="h[talegaon][]" data-last="4"></td><td class="is-weekend"><input class="xz-timesheet__cell" name="h[talegaon][]"></td><td class="xz-timesheet__total"></td></tr>
+        <tr><th scope="row"><span class="xz-timesheet__project" style="--_c: var(--xz-viz-4)">Travel</span><small>Between sites</small></th><td><input class="xz-timesheet__cell" name="h[travel][]" value="1:30" data-last="1:30"></td><td><input class="xz-timesheet__cell" name="h[travel][]" value="1:30" data-last="1:30"></td><td><input class="xz-timesheet__cell" name="h[travel][]" value="2:00" data-last="2"></td><td><input class="xz-timesheet__cell" name="h[travel][]" data-last="2"></td><td><input class="xz-timesheet__cell" name="h[travel][]" data-last="1:30"></td><td><input class="xz-timesheet__cell" name="h[travel][]" data-last="1"></td><td class="is-weekend"><input class="xz-timesheet__cell" name="h[travel][]"></td><td class="xz-timesheet__total"></td></tr>
+        <tr><th scope="row"><span class="xz-timesheet__project" style="--_c: var(--xz-viz-5)">Safety training</span><small>Working at height</small></th><td><input class="xz-timesheet__cell" name="h[training][]"></td><td><input class="xz-timesheet__cell" name="h[training][]"></td><td><input class="xz-timesheet__cell" name="h[training][]"></td><td><input class="xz-timesheet__cell" name="h[training][]"></td><td><input class="xz-timesheet__cell" name="h[training][]" data-last="2"></td><td><input class="xz-timesheet__cell" name="h[training][]"></td><td class="is-weekend"><input class="xz-timesheet__cell" name="h[training][]"></td><td class="xz-timesheet__total"></td></tr>
+      </tbody>
+      <tfoot><tr><th scope="row">Day</th><td data-day="0"></td><td data-day="1"></td><td data-day="2"></td><td data-day="3"></td><td data-day="4"></td><td data-day="5"></td><td data-day="6" class="is-weekend"></td><td class="xz-timesheet__week"></td></tr></tfoot>
+    </table></div>
+  </form>
+</div>
+```
+
+**Built from** [timesheet](https://xsenze-ui.vercel.app/docs/components/timesheet.html), [card](https://xsenze-ui.vercel.app/docs/components/cards.html).
+
+From the [screen library](https://xsenze-ui.vercel.app/templates/screens/people.html). It needs the [work file](https://xsenze-ui.vercel.app/docs/components/timesheet.html).
+
+---
+
+# Shift roster
+
+App screens › People and time. Page with live previews: https://xsenze-ui.vercel.app/docs/screens/shift-roster.html
+
+
+Who works which shift through the week, today shaded, gaps boxed in amber, and a foot that counts who is on against who is needed.
+
+```html
+<div class="xz-container" style="padding-block: var(--xz-space-8)">
+  <div class="xz-stack xz-gap-6">
+    <div class="xz-page-header">
+      <div><h1 class="xz-page-header__title">Kitchen roster</h1><p class="xz-page-header__text">Cloud kitchen, HSR Layout · Week of 8 December</p></div>
+      <div class="xz-page-header__actions"><button class="xz-btn" type="button"><i data-xz-icon="copy" data-size="sm"></i>Copy last week</button><button class="xz-btn xz-btn--primary" type="button"><i data-xz-icon="send" data-size="sm"></i>Publish</button></div>
+    </div>
+    <div class="xz-alert xz-alert--warning" role="status"><i data-xz-icon="triangle-alert"></i><div><strong>Two shifts are short.</strong> Tuesday evening needs one more cook and Friday night prep has nobody.</div></div>
+    <div class="xz-row" style="gap: var(--xz-space-4)" aria-hidden="true"><span class="xz-shift xz-shift--morning" style="display: inline-grid"><b>Morning</b></span><span class="xz-shift xz-shift--evening" style="display: inline-grid"><b>Evening</b></span><span class="xz-shift xz-shift--night" style="display: inline-grid"><b>Night prep</b></span><span class="xz-shift xz-shift--leave" style="display: inline-grid"><b>Leave</b></span></div>
+    <div class="xz-table-wrap"><table class="xz-table xz-roster" aria-label="Kitchen roster, 8 to 14 December">
+      <thead><tr><th scope="col">Cook</th><th scope="col">Mon <small>8</small></th><th scope="col" class="is-today">Tue <small>9 · today</small></th><th scope="col">Wed <small>10</small></th><th scope="col">Thu <small>11</small></th><th scope="col">Fri <small>12</small></th><th scope="col">Sat <small>13</small></th><th scope="col">Sun <small>14</small></th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><span class="xz-row xz-row--nowrap"><span class="xz-avatar xz-avatar--sm xz-avatar--round" aria-hidden="true">IQ</span>Imran Qureshi</span></th><td><span class="xz-shift xz-shift--morning"><b>Morning</b><small>6 to 2</small></span></td><td class="is-today"><span class="xz-shift xz-shift--morning"><b>Morning</b><small>6 to 2</small></span></td><td><span class="xz-shift xz-shift--off">Off</span></td><td><span class="xz-shift xz-shift--evening"><b>Evening</b><small>2 to 10</small></span></td><td><span class="xz-shift xz-shift--evening"><b>Evening</b><small>2 to 10</small></span></td><td><span class="xz-shift xz-shift--evening"><b>Evening</b><small>2 to 10</small></span></td><td><span class="xz-shift xz-shift--off">Off</span></td></tr>
+        <tr><th scope="row"><span class="xz-row xz-row--nowrap"><span class="xz-avatar xz-avatar--sm xz-avatar--round" aria-hidden="true">LS</span>Lalitha S.</span></th><td><span class="xz-shift xz-shift--evening"><b>Evening</b><small>2 to 10</small></span></td><td class="is-today"><span class="xz-shift xz-shift--leave"><b>Leave</b><small>Wedding</small></span></td><td><span class="xz-shift xz-shift--morning"><b>Morning</b><small>6 to 2</small></span></td><td><span class="xz-shift xz-shift--morning"><b>Morning</b><small>6 to 2</small></span></td><td><span class="xz-shift xz-shift--off">Off</span></td><td><span class="xz-shift xz-shift--morning"><b>Morning</b><small>6 to 2</small></span></td><td><span class="xz-shift xz-shift--morning"><b>Morning</b><small>6 to 2</small></span></td></tr>
+        <tr><th scope="row"><span class="xz-row xz-row--nowrap"><span class="xz-avatar xz-avatar--sm xz-avatar--round" aria-hidden="true">DM</span>Dev Malhotra</span></th><td><span class="xz-shift xz-shift--night"><b>Night prep</b><small>10 to 4</small></span></td><td class="is-today is-gap"><span class="xz-shift xz-shift--off">Off</span><span class="xz-sr-only">, evening is one cook short</span></td><td><span class="xz-shift xz-shift--evening"><b>Evening</b><small>2 to 10</small></span></td><td><span class="xz-shift xz-shift--night"><b>Night prep</b><small>10 to 4</small></span></td><td class="is-gap"><span class="xz-shift xz-shift--off">Off</span><span class="xz-sr-only">, night prep has nobody</span></td><td><span class="xz-shift xz-shift--off">Off</span></td><td><span class="xz-shift xz-shift--evening"><b>Evening</b><small>2 to 10</small></span></td></tr>
+        <tr><th scope="row"><span class="xz-row xz-row--nowrap"><span class="xz-avatar xz-avatar--sm xz-avatar--round" aria-hidden="true">RB</span>Ritu Bhatia</span></th><td><span class="xz-shift xz-shift--morning"><b>Morning</b><small>6 to 2</small></span></td><td class="is-today"><span class="xz-shift xz-shift--evening"><b>Evening</b><small>2 to 10</small></span></td><td><span class="xz-shift xz-shift--night"><b>Night prep</b><small>10 to 4</small></span></td><td><span class="xz-shift xz-shift--off">Off</span></td><td><span class="xz-shift xz-shift--morning"><b>Morning</b><small>6 to 2</small></span></td><td><span class="xz-shift xz-shift--night"><b>Night prep</b><small>10 to 4</small></span></td><td><span class="xz-shift xz-shift--off">Off</span></td></tr>
+      </tbody>
+      <tfoot>
+        <tr><th scope="row">Evening, need 2</th><td><span class="xz-cover">2 of 2</span></td><td class="is-today"><span class="xz-cover is-short">1 of 2</span></td><td><span class="xz-cover">2 of 2</span></td><td><span class="xz-cover">2 of 2</span></td><td><span class="xz-cover">2 of 2</span></td><td><span class="xz-cover">2 of 2</span></td><td><span class="xz-cover">2 of 2</span></td></tr>
+        <tr><th scope="row">Night, need 1</th><td><span class="xz-cover">1 of 1</span></td><td class="is-today"><span class="xz-cover">1 of 1</span></td><td><span class="xz-cover">1 of 1</span></td><td><span class="xz-cover">1 of 1</span></td><td><span class="xz-cover is-short">0 of 1</span></td><td><span class="xz-cover">1 of 1</span></td><td><span class="xz-cover">1 of 1</span></td></tr>
+      </tfoot>
+    </table></div>
+  </div>
+</div>
+```
+
+**Built from** [shifts and roster](https://xsenze-ui.vercel.app/docs/components/shifts.html), [alert](https://xsenze-ui.vercel.app/docs/components/alerts.html), [avatars](https://xsenze-ui.vercel.app/docs/components/avatars.html).
+
+From the [screen library](https://xsenze-ui.vercel.app/templates/screens/people.html). It needs the [work file](https://xsenze-ui.vercel.app/docs/components/timesheet.html).
+
+---
+
+# Team capacity
+
+App screens › People and time. Page with live previews: https://xsenze-ui.vercel.app/docs/screens/team-capacity.html
+
+
+How full each person is over the next six weeks, as cells that deepen as they fill and turn red when someone is booked past their time.
+
+```html
+<div class="xz-container" style="padding-block: var(--xz-space-8)">
+  <div class="xz-stack xz-gap-6">
+    <div class="xz-page-header">
+      <div><h1 class="xz-page-header__title">Team capacity</h1><p class="xz-page-header__text">Brand and packaging studio · 6 people · next 6 weeks</p></div>
+      <div class="xz-page-header__actions"><select class="xz-select" aria-label="Team" style="width: auto"><option>Everyone</option><option>Design</option><option>Copy</option></select><button class="xz-btn xz-btn--primary" type="button"><i data-xz-icon="plus" data-size="sm"></i>Book time</button></div>
+    </div>
+    <div class="xz-grid">
+      <div class="xz-stat xz-col-6 xz-col-md-3"><span class="xz-stat__label">Booked</span><span class="xz-stat__value">78%</span><span class="xz-stat__meta">Of hours we have</span></div>
+      <div class="xz-stat xz-col-6 xz-col-md-3"><span class="xz-stat__label">Over</span><span class="xz-stat__value">2 people</span><span class="xz-stat__meta">In the week of 22 Dec</span></div>
+      <div class="xz-stat xz-col-6 xz-col-md-3"><span class="xz-stat__label">Free</span><span class="xz-stat__value">94 h</span><span class="xz-stat__meta">Mostly in January</span></div>
+      <div class="xz-stat xz-col-6 xz-col-md-3"><span class="xz-stat__label">Billable</span><span class="xz-stat__value">71%</span><span class="xz-stat__meta">Aim 70%</span></div>
+    </div>
+    <div class="xz-table-wrap"><table class="xz-table" aria-label="Load by person and week" style="min-width: 44rem">
+      <thead><tr><th scope="col">Person</th><th scope="col">8 Dec</th><th scope="col">15 Dec</th><th scope="col">22 Dec</th><th scope="col">29 Dec</th><th scope="col">5 Jan</th><th scope="col">12 Jan</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><span class="xz-row xz-row--nowrap"><span class="xz-avatar xz-avatar--sm xz-avatar--round" aria-hidden="true">MB</span><span>Meghna Bose<br><small class="xz-text-muted">Design lead</small></span></span></th><td class="xz-load is-high" style="--load: 90">90%</td><td class="xz-load is-high" style="--load: 100">100%</td><td class="xz-load is-over" style="--load: 125">125%</td><td class="xz-load is-free" style="--load: 0">Leave</td><td class="xz-load" style="--load: 60">60%</td><td class="xz-load" style="--load: 40">40%</td></tr>
+        <tr><th scope="row"><span class="xz-row xz-row--nowrap"><span class="xz-avatar xz-avatar--sm xz-avatar--round" aria-hidden="true">TN</span><span>Tenzin Norbu<br><small class="xz-text-muted">Packaging</small></span></span></th><td class="xz-load" style="--load: 70">70%</td><td class="xz-load is-high" style="--load: 85">85%</td><td class="xz-load is-over" style="--load: 110">110%</td><td class="xz-load" style="--load: 50">50%</td><td class="xz-load" style="--load: 30">30%</td><td class="xz-load is-free" style="--load: 10">10%</td></tr>
+        <tr><th scope="row"><span class="xz-row xz-row--nowrap"><span class="xz-avatar xz-avatar--sm xz-avatar--round" aria-hidden="true">SR</span><span>Sara Rebello<br><small class="xz-text-muted">Copy</small></span></span></th><td class="xz-load" style="--load: 55">55%</td><td class="xz-load" style="--load: 60">60%</td><td class="xz-load is-high" style="--load: 80">80%</td><td class="xz-load" style="--load: 40">40%</td><td class="xz-load is-free" style="--load: 20">20%</td><td class="xz-load is-free" style="--load: 20">20%</td></tr>
+        <tr><th scope="row"><span class="xz-row xz-row--nowrap"><span class="xz-avatar xz-avatar--sm xz-avatar--round" aria-hidden="true">KP</span><span>Karan Pandit<br><small class="xz-text-muted">Illustration</small></span></span></th><td class="xz-load is-high" style="--load: 95">95%</td><td class="xz-load" style="--load: 75">75%</td><td class="xz-load" style="--load: 60">60%</td><td class="xz-load" style="--load: 60">60%</td><td class="xz-load" style="--load: 50">50%</td><td class="xz-load is-free" style="--load: 0">0%</td></tr>
+        <tr><th scope="row"><span class="xz-row xz-row--nowrap"><span class="xz-avatar xz-avatar--sm xz-avatar--round" aria-hidden="true">AJ</span><span>Aisha Jaffer<br><small class="xz-text-muted">Motion</small></span></span></th><td class="xz-load" style="--load: 45">45%</td><td class="xz-load" style="--load: 65">65%</td><td class="xz-load is-high" style="--load: 90">90%</td><td class="xz-load is-high" style="--load: 85">85%</td><td class="xz-load" style="--load: 70">70%</td><td class="xz-load" style="--load: 40">40%</td></tr>
+      </tbody>
+    </table></div>
+    <div class="xz-load-legend" aria-hidden="true"><span><i class="xz-load" style="--load: 20"></i>Free</span><span><i class="xz-load" style="--load: 60"></i>Busy</span><span><i class="xz-load" style="--load: 100"></i>Full</span><span><i class="xz-load is-over"></i>Over</span></div>
+  </div>
+</div>
+```
+
+**Built from** [load](https://xsenze-ui.vercel.app/docs/components/shifts.html), [stat cards](https://xsenze-ui.vercel.app/docs/components/cards.html).
+
+From the [screen library](https://xsenze-ui.vercel.app/templates/screens/people.html). It needs the [work file](https://xsenze-ui.vercel.app/docs/components/timesheet.html).
+
+---
+
+# People directory
+
+App screens › People and time. Page with live previews: https://xsenze-ui.vercel.app/docs/screens/people-directory.html
+
+
+Everyone in the company as cards, with their role, team, city and whether they are at work now, and a search with filters.
+
+```html
+<div class="xz-container" style="padding-block: var(--xz-space-8)">
+  <div class="xz-stack xz-gap-6">
+    <div class="xz-page-header">
+      <div><h1 class="xz-page-header__title">People</h1><p class="xz-page-header__text">Freight company · 312 people in 9 cities</p></div>
+      <div class="xz-page-header__actions"><button class="xz-btn" type="button"><i data-xz-icon="download" data-size="sm"></i>Export</button><button class="xz-btn xz-btn--primary" type="button"><i data-xz-icon="plus" data-size="sm"></i>Add person</button></div>
+    </div>
+    <div class="xz-row" style="gap: var(--xz-space-3)">
+      <div class="xz-input-group" style="flex: 1 1 16rem"><span class="xz-input-group__addon"><i data-xz-icon="search" data-size="sm"></i></span><input class="xz-input" type="search" aria-label="Search people" placeholder="Name, role or city"></div>
+      <select class="xz-select" aria-label="Team" style="width: auto"><option>All teams</option><option>Operations</option><option>Drivers</option><option>Finance</option><option>Sales</option></select>
+      <select class="xz-select" aria-label="City" style="width: auto"><option>All cities</option><option>Mumbai</option><option>Nagpur</option><option>Guwahati</option><option>Vizag</option></select>
+    </div>
+    <div class="xz-grid">
+      <article class="xz-person xz-col-12 xz-col-md-6 xz-col-lg-4"><span class="xz-avatar xz-avatar--lg xz-avatar--round xz-avatar--accent" aria-hidden="true">RK<span class="xz-avatar__status"></span></span><a class="xz-person__name" href="#">Rekha Kamath</a><span class="xz-person__role">Head of operations</span><ul class="xz-person__facts"><li><i data-xz-icon="building-2"></i>Operations</li><li><i data-xz-icon="map-pin"></i>Mumbai</li><li><i data-xz-icon="users"></i>14 reports</li></ul></article>
+      <article class="xz-person xz-col-12 xz-col-md-6 xz-col-lg-4"><span class="xz-avatar xz-avatar--lg xz-avatar--round" aria-hidden="true">GS<span class="xz-avatar__status xz-avatar__status--away"></span></span><a class="xz-person__name" href="#">Gurdeep Singh</a><span class="xz-person__role">Fleet supervisor</span><ul class="xz-person__facts"><li><i data-xz-icon="building-2"></i>Drivers</li><li><i data-xz-icon="map-pin"></i>Nagpur</li><li><i data-xz-icon="phone"></i>On the road</li></ul></article>
+      <article class="xz-person xz-col-12 xz-col-md-6 xz-col-lg-4"><span class="xz-avatar xz-avatar--lg xz-avatar--round" aria-hidden="true">BD<span class="xz-avatar__status"></span></span><a class="xz-person__name" href="#">Bitopan Das</a><span class="xz-person__role">Hub manager</span><ul class="xz-person__facts"><li><i data-xz-icon="building-2"></i>Operations</li><li><i data-xz-icon="map-pin"></i>Guwahati</li><li><i data-xz-icon="users"></i>22 reports</li></ul></article>
+      <article class="xz-person xz-col-12 xz-col-md-6 xz-col-lg-4"><span class="xz-avatar xz-avatar--lg xz-avatar--round" aria-hidden="true">SN<span class="xz-avatar__status xz-avatar__status--offline"></span></span><a class="xz-person__name" href="#">Swathi Naidu</a><span class="xz-person__role">Accounts payable</span><ul class="xz-person__facts"><li><i data-xz-icon="building-2"></i>Finance</li><li><i data-xz-icon="map-pin"></i>Vizag</li><li><i data-xz-icon="calendar"></i>On leave till 15 Dec</li></ul></article>
+      <article class="xz-person xz-col-12 xz-col-md-6 xz-col-lg-4"><span class="xz-avatar xz-avatar--lg xz-avatar--round" aria-hidden="true">JF<span class="xz-avatar__status"></span></span><a class="xz-person__name" href="#">Joel Fernandes</a><span class="xz-person__role">Key accounts</span><ul class="xz-person__facts"><li><i data-xz-icon="building-2"></i>Sales</li><li><i data-xz-icon="map-pin"></i>Mumbai</li><li><i data-xz-icon="briefcase"></i>9 clients</li></ul></article>
+      <article class="xz-person xz-col-12 xz-col-md-6 xz-col-lg-4"><span class="xz-avatar xz-avatar--lg xz-avatar--round" aria-hidden="true">MP<span class="xz-avatar__status"></span></span><a class="xz-person__name" href="#">Mahesh Patil</a><span class="xz-person__role">Warehouse lead</span><ul class="xz-person__facts"><li><i data-xz-icon="building-2"></i>Operations</li><li><i data-xz-icon="map-pin"></i>Nagpur</li><li><i data-xz-icon="clock"></i>Night shift</li></ul></article>
+    </div>
+    <p class="xz-small xz-text-muted" style="margin: 0">Showing 6 of 312 · Green is at work now, amber is away.</p>
+  </div>
+</div>
+```
+
+**Built from** [person cards](https://xsenze-ui.vercel.app/docs/components/shifts.html), [avatars with status](https://xsenze-ui.vercel.app/docs/components/avatars.html), [search field](https://xsenze-ui.vercel.app/docs/forms/search.html).
+
+From the [screen library](https://xsenze-ui.vercel.app/templates/screens/people.html). It needs the [work file](https://xsenze-ui.vercel.app/docs/components/timesheet.html).
+
+---
+
+# Person profile
+
+App screens › People and time. Page with live previews: https://xsenze-ui.vercel.app/docs/screens/person-profile.html
+
+
+One person: who they are and how to reach them, their manager and reports, and the leave they have left, in tabs.
+
+```html
+<div class="xz-container" style="padding-block: var(--xz-space-8)">
+  <div class="xz-stack xz-gap-6">
+    <nav aria-label="Breadcrumb"><ol class="xz-breadcrumbs"><li><a href="#">People</a></li><li><a href="#">Operations</a></li><li aria-current="page">Rekha Kamath</li></ol></nav>
+    <div class="xz-row xz-row--between" style="align-items: center">
+      <div class="xz-row xz-row--nowrap" style="gap: var(--xz-space-4)"><span class="xz-avatar xz-avatar--xl xz-avatar--round xz-avatar--accent" aria-hidden="true">RK</span><div class="xz-stack xz-gap-1"><h1 style="margin: 0; font-size: var(--xz-font-size-2xl)">Rekha Kamath</h1><span class="xz-text-muted">Head of operations · Mumbai · with us since 2019</span><span class="xz-row"><span class="xz-badge xz-badge--success">At work</span><span class="xz-badge">Full time</span></span></div></div>
+      <div class="xz-row"><a class="xz-btn" href="#"><i data-xz-icon="mail" data-size="sm"></i>Email</a><a class="xz-btn" href="#"><i data-xz-icon="phone" data-size="sm"></i>Call</a><button class="xz-btn xz-btn--ghost xz-btn--icon" type="button" aria-label="More"><i data-xz-icon="ellipsis" data-size="sm"></i></button></div>
+    </div>
+    <div class="xz-tabs" data-xz-tabs>
+      <div class="xz-tabs__list" role="tablist" aria-label="About Rekha"><button class="xz-tabs__tab" role="tab" type="button">Overview</button><button class="xz-tabs__tab" role="tab" type="button">Time off</button><button class="xz-tabs__tab" role="tab" type="button">Documents</button></div>
+      <div class="xz-tabs__panel" role="tabpanel">
+        <div class="xz-grid" style="align-items: start">
+          <div class="xz-card xz-col-12 xz-col-lg-7"><div class="xz-card__body xz-stack xz-gap-4">
+            <h2 style="margin: 0; font-size: var(--xz-font-size-md)">Work</h2>
+            <dl class="xz-task__props">
+              <div class="xz-task__prop"><dt>Team</dt><dd>Operations</dd></div>
+              <div class="xz-task__prop"><dt>Reports to</dt><dd><span class="xz-avatar xz-avatar--xs xz-avatar--round" aria-hidden="true">VS</span>Vivek Shenoy, COO</dd></div>
+              <div class="xz-task__prop"><dt>Employee ID</dt><dd><code class="xz-code">FR-00412</code></dd></div>
+              <div class="xz-task__prop"><dt>Work hours</dt><dd>9:30 am to 6:30 pm, Mon to Sat</dd></div>
+              <div class="xz-task__prop"><dt>Languages</dt><dd>Konkani, Marathi, Hindi, English</dd></div>
+            </dl>
+            <h2 style="margin: 0; font-size: var(--xz-font-size-md)">Reports · 14</h2>
+            <div class="xz-avatar-group"><span class="xz-avatar xz-avatar--sm xz-avatar--round" aria-hidden="true">GS</span><span class="xz-avatar xz-avatar--sm xz-avatar--round" aria-hidden="true">BD</span><span class="xz-avatar xz-avatar--sm xz-avatar--round" aria-hidden="true">MP</span><span class="xz-avatar xz-avatar--sm xz-avatar--round" aria-hidden="true">+11</span></div>
+          </div></div>
+          <div class="xz-stack xz-gap-4 xz-col-12 xz-col-lg-5">
+            <div class="xz-card"><div class="xz-card__body xz-stack xz-gap-3">
+              <h2 style="margin: 0; font-size: var(--xz-font-size-md)">Leave left this year</h2>
+              <div class="xz-capacity" style="--xz-fill: 58%"><span class="xz-capacity__label">Earned</span><span class="xz-capacity__value">7 of 12 days</span><span class="xz-capacity__bar"></span></div>
+              <div class="xz-capacity" style="--xz-fill: 33%"><span class="xz-capacity__label">Sick</span><span class="xz-capacity__value">2 of 6 days</span><span class="xz-capacity__bar"></span></div>
+            </div></div>
+            <div class="xz-card"><div class="xz-card__body xz-stack xz-gap-3">
+              <h2 style="margin: 0; font-size: var(--xz-font-size-md)">Contact</h2>
+              <p style="margin: 0" class="xz-small"><i data-xz-icon="mail" data-size="sm"></i> rekha.kamath@example.com</p>
+              <p style="margin: 0" class="xz-small"><i data-xz-icon="phone" data-size="sm"></i> +91 98200 41275</p>
+              <p style="margin: 0" class="xz-small"><i data-xz-icon="map-pin" data-size="sm"></i> Bhiwandi hub, desk 2-14</p>
+            </div></div>
+          </div>
+        </div>
+      </div>
+      <div class="xz-tabs__panel" role="tabpanel"><p>Diwali leave, 20 to 24 October, approved by Vivek Shenoy. Next: 26 to 31 December, waiting.</p></div>
+      <div class="xz-tabs__panel" role="tabpanel"><p>Offer letter, PAN card and the latest appraisal are on file.</p></div>
+    </div>
+  </div>
+</div>
+```
+
+**Built from** [tabs](https://xsenze-ui.vercel.app/docs/components/tabs.html), [facts list](https://xsenze-ui.vercel.app/docs/components/task-panel.html), [capacity bars](https://xsenze-ui.vercel.app/docs/components/backlog.html).
+
+From the [screen library](https://xsenze-ui.vercel.app/templates/screens/people.html). It needs the [work file](https://xsenze-ui.vercel.app/docs/components/timesheet.html).
+
+---
+
+# Expense claim
+
+App screens › People and time. Page with live previews: https://xsenze-ui.vercel.app/docs/screens/expense-claim.html
+
+
+A claim as lines with a running total against the trip limit, which lines need a bill, an upload for bills and photos, and who will approve it.
+
+```html
+<div class="xz-container" style="padding-block: var(--xz-space-8)">
+  <form class="xz-stack xz-gap-6" action="#" method="post">
+    <div class="xz-page-header">
+      <div><h1 class="xz-page-header__title">New expense claim</h1><p class="xz-page-header__text">Solar sales · Field visits in Kolhapur and Sangli</p></div>
+      <div class="xz-page-header__actions"><button class="xz-btn" type="button">Save draft</button><button class="xz-btn xz-btn--primary" type="submit">Send for approval</button></div>
+    </div>
+    <div class="xz-grid" style="align-items: start">
+      <div class="xz-stack xz-gap-4 xz-col-12 xz-col-lg-8">
+        <div class="xz-table-wrap"><table class="xz-table" aria-label="Expense lines" style="min-width: 44rem">
+          <thead><tr><th scope="col">Date</th><th scope="col">Kind</th><th scope="col">What for</th><th scope="col" style="text-align: end">Amount</th><th scope="col"><span class="xz-sr-only">Receipt</span></th></tr></thead>
+          <tbody id="ec-lines">
+            <tr><td><input class="xz-input xz-input--sm" type="date" name="date[]" value="2026-12-02" aria-label="Date, line 1"></td><td><select class="xz-select xz-select--sm" style="min-width: 7rem" name="kind[]" aria-label="Kind, line 1"><option selected>Travel</option><option>Stay</option><option>Meals</option><option>Other</option></select></td><td><input class="xz-input xz-input--sm" name="what[]" value="Bus, Pune to Kolhapur" aria-label="What for, line 1"></td><td><input class="xz-input xz-input--sm" name="amount[]" inputmode="decimal" value="1150" aria-label="Amount in rupees, line 1" style="text-align: end; width: 7rem"></td><td><span class="xz-badge xz-badge--success"><i data-xz-icon="paperclip" data-size="xs"></i>Ticket</span></td></tr>
+            <tr><td><input class="xz-input xz-input--sm" type="date" name="date[]" value="2026-12-02" aria-label="Date, line 2"></td><td><select class="xz-select xz-select--sm" style="min-width: 7rem" name="kind[]" aria-label="Kind, line 2"><option>Travel</option><option selected>Stay</option><option>Meals</option><option>Other</option></select></td><td><input class="xz-input xz-input--sm" name="what[]" value="Hotel, 2 nights" aria-label="What for, line 2"></td><td><input class="xz-input xz-input--sm" name="amount[]" inputmode="decimal" value="4800" aria-label="Amount in rupees, line 2" style="text-align: end; width: 7rem"></td><td><span class="xz-badge xz-badge--success"><i data-xz-icon="paperclip" data-size="xs"></i>Bill</span></td></tr>
+            <tr><td><input class="xz-input xz-input--sm" type="date" name="date[]" value="2026-12-03" aria-label="Date, line 3"></td><td><select class="xz-select xz-select--sm" style="min-width: 7rem" name="kind[]" aria-label="Kind, line 3"><option>Travel</option><option>Stay</option><option selected>Meals</option><option>Other</option></select></td><td><input class="xz-input xz-input--sm" name="what[]" value="Lunch with the dairy co-operative" aria-label="What for, line 3"></td><td><input class="xz-input xz-input--sm" name="amount[]" inputmode="decimal" value="1860" aria-label="Amount in rupees, line 3" aria-describedby="ec-meal-note" style="text-align: end; width: 7rem"></td><td><span class="xz-badge xz-badge--warning"><i data-xz-icon="triangle-alert" data-size="xs"></i>Needs bill</span></td></tr>
+            <tr><td><input class="xz-input xz-input--sm" type="date" name="date[]" value="2026-12-03" aria-label="Date, line 4"></td><td><select class="xz-select xz-select--sm" style="min-width: 7rem" name="kind[]" aria-label="Kind, line 4"><option selected>Travel</option><option>Stay</option><option>Meals</option><option>Other</option></select></td><td><input class="xz-input xz-input--sm" name="what[]" value="Taxi to Sangli sites" aria-label="What for, line 4"></td><td><input class="xz-input xz-input--sm" name="amount[]" inputmode="decimal" value="2400" aria-label="Amount in rupees, line 4" style="text-align: end; width: 7rem"></td><td><span class="xz-text-muted xz-small">None</span></td></tr>
+          </tbody>
+        </table></div>
+        <p class="xz-small xz-text-muted" id="ec-meal-note" style="margin: 0">Meals over ₹1,500 need a bill. Taxis under ₹3,000 do not.</p>
+        <button class="xz-btn xz-btn--soft" type="button" style="align-self: flex-start"><i data-xz-icon="plus" data-size="sm"></i>Add a line</button>
+        <div class="xz-field">
+          <span class="xz-label" id="ec-files-label">Bills and tickets</span>
+          <div class="xz-dropzone" data-xz-dropzone data-xz-max-size="10" data-xz-max-files="10">
+            <input class="xz-sr-only" id="ec-files" name="receipts[]" type="file" multiple accept=".pdf,image/*" aria-labelledby="ec-files-label">
+            <label class="xz-dropzone__area" for="ec-files"><i data-xz-icon="cloud-upload" data-size="lg"></i><span class="xz-dropzone__title">Drag bills here or <u>take a photo</u></span><span class="xz-dropzone__hint">PDF or a photo, up to 10 MB each.</span></label>
+            <ul class="xz-dropzone__list"></ul>
+          </div>
+        </div>
+      </div>
+      <aside class="xz-stack xz-gap-4 xz-col-12 xz-col-lg-4">
+        <div class="xz-card"><div class="xz-card__body xz-stack xz-gap-3">
+          <div class="xz-capacity" data-xz-sum="#ec-lines" data-xz-sum-key="amount" data-xz-sum-max="15000" data-xz-sum-format="inr"><span class="xz-capacity__label">Claim total</span><span class="xz-capacity__value"></span><span class="xz-capacity__bar"></span></div>
+          <p class="xz-small xz-text-muted" style="margin: 0">Your trip limit is ₹15,000. Past it, your regional head approves as well.</p>
+        </div></div>
+        <section class="xz-card" aria-labelledby="ec-chain"><div class="xz-card__body xz-stack xz-gap-4">
+          <div class="xz-row xz-row--between"><h2 id="ec-chain" style="margin: 0; font-size: var(--xz-font-size-md)">Who approves</h2></div>
+          <ol class="xz-chain" aria-labelledby="ec-chain">
+            <li data-state="waiting"><span class="xz-chain__mark"><span class="xz-avatar xz-avatar--round" aria-hidden="true">PS</span></span><div class="xz-chain__body"><div class="xz-chain__head"><span class="xz-chain__who"><span class="xz-chain__name">Pooja Shinde</span> <span class="xz-chain__role">Sales manager</span></span></div></div></li>
+            <li data-state="waiting"><span class="xz-chain__mark"><span class="xz-avatar xz-avatar--round" aria-hidden="true">AN</span></span><div class="xz-chain__body"><div class="xz-chain__head"><span class="xz-chain__who"><span class="xz-chain__name">Accounts</span> <span class="xz-chain__role">Pays in 5 working days</span></span></div></div></li>
+          </ol>
+        </div></section>
+      </aside>
+    </div>
+  </form>
+</div>
+```
+
+**Built from** [approval chain](https://xsenze-ui.vercel.app/docs/components/approval-chain.html), [running total](https://xsenze-ui.vercel.app/docs/components/backlog.html), [upload](https://xsenze-ui.vercel.app/docs/forms/upload.html).
+
+From the [screen library](https://xsenze-ui.vercel.app/templates/screens/people.html). It needs the [work file](https://xsenze-ui.vercel.app/docs/components/timesheet.html).
+
+---
+
+# Roles and access
+
+App screens › People and time. Page with live previews: https://xsenze-ui.vercel.app/docs/screens/access-roles.html
+
+
+What each role may see and do, by area, with whole columns and areas switched at once, actions that need others, and the changes counted until saved.
+
+```html
+<div class="xz-container" style="padding-block: var(--xz-space-8)">
+  <form class="xz-stack xz-gap-6" action="#" method="post">
+    <div class="xz-page-header">
+      <div><h1 class="xz-page-header__title">Roles and access</h1><p class="xz-page-header__text">Diagnostic lab chain · what each role may see and do</p></div>
+      <div class="xz-page-header__actions"><button class="xz-btn" type="button"><i data-xz-icon="plus" data-size="sm"></i>New role</button></div>
+    </div>
+    <div class="xz-table-wrap"><table class="xz-table xz-permissions" data-xz-permissions aria-label="What each role may do">
+      <thead><tr>
+        <th scope="col">Action</th>
+        <th scope="col"><span class="xz-permissions__role">Admin<small>3 people</small></span></th>
+        <th scope="col"><span class="xz-permissions__role">Pathologist<small>8 people</small></span><label class="xz-check"><input type="checkbox" class="xz-permissions__all"></label></th>
+        <th scope="col"><span class="xz-permissions__role">Front desk<small>21 people</small></span><label class="xz-check"><input type="checkbox" class="xz-permissions__all"></label></th>
+        <th scope="col"><span class="xz-permissions__role">Home collection<small>40 people</small></span><label class="xz-check"><input type="checkbox" class="xz-permissions__all"></label></th>
+      </tr></thead>
+      <tbody>
+        <tr class="xz-permissions__group"><th scope="rowgroup">Patients</th><td></td><td><label class="xz-check"><input type="checkbox"></label></td><td><label class="xz-check"><input type="checkbox"></label></td><td><label class="xz-check"><input type="checkbox"></label></td></tr>
+        <tr data-key="pt-see"><th scope="row"><span class="xz-permissions__name">See patient details</span><span class="xz-permissions__about">Name, age, phone, address</span></th><td><label class="xz-check"><input type="checkbox" checked disabled></label></td><td><label class="xz-check"><input type="checkbox" checked></label></td><td><label class="xz-check"><input type="checkbox" checked></label></td><td><label class="xz-check"><input type="checkbox" checked></label></td></tr>
+        <tr data-key="pt-book" data-needs="pt-see"><th scope="row"><span class="xz-permissions__name">Book tests</span></th><td><label class="xz-check"><input type="checkbox" checked disabled></label></td><td><label class="xz-check"><input type="checkbox"></label></td><td><label class="xz-check"><input type="checkbox" checked></label></td><td><label class="xz-check"><input type="checkbox" checked></label></td></tr>
+        <tr data-key="pt-refund" data-needs="pt-book"><th scope="row"><span class="xz-permissions__name">Give refunds</span><span class="xz-permissions__about">Up to ₹5,000 without a second person</span></th><td><label class="xz-check"><input type="checkbox" checked disabled></label></td><td><label class="xz-check"><input type="checkbox"></label></td><td><label class="xz-check"><input type="checkbox" checked></label></td><td><label class="xz-check"><input type="checkbox"></label></td></tr>
+        <tr class="xz-permissions__group"><th scope="rowgroup">Reports</th><td></td><td><label class="xz-check"><input type="checkbox"></label></td><td><label class="xz-check"><input type="checkbox"></label></td><td><label class="xz-check"><input type="checkbox"></label></td></tr>
+        <tr data-key="rp-see"><th scope="row"><span class="xz-permissions__name">See results</span></th><td><label class="xz-check"><input type="checkbox" checked disabled></label></td><td><label class="xz-check"><input type="checkbox" checked></label></td><td><label class="xz-check"><input type="checkbox" checked></label></td><td><label class="xz-check"><input type="checkbox"></label></td></tr>
+        <tr data-key="rp-sign" data-needs="rp-see"><th scope="row"><span class="xz-permissions__name">Sign reports</span><span class="xz-permissions__about">Only registered doctors</span></th><td><label class="xz-check"><input type="checkbox" disabled></label></td><td><label class="xz-check"><input type="checkbox" checked></label></td><td><label class="xz-check"><input type="checkbox" disabled></label></td><td><label class="xz-check"><input type="checkbox" disabled></label></td></tr>
+        <tr data-key="rp-send" data-needs="rp-see"><th scope="row"><span class="xz-permissions__name">Send reports on WhatsApp</span></th><td><label class="xz-check"><input type="checkbox" checked disabled></label></td><td><label class="xz-check"><input type="checkbox" checked></label></td><td><label class="xz-check"><input type="checkbox" checked></label></td><td><label class="xz-check"><input type="checkbox"></label></td></tr>
+      </tbody>
+    </table></div>
+    <div class="xz-permissions-bar"><span class="xz-permissions__changes" aria-live="polite"></span><div class="xz-row"><button class="xz-btn" type="reset">Undo changes</button><button class="xz-btn xz-btn--primary" type="submit">Save</button></div></div>
+  </form>
+</div>
+```
+
+**Built from** [permissions](https://xsenze-ui.vercel.app/docs/components/permissions.html).
+
+From the [screen library](https://xsenze-ui.vercel.app/templates/screens/people.html). It needs the [work file](https://xsenze-ui.vercel.app/docs/components/timesheet.html).
 
 ---
 

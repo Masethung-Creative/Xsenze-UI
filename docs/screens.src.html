@@ -393,6 +393,80 @@
   <p>From the <a class="xz-link" href="../templates/screens/projects.html">screen library</a>. It needs the main files, the <a class="xz-link" href="components/board.html">data file</a> and the <a class="xz-link" href="components/task-panel.html">work file</a>.</p>
 </section>
 
+<!-- ================= FAMILY: PEOPLE AND TIME ================= -->
+<p class="doc-family-label" id="family-people">People and time</p>
+<!-- ================= MY TIME ================= -->
+<section class="doc-section" id="my-time">
+  <h2>My time</h2>
+  <p>A person's day: four numbers for the day and week, a timer to start on a piece of work, and today's entries, each one ready to start again.</p>
+  <div class="doc-viewer" data-doc-viewer="fragment" data-template="../templates/screens/people.html" data-section="my-time" data-title="My time"></div>
+  <p class="doc-built"><strong>Built from</strong> <a class="xz-link" href="components/time-tracker.html">time tracker</a>, <a class="xz-link" href="components/cards.html">stat cards</a>, <a class="xz-link" href="forms/segmented.html">segmented control</a>.</p>
+  <p>From the <a class="xz-link" href="../templates/screens/people.html">screen library</a>. It needs the <a class="xz-link" href="components/timesheet.html">work file</a>.</p>
+</section>
+
+<!-- ================= WEEKLY TIMESHEET ================= -->
+<section class="doc-section" id="timesheet-week">
+  <h2>Weekly timesheet</h2>
+  <p>A week of hours by site, with a bar for the week against its target, last week copied in with one button, and a day over its limit turning red.</p>
+  <div class="doc-viewer" data-doc-viewer="fragment" data-template="../templates/screens/people.html" data-section="timesheet-week" data-title="Weekly timesheet"></div>
+  <p class="doc-built"><strong>Built from</strong> <a class="xz-link" href="components/timesheet.html">timesheet</a>, <a class="xz-link" href="components/cards.html">card</a>.</p>
+  <p>From the <a class="xz-link" href="../templates/screens/people.html">screen library</a>. It needs the <a class="xz-link" href="components/timesheet.html">work file</a>.</p>
+</section>
+
+<!-- ================= SHIFT ROSTER ================= -->
+<section class="doc-section" id="shift-roster">
+  <h2>Shift roster</h2>
+  <p>Who works which shift through the week, today shaded, gaps boxed in amber, and a foot that counts who is on against who is needed.</p>
+  <div class="doc-viewer" data-doc-viewer="fragment" data-template="../templates/screens/people.html" data-section="shift-roster" data-title="Shift roster"></div>
+  <p class="doc-built"><strong>Built from</strong> <a class="xz-link" href="components/shifts.html">shifts and roster</a>, <a class="xz-link" href="components/alerts.html">alert</a>, <a class="xz-link" href="components/avatars.html">avatars</a>.</p>
+  <p>From the <a class="xz-link" href="../templates/screens/people.html">screen library</a>. It needs the <a class="xz-link" href="components/timesheet.html">work file</a>.</p>
+</section>
+
+<!-- ================= TEAM CAPACITY ================= -->
+<section class="doc-section" id="team-capacity">
+  <h2>Team capacity</h2>
+  <p>How full each person is over the next six weeks, as cells that deepen as they fill and turn red when someone is booked past their time.</p>
+  <div class="doc-viewer" data-doc-viewer="fragment" data-template="../templates/screens/people.html" data-section="team-capacity" data-title="Team capacity"></div>
+  <p class="doc-built"><strong>Built from</strong> <a class="xz-link" href="components/shifts.html">load</a>, <a class="xz-link" href="components/cards.html">stat cards</a>.</p>
+  <p>From the <a class="xz-link" href="../templates/screens/people.html">screen library</a>. It needs the <a class="xz-link" href="components/timesheet.html">work file</a>.</p>
+</section>
+
+<!-- ================= PEOPLE DIRECTORY ================= -->
+<section class="doc-section" id="people-directory">
+  <h2>People directory</h2>
+  <p>Everyone in the company as cards, with their role, team, city and whether they are at work now, and a search with filters.</p>
+  <div class="doc-viewer" data-doc-viewer="fragment" data-template="../templates/screens/people.html" data-section="people-directory" data-title="People directory"></div>
+  <p class="doc-built"><strong>Built from</strong> <a class="xz-link" href="components/shifts.html">person cards</a>, <a class="xz-link" href="components/avatars.html">avatars with status</a>, <a class="xz-link" href="forms/search.html">search field</a>.</p>
+  <p>From the <a class="xz-link" href="../templates/screens/people.html">screen library</a>. It needs the <a class="xz-link" href="components/timesheet.html">work file</a>.</p>
+</section>
+
+<!-- ================= PERSON PROFILE ================= -->
+<section class="doc-section" id="person-profile">
+  <h2>Person profile</h2>
+  <p>One person: who they are and how to reach them, their manager and reports, and the leave they have left, in tabs.</p>
+  <div class="doc-viewer" data-doc-viewer="fragment" data-template="../templates/screens/people.html" data-section="person-profile" data-title="Person profile"></div>
+  <p class="doc-built"><strong>Built from</strong> <a class="xz-link" href="components/tabs.html">tabs</a>, <a class="xz-link" href="components/task-panel.html">facts list</a>, <a class="xz-link" href="components/backlog.html">capacity bars</a>.</p>
+  <p>From the <a class="xz-link" href="../templates/screens/people.html">screen library</a>. It needs the <a class="xz-link" href="components/timesheet.html">work file</a>.</p>
+</section>
+
+<!-- ================= EXPENSE CLAIM ================= -->
+<section class="doc-section" id="expense-claim">
+  <h2>Expense claim</h2>
+  <p>A claim as lines with a running total against the trip limit, which lines need a bill, an upload for bills and photos, and who will approve it.</p>
+  <div class="doc-viewer" data-doc-viewer="fragment" data-template="../templates/screens/people.html" data-section="expense-claim" data-title="Expense claim"></div>
+  <p class="doc-built"><strong>Built from</strong> <a class="xz-link" href="components/approval-chain.html">approval chain</a>, <a class="xz-link" href="components/backlog.html">running total</a>, <a class="xz-link" href="forms/upload.html">upload</a>.</p>
+  <p>From the <a class="xz-link" href="../templates/screens/people.html">screen library</a>. It needs the <a class="xz-link" href="components/timesheet.html">work file</a>.</p>
+</section>
+
+<!-- ================= ROLES AND ACCESS ================= -->
+<section class="doc-section" id="access-roles">
+  <h2>Roles and access</h2>
+  <p>What each role may see and do, by area, with whole columns and areas switched at once, actions that need others, and the changes counted until saved.</p>
+  <div class="doc-viewer" data-doc-viewer="fragment" data-template="../templates/screens/people.html" data-section="access-roles" data-title="Roles and access"></div>
+  <p class="doc-built"><strong>Built from</strong> <a class="xz-link" href="components/permissions.html">permissions</a>.</p>
+  <p>From the <a class="xz-link" href="../templates/screens/people.html">screen library</a>. It needs the <a class="xz-link" href="components/timesheet.html">work file</a>.</p>
+</section>
+
 <!-- ================= FAMILY: SETTINGS AND ADMIN ================= -->
 <p class="doc-family-label" id="family-settings">Settings and admin</p>
 <!-- ================= SETTINGS ================= -->

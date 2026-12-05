@@ -1,0 +1,32 @@
+/* Timesheet: a table of work by the days of a week. Use with xz-table inside xz-table-wrap. The first column (the
+   work) stays in place as the days scroll on small screens; each day cell is a quiet field that shows its box on
+   hover and focus; weekends are shaded (th or td with is-weekend); totals sit in the last column and the foot. */
+.xz-timesheet { --_cell: 3.75rem; min-width: 38rem; font-variant-numeric: tabular-nums; }
+.xz-timesheet :is(th, td) { padding: var(--xz-space-1); }
+.xz-timesheet thead th { padding-block: var(--xz-space-2); text-align: center; }
+.xz-timesheet thead th:first-child { text-align: start; }
+.xz-timesheet thead th small { display: block; color: var(--xz-text-subtle); font-family: var(--xz-font-sans); font-weight: var(--xz-font-weight-regular); letter-spacing: 0; text-transform: none; }
+.xz-timesheet tbody th { position: sticky; inset-inline-start: 0; z-index: 1; min-width: 11rem; padding-inline-start: var(--xz-space-4); background: var(--xz-surface); font-weight: var(--xz-font-weight-medium); text-align: start; }
+.xz-timesheet tbody tr:hover th { background: var(--xz-surface-2); }
+.xz-timesheet tbody th small { display: block; color: var(--xz-text-muted); font-size: var(--xz-font-size-xs); font-weight: var(--xz-font-weight-regular); }
+.xz-timesheet__project { display: inline-flex; align-items: center; gap: var(--xz-space-2); }
+.xz-timesheet__project::before { content: ""; flex: none; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--_c, var(--xz-accent)); }
+.xz-timesheet td { text-align: center; }
+.xz-timesheet :is(th, td).is-weekend { background: color-mix(in srgb, var(--xz-surface-2) 70%, transparent); }
+.xz-timesheet__cell { width: var(--_cell); height: 2.25rem; padding: 0 var(--xz-space-2); border: 1px solid transparent; border-radius: var(--xz-radius-control); background: transparent; color: var(--xz-text); font: inherit; font-variant-numeric: tabular-nums; text-align: center; transition: border-color var(--xz-duration-fast) var(--xz-ease-out), background var(--xz-duration-fast) var(--xz-ease-out); }
+.xz-timesheet__cell::placeholder { color: var(--xz-text-subtle); }
+.xz-timesheet__cell:hover { border-color: var(--xz-border); background: var(--xz-surface); }
+.xz-timesheet__cell:focus { border-color: var(--xz-focus); outline: none; box-shadow: 0 0 0 1px var(--xz-focus); background: var(--xz-surface); }
+.xz-timesheet__cell[aria-invalid="true"] { border-color: var(--xz-danger); background: var(--xz-danger-soft); color: var(--xz-danger-text); }
+.xz-timesheet__cell:read-only { cursor: default; }
+.xz-timesheet__cell:read-only:hover { border-color: transparent; background: transparent; }
+.xz-timesheet__total, .xz-timesheet thead th:last-child { min-width: 4rem; font-weight: var(--xz-font-weight-semibold); text-align: end; padding-inline-end: var(--xz-space-4); }
+.xz-timesheet tfoot :is(th, td) { padding-block: var(--xz-space-3); border-block-start: 1px solid var(--xz-border-strong); background: var(--xz-surface-2); color: var(--xz-text-muted); font-weight: var(--xz-font-weight-semibold); }
+.xz-timesheet tfoot th { position: sticky; inset-inline-start: 0; padding-inline-start: var(--xz-space-4); color: var(--xz-text); text-align: start; }
+.xz-timesheet tfoot td.is-over { color: var(--xz-danger-text); }
+.xz-timesheet tfoot .xz-timesheet__week { color: var(--xz-text); text-align: end; padding-inline-end: var(--xz-space-4); white-space: nowrap; }
+.xz-timesheet__week.is-short { color: var(--xz-warning-text); }
+
+/* A bar for the week against its target, for a header above the table: <span class="xz-timesheet-meter">. */
+.xz-timesheet-meter { display: block; width: 100%; height: 0.375rem; border-radius: var(--xz-radius-full); background: linear-gradient(var(--xz-accent), var(--xz-accent)) 0 0 / var(--xz-fill, 0%) 100% no-repeat, var(--xz-surface-3); transition: background-size var(--xz-duration-base) var(--xz-ease-out); }
+[dir="rtl"] .xz-timesheet-meter { background-position: 100% 0, 0 0; }

@@ -1,0 +1,58 @@
+/* Shifts, rosters, load and people cards. CSS only.
+   .xz-shift--morning, --day, --evening, --night, --off, --leave: a shift as a block with its times.
+   .xz-roster: a table of people by days; td.is-gap marks a shift with too few people, and .xz-cover in the foot
+   counts who is on against who is needed (is-short when there are too few).
+   .xz-load: a cell coloured by how full someone is, from style="--load: 85" (per cent); is-over past 100.
+   .xz-person: a card for one person in a directory. */
+.xz-shift { --_soft: var(--xz-surface-3); --_text: var(--xz-text); --_edge: var(--xz-border-strong); display: grid; gap: 1px; min-width: 0; padding: var(--xz-space-1) var(--xz-space-2); border-inline-start: 3px solid var(--_edge); border-radius: var(--xz-radius-sm); background: var(--_soft); color: var(--_text); font-size: var(--xz-font-size-xs); line-height: 1.3; text-align: start; }
+.xz-shift b { font-weight: var(--xz-font-weight-semibold); }
+.xz-shift small { color: color-mix(in srgb, var(--_text) 75%, transparent); font-size: inherit; white-space: nowrap; }
+.xz-shift--morning { --_soft: var(--xz-warning-soft); --_text: var(--xz-warning-text); --_edge: var(--xz-warning); }
+.xz-shift--day { --_soft: var(--xz-success-soft); --_text: var(--xz-success-text); --_edge: var(--xz-success); }
+.xz-shift--evening { --_soft: var(--xz-info-soft); --_text: var(--xz-info-text); --_edge: var(--xz-info); }
+.xz-shift--night { --_soft: var(--xz-accent-2-soft); --_text: var(--xz-accent-2-text); --_edge: var(--xz-accent-2); }
+.xz-shift--off { --_soft: transparent; --_text: var(--xz-text-muted); --_edge: transparent; place-items: center; }
+.xz-shift--leave { --_soft: repeating-linear-gradient(135deg, var(--xz-surface-2) 0 6px, var(--xz-surface-3) 6px 12px); --_text: var(--xz-text-muted); --_edge: var(--xz-text-subtle); }
+
+.xz-roster { min-width: 48rem; table-layout: fixed; }
+.xz-roster :is(th, td) { padding: var(--xz-space-1); }
+.xz-roster thead th { padding-block: var(--xz-space-2); text-align: center; }
+.xz-roster thead th:first-child, .xz-roster tbody th { width: 12rem; text-align: start; }
+.xz-roster thead th small { display: block; color: var(--xz-text-subtle); font-family: var(--xz-font-sans); font-weight: var(--xz-font-weight-regular); letter-spacing: 0; text-transform: none; }
+.xz-roster tbody th { position: sticky; inset-inline-start: 0; z-index: 1; padding-inline: var(--xz-space-3); background: var(--xz-surface); font-weight: var(--xz-font-weight-regular); }
+.xz-roster tbody tr:hover th { background: var(--xz-surface-2); }
+.xz-roster tbody td { height: 3.25rem; }
+.xz-roster td > .xz-shift { height: 100%; }
+.xz-roster :is(th, td).is-today { background: color-mix(in srgb, var(--xz-accent-soft) 60%, transparent); }
+.xz-roster thead th.is-today { color: var(--xz-accent-text); }
+.xz-roster td.is-gap { position: relative; }
+.xz-roster td.is-gap::after { content: ""; position: absolute; inset: 3px; border: 1px dashed var(--xz-warning); border-radius: var(--xz-radius-sm); pointer-events: none; }
+.xz-roster tfoot :is(th, td) { padding-block: var(--xz-space-2); border-block-start: 1px solid var(--xz-border-strong); background: var(--xz-surface-2); font-size: var(--xz-font-size-xs); text-align: center; }
+.xz-roster tfoot th { position: sticky; inset-inline-start: 0; padding-inline: var(--xz-space-3); color: var(--xz-text); text-align: start; }
+.xz-cover { display: inline-flex; align-items: center; gap: var(--xz-space-1); color: var(--xz-success-text); font-weight: var(--xz-font-weight-semibold); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.xz-cover.is-short { color: var(--xz-warning-text); }
+.xz-cover.is-short::before { content: "!"; display: inline-grid; place-items: center; width: 0.875rem; height: 0.875rem; border-radius: 50%; background: var(--xz-warning); color: var(--xz-on-warning); font-size: 0.625rem; }
+
+/* Load: per cent full. Up to 100 the blue deepens; past it, the cell turns to danger. */
+.xz-load { --load: 0; position: relative; height: 2.5rem; padding: 0 var(--xz-space-2); border-radius: var(--xz-radius-sm); background: color-mix(in srgb, var(--xz-info) calc(min(var(--load), 100) * 0.42%), var(--xz-surface-2)); color: var(--xz-text); font-size: var(--xz-font-size-xs); font-weight: var(--xz-font-weight-semibold); font-variant-numeric: tabular-nums; text-align: center; }
+td.xz-load { height: 2.5rem; border: 2px solid var(--xz-surface) !important; }
+.xz-load.is-high { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--xz-info) 60%, transparent); }
+.xz-load.is-over { background: color-mix(in srgb, var(--xz-danger) 22%, var(--xz-surface)); color: var(--xz-danger-text); box-shadow: inset 0 0 0 1px var(--xz-danger-border); }
+.xz-load.is-free { color: var(--xz-text-muted); }
+.xz-load-legend { display: flex; flex-wrap: wrap; align-items: center; gap: var(--xz-space-2) var(--xz-space-4); color: var(--xz-text-muted); font-size: var(--xz-font-size-xs); }
+.xz-load-legend > span { display: inline-flex; align-items: center; gap: var(--xz-space-2); }
+.xz-load-legend i { width: 1rem; height: 0.75rem; border-radius: 3px; }
+.xz-load-legend i.xz-load { height: 0.75rem; padding: 0; }
+
+/* A person in a directory. */
+.xz-person { display: grid; grid-template-columns: auto minmax(0, 1fr); align-content: start; gap: var(--xz-space-1) var(--xz-space-3); padding: var(--xz-space-4); border: 1px solid var(--xz-border); border-radius: var(--xz-radius-surface); background: var(--xz-surface); transition: border-color var(--xz-duration-fast) var(--xz-ease-out), box-shadow var(--xz-duration-fast) var(--xz-ease-out); }
+.xz-person:has(a.xz-person__name:hover) { border-color: var(--xz-border-strong); box-shadow: 0 4px 16px -8px var(--xz-shadow-color); }
+.xz-person > .xz-avatar { grid-row: span 2; }
+.xz-person__name { color: var(--xz-text); font-weight: var(--xz-font-weight-semibold); text-decoration: none; }
+a.xz-person__name::after { content: ""; position: absolute; inset: 0; }
+.xz-person { position: relative; }
+.xz-person__role { color: var(--xz-text-muted); font-size: var(--xz-font-size-sm); }
+.xz-person__facts { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: var(--xz-space-1) var(--xz-space-3); margin: var(--xz-space-2) 0 0; padding: var(--xz-space-3) 0 0; border-block-start: 1px solid var(--xz-border); color: var(--xz-text-muted); font-size: var(--xz-font-size-xs); list-style: none; }
+.xz-person__facts li { display: inline-flex; align-items: center; gap: var(--xz-space-1); }
+.xz-person__facts .xz-icon { width: 0.875rem; height: 0.875rem; }
+.xz-person :is(a, button):not(.xz-person__name) { position: relative; z-index: 1; }
