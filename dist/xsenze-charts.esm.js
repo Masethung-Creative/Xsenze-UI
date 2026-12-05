@@ -789,8 +789,9 @@ function create(fig, options) {
     out += "</g>";
     const step = cfg.horizontal ? Math.max(1, Math.ceil(16 / band)) : Math.max(1, Math.ceil((catWidth + 12) / band));
     out += '<g class="xz-chart__axis" aria-hidden="true">';
+    const lastKept = (n - 1) % step ? Math.floor((n - 1) / step) * step : -1;
     data.labels.forEach((l, i) => {
-      if (i % step && i !== n - 1) return;
+      if (i % step && i !== n - 1 || i === lastKept) return;
       if (cfg.horizontal) out += `<text x="${x0 - 8}" y="${round(center(i))}" text-anchor="end" dominant-baseline="middle">${esc(l)}</text>`;
       else out += `<text x="${round(center(i))}" y="${H - 6}" text-anchor="middle">${esc(l)}</text>`;
     });

@@ -306,7 +306,8 @@ function messages(chat) {
     if (retry) fire(chat, 'xz:retry', { message: retry.closest('.xz-message') });
     const suggest = e.target.closest('[data-xz-suggest]');
     if (suggest) {
-      const form = document.querySelector(chat.getAttribute('data-xz-chat-prompt') || '') || chat.querySelector('form[data-xz-prompt]') || chat.parentElement?.querySelector('form[data-xz-prompt]');
+      const sel = chat.getAttribute('data-xz-chat-prompt');
+      const form = (sel && document.querySelector(sel)) || chat.querySelector('form[data-xz-prompt]') || chat.parentElement?.querySelector('form[data-xz-prompt]');
       if (form?.xzPrompt) {
         form.xzPrompt.value = suggest.getAttribute('data-xz-suggest') || suggest.textContent.trim();
         form.xzSubmit?.();

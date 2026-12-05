@@ -476,7 +476,8 @@ var XsenzeApps = (() => {
       if (retry) fire(chat, "xz:retry", { message: retry.closest(".xz-message") });
       const suggest = e.target.closest("[data-xz-suggest]");
       if (suggest) {
-        const form = document.querySelector(chat.getAttribute("data-xz-chat-prompt") || "") || chat.querySelector("form[data-xz-prompt]") || ((_e = chat.parentElement) == null ? void 0 : _e.querySelector("form[data-xz-prompt]"));
+        const sel = chat.getAttribute("data-xz-chat-prompt");
+        const form = sel && document.querySelector(sel) || chat.querySelector("form[data-xz-prompt]") || ((_e = chat.parentElement) == null ? void 0 : _e.querySelector("form[data-xz-prompt]"));
         if (form == null ? void 0 : form.xzPrompt) {
           form.xzPrompt.value = suggest.getAttribute("data-xz-suggest") || suggest.textContent.trim();
           (_f = form.xzSubmit) == null ? void 0 : _f.call(form);

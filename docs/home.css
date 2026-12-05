@@ -1,0 +1,59 @@
+/* Home page: layout glue around the kit's parts. Everything inside the windows is a kit class. */
+
+/* Hero: the words centred, the live screens in a wide window under them. */
+.hm-hero { padding-bottom: clamp(var(--xz-space-12), 6vw, var(--xz-space-20)); }
+.hm-hero .xz-hero__inner { display: flex; flex-direction: column; align-items: center; gap: var(--xz-space-6); text-align: center; }
+.hm-hero .xz-hero__title { max-width: 18ch; }
+.hm-hero .xz-hero__lead { max-width: 44rem; margin: 0; }
+.hm-hero .xz-hero__actions { justify-content: center; }
+.hm-install { width: 100%; max-width: 34rem; text-align: start; }
+
+.hm-show { position: relative; margin-top: clamp(var(--xz-space-10), 5vw, var(--xz-space-16)); text-align: start; }
+/* A soft glow behind the window, in the accent colour, so it lifts off the dots. */
+.hm-show::before { content: ""; position: absolute; inset: 8% 6% -4%; z-index: -1; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in oklab, var(--xz-accent) 22%, transparent), transparent); filter: blur(40px); pointer-events: none; }
+.hm-show__tabs > .xz-tabs__list { justify-content: flex-start; margin-bottom: var(--xz-space-4); border: 0; overflow-x: auto; scrollbar-width: none; }
+.hm-show__tabs > .xz-tabs__list::-webkit-scrollbar { display: none; }
+.hm-show__tabs .xz-tabs__tab { gap: var(--xz-space-2); flex: none; }
+/* Centred while it fits; when it overflows on phones it starts at the first tab instead of cutting it off. */
+.hm-show__tabs .xz-tabs__tab:first-child { margin-inline-start: auto; }
+.hm-show__tabs .xz-tabs__tab:last-child { margin-inline-end: auto; }
+.hm-show__tabs .xz-tabs__panel { animation: hm-in var(--xz-duration-base) var(--xz-ease-out); }
+@keyframes hm-in { from { opacity: 0; translate: 0 8px; } }
+.hm-show .xz-window__body { min-height: 26rem; }
+.hm-show__note { margin: var(--xz-space-4) 0 0; color: var(--xz-text-muted); font-size: var(--xz-font-size-sm); text-align: center; }
+
+/* Board: three columns that scroll sideways on phones. */
+.hm-board { width: 100%; }
+/* Assistant: the chat fills the window. */
+.hm-chat-body { padding: 0; }
+.hm-chat-body .xz-chat { border: 0; border-radius: 0; }
+/* Payment: the bill beside the UPI card, stacked on narrow screens. */
+.hm-pay { display: grid; gap: var(--xz-space-6); align-items: start; }
+@media (min-width: 768px) { .hm-pay { grid-template-columns: minmax(0, 1fr) auto; } }
+.hm-pay .xz-upi { justify-self: center; }
+
+/* Packs: one card per file pair, with its size from the last build. */
+.hm-packs { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: var(--xz-space-4); margin: 0; padding: 0; list-style: none; }
+.hm-pack { display: flex; flex-direction: column; align-items: flex-start; gap: var(--xz-space-2); padding: var(--xz-space-5); background: var(--xz-surface); border: 1px solid var(--xz-border); border-radius: var(--xz-radius-surface); transition: border-color var(--xz-duration-fast) var(--xz-ease-out), translate var(--xz-duration-fast) var(--xz-ease-out); }
+.hm-pack:hover { border-color: var(--xz-border-strong); translate: 0 -2px; }
+.hm-pack--core { background: var(--xz-accent-soft); border-color: var(--xz-accent-border); }
+.hm-pack__mark { display: inline-grid; place-items: center; width: 2.5rem; height: 2.5rem; margin-bottom: var(--xz-space-1); border: 1px solid var(--xz-border); border-radius: var(--xz-radius-control); background: var(--xz-surface-2); color: var(--xz-accent-2-text); }
+.hm-pack__name { margin: 0; font-family: var(--xz-font-display); font-size: var(--xz-font-size-lg); }
+.hm-pack p { margin: 0; color: var(--xz-text-muted); font-size: var(--xz-font-size-sm); line-height: var(--xz-line-height-relaxed); }
+.hm-pack__size { margin-top: auto; padding-top: var(--xz-space-2); color: var(--xz-accent-2-text); font-family: var(--xz-font-mono); font-size: var(--xz-font-size-xs); }
+.hm-pack__size:empty { display: none; }
+
+/* Screens: each family as a card with how many screens it holds. */
+.hm-screens { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr)); gap: var(--xz-space-3); margin: 0 0 var(--xz-space-8); padding: 0; list-style: none; }
+.hm-screen { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: var(--xz-space-1) var(--xz-space-3); height: 100%; padding: var(--xz-space-4); background: var(--xz-surface); border: 1px solid var(--xz-border); border-radius: var(--xz-radius-surface); color: var(--xz-text); text-decoration: none; transition: border-color var(--xz-duration-fast) var(--xz-ease-out); }
+.hm-screen:hover { border-color: var(--xz-border-strong); }
+.hm-screen:focus-visible { outline: 2px solid var(--xz-focus); outline-offset: 2px; }
+.hm-screen > .xz-icon { grid-row: span 2; margin-top: 2px; color: var(--xz-accent-2-text); }
+.hm-screen strong { font-family: var(--xz-font-display); }
+.hm-screen span { color: var(--xz-text-muted); font-size: var(--xz-font-size-sm); }
+
+[data-xz-motion="off"] .hm-show__tabs .xz-tabs__panel { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .hm-show__tabs .xz-tabs__panel { animation: none; }
+  .hm-pack, .hm-pack:hover { transition: none; translate: none; }
+}

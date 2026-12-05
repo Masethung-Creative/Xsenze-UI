@@ -4,169 +4,375 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:,">
-<title>Xsenze UI Kit: one kit for every screen</title>
-<meta name="description" content="Design tokens, components, blocks and page templates for Xsenze products. One stylesheet and one script, no build step. Works in plain HTML, PHP and any framework.">
+<title>Xsenze UI Kit: build real business software in plain HTML</title>
+<meta name="description" content="Components, app screens, charts, AI parts, work software parts and page templates. One stylesheet and one script, no build step. Works in plain HTML, PHP and any framework.">
 <link rel="stylesheet" href="../dist/xsenze.css">
+<link rel="stylesheet" href="../dist/xsenze-apps.css">
+<link rel="stylesheet" href="../dist/xsenze-india.css">
+<link rel="stylesheet" href="../dist/xsenze-data.css">
+<link rel="stylesheet" href="../dist/xsenze-work.css">
 <link rel="stylesheet" href="docs.css">
 <link rel="stylesheet" href="landing.css">
+<link rel="stylesheet" href="home.css">
 <script src="data.generated.js" defer></script>
 <script src="site.generated.js" defer></script>
 <script src="docs.js" defer></script>
 <script src="viewer.js" defer></script>
 <script src="../dist/xsenze.js" defer></script>
 <script src="../dist/xsenze-charts.js" defer></script>
-<script src="landing.js" defer></script>
+<script src="../dist/xsenze-apps.js" defer></script>
+<script src="../dist/xsenze-india.js" defer></script>
+<script src="../dist/xsenze-data.js" defer></script>
+<script src="../dist/xsenze-work.js" defer></script>
+<script src="home.js" defer></script>
 </head>
-<body class="doc lp" data-page="home">
+<body class="doc lp hm" data-page="home">
 <a class="xz-skip-link" href="#main">Skip to content</a>
 <header data-doc-header></header>
 
 <main id="main">
 
-<!-- hero -->
-<section class="xz-hero xz-hero--split" aria-labelledby="lp-title">
+<!-- ================= HERO ================= -->
+<section class="xz-hero hm-hero" aria-labelledby="hm-title">
   <div class="xz-dotfield"></div>
   <div class="xz-container xz-hero__inner">
-    <div class="xz-hero__copy">
-      <p class="xz-eyebrow" data-xz-reveal="load" style="--xz-i: 0">
-        <span class="xz-eyebrow__dot"></span><a href="parts.html">New: every part from A to Z, and 20 new parts</a><span class="xz-eyebrow__sep">·</span>0 dependencies<span class="xz-eyebrow__sep">·</span>AA contrast
-      </p>
-      <h1 class="xz-hero__title" id="lp-title" data-xz-reveal="load" style="--xz-i: 1">
-        One kit for every Xsenze screen
-        <span class="xz-hero__line">Build the <span class="xz-rotator" data-xz-rotator data-caret><span class="xz-rotator__item">dashboard</span><span class="xz-rotator__item">sign-up form</span><span class="xz-rotator__item">fee table</span><span class="xz-rotator__item">class calendar</span><span class="xz-rotator__item">help chat</span><span class="xz-rotator__item">landing page</span></span> in plain HTML</span>
-      </h1>
-      <p class="xz-hero__lead" data-xz-reveal="load" style="--xz-i: 2">Tokens, components, blocks and whole page templates. Add one stylesheet and one script to any HTML or PHP page and start building. There is no build step and nothing else to install.</p>
-      <div class="xz-hero__actions" data-xz-reveal="load" style="--xz-i: 3">
-        <a class="xz-btn xz-btn--primary xz-btn--lg" href="getting-started.html">Get started <i data-xz-icon="arrow-right" data-size="sm"></i></a>
-        <a class="xz-btn xz-btn--lg" href="components.html">Browse components</a>
-      </div>
-      <div class="xz-command xz-beam lp-install" data-xz-reveal="load" style="--xz-i: 4">
-        <span class="xz-command__prompt">&lt;/&gt;</span>
-        <span class="xz-command__text" data-doc-var>&lt;link rel="stylesheet" href="__XZ_CDN__/xsenze.min.css"&gt;</span>
-        <button class="xz-btn xz-btn--primary xz-btn--sm" type="button" data-xz-copy='<link rel="stylesheet" href="__XZ_CDN__/xsenze.min.css">&#10;<script src="__XZ_CDN__/xsenze.min.js" defer></script>' aria-label="Copy the two tags"><i data-xz-icon="copy" data-size="sm"></i>Copy</button>
-      </div>
+    <p class="xz-eyebrow" data-xz-reveal="load" style="--xz-i: 0">
+      <span class="xz-eyebrow__dot"></span><a href="components/widget-dashboard.html">New: work software parts, imports and dashboards</a><span class="xz-eyebrow__sep">·</span>0 dependencies<span class="xz-eyebrow__sep">·</span>AA contrast
+    </p>
+    <h1 class="xz-hero__title" id="hm-title" data-xz-reveal="load" style="--xz-i: 1">
+      Build real business software
+      <span class="xz-hero__line">in plain HTML, for <span class="xz-rotator" data-xz-rotator data-caret><span class="xz-rotator__item">clinics</span><span class="xz-rotator__item">logistics</span><span class="xz-rotator__item">hotels</span><span class="xz-rotator__item">studios</span><span class="xz-rotator__item">shops</span><span class="xz-rotator__item">schools</span><span class="xz-rotator__item">factories</span></span></span>
+    </h1>
+    <p class="xz-hero__lead" data-xz-reveal="load" style="--xz-i: 2">Dashboards, boards, timesheets, an AI assistant, payments and every form around them. Add one stylesheet and one script to any HTML or PHP page. There is no build step and nothing else to install.</p>
+    <div class="xz-hero__actions" data-xz-reveal="load" style="--xz-i: 3">
+      <a class="xz-btn xz-btn--primary xz-btn--lg" href="getting-started.html">Get started <i data-xz-icon="arrow-right" data-size="sm"></i></a>
+      <a class="xz-btn xz-btn--lg" href="browse.html">Browse every part</a>
     </div>
+    <div class="xz-command xz-beam hm-install" data-xz-reveal="load" style="--xz-i: 4">
+      <span class="xz-command__prompt">&lt;/&gt;</span>
+      <span class="xz-command__text" data-doc-var>&lt;link rel="stylesheet" href="__XZ_CDN__/xsenze.min.css"&gt;</span>
+      <button class="xz-btn xz-btn--primary xz-btn--sm" type="button" data-xz-copy='<link rel="stylesheet" href="__XZ_CDN__/xsenze.min.css">&#10;<script src="__XZ_CDN__/xsenze.min.js" defer></script>' aria-label="Copy the two tags"><i data-xz-icon="copy" data-size="sm"></i>Copy</button>
+    </div>
+  </div>
 
-    <div class="xz-hero__media" data-xz-reveal="load" style="--xz-i: 3">
-      <div class="xz-window xz-window--raised">
-        <div class="xz-window__bar">academy · <strong>dashboard</strong></div>
-        <div class="xz-window__body lp-app">
-          <div class="xz-row xz-row--between">
-            <div>
-              <p class="xz-overline">November 2026</p>
-              <p class="xz-h5">Good morning, Priya</p>
-            </div>
-            <button class="xz-btn xz-btn--primary xz-btn--sm" type="button" data-xz-toast="Batch B-15 is ready for learners." data-xz-toast-title="Batch created" data-xz-toast-variant="success"><i data-xz-icon="plus" data-size="sm"></i>New batch</button>
+  <!-- the showcase: five live screens, each made only of kit parts -->
+  <div class="xz-container hm-show" data-xz-reveal="load" style="--xz-i: 5">
+    <div class="xz-tabs hm-show__tabs" data-xz-tabs>
+      <div class="xz-tabs__list" aria-label="Live screens built with the kit">
+        <button class="xz-tabs__tab" aria-selected="true"><i data-xz-icon="layout-dashboard" data-size="sm"></i>Dashboard</button>
+        <button class="xz-tabs__tab"><i data-xz-icon="columns-3" data-size="sm"></i>Board</button>
+        <button class="xz-tabs__tab"><i data-xz-icon="bot" data-size="sm"></i>Assistant</button>
+        <button class="xz-tabs__tab"><i data-xz-icon="timer" data-size="sm"></i>Timesheet</button>
+        <button class="xz-tabs__tab"><i data-xz-icon="indian-rupee" data-size="sm"></i>Payment</button>
+      </div>
+
+      <!-- 1. dashboard -->
+      <div class="xz-tabs__panel">
+        <div class="xz-window xz-window--raised">
+          <div class="xz-window__bar">clinics · <strong>overview</strong></div>
+          <div class="xz-window__body">
+            <section class="xz-widgets" data-xz-widgets="home-clinics" aria-label="Clinic chain overview">
+              <div class="xz-widgets__bar">
+                <div><p class="xz-overline" style="margin: 0">Saturday 6 December</p><p class="xz-h5" style="margin: 0">Good morning, Dr. Banu</p></div>
+                <button class="xz-btn xz-btn--ghost xz-btn--sm" type="button" data-xz-widgets-reset hidden><i data-xz-icon="rotate-ccw"></i>Reset</button>
+                <button class="xz-btn xz-btn--sm" type="button" data-xz-widgets-edit><i data-xz-icon="layout-grid"></i><span class="xz-widgets__edit-label">Edit layout</span></button>
+              </div>
+              <ul class="xz-widgets__grid">
+                <li class="xz-widget" data-id="visits" data-size="s"><article class="xz-card"><header class="xz-card__header xz-widget__head"><h3 class="xz-card__title">Visits today</h3></header><div class="xz-card__body xz-stack xz-gap-1"><span class="xz-stat__value">412</span><span class="xz-stat__meta"><span class="xz-stat__trend xz-stat__trend--up"><i data-xz-icon="trending-up" data-size="sm"></i>9%</span> on last Saturday</span></div></article></li>
+                <li class="xz-widget" data-id="wait" data-size="s"><article class="xz-card"><header class="xz-card__header xz-widget__head"><h3 class="xz-card__title">Average wait</h3></header><div class="xz-card__body xz-stack xz-gap-1"><span class="xz-stat__value">14 min</span><span class="xz-stat__meta">Goal under 20 min</span></div></article></li>
+                <li class="xz-widget" data-id="collected" data-size="s"><article class="xz-card"><header class="xz-card__header xz-widget__head"><h3 class="xz-card__title">Collected</h3></header><div class="xz-card__body xz-stack xz-gap-1"><span class="xz-stat__value">₹6.8 L</span><span class="xz-stat__meta">82% by UPI</span></div></article></li>
+                <li class="xz-widget" data-id="visits-trend" data-size="m"><article class="xz-card"><header class="xz-card__header xz-widget__head"><h3 class="xz-card__title">Visits by month</h3></header><div class="xz-card__body">
+                  <figure class="xz-chart" data-xz-chart="area" data-xz-chart-gradient data-xz-chart-forecast="2" data-xz-chart-target="9500" data-xz-chart-legend="off" style="--xz-chart-height: 9.5rem">
+                    <figcaption class="xz-sr-only">Patient visits by month, with the next two months forecast</figcaption>
+                    <table><thead><tr><th>Month</th><th>Visits</th></tr></thead><tbody><tr><th scope="row">Jul</th><td>7820</td></tr><tr><th scope="row">Aug</th><td>8410</td></tr><tr><th scope="row">Sep</th><td>8930</td></tr><tr><th scope="row">Oct</th><td>8710</td></tr><tr><th scope="row">Nov</th><td>9380</td></tr><tr><th scope="row">Dec</th><td>9860</td></tr><tr><th scope="row">Jan</th><td>10120</td></tr></tbody></table>
+                  </figure>
+                </div></article></li>
+                <li class="xz-widget" data-id="spend" data-size="m"><article class="xz-card"><header class="xz-card__header xz-widget__head"><h3 class="xz-card__title">Spend against budget</h3></header><div class="xz-card__body">
+                  <figure class="xz-chart" data-xz-chart="bar" data-xz-chart-format="inr-compact" data-xz-chart-legend="off" style="--xz-chart-height: 9.5rem">
+                    <figcaption class="xz-sr-only">Spend against budget by clinic, November</figcaption>
+                    <table><thead><tr><th>Clinic</th><th data-xz-type="budget" data-xz-color="var(--xz-text-subtle)">Budget</th><th>Spent</th></tr></thead><tbody><tr><th scope="row">Adyar</th><td>820000</td><td>764000</td></tr><tr><th scope="row">Anna Nagar</th><td>640000</td><td>702500</td></tr><tr><th scope="row">Velachery</th><td>710000</td><td>655000</td></tr><tr><th scope="row">Tambaram</th><td>480000</td><td>431000</td></tr></tbody></table>
+                  </figure>
+                </div></article></li>
+              </ul>
+            </section>
           </div>
-          <div class="lp-app__stats">
-            <div class="xz-stat">
-              <span class="xz-stat__label">Fees collected <span class="xz-sparkline" data-xz-sparkline="12.4 13.9 11.9 15.2 16.1 17.5" data-xz-sparkline-area aria-label="Fees, rising since June"></span></span>
-              <span class="xz-stat__value">₹17.45 L</span>
-              <span class="xz-stat__meta"><span class="xz-stat__trend xz-stat__trend--up"><i data-xz-icon="trending-up" data-size="sm"></i>8.4%</span>since October</span>
+        </div>
+      </div>
+
+      <!-- 2. board -->
+      <div class="xz-tabs__panel">
+        <div class="xz-window xz-window--raised">
+          <div class="xz-window__bar">freight · <strong>shipments</strong></div>
+          <div class="xz-window__body xz-stack xz-gap-4">
+            <div class="xz-row xz-row--between">
+              <div class="xz-presence" data-xz-presence data-max="3"><span class="xz-presence__faces"><span class="xz-avatar xz-avatar--sm xz-avatar--round" data-name="Harpreet Gill">HG</span><span class="xz-avatar xz-avatar--sm xz-avatar--round" data-name="Nisha Rao">NR</span><span class="xz-avatar xz-avatar--sm xz-avatar--round" data-name="Joseph Mathew" data-state="idle">JM</span></span><span class="xz-presence__text"></span></div>
+              <span class="xz-small xz-text-muted">Drag a card, or Space and the arrow keys</span>
             </div>
-            <div class="xz-stat">
-              <span class="xz-stat__label">Learners <span class="xz-sparkline" data-xz-sparkline="1980 2050 2120 2210 2296 2480" data-xz-sparkline-area aria-label="Learners, up every month"></span></span>
-              <span class="xz-stat__value">2,480</span>
-              <span class="xz-stat__meta"><span class="xz-stat__trend xz-stat__trend--up"><i data-xz-icon="trending-up" data-size="sm"></i>184</span>joined this month</span>
+            <div class="xz-board hm-board" aria-label="Shipments" role="group">
+              <section class="xz-board__column">
+                <div class="xz-board__head"><h3 id="hm-b1">Booked</h3><span class="xz-board__count">3</span></div>
+                <ul class="xz-board__list" data-xz-sortable="hm-ship" aria-labelledby="hm-b1">
+                  <li class="xz-board__card" data-id="s1"><p class="xz-board__title">Tiles, 14 pallets</p><div class="xz-board__meta"><span class="xz-badge">Morbi → Pune</span><span>Mon</span></div></li>
+                  <li class="xz-board__card" data-id="s2"><p class="xz-board__title">Cotton bales</p><div class="xz-board__meta"><span class="xz-badge">Rajkot → Tiruppur</span><span>Tue</span></div></li>
+                  <li class="xz-board__card" data-id="s3"><p class="xz-board__title">Pump sets</p><div class="xz-board__meta"><span class="xz-badge">Coimbatore → Nagpur</span><span>Tue</span></div></li>
+                </ul>
+              </section>
+              <section class="xz-board__column">
+                <div class="xz-board__head"><h3 id="hm-b2">On the road</h3><span class="xz-board__count">2</span></div>
+                <ul class="xz-board__list" data-xz-sortable="hm-ship" aria-labelledby="hm-b2">
+                  <li class="xz-board__card" data-id="s4"><p class="xz-board__title">Cold-chain vaccines</p><div class="xz-board__meta"><span class="xz-badge xz-badge--info">4.1 °C</span><span>Hyderabad</span></div></li>
+                  <li class="xz-board__card" data-id="s5"><p class="xz-board__title">Two-wheeler parts</p><div class="xz-board__meta"><span class="xz-badge xz-badge--warning">Late 2 h</span><span>Hosur</span></div></li>
+                </ul>
+              </section>
+              <section class="xz-board__column">
+                <div class="xz-board__head"><h3 id="hm-b3">Delivered</h3><span class="xz-board__count">1</span></div>
+                <ul class="xz-board__list" data-xz-sortable="hm-ship" aria-labelledby="hm-b3" data-empty="Drop a card here when it arrives">
+                  <li class="xz-board__card" data-id="s6"><p class="xz-board__title">Solar panels, 60</p><div class="xz-board__meta"><span class="xz-badge xz-badge--success">Signed</span><span>Jodhpur</span></div></li>
+                </ul>
+              </section>
             </div>
           </div>
-          <figure class="xz-chart" data-xz-chart="bar" data-xz-chart-format="inr" data-xz-chart-legend="off" style="--xz-chart-height: 8.5rem">
-            <figcaption>Fees collected by month</figcaption>
-            <table>
-              <thead><tr><th>Month</th><th>Collected</th></tr></thead>
+        </div>
+      </div>
+
+      <!-- 3. assistant -->
+      <div class="xz-tabs__panel">
+        <div class="xz-window xz-window--raised">
+          <div class="xz-window__bar">hardware stores · <strong>assistant</strong></div>
+          <div class="xz-window__body hm-chat-body">
+            <section class="xz-chat" data-xz-chat aria-label="Store assistant" id="hm-chat" style="--xz-chat-height: 20rem">
+              <ol class="xz-chat__list">
+                <li class="xz-message xz-message--assistant">
+                  <span class="xz-message__avatar" aria-hidden="true"><i data-xz-icon="bot" data-size="sm"></i></span>
+                  <div class="xz-message__body"><div class="xz-message__bubble xz-prose xz-prose--sm"><p>Namaste! Ask me about stock, orders or suppliers across the four stores. Try one of the questions below.</p></div></div>
+                </li>
+              </ol>
+              <div class="xz-chat__suggestions">
+                <button class="xz-chip" type="button" data-xz-suggest>Which items will run out this week?</button>
+                <button class="xz-chip" type="button" data-xz-suggest>Who still owes us money?</button>
+              </div>
+              <form class="xz-prompt" data-xz-prompt action="#" method="post">
+                <label class="xz-sr-only" for="hm-message">Message</label>
+                <textarea id="hm-message" name="message" rows="1" placeholder="Ask about stock, orders or suppliers"></textarea>
+                <div class="xz-prompt__bar"><span></span><button class="xz-btn xz-btn--primary xz-btn--icon xz-btn--sm" type="submit" aria-label="Send"><i data-xz-icon="send" data-size="sm"></i></button></div>
+              </form>
+            </section>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. timesheet -->
+      <div class="xz-tabs__panel">
+        <div class="xz-window xz-window--raised">
+          <div class="xz-window__bar">studio · <strong>my week</strong></div>
+          <form class="xz-window__body xz-stack xz-gap-4" action="#" method="post" onsubmit="return false">
+            <div class="xz-row xz-row--between" style="align-items: end">
+              <div class="xz-stack xz-gap-1"><strong>8 to 14 December</strong><span class="xz-text-muted xz-small">Type 7.5, 7:30 or 7h 30m; totals keep up</span></div>
+              <button class="xz-btn xz-btn--sm" type="button" data-xz-timesheet-copy="#hm-ts"><i data-xz-icon="copy" data-size="sm"></i>Copy last week</button>
+            </div>
+            <div class="xz-stack xz-gap-1"><div class="xz-row xz-row--between xz-small"><span class="xz-text-muted">This week</span><span class="xz-timesheet__week"></span></div><span class="xz-timesheet-meter"></span></div>
+            <div class="xz-table-wrap"><table class="xz-table xz-timesheet" id="hm-ts" data-xz-timesheet data-week="40" aria-label="Hours, 8 to 14 December">
+              <thead><tr><th scope="col">Work</th><th scope="col">Mon <small>8</small></th><th scope="col">Tue <small>9</small></th><th scope="col">Wed <small>10</small></th><th scope="col">Thu <small>11</small></th><th scope="col">Fri <small>12</small></th><th scope="col">Total</th></tr></thead>
               <tbody>
-                <tr><th scope="row">Jun</th><td>1240000</td></tr>
-                <tr><th scope="row">Jul</th><td>1385000</td></tr>
-                <tr><th scope="row">Aug</th><td>1190000</td></tr>
-                <tr><th scope="row">Sep</th><td>1520000</td></tr>
-                <tr><th scope="row">Oct</th><td>1610000</td></tr>
-                <tr><th scope="row">Nov</th><td>1745000</td></tr>
+                <tr><th scope="row"><span class="xz-timesheet__project" style="--_c: var(--xz-viz-1)">Riverside housing</span><small>Working drawings</small></th><td><input class="xz-timesheet__cell" name="h[a][]" value="4:00" data-last="4"></td><td><input class="xz-timesheet__cell" name="h[a][]" value="5:30" data-last="5"></td><td><input class="xz-timesheet__cell" name="h[a][]" value="6:00" data-last="6"></td><td><input class="xz-timesheet__cell" name="h[a][]" data-last="5"></td><td><input class="xz-timesheet__cell" name="h[a][]" data-last="4"></td><td class="xz-timesheet__total"></td></tr>
+                <tr><th scope="row"><span class="xz-timesheet__project" style="--_c: var(--xz-viz-2)">Library extension</span><small>Site visits</small></th><td><input class="xz-timesheet__cell" name="h[b][]" value="2:30" data-last="2"></td><td><input class="xz-timesheet__cell" name="h[b][]" value="1:30" data-last="1:30"></td><td><input class="xz-timesheet__cell" name="h[b][]" data-last="1"></td><td><input class="xz-timesheet__cell" name="h[b][]" data-last="3"></td><td><input class="xz-timesheet__cell" name="h[b][]" data-last="2"></td><td class="xz-timesheet__total"></td></tr>
+                <tr><th scope="row"><span class="xz-timesheet__project" style="--_c: var(--xz-viz-4)">Studio</span><small>Reviews and admin</small></th><td><input class="xz-timesheet__cell" name="h[c][]" value="1:30" data-last="1:30"></td><td><input class="xz-timesheet__cell" name="h[c][]" value="1:00" data-last="1:30"></td><td><input class="xz-timesheet__cell" name="h[c][]" value="2:00" data-last="1"></td><td><input class="xz-timesheet__cell" name="h[c][]" data-last="1"></td><td><input class="xz-timesheet__cell" name="h[c][]" data-last="2"></td><td class="xz-timesheet__total"></td></tr>
               </tbody>
-            </table>
-          </figure>
-          <div class="xz-table-wrap">
-            <table class="xz-table xz-table--compact">
-              <caption class="xz-sr-only">Latest fee payments</caption>
-              <thead><tr><th scope="col">Learner</th><th scope="col">Status</th><th scope="col" class="xz-table__num">Fee</th></tr></thead>
-              <tbody>
-                <tr><td class="xz-table__primary">Ananya Iyer</td><td><span class="xz-badge xz-badge--success">Paid</span></td><td class="xz-table__num">₹24,500</td></tr>
-                <tr><td class="xz-table__primary">Rohan Deshmukh</td><td><span class="xz-badge xz-badge--warning">Pending</span></td><td class="xz-table__num">₹1,18,000</td></tr>
-                <tr><td class="xz-table__primary">Meenakshi Sundaram</td><td><span class="xz-badge xz-badge--danger">Overdue</span></td><td class="xz-table__num">₹36,750</td></tr>
-              </tbody>
-            </table>
+              <tfoot><tr><th scope="row">Day</th><td data-day="0"></td><td data-day="1"></td><td data-day="2"></td><td data-day="3"></td><td data-day="4"></td><td class="xz-timesheet__week"></td></tr></tfoot>
+            </table></div>
+          </form>
+        </div>
+      </div>
+
+      <!-- 5. payment -->
+      <div class="xz-tabs__panel">
+        <div class="xz-window xz-window--raised">
+          <div class="xz-window__bar">dental care · <strong>checkout</strong></div>
+          <div class="xz-window__body hm-pay">
+            <div class="xz-stack xz-gap-4">
+              <div><p class="xz-overline" style="margin: 0">Bill 2026-1184</p><p class="xz-h5" style="margin: 0">Root canal, second sitting</p></div>
+              <div class="xz-table-wrap"><table class="xz-table xz-table--compact">
+                <caption class="xz-sr-only">The bill</caption>
+                <tbody>
+                  <tr><td>Treatment</td><td class="xz-table__num">₹7,200</td></tr>
+                  <tr><td>X-ray, two views</td><td class="xz-table__num">₹900</td></tr>
+                  <tr><td>Medicines</td><td class="xz-table__num">₹900</td></tr>
+                </tbody>
+                <tfoot><tr><th scope="row">To pay</th><td class="xz-table__num"><strong>₹9,000</strong></td></tr></tfoot>
+              </table></div>
+              <div class="xz-row" role="group" aria-label="Try the states">
+                <button class="xz-btn xz-btn--sm" type="button" data-hm-upi="paid">Paid</button>
+                <button class="xz-btn xz-btn--sm" type="button" data-hm-upi="failed">Failed</button>
+                <button class="xz-btn xz-btn--sm" type="button" data-hm-upi="waiting">Start again</button>
+              </div>
+              <p class="xz-small xz-text-muted" style="margin: 0">Amounts, dates and phone numbers follow Indian conventions everywhere in the kit: ₹1,25,00,000, 14/12/2026, +91 98201 44312.</p>
+            </div>
+            <section class="xz-upi" id="hm-upi" data-xz-upi data-upi-id="clinic@examplebank" data-upi-name="Smile Dental Care" data-upi-amount="9000" data-upi-note="Bill 2026-1184" data-upi-ref="2026-1184" data-upi-expires="5">
+              <p class="xz-upi__label">Pay Smile Dental Care</p>
+              <p class="xz-upi__amount">₹9,000</p>
+              <p class="xz-upi__to">Bill 2026-1184</p>
+              <div class="xz-upi__qr"></div>
+              <p class="xz-upi__hint">Scan with any UPI app</p>
+              <a class="xz-btn xz-btn--primary xz-upi__app" href="#hm-upi">Pay with a UPI app</a>
+              <div class="xz-upi__id"><span>clinic@examplebank</span><button class="xz-btn xz-btn--ghost xz-btn--icon xz-btn--sm" type="button" data-xz-copy="clinic@examplebank" aria-label="Copy UPI ID"><i data-xz-icon="copy" data-size="sm"></i></button></div>
+              <button class="xz-btn xz-btn--soft xz-upi__renew" type="button" data-xz-upi-renew>Make a new code</button>
+            </section>
           </div>
         </div>
       </div>
     </div>
+    <p class="hm-show__note">Every screen above is live and made only of kit parts. <a class="xz-link" href="screens.html">See all app screens</a></p>
   </div>
 </section>
 
-<!-- numbers -->
-<section class="xz-band xz-band--tight xz-band--ruled" aria-labelledby="lp-numbers-title">
+<!-- ================= NUMBERS AND INDUSTRIES ================= -->
+<section class="xz-band xz-band--tight xz-band--ruled" aria-labelledby="hm-numbers-title">
   <div class="xz-container xz-stack xz-gap-8">
-    <h2 class="xz-overline xz-text-center" id="lp-numbers-title">The kit in numbers, from the last build</h2>
+    <h2 class="xz-overline xz-text-center" id="hm-numbers-title">The kit in numbers, from the last build</h2>
     <div class="xz-grid" data-xz-stagger="80">
-      <div class="xz-stat xz-col-6 xz-col-md-4 xz-col-lg-2" data-xz-reveal><div class="xz-stat__label">Stylesheet</div><div class="xz-stat__value" id="lp-css">27 KB</div><div class="xz-stat__meta">gzipped</div></div>
-      <div class="xz-stat xz-col-6 xz-col-md-4 xz-col-lg-2" data-xz-reveal><div class="xz-stat__label">Script</div><div class="xz-stat__value" id="lp-js">45 KB</div><div class="xz-stat__meta">gzipped</div></div>
-      <div class="xz-stat xz-col-6 xz-col-md-4 xz-col-lg-2" data-xz-reveal><div class="xz-stat__label">Components</div><div class="xz-stat__value" id="lp-components">55</div><div class="xz-stat__meta">and form controls</div></div>
-      <div class="xz-stat xz-col-6 xz-col-md-4 xz-col-lg-2" data-xz-reveal><div class="xz-stat__label">Icons</div><div class="xz-stat__value" id="lp-icons">156</div><div class="xz-stat__meta">built in, 2,055 in all</div></div>
-      <div class="xz-stat xz-col-6 xz-col-md-4 xz-col-lg-2" data-xz-reveal><div class="xz-stat__label">Templates</div><div class="xz-stat__value" id="lp-templates">9</div><div class="xz-stat__meta">whole pages</div></div>
+      <div class="xz-stat xz-col-6 xz-col-md-4 xz-col-lg-2" data-xz-reveal><div class="xz-stat__label">Parts</div><div class="xz-stat__value" data-hm-parts>400</div><div class="xz-stat__meta">with live previews</div></div>
+      <div class="xz-stat xz-col-6 xz-col-md-4 xz-col-lg-2" data-xz-reveal><div class="xz-stat__label">App screens</div><div class="xz-stat__value" data-hm-area="screens">60</div><div class="xz-stat__meta">ready to copy</div></div>
+      <div class="xz-stat xz-col-6 xz-col-md-4 xz-col-lg-2" data-xz-reveal><div class="xz-stat__label">Stylesheet</div><div class="xz-stat__value" data-hm-size="css">31 KB</div><div class="xz-stat__meta">gzipped</div></div>
+      <div class="xz-stat xz-col-6 xz-col-md-4 xz-col-lg-2" data-xz-reveal><div class="xz-stat__label">Script</div><div class="xz-stat__value" data-hm-size="js">47 KB</div><div class="xz-stat__meta">gzipped</div></div>
+      <div class="xz-stat xz-col-6 xz-col-md-4 xz-col-lg-2" data-xz-reveal><div class="xz-stat__label">Icons</div><div class="xz-stat__value" data-hm-icons>158</div><div class="xz-stat__meta">built in, 2,000+ in all</div></div>
       <div class="xz-stat xz-col-6 xz-col-md-4 xz-col-lg-2" data-xz-reveal><div class="xz-stat__label">Dependencies</div><div class="xz-stat__value">0</div><div class="xz-stat__meta">at run time</div></div>
     </div>
     <div class="xz-marquee xz-marquee--plain" data-speed="32">
-      <ul class="xz-marquee__track" aria-label="Some of the components">
-        <li class="xz-marquee__item">Command palette</li>
-        <li class="xz-marquee__item">Data table</li>
-        <li class="xz-marquee__item">Charts</li>
-        <li class="xz-marquee__item">Calendar</li>
-        <li class="xz-marquee__item">Chat and AI</li>
-        <li class="xz-marquee__item">Quiz</li>
-        <li class="xz-marquee__item">Tree view</li>
-        <li class="xz-marquee__item">Timeline</li>
-        <li class="xz-marquee__item">Date picker</li>
-        <li class="xz-marquee__item">File upload</li>
-        <li class="xz-marquee__item">Text editor</li>
-        <li class="xz-marquee__item">Wizard</li>
-        <li class="xz-marquee__item">Hover card</li>
-        <li class="xz-marquee__item">Mega menu</li>
-        <li class="xz-marquee__item">Bottom sheet</li>
-        <li class="xz-marquee__item">Video player</li>
+      <ul class="xz-marquee__track" aria-label="Kinds of business the demos come from">
+        <li class="xz-marquee__item">Clinics and labs</li>
+        <li class="xz-marquee__item">Freight and logistics</li>
+        <li class="xz-marquee__item">Hotels</li>
+        <li class="xz-marquee__item">Architecture studios</li>
+        <li class="xz-marquee__item">Shops and stores</li>
+        <li class="xz-marquee__item">Factories</li>
+        <li class="xz-marquee__item">Schools and colleges</li>
+        <li class="xz-marquee__item">Finance teams</li>
+        <li class="xz-marquee__item">Farms and co-operatives</li>
+        <li class="xz-marquee__item">Bus companies</li>
+        <li class="xz-marquee__item">Non-profits</li>
+        <li class="xz-marquee__item">Agencies</li>
       </ul>
     </div>
   </div>
 </section>
 
-<!-- features -->
-<section class="xz-band" id="features" aria-labelledby="lp-features-title">
+<!-- ================= PACKS ================= -->
+<section class="xz-band" aria-labelledby="hm-packs-title">
+  <div class="xz-container">
+    <header class="xz-band__header">
+      <p class="xz-overline">What you load</p>
+      <h2 class="xz-band__title" id="hm-packs-title">One small core. <em>Add a pack when a page needs it.</em></h2>
+      <p class="xz-band__lead">The core has every everyday part. The packs add bigger pieces, each a stylesheet and a script of its own, so a sign-in page never carries a Gantt chart.</p>
+    </header>
+    <ul class="hm-packs">
+      <li class="hm-pack hm-pack--core"><span class="hm-pack__mark"><i data-xz-icon="component"></i></span><h3 class="hm-pack__name">Core</h3><p>Buttons, forms, tables, menus, dialogs, tabs, cards, toasts, a command palette, dates, file uploads, sparklines and icons.</p><span class="hm-pack__size" data-hm-pack="css js"></span><a class="xz-link xz-link--standalone" href="components.html">Components</a></li>
+      <li class="hm-pack"><span class="hm-pack__mark"><i data-xz-icon="chart-column"></i></span><h3 class="hm-pack__name">Charts</h3><p>Bars, lines, donuts, funnels, heatmaps, Gantt-style plans, forecasts, targets and budgets, all drawn from a table.</p><span class="hm-pack__size" data-hm-pack="charts"></span><a class="xz-link xz-link--standalone" href="components/charts.html">Charts</a></li>
+      <li class="hm-pack"><span class="hm-pack__mark"><i data-xz-icon="bot"></i></span><h3 class="hm-pack__name">Apps and AI</h3><p>Chat with streamed replies, reasoning, tool steps and sources; calendar, tree view, editor, quiz and phone gestures.</p><span class="hm-pack__size" data-hm-pack="appsCss apps"></span><a class="xz-link xz-link--standalone" href="components/chat.html">Chat and AI</a></li>
+      <li class="hm-pack"><span class="hm-pack__mark"><i data-xz-icon="table-2"></i></span><h3 class="hm-pack__name">Data</h3><p>A data grid for thousands of rows, boards and lists in order, Gantt charts, org charts, path diagrams and radial maps.</p><span class="hm-pack__size" data-hm-pack="dataCss data"></span><a class="xz-link xz-link--standalone" href="components/data-grid.html">Data grid</a></li>
+      <li class="hm-pack"><span class="hm-pack__mark"><i data-xz-icon="briefcase"></i></span><h3 class="hm-pack__name">Work</h3><p>Tasks, sprints, roadmaps and goals; timesheets, time tracking, permissions and approvals; mentions, activity, imports and dashboards.</p><span class="hm-pack__size" data-hm-pack="workCss work"></span><a class="xz-link xz-link--standalone" href="components/task-panel.html">Task panel</a></li>
+      <li class="hm-pack"><span class="hm-pack__mark"><i data-xz-icon="indian-rupee"></i></span><h3 class="hm-pack__name">India</h3><p>PAN, GSTIN, Aadhaar, IFSC and PIN fields, an address that fills from the PIN code, UPI payment and a GST invoice.</p><span class="hm-pack__size" data-hm-pack="indiaCss india"></span><a class="xz-link xz-link--standalone" href="components/upi.html">UPI payment</a></li>
+      <li class="hm-pack"><span class="hm-pack__mark"><i data-xz-icon="ruler"></i></span><h3 class="hm-pack__name">Tools</h3><p>Resizable panels, a colour picker, maths and units, and pages laid out for print.</p><span class="hm-pack__size" data-hm-pack="toolsCss tools"></span><a class="xz-link xz-link--standalone" href="tools.html">Tools</a></li>
+      <li class="hm-pack"><span class="hm-pack__mark"><i data-xz-icon="sparkles"></i></span><h3 class="hm-pack__name">Effects</h3><p>Backgrounds, a globe and a map of India, scroll stories, cards that tilt and text that arrives, all with motion that stops on request.</p><span class="hm-pack__size" data-hm-pack="fxCss fx"></span><a class="xz-link xz-link--standalone" href="effects.html">Effects</a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= SPOTLIGHTS ================= -->
+<section class="xz-band xz-band--muted" id="features" aria-labelledby="hm-features-title">
   <div class="xz-container">
     <header class="xz-band__header">
       <p class="xz-overline">Inside the kit</p>
-      <h2 class="xz-band__title" id="lp-features-title">The hard parts, <em>already working.</em></h2>
-      <p class="xz-band__lead">These are the real components, not pictures. Click, type and tab through them.</p>
+      <h2 class="xz-band__title" id="hm-features-title">The hard parts, <em>already working.</em></h2>
+      <p class="xz-band__lead">These are the real parts, not pictures. Click, type and tab through them.</p>
     </header>
 
     <article class="xz-feature" data-xz-stagger="160">
       <div class="xz-feature__text" data-xz-reveal>
-        <span class="xz-feature__index">01 · Command palette</span>
-        <h3 class="xz-feature__title">Find anything with <em>one box.</em></h3>
-        <p class="xz-feature__body">Pages, people and actions in one search. Typing ranks the best match first, so "new inv" finds "New invoice", and recent picks come back at the top. <strong>Press Ctrl K on this page</strong> to search the whole kit the same way.</p>
+        <span class="xz-feature__index">01 · Bring data in</span>
+        <h3 class="xz-feature__title">From a spreadsheet <em>to clean rows.</em></h3>
+        <p class="xz-feature__body">Drop a CSV file and each column is matched to a field. You see the first rows as they will come in, and <strong>every row with a problem is set aside</strong> to download and fix. Indian dates and lakh commas read correctly.</p>
+        <ul class="xz-facts xz-facts--marker"><li>read in the browser</li><li>numbers, dates and phones as values</li><li>works as a plain form too</li></ul>
+        <a class="xz-link xz-link--standalone" href="components/import-mapper.html">Import mapper</a>
+      </div>
+      <div class="xz-feature__visual" data-xz-reveal>
+        <div class="xz-window">
+          <div class="xz-window__bar">suppliers · <strong>import</strong></div>
+          <div class="xz-window__body">
+            <form class="xz-import" data-xz-import data-xz-import-noun="supplier" aria-label="Import suppliers">
+              <div class="xz-import__start">
+                <div class="xz-dropzone xz-import__drop">
+                  <input class="xz-sr-only" id="hm-import-file" type="file" accept=".csv,text/csv">
+                  <label class="xz-dropzone__area" for="hm-import-file"><i data-xz-icon="cloud-upload" data-size="lg"></i><span class="xz-dropzone__title">Drop a CSV file here or <u>browse</u></span><span class="xz-dropzone__hint">Save the sheet as CSV first.</span></label>
+                </div>
+                <ul class="xz-import__fields">
+                  <li data-key="name" data-required data-match="supplier,vendor,company">Supplier</li>
+                  <li data-key="gstin" data-match="gst,gst no">GSTIN</li>
+                  <li data-key="phone" data-required data-type="phone" data-match="mobile,contact">Phone</li>
+                  <li data-key="limit" data-type="number" data-match="credit,credit limit">Credit limit</li>
+                </ul>
+                <div><button class="xz-btn xz-btn--sm" type="button" data-xz-import-sample="#hm-import-sample" data-name="suppliers.csv">Try a sample file</button></div>
+              </div>
+            </form>
+            <script type="text/csv" id="hm-import-sample">
+              Vendor,GST no,Mobile,Credit limit (₹)
+              Shree Ganesh Steel,27AAACS1234F1Z5,98220 11334,"5,00,000"
+              Malabar Timber,32AAFCM5678K1Z2,94470 22861,"2,50,000"
+              Kaveri Paints,29AABCK9012L1Z8,98450 3312,"1,75,000"
+              Rana Fasteners,06AAGFR3456M1Z1,98120 44721,"80,000"
+            </script>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="xz-feature xz-feature--flip" data-xz-stagger="160">
+      <div class="xz-feature__text" data-xz-reveal>
+        <span class="xz-feature__index">02 · Charts that plan</span>
+        <h3 class="xz-feature__title">Charts from <em>a plain table.</em></h3>
+        <p class="xz-feature__body">Write the numbers as a table and the chart draws itself, in rupees, lakhs and crores. Mark the last months as a forecast, draw a target across, or set a budget behind each bar. <strong>The table stays for screen readers</strong>, and every point can be reached with the arrow keys.</p>
+        <ul class="xz-facts xz-facts--marker"><li>16 kinds of chart</li><li>series differ by more than colour</li><li>follows the theme</li></ul>
+        <a class="xz-link xz-link--standalone" href="components/charts.html">Charts</a>
+      </div>
+      <div class="xz-feature__visual" data-xz-reveal>
+        <div class="xz-window">
+          <div class="xz-window__bar">dairy co-operative · <strong>milk collected</strong></div>
+          <div class="xz-window__body">
+            <figure class="xz-chart" data-xz-chart="bar" data-xz-chart-format="compact" data-xz-chart-forecast="2" data-xz-chart-target="410000" data-xz-chart-target-label="Target" style="--xz-chart-height: 14rem">
+              <figcaption>Litres collected by month, with two months forecast</figcaption>
+              <table>
+                <thead><tr><th>Month</th><th>Litres</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Jul</th><td>362000</td></tr><tr><th scope="row">Aug</th><td>381000</td></tr><tr><th scope="row">Sep</th><td>394500</td></tr><tr><th scope="row">Oct</th><td>402000</td></tr><tr><th scope="row">Nov</th><td>418700</td></tr><tr><th scope="row">Dec</th><td>431000</td></tr><tr><th scope="row">Jan</th><td>440500</td></tr>
+                </tbody>
+              </table>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="xz-feature" data-xz-stagger="160">
+      <div class="xz-feature__text" data-xz-reveal>
+        <span class="xz-feature__index">03 · Find anything</span>
+        <h3 class="xz-feature__title">One box for <em>every page and action.</em></h3>
+        <p class="xz-feature__body">Pages, people and actions in one search. Typing ranks the best match first, so "new inv" finds "New invoice", and recent picks come back at the top. <strong>Press <kbd class="xz-kbd" data-doc-search-key>Ctrl K</kbd> on this page</strong> to search the whole kit the same way.</p>
         <ul class="xz-facts xz-facts--marker"><li>keyboard first</li><li>results from your server too</li><li>⌘K on Apple devices</li></ul>
       </div>
       <div class="xz-feature__visual" data-xz-reveal>
         <div class="xz-window">
-          <div class="xz-window__bar">academy · <strong>command palette</strong></div>
+          <div class="xz-window__bar">accounts · <strong>command palette</strong></div>
           <div class="xz-window__body xz-stack xz-gap-4">
-            <button class="xz-command xz-command--lg xz-command--wrap xz-beam lp-search" type="button" data-lp-palette="">
+            <button class="xz-command xz-command--lg xz-command--wrap xz-beam lp-search" type="button" data-hm-palette="">
               <span class="xz-command__prompt"><i data-xz-icon="search" data-size="sm"></i></span>
-              <span class="xz-command__text">Search learners, pages and actions</span>
+              <span class="xz-command__text">Search customers, pages and actions</span>
             </button>
             <div class="xz-stack xz-gap-2">
               <p class="xz-caption">Or try one of these searches</p>
               <div class="xz-row xz-gap-2">
-                <button class="xz-chip" type="button" data-lp-palette="new inv">new inv</button>
-                <button class="xz-chip" type="button" data-lp-palette="ananya">ananya</button>
-                <button class="xz-chip" type="button" data-lp-palette="remind">remind</button>
-                <button class="xz-chip" type="button" data-lp-palette="dark">dark</button>
+                <button class="xz-chip" type="button" data-hm-palette="new inv">new inv</button>
+                <button class="xz-chip" type="button" data-hm-palette="iyer">iyer</button>
+                <button class="xz-chip" type="button" data-hm-palette="gst">gst</button>
+                <button class="xz-chip" type="button" data-hm-palette="dark">dark</button>
               </div>
             </div>
           </div>
@@ -177,102 +383,19 @@
 
     <article class="xz-feature xz-feature--flip" data-xz-stagger="160">
       <div class="xz-feature__text" data-xz-reveal>
-        <span class="xz-feature__index">02 · Data table</span>
-        <h3 class="xz-feature__title">Tables that <em>do the work.</em></h3>
-        <p class="xz-feature__body">Sort, filter and tick rows to act on several at once, then export what you see as a CSV file. Amounts sort as numbers, and <strong>the row boxes are real form fields</strong>, so a plain form post still works.</p>
-        <ul class="xz-facts xz-facts--marker"><li>Shift-click ticks a range</li><li>hidden columns remembered</li><li>₹ intact in spreadsheets</li></ul>
-      </div>
-      <div class="xz-feature__visual" data-xz-reveal>
-        <form class="xz-window" action="#features" method="post">
-          <div class="xz-window__bar">fees · <strong>batch B-14</strong></div>
-          <div class="xz-table-toolbar">
-            <div role="group" aria-label="Status" class="xz-row xz-gap-1" data-xz-filter="#lp-table" data-xz-column="status">
-              <button type="button" class="xz-chip" aria-pressed="false" value="Paid">Paid</button>
-              <button type="button" class="xz-chip" aria-pressed="false" value="Due">Due</button>
-              <button type="button" class="xz-chip" aria-pressed="false" value="Overdue">Overdue</button>
-            </div>
-            <button type="button" class="xz-btn xz-btn--sm" data-xz-export="#lp-table" data-xz-filename="batch-b14-fees.csv"><i data-xz-icon="download" data-size="sm"></i>Export</button>
-          </div>
-          <div class="xz-table-bulk" data-xz-bulk="#lp-table">
-            <span data-xz-bulk-count></span>
-            <button type="submit" class="xz-btn xz-btn--sm" data-xz-bulk-action="remind" name="action" value="remind">Send reminder</button>
-            <button type="button" class="xz-btn xz-btn--sm xz-btn--ghost" data-xz-bulk-clear>Clear</button>
-          </div>
-          <div class="xz-table-wrap">
-            <table class="xz-table xz-table--compact" id="lp-table" data-xz-table="home-fees">
-              <caption class="xz-sr-only">Learners in batch B-14, with city, fee status and amount paid</caption>
-              <thead>
-                <tr>
-                  <th class="xz-table__check"><label class="xz-check"><input type="checkbox" data-xz-select-all aria-label="Select all rows"></label></th>
-                  <th scope="col" data-xz-sort data-xz-fixed>Learner</th>
-                  <th scope="col" data-xz-sort data-xz-key="city">City</th>
-                  <th scope="col" data-xz-key="status">Status</th>
-                  <th scope="col" data-xz-sort="number" class="xz-table__num">Paid</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr><td class="xz-table__check"><label class="xz-check"><input type="checkbox" data-xz-select name="ids[]" value="101" aria-label="Select Aarav Sharma"></label></td><td class="xz-table__primary">Aarav Sharma</td><td>Pune</td><td><span class="xz-badge xz-badge--success">Paid</span></td><td class="xz-table__num" data-value="24999">₹24,999</td></tr>
-                <tr><td class="xz-table__check"><label class="xz-check"><input type="checkbox" data-xz-select name="ids[]" value="102" aria-label="Select Bhavna Patel"></label></td><td class="xz-table__primary">Bhavna Patel</td><td>Ahmedabad</td><td><span class="xz-badge xz-badge--warning">Due</span></td><td class="xz-table__num" data-value="12500">₹12,500</td></tr>
-                <tr><td class="xz-table__check"><label class="xz-check"><input type="checkbox" data-xz-select name="ids[]" value="103" aria-label="Select Chitra Subramanian"></label></td><td class="xz-table__primary">Chitra Subramanian</td><td>Chennai</td><td><span class="xz-badge xz-badge--danger">Overdue</span></td><td class="xz-table__num" data-value="0">₹0</td></tr>
-                <tr><td class="xz-table__check"><label class="xz-check"><input type="checkbox" data-xz-select name="ids[]" value="104" aria-label="Select Dev Malhotra"></label></td><td class="xz-table__primary">Dev Malhotra</td><td>Delhi</td><td><span class="xz-badge xz-badge--success">Paid</span></td><td class="xz-table__num" data-value="125000">₹1,25,000</td></tr>
-                <tr><td class="xz-table__check"><label class="xz-check"><input type="checkbox" data-xz-select name="ids[]" value="105" aria-label="Select Esha Banerjee"></label></td><td class="xz-table__primary">Esha Banerjee</td><td>Kolkata</td><td><span class="xz-badge xz-badge--warning">Due</span></td><td class="xz-table__num" data-value="18500">₹18,500</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </form>
-      </div>
-    </article>
-
-    <article class="xz-feature" data-xz-stagger="160">
-      <div class="xz-feature__text" data-xz-reveal>
-        <span class="xz-feature__index">03 · Charts</span>
-        <h3 class="xz-feature__title">Charts from <em>a plain table.</em></h3>
-        <p class="xz-feature__body">Write the numbers as a table and the chart draws itself: bar, line, area, donut and pie, in rupees, lakhs and crores. <strong>The table stays for screen readers</strong>, and every point can be reached with the arrow keys.</p>
-        <ul class="xz-facts xz-facts--marker"><li>an optional 10 KB file</li><li>series differ by more than colour</li><li>follows the theme</li></ul>
-      </div>
-      <div class="xz-feature__visual" data-xz-reveal>
-        <div class="xz-window">
-          <div class="xz-window__bar">reports · <strong>admissions</strong></div>
-          <div class="xz-window__body xz-stack xz-gap-4">
-            <figure class="xz-chart" data-xz-chart="area" data-xz-chart-curve="smooth" data-xz-chart-zero="false" style="--xz-chart-height: 12rem">
-              <figcaption>New learners each month</figcaption>
-              <table>
-                <thead><tr><th>Month</th><th>Online</th><th>Classroom</th></tr></thead>
-                <tbody>
-                  <tr><th scope="row">Jun</th><td>128</td><td>96</td></tr>
-                  <tr><th scope="row">Jul</th><td>142</td><td>101</td></tr>
-                  <tr><th scope="row">Aug</th><td>139</td><td>117</td></tr>
-                  <tr><th scope="row">Sep</th><td>171</td><td>124</td></tr>
-                  <tr><th scope="row">Oct</th><td>188</td><td>131</td></tr>
-                  <tr><th scope="row">Nov</th><td>205</td><td>149</td></tr>
-                </tbody>
-              </table>
-            </figure>
-            <div class="lp-rings">
-              <div class="lp-ring"><div class="xz-ring xz-ring--success" role="progressbar" aria-valuenow="92" aria-valuemin="0" aria-valuemax="100" aria-label="Attendance" style="--xz-ring: 92">92%</div><span>Attendance</span></div>
-              <div class="lp-ring"><div class="xz-ring" role="progressbar" aria-valuenow="76" aria-valuemin="0" aria-valuemax="100" aria-label="Course completion" style="--xz-ring: 76">76%</div><span>Completion</span></div>
-              <div class="lp-ring"><div class="xz-ring xz-ring--warning" role="progressbar" aria-valuenow="64" aria-valuemin="0" aria-valuemax="100" aria-label="Fees collected on time" style="--xz-ring: 64">64%</div><span>Paid on time</span></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </article>
-
-    <article class="xz-feature xz-feature--flip" data-xz-stagger="160">
-      <div class="xz-feature__text" data-xz-reveal>
         <span class="xz-feature__index">04 · Themes</span>
         <h3 class="xz-feature__title">Change the colour. <em>Keep the contrast.</em></h3>
-        <p class="xz-feature__body">Pick a colour and a corner size and watch the components follow. Every option is checked for readable contrast in light and dark, and <strong>a theme is one short file</strong> of CSS variables that you load after the kit.</p>
-        <ul class="xz-facts xz-facts--marker"><li>light and dark</li><li>any part of a page can switch</li><li>easy to share as a code</li></ul>
-        <a class="xz-btn xz-btn--primary lp-theme-link" href="create.html" id="lp-theme-link"><i data-xz-icon="palette" data-size="sm"></i>Open this theme in Create</a>
+        <p class="xz-feature__body">Pick a colour and a corner size and watch the parts follow. Every option is checked for readable contrast in light and dark, and <strong>a theme is one short file</strong> of CSS variables that you load after the kit.</p>
+        <ul class="xz-facts xz-facts--marker"><li>light and dark</li><li>any part of a page can switch</li><li>twelve ready themes</li></ul>
+        <a class="xz-btn xz-btn--primary lp-theme-link" href="create.html" id="hm-theme-link"><i data-xz-icon="palette" data-size="sm"></i>Open this theme in Create</a>
       </div>
       <div class="xz-feature__visual" data-xz-reveal>
-        <div class="lp-theme" id="lp-theme" data-theme="light">
+        <div class="lp-theme" id="hm-theme" data-theme="light">
           <div class="lp-theme__bar">
-            <div class="lp-theme__group" role="group" aria-label="Main colour" id="lp-theme-colours"><span>Colour</span></div>
+            <div class="lp-theme__group" role="group" aria-label="Main colour" id="hm-theme-colours"><span>Colour</span></div>
             <div class="lp-theme__group" role="group" aria-label="Corners">
               <span>Corners</span>
-              <div class="xz-btn-group" id="lp-theme-radius">
+              <div class="xz-btn-group" id="hm-theme-radius">
                 <button class="xz-btn xz-btn--sm" type="button" data-radius="0" aria-pressed="false">0</button>
                 <button class="xz-btn xz-btn--sm" type="button" data-radius="4" aria-pressed="true">4</button>
                 <button class="xz-btn xz-btn--sm" type="button" data-radius="12" aria-pressed="false">12</button>
@@ -280,76 +403,32 @@
               </div>
             </div>
             <span class="xz-grow"></span>
-            <button class="xz-btn xz-btn--sm" type="button" id="lp-theme-mode"><i data-xz-icon="moon" data-size="sm"></i>Dark</button>
+            <button class="xz-btn xz-btn--sm" type="button" id="hm-theme-mode"><i data-xz-icon="moon" data-size="sm"></i>Dark</button>
           </div>
           <div class="lp-theme__body">
             <div class="xz-card">
-              <div class="xz-card__header"><h4 class="xz-card__title">Enrol a learner</h4><span class="xz-badge xz-badge--accent">Batch B-14</span></div>
+              <div class="xz-card__header"><h4 class="xz-card__title">New customer</h4><span class="xz-badge xz-badge--accent">Wholesale</span></div>
               <div class="xz-card__body xz-stack">
-                <div class="xz-field">
-                  <label class="xz-label" for="lp-name">Full name</label>
-                  <input class="xz-input" id="lp-name" type="text" value="Kavya Reddy" autocomplete="off">
-                </div>
-                <label class="xz-check"><input type="checkbox" checked> Send the welcome email</label>
-                <label class="xz-toggle"><input type="checkbox" role="switch" checked> Allow instalments</label>
+                <div class="xz-field"><label class="xz-label" for="hm-name">Business name</label><input class="xz-input" id="hm-name" type="text" value="Kaveri Paints" autocomplete="off"></div>
+                <label class="xz-check"><input type="checkbox" checked> Send invoices on WhatsApp</label>
+                <label class="xz-toggle"><input type="checkbox" role="switch" checked> Allow 30 days' credit</label>
               </div>
-              <div class="xz-card__footer xz-row xz-row--end">
-                <button class="xz-btn" type="button">Cancel</button>
-                <button class="xz-btn xz-btn--primary" type="button">Enrol</button>
-              </div>
+              <div class="xz-card__footer xz-row xz-row--end"><button class="xz-btn" type="button">Cancel</button><button class="xz-btn xz-btn--primary" type="button">Save</button></div>
             </div>
             <div class="xz-stack">
-              <div class="xz-stat xz-stat--accent">
-                <span class="xz-stat__label">Seats filled</span>
-                <span class="xz-stat__value">36 / 40</span>
-                <span class="xz-stat__meta">4 seats left</span>
-              </div>
+              <div class="xz-stat xz-stat--accent"><span class="xz-stat__label">Orders this month</span><span class="xz-stat__value">₹4.2 L</span><span class="xz-stat__meta">18 orders</span></div>
               <div>
-                <div class="xz-progress-label"><span>Course progress</span><span class="xz-num">72%</span></div>
-                <div class="xz-progress" role="progressbar" aria-label="Course progress" aria-valuenow="72" aria-valuemin="0" aria-valuemax="100" style="--xz-progress: 72%"><div class="xz-progress__bar"></div></div>
+                <div class="xz-progress-label"><span>Credit used</span><span class="xz-num">62%</span></div>
+                <div class="xz-progress" role="progressbar" aria-label="Credit used" aria-valuenow="62" aria-valuemin="0" aria-valuemax="100" style="--xz-progress: 62%"><div class="xz-progress__bar"></div></div>
               </div>
               <fieldset class="xz-rating">
-                <legend class="xz-sr-only">Rate this course</legend>
-                <label><input type="radio" name="lp-rating" value="1"><span class="xz-sr-only">1 star</span><i data-xz-icon="star"></i></label>
-                <label><input type="radio" name="lp-rating" value="2"><span class="xz-sr-only">2 stars</span><i data-xz-icon="star"></i></label>
-                <label><input type="radio" name="lp-rating" value="3"><span class="xz-sr-only">3 stars</span><i data-xz-icon="star"></i></label>
-                <label><input type="radio" name="lp-rating" value="4" checked><span class="xz-sr-only">4 stars</span><i data-xz-icon="star"></i></label>
-                <label><input type="radio" name="lp-rating" value="5"><span class="xz-sr-only">5 stars</span><i data-xz-icon="star"></i></label>
+                <legend class="xz-sr-only">Rate this supplier</legend>
+                <label><input type="radio" name="hm-rating" value="1"><span class="xz-sr-only">1 star</span><i data-xz-icon="star"></i></label>
+                <label><input type="radio" name="hm-rating" value="2"><span class="xz-sr-only">2 stars</span><i data-xz-icon="star"></i></label>
+                <label><input type="radio" name="hm-rating" value="3"><span class="xz-sr-only">3 stars</span><i data-xz-icon="star"></i></label>
+                <label><input type="radio" name="hm-rating" value="4" checked><span class="xz-sr-only">4 stars</span><i data-xz-icon="star"></i></label>
+                <label><input type="radio" name="hm-rating" value="5"><span class="xz-sr-only">5 stars</span><i data-xz-icon="star"></i></label>
               </fieldset>
-            </div>
-          </div>
-        </div>
-      </div>
-    </article>
-
-    <article class="xz-feature" data-xz-stagger="160">
-      <div class="xz-feature__text" data-xz-reveal>
-        <span class="xz-feature__index">05 · Made for India</span>
-        <h3 class="xz-feature__title">Rupees, lakhs and crores, <em>done right.</em></h3>
-        <p class="xz-feature__body">Money, numbers and dates follow Indian conventions: <strong>₹1,25,00,000</strong>, DD/MM/YYYY and the April to March financial year. Hindi, Tamil, Kannada and Marathi text falls back to Noto Sans, so every script reads well.</p>
-        <ul class="xz-facts xz-facts--marker"><li>the same rules in PHP</li><li>lakh and crore short forms</li><li>ready for Indian keyboards</li></ul>
-      </div>
-      <div class="xz-feature__visual" data-xz-reveal>
-        <div class="xz-window">
-          <div class="xz-window__bar">format · <strong>en-IN</strong></div>
-          <div class="xz-window__body xz-stack xz-gap-4">
-            <div class="xz-field">
-              <label class="xz-label" for="lp-amount">Type an amount</label>
-              <div class="xz-input-group">
-                <span class="xz-input-group__addon">₹</span>
-                <input class="xz-input xz-input--lg" id="lp-amount" type="number" value="12500000" min="0" inputmode="numeric">
-              </div>
-            </div>
-            <div class="xz-table-wrap">
-              <table class="xz-table xz-table--compact lp-formats">
-                <caption class="xz-sr-only">The amount in each format</caption>
-                <tbody id="lp-formats"></tbody>
-              </table>
-            </div>
-            <div class="xz-stat" lang="hi">
-              <span class="xz-stat__label">इस महीने की फ़ीस</span>
-              <span class="xz-stat__value" id="lp-amount-hi">₹1,25,00,000</span>
-              <span class="xz-stat__meta">कुल 2,480 विद्यार्थी</span>
             </div>
           </div>
         </div>
@@ -358,24 +437,36 @@
   </div>
 </section>
 
-<!-- explore -->
-<section class="xz-band xz-band--muted" aria-labelledby="lp-explore-title">
+<!-- ================= SCREENS ================= -->
+<section class="xz-band" aria-labelledby="hm-screens-title">
+  <div class="xz-container">
+    <header class="xz-band__header">
+      <p class="xz-overline">App screens</p>
+      <h2 class="xz-band__title" id="hm-screens-title">Whole screens, <em>by what the work is.</em></h2>
+      <p class="xz-band__lead">Sign-in to settings, projects to payroll. Each screen has a live preview at every width, its code, and the parts it is built from.</p>
+    </header>
+    <ul class="hm-screens" data-hm-screens></ul>
+    <div class="doc-viewer" data-doc-viewer="fragment" data-template="../templates/screens/insights.html" data-section="custom-dashboard" data-title="Your dashboard"></div>
+    <p class="xz-text-center"><a class="xz-link xz-link--standalone" href="screens.html">See all app screens</a></p>
+  </div>
+</section>
+
+<!-- ================= EXPLORE ================= -->
+<section class="xz-band xz-band--muted" aria-labelledby="hm-explore-title">
   <div class="xz-container">
     <header class="xz-band__header">
       <p class="xz-overline">Explore</p>
-      <h2 class="xz-band__title" id="lp-explore-title">Everything in the kit, <em>one click away.</em></h2>
-      <p class="xz-band__lead">Every part has a live preview, its code and its settings. Browse them all in one place, or go straight to an area or a family.</p>
+      <h2 class="xz-band__title" id="hm-explore-title">Everything in the kit, <em>one click away.</em></h2>
+      <p class="xz-band__lead">Every part has a live preview, its code and its settings. Browse them all, or go straight to an area or a family.</p>
     </header>
     <div class="xz-tiles xz-tiles--3 lp-explore">
       <a class="xz-tile" href="browse.html"><i data-xz-icon="compass"></i><strong>Browse all</strong><span>Every part with a live preview, to search and filter</span><small data-lp-area="" data-lp-unit="parts"></small></a>
-      <a class="xz-tile" href="components.html"><i data-xz-icon="component"></i><strong>Components</strong><span>From buttons to data tables</span><small data-lp-area="components" data-lp-unit="parts"></small></a>
-      <a class="xz-tile" href="forms.html"><i data-xz-icon="square-check"></i><strong>Forms</strong><span>Pickers, uploads and editors</span><small data-lp-area="forms" data-lp-unit="fields"></small></a>
-      <a class="xz-tile" href="sections.html"><i data-xz-icon="layers"></i><strong>Sections</strong><span>Heroes, features, proof and footers for a website</span><small data-lp-area="sections" data-lp-unit="sections"></small></a>
-      <a class="xz-tile" href="screens.html"><i data-xz-icon="monitor"></i><strong>App screens</strong><span>Sign-in, dashboards, tables and settings</span><small data-lp-area="screens" data-lp-unit="screens and pieces"></small></a>
-      <a class="xz-tile" href="effects.html"><i data-xz-icon="zap"></i><strong>Effects</strong><span>Pictures, cards and text that move</span><small data-lp-area="effects" data-lp-unit="effects, optional file"></small></a>
-      <a class="xz-tile" href="tools.html"><i data-xz-icon="ruler"></i><strong>Tools</strong><span>Panels, colour, maths and print</span><small data-lp-area="tools" data-lp-unit="parts, optional file"></small></a>
-      <a class="xz-tile" href="foundations.html"><i data-xz-icon="palette"></i><strong>Foundations</strong><span>Colour, type, spacing and icons</span><small data-lp-area="foundations" data-lp-unit="topics"></small></a>
-      <a class="xz-tile" href="blocks.html"><i data-xz-icon="component"></i><strong>Blocks</strong><span>Bands, tiles, windows and motion to build sections</span><small data-lp-count="blocks" data-lp-unit="blocks"></small></a>
+      <a class="xz-tile" href="components.html"><i data-xz-icon="component"></i><strong>Components</strong><span>From buttons to work software</span><small data-lp-area="components" data-lp-unit="parts"></small></a>
+      <a class="xz-tile" href="forms.html"><i data-xz-icon="square-check"></i><strong>Forms</strong><span>Pickers, uploads and Indian IDs</span><small data-lp-area="forms" data-lp-unit="fields"></small></a>
+      <a class="xz-tile" href="screens.html"><i data-xz-icon="monitor"></i><strong>App screens</strong><span>Whole screens by kind of work</span><small data-lp-area="screens" data-lp-unit="screens"></small></a>
+      <a class="xz-tile" href="sections.html"><i data-xz-icon="layers"></i><strong>Sections</strong><span>Heroes, features, proof and footers</span><small data-lp-area="sections" data-lp-unit="sections"></small></a>
+      <a class="xz-tile" href="effects.html"><i data-xz-icon="zap"></i><strong>Effects</strong><span>Pictures, cards and text that move</span><small data-lp-area="effects" data-lp-unit="effects"></small></a>
+      <a class="xz-tile" href="tools.html"><i data-xz-icon="ruler"></i><strong>Tools</strong><span>Panels, colour, maths and print</span><small data-lp-area="tools" data-lp-unit="parts"></small></a>
       <a class="xz-tile" href="templates.html"><i data-xz-icon="layout-dashboard"></i><strong>Templates</strong><span>Whole pages to copy</span><small data-lp-count="templates" data-lp-unit="pages"></small></a>
       <a class="xz-tile" href="create.html"><i data-xz-icon="sliders-horizontal"></i><strong>Create</strong><span>Make your own theme</span><small>Theme builder</small></a>
     </div>
@@ -384,140 +475,34 @@
   </div>
 </section>
 
-<!-- picks: rows chosen by hand -->
-<section class="xz-band" aria-labelledby="lp-picks-title">
-  <div class="xz-container">
-    <header class="xz-band__header">
-      <p class="xz-overline">Picks</p>
-      <h2 class="xz-band__title" id="lp-picks-title">Good places <em>to start.</em></h2>
-      <p class="xz-band__lead">A few rows picked by hand: what is new, what schools and colleges use most, effects that move and whole app screens.</p>
-    </header>
-    <div class="lp-row">
-      <div class="lp-row__head"><h3 class="lp-row__title" id="lp-row-0">New this release</h3><a class="xz-link xz-link--standalone" href="browse.html?new=1">See all <i data-xz-icon="arrow-right" data-size="sm"></i></a></div>
-      <ul class="lp-row__list" aria-labelledby="lp-row-0">
-        <li><a class="lp-pick" href="themes.html"><i data-xz-icon="palette"></i><strong>Themes</strong><span>Twelve ready themes in one paste</span></a></li>
-        <li><a class="lp-pick" href="icons.html"><i data-xz-icon="search"></i><strong>Icons</strong><span>Every icon, found by meaning</span></a></li>
-        <li><a class="lp-pick" href="builder.html"><i data-xz-icon="layers"></i><strong>Page builder</strong><span>Put sections together and download</span></a></li>
-        <li><a class="lp-pick" href="effects/scroll-story.html"><i data-xz-icon="layout-grid"></i><strong>Scroll story</strong><span>Steps beside a picture that changes</span></a></li>
-        <li><a class="lp-pick" href="effects/globe.html"><i data-xz-icon="globe"></i><strong>Globe</strong><span>Pins for where your people are</span></a></li>
-        <li><a class="lp-pick" href="effects/state-map.html"><i data-xz-icon="map-pin"></i><strong>State map</strong><span>India by state, from a table</span></a></li>
-        <li><a class="lp-pick" href="effects/hold-confirm.html"><i data-xz-icon="circle-dot"></i><strong>Hold to confirm</strong><span>For actions that are hard to undo</span></a></li>
-        <li><a class="lp-pick" href="backgrounds.html"><i data-xz-icon="sliders-horizontal"></i><strong>Background builder</strong><span>Tune a background and copy it</span></a></li>
-      </ul>
-    </div>
-    <div class="lp-row">
-      <div class="lp-row__head"><h3 class="lp-row__title" id="lp-row-1">For schools and colleges</h3><a class="xz-link xz-link--standalone" href="use-cases.html#schools">See all <i data-xz-icon="arrow-right" data-size="sm"></i></a></div>
-      <ul class="lp-row__list" aria-labelledby="lp-row-1">
-        <li><a class="lp-pick" href="templates.html#template-school"><i data-xz-icon="graduation-cap"></i><strong>School website</strong><span>A whole site for parents</span></a></li>
-        <li><a class="lp-pick" href="components/calendar.html"><i data-xz-icon="calendar"></i><strong>Calendar</strong><span>A month of classes and events</span></a></li>
-        <li><a class="lp-pick" href="components/quiz.html"><i data-xz-icon="list-checks"></i><strong>Quiz</strong><span>Practice, exam or survey</span></a></li>
-        <li><a class="lp-pick" href="templates.html#template-certificate"><i data-xz-icon="award"></i><strong>Certificate maker</strong><span>Print certificates in bulk</span></a></li>
-        <li><a class="lp-pick" href="components/timeline.html"><i data-xz-icon="history"></i><strong>Timeline</strong><span>Fees, lessons and feedback in order</span></a></li>
-        <li><a class="lp-pick" href="effects/count-up.html"><i data-xz-icon="indian-rupee"></i><strong>Count-up</strong><span>Numbers in lakh and crore</span></a></li>
-        <li><a class="lp-pick" href="screens/staff-roles.html"><i data-xz-icon="users"></i><strong>Staff and roles</strong><span>Who can see and change what</span></a></li>
-        <li><a class="lp-pick" href="sections/timeline-2.html"><i data-xz-icon="clipboard-list"></i><strong>Admission steps</strong><span>Timeline 2, the four steps</span></a></li>
-      </ul>
-    </div>
-    <div class="lp-row">
-      <div class="lp-row__head"><h3 class="lp-row__title" id="lp-row-2">Effects that move</h3><a class="xz-link xz-link--standalone" href="effects.html">See all <i data-xz-icon="arrow-right" data-size="sm"></i></a></div>
-      <ul class="lp-row__list" aria-labelledby="lp-row-2">
-        <li><a class="lp-pick" href="effects/aurora.html"><i data-xz-icon="sun"></i><strong>Aurora</strong><span>Soft colour clouds behind a hero</span></a></li>
-        <li><a class="lp-pick" href="effects/orbit.html"><i data-xz-icon="rotate-cw"></i><strong>Orbit</strong><span>Cards on a turning ring</span></a></li>
-        <li><a class="lp-pick" href="effects/fan.html"><i data-xz-icon="images"></i><strong>Fan</strong><span>Pictures that spread on hover</span></a></li>
-        <li><a class="lp-pick" href="effects/words-letters.html"><i data-xz-icon="type"></i><strong>Words and letters</strong><span>Headings that arrive in turn</span></a></li>
-        <li><a class="lp-pick" href="effects/picture-trail.html"><i data-xz-icon="image"></i><strong>Picture trail</strong><span>Pictures behind the pointer</span></a></li>
-        <li><a class="lp-pick" href="effects/special-buttons.html"><i data-xz-icon="zap"></i><strong>Special buttons</strong><span>Shimmer, glow, fill and slide</span></a></li>
-        <li><a class="lp-pick" href="effects/lanyard.html"><i data-xz-icon="badge-check"></i><strong>Hanging pass</strong><span>An ID card on a strap to swing</span></a></li>
-        <li><a class="lp-pick" href="effects/canvas-backgrounds.html"><i data-xz-icon="chart-line"></i><strong>Canvas backgrounds</strong><span>Waves, lines and dots</span></a></li>
-      </ul>
-    </div>
-    <div class="lp-row">
-      <div class="lp-row__head"><h3 class="lp-row__title" id="lp-row-3">App screens</h3><a class="xz-link xz-link--standalone" href="screens.html">See all <i data-xz-icon="arrow-right" data-size="sm"></i></a></div>
-      <ul class="lp-row__list" aria-labelledby="lp-row-3">
-        <li><a class="lp-pick" href="screens/dashboard.html"><i data-xz-icon="layout-dashboard"></i><strong>Dashboard</strong><span>Numbers, charts and the latest</span></a></li>
-        <li><a class="lp-pick" href="screens/data-table.html"><i data-xz-icon="table-2"></i><strong>Data table</strong><span>Filters, selection and export</span></a></li>
-        <li><a class="lp-pick" href="screens/billing.html"><i data-xz-icon="receipt"></i><strong>Billing</strong><span>Plans, invoices and payment</span></a></li>
-        <li><a class="lp-pick" href="screens/ai-chat.html"><i data-xz-icon="bot"></i><strong>AI chat</strong><span>Answers from your own records</span></a></li>
-        <li><a class="lp-pick" href="screens/kanban.html"><i data-xz-icon="columns-3"></i><strong>Kanban</strong><span>Work in columns</span></a></li>
-        <li><a class="lp-pick" href="screens/scheduling.html"><i data-xz-icon="clock"></i><strong>Scheduling</strong><span>Book a time that suits</span></a></li>
-        <li><a class="lp-pick" href="screens/monitoring.html"><i data-xz-icon="server-crash"></i><strong>System status</strong><span>What is up and what is not</span></a></li>
-        <li><a class="lp-pick" href="screens/help-centre.html"><i data-xz-icon="circle-help"></i><strong>Help centre</strong><span>Topics and popular articles</span></a></li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<!-- for AI tools -->
-<section class="xz-band" aria-labelledby="lp-ai-title">
+<!-- ================= AI TOOLS ================= -->
+<section class="xz-band" aria-labelledby="hm-ai-title">
   <div class="xz-container">
     <header class="xz-band__header">
       <p class="xz-overline">For AI tools</p>
-      <h2 class="xz-band__title" id="lp-ai-title">Your coding assistant <em>can read it too.</em></h2>
-      <p class="xz-band__lead">Every part's page has a plain Markdown copy with its markup, its settings and the tokens it uses, so an AI tool builds with the kit's real classes instead of guessing them.</p>
+      <h2 class="xz-band__title" id="hm-ai-title">Your coding assistant <em>can read it too.</em></h2>
+      <p class="xz-band__lead">Every part's page has a plain Markdown copy with its markup, settings and tokens, so an AI tool builds with the kit's real classes instead of guessing them.</p>
     </header>
     <div class="xz-tiles xz-tiles--3 lp-explore">
       <a class="xz-tile" href="components/table.html"><i data-xz-icon="bot"></i><strong>Copy for AI</strong><span>A button on every part's page copies its Markdown, ready to paste into a chat</span><small>On every part</small></a>
       <a class="xz-tile" href="llms.txt"><i data-xz-icon="list"></i><strong>llms.txt</strong><span>An index of the whole kit, with a line about each part and a link to its copy</span><small>One index</small></a>
-      <a class="xz-tile" href="ai.html"><i data-xz-icon="list-checks"></i><strong>AI kit</strong><span>A setup file, looks, page briefs and recipes to hand to a coding tool</span><small>24 files</small></a>
+      <a class="xz-tile" href="ai.html"><i data-xz-icon="list-checks"></i><strong>AI kit</strong><span>A setup file, looks, page briefs and recipes to hand to a coding tool</span><small>Setup and recipes</small></a>
     </div>
   </div>
 </section>
 
-<!-- a whole page -->
-<section class="xz-band" aria-labelledby="lp-page-title">
-  <div class="xz-container">
-    <header class="xz-band__header">
-      <p class="xz-overline">A whole page</p>
-      <h2 class="xz-band__title" id="lp-page-title">Start from a template, <em>not a blank file.</em></h2>
-      <p class="xz-band__lead">This dashboard is one HTML file that uses only kit classes. Switch the width to see it on a tablet or a phone, or copy its code.</p>
-    </header>
-    <div class="doc-viewer" data-doc-viewer="page" data-src="../templates/dashboard.html" data-title="Dashboard template"></div>
-    <p class="xz-text-center"><a class="xz-link xz-link--standalone" href="templates.html">See all templates</a></p>
-  </div>
-</section>
-
-<!-- three steps -->
-<section class="xz-band xz-band--muted" aria-labelledby="lp-steps-title">
-  <div class="xz-container">
-    <header class="xz-band__header">
-      <p class="xz-overline">How it goes</p>
-      <h2 class="xz-band__title" id="lp-steps-title">Find it, make it yours, <em>use it again.</em></h2>
-    </header>
-    <ol class="lp-steps">
-      <li>
-        <span class="lp-steps__n">01</span>
-        <h3 class="lp-steps__title">Find it</h3>
-        <p>Browse every part with a live preview, filter by area and family, or press <kbd class="xz-kbd" data-doc-search-key>Ctrl K</kbd> and type what you need.</p>
-        <a class="xz-link xz-link--standalone" href="browse.html">Browse the library</a>
-      </li>
-      <li>
-        <span class="lp-steps__n">02</span>
-        <h3 class="lp-steps__title">Make it yours</h3>
-        <p>Change a part's words and options in its Customize panel and copy the markup it shows. A theme changes every colour, corner and font at once.</p>
-        <a class="xz-link xz-link--standalone" href="create.html">Create a theme</a>
-      </li>
-      <li>
-        <span class="lp-steps__n">03</span>
-        <h3 class="lp-steps__title">Use it again</h3>
-        <p>One stylesheet and one script, from the CDN or npm, in plain HTML, PHP or any framework. Your next project starts from the same parts.</p>
-        <a class="xz-link xz-link--standalone" href="getting-started.html">Get started</a>
-      </li>
-    </ol>
-  </div>
-</section>
-
-<!-- accessible and light -->
-<section class="xz-band xz-band--tight xz-band--ruled" aria-labelledby="lp-a11y-title">
+<!-- ================= QUALITY ================= -->
+<section class="xz-band xz-band--tight xz-band--ruled" aria-labelledby="hm-a11y-title">
   <div class="xz-container">
     <article class="xz-feature" data-xz-stagger="160">
       <div class="xz-feature__text" data-xz-reveal>
         <span class="xz-feature__index">Accessible and light</span>
-        <h2 class="xz-feature__title" id="lp-a11y-title">Readable, keyboard ready <em>and small.</em></h2>
+        <h2 class="xz-feature__title" id="hm-a11y-title">Readable, keyboard ready <em>and small.</em></h2>
         <p class="xz-feature__body">Every build tests each text, control and focus colour in both themes against WCAG 2.2 AA, and <strong>stops if a file grows past its size limit.</strong></p>
         <ol class="xz-checklist lp-checklist" aria-label="Checked on every build">
           <li class="xz-checklist__item is-done"><span class="xz-checklist__icon"><i data-xz-icon="accessibility"></i></span>AA contrast in light and dark</li>
           <li class="xz-checklist__item is-done"><span class="xz-checklist__icon"><i data-xz-icon="command"></i></span>every part works from the keyboard</li>
-          <li class="xz-checklist__item is-done"><span class="xz-checklist__icon"><i data-xz-icon="smartphone"></i></span>44px touch targets on phones</li>
+          <li class="xz-checklist__item is-done"><span class="xz-checklist__icon"><i data-xz-icon="languages"></i></span>Hindi, Tamil and other scripts, right to left too</li>
           <li class="xz-checklist__item is-done"><span class="xz-checklist__icon"><i data-xz-icon="pause"></i></span>motion stops when people ask</li>
         </ol>
         <a class="xz-link xz-link--standalone" href="patterns.html#accessibility">Read the accessibility rules</a>
@@ -529,19 +514,8 @@
             <table class="xz-table xz-table--compact">
               <caption class="xz-sr-only">File sizes, minified and gzipped</caption>
               <thead><tr><th scope="col">File</th><th scope="col">Load it on</th><th scope="col" class="xz-table__num">Size</th></tr></thead>
-              <tbody id="lp-sizes"></tbody>
+              <tbody id="hm-sizes"></tbody>
             </table>
-          </div>
-          <div class="xz-accordion lp-parts">
-            <details class="xz-accordion__item">
-              <summary class="xz-accordion__trigger">What the stylesheet holds</summary>
-              <div class="xz-accordion__content">
-                <table class="xz-table xz-table--compact">
-                  <caption class="xz-sr-only">Each part of the stylesheet, gzipped on its own</caption>
-                  <tbody id="lp-parts"></tbody>
-                </table>
-              </div>
-            </details>
           </div>
           <div class="xz-window__status">✓ every file under its limit</div>
         </div>
@@ -550,48 +524,44 @@
   </div>
 </section>
 
-<!-- questions -->
-<section class="xz-band" aria-labelledby="lp-faq-title">
+<!-- ================= QUESTIONS ================= -->
+<section class="xz-band" aria-labelledby="hm-faq-title">
   <div class="xz-container xz-container--sm">
     <header class="xz-band__header">
       <p class="xz-overline">Questions</p>
-      <h2 class="xz-band__title" id="lp-faq-title">Good to know <em>before you start.</em></h2>
+      <h2 class="xz-band__title" id="hm-faq-title">Good to know <em>before you start.</em></h2>
     </header>
     <div class="xz-accordion">
       <details class="xz-accordion__item" open>
         <summary class="xz-accordion__trigger">Do I need a build step or a framework?</summary>
-        <div class="xz-accordion__content">No. Add the stylesheet and the script to a page and write HTML. The kit works the same in plain HTML, PHP, Laravel, WordPress or a JavaScript framework.</div>
+        <div class="xz-accordion__content">No. Add the stylesheet and the script to a page and write HTML. The kit works the same in plain HTML, PHP, Laravel, WordPress or a JavaScript framework, and npm users can import each pack as a module.</div>
+      </details>
+      <details class="xz-accordion__item">
+        <summary class="xz-accordion__trigger">Which files does a page need?</summary>
+        <div class="xz-accordion__content">Every page loads the core stylesheet and script. Add a pack only on pages that use it: the charts file for charts, the work pack for timesheets or task panels, and so on. Each part's page says which files it needs.</div>
+      </details>
+      <details class="xz-accordion__item">
+        <summary class="xz-accordion__trigger">Does it work with my own server and AI service?</summary>
+        <div class="xz-accordion__content">Yes. Forms post like plain forms, so PHP and any other server receive the values as usual. The chat and AI parts run the screen; your page talks to your own server or AI service and passes the reply in, as it arrives.</div>
       </details>
       <details class="xz-accordion__item">
         <summary class="xz-accordion__trigger">Can I change the colours, fonts and corners?</summary>
-        <div class="xz-accordion__content">Yes. Every value is a CSS variable. Use the <a class="xz-link" href="create.html">Create page</a> to choose a look and download a small theme file that you load after the kit.</div>
-      </details>
-      <details class="xz-accordion__item">
-        <summary class="xz-accordion__trigger">How does dark mode work?</summary>
-        <div class="xz-accordion__content">Set <code class="xz-code">data-theme="dark"</code> on the page, or on one part of it. A theme button remembers the choice for each person.</div>
-      </details>
-      <details class="xz-accordion__item">
-        <summary class="xz-accordion__trigger">Is there a chat or AI component?</summary>
-        <div class="xz-accordion__content">Yes. The optional apps files (<code class="xz-code">xsenze-apps.min.css</code> and <code class="xz-code">xsenze-apps.min.js</code>) add a chat with a prompt box, replies written as they arrive and links to sources, and a quiz with a timer and a review screen. Your page talks to your own server or AI service; the kit runs the screen.</div>
-      </details>
-      <details class="xz-accordion__item">
-        <summary class="xz-accordion__trigger">Do forms still work with a plain server?</summary>
-        <div class="xz-accordion__content">Yes. Each form control keeps a normal form field up to date, so a plain form post to PHP receives the values as usual.</div>
+        <div class="xz-accordion__content">Yes. Every value is a CSS variable. Use the <a class="xz-link" href="create.html">Create page</a> to choose a look, or start from one of the <a class="xz-link" href="themes.html">ready themes</a>, and load the small theme file after the kit.</div>
       </details>
       <details class="xz-accordion__item">
         <summary class="xz-accordion__trigger">What is the licence?</summary>
-        <div class="xz-accordion__content">The kit's code is under the MIT licence. Its two fonts, Space Grotesk and JetBrains Mono, are under the SIL Open Font License, so you can ship them with your product.</div>
+        <div class="xz-accordion__content">The kit's code is under the MIT licence. Its fonts are under the SIL Open Font License, so you can ship them with your product.</div>
       </details>
     </div>
   </div>
 </section>
 
-<!-- closing -->
-<section class="xz-band" data-theme="dark" data-xz-curtain aria-labelledby="lp-cta-title">
+<!-- ================= CLOSING ================= -->
+<section class="xz-band" data-theme="dark" data-xz-curtain aria-labelledby="hm-cta-title">
   <div class="xz-dotfield xz-dotfield--even"></div>
   <div class="xz-container">
     <header class="xz-band__header">
-      <h2 class="xz-band__title" id="lp-cta-title">Build your next screen <em>with Xsenze.</em></h2>
+      <h2 class="xz-band__title" id="hm-cta-title">Build your next screen <em>with Xsenze.</em></h2>
       <p class="xz-band__lead">One stylesheet, one script and a page of HTML. The parts are already there.</p>
       <div class="xz-command xz-command--lg xz-w-full">
         <span class="xz-command__prompt">$</span>
@@ -600,7 +570,7 @@
       </div>
       <div class="xz-band__actions">
         <a class="xz-btn xz-btn--primary xz-btn--lg" href="getting-started.html">Get started <i data-xz-icon="arrow-right" data-size="sm"></i></a>
-        <a class="xz-btn xz-btn--lg" href="create.html">Create a theme</a>
+        <a class="xz-btn xz-btn--lg" href="browse.html">Browse every part</a>
       </div>
       <ul class="xz-facts xz-facts--center"><li><b>MIT</b> licence</li><li><b>0</b> dependencies</li><li>fonts included</li></ul>
     </header>
@@ -614,19 +584,19 @@
     <div class="xz-footer__grid">
       <div class="xz-footer__brand">
         <a class="xz-logo" href="index.html">Xsenze UI Kit</a>
-        <span>Tokens, components and page templates for Xsenze products. Built in India.</span>
+        <span>Components, app screens and templates for real business software. Built in India.</span>
       </div>
-      <nav aria-labelledby="lp-foot-learn">
-        <h2 class="xz-footer__heading" id="lp-foot-learn">Learn</h2>
-        <ul class="xz-footer__links"><li><a href="getting-started.html">Get started</a></li><li><a href="foundations.html">Foundations</a></li><li><a href="patterns.html">Guidelines</a></li></ul>
+      <nav aria-labelledby="hm-foot-learn">
+        <h2 class="xz-footer__heading" id="hm-foot-learn">Learn</h2>
+        <ul class="xz-footer__links"><li><a href="getting-started.html">Get started</a></li><li><a href="foundations.html">Foundations</a></li><li><a href="patterns.html">Guidelines</a></li><li><a href="ai.html">AI kit</a></li></ul>
       </nav>
-      <nav aria-labelledby="lp-foot-build">
-        <h2 class="xz-footer__heading" id="lp-foot-build">Build</h2>
-        <ul class="xz-footer__links"><li><a href="components.html">Components</a></li><li><a href="forms.html">Forms</a></li><li><a href="blocks.html">Blocks</a></li><li><a href="templates.html">Templates</a></li></ul>
+      <nav aria-labelledby="hm-foot-build">
+        <h2 class="xz-footer__heading" id="hm-foot-build">Build</h2>
+        <ul class="xz-footer__links"><li><a href="components.html">Components</a></li><li><a href="screens.html">App screens</a></li><li><a href="forms.html">Forms</a></li><li><a href="templates.html">Templates</a></li></ul>
       </nav>
-      <nav aria-labelledby="lp-foot-more">
-        <h2 class="xz-footer__heading" id="lp-foot-more">More</h2>
-        <ul class="xz-footer__links"><li><a href="create.html">Create a theme</a></li><li><a href="__XZ_REPO__">GitHub</a></li><li><a href="changelog.html">Changelog</a></li></ul>
+      <nav aria-labelledby="hm-foot-more">
+        <h2 class="xz-footer__heading" id="hm-foot-more">More</h2>
+        <ul class="xz-footer__links"><li><a href="create.html">Create a theme</a></li><li><a href="__XZ_REPO__">GitHub</a></li><li><a href="changelog.html">Changelog</a></li><li><a href="roadmap.html">Roadmap</a></li></ul>
       </nav>
     </div>
     <div class="xz-footer__bottom"><span data-doc-var>Xsenze UI Kit v__XZ_VERSION__. MIT licence.</span><span>Formats: ₹, lakh and crore, DD/MM/YYYY.</span></div>
@@ -634,19 +604,19 @@
   <div class="xz-footer__wordmark" aria-hidden="true">xsenze</div>
 </footer>
 
-<dialog id="lp-palette" data-xz-command data-xz-shortcut="none" data-xz-recent="home-demo" aria-label="Command menu">
+<dialog id="hm-palette" data-xz-command data-xz-shortcut="none" data-xz-recent="home-demo" aria-label="Command menu">
   <ul class="xz-command-palette__source" hidden>
     <li data-group="Pages" data-href="#features" data-icon="layout-dashboard" data-pin>Dashboard</li>
-    <li data-group="Pages" data-href="#features" data-icon="users" data-pin>Learners</li>
-    <li data-group="Pages" data-href="#features" data-icon="wallet" data-pin>Fees</li>
-    <li data-group="Pages" data-href="#features" data-icon="calendar">Class calendar</li>
+    <li data-group="Pages" data-href="#features" data-icon="users" data-pin>Customers</li>
+    <li data-group="Pages" data-href="#features" data-icon="receipt" data-pin>Invoices</li>
+    <li data-group="Pages" data-href="#features" data-icon="file-text" data-keywords="tax return">GST returns</li>
     <li data-group="Actions" data-action="new-invoice" data-icon="plus" data-keywords="bill create" data-kbd="N">New invoice</li>
-    <li data-group="Actions" data-action="new-learner" data-icon="plus" data-keywords="student add enrol">New learner</li>
-    <li data-group="Actions" data-action="remind" data-icon="bell" data-keywords="fee due late message">Send fee reminders</li>
+    <li data-group="Actions" data-action="new-customer" data-icon="plus" data-keywords="client add">New customer</li>
+    <li data-group="Actions" data-action="remind" data-icon="bell" data-keywords="payment due late message">Send payment reminders</li>
     <li data-group="Actions" data-action="theme" data-icon="moon" data-keywords="dark light mode colour">Switch theme</li>
-    <li data-group="Learners" data-href="#features" data-meta="B-14">Ananya Iyer</li>
-    <li data-group="Learners" data-href="#features" data-meta="B-14">Rohan Deshmukh</li>
-    <li data-group="Learners" data-href="#features" data-meta="B-11">Meenakshi Sundaram</li>
+    <li data-group="Customers" data-href="#features" data-meta="Chennai">Lakshmi Iyer Traders</li>
+    <li data-group="Customers" data-href="#features" data-meta="Pune">Deshpande Hardware</li>
+    <li data-group="Customers" data-href="#features" data-meta="Kochi">Malabar Timber</li>
   </ul>
 </dialog>
 </body>
