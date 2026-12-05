@@ -1,6 +1,7 @@
 // Flow: draws the lines between source, hub and targets, and lights a route when a target is pointed at
 // or focused. data-xz-flow="auto" also walks through the routes on its own while nobody is pointing.
 // Mark the exact element to connect with data-xz-flow-anchor (for example a card inside the source column).
+// xz-flow--down runs top to bottom with a line to each target; xz-flow--grow draws the lines in when first seen.
 import { $$, ready, fire, motionOn, onMotion, watch, perFrame } from '../shared.js';
 
 const NS = 'http://www.w3.org/2000/svg';
@@ -20,17 +21,21 @@ export function initFlows(root) {
     const anchor = (part) => part.querySelector('[data-xz-flow-anchor]') || part;
     const wideQuery = matchMedia('(min-width: 1024px)');
     const auto = flow.getAttribute('data-xz-flow') === 'auto';
+    const down = flow.classList.contains('xz-flow--down');
     let routes = [];
     let active = -1;
     let holding = false;
     let visible = true;
     let timer = 0;
+    let paused = false;
 
-    const path = (d, cls) => {
+    const path = (d, cls, i = 0) => {
       const p = document.createElementNS(NS, 'path');
       p.setAttribute('d', d);
       p.setAttribute('class', cls);
-      p.setAttribute('pathLength', '100');
+      // A dashed line keeps its dashes in pixels; the others measure 100 long so a light or a draw-in can travel them.
+      if (cls !== 'xz-flow__line' || !flow.classList.contains('xz-flow--dashed')) p.setAttribute('pathLength', '100');
+      p.style.setProperty('--xz-i', String(i));
       svg.append(p);
       return p;
     };
@@ -48,7 +53,7 @@ export function initFlows(root) {
     const draw = () => {
       const box = flow.getBoundingClientRect();
       if (!box.width) return;
-      const wide = wideQuery.matches;
+      const wide = wideQuery.matches && !down;
       const rel = (el) => {
         const r = el.getBoundingClientRect();
         return { l: r.left - box.left, t: r.top - box.top, w: r.width, h: r.height };
@@ -71,23 +76,26 @@ export function initFlows(root) {
         outStart = mid;
       } else {
         // Stacked: one straight run down the middle, between the three parts, never across their text.
-        const s = rel(source);
-        const h = rel(hub);
+        const s = rel(down ? anchor(source) : source);
+        const h = rel(down ? anchor(hub) : hub);
         const x = h.l + h.w / 2;
         start = { x, y: s.t + s.h };
         inEnd = { x, y: h.t };
         outStart = { x, y: h.t + h.h };
       }
+      // Top to bottom with the targets in one row: a line branches to each. When they wrap, one line runs to the group.
+      const top0 = rel(targets[0]).t;
+      const branch = down && targets.every((t) => Math.abs(rel(t).t - top0) < 4);
       routes = targets.map((t) => {
-        const r = wide ? rel(t) : rel(targets[0].closest('.xz-flow__targets') || t);
-        const end = wide ? { x: r.l, y: r.t + r.h / 2 } : { x: outStart.x, y: r.t };
+        const r = wide || branch ? rel(t) : rel(targets[0].closest('.xz-flow__targets') || t);
+        const end = wide ? { x: r.l, y: r.t + r.h / 2 } : { x: branch ? r.l + r.w / 2 : outStart.x, y: r.t };
         const through = wide ? '' : ` M${outStart.x},${outStart.y}`;
         return { out: `M${outStart.x},${outStart.y} ${curve(outStart, end)}`, full: `M${start.x},${start.y} ${curve(start, inEnd)}${through} ${curve(outStart, end)}` };
       });
       svg.setAttribute('viewBox', `0 0 ${box.width} ${box.height}`);
       svg.replaceChildren();
       path(`M${start.x},${start.y} ${curve(start, inEnd)}`, 'xz-flow__line').dataset.route = 'in';
-      routes.forEach((r, i) => (path(r.out, 'xz-flow__line').dataset.route = String(i)));
+      routes.forEach((r, i) => (path(r.out, 'xz-flow__line', i + 1).dataset.route = String(i)));
       paint();
     };
     const select = (i) => {
@@ -102,7 +110,7 @@ export function initFlows(root) {
     };
     const start = () => {
       stop();
-      if (auto && visible && !holding && motionOn()) timer = setInterval(() => select((active + 1) % targets.length), 2400);
+      if (auto && visible && !holding && !paused && motionOn()) timer = setInterval(() => select((active + 1) % targets.length), 2400);
     };
     targets.forEach((t, i) => {
       t.addEventListener('pointerenter', () => ((holding = true), stop(), select(i)));
@@ -124,9 +132,18 @@ export function initFlows(root) {
     if (typeof ResizeObserver === 'function') new ResizeObserver(redraw).observe(flow);
     addEventListener('resize', redraw);
     document.fonts?.ready.then(redraw);
-    watch(flow, (v) => ((visible = v), start()));
+    watch(flow, (v) => {
+      visible = v;
+      if (v) requestAnimationFrame(() => flow.classList.add('is-seen'));
+      start();
+    });
     onMotion(start);
     draw();
-    flow.xzFlow = { redraw: draw, select };
+    flow.xzFlow = {
+      redraw: draw,
+      select,
+      pause: () => ((paused = true), stop()),
+      resume: () => ((paused = false), start()),
+    };
   }
 }

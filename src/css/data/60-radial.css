@@ -1,0 +1,49 @@
+/* Radial map: groups around a middle, each with a hub and its items in rings, in the group's colour.
+   Narrow, or without the script: a list of groups with their items as chips. --xz-radial-size sets the item size,
+   --xz-radial-ratio the shape of the map (4 / 3 by default); xz-radial--photos makes square items for pictures. */
+.xz-radial { --xz-radial-size: 2.5rem; position: relative; }
+.xz-radial__groups, .xz-radial__items { margin: 0; padding: 0; list-style: none; }
+.xz-radial__lines { display: none; }
+
+/* List: a heading with a coloured dot, then the items. */
+.xz-radial__groups { display: grid; gap: var(--xz-space-5); }
+.xz-radial__hub { display: flex; align-items: center; gap: var(--xz-space-2); margin: 0 0 var(--xz-space-2); font-family: var(--xz-font-display); font-size: var(--xz-font-size-sm); font-weight: var(--xz-font-weight-semibold); }
+.xz-radial__hub::before { content: ""; flex: none; width: 0.625rem; height: 0.625rem; border-radius: 50%; background: var(--xz-radial-color, var(--xz-accent-2)); }
+.xz-radial__hub > .xz-icon { display: none; }
+.xz-radial__items { display: flex; flex-wrap: wrap; gap: var(--xz-space-2); }
+.xz-radial__item { display: inline-flex; align-items: center; gap: var(--xz-space-2); min-height: 2.25rem; padding: var(--xz-space-1) var(--xz-space-3) var(--xz-space-1) var(--xz-space-1); border: 1px solid var(--xz-border); border-radius: 999px; background: var(--xz-surface); color: var(--xz-text); font: inherit; font-size: var(--xz-font-size-sm); text-decoration: none; cursor: pointer; }
+.xz-radial__item > :is(.xz-icon, img) { flex: none; width: 1.75rem; height: 1.75rem; padding: 0.3rem; border-radius: 50%; background: color-mix(in srgb, var(--xz-radial-color, var(--xz-accent-2)) 16%, transparent); color: var(--xz-text); object-fit: cover; }
+.xz-radial__item > img { padding: 0; }
+.xz-radial__item:hover { border-color: var(--xz-radial-color, var(--xz-accent-2)); }
+
+/* Rings, set by the script in a wide space. */
+.xz-radial.is-ring { aspect-ratio: var(--xz-radial-ratio, 4 / 3); }
+.xz-radial.is-ring .xz-radial__lines { display: block; position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.xz-radial.is-ring :is(.xz-radial__groups, .xz-radial__group, .xz-radial__items, .xz-radial__items > li) { display: block; position: static; margin: 0; }
+.xz-radial.is-ring .xz-radial__hub { position: absolute; z-index: 2; translate: -50% -50%; display: grid; place-items: center; width: 3rem; height: 3rem; margin: 0; border: 1.5px solid var(--xz-radial-color); border-radius: 50%; background: var(--xz-surface); font-size: 0; }
+.xz-radial.is-ring .xz-radial__hub::before { display: none; }
+.xz-radial.is-ring .xz-radial__hub > .xz-icon { display: block; color: var(--xz-text); }
+.xz-radial.is-ring .xz-radial__hub > span { position: absolute; inset-block-start: calc(100% + 4px); padding: 0 var(--xz-space-1); border-radius: 4px; background: var(--xz-bg); font-size: var(--xz-font-size-xs); white-space: nowrap; }
+.xz-radial.is-ring .xz-radial__item { position: absolute; z-index: 1; translate: -50% -50%; justify-content: center; width: var(--xz-radial-size); height: var(--xz-radial-size); min-height: 0; padding: 0; border-color: color-mix(in srgb, var(--xz-radial-color) 55%, var(--xz-border)); transition: scale var(--xz-duration-base) var(--xz-ease-out), opacity var(--xz-duration-base) var(--xz-ease-out); }
+.xz-radial.is-ring .xz-radial__item > :is(.xz-icon, img) { width: 100%; height: 100%; padding: 22%; background: color-mix(in srgb, var(--xz-radial-color) 14%, var(--xz-surface)); }
+.xz-radial.is-ring .xz-radial__item > img { padding: 0; }
+.xz-radial--photos.is-ring .xz-radial__item, .xz-radial--photos.is-ring .xz-radial__item > img { border-radius: 4px; }
+.xz-radial.is-ring .xz-radial__label { position: absolute; inset-block-start: calc(100% + 6px); inset-inline-start: 50%; translate: -50% 0; padding: 2px var(--xz-space-2); border-radius: 4px; background: var(--xz-text); color: var(--xz-bg); font-size: var(--xz-font-size-xs); white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity var(--xz-duration-fast) var(--xz-ease-out); }
+.xz-radial.is-ring .xz-radial__item.is-lit { z-index: 3; scale: 1.5; }
+.xz-radial.is-ring .xz-radial__item.is-lit .xz-radial__label { opacity: 1; scale: 0.667; transform-origin: top center; }
+.xz-radial__line { fill: none; stroke-width: 1; opacity: 0.55; vector-effect: non-scaling-stroke; transition: opacity var(--xz-duration-base) var(--xz-ease-out), stroke-width var(--xz-duration-base) var(--xz-ease-out); }
+/* One group lit: the rest fade back. */
+.xz-radial.is-focus .xz-radial__line:not(.is-near) { opacity: 0.12; }
+.xz-radial.is-focus .xz-radial__line.is-near { opacity: 0.9; }
+.xz-radial.is-focus .xz-radial__line.is-lit { stroke-width: 2.5; opacity: 1; }
+.xz-radial.is-ring.is-focus .xz-radial__group:not(.is-lit) .xz-radial__item { opacity: 0.35; }
+
+/* Items pop in from the middle outwards and the lines draw in, the first time the map is seen. */
+@media (prefers-reduced-motion: no-preference) {
+  .xz-radial.is-ring.is-armed .xz-radial__item { transition: scale var(--xz-duration-slow) var(--xz-ease-out) calc(min(var(--xz-i, 0), 60) * 14ms), opacity var(--xz-duration-slow) var(--xz-ease-out) calc(min(var(--xz-i, 0), 60) * 14ms); }
+  .xz-radial.is-ring.is-armed:not(.is-seen) .xz-radial__item { opacity: 0; scale: 0.4; }
+  .xz-radial.is-ring.is-armed .xz-radial__line { stroke-dasharray: 100; transition: stroke-dashoffset 700ms var(--xz-ease-out) calc(min(var(--xz-i, 0), 60) * 14ms), opacity var(--xz-duration-base) var(--xz-ease-out); }
+  .xz-radial.is-ring.is-armed:not(.is-seen) .xz-radial__line { stroke-dashoffset: 100; }
+  [data-xz-motion="off"] .xz-radial.is-armed:not(.is-seen) .xz-radial__item { opacity: 1; scale: none; transition: none; }
+  [data-xz-motion="off"] .xz-radial.is-armed .xz-radial__line { stroke-dashoffset: 0; transition: none; }
+}

@@ -1,0 +1,11 @@
+/* Section heading: an eyebrow, a title and a short text. --split puts the title on the left and the text on the
+   right in a wide space, stacked in a narrow one; --center centres it all. */
+.xz-section-head { display: grid; gap: var(--xz-space-4); margin-block-end: var(--xz-space-10); }
+.xz-section-head > :is(h1, h2, h3, p) { margin: 0; }
+.xz-section-head__text { max-width: 38rem; color: var(--xz-text-muted); font-size: var(--xz-font-size-lg); line-height: var(--xz-line-height-relaxed); text-wrap: pretty; }
+.xz-section-head--center { justify-items: center; text-align: center; }
+@media (min-width: 768px) {
+  .xz-section-head--split { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); column-gap: var(--xz-space-12); align-items: start; }
+  .xz-section-head--split > :not(.xz-section-head__text) { grid-column: 1; }
+  .xz-section-head--split > .xz-section-head__text { grid-column: 2; grid-row: 1 / span 3; align-self: end; }
+}

@@ -126,6 +126,23 @@
     <p class="xz-h4" lang="ta">உங்கள் பாடத்தைத் தொடங்குங்கள்</p>
     <p class="xz-h4" lang="kn">ನಿಮ್ಮ ಕೋರ್ಸ್ ಪ್ರಾರಂಭಿಸಿ</p>
   </div>
+  <h3 id="typography--editorial">Editorial heading</h3>
+  <p>For a launch page or a magazine-style section: a large serif title. <code class="xz-code">em</code> sets a word in italic and <code class="xz-code">xz-editorial__accent</code> colours one line. The serif comes from <code class="xz-code">--xz-font-serif</code>: Fraunces when your project loads it, otherwise the system serif (Georgia, Iowan Old Style or Times). The kit itself ships no serif file, so it adds nothing to the download unless you add one.</p>
+  <div class="doc-example" data-layout="stack">
+    <h2 class="xz-editorial">Every parcel,<span class="xz-editorial__accent">tracked to the <em>door.</em></span></h2>
+    <h2 class="xz-editorial xz-editorial--md">Clinic visits that start <em>on time.</em></h2>
+  </div>
+  <div class="doc-table-wrap"><table class="doc-table">
+    <thead><tr><th>Class or variable</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td><code>xz-editorial</code></td><td>The large serif title, from 2.75rem on phones to 6.5rem on wide screens, balanced across its lines.</td></tr>
+      <tr><td><code>xz-editorial--md</code></td><td>A smaller one, for section titles.</td></tr>
+      <tr><td><code>xz-editorial__accent</code></td><td>A line in the brand text colour, on its own line.</td></tr>
+      <tr><td><code>xz-serif</code></td><td>The serif on any other text, such as a pull quote.</td></tr>
+      <tr><td><code>--xz-font-serif</code></td><td>The serif stack. Set it to your own serif, or load Fraunces (SIL Open Font License) as <code>"Fraunces Variable"</code>.</td></tr>
+    </tbody>
+  </table></div>
+  <p>Use it for one or two titles on a page; body text, buttons and forms stay in Space Grotesk.</p>
   <h3 id="typography--long-text">Long text</h3>
   <p>Put <code class="xz-code">xz-prose</code> around articles, help pages, lesson notes and the HTML saved by the rich text editor. Headings, lists, quotes, code, tables and images get the kit's spacing and type, and lines stop at a comfortable 68 characters. Kit components inside still look like themselves; add <code class="xz-code">xz-not-prose</code> to a part that should be left alone.</p>
   <div class="doc-example" data-layout="block">

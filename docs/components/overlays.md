@@ -82,6 +82,42 @@ Modals and drawers are native `dialog` elements: focus is kept inside, Escape cl
 </dialog>
 ```
 
+## Welcome dialog
+
+A dialog for someone's first visit, with a short welcome and a few places to start. With `data-xz-welcome` it opens by itself the first time and not again once closed. This one opens from the button, so it does not interrupt the page.
+
+```html
+<button class="xz-btn" type="button" data-xz-open="#ov-welcome"><i data-xz-icon="sparkles" data-size="sm"></i>Show the welcome</button>
+<dialog class="xz-modal xz-welcome" id="ov-welcome" aria-labelledby="ov-welcome-title">
+  <div class="xz-modal__header">
+    <h3 class="xz-modal__title" id="ov-welcome-title">Welcome to your store dashboard</h3>
+    <button class="xz-btn xz-btn--ghost xz-btn--icon xz-btn--sm xz-modal__close" type="button" data-xz-close aria-label="Close"><i data-xz-icon="x" data-size="sm"></i></button>
+  </div>
+  <div class="xz-modal__body">
+    <p class="xz-welcome__intro">Everything for your shop is here. Pick one place to start; you can come back to the rest later.</p>
+    <ul class="xz-welcome__starts">
+      <li><button class="xz-welcome__start" type="button" data-xz-close="products"><i data-xz-icon="package"></i><strong>Add a product</strong><span>Name, price and photos.</span></button></li>
+      <li><button class="xz-welcome__start" type="button" data-xz-close="payments"><i data-xz-icon="credit-card"></i><strong>Take payments</strong><span>UPI, cards and cash on delivery.</span></button></li>
+      <li><button class="xz-welcome__start" type="button" data-xz-close="team"><i data-xz-icon="users"></i><strong>Invite your team</strong><span>Give each person their own login.</span></button></li>
+    </ul>
+  </div>
+  <div class="xz-modal__footer" style="justify-content: space-between">
+    <label class="xz-check"><input type="checkbox" data-xz-welcome-keep><span>Show this next time</span></label>
+    <button class="xz-btn" type="button" data-xz-close>Skip for now</button>
+  </div>
+</dialog>
+```
+
+| Class or attribute | What it does |
+| --- | --- |
+| `xz-welcome` | On an `xz-modal` dialog. Parts: `__intro`, `__starts` (a list) and `__start` (a link or button card with an icon, `strong` and `span`). |
+| `data-xz-welcome="name"` | Opens the dialog by itself on the first visit. Closing it remembers the name on this device. |
+| `data-xz-welcome-keep` | On a checkbox: when ticked, the dialog opens again next time. |
+| `data-xz-close="value"` | On a start button: closes the dialog and leaves the value in `dialog.returnValue`, so your script can open that step. |
+| `Xsenze.welcome.reset(name)` | Forgets it, so it opens again on the next visit. |
+
+- **Use it sparingly:** one welcome for a whole product, never on every page. Keep it skippable and keep every start reachable from the page itself.
+
 ## Alert dialog
 
 Ask before a step that is hard to undo. Name the thing and say what is lost. `role="alertdialog"` tells screen readers it needs an answer, `data-xz-static` stops a stray click on the backdrop from closing it, and the safe button comes first so it gets the focus. Escape answers with the safe choice.

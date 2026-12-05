@@ -6,7 +6,7 @@
 //                                        tree, editor, swipe and pull), with their own stylesheet from src/css/apps
 //   dist/xsenze-icons.*, dist/icons/     optional: every Lucide icon, as one script and as SVG files
 //   dist/xsenze-india.*                  optional: ID fields, address from PIN, UPI payment and GST invoice (src/css/india, src/js/india)
-//   dist/xsenze-data.*                   optional: data grid, lists and boards in order, Gantt and org chart (src/css/data, src/js/data)
+//   dist/xsenze-data.*                   optional: data grid, lists and boards in order, Gantt, org chart, path diagram, radial map (src/css/data, src/js/data)
 //   dist/xsenze-tools.css, .min.css      optional: the tools pack styles (src/css/tools)
 //   dist/xsenze-tools.js, .min.js, .esm  optional: the tools pack behaviours (src/js/tools)
 //   dist/xsenze-fx.css, .min.css         optional: the effects pack styles (src/css/fx)

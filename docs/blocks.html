@@ -42,7 +42,7 @@
       <tr><td><a href="#progress">Scroll progress</a></td><td>one</td><td>0 to 100%</td></tr>
       <tr><td><a href="#tabs-expand">Expanding tabs</a></td><td>expands at <code>md</code>, <code>lg</code>, <code>xl</code></td><td>tabs, stacked</td></tr>
       <tr><td>Hero</td><td><a href="#hero-block">Hero</a></td><td>centred, <code>--split</code></td><td>loading in</td></tr>
-      <tr><td rowspan="9">Content</td><td><a href="#band">Band</a></td><td><code>--muted</code>, <code>--tight</code>, <code>--ruled</code>, any <code>data-theme</code></td><td>opening (with Curtain)</td></tr>
+      <tr><td rowspan="10">Content</td><td><a href="#band">Band</a></td><td><code>--muted</code>, <code>--tight</code>, <code>--ruled</code>, any <code>data-theme</code></td><td>opening (with Curtain)</td></tr>
       <tr><td><a href="#eyebrow">Eyebrow</a></td><td>with dot, links, separators</td><td>link hover, focus</td></tr>
       <tr><td><a href="#feature">Feature row</a></td><td><code>--flip</code></td><td>revealing</td></tr>
       <tr><td><a href="#window">Window</a></td><td><code>--raised</code></td><td>with or without status</td></tr>
@@ -51,18 +51,21 @@
       <tr><td><a href="#command">Command</a></td><td><code>--sm</code>, <code>--lg</code>, <code>--wrap</code>, dark</td><td>copied, failed</td></tr>
       <tr><td><a href="#marquee">Marquee</a></td><td><code>--plain</code>, <code>--reverse</code></td><td>moving, paused, still</td></tr>
       <tr><td><a href="#facts">Facts</a></td><td><code>--marker</code>, <code>--center</code></td><td>none</td></tr>
-      <tr><td>Forms</td><td><a href="#copy">Copy button</a></td><td>text, target, inside a command</td><td>idle, copied, failed</td></tr>
-      <tr><td rowspan="3">Data display</td><td><a href="#flow">Flow</a></td><td>pointer only, <code>auto</code></td><td>idle, route lit</td></tr>
+      <tr><td><a href="#section-head">Section heading</a></td><td><code>--split</code>, <code>--center</code></td><td>none</td></tr>
+      <tr><td rowspan="2">Forms</td><td><a href="#copy">Copy button</a></td><td>text, target, inside a command</td><td>idle, copied, failed</td></tr>
+      <tr><td><a href="#signup">Sign-up</a></td><td>stacked, <code>--inline</code></td><td>ready, sending, done, failed</td></tr>
+      <tr><td rowspan="3">Data display</td><td><a href="#flow">Flow</a></td><td>pointer only, <code>auto</code>, <code>--down</code>, <code>--dashed</code>, <code>--grow</code>, <code>--glow</code></td><td>idle, route lit, paused</td></tr>
       <tr><td><a href="#compare">Compare</a></td><td>still, played</td><td>arriving, done, pick</td></tr>
       <tr><td><a href="#ledger">Ledger</a></td><td>still, played</td><td>before, struck</td></tr>
       <tr><td>Footer</td><td><a href="#footer-block">Footer brand and wordmark</a></td><td>light, dark</td><td>none</td></tr>
-      <tr><td rowspan="10">Motion</td><td><a href="#motion-button">Motion button</a></td><td>icon, text</td><td>on, off</td></tr>
+      <tr><td rowspan="11">Motion</td><td><a href="#motion-button">Motion button</a></td><td>icon, text</td><td>on, off</td></tr>
+      <tr><td><a href="#pause">Pause button</a></td><td>inline, <code>--corner</code></td><td>playing, paused, hidden</td></tr>
       <tr><td><a href="#reveal">Reveal</a></td><td>on load, on scroll, staggered</td><td>waiting, revealing, shown</td></tr>
       <tr><td><a href="#rotator">Rotator</a></td><td>coloured, <code>--plain</code>, with caret</td><td>rolling, paused</td></tr>
       <tr><td><a href="#typewriter">Typewriter</a></td><td>on load, on scroll</td><td>typing, typed</td></tr>
       <tr><td><a href="#sequence">Sequence</a></td><td>once, looping</td><td>armed, step in, done</td></tr>
       <tr><td><a href="#beam">Beam</a></td><td>on hover, <code>--always</code></td><td>off, travelling, still</td></tr>
-      <tr><td><a href="#dotfield">Dot field</a></td><td><code>--even</code>, <code>--fine</code></td><td>drifting, lit by the pointer</td></tr>
+      <tr><td><a href="#dotfield">Dot field</a></td><td><code>--even</code>, <code>--fine</code>; still <code>xz-dotgrid</code></td><td>drifting, lit by the pointer</td></tr>
       <tr><td><a href="#layers">Layers</a></td><td>2 to 12 plates</td><td>wave, tilted</td></tr>
       <tr><td><a href="#depth">Depth</a></td><td>strength 0.2 to 2</td><td>flat, tipped</td></tr>
       <tr><td><a href="#curtain">Curtain</a></td><td>one</td><td>closed to open</td></tr>
@@ -348,6 +351,17 @@
     <ul class="xz-facts xz-facts--marker"><li>priced per message</li><li>delivery speed measured daily</li></ul>
   </div>
   <p><code class="xz-code">xz-facts--marker</code> puts a small arrow before each fact; <code class="xz-code">xz-facts--center</code> centres the row.</p>
+
+  <h3 id="section-head">Section heading</h3>
+  <p>The top of a section: an eyebrow, a title and a short text. <code class="xz-code">xz-section-head--split</code> puts the title on the left and the text on the right from 768px, and stacks them below; <code class="xz-code">--center</code> centres them.</p>
+  <div class="doc-example" data-layout="block">
+    <div class="xz-section-head xz-section-head--split" style="width: 100%; margin: 0">
+      <p class="xz-overline">For shops</p>
+      <h2 class="xz-editorial xz-editorial--md">Know what sells,<br>and why it sells.</h2>
+      <p class="xz-section-head__text">See which products bring people back, which ones they leave in the cart, and what to reorder before the weekend.</p>
+    </div>
+  </div>
+  <p>Parts: any eyebrow and title, then <code class="xz-code">xz-section-head__text</code>. The title can use any heading class, such as <code class="xz-code">xz-h2</code> or the <a class="xz-link" href="foundations/typography.html#typography--editorial">editorial heading</a>.</p>
 </section>
 
 <!-- ================= FORMS ================= -->
@@ -372,6 +386,41 @@
       <tr><td>API</td><td><code>Xsenze.copy(text)</code></td><td>Copy from your own script. Resolves to true when it worked.</td></tr>
     </tbody>
   </table></div>
+
+  <h3 id="signup">Sign-up</h3>
+  <p>An email field and a button with small print under them, for a newsletter, a waiting list or early access. While it sends, the button spins; when it is done, a thank-you message takes the field's place and receives focus; if it fails, the error shows under the field. Without the script it is a normal form that posts to its address.</p>
+  <div class="doc-example" data-layout="stack">
+    <form class="xz-signup" data-xz-signup>
+      <div class="xz-signup__row">
+        <label class="xz-sr-only" for="su-email">Email address</label>
+        <input class="xz-input" id="su-email" name="email" type="email" autocomplete="email" placeholder="Email address" required>
+        <button class="xz-btn xz-btn--primary" type="submit">Get early access</button>
+      </div>
+      <p class="xz-signup__note">One email a month about new features. Leave any time. <a href="#signup">Privacy</a></p>
+      <div class="xz-signup__done" hidden><i data-xz-icon="circle-check" data-size="lg"></i><strong>You are on the list</strong><span class="xz-small">We will write when your access is ready.</span></div>
+    </form>
+    <form class="xz-signup xz-signup--inline" data-xz-signup>
+      <div class="xz-signup__row">
+        <label class="xz-sr-only" for="su-email-2">Work email</label>
+        <input class="xz-input" id="su-email-2" name="email" type="email" autocomplete="email" placeholder="Work email" required>
+        <button class="xz-btn xz-btn--primary" type="submit">Subscribe</button>
+      </div>
+      <p class="xz-signup__note">Weekly notes on running a clinic. No spam.</p>
+      <div class="xz-signup__done" hidden><i data-xz-icon="circle-check" data-size="lg"></i><strong>Subscribed</strong><span class="xz-small">The first note arrives on Monday.</span></div>
+    </form>
+  </div>
+  <div class="doc-table-wrap"><table class="doc-table">
+    <thead><tr><th>Kind</th><th>Name</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td>Slots</td><td><code>xz-signup__row</code> <code>__note</code> <code>__done</code> <code>__error</code></td><td>The field and button; the small print; the hidden thank-you message; the error line (added by the script if missing).</td></tr>
+      <tr><td>Variant</td><td><code>xz-signup--inline</code></td><td>Field and button side by side; they stack in a narrow space.</td></tr>
+      <tr><td>Option</td><td><code>action</code>, <code>method</code></td><td>Where it sends, in the background. With no action it only shows the message, as in these demos.</td></tr>
+      <tr><td>States</td><td><code>is-busy</code>, <code>is-done</code></td><td>Sending; done.</td></tr>
+      <tr><td>Events</td><td><code>xz:signup</code>, <code>xz:signed-up</code></td><td><code>detail: { email, data }</code>. Cancel <code>xz:signup</code> to send it yourself.</td></tr>
+      <tr><td>API</td><td><code>form.xzSignup.done()</code> <code>.fail(message)</code> <code>.reset()</code></td><td>Finish a send you handled yourself, or start again.</td></tr>
+    </tbody>
+  </table></div>
+  <ul><li><strong>Accessibility:</strong> keep a label for the field, even a hidden one: the placeholder disappears as people type. Say in the small print what they will get and how to leave.</li></ul>
 </section>
 
 <!-- ================= DATA DISPLAY ================= -->
@@ -411,6 +460,23 @@
     </tbody>
   </table></div>
   <ul><li><strong>Accessibility:</strong> the lines are decoration and hidden from screen readers, so the targets' own labels must make sense without them.</li></ul>
+
+  <h4 id="flow--down">Top to bottom</h4>
+  <p><code class="xz-code">xz-flow--down</code> runs from the top, with a line branching to each target in the row below. Here the lines are dashed and march towards the targets (<code class="xz-code">--dashed</code>), the active target glows (<code class="xz-code">--glow</code>), and a pause button stops it. <code class="xz-code">--grow</code> draws solid lines in the first time the flow is seen.</p>
+  <div class="doc-example" data-layout="block">
+    <div class="xz-dotgrid" style="position: relative; width: 100%; padding: var(--xz-space-8) var(--xz-space-4)">
+      <div class="xz-flow xz-flow--down xz-flow--dashed xz-flow--glow" data-xz-flow="auto" id="flow-down-demo">
+        <div class="xz-flow__source"><div class="xz-card" data-xz-flow-anchor><div class="xz-card__body xz-row xz-row--nowrap xz-gap-3"><span class="xz-avatar" aria-hidden="true"><i data-xz-icon="receipt" data-size="sm"></i></span><span class="xz-stack xz-gap-1"><strong class="xz-card__title">New order</strong><span class="xz-mono xz-caption">#48213 · ₹2,499</span></span></div></div></div>
+        <div class="xz-flow__hub"><span class="xz-avatar xz-avatar--lg" data-xz-flow-anchor aria-hidden="true"><i data-xz-icon="zap"></i></span></div>
+        <div class="xz-flow__targets">
+          <button class="xz-tile" type="button" data-xz-flow-target><i data-xz-icon="package"></i>Warehouse</button>
+          <button class="xz-tile" type="button" data-xz-flow-target><i data-xz-icon="file-text"></i>Invoice</button>
+          <button class="xz-tile" type="button" data-xz-flow-target><i data-xz-icon="message-square"></i>Customer</button>
+        </div>
+      </div>
+      <button class="xz-pause--corner" type="button" data-xz-pause="#flow-down-demo" aria-label="Pause the flow"></button>
+    </div>
+  </div>
 
   <h3 id="compare">Compare</h3>
   <p class="doc-family-note"><i data-xz-icon="layers" data-size="sm"></i><span>Compares options. To compare two pictures, use <a class="xz-link" href="components/before-after.html">Before and after</a> in Tools.</span></p>
@@ -489,6 +555,33 @@
       <tr><td>State</td><td><code>html[data-xz-motion="off"]</code></td><td>Set while paused. Use it in your own CSS to stop your own animations.</td></tr>
       <tr><td>Event</td><td><code>xz:motion</code></td><td>On <code>document</code>, <code>detail: { on }</code>.</td></tr>
       <tr><td>API</td><td><code>Xsenze.motion.enabled()</code> <code>.set(on)</code> <code>.toggle()</code></td><td>Read or change it from a script. <code>enabled()</code> is also false when the system asks for less motion.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 id="pause">Pause button</h3>
+  <p>Pauses one moving part, such as a demo, a logo row or a diagram that plays by itself, and plays it again on the next press. Anything that moves on its own for more than five seconds needs a way to stop it; use this next to the part, and the motion button for the whole page. It hides while all motion is already off.</p>
+  <div class="doc-example" data-layout="block">
+    <div style="position: relative; width: 100%; padding-block-end: var(--xz-space-10)">
+      <div class="xz-marquee" data-speed="30" id="pause-demo">
+        <ul class="xz-marquee__track" aria-label="Departments">
+          <li class="xz-marquee__item"><i data-xz-icon="package" data-size="sm"></i>Warehouse</li>
+          <li class="xz-marquee__item"><i data-xz-icon="credit-card" data-size="sm"></i>Billing</li>
+          <li class="xz-marquee__item"><i data-xz-icon="users" data-size="sm"></i>Support</li>
+          <li class="xz-marquee__item"><i data-xz-icon="chart-column" data-size="sm"></i>Reports</li>
+          <li class="xz-marquee__item"><i data-xz-icon="map-pin" data-size="sm"></i>Stores</li>
+        </ul>
+      </div>
+      <button class="xz-pause--corner" type="button" data-xz-pause="#pause-demo" aria-label="Pause the departments row"></button>
+    </div>
+  </div>
+  <div class="doc-table-wrap"><table class="doc-table">
+    <thead><tr><th>Kind</th><th>Name</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td>Option</td><td><code>data-xz-pause="#id"</code></td><td>On a button: the part it pauses. Empty, it pauses its parent. Give it an <code>aria-label</code> that names the part.</td></tr>
+      <tr><td>Variant</td><td><code>xz-pause--corner</code></td><td>Pins it to the bottom corner of a positioned parent.</td></tr>
+      <tr><td>State</td><td><code>aria-pressed</code>, <code>data-xz-paused</code></td><td>On the button: paused or not; the icon swaps to play. On the part: stops every CSS animation in it, and the marquee, rotator, sequence and flow inside it.</td></tr>
+      <tr><td>Event</td><td><code>xz:pause</code></td><td>On the part, <code>detail: { paused }</code>.</td></tr>
+      <tr><td>Your parts</td><td><code>el.xzSomething.pause()</code> and <code>.play()</code> or <code>.resume()</code></td><td>Any part that keeps such an object on its element is paused and played too.</td></tr>
     </tbody>
   </table></div>
 
@@ -578,6 +671,9 @@
   </div>
   <p>Put it as the first child of a section with <code class="xz-code">position: relative</code> and <code class="xz-code">isolation: isolate</code> (bands and the hero have both). Tune it with <code class="xz-code">--xz-dot-gap</code> (16px), <code class="xz-code">--xz-dot-size</code> (1px) and <code class="xz-code">--xz-dotfield-quiet</code> (how far down the quiet area sits, 30%). <code class="xz-code">--even</code> drops the quiet area; <code class="xz-code">--fine</code> packs the dots closer. It is hidden from screen readers and ignores touch.</p>
   <p class="doc-family-note"><i data-xz-icon="layers" data-size="sm"></i><span>To draw a photo in dots that tilt with the pointer, use its picture style, the <a class="xz-link" href="effects/dot-picture.html">dot-matrix picture</a>, on the Effects page.</span></p>
+
+  <p id="dotgrid"><code class="xz-code">xz-dotgrid</code> is the still version: a grid of small dots as a background, for diagrams and demos. <code class="xz-code">--xz-dotgrid-gap</code> sets the spacing (20px).</p>
+  <div class="doc-example" data-layout="block"><div class="xz-dotgrid" style="width: 100%; height: 8rem; border: 1px solid var(--xz-border); border-radius: var(--xz-radius-surface)"></div></div>
 
   <h3 id="layers">Layers</h3>
   <p>A stack of plates seen from above at an angle. A wave of light rises through the stack, plate by plate, and the stack leans towards the pointer. Use it as the hub of a Flow or as a hero picture.</p>

@@ -90,3 +90,27 @@ Shorten large rupee amounts to lakh (L) and crore (Cr). Say what the trend compa
 | `xz-card--muted` `--raised` `--interactive` | Grey fill. Shadow. Clickable. |
 | `xz-stat` | KPI card. Parts: `__label`, `__value`, `__meta`, `__trend` with `--up` or `--down`. |
 | `xz-stat--accent` | Brand fill. For the one number that matters most. |
+
+## Big figures
+
+A row of large numbers with a label under each and a thin line between them, for the top of a landing page or a report. It is a description list, so each number keeps its label for screen readers. On phones the numbers stack.
+
+```html
+<dl class="xz-figures">
+  <div class="xz-figures__item"><dt>Orders shipped</dt><dd>12,480</dd></div>
+  <div class="xz-figures__item"><dt>Stores</dt><dd>36</dd></div>
+  <div class="xz-figures__item"><dt>On-time delivery</dt><dd>97%</dd></div>
+</dl>
+<dl class="xz-figures xz-figures--tinted xz-figures--serif">
+  <div class="xz-figures__item"><dt>Clinics</dt><dd>5</dd></div>
+  <div class="xz-figures__item"><dt>Doctors</dt><dd>43</dd></div>
+  <div class="xz-figures__item"><dt>Visits a month</dt><dd>3,840</dd></div>
+</dl>
+```
+
+| Class | What it does |
+| --- | --- |
+| `xz-figures` | On a `dl`. Each `xz-figures__item` is a `div` with the label in `dt` and the number in `dd`; the number shows above its label. |
+| `xz-figures--tinted` | Each number takes the next chart colour. The numbers are large, so the chart colours meet the 3:1 contrast that large text needs. |
+| `xz-figures--serif` | Sets the numbers in the serif of the [editorial heading](https://xsenze-ui.vercel.app/docs/foundations/typography.html#typography--editorial). |
+| `--xz-figure-color` | On one item: its own colour. |

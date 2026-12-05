@@ -822,6 +822,7 @@
       <li class="is-here"><div class="doc-family__sample" inert><div class="xz-ring xz-ring--sm xz-ring--success" style="--xz-ring: 90">90</div></div><a class="doc-family__name xz-link" href="#charts--sparkline-and-progress-ring">Progress ring</a><span class="doc-family__where">Components › Charts</span></li>
       <li class="is-here"><div class="doc-family__sample" inert><span class="xz-sparkline" data-xz-sparkline="12 18 9 24 31 28 40" data-xz-sparkline-area></span></div><a class="doc-family__name xz-link" href="#charts--sparkline-and-progress-ring">Sparkline</a><span class="doc-family__where">Components › Charts</span></li>
       <li><div class="doc-family__sample" inert><span class="xz-readout xz-readout--sm" data-xz-readout>12:30</span></div><a class="doc-family__name xz-link" href="#readouts--readout">Readout</a><span class="doc-family__where">Tools</span></li>
+      <li class="is-here"><div class="doc-family__sample" inert><dl class="xz-figures"><div class="xz-figures__item" style="padding: 0"><dt>Stores</dt><dd style="font-size: var(--xz-font-size-2xl)">36</dd></div></dl></div><a class="doc-family__name xz-link" href="#cards--figures">Big figures</a><span class="doc-family__where">Components</span></li>
       <li><div class="doc-family__sample" inert><ul class="xz-facts"><li><b>4.8</b> rating</li></ul></div><a class="doc-family__name xz-link" href="blocks.html#facts">Facts</a><span class="doc-family__where">Blocks</span></li>
     </ul>
   </div>
@@ -906,6 +907,30 @@
       <tr><td><code>xz-card--muted</code> <code>--raised</code> <code>--interactive</code></td><td>Grey fill. Shadow. Clickable.</td></tr>
       <tr><td><code>xz-stat</code></td><td>KPI card. Parts: <code>__label</code>, <code>__value</code>, <code>__meta</code>, <code>__trend</code> with <code>--up</code> or <code>--down</code>.</td></tr>
       <tr><td><code>xz-stat--accent</code></td><td>Brand fill. For the one number that matters most.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 id="cards--figures">Big figures</h3>
+  <p>A row of large numbers with a label under each and a thin line between them, for the top of a landing page or a report. It is a description list, so each number keeps its label for screen readers. On phones the numbers stack.</p>
+  <div class="doc-example" data-layout="stack">
+    <dl class="xz-figures">
+      <div class="xz-figures__item"><dt>Orders shipped</dt><dd>12,480</dd></div>
+      <div class="xz-figures__item"><dt>Stores</dt><dd>36</dd></div>
+      <div class="xz-figures__item"><dt>On-time delivery</dt><dd>97%</dd></div>
+    </dl>
+    <dl class="xz-figures xz-figures--tinted xz-figures--serif">
+      <div class="xz-figures__item"><dt>Clinics</dt><dd>5</dd></div>
+      <div class="xz-figures__item"><dt>Doctors</dt><dd>43</dd></div>
+      <div class="xz-figures__item"><dt>Visits a month</dt><dd>3,840</dd></div>
+    </dl>
+  </div>
+  <div class="doc-table-wrap"><table class="doc-table">
+    <thead><tr><th>Class</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td><code>xz-figures</code></td><td>On a <code>dl</code>. Each <code>xz-figures__item</code> is a <code>div</code> with the label in <code>dt</code> and the number in <code>dd</code>; the number shows above its label.</td></tr>
+      <tr><td><code>xz-figures--tinted</code></td><td>Each number takes the next chart colour. The numbers are large, so the chart colours meet the 3:1 contrast that large text needs.</td></tr>
+      <tr><td><code>xz-figures--serif</code></td><td>Sets the numbers in the serif of the <a class="xz-link" href="foundations/typography.html#typography--editorial">editorial heading</a>.</td></tr>
+      <tr><td><code>--xz-figure-color</code></td><td>On one item: its own colour.</td></tr>
     </tbody>
   </table></div>
 </section>
@@ -1443,6 +1468,19 @@
       <div class="xz-navbar__actions">
         <button class="xz-btn xz-btn--ghost xz-btn--icon" type="button" aria-label="Notifications, 3 unread" data-xz-tooltip="Notifications"><i data-xz-icon="bell"></i></button>
         <span class="xz-avatar xz-avatar--sm xz-avatar--accent" role="img" aria-label="Ananya Krishnan">AK</span>
+      </div>
+    </header>
+  </div>
+
+  <h3 id="navigation--name-with-a-tag">Name with a tag</h3>
+  <p>A short word after the name, such as Beta or Labs, set small and in italic: <code class="xz-code">xz-logo__tag</code> inside the logo. Here the bar has only a sign-in link and one button, as on a launch page.</p>
+  <div class="doc-example" data-layout="block" data-flush>
+    <header class="xz-navbar xz-navbar--static">
+      <a class="xz-logo" href="#navigation">Fleetline <span class="xz-logo__tag">Beta</span></a>
+      <span class="xz-navbar__spacer"></span>
+      <div class="xz-navbar__actions">
+        <a class="xz-link" href="#navigation">Sign in</a>
+        <a class="xz-btn xz-btn--sm" href="#navigation" style="border-radius: 999px">Join the list</a>
       </div>
     </header>
   </div>
@@ -2330,6 +2368,41 @@
       </div>
     </dialog>
   </div>
+
+  <h3 id="overlays--welcome">Welcome dialog</h3>
+  <p>A dialog for someone's first visit, with a short welcome and a few places to start. With <code class="xz-code">data-xz-welcome</code> it opens by itself the first time and not again once closed. This one opens from the button, so it does not interrupt the page.</p>
+  <div class="doc-example">
+    <button class="xz-btn" type="button" data-xz-open="#ov-welcome"><i data-xz-icon="sparkles" data-size="sm"></i>Show the welcome</button>
+    <dialog class="xz-modal xz-welcome" id="ov-welcome" aria-labelledby="ov-welcome-title">
+      <div class="xz-modal__header">
+        <h3 class="xz-modal__title" id="ov-welcome-title">Welcome to your store dashboard</h3>
+        <button class="xz-btn xz-btn--ghost xz-btn--icon xz-btn--sm xz-modal__close" type="button" data-xz-close aria-label="Close"><i data-xz-icon="x" data-size="sm"></i></button>
+      </div>
+      <div class="xz-modal__body">
+        <p class="xz-welcome__intro">Everything for your shop is here. Pick one place to start; you can come back to the rest later.</p>
+        <ul class="xz-welcome__starts">
+          <li><button class="xz-welcome__start" type="button" data-xz-close="products"><i data-xz-icon="package"></i><strong>Add a product</strong><span>Name, price and photos.</span></button></li>
+          <li><button class="xz-welcome__start" type="button" data-xz-close="payments"><i data-xz-icon="credit-card"></i><strong>Take payments</strong><span>UPI, cards and cash on delivery.</span></button></li>
+          <li><button class="xz-welcome__start" type="button" data-xz-close="team"><i data-xz-icon="users"></i><strong>Invite your team</strong><span>Give each person their own login.</span></button></li>
+        </ul>
+      </div>
+      <div class="xz-modal__footer" style="justify-content: space-between">
+        <label class="xz-check"><input type="checkbox" data-xz-welcome-keep><span>Show this next time</span></label>
+        <button class="xz-btn" type="button" data-xz-close>Skip for now</button>
+      </div>
+    </dialog>
+  </div>
+  <div class="doc-table-wrap"><table class="doc-table">
+    <thead><tr><th>Class or attribute</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td><code>xz-welcome</code></td><td>On an <code>xz-modal</code> dialog. Parts: <code>__intro</code>, <code>__starts</code> (a list) and <code>__start</code> (a link or button card with an icon, <code>strong</code> and <code>span</code>).</td></tr>
+      <tr><td><code>data-xz-welcome="name"</code></td><td>Opens the dialog by itself on the first visit. Closing it remembers the name on this device.</td></tr>
+      <tr><td><code>data-xz-welcome-keep</code></td><td>On a checkbox: when ticked, the dialog opens again next time.</td></tr>
+      <tr><td><code>data-xz-close="value"</code></td><td>On a start button: closes the dialog and leaves the value in <code>dialog.returnValue</code>, so your script can open that step.</td></tr>
+      <tr><td><code>Xsenze.welcome.reset(name)</code></td><td>Forgets it, so it opens again on the next visit.</td></tr>
+    </tbody>
+  </table></div>
+  <ul><li><strong>Use it sparingly:</strong> one welcome for a whole product, never on every page. Keep it skippable and keep every start reachable from the page itself.</li></ul>
 
   <h3 id="overlays--alert-dialog">Alert dialog</h3>
   <p>Ask before a step that is hard to undo. Name the thing and say what is lost. <code class="xz-code">role="alertdialog"</code> tells screen readers it needs an answer, <code class="xz-code">data-xz-static</code> stops a stray click on the backdrop from closing it, and the safe button comes first so it gets the focus. Escape answers with the safe choice.</p>
@@ -3892,6 +3965,188 @@
     </tbody>
   </table></div>
   <p>Wide trees scroll sideways. For a large company, show one or two levels and link each card to that person's own chart.</p>
+</section>
+
+<!-- ================= PATH DIAGRAM ================= -->
+<section class="doc-section" id="path" data-doc-file="data">
+  <h2>Path diagram</h2>
+  <p>Steps from a start to a result, joined by curved lines that draw in one after another: how an order reached a customer, how a refund was approved, how a lab report came back. Write an ordered list; the script draws the lines. Without it the steps read as a numbered list, and on phones they line up down the middle.</p>
+  <div class="doc-example" data-layout="block">
+    <div class="xz-tabs" data-xz-tabs style="width: 100%">
+      <div class="xz-tabs__list" role="tablist" aria-label="Examples">
+        <button class="xz-tabs__tab" role="tab" type="button">Order</button>
+        <button class="xz-tabs__tab" role="tab" type="button">Refund</button>
+        <button class="xz-tabs__tab" role="tab" type="button">Lab report</button>
+      </div>
+      <div class="xz-tabs__panel xz-dotgrid" role="tabpanel">
+        <ol class="xz-path" data-xz-path aria-label="How order 48213 reached the customer">
+          <li><span class="xz-path__dot"><i data-xz-icon="receipt"></i></span><span class="xz-path__label">Ordered</span></li>
+          <li><span class="xz-path__tag"><i data-xz-icon="package" data-size="sm"></i>Packed · Pune hub</span></li>
+          <li class="is-current"><span class="xz-path__note">2 h ago</span><span class="xz-path__dot"><i data-xz-icon="map-pin"></i></span><span class="xz-path__label">Out for delivery</span></li>
+          <li><div class="xz-path__media"><div style="padding: var(--xz-space-3)"><strong class="xz-small">Delivered</strong><div class="xz-caption">Expected by 6 pm</div></div></div></li>
+        </ol>
+      </div>
+      <div class="xz-tabs__panel xz-dotgrid" role="tabpanel">
+        <ol class="xz-path xz-path--dashed" data-xz-path aria-label="How a refund is approved">
+          <li><span class="xz-path__dot"><i data-xz-icon="rotate-ccw"></i></span><span class="xz-path__label">Return asked</span></li>
+          <li><span class="xz-path__tag"><i data-xz-icon="search" data-size="sm"></i>Checked by the store</span></li>
+          <li><span class="xz-path__tag"><i data-xz-icon="badge-check" data-size="sm"></i>Approved by finance</span></li>
+          <li><span class="xz-path__dot"><i data-xz-icon="wallet"></i></span><span class="xz-path__label">₹2,499 back to UPI</span></li>
+        </ol>
+      </div>
+      <div class="xz-tabs__panel xz-dotgrid" role="tabpanel">
+        <ol class="xz-path xz-path--straight" data-xz-path aria-label="How a blood test report comes back">
+          <li><span class="xz-path__dot"><i data-xz-icon="calendar"></i></span><span class="xz-path__label">Sample taken</span></li>
+          <li><span class="xz-path__tag"><i data-xz-icon="clipboard-list" data-size="sm"></i>Tested · 14 values</span></li>
+          <li><span class="xz-path__dot"><i data-xz-icon="file-text"></i></span><span class="xz-path__label">Report signed by the doctor</span></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+  <div class="doc-table-wrap"><table class="doc-table">
+    <thead><tr><th>Class or attribute</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td><code>xz-path</code> + <code>data-xz-path</code></td><td>On an <code>ol</code> with an <code>aria-label</code>. One <code>li</code> per step.</td></tr>
+      <tr><td><code>xz-path__dot</code> <code>__tag</code> <code>__media</code></td><td>What a step shows: a round icon (<code>__dot--lg</code> is larger), a small boxed label, or a picture or small card. The lines join these.</td></tr>
+      <tr><td><code>xz-path__label</code> <code>__note</code></td><td>Text under the step, and a small note beside it (under it on phones).</td></tr>
+      <tr><td><code>li.is-current</code></td><td>Tints the step where things are now. Say it in words too, as in "Out for delivery".</td></tr>
+      <tr><td><code>xz-path--straight</code> <code>--dashed</code></td><td>Every step in the middle; dashed lines.</td></tr>
+      <tr><td><code>--xz-path-x</code> <code>--xz-path-color</code> <code>--xz-path-gap</code></td><td>On a step: where it sits across (50% is the middle). On the list: the line colour and the space between steps.</td></tr>
+      <tr><td><code>el.xzPath.redraw()</code> <code>.replay()</code></td><td>Draw the lines again after changing the steps; play the drawing again. It replays by itself when its tab is opened.</td></tr>
+    </tbody>
+  </table></div>
+  <ul><li><strong>Accessibility:</strong> the lines are decoration. The order of the list carries the meaning, so write each step so it reads well on its own.</li></ul>
+</section>
+
+<!-- ================= RADIAL MAP ================= -->
+<section class="doc-section" id="radial-map" data-doc-file="data">
+  <h2>Radial map</h2>
+  <p>Many items in a few groups, set in rings around a middle, each group in its own slice and colour and joined to its hub by curved lines: the apps a store connects to, the skills in a team, the products in a catalogue. Point at or focus an item to enlarge it, see its name and light its group. In a narrow space, and without the script, it is a list of groups with their items as chips.</p>
+  <div class="doc-example" data-layout="block">
+    <div class="xz-radial xz-dotgrid" data-xz-radial id="radial-demo" style="width: 100%">
+      <ul class="xz-radial__groups" aria-label="What the store connects to">
+        <li class="xz-radial__group">
+          <h3 class="xz-radial__hub"><i data-xz-icon="credit-card"></i><span>Payments</span></h3>
+          <ul class="xz-radial__items">
+            <li><a class="xz-radial__item" href="#radial-map"><i data-xz-icon="smartphone"></i><span class="xz-radial__label">UPI</span></a></li>
+            <li><a class="xz-radial__item" href="#radial-map"><i data-xz-icon="credit-card"></i><span class="xz-radial__label">Cards</span></a></li>
+            <li><a class="xz-radial__item" href="#radial-map"><i data-xz-icon="building-2"></i><span class="xz-radial__label">Net banking</span></a></li>
+            <li><a class="xz-radial__item" href="#radial-map"><i data-xz-icon="wallet"></i><span class="xz-radial__label">Wallets</span></a></li>
+            <li><a class="xz-radial__item" href="#radial-map"><i data-xz-icon="calendar-range"></i><span class="xz-radial__label">Pay later</span></a></li>
+            <li><a class="xz-radial__item" href="#radial-map"><i data-xz-icon="indian-rupee"></i><span class="xz-radial__label">Cash on delivery</span></a></li>
+            <li><a class="xz-radial__item" href="#radial-map"><i data-xz-icon="receipt"></i><span class="xz-radial__label">Payment links</span></a></li>
+          </ul>
+        </li>
+        <li class="xz-radial__group">
+          <h3 class="xz-radial__hub"><i data-xz-icon="package"></i><span>Shipping</span></h3>
+          <ul class="xz-radial__items">
+            <li><a class="xz-radial__item" href="#radial-map"><i data-xz-icon="package"></i><span class="xz-radial__label">Courier</span></a></li>
+            <li><a class="xz-radial__item" href="#radial-map"><i data-xz-icon="zap"></i><span class="xz-radial__label">Same day</span></a></li>
+            <li><a class="xz-radial__item" href="#radial-map"><i data-xz-icon="map-pin"></i><span class="xz-radial__label">Pickup points</span></a></li>
+            <li><a class="xz-radial__item" href="#radial-map"><i data-xz-icon="rotate-ccw"></i><span class="xz-radial__label">Returns</span></a></li>
+            <li><a class="xz-radial__item" href="#radial-map"><i data-xz-icon="printer"></i><span class="xz-radial__label">Labels</span></a></li>
+            <li><a class="xz-radial__item" href="#radial-map"><i data-xz-icon="globe"></i><span class="xz-radial__label">Abroad</span></a></li>
+          </ul>
+        </li>
+        <li class="xz-radial__group">
+          <h3 class="xz-radial__hub"><i data-xz-icon="message-square"></i><span>Messages</span></h3>
+          <ul class="xz-radial__items">
+            <li><a class="xz-radial__item" href="#radial-map"><i data-xz-icon="mail"></i><span class="xz-radial__label">Email</span></a></li>
+            <li><a class="xz-radial__item" href="#radial-map"><i data-xz-icon="message-square"></i><span class="xz-radial__label">SMS</span></a></li>
+            <li><a class="xz-radial__item" href="#radial-map"><i data-xz-icon="send"></i><span class="xz-radial__label">Chat apps</span></a></li>
+            <li><a class="xz-radial__item" href="#radial-map"><i data-xz-icon="bell"></i><span class="xz-radial__label">Push</span></a></li>
+            <li><a class="xz-radial__item" href="#radial-map"><i data-xz-icon="phone"></i><span class="xz-radial__label">Calls</span></a></li>
+          </ul>
+        </li>
+        <li class="xz-radial__group">
+          <h3 class="xz-radial__hub"><i data-xz-icon="file-text"></i><span>Accounts</span></h3>
+          <ul class="xz-radial__items">
+            <li><a class="xz-radial__item" href="#radial-map"><i data-xz-icon="receipt"></i><span class="xz-radial__label">Invoices</span></a></li>
+            <li><a class="xz-radial__item" href="#radial-map"><i data-xz-icon="file-text"></i><span class="xz-radial__label">GST returns</span></a></li>
+            <li><a class="xz-radial__item" href="#radial-map"><i data-xz-icon="users"></i><span class="xz-radial__label">Payroll</span></a></li>
+            <li><a class="xz-radial__item" href="#radial-map"><i data-xz-icon="table-2"></i><span class="xz-radial__label">Ledger</span></a></li>
+            <li><a class="xz-radial__item" href="#radial-map"><i data-xz-icon="briefcase"></i><span class="xz-radial__label">Expenses</span></a></li>
+          </ul>
+        </li>
+        <li class="xz-radial__group">
+          <h3 class="xz-radial__hub"><i data-xz-icon="chart-column"></i><span>Reports</span></h3>
+          <ul class="xz-radial__items">
+            <li><a class="xz-radial__item" href="#radial-map"><i data-xz-icon="layout-dashboard"></i><span class="xz-radial__label">Dashboards</span></a></li>
+            <li><a class="xz-radial__item" href="#radial-map"><i data-xz-icon="filter"></i><span class="xz-radial__label">Funnels</span></a></li>
+            <li><a class="xz-radial__item" href="#radial-map"><i data-xz-icon="chart-line"></i><span class="xz-radial__label">Trends</span></a></li>
+            <li><a class="xz-radial__item" href="#radial-map"><i data-xz-icon="download"></i><span class="xz-radial__label">Exports</span></a></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+  <div class="doc-table-wrap"><table class="doc-table">
+    <thead><tr><th>Class or attribute</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td><code>xz-radial</code> + <code>data-xz-radial</code></td><td>The map. Inside, <code>ul.xz-radial__groups</code> with an <code>aria-label</code>, one <code>li.xz-radial__group</code> per group.</td></tr>
+      <tr><td><code>xz-radial__hub</code></td><td>The group's heading, with an icon and its name in a <code>span</code>. In rings it becomes a round badge near the middle.</td></tr>
+      <tr><td><code>xz-radial__item</code> + <code>__label</code></td><td>A link or button per item, with an icon or a picture and its name. In rings the name shows when the item is pointed at or focused.</td></tr>
+      <tr><td><code>--xz-radial-color</code></td><td>On a group: its colour. By default groups take the chart colours in order.</td></tr>
+      <tr><td><code>xz-radial--photos</code></td><td>Square items, for pictures.</td></tr>
+      <tr><td><code>data-xz-radial-min</code> <code>--xz-radial-size</code> <code>--xz-radial-ratio</code></td><td>The width in pixels from which it shows rings (560); the item size (2.5rem); the map's shape (4 / 3).</td></tr>
+      <tr><td><code>is-ring</code> <code>is-lit</code> <code>is-focus</code></td><td>States the script sets: in rings; the lit item and group; one group lit while the rest fade back.</td></tr>
+      <tr><td><code>xz:radial</code></td><td>Fires when an item or hub is lit, with <code>{ group, item }</code>.</td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li><strong>Size:</strong> it reads well with 3 to 8 groups and up to about 60 items. For more, link each hub to its own page.</li>
+    <li><strong>Accessibility:</strong> keyboards reach every item in list order, group by group. The lines and colours repeat what the headings already say.</li>
+  </ul>
+</section>
+
+<!-- ================= TOOLBAR ================= -->
+<section class="doc-section" id="toolbar">
+  <h2>Toolbar</h2>
+  <p>The controls over a canvas, a board or a gallery, in groups split by thin lines: how to arrange, how close, what to show, and what to do with a selection. A live count says how many items the filters leave, and an empty state offers to clear them. It wraps on narrow screens.</p>
+  <div class="doc-example" data-layout="block">
+    <div class="xz-stack xz-gap-3" style="width: 100%">
+      <div class="xz-toolbar" role="toolbar" aria-label="Product photos">
+        <div class="xz-toolbar__group">
+          <label class="xz-toolbar__label" for="tb-arrange">Arrange</label>
+          <select class="xz-select xz-select--sm" id="tb-arrange"><option>Natural</option><option>Spread out</option><option>Newest first</option><option>By category</option></select>
+        </div>
+        <div class="xz-toolbar__group">
+          <label class="xz-toolbar__label" for="tb-space">Spacing</label>
+          <input type="range" class="xz-slider" id="tb-space" min="50" max="150" value="100" step="10">
+          <output class="xz-toolbar__count" for="tb-space">100%</output>
+        </div>
+        <div class="xz-toolbar__group">
+          <button class="xz-btn xz-btn--sm xz-btn--ghost" type="button"><i data-xz-icon="rotate-ccw" data-size="sm"></i>Reset</button>
+        </div>
+        <span class="xz-toolbar__spacer"></span>
+        <div class="xz-toolbar__group">
+          <span class="xz-toolbar__count" aria-live="polite"><b>18</b> of 40 photos</span>
+        </div>
+        <div class="xz-toolbar__group">
+          <button class="xz-btn xz-btn--sm" type="button" aria-pressed="false">Select</button>
+          <button class="xz-btn xz-btn--sm" type="button" aria-pressed="true">Compare</button>
+          <button class="xz-btn xz-btn--sm xz-btn--ghost xz-btn--icon" type="button" aria-label="Details" data-xz-tooltip="Details"><i data-xz-icon="info" data-size="sm"></i></button>
+        </div>
+      </div>
+      <div class="xz-empty" style="border: 1px dashed var(--xz-border); border-radius: var(--xz-radius-surface)">
+        <div class="xz-empty__icon"><i data-xz-icon="search" data-size="lg"></i></div>
+        <h3 class="xz-empty__title">No photos match</h3>
+        <p class="xz-empty__text">Try another word or category, or go back to every photo.</p>
+        <div class="xz-empty__actions"><button class="xz-btn xz-btn--sm" type="button">Clear filters</button></div>
+      </div>
+    </div>
+  </div>
+  <div class="doc-table-wrap"><table class="doc-table">
+    <thead><tr><th>Class</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td><code>xz-toolbar</code></td><td>The bar. Give it <code>role="toolbar"</code> and an <code>aria-label</code>.</td></tr>
+      <tr><td><code>xz-toolbar__group</code></td><td>A group of related controls; a thin line separates it from the one before.</td></tr>
+      <tr><td><code>xz-toolbar__label</code></td><td>A short label for the control beside it. Use a real <code>label</code> with <code>for</code>.</td></tr>
+      <tr><td><code>xz-toolbar__count</code></td><td>A result count or value in small mono figures. Put <code>aria-live="polite"</code> on a count that changes.</td></tr>
+      <tr><td><code>xz-toolbar__spacer</code></td><td>Pushes the groups after it to the end.</td></tr>
+    </tbody>
+  </table></div>
+  <ul><li><strong>Buttons that stay on</strong> use <code>aria-pressed</code>, as Compare does here. Each control keeps its own keys: arrows move the slider, so Tab moves between controls.</li></ul>
 </section>
 
 <!-- ================= FAMILY: MEDIA ================= -->

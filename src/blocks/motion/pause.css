@@ -1,0 +1,10 @@
+/* Pause button for one moving part. While pressed, the part carries data-xz-paused and every CSS animation in it
+   stops where it is. --corner pins the button to the bottom corner of a positioned parent. */
+.xz-pause { display: inline-grid; place-items: center; flex: none; width: 2.25rem; height: 2.25rem; padding: 0; border: 1px solid var(--xz-border); border-radius: 999px; background: color-mix(in srgb, var(--xz-surface) 88%, transparent); color: var(--xz-text); cursor: pointer; transition: background var(--xz-duration-fast) var(--xz-ease-out); }
+.xz-pause:hover { background: var(--xz-surface-2); }
+.xz-pause[aria-pressed="true"] { color: var(--xz-accent-2-text); }
+.xz-pause--corner { position: absolute; z-index: 2; inset-block-end: var(--xz-space-3); inset-inline-end: var(--xz-space-3); }
+[data-xz-paused], [data-xz-paused] *, [data-xz-paused] *::before, [data-xz-paused] *::after { animation-play-state: paused !important; }
+/* Nothing to pause when all motion is already off. */
+[data-xz-motion="off"] .xz-pause { display: none; }
+@media (prefers-reduced-motion: reduce) { .xz-pause { display: none; } }

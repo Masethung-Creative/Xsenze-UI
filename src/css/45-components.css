@@ -282,3 +282,16 @@
   .xz-player__bar { gap: 2px; padding-inline: var(--xz-space-1); }
 }
 @media (pointer: coarse) { .xz-player__btn { min-width: var(--xz-control-touch); height: var(--xz-control-touch); } }
+
+/* Toolbar: the controls over a canvas, board or gallery, in groups split by thin lines.
+   __count is a live result count; __spacer pushes the groups after it to the end. On narrow screens it wraps. */
+.xz-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--xz-space-2); padding: var(--xz-space-2); border: 1px solid var(--xz-border); border-radius: var(--xz-radius-control); background: var(--xz-surface); }
+.xz-toolbar__group { display: flex; flex-wrap: wrap; align-items: center; gap: var(--xz-space-2); }
+.xz-toolbar__group + .xz-toolbar__group { padding-inline-start: var(--xz-space-2); border-inline-start: 1px solid var(--xz-border); }
+.xz-toolbar__spacer { flex: 1 1 0; }
+.xz-toolbar__spacer + .xz-toolbar__group { border-inline-start: 0; padding-inline-start: 0; }
+.xz-toolbar__label { color: var(--xz-text-muted); font-size: var(--xz-font-size-xs); white-space: nowrap; }
+.xz-toolbar__count { color: var(--xz-text-muted); font-family: var(--xz-font-mono); font-size: var(--xz-font-size-xs); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.xz-toolbar__count b { color: var(--xz-text); font-weight: var(--xz-font-weight-semibold); }
+.xz-toolbar :is(.xz-select, .xz-input) { width: auto; }
+.xz-toolbar input[type="range"] { width: 7rem; }

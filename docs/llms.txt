@@ -128,6 +128,9 @@ The same parts are JSON files in the registry (https://cdn.jsdelivr.net/gh/Maset
 - [Board and lists in order](https://xsenze-ui.vercel.app/docs/components/board.md): Cards in columns to move from stage to stage, such as enquiries from "To call" to "Enrolled", and lists to put in order, such as the lessons of a course. (Data file)
 - [Gantt chart](https://xsenze-ui.vercel.app/docs/components/gantt.md): Tasks on a time line: when each starts and ends, how much is done, which task waits for which, and where today falls. (Data file)
 - [Org chart](https://xsenze-ui.vercel.app/docs/components/org-chart.md): Who reports to whom, as a tree of cards from the top down. (Data file)
+- [Path diagram](https://xsenze-ui.vercel.app/docs/components/path.md): Steps from a start to a result, joined by curved lines that draw in one after another: how an order reached a customer, how a refund was approved, how a lab report came back. (Data file)
+- [Radial map](https://xsenze-ui.vercel.app/docs/components/radial-map.md): Many items in a few groups, set in rings around a middle, each group in its own slice and colour and joined to its hub by curved lines: the apps a store connects to, the skills in a team, the products in a catalogue. (Data file)
+- [Toolbar](https://xsenze-ui.vercel.app/docs/components/toolbar.md): The controls over a canvas, a board or a gallery, in groups split by thin lines: how to arrange, how close, what to show, and what to do with a selection.
 
 ### Media
 

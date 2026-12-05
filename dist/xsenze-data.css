@@ -167,3 +167,95 @@
   .xz-org__toggle { position: static; grid-column: 3; grid-row: 1 / span 2; translate: none; }
   .xz-org__card:has(.xz-org__toggle) { grid-template-columns: auto minmax(0, 1fr) auto; }
 }
+
+/* ---- data/path ---- */
+/* Path diagram: steps from a start to a result, joined by curved lines. Steps sit a little left and right of the
+   middle in turn; --xz-path-x on a step sets its own place (50% is the middle). --straight keeps every step in the
+   middle; --dashed draws dashed lines. Put it on an xz-dotgrid for a drawing-board look. */
+.xz-path { --xz-path-color: var(--xz-accent-2); position: relative; display: grid; gap: var(--xz-path-gap, 2.75rem); margin: 0; padding: var(--xz-space-6) var(--xz-space-4); list-style: none; }
+.xz-path > li { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: var(--xz-space-2); justify-self: center; max-width: min(100%, 22rem); inset-inline-start: calc(var(--xz-path-x, 50%) - 50%); text-align: center; }
+.xz-path:not(.xz-path--straight) > li:nth-child(4n + 1) { --xz-path-x: 58%; }
+.xz-path:not(.xz-path--straight) > li:nth-child(4n + 2) { --xz-path-x: 42%; }
+.xz-path:not(.xz-path--straight) > li:nth-child(4n + 3) { --xz-path-x: 60%; }
+.xz-path:not(.xz-path--straight) > li:nth-child(4n + 4) { --xz-path-x: 44%; }
+.xz-path__lines { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.xz-path__line { fill: none; stroke: var(--xz-path-color); stroke-width: 1.5; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.xz-path--dashed .xz-path__line { stroke-dasharray: 4 5; }
+
+/* Steps. */
+.xz-path__dot { display: grid; place-items: center; width: 3.25rem; height: 3.25rem; border: 1.5px solid var(--xz-path-color); border-radius: 50%; background: var(--xz-surface); color: var(--xz-text); }
+.xz-path__dot--lg { width: 4.25rem; height: 4.25rem; }
+.xz-path__tag { display: inline-flex; align-items: center; gap: var(--xz-space-2); padding: var(--xz-space-1) var(--xz-space-3); border: 1.5px solid var(--xz-path-color); border-radius: var(--xz-radius-sm, 4px); background: var(--xz-surface); font-family: var(--xz-font-mono); font-size: var(--xz-font-size-xs); white-space: nowrap; }
+.xz-path__media { display: block; width: var(--xz-path-media, 9rem); max-width: 100%; border-radius: var(--xz-radius-surface); background: var(--xz-surface); box-shadow: var(--xz-shadow-md); overflow: hidden; text-align: start; }
+.xz-path__media > img { display: block; width: 100%; height: auto; }
+.xz-path__label { font-family: var(--xz-font-display); font-size: var(--xz-font-size-sm); font-weight: var(--xz-font-weight-semibold); }
+.xz-path__note { position: absolute; inset-block-start: 1.625rem; inset-inline-end: calc(100% + var(--xz-space-3)); translate: 0 -50%; color: var(--xz-text-muted); font-family: var(--xz-font-mono); font-size: var(--xz-font-size-xs); white-space: nowrap; }
+.xz-path > li.is-current :is(.xz-path__dot, .xz-path__tag) { background: var(--xz-accent-2-soft); }
+
+/* In a narrow space every step sits in the middle and notes go under the step. */
+@media (max-width: 479px) {
+  .xz-path > li { --xz-path-x: 50% !important; }
+  .xz-path__note { position: static; order: 3; translate: none; white-space: normal; }
+}
+
+/* Drawn in, step by step, while motion is on. */
+@media (prefers-reduced-motion: no-preference) {
+  .xz-path.is-armed > li { transition: opacity var(--xz-duration-slow) var(--xz-ease-out) calc(var(--xz-i, 0) * 260ms), translate var(--xz-duration-slow) var(--xz-ease-out) calc(var(--xz-i, 0) * 260ms); }
+  .xz-path.is-armed:not(.is-seen) > li { opacity: 0; translate: 0 8px; }
+  .xz-path.is-armed:not(.xz-path--dashed) .xz-path__line { stroke-dasharray: 100; transition: stroke-dashoffset 420ms var(--xz-ease-in-out) calc(var(--xz-i, 0) * 260ms + 160ms); }
+  .xz-path.is-armed:not(.xz-path--dashed, .is-seen) .xz-path__line { stroke-dashoffset: 100; transition: none; }
+  .xz-path--dashed.is-armed .xz-path__line { transition: opacity 420ms var(--xz-ease-out) calc(var(--xz-i, 0) * 260ms + 160ms); }
+  .xz-path--dashed.is-armed:not(.is-seen) .xz-path__line { opacity: 0; transition: none; }
+  [data-xz-motion="off"] .xz-path.is-armed > li, [data-xz-motion="off"] .xz-path.is-armed .xz-path__line { opacity: 1; translate: none; stroke-dashoffset: 0; transition: none; }
+}
+
+/* ---- data/radial ---- */
+/* Radial map: groups around a middle, each with a hub and its items in rings, in the group's colour.
+   Narrow, or without the script: a list of groups with their items as chips. --xz-radial-size sets the item size,
+   --xz-radial-ratio the shape of the map (4 / 3 by default); xz-radial--photos makes square items for pictures. */
+.xz-radial { --xz-radial-size: 2.5rem; position: relative; }
+.xz-radial__groups, .xz-radial__items { margin: 0; padding: 0; list-style: none; }
+.xz-radial__lines { display: none; }
+
+/* List: a heading with a coloured dot, then the items. */
+.xz-radial__groups { display: grid; gap: var(--xz-space-5); }
+.xz-radial__hub { display: flex; align-items: center; gap: var(--xz-space-2); margin: 0 0 var(--xz-space-2); font-family: var(--xz-font-display); font-size: var(--xz-font-size-sm); font-weight: var(--xz-font-weight-semibold); }
+.xz-radial__hub::before { content: ""; flex: none; width: 0.625rem; height: 0.625rem; border-radius: 50%; background: var(--xz-radial-color, var(--xz-accent-2)); }
+.xz-radial__hub > .xz-icon { display: none; }
+.xz-radial__items { display: flex; flex-wrap: wrap; gap: var(--xz-space-2); }
+.xz-radial__item { display: inline-flex; align-items: center; gap: var(--xz-space-2); min-height: 2.25rem; padding: var(--xz-space-1) var(--xz-space-3) var(--xz-space-1) var(--xz-space-1); border: 1px solid var(--xz-border); border-radius: 999px; background: var(--xz-surface); color: var(--xz-text); font: inherit; font-size: var(--xz-font-size-sm); text-decoration: none; cursor: pointer; }
+.xz-radial__item > :is(.xz-icon, img) { flex: none; width: 1.75rem; height: 1.75rem; padding: 0.3rem; border-radius: 50%; background: color-mix(in srgb, var(--xz-radial-color, var(--xz-accent-2)) 16%, transparent); color: var(--xz-text); object-fit: cover; }
+.xz-radial__item > img { padding: 0; }
+.xz-radial__item:hover { border-color: var(--xz-radial-color, var(--xz-accent-2)); }
+
+/* Rings, set by the script in a wide space. */
+.xz-radial.is-ring { aspect-ratio: var(--xz-radial-ratio, 4 / 3); }
+.xz-radial.is-ring .xz-radial__lines { display: block; position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.xz-radial.is-ring :is(.xz-radial__groups, .xz-radial__group, .xz-radial__items, .xz-radial__items > li) { display: block; position: static; margin: 0; }
+.xz-radial.is-ring .xz-radial__hub { position: absolute; z-index: 2; translate: -50% -50%; display: grid; place-items: center; width: 3rem; height: 3rem; margin: 0; border: 1.5px solid var(--xz-radial-color); border-radius: 50%; background: var(--xz-surface); font-size: 0; }
+.xz-radial.is-ring .xz-radial__hub::before { display: none; }
+.xz-radial.is-ring .xz-radial__hub > .xz-icon { display: block; color: var(--xz-text); }
+.xz-radial.is-ring .xz-radial__hub > span { position: absolute; inset-block-start: calc(100% + 4px); padding: 0 var(--xz-space-1); border-radius: 4px; background: var(--xz-bg); font-size: var(--xz-font-size-xs); white-space: nowrap; }
+.xz-radial.is-ring .xz-radial__item { position: absolute; z-index: 1; translate: -50% -50%; justify-content: center; width: var(--xz-radial-size); height: var(--xz-radial-size); min-height: 0; padding: 0; border-color: color-mix(in srgb, var(--xz-radial-color) 55%, var(--xz-border)); transition: scale var(--xz-duration-base) var(--xz-ease-out), opacity var(--xz-duration-base) var(--xz-ease-out); }
+.xz-radial.is-ring .xz-radial__item > :is(.xz-icon, img) { width: 100%; height: 100%; padding: 22%; background: color-mix(in srgb, var(--xz-radial-color) 14%, var(--xz-surface)); }
+.xz-radial.is-ring .xz-radial__item > img { padding: 0; }
+.xz-radial--photos.is-ring .xz-radial__item, .xz-radial--photos.is-ring .xz-radial__item > img { border-radius: 4px; }
+.xz-radial.is-ring .xz-radial__label { position: absolute; inset-block-start: calc(100% + 6px); inset-inline-start: 50%; translate: -50% 0; padding: 2px var(--xz-space-2); border-radius: 4px; background: var(--xz-text); color: var(--xz-bg); font-size: var(--xz-font-size-xs); white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity var(--xz-duration-fast) var(--xz-ease-out); }
+.xz-radial.is-ring .xz-radial__item.is-lit { z-index: 3; scale: 1.5; }
+.xz-radial.is-ring .xz-radial__item.is-lit .xz-radial__label { opacity: 1; scale: 0.667; transform-origin: top center; }
+.xz-radial__line { fill: none; stroke-width: 1; opacity: 0.55; vector-effect: non-scaling-stroke; transition: opacity var(--xz-duration-base) var(--xz-ease-out), stroke-width var(--xz-duration-base) var(--xz-ease-out); }
+/* One group lit: the rest fade back. */
+.xz-radial.is-focus .xz-radial__line:not(.is-near) { opacity: 0.12; }
+.xz-radial.is-focus .xz-radial__line.is-near { opacity: 0.9; }
+.xz-radial.is-focus .xz-radial__line.is-lit { stroke-width: 2.5; opacity: 1; }
+.xz-radial.is-ring.is-focus .xz-radial__group:not(.is-lit) .xz-radial__item { opacity: 0.35; }
+
+/* Items pop in from the middle outwards and the lines draw in, the first time the map is seen. */
+@media (prefers-reduced-motion: no-preference) {
+  .xz-radial.is-ring.is-armed .xz-radial__item { transition: scale var(--xz-duration-slow) var(--xz-ease-out) calc(min(var(--xz-i, 0), 60) * 14ms), opacity var(--xz-duration-slow) var(--xz-ease-out) calc(min(var(--xz-i, 0), 60) * 14ms); }
+  .xz-radial.is-ring.is-armed:not(.is-seen) .xz-radial__item { opacity: 0; scale: 0.4; }
+  .xz-radial.is-ring.is-armed .xz-radial__line { stroke-dasharray: 100; transition: stroke-dashoffset 700ms var(--xz-ease-out) calc(min(var(--xz-i, 0), 60) * 14ms), opacity var(--xz-duration-base) var(--xz-ease-out); }
+  .xz-radial.is-ring.is-armed:not(.is-seen) .xz-radial__line { stroke-dashoffset: 100; }
+  [data-xz-motion="off"] .xz-radial.is-armed:not(.is-seen) .xz-radial__item { opacity: 1; scale: none; transition: none; }
+  [data-xz-motion="off"] .xz-radial.is-armed .xz-radial__line { stroke-dashoffset: 0; transition: none; }
+}

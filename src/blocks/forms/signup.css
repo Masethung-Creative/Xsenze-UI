@@ -1,0 +1,20 @@
+/* Sign-up: an email field and a button, with small print under them. Stacked and centred by default, the field
+   and button full width; --inline puts them side by side (they stack again in a narrow space).
+   While sending the button spins; once done, the field gives way to the thank-you message. */
+.xz-signup { display: grid; gap: var(--xz-space-3); width: 100%; max-width: var(--xz-signup-width, 26rem); margin-inline: auto; text-align: center; }
+.xz-signup__row { display: grid; gap: var(--xz-space-2); }
+.xz-signup__row > .xz-input { min-height: var(--xz-control-lg); text-align: start; }
+.xz-signup__row > .xz-btn { min-height: var(--xz-control-lg); }
+.xz-signup--inline { --xz-signup-width: 32rem; }
+.xz-signup--inline .xz-signup__row { display: flex; flex-wrap: wrap; }
+.xz-signup--inline .xz-signup__row > .xz-input { flex: 1 1 14rem; width: auto; }
+.xz-signup--inline .xz-signup__row > .xz-btn { flex: 1 0 auto; }
+.xz-signup__note { margin: 0; color: var(--xz-text-muted); font-size: var(--xz-font-size-xs); line-height: var(--xz-line-height-relaxed); text-wrap: balance; }
+.xz-signup__note a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.xz-signup__note a:hover { color: var(--xz-text); }
+.xz-signup__error { justify-content: center; margin: 0; }
+.xz-signup__done { display: grid; justify-items: center; gap: var(--xz-space-2); padding: var(--xz-space-5); border: 1px solid var(--xz-border); border-radius: var(--xz-radius-surface); background: var(--xz-surface); outline: none; }
+.xz-signup__done[hidden] { display: none; }
+.xz-signup__done > .xz-icon, .xz-signup__done > [data-xz-icon] { color: var(--xz-success-text); }
+.xz-signup__done strong { font-family: var(--xz-font-display); font-size: var(--xz-font-size-md); }
+.xz-signup.is-done :is(.xz-signup__row, .xz-signup__error) { display: none; }

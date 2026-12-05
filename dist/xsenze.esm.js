@@ -153,8 +153,8 @@ function placeAt(panel, x, y) {
 
 // src/js/shared.js
 var $$ = (sel, root2 = document) => Array.from(root2.querySelectorAll(sel));
-var ready = (el, key) => {
-  const k = `xz${key}Ready`;
+var ready = (el, key2) => {
+  const k = `xz${key2}Ready`;
   if (el.dataset[k]) return true;
   el.dataset[k] = "1";
   return false;
@@ -193,23 +193,23 @@ function perFrame(fn) {
   };
 }
 var store = {
-  get(key, fallback = null) {
+  get(key2, fallback = null) {
     try {
-      const v = localStorage.getItem(key);
+      const v = localStorage.getItem(key2);
       return v === null ? fallback : JSON.parse(v);
     } catch {
       return fallback;
     }
   },
-  set(key, value) {
+  set(key2, value) {
     try {
-      localStorage.setItem(key, JSON.stringify(value));
+      localStorage.setItem(key2, JSON.stringify(value));
     } catch {
     }
   },
-  remove(key) {
+  remove(key2) {
     try {
-      localStorage.removeItem(key);
+      localStorage.removeItem(key2);
     } catch {
     }
   }
@@ -225,9 +225,9 @@ var typing = (t) => Boolean(t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELEC
 function parseShortcut(s) {
   if (!s || s === "none") return null;
   const parts = String(s).toLowerCase().split("+").map((p) => p.trim()).filter(Boolean);
-  const key = parts.pop();
+  const key2 = parts.pop();
   const has = (m) => parts.includes(m);
-  return { key, mod: has("mod"), ctrl: has("ctrl"), meta: has("meta") || has("cmd"), alt: has("alt"), shift: has("shift") };
+  return { key: key2, mod: has("mod"), ctrl: has("ctrl"), meta: has("meta") || has("cmd"), alt: has("alt"), shift: has("shift") };
 }
 function matchShortcut(e, sc) {
   if (!sc || !e.key || e.key.toLowerCase() !== sc.key) return false;
@@ -238,9 +238,9 @@ function matchShortcut(e, sc) {
 function ariaShortcut(s) {
   const sc = typeof s === "string" ? parseShortcut(s) : s;
   if (!sc) return "";
-  const key = sc.key.length === 1 ? sc.key.toUpperCase() : sc.key[0].toUpperCase() + sc.key.slice(1);
+  const key2 = sc.key.length === 1 ? sc.key.toUpperCase() : sc.key[0].toUpperCase() + sc.key.slice(1);
   const extra2 = [sc.alt && "Alt", sc.shift && "Shift"].filter(Boolean);
-  const join = (m) => [...m, ...extra2, key].join("+");
+  const join = (m) => [...m, ...extra2, key2].join("+");
   if (sc.mod) return `${join(["Control"])} ${join(["Meta"])}`;
   return join([sc.ctrl && "Control", sc.meta && "Meta"].filter(Boolean));
 }
@@ -1046,15 +1046,15 @@ function highlight(label, terms) {
   }
   return html + esc(text.slice(at));
 }
-function recentList(key, { max = 5, same = (a, b) => a === b } = {}) {
+function recentList(key2, { max = 5, same = (a, b) => a === b } = {}) {
   return {
-    get: () => (key ? store.get(key, []) : []).slice(0, max),
+    get: () => (key2 ? store.get(key2, []) : []).slice(0, max),
     add(value) {
-      if (!key || !value) return;
-      const list = [value, ...store.get(key, []).filter((v) => !same(v, value))].slice(0, max);
-      store.set(key, list);
+      if (!key2 || !value) return;
+      const list = [value, ...store.get(key2, []).filter((v) => !same(v, value))].slice(0, max);
+      store.set(key2, list);
     },
-    clear: () => key && store.remove(key)
+    clear: () => key2 && store.remove(key2)
   };
 }
 async function fetchItems(url, q, signal) {
@@ -1417,11 +1417,11 @@ function initSearches(root2) {
         if (!fire3(box2, "xz:search", { query: query2 }, true)) e.preventDefault();
       });
     }
-    const key = box2.getAttribute("data-xz-shortcut");
-    if (key) {
-      const combo = key.length > 1 && key.includes("+") ? parseShortcut(key) : null;
+    const key2 = box2.getAttribute("data-xz-shortcut");
+    if (key2) {
+      const combo = key2.length > 1 && key2.includes("+") ? parseShortcut(key2) : null;
       document.addEventListener("keydown", (e) => {
-        if (combo ? !matchShortcut(e, combo) : e.key !== key || e.ctrlKey || e.metaKey || e.altKey) return;
+        if (combo ? !matchShortcut(e, combo) : e.key !== key2 || e.ctrlKey || e.metaKey || e.altKey) return;
         if (typing(e.target) && !combo) return;
         e.preventDefault();
         input.focus();
@@ -1969,7 +1969,7 @@ function setup(table, { icon: icon4, init: init2 }) {
     fixed: th.hasAttribute("data-xz-fixed")
   }));
   const dataCols = cols.filter((c) => !c.check && !c.actions);
-  const byKey = (key) => cols.find((c) => c.key === key);
+  const byKey = (key2) => cols.find((c) => c.key === key2);
   let rows = [];
   const selected = /* @__PURE__ */ new Set();
   let anchor = null;
@@ -2032,9 +2032,9 @@ function setup(table, { icon: icon4, init: init2 }) {
       const t = textOf(row);
       if (!state.terms.every((q) => t.includes(q))) return false;
     }
-    for (const [key, values] of state.filters) {
+    for (const [key2, values] of state.filters) {
       if (!values.size) continue;
-      const c = byKey(key);
+      const c = byKey(key2);
       if (c && !values.has(String(raw(row, c)).toLowerCase())) return false;
     }
     return true;
@@ -2055,12 +2055,12 @@ function setup(table, { icon: icon4, init: init2 }) {
     const count2 = cols.filter((c) => !c.th.hidden).length;
     for (const r of rows) if (r.detail && r.detail.cells.length === 1) r.detail.cells[0].colSpan = count2;
   };
-  const setColumn = (key, show2) => {
-    if (show2) hiddenKeys.delete(key);
-    else hiddenKeys.add(key);
+  const setColumn = (key2, show2) => {
+    if (show2) hiddenKeys.delete(key2);
+    else hiddenKeys.add(key2);
     if (colStore) store.set(colStore, [...hiddenKeys]);
     applyColumns();
-    for (const box2 of $$(`input[data-xz-column-key="${key}"]`)) box2.checked = show2;
+    for (const box2 of $$(`input[data-xz-column-key="${key2}"]`)) box2.checked = show2;
     fire(table, "xz:columns", { hidden: [...hiddenKeys] });
   };
   let observer = null;
@@ -2115,17 +2115,17 @@ function setup(table, { icon: icon4, init: init2 }) {
     refilter();
   };
   searchEl == null ? void 0 : searchEl.addEventListener("input", () => setQuery(searchEl.value));
-  const setFilter = (key, values) => {
-    state.filters.set(key, new Set(values.filter((v) => v !== "" && v != null).map((v) => String(v).toLowerCase())));
+  const setFilter = (key2, values) => {
+    state.filters.set(key2, new Set(values.filter((v) => v !== "" && v != null).map((v) => String(v).toLowerCase())));
     refilter();
   };
   const filterEls = linked("data-xz-filter");
   const pressedValues = (el) => $$('button[aria-pressed="true"]', el).map((b) => b.value || b.textContent.trim());
   for (const el of filterEls) {
-    const key = el.getAttribute("data-xz-column");
-    const c = byKey(key);
+    const key2 = el.getAttribute("data-xz-column");
+    const c = byKey(key2);
     if (!c) {
-      console.warn(`[Xsenze] No column "${key}" in the table for this filter. Use the column's data-xz-key or its heading text.`);
+      console.warn(`[Xsenze] No column "${key2}" in the table for this filter. Use the column's data-xz-key or its heading text.`);
       continue;
     }
     if (el.tagName === "SELECT") {
@@ -2134,12 +2134,12 @@ function setup(table, { icon: icon4, init: init2 }) {
         const values = [...new Set(rows.map((r) => raw(r, c)).filter(Boolean))].sort(collator.compare);
         for (const v of values) if (!have.has(v.toLowerCase())) el.append(new Option(v, v));
       }
-      if (el.value) state.filters.set(key, /* @__PURE__ */ new Set([el.value.toLowerCase()]));
-      el.addEventListener("change", () => setFilter(key, [el.value]));
+      if (el.value) state.filters.set(key2, /* @__PURE__ */ new Set([el.value.toLowerCase()]));
+      el.addEventListener("change", () => setFilter(key2, [el.value]));
     } else {
       const start = pressedValues(el);
-      if (start.length) state.filters.set(key, new Set(start.map((v) => v.toLowerCase())));
-      el.addEventListener("xz:press", () => setFilter(key, pressedValues(el)));
+      if (start.length) state.filters.set(key2, new Set(start.map((v) => v.toLowerCase())));
+      el.addEventListener("xz:press", () => setFilter(key2, pressedValues(el)));
     }
     const form = el.form || el.closest("form");
     if (form && !form.xzLiveFilter) {
@@ -2347,15 +2347,15 @@ function setup(table, { icon: icon4, init: init2 }) {
     filtered: () => list.map((r) => r.tr),
     visible: () => shown.map((r) => r.tr),
     go: (p) => (state.page = p, update2()),
-    sort: (key, dir = "ascending") => {
-      const c = byKey(key);
+    sort: (key2, dir = "ascending") => {
+      const c = byKey(key2);
       if (c) setSort(c.i, dir === "descending" ? -1 : 1);
     },
     search: (q) => {
       if (searchEl) searchEl.value = q;
       setQuery(q);
     },
-    filter: (key, values) => setFilter(key, [].concat(values != null ? values : [])),
+    filter: (key2, values) => setFilter(key2, [].concat(values != null ? values : [])),
     select,
     selected: () => [...selected].map((r) => r.tr),
     expand: (tr, open) => {
@@ -2831,6 +2831,24 @@ function initHovercards(root2) {
   }
 }
 
+// src/js/welcome.js
+var key = (name) => `xz-welcome:${name}`;
+var welcome = {
+  reset: (name) => store.set(key(name), false)
+};
+function initWelcomes(root2) {
+  for (const dlg of $$("dialog[data-xz-welcome]", root2)) {
+    if (ready(dlg, "Welcome")) continue;
+    const name = dlg.getAttribute("data-xz-welcome") || dlg.id;
+    if (!name) continue;
+    dlg.addEventListener("close", () => {
+      const keep = dlg.querySelector("[data-xz-welcome-keep]");
+      store.set(key(name), !(keep == null ? void 0 : keep.checked));
+    });
+    if (!store.get(key(name), false) && !dlg.open) requestAnimationFrame(() => dlg.isConnected && !dlg.open && dlg.showModal());
+  }
+}
+
 // src/js/layout.js
 var H = {};
 function initScrollAreas(root2) {
@@ -2967,13 +2985,13 @@ var consent = {
 function initConsent(root2) {
   for (const box2 of $$("[data-xz-consent]", root2)) {
     if (ready(box2, "Consent")) continue;
-    const key = box2.getAttribute("data-xz-consent") || "xz-consent";
+    const key2 = box2.getAttribute("data-xz-consent") || "xz-consent";
     const inline = box2.classList.contains("xz-consent--inline");
     const boxes = () => $$('input[type="checkbox"][name]', box2);
-    const saved = store.get(key);
+    const saved = store.get(key2);
     box2.hidden = !!saved && !inline;
     const save = (choices) => {
-      store.set(key, { ...choices, necessary: true, at: Date.now() });
+      store.set(key2, { ...choices, necessary: true, at: Date.now() });
       if (!inline) box2.hidden = true;
       boxes().forEach((b) => b.checked = !!choices[b.name]);
       fire(box2, "xz:consent", { choices: { ...choices, necessary: true } });
@@ -3281,6 +3299,7 @@ function initSequences(root2) {
     let timers = [];
     let visible = false;
     let played = false;
+    let paused = false;
     const clear = () => {
       timers.forEach(clearTimeout);
       timers = [];
@@ -3299,7 +3318,7 @@ function initSequences(root2) {
       seq.classList.add("is-armed");
     };
     const play = () => {
-      if (!motionOn()) return finish();
+      if (!motionOn() || paused) return finish();
       arm();
       played = true;
       let t = 240;
@@ -3324,12 +3343,17 @@ function initSequences(root2) {
       (v) => {
         visible = v;
         if (v && (!played || hold) && !timers.length) play();
-        if (!v && hold && motionOn()) arm();
+        if (!v && hold && motionOn() && !paused) arm();
       },
       { threshold: 0.35 }
     );
     onMotion((on) => on ? visible && play() : finish());
-    seq.xzSequence = { play, finish };
+    seq.xzSequence = {
+      play,
+      finish,
+      pause: () => (paused = true, finish()),
+      resume: () => (paused = false, visible && hold && play())
+    };
   }
 }
 
@@ -3668,16 +3692,19 @@ function initFlows(root2) {
     const anchor = (part) => part.querySelector("[data-xz-flow-anchor]") || part;
     const wideQuery = matchMedia("(min-width: 1024px)");
     const auto = flow.getAttribute("data-xz-flow") === "auto";
+    const down = flow.classList.contains("xz-flow--down");
     let routes = [];
     let active = -1;
     let holding = false;
     let visible = true;
     let timer = 0;
-    const path = (d, cls) => {
+    let paused = false;
+    const path = (d, cls, i = 0) => {
       const p = document.createElementNS(NS, "path");
       p.setAttribute("d", d);
       p.setAttribute("class", cls);
-      p.setAttribute("pathLength", "100");
+      if (cls !== "xz-flow__line" || !flow.classList.contains("xz-flow--dashed")) p.setAttribute("pathLength", "100");
+      p.style.setProperty("--xz-i", String(i));
       svg.append(p);
       return p;
     };
@@ -3696,7 +3723,7 @@ function initFlows(root2) {
     const draw = () => {
       const box2 = flow.getBoundingClientRect();
       if (!box2.width) return;
-      const wide = wideQuery.matches;
+      const wide = wideQuery.matches && !down;
       const rel = (el) => {
         const r = el.getBoundingClientRect();
         return { l: r.left - box2.left, t: r.top - box2.top, w: r.width, h: r.height };
@@ -3714,23 +3741,25 @@ function initFlows(root2) {
         inEnd = mid;
         outStart = mid;
       } else {
-        const s = rel(source2);
-        const h = rel(hub);
+        const s = rel(down ? anchor(source2) : source2);
+        const h = rel(down ? anchor(hub) : hub);
         const x = h.l + h.w / 2;
         start2 = { x, y: s.t + s.h };
         inEnd = { x, y: h.t };
         outStart = { x, y: h.t + h.h };
       }
+      const top0 = rel(targets[0]).t;
+      const branch = down && targets.every((t) => Math.abs(rel(t).t - top0) < 4);
       routes = targets.map((t) => {
-        const r = wide ? rel(t) : rel(targets[0].closest(".xz-flow__targets") || t);
-        const end = wide ? { x: r.l, y: r.t + r.h / 2 } : { x: outStart.x, y: r.t };
+        const r = wide || branch ? rel(t) : rel(targets[0].closest(".xz-flow__targets") || t);
+        const end = wide ? { x: r.l, y: r.t + r.h / 2 } : { x: branch ? r.l + r.w / 2 : outStart.x, y: r.t };
         const through = wide ? "" : ` M${outStart.x},${outStart.y}`;
         return { out: `M${outStart.x},${outStart.y} ${curve(outStart, end)}`, full: `M${start2.x},${start2.y} ${curve(start2, inEnd)}${through} ${curve(outStart, end)}` };
       });
       svg.setAttribute("viewBox", `0 0 ${box2.width} ${box2.height}`);
       svg.replaceChildren();
       path(`M${start2.x},${start2.y} ${curve(start2, inEnd)}`, "xz-flow__line").dataset.route = "in";
-      routes.forEach((r, i) => path(r.out, "xz-flow__line").dataset.route = String(i));
+      routes.forEach((r, i) => path(r.out, "xz-flow__line", i + 1).dataset.route = String(i));
       paint();
     };
     const select = (i) => {
@@ -3745,7 +3774,7 @@ function initFlows(root2) {
     };
     const start = () => {
       stop();
-      if (auto && visible && !holding && motionOn()) timer = setInterval(() => select((active + 1) % targets.length), 2400);
+      if (auto && visible && !holding && !paused && motionOn()) timer = setInterval(() => select((active + 1) % targets.length), 2400);
     };
     targets.forEach((t, i) => {
       t.addEventListener("pointerenter", () => (holding = true, stop(), select(i)));
@@ -3766,10 +3795,129 @@ function initFlows(root2) {
     if (typeof ResizeObserver === "function") new ResizeObserver(redraw).observe(flow);
     addEventListener("resize", redraw);
     (_a3 = document.fonts) == null ? void 0 : _a3.ready.then(redraw);
-    watch(flow, (v) => (visible = v, start()));
+    watch(flow, (v) => {
+      visible = v;
+      if (v) requestAnimationFrame(() => flow.classList.add("is-seen"));
+      start();
+    });
     onMotion(start);
     draw();
-    flow.xzFlow = { redraw: draw, select };
+    flow.xzFlow = {
+      redraw: draw,
+      select,
+      pause: () => (paused = true, stop()),
+      resume: () => (paused = false, start())
+    };
+  }
+}
+
+// src/blocks/motion/pause.js
+function each(target2, paused) {
+  var _a3;
+  for (const el of [target2, ...target2.querySelectorAll("*")]) {
+    for (const key2 of Object.keys(el)) {
+      const api = key2.startsWith("xz") ? el[key2] : null;
+      if (!api || typeof api.pause !== "function") continue;
+      if (paused) api.pause();
+      else (_a3 = api.resume || api.play) == null ? void 0 : _a3.call(api);
+    }
+  }
+}
+function initPauses(root2, { icon: icon4 }) {
+  for (const btn of $$("[data-xz-pause]", root2)) {
+    if (ready(btn, "Pause")) continue;
+    const sel = btn.getAttribute("data-xz-pause");
+    const target2 = sel && document.querySelector(sel) || btn.parentElement;
+    if (!target2) continue;
+    btn.classList.add("xz-pause");
+    if (!btn.hasAttribute("aria-label") && !btn.textContent.trim()) btn.setAttribute("aria-label", "Pause animation");
+    if (target2.id) btn.setAttribute("aria-controls", target2.id);
+    const set = (paused) => {
+      target2.toggleAttribute("data-xz-paused", paused);
+      btn.setAttribute("aria-pressed", String(paused));
+      const old = btn.querySelector("svg.xz-icon, [data-xz-icon]");
+      const svg = icon4(paused ? "play" : "pause", { size: "sm" });
+      if (old) old.outerHTML = svg;
+      else btn.insertAdjacentHTML("afterbegin", svg);
+    };
+    btn.addEventListener("click", () => {
+      const paused = btn.getAttribute("aria-pressed") !== "true";
+      set(paused);
+      each(target2, paused);
+      fire(target2, "xz:pause", { paused });
+    });
+    const start = target2.hasAttribute("data-xz-paused");
+    set(start);
+    if (start) requestAnimationFrame(() => each(target2, true));
+  }
+}
+
+// src/blocks/forms/signup.js
+var FAIL = "Could not sign you up. Check the address and try again.";
+function initSignups(root2) {
+  for (const form of $$("[data-xz-signup]", root2)) {
+    if (ready(form, "Signup")) continue;
+    form.classList.add("xz-signup");
+    const field = form.querySelector('input[type="email"]') || form.querySelector("input");
+    const button = form.querySelector('[type="submit"], button:not([type])');
+    const done = form.querySelector(".xz-signup__done");
+    let error = form.querySelector(".xz-signup__error");
+    if (!error) {
+      error = document.createElement("p");
+      error.className = "xz-signup__error xz-error";
+      error.hidden = true;
+      if (done) done.before(error);
+      else form.append(error);
+    }
+    error.id || (error.id = `${form.id || (field == null ? void 0 : field.id) || "xz-signup"}-error`);
+    error.setAttribute("role", "alert");
+    const busy = (on) => {
+      form.classList.toggle("is-busy", on);
+      button == null ? void 0 : button.classList.toggle("is-loading", on);
+      button == null ? void 0 : button.setAttribute("aria-disabled", String(on));
+    };
+    const api = {
+      done() {
+        busy(false);
+        error.hidden = true;
+        field == null ? void 0 : field.removeAttribute("aria-invalid");
+        form.classList.add("is-done");
+        if (done) {
+          done.hidden = false;
+          done.setAttribute("tabindex", "-1");
+          done.focus();
+        }
+        fire(form, "xz:signed-up", { email: (field == null ? void 0 : field.value) || "" });
+      },
+      fail(message = FAIL) {
+        busy(false);
+        error.textContent = message;
+        error.hidden = false;
+        if (field) {
+          field.setAttribute("aria-invalid", "true");
+          field.setAttribute("aria-describedby", [field.getAttribute("aria-describedby"), error.id].filter((v, i, a) => v && a.indexOf(v) === i).join(" "));
+          field.focus();
+        }
+      },
+      reset() {
+        form.classList.remove("is-done");
+        if (done) done.hidden = true;
+        error.hidden = true;
+        form.reset();
+      }
+    };
+    form.xzSignup = api;
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (form.classList.contains("is-busy")) return;
+      const data = new FormData(form);
+      busy(true);
+      const go = fire(form, "xz:signup", { email: (field == null ? void 0 : field.value) || "", data }, true);
+      if (!go) return;
+      const action = form.getAttribute("action");
+      if (!action) return api.done();
+      fetch(action, { method: (form.getAttribute("method") || "post").toUpperCase(), body: data, headers: { Accept: "application/json" } }).then((r) => r.ok ? api.done() : api.fail()).catch(() => api.fail());
+    });
   }
 }
 
@@ -3790,6 +3938,7 @@ function initBlocks(root2, { icon: icon4 }) {
   initTabsExpand(root2);
   initMarquees(root2);
   initCopy(root2, { icon: icon4 });
+  initSignups(root2);
   initLayers(root2);
   initFlows(root2);
   initRotators(root2);
@@ -3799,6 +3948,7 @@ function initBlocks(root2, { icon: icon4 }) {
   initDepth(root2);
   initCurtains(root2);
   initReveal(root2);
+  initPauses(root2, { icon: icon4 });
   syncMotionButtons();
 }
 
@@ -4251,13 +4401,13 @@ function fieldName(f) {
 function fieldMessage(f) {
   const v = f.validity;
   if (v.valid) return "";
-  for (const key of Object.keys(messages)) {
-    if (!v[key]) continue;
-    const custom = f.getAttribute(`data-xz-msg-${key.toLowerCase()}`) || f.getAttribute("data-xz-msg");
+  for (const key2 of Object.keys(messages)) {
+    if (!v[key2]) continue;
+    const custom = f.getAttribute(`data-xz-msg-${key2.toLowerCase()}`) || f.getAttribute("data-xz-msg");
     if (custom) return custom;
-    if (key === "valueMissing" && f.type === "checkbox") return "Tick this box to continue";
-    if (key === "valueMissing" && f.tagName === "SELECT") return `Select ${fieldName(f).replace(/^(your|the) /, "a ")}`;
-    return messages[key](f);
+    if (key2 === "valueMissing" && f.type === "checkbox") return "Tick this box to continue";
+    if (key2 === "valueMissing" && f.tagName === "SELECT") return `Select ${fieldName(f).replace(/^(your|the) /, "a ")}`;
+    return messages[key2](f);
   }
   return f.validationMessage;
 }
@@ -4418,6 +4568,7 @@ function init(root2 = document) {
   initHovercards(root2);
   initLayout(root2, { icon: icon3 });
   initBlocks(root2, { icon: icon3 });
+  initWelcomes(root2);
   for (const p of plugins) (_a3 = p.init) == null ? void 0 : _a3.call(p, root2, helpers);
   started = true;
   theme.sync();
@@ -4444,6 +4595,7 @@ var Xsenze = {
   sanitize,
   motion,
   copy,
+  welcome,
   command,
   use
 };

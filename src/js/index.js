@@ -9,6 +9,7 @@ import { initTables } from './table.js';
 import { initCommands, command } from './command.js';
 import { initSparklines } from './sparkline.js';
 import { initHovercards } from './hovercard.js';
+import { initWelcomes, welcome } from './welcome.js';
 import { initLayout, confirm, actions, consent } from './layout.js';
 import { place, placeAt } from './place.js';
 import { fire, esc, nextId, store, watch, perFrame, motionOn, onMotion, isRtl, dirKey, ready } from './shared.js';
@@ -653,6 +654,7 @@ function init(root = document) {
   initHovercards(root);
   initLayout(root, { icon });
   initBlocks(root, { icon });
+  initWelcomes(root);
   for (const p of plugins) p.init?.(root, helpers);
   started = true;
   theme.sync();
@@ -681,6 +683,7 @@ const Xsenze = {
   sanitize,
   motion,
   copy,
+  welcome,
   command,
   use,
 };

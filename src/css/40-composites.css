@@ -20,6 +20,22 @@
 .xz-stat__trend { display: inline-flex; align-items: center; gap: 2px; font-weight: var(--xz-font-weight-semibold); }
 .xz-stat__trend--up { color: var(--xz-success-text); }
 .xz-stat__trend--down { color: var(--xz-danger-text); }
+/* Figures: a row of big numbers with a label under each and a thin line between them.
+   --tinted gives each number a chart colour in turn (large text, so 3:1 is enough); --serif sets them in the serif. */
+.xz-figures { display: flex; flex-wrap: wrap; justify-content: center; margin: 0; padding: 0; text-align: center; }
+.xz-figures__item { display: flex; flex-direction: column-reverse; gap: var(--xz-space-1); min-width: 7rem; padding: var(--xz-space-2) var(--xz-space-8); }
+.xz-figures__item + .xz-figures__item { border-inline-start: 1px solid var(--xz-border); }
+.xz-figures__item > dt { color: var(--xz-text-muted); font-size: var(--xz-font-size-sm); }
+.xz-figures__item > dd { margin: 0; color: var(--xz-figure-color, var(--xz-text)); font-family: var(--xz-font-display); font-size: clamp(var(--xz-font-size-3xl), 5vw, var(--xz-font-size-5xl)); font-weight: var(--xz-font-weight-semibold); line-height: 1; font-variant-numeric: tabular-nums; }
+.xz-figures--serif .xz-figures__item > dd { font-family: var(--xz-font-serif); font-weight: var(--xz-font-weight-regular); }
+.xz-figures--tinted .xz-figures__item:nth-child(4n + 1) { --xz-figure-color: var(--xz-viz-1); }
+.xz-figures--tinted .xz-figures__item:nth-child(4n + 2) { --xz-figure-color: var(--xz-viz-2); }
+.xz-figures--tinted .xz-figures__item:nth-child(4n + 3) { --xz-figure-color: var(--xz-viz-3); }
+.xz-figures--tinted .xz-figures__item:nth-child(4n + 4) { --xz-figure-color: var(--xz-viz-4); }
+@media (max-width: 479px) {
+  .xz-figures__item { flex: 1 1 100%; padding-block: var(--xz-space-4); }
+  .xz-figures__item + .xz-figures__item { border-inline-start: 0; border-block-start: 1px solid var(--xz-border); }
+}
 .xz-stat--accent { background: var(--xz-accent); border-color: var(--xz-accent); color: var(--xz-on-accent); }
 .xz-stat--accent .xz-stat__label, .xz-stat--accent .xz-stat__meta, .xz-stat--accent .xz-stat__trend { color: inherit; }
 

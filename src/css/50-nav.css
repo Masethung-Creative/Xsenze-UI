@@ -3,6 +3,8 @@
 /* Slot for the logo image, once there is one: <img class="xz-logo__mark" src="..." alt="">. */
 .xz-logo__mark { flex: none; width: auto; height: 1.75rem; object-fit: contain; }
 .xz-logo--lg { font-size: var(--xz-font-size-2xl); }
+/* A small word after the name, such as Beta or Labs. */
+.xz-logo__tag { align-self: flex-start; font-family: var(--xz-font-serif); font-size: 0.7em; font-style: italic; font-weight: var(--xz-font-weight-regular); color: var(--xz-text-muted); }
 .xz-logo--lg .xz-logo__mark { height: 2.5rem; }
 
 /* ---- top navbar ---- */

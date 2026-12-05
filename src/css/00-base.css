@@ -65,6 +65,12 @@ button, input, select, textarea {
 .xz-h4 { font-family: var(--xz-font-display); font-size: var(--xz-font-size-xl); line-height: var(--xz-line-height-snug); font-weight: var(--xz-font-weight-semibold); }
 .xz-h5 { font-family: var(--xz-font-display); font-size: var(--xz-font-size-lg); line-height: var(--xz-line-height-snug); font-weight: var(--xz-font-weight-semibold); }
 .xz-h6 { font-family: var(--xz-font-display); font-size: var(--xz-font-size-md); line-height: var(--xz-line-height-snug); font-weight: var(--xz-font-weight-semibold); }
+/* Editorial heading: a large serif title. <em> sets a word in italic; xz-editorial__accent colours a line. */
+.xz-editorial { font-family: var(--xz-font-serif); font-size: clamp(2.75rem, 8vw, 6.5rem); font-weight: var(--xz-font-weight-regular); line-height: 1.02; letter-spacing: -0.025em; text-wrap: balance; }
+.xz-editorial--md { font-size: clamp(2rem, 4.5vw, 3.25rem); line-height: 1.08; }
+.xz-editorial em { font-style: italic; }
+.xz-editorial__accent { display: block; color: var(--xz-accent-2-text); }
+.xz-serif { font-family: var(--xz-font-serif); }
 .xz-lead { font-size: var(--xz-font-size-xl); line-height: var(--xz-line-height-normal); color: var(--xz-text-muted); }
 .xz-body { font-size: var(--xz-font-size-md); line-height: var(--xz-line-height-normal); }
 .xz-small { font-size: var(--xz-font-size-sm); line-height: var(--xz-line-height-normal); }

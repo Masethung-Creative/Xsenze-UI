@@ -1,6 +1,8 @@
 /* Flow: shows how one thing reaches many through a hub: a source on the left, a hub in the middle
    and targets on the right, joined by lines. Pointing at or focusing a target lights its route.
-   On small screens the three parts stack and the lines run downwards. */
+   On small screens the three parts stack and the lines run downwards.
+   --down always runs top to bottom, with the targets in a row; --dashed draws dashed lines whose dashes move
+   towards the targets; --grow draws the lines in the first time the flow is seen; --glow lights the active target. */
 .xz-flow { position: relative; display: grid; gap: var(--xz-space-10); align-items: center; text-align: start; }
 @media (min-width: 1024px) { .xz-flow { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 1fr); gap: var(--xz-space-12); } }
 .xz-flow__source, .xz-flow__hub, .xz-flow__targets { position: relative; z-index: 1; min-width: 0; }
@@ -12,3 +14,22 @@
 @keyframes xz-flow-pulse { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
 [data-xz-motion="off"] .xz-flow__pulse { display: none; }
 @media (prefers-reduced-motion: reduce) { .xz-flow__pulse { display: none; } }
+
+/* Top to bottom. */
+.xz-flow--down { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; }
+.xz-flow--down > .xz-flow__targets { justify-self: stretch; display: flex; flex-wrap: wrap; justify-content: space-around; gap: var(--xz-space-6); }
+/* Dashed lines; the dashes travel towards the targets while motion is on. */
+.xz-flow--dashed .xz-flow__line { stroke: color-mix(in srgb, var(--xz-text) 40%, transparent); stroke-dasharray: 4 5; }
+.xz-flow--dashed .xz-flow__line.is-active { stroke: var(--xz-accent-2); }
+@media (prefers-reduced-motion: no-preference) {
+  .xz-flow--dashed .xz-flow__line { animation: xz-flow-march 1.6s linear infinite; }
+  [data-xz-motion="off"] .xz-flow--dashed .xz-flow__line { animation: none; }
+  /* Lines draw in, one after another, the first time the flow is on screen. */
+  .xz-flow--grow:not(.xz-flow--dashed) .xz-flow__line { stroke-dasharray: 100; transition: stroke-dashoffset 900ms var(--xz-ease-out) calc(var(--xz-i, 0) * 90ms), stroke var(--xz-duration-base) var(--xz-ease-out); }
+  .xz-flow--grow:not(.xz-flow--dashed, .is-seen) .xz-flow__line { stroke-dashoffset: 100; }
+  [data-xz-motion="off"] .xz-flow--grow .xz-flow__line { stroke-dashoffset: 0; transition: none; }
+}
+@keyframes xz-flow-march { to { stroke-dashoffset: -18; } }
+/* A soft light around the active target. */
+.xz-flow--glow [data-xz-flow-target] { transition: box-shadow var(--xz-duration-base) var(--xz-ease-out); }
+.xz-flow--glow [data-xz-flow-target].is-active { box-shadow: 0 0 0 1px var(--xz-accent-2-border), 0 12px 36px -10px var(--xz-accent-2); }

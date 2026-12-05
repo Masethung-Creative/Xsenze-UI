@@ -71,3 +71,13 @@
 .xz-menu__separator { height: 1px; margin: var(--xz-space-1) 0; background: var(--xz-border); }
 .xz-menu__label { padding: var(--xz-space-2) var(--xz-space-3) var(--xz-space-1); font-size: var(--xz-font-size-xs); color: var(--xz-text-muted); }
 @media (pointer: coarse) { .xz-menu__item { min-height: var(--xz-control-touch); } }
+
+/* Welcome dialog: a first-visit dialog with a few places to start. Each start is a link or button card. */
+.xz-welcome { --xz-modal-width: 40rem; }
+.xz-welcome__intro { margin: 0 0 var(--xz-space-5); color: var(--xz-text-muted); font-size: var(--xz-font-size-md); line-height: var(--xz-line-height-relaxed); }
+.xz-welcome__starts { display: grid; grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr)); gap: var(--xz-space-3); margin: 0; padding: 0; list-style: none; }
+.xz-welcome__start { display: grid; align-content: start; gap: var(--xz-space-2); width: 100%; height: 100%; padding: var(--xz-space-4); border: 1px solid var(--xz-border); border-radius: var(--xz-radius-surface); background: var(--xz-surface); color: var(--xz-text); font: inherit; text-align: start; text-decoration: none; cursor: pointer; transition: border-color var(--xz-duration-fast) var(--xz-ease-out), background var(--xz-duration-fast) var(--xz-ease-out); }
+.xz-welcome__start:hover { border-color: var(--xz-accent-border); background: var(--xz-surface-2); }
+.xz-welcome__start > .xz-icon { color: var(--xz-accent-2-text); }
+.xz-welcome__start strong { font-family: var(--xz-font-display); font-size: var(--xz-font-size-md); }
+.xz-welcome__start span { color: var(--xz-text-muted); font-size: var(--xz-font-size-sm); }

@@ -59,6 +59,7 @@
       <li class="is-here"><div class="doc-family__sample" inert><div class="xz-ring xz-ring--sm xz-ring--success" style="--xz-ring: 90">90</div></div><a class="doc-family__name xz-link" href="charts.html#charts--sparkline-and-progress-ring">Progress ring</a><span class="doc-family__where">Components › Charts</span></li>
       <li class="is-here"><div class="doc-family__sample" inert><span class="xz-sparkline" data-xz-sparkline="12 18 9 24 31 28 40" data-xz-sparkline-area></span></div><a class="doc-family__name xz-link" href="charts.html#charts--sparkline-and-progress-ring">Sparkline</a><span class="doc-family__where">Components › Charts</span></li>
       <li><div class="doc-family__sample" inert><span class="xz-readout xz-readout--sm" data-xz-readout>12:30</span></div><a class="doc-family__name xz-link" href="readouts.html#readouts--readout">Readout</a><span class="doc-family__where">Tools</span></li>
+      <li class="is-here"><div class="doc-family__sample" inert><dl class="xz-figures"><div class="xz-figures__item" style="padding: 0"><dt>Stores</dt><dd style="font-size: var(--xz-font-size-2xl)">36</dd></div></dl></div><a class="doc-family__name xz-link" href="#cards--figures">Big figures</a><span class="doc-family__where">Components</span></li>
       <li><div class="doc-family__sample" inert><ul class="xz-facts"><li><b>4.8</b> rating</li></ul></div><a class="doc-family__name xz-link" href="../blocks.html#facts">Facts</a><span class="doc-family__where">Blocks</span></li>
     </ul>
   </div>
@@ -143,6 +144,30 @@
       <tr><td><code>xz-card--muted</code> <code>--raised</code> <code>--interactive</code></td><td>Grey fill. Shadow. Clickable.</td></tr>
       <tr><td><code>xz-stat</code></td><td>KPI card. Parts: <code>__label</code>, <code>__value</code>, <code>__meta</code>, <code>__trend</code> with <code>--up</code> or <code>--down</code>.</td></tr>
       <tr><td><code>xz-stat--accent</code></td><td>Brand fill. For the one number that matters most.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 id="cards--figures">Big figures</h3>
+  <p>A row of large numbers with a label under each and a thin line between them, for the top of a landing page or a report. It is a description list, so each number keeps its label for screen readers. On phones the numbers stack.</p>
+  <div class="doc-example" data-layout="stack">
+    <dl class="xz-figures">
+      <div class="xz-figures__item"><dt>Orders shipped</dt><dd>12,480</dd></div>
+      <div class="xz-figures__item"><dt>Stores</dt><dd>36</dd></div>
+      <div class="xz-figures__item"><dt>On-time delivery</dt><dd>97%</dd></div>
+    </dl>
+    <dl class="xz-figures xz-figures--tinted xz-figures--serif">
+      <div class="xz-figures__item"><dt>Clinics</dt><dd>5</dd></div>
+      <div class="xz-figures__item"><dt>Doctors</dt><dd>43</dd></div>
+      <div class="xz-figures__item"><dt>Visits a month</dt><dd>3,840</dd></div>
+    </dl>
+  </div>
+  <div class="doc-table-wrap"><table class="doc-table">
+    <thead><tr><th>Class</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td><code>xz-figures</code></td><td>On a <code>dl</code>. Each <code>xz-figures__item</code> is a <code>div</code> with the label in <code>dt</code> and the number in <code>dd</code>; the number shows above its label.</td></tr>
+      <tr><td><code>xz-figures--tinted</code></td><td>Each number takes the next chart colour. The numbers are large, so the chart colours meet the 3:1 contrast that large text needs.</td></tr>
+      <tr><td><code>xz-figures--serif</code></td><td>Sets the numbers in the serif of the <a class="xz-link" href="../foundations/typography.html#typography--editorial">editorial heading</a>.</td></tr>
+      <tr><td><code>--xz-figure-color</code></td><td>On one item: its own colour.</td></tr>
     </tbody>
   </table></div>
 </section>

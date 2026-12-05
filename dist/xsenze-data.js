@@ -46,6 +46,15 @@ var XsenzeData = (() => {
     motionListeners.forEach((cb) => cb(on));
   };
   reducedQuery.addEventListener("change", notifyMotion);
+  function watch(el, cb, options = {}) {
+    if (typeof IntersectionObserver !== "function") {
+      cb(true);
+      return null;
+    }
+    const io = new IntersectionObserver((entries) => entries.forEach((e) => cb(e.isIntersecting, e)), options);
+    io.observe(el);
+    return io;
+  }
   function perFrame(fn) {
     let frame = 0;
     return () => {
@@ -886,6 +895,199 @@ var XsenzeData = (() => {
     }
   }
 
+  // src/js/data/path.js
+  var NS = "http://www.w3.org/2000/svg";
+  function initPaths(root) {
+    var _a;
+    for (const list of $$("[data-xz-path]", root)) {
+      if (ready(list, "Path")) continue;
+      list.classList.add("xz-path");
+      const svg = document.createElementNS(NS, "svg");
+      svg.setAttribute("class", "xz-path__lines");
+      svg.setAttribute("aria-hidden", "true");
+      svg.setAttribute("focusable", "false");
+      list.append(svg);
+      const steps = () => Array.from(list.children).filter((el) => el.tagName === "LI");
+      const anchor = (li) => li.querySelector("[data-xz-path-anchor]") || li.querySelector(".xz-path__dot, .xz-path__tag, .xz-path__media") || li;
+      steps().forEach((li, i) => li.style.setProperty("--xz-i", String(i)));
+      let width = 0;
+      const draw = () => {
+        const box = list.getBoundingClientRect();
+        if (!box.width) return;
+        const dashed = list.classList.contains("xz-path--dashed");
+        svg.setAttribute("viewBox", `0 0 ${box.width} ${box.height}`);
+        svg.replaceChildren();
+        const all = steps();
+        for (let i = 0; i < all.length - 1; i++) {
+          const a = anchor(all[i]).getBoundingClientRect();
+          const b = anchor(all[i + 1]).getBoundingClientRect();
+          const from = all[i].getBoundingClientRect();
+          const to = all[i + 1].getBoundingClientRect();
+          const x1 = a.left + a.width / 2 - box.left;
+          const y1 = from.bottom - box.top + 4;
+          const x2 = b.left + b.width / 2 - box.left;
+          const y2 = to.top - box.top - 4;
+          const mid = (y1 + y2) / 2;
+          const p = document.createElementNS(NS, "path");
+          p.setAttribute("d", `M${x1},${y1} C${x1},${mid} ${x2},${mid} ${x2},${y2}`);
+          p.setAttribute("class", "xz-path__line");
+          if (!dashed) p.setAttribute("pathLength", "100");
+          p.style.setProperty("--xz-i", String(i));
+          svg.append(p);
+        }
+      };
+      const replay = () => {
+        if (!motionOn()) return list.classList.add("is-seen");
+        list.classList.remove("is-seen");
+        list.classList.add("is-armed");
+        requestAnimationFrame(() => requestAnimationFrame(() => list.classList.add("is-seen")));
+      };
+      const redraw = perFrame(draw);
+      if (typeof ResizeObserver === "function") {
+        new ResizeObserver(() => {
+          const w = list.clientWidth;
+          if (!width && w && list.classList.contains("is-seen")) replay();
+          width = w;
+          redraw();
+        }).observe(list);
+      }
+      addEventListener("resize", redraw);
+      (_a = document.fonts) == null ? void 0 : _a.ready.then(redraw);
+      for (const img of list.querySelectorAll("img")) if (!img.complete) img.addEventListener("load", redraw, { once: true });
+      let seen = false;
+      watch(list, (v) => {
+        if (!v || seen) return;
+        seen = true;
+        replay();
+      });
+      if (motionOn()) list.classList.add("is-armed");
+      draw();
+      list.xzPath = { redraw: draw, replay };
+    }
+  }
+
+  // src/js/data/radial.js
+  var NS2 = "http://www.w3.org/2000/svg";
+  var TAU = Math.PI * 2;
+  function initRadials(root) {
+    var _a, _b, _c;
+    for (const map of $$("[data-xz-radial]", root)) {
+      if (ready(map, "Radial")) continue;
+      map.classList.add("xz-radial");
+      const groups = $$(".xz-radial__group", map).map((el, gi) => {
+        const color = el.style.getPropertyValue("--xz-radial-color").trim() || `var(--xz-viz-${gi % 8 + 1})`;
+        el.style.setProperty("--xz-radial-color", color);
+        return { el, color, hub: el.querySelector(".xz-radial__hub"), items: $$(".xz-radial__item", el) };
+      });
+      const all = groups.flatMap((g) => g.items);
+      if (!groups.length || !all.length) continue;
+      const min = Number(map.getAttribute("data-xz-radial-min")) || 560;
+      const svg = document.createElementNS(NS2, "svg");
+      svg.setAttribute("class", "xz-radial__lines");
+      svg.setAttribute("aria-hidden", "true");
+      svg.setAttribute("focusable", "false");
+      map.prepend(svg);
+      const lines = /* @__PURE__ */ new Map();
+      const draw = () => {
+        const W = map.clientWidth;
+        const ring = W >= min;
+        map.classList.toggle("is-ring", ring);
+        svg.replaceChildren();
+        lines.clear();
+        if (!ring) return;
+        const H2 = map.clientHeight;
+        const size = all[0].offsetWidth || 40;
+        const cx = W / 2;
+        const cy = H2 / 2;
+        const rx = W / 2 - size * 0.75;
+        const ry = H2 / 2 - size * 0.75;
+        const perimeter = Math.PI * (3 * (rx + ry) - Math.sqrt((3 * rx + ry) * (rx + 3 * ry)));
+        const fit = Math.max(6, Math.floor(perimeter / (size * 1.3)));
+        const rings = Math.min(5, Math.max(1, Math.ceil(all.length / (fit * 0.82))));
+        const step = Math.min(0.17, 0.5 / rings);
+        const hubR = Math.min(rx, ry) * 0.3;
+        const pad = groups.length > 1 ? 0.05 : 0;
+        svg.setAttribute("viewBox", `0 0 ${W} ${H2}`);
+        let a0 = -Math.PI / 2;
+        let n = 0;
+        for (const g of groups) {
+          const span = TAU * g.items.length / all.length;
+          const mid = a0 + span / 2;
+          const hx = cx + Math.cos(mid) * hubR;
+          const hy = cy + Math.sin(mid) * hubR * (ry / rx);
+          if (g.hub) {
+            g.hub.style.left = `${hx}px`;
+            g.hub.style.top = `${hy}px`;
+          }
+          g.items.forEach((item, j) => {
+            const r = j % rings;
+            const inRing = Math.ceil((g.items.length - r) / rings);
+            const k = Math.floor(j / rings);
+            const t = (k + 0.5 + (r % 2 ? 0.25 : 0)) / inRing;
+            const a = a0 + pad + Math.min(t, 1) * (span - pad * 2);
+            const f = 1 - r * step;
+            const x = cx + Math.cos(a) * rx * f;
+            const y = cy + Math.sin(a) * ry * f;
+            item.style.left = `${x}px`;
+            item.style.top = `${y}px`;
+            item.style.setProperty("--xz-i", String(n++));
+            const c1x = cx + Math.cos(mid) * hubR * 1.9;
+            const c1y = cy + Math.sin(mid) * hubR * 1.9 * (ry / rx);
+            const c2x = cx + Math.cos(a) * rx * f * 0.62;
+            const c2y = cy + Math.sin(a) * ry * f * 0.62;
+            const p = document.createElementNS(NS2, "path");
+            p.setAttribute("d", `M${hx},${hy} C${c1x},${c1y} ${c2x},${c2y} ${x},${y}`);
+            p.setAttribute("class", "xz-radial__line");
+            p.setAttribute("pathLength", "100");
+            p.style.stroke = g.color;
+            p.style.setProperty("--xz-i", String(n));
+            svg.append(p);
+            lines.set(item, p);
+          });
+          a0 += span;
+        }
+      };
+      let lit = null;
+      const light = (group, item) => {
+        var _a2, _b2, _c2, _d, _e;
+        if (lit) {
+          lit.group.el.classList.remove("is-lit");
+          (_a2 = lit.item) == null ? void 0 : _a2.classList.remove("is-lit");
+          if (lit.item) (_b2 = lines.get(lit.item)) == null ? void 0 : _b2.classList.remove("is-lit");
+          for (const it of lit.group.items) (_c2 = lines.get(it)) == null ? void 0 : _c2.classList.remove("is-near");
+        }
+        lit = group ? { group, item } : null;
+        map.classList.toggle("is-focus", !!group);
+        if (!group) return;
+        group.el.classList.add("is-lit");
+        for (const it of group.items) (_d = lines.get(it)) == null ? void 0 : _d.classList.add("is-near");
+        if (item) {
+          item.classList.add("is-lit");
+          (_e = lines.get(item)) == null ? void 0 : _e.classList.add("is-lit");
+        }
+        fire(map, "xz:radial", { group: group.el, item });
+      };
+      for (const g of groups) {
+        for (const item of g.items) {
+          item.addEventListener("pointerenter", () => light(g, item));
+          item.addEventListener("focus", () => light(g, item));
+          item.addEventListener("pointerleave", () => item !== document.activeElement && light(null));
+          item.addEventListener("blur", () => light(null));
+        }
+        (_a = g.hub) == null ? void 0 : _a.addEventListener("pointerenter", () => light(g, null));
+        (_b = g.hub) == null ? void 0 : _b.addEventListener("pointerleave", () => light(null));
+      }
+      const redraw = perFrame(draw);
+      if (typeof ResizeObserver === "function") new ResizeObserver(redraw).observe(map);
+      addEventListener("resize", redraw);
+      (_c = document.fonts) == null ? void 0 : _c.ready.then(redraw);
+      if (motionOn()) map.classList.add("is-armed");
+      watch(map, (v) => v && !map.classList.contains("is-seen") && requestAnimationFrame(() => (map.classList.add("is-seen"), setTimeout(() => map.classList.remove("is-armed"), 1800))), { threshold: 0.2 });
+      draw();
+      map.xzRadial = { redraw: draw };
+    }
+  }
+
   // src/js/data/index.js
   var plugin = {
     name: "data",
@@ -894,6 +1096,8 @@ var XsenzeData = (() => {
       initSortables(root, helpers);
       initGantts(root, helpers);
       initOrgs(root, helpers);
+      initPaths(root);
+      initRadials(root);
     }
   };
   var index_default = plugin;

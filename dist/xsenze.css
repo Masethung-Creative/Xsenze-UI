@@ -92,6 +92,7 @@
   --xz-blue-700: #1d4ed8;
   --xz-font-display: "Space Grotesk Variable", "Space Grotesk", "Noto Sans Arabic Variable", "Noto Sans", system-ui, sans-serif;
   --xz-font-sans: "Space Grotesk Variable", "Space Grotesk", "Noto Sans Arabic Variable", "Noto Sans", "Noto Sans Devanagari", "Noto Sans Tamil", "Noto Sans Kannada", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --xz-font-serif: "Fraunces Variable", "Fraunces", ui-serif, "Iowan Old Style", Georgia, Cambria, "Times New Roman", serif;
   --xz-font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
   --xz-font-size-xs: 0.75rem;
   --xz-font-size-sm: 0.875rem;
@@ -391,6 +392,12 @@ button, input, select, textarea {
 .xz-h4 { font-family: var(--xz-font-display); font-size: var(--xz-font-size-xl); line-height: var(--xz-line-height-snug); font-weight: var(--xz-font-weight-semibold); }
 .xz-h5 { font-family: var(--xz-font-display); font-size: var(--xz-font-size-lg); line-height: var(--xz-line-height-snug); font-weight: var(--xz-font-weight-semibold); }
 .xz-h6 { font-family: var(--xz-font-display); font-size: var(--xz-font-size-md); line-height: var(--xz-line-height-snug); font-weight: var(--xz-font-weight-semibold); }
+/* Editorial heading: a large serif title. <em> sets a word in italic; xz-editorial__accent colours a line. */
+.xz-editorial { font-family: var(--xz-font-serif); font-size: clamp(2.75rem, 8vw, 6.5rem); font-weight: var(--xz-font-weight-regular); line-height: 1.02; letter-spacing: -0.025em; text-wrap: balance; }
+.xz-editorial--md { font-size: clamp(2rem, 4.5vw, 3.25rem); line-height: 1.08; }
+.xz-editorial em { font-style: italic; }
+.xz-editorial__accent { display: block; color: var(--xz-accent-2-text); }
+.xz-serif { font-family: var(--xz-font-serif); }
 .xz-lead { font-size: var(--xz-font-size-xl); line-height: var(--xz-line-height-normal); color: var(--xz-text-muted); }
 .xz-body { font-size: var(--xz-font-size-md); line-height: var(--xz-line-height-normal); }
 .xz-small { font-size: var(--xz-font-size-sm); line-height: var(--xz-line-height-normal); }
@@ -1301,6 +1308,22 @@ span.xz-chip { cursor: default; }
 .xz-stat__trend { display: inline-flex; align-items: center; gap: 2px; font-weight: var(--xz-font-weight-semibold); }
 .xz-stat__trend--up { color: var(--xz-success-text); }
 .xz-stat__trend--down { color: var(--xz-danger-text); }
+/* Figures: a row of big numbers with a label under each and a thin line between them.
+   --tinted gives each number a chart colour in turn (large text, so 3:1 is enough); --serif sets them in the serif. */
+.xz-figures { display: flex; flex-wrap: wrap; justify-content: center; margin: 0; padding: 0; text-align: center; }
+.xz-figures__item { display: flex; flex-direction: column-reverse; gap: var(--xz-space-1); min-width: 7rem; padding: var(--xz-space-2) var(--xz-space-8); }
+.xz-figures__item + .xz-figures__item { border-inline-start: 1px solid var(--xz-border); }
+.xz-figures__item > dt { color: var(--xz-text-muted); font-size: var(--xz-font-size-sm); }
+.xz-figures__item > dd { margin: 0; color: var(--xz-figure-color, var(--xz-text)); font-family: var(--xz-font-display); font-size: clamp(var(--xz-font-size-3xl), 5vw, var(--xz-font-size-5xl)); font-weight: var(--xz-font-weight-semibold); line-height: 1; font-variant-numeric: tabular-nums; }
+.xz-figures--serif .xz-figures__item > dd { font-family: var(--xz-font-serif); font-weight: var(--xz-font-weight-regular); }
+.xz-figures--tinted .xz-figures__item:nth-child(4n + 1) { --xz-figure-color: var(--xz-viz-1); }
+.xz-figures--tinted .xz-figures__item:nth-child(4n + 2) { --xz-figure-color: var(--xz-viz-2); }
+.xz-figures--tinted .xz-figures__item:nth-child(4n + 3) { --xz-figure-color: var(--xz-viz-3); }
+.xz-figures--tinted .xz-figures__item:nth-child(4n + 4) { --xz-figure-color: var(--xz-viz-4); }
+@media (max-width: 479px) {
+  .xz-figures__item { flex: 1 1 100%; padding-block: var(--xz-space-4); }
+  .xz-figures__item + .xz-figures__item { border-inline-start: 0; border-block-start: 1px solid var(--xz-border); }
+}
 .xz-stat--accent { background: var(--xz-accent); border-color: var(--xz-accent); color: var(--xz-on-accent); }
 .xz-stat--accent .xz-stat__label, .xz-stat--accent .xz-stat__meta, .xz-stat--accent .xz-stat__trend { color: inherit; }
 
@@ -1783,6 +1806,19 @@ span.xz-chip { cursor: default; }
 }
 @media (pointer: coarse) { .xz-player__btn { min-width: var(--xz-control-touch); height: var(--xz-control-touch); } }
 
+/* Toolbar: the controls over a canvas, board or gallery, in groups split by thin lines.
+   __count is a live result count; __spacer pushes the groups after it to the end. On narrow screens it wraps. */
+.xz-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--xz-space-2); padding: var(--xz-space-2); border: 1px solid var(--xz-border); border-radius: var(--xz-radius-control); background: var(--xz-surface); }
+.xz-toolbar__group { display: flex; flex-wrap: wrap; align-items: center; gap: var(--xz-space-2); }
+.xz-toolbar__group + .xz-toolbar__group { padding-inline-start: var(--xz-space-2); border-inline-start: 1px solid var(--xz-border); }
+.xz-toolbar__spacer { flex: 1 1 0; }
+.xz-toolbar__spacer + .xz-toolbar__group { border-inline-start: 0; padding-inline-start: 0; }
+.xz-toolbar__label { color: var(--xz-text-muted); font-size: var(--xz-font-size-xs); white-space: nowrap; }
+.xz-toolbar__count { color: var(--xz-text-muted); font-family: var(--xz-font-mono); font-size: var(--xz-font-size-xs); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.xz-toolbar__count b { color: var(--xz-text); font-weight: var(--xz-font-weight-semibold); }
+.xz-toolbar :is(.xz-select, .xz-input) { width: auto; }
+.xz-toolbar input[type="range"] { width: 7rem; }
+
 /* ---- learning ---- */
 /* ---------- Learning: course card and leaderboard (the lesson player and attendance grid are in the apps stylesheet) ---------- */
 /* Course card (xz-course on an xz-card): cover, level, title, trainer, facts, progress or price, and the action. */
@@ -1869,6 +1905,8 @@ summary.xz-timeline__title::after { order: 2; }
 /* Slot for the logo image, once there is one: <img class="xz-logo__mark" src="..." alt="">. */
 .xz-logo__mark { flex: none; width: auto; height: 1.75rem; object-fit: contain; }
 .xz-logo--lg { font-size: var(--xz-font-size-2xl); }
+/* A small word after the name, such as Beta or Labs. */
+.xz-logo__tag { align-self: flex-start; font-family: var(--xz-font-serif); font-size: 0.7em; font-style: italic; font-weight: var(--xz-font-weight-regular); color: var(--xz-text-muted); }
 .xz-logo--lg .xz-logo__mark { height: 2.5rem; }
 
 /* ---- top navbar ---- */
@@ -2021,6 +2059,16 @@ summary.xz-timeline__title::after { order: 2; }
 .xz-menu__separator { height: 1px; margin: var(--xz-space-1) 0; background: var(--xz-border); }
 .xz-menu__label { padding: var(--xz-space-2) var(--xz-space-3) var(--xz-space-1); font-size: var(--xz-font-size-xs); color: var(--xz-text-muted); }
 @media (pointer: coarse) { .xz-menu__item { min-height: var(--xz-control-touch); } }
+
+/* Welcome dialog: a first-visit dialog with a few places to start. Each start is a link or button card. */
+.xz-welcome { --xz-modal-width: 40rem; }
+.xz-welcome__intro { margin: 0 0 var(--xz-space-5); color: var(--xz-text-muted); font-size: var(--xz-font-size-md); line-height: var(--xz-line-height-relaxed); }
+.xz-welcome__starts { display: grid; grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr)); gap: var(--xz-space-3); margin: 0; padding: 0; list-style: none; }
+.xz-welcome__start { display: grid; align-content: start; gap: var(--xz-space-2); width: 100%; height: 100%; padding: var(--xz-space-4); border: 1px solid var(--xz-border); border-radius: var(--xz-radius-surface); background: var(--xz-surface); color: var(--xz-text); font: inherit; text-align: start; text-decoration: none; cursor: pointer; transition: border-color var(--xz-duration-fast) var(--xz-ease-out), background var(--xz-duration-fast) var(--xz-ease-out); }
+.xz-welcome__start:hover { border-color: var(--xz-accent-border); background: var(--xz-surface-2); }
+.xz-welcome__start > .xz-icon { color: var(--xz-accent-2-text); }
+.xz-welcome__start strong { font-family: var(--xz-font-display); font-size: var(--xz-font-size-md); }
+.xz-welcome__start span { color: var(--xz-text-muted); font-size: var(--xz-font-size-sm); }
 
 /* ---- command-palette ---- */
 /* Command palette: a dialog with a search field and grouped results. Opens near the top, like a search bar. */
@@ -2383,6 +2431,9 @@ th[aria-sort="descending"] .xz-table__sort::after { content: "↓"; opacity: 1; 
 [data-xz-motion="off"] .xz-dotfield::before,
 [data-xz-motion="off"] .xz-dotfield::after { animation: none; }
 
+/* Dot grid: a still grid of small dots behind a diagram or demo. --xz-dotgrid-gap sets the spacing. */
+.xz-dotgrid { background-image: radial-gradient(circle, color-mix(in srgb, var(--xz-text) 22%, transparent) 1px, transparent 1.5px); background-size: var(--xz-dotgrid-gap, 20px) var(--xz-dotgrid-gap, 20px); background-position: center; }
+
 /* ---- blocks/motion/layers ---- */
 /* Layers: a stack of plates seen from above at an angle. A wave of light rises through the stack,
    one plate after another, and the stack leans towards the pointer.
@@ -2451,6 +2502,18 @@ th[aria-sort="descending"] .xz-table__sort::after { content: "↓"; opacity: 1; 
 
 /* Motion button: a pause button that shows play while motion is off. */
 .xz-motion-toggle[aria-pressed="true"] { color: var(--xz-accent-2-text); }
+
+/* ---- blocks/motion/pause ---- */
+/* Pause button for one moving part. While pressed, the part carries data-xz-paused and every CSS animation in it
+   stops where it is. --corner pins the button to the bottom corner of a positioned parent. */
+.xz-pause { display: inline-grid; place-items: center; flex: none; width: 2.25rem; height: 2.25rem; padding: 0; border: 1px solid var(--xz-border); border-radius: 999px; background: color-mix(in srgb, var(--xz-surface) 88%, transparent); color: var(--xz-text); cursor: pointer; transition: background var(--xz-duration-fast) var(--xz-ease-out); }
+.xz-pause:hover { background: var(--xz-surface-2); }
+.xz-pause[aria-pressed="true"] { color: var(--xz-accent-2-text); }
+.xz-pause--corner { position: absolute; z-index: 2; inset-block-end: var(--xz-space-3); inset-inline-end: var(--xz-space-3); }
+[data-xz-paused], [data-xz-paused] *, [data-xz-paused] *::before, [data-xz-paused] *::after { animation-play-state: paused !important; }
+/* Nothing to pause when all motion is already off. */
+[data-xz-motion="off"] .xz-pause { display: none; }
+@media (prefers-reduced-motion: reduce) { .xz-pause { display: none; } }
 
 /* ---- blocks/motion/reveal ---- */
 /* Reveal: content rises into place, from soft to sharp.
@@ -2734,6 +2797,19 @@ th[aria-sort="descending"] .xz-table__sort::after { content: "↓"; opacity: 1; 
   .xz-feature--flip > .xz-feature__text { order: 2; }
 }
 
+/* ---- blocks/content/heading ---- */
+/* Section heading: an eyebrow, a title and a short text. --split puts the title on the left and the text on the
+   right in a wide space, stacked in a narrow one; --center centres it all. */
+.xz-section-head { display: grid; gap: var(--xz-space-4); margin-block-end: var(--xz-space-10); }
+.xz-section-head > :is(h1, h2, h3, p) { margin: 0; }
+.xz-section-head__text { max-width: 38rem; color: var(--xz-text-muted); font-size: var(--xz-font-size-lg); line-height: var(--xz-line-height-relaxed); text-wrap: pretty; }
+.xz-section-head--center { justify-items: center; text-align: center; }
+@media (min-width: 768px) {
+  .xz-section-head--split { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); column-gap: var(--xz-space-12); align-items: start; }
+  .xz-section-head--split > :not(.xz-section-head__text) { grid-column: 1; }
+  .xz-section-head--split > .xz-section-head__text { grid-column: 2; grid-row: 1 / span 3; align-self: end; }
+}
+
 /* ---- blocks/content/marquee ---- */
 /* Marquee: a row of items that slides sideways without end, such as module names or customer names.
    It stops while the pointer or focus is on it, while it is off screen and when motion is off.
@@ -2855,6 +2931,28 @@ th[aria-sort="descending"] .xz-table__sort::after { content: "↓"; opacity: 1; 
 .is-copied .xz-copy__idle { opacity: 0; transform: translateY(-45%); }
 .is-copied .xz-copy__done { opacity: 1; transform: none; }
 
+/* ---- blocks/forms/signup ---- */
+/* Sign-up: an email field and a button, with small print under them. Stacked and centred by default, the field
+   and button full width; --inline puts them side by side (they stack again in a narrow space).
+   While sending the button spins; once done, the field gives way to the thank-you message. */
+.xz-signup { display: grid; gap: var(--xz-space-3); width: 100%; max-width: var(--xz-signup-width, 26rem); margin-inline: auto; text-align: center; }
+.xz-signup__row { display: grid; gap: var(--xz-space-2); }
+.xz-signup__row > .xz-input { min-height: var(--xz-control-lg); text-align: start; }
+.xz-signup__row > .xz-btn { min-height: var(--xz-control-lg); }
+.xz-signup--inline { --xz-signup-width: 32rem; }
+.xz-signup--inline .xz-signup__row { display: flex; flex-wrap: wrap; }
+.xz-signup--inline .xz-signup__row > .xz-input { flex: 1 1 14rem; width: auto; }
+.xz-signup--inline .xz-signup__row > .xz-btn { flex: 1 0 auto; }
+.xz-signup__note { margin: 0; color: var(--xz-text-muted); font-size: var(--xz-font-size-xs); line-height: var(--xz-line-height-relaxed); text-wrap: balance; }
+.xz-signup__note a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.xz-signup__note a:hover { color: var(--xz-text); }
+.xz-signup__error { justify-content: center; margin: 0; }
+.xz-signup__done { display: grid; justify-items: center; gap: var(--xz-space-2); padding: var(--xz-space-5); border: 1px solid var(--xz-border); border-radius: var(--xz-radius-surface); background: var(--xz-surface); outline: none; }
+.xz-signup__done[hidden] { display: none; }
+.xz-signup__done > .xz-icon, .xz-signup__done > [data-xz-icon] { color: var(--xz-success-text); }
+.xz-signup__done strong { font-family: var(--xz-font-display); font-size: var(--xz-font-size-md); }
+.xz-signup.is-done :is(.xz-signup__row, .xz-signup__error) { display: none; }
+
 /* ---- blocks/data-display/compare ---- */
 /* Compare: options for one job, ranked, with the chosen one marked .is-pick and a result line.
    Inside a sequence the rows arrive one by one and the pick lights up when it is done;
@@ -2893,7 +2991,9 @@ th[aria-sort="descending"] .xz-table__sort::after { content: "↓"; opacity: 1; 
 /* ---- blocks/data-display/flow ---- */
 /* Flow: shows how one thing reaches many through a hub: a source on the left, a hub in the middle
    and targets on the right, joined by lines. Pointing at or focusing a target lights its route.
-   On small screens the three parts stack and the lines run downwards. */
+   On small screens the three parts stack and the lines run downwards.
+   --down always runs top to bottom, with the targets in a row; --dashed draws dashed lines whose dashes move
+   towards the targets; --grow draws the lines in the first time the flow is seen; --glow lights the active target. */
 .xz-flow { position: relative; display: grid; gap: var(--xz-space-10); align-items: center; text-align: start; }
 @media (min-width: 1024px) { .xz-flow { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 1fr); gap: var(--xz-space-12); } }
 .xz-flow__source, .xz-flow__hub, .xz-flow__targets { position: relative; z-index: 1; min-width: 0; }
@@ -2905,6 +3005,25 @@ th[aria-sort="descending"] .xz-table__sort::after { content: "↓"; opacity: 1; 
 @keyframes xz-flow-pulse { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
 [data-xz-motion="off"] .xz-flow__pulse { display: none; }
 @media (prefers-reduced-motion: reduce) { .xz-flow__pulse { display: none; } }
+
+/* Top to bottom. */
+.xz-flow--down { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; }
+.xz-flow--down > .xz-flow__targets { justify-self: stretch; display: flex; flex-wrap: wrap; justify-content: space-around; gap: var(--xz-space-6); }
+/* Dashed lines; the dashes travel towards the targets while motion is on. */
+.xz-flow--dashed .xz-flow__line { stroke: color-mix(in srgb, var(--xz-text) 40%, transparent); stroke-dasharray: 4 5; }
+.xz-flow--dashed .xz-flow__line.is-active { stroke: var(--xz-accent-2); }
+@media (prefers-reduced-motion: no-preference) {
+  .xz-flow--dashed .xz-flow__line { animation: xz-flow-march 1.6s linear infinite; }
+  [data-xz-motion="off"] .xz-flow--dashed .xz-flow__line { animation: none; }
+  /* Lines draw in, one after another, the first time the flow is on screen. */
+  .xz-flow--grow:not(.xz-flow--dashed) .xz-flow__line { stroke-dasharray: 100; transition: stroke-dashoffset 900ms var(--xz-ease-out) calc(var(--xz-i, 0) * 90ms), stroke var(--xz-duration-base) var(--xz-ease-out); }
+  .xz-flow--grow:not(.xz-flow--dashed, .is-seen) .xz-flow__line { stroke-dashoffset: 100; }
+  [data-xz-motion="off"] .xz-flow--grow .xz-flow__line { stroke-dashoffset: 0; transition: none; }
+}
+@keyframes xz-flow-march { to { stroke-dashoffset: -18; } }
+/* A soft light around the active target. */
+.xz-flow--glow [data-xz-flow-target] { transition: box-shadow var(--xz-duration-base) var(--xz-ease-out); }
+.xz-flow--glow [data-xz-flow-target].is-active { box-shadow: 0 0 0 1px var(--xz-accent-2-border), 0 12px 36px -10px var(--xz-accent-2); }
 
 /* ---- blocks/data-display/ledger ---- */
 /* Ledger: rows that set an old price against a new one. The old price is struck through with a drawn line

@@ -46,6 +46,21 @@ The navbar sticks to the top of the page. `xz-navbar--static` turns that off, as
 </header>
 ```
 
+## Name with a tag
+
+A short word after the name, such as Beta or Labs, set small and in italic: `xz-logo__tag` inside the logo. Here the bar has only a sign-in link and one button, as on a launch page.
+
+```html
+<header class="xz-navbar xz-navbar--static">
+  <a class="xz-logo" href="#navigation">Fleetline <span class="xz-logo__tag">Beta</span></a>
+  <span class="xz-navbar__spacer"></span>
+  <div class="xz-navbar__actions">
+    <a class="xz-link" href="#navigation">Sign in</a>
+    <a class="xz-btn xz-btn--sm" href="#navigation" style="border-radius: 999px">Join the list</a>
+  </div>
+</header>
+```
+
 ## Sidebar
 
 Inside `xz-shell` the sidebar fills the viewport height and hides below 1024px. On its own it takes the height you give it.

@@ -15,6 +15,7 @@ export function initSequences(root) {
     let timers = [];
     let visible = false;
     let played = false;
+    let paused = false;
 
     const clear = () => {
       timers.forEach(clearTimeout);
@@ -34,7 +35,7 @@ export function initSequences(root) {
       seq.classList.add('is-armed');
     };
     const play = () => {
-      if (!motionOn()) return finish();
+      if (!motionOn() || paused) return finish();
       arm();
       played = true;
       let t = 240;
@@ -61,11 +62,16 @@ export function initSequences(root) {
         visible = v;
         if (v && (!played || hold) && !timers.length) play();
         // A looping demo stops off screen and starts again from the top when it comes back.
-        if (!v && hold && motionOn()) arm();
+        if (!v && hold && motionOn() && !paused) arm();
       },
       { threshold: 0.35 },
     );
     onMotion((on) => (on ? visible && play() : finish()));
-    seq.xzSequence = { play, finish };
+    seq.xzSequence = {
+      play,
+      finish,
+      pause: () => ((paused = true), finish()),
+      resume: () => ((paused = false), visible && hold && play()),
+    };
   }
 }

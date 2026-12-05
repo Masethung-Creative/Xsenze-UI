@@ -2,10 +2,10 @@
 //   navigation/    overlay navbar, scroll progress, expanding tabs
 //   hero/          hero layout (CSS only)
 //   content/       band, eyebrow, feature row, window, tile, checklist, command, marquee, facts
-//   forms/         copy button
+//   forms/         copy button, sign-up
 //   data-display/  flow diagram, compare, ledger
 //   footer/        footer brand and wordmark (CSS only)
-//   motion/        reveal, rotator, typewriter, sequence, beam, dot field, layers, depth, curtain, motion button
+//   motion/        reveal, rotator, typewriter, sequence, beam, dot field, layers, depth, curtain, motion button, pause button
 // Every behaviour starts from markup, respects reduced motion and the page's motion button,
 // and leaves readable content when the script does not run.
 import { motion, initMotion, syncMotionButtons } from './motion/motion.js';
@@ -23,6 +23,8 @@ import { initTabsExpand } from './navigation/tabs-expand.js';
 import { initMarquees } from './content/marquee.js';
 import { initCopy, copy } from './forms/copy.js';
 import { initFlows } from './data-display/flow.js';
+import { initPauses } from './motion/pause.js';
+import { initSignups } from './forms/signup.js';
 
 let bound = false;
 
@@ -40,6 +42,7 @@ export function initBlocks(root, { icon }) {
   initTabsExpand(root);
   initMarquees(root);
   initCopy(root, { icon });
+  initSignups(root);
   initLayers(root);
   initFlows(root);
   initRotators(root);
@@ -49,6 +52,7 @@ export function initBlocks(root, { icon }) {
   initDepth(root);
   initCurtains(root);
   initReveal(root);
+  initPauses(root, { icon });
   syncMotionButtons();
 }
 

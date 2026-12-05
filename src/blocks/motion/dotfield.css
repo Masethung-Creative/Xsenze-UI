@@ -40,3 +40,6 @@
 .xz-dotfield--fine { --xz-dot-gap: 12px; }
 [data-xz-motion="off"] .xz-dotfield::before,
 [data-xz-motion="off"] .xz-dotfield::after { animation: none; }
+
+/* Dot grid: a still grid of small dots behind a diagram or demo. --xz-dotgrid-gap sets the spacing. */
+.xz-dotgrid { background-image: radial-gradient(circle, color-mix(in srgb, var(--xz-text) 22%, transparent) 1px, transparent 1.5px); background-size: var(--xz-dotgrid-gap, 20px) var(--xz-dotgrid-gap, 20px); background-position: center; }

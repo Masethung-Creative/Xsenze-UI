@@ -52,6 +52,25 @@ Set the `lang` attribute on text in an Indian language. The kit then uses a tall
 <p class="xz-h4" lang="kn">ನಿಮ್ಮ ಕೋರ್ಸ್ ಪ್ರಾರಂಭಿಸಿ</p>
 ```
 
+## Editorial heading
+
+For a launch page or a magazine-style section: a large serif title. `em` sets a word in italic and `xz-editorial__accent` colours one line. The serif comes from `--xz-font-serif`: Fraunces when your project loads it, otherwise the system serif (Georgia, Iowan Old Style or Times). The kit itself ships no serif file, so it adds nothing to the download unless you add one.
+
+```html
+<h2 class="xz-editorial">Every parcel,<span class="xz-editorial__accent">tracked to the <em>door.</em></span></h2>
+<h2 class="xz-editorial xz-editorial--md">Clinic visits that start <em>on time.</em></h2>
+```
+
+| Class or variable | What it does |
+| --- | --- |
+| `xz-editorial` | The large serif title, from 2.75rem on phones to 6.5rem on wide screens, balanced across its lines. |
+| `xz-editorial--md` | A smaller one, for section titles. |
+| `xz-editorial__accent` | A line in the brand text colour, on its own line. |
+| `xz-serif` | The serif on any other text, such as a pull quote. |
+| `--xz-font-serif` | The serif stack. Set it to your own serif, or load Fraunces (SIL Open Font License) as `"Fraunces Variable"`. |
+
+Use it for one or two titles on a page; body text, buttons and forms stay in Space Grotesk.
+
 ## Long text
 
 Put `xz-prose` around articles, help pages, lesson notes and the HTML saved by the rich text editor. Headings, lists, quotes, code, tables and images get the kit's spacing and type, and lines stop at a comfortable 68 characters. Kit components inside still look like themselves; add `xz-not-prose` to a part that should be left alone.
