@@ -97,7 +97,13 @@ function phone(value) {
 
 // src/js/place.js
 var viewport = () => ({ vw: document.documentElement.clientWidth, vh: document.documentElement.clientHeight });
+var _a;
+var ANCHOR = typeof CSS !== "undefined" && ((_a = CSS.supports) == null ? void 0 : _a.call(CSS, "anchor-name: --a")) && CSS.supports("position-try-fallbacks: flip-block");
+var PROPS = ["position-anchor", "position-try-fallbacks", "position-visibility", "inset-inline-start", "inset-inline-end"];
+var count = 0;
 function reset(panel) {
+  for (const p of PROPS) panel.style.removeProperty(p);
+  delete panel.dataset.xzAnchored;
   panel.style.position = "fixed";
   panel.style.right = "auto";
   panel.style.bottom = "auto";
@@ -105,7 +111,28 @@ function reset(panel) {
   panel.style.top = "0px";
   return panel.getBoundingClientRect();
 }
+var anchored = (panel) => (panel == null ? void 0 : panel.dataset.xzAnchored) !== void 0;
+function byBrowser(panel, anchor, align, gap) {
+  let name = anchor.style.getPropertyValue("anchor-name");
+  if (!name) anchor.style.setProperty("anchor-name", name = `--xz-anchor-${++count}`);
+  const s = panel.style;
+  for (const p of ["left", "right", "bottom", "inset-inline-start", "inset-inline-end"]) s.removeProperty(p);
+  s.position = "fixed";
+  s.setProperty("position-anchor", name);
+  s.top = `calc(anchor(bottom) + ${gap}px)`;
+  if (align === "end") s.setProperty("inset-inline-end", "anchor(end)");
+  else s.setProperty("inset-inline-start", "anchor(start)");
+  s.setProperty("position-try-fallbacks", "flip-block, flip-inline, flip-block flip-inline");
+  s.setProperty("position-visibility", CSS.supports("position-visibility: anchor-visible") ? "anchor-visible" : "anchors-visible");
+  panel.dataset.xzAnchored = "";
+  const a = anchor.getBoundingClientRect();
+  const cs = getComputedStyle(panel);
+  const ok = Math.abs(parseFloat(cs.top) - a.bottom - gap) < 2 || Math.abs(parseFloat(cs.bottom) - (viewport().vh - a.top + gap)) < 2;
+  if (!ok) reset(panel);
+  return ok;
+}
 function place(panel, anchor, { align = "start", gap = 4 } = {}) {
+  if (ANCHOR && !panel.hasAttribute("data-xz-no-anchor") && byBrowser(panel, anchor, align, gap)) return;
   const a = anchor.getBoundingClientRect();
   const { vw, vh } = viewport();
   const p = reset(panel);
@@ -507,7 +534,7 @@ var PRESETS = {
   "last-fy": ["Last financial year", (t) => [new Date(t.getFullYear() - (t.getMonth() < 3 ? 2 : 1), 3, 1), new Date(t.getFullYear() - (t.getMonth() < 3 ? 1 : 0), 2, 31)]]
 };
 function initDatepickers(root2, icon4) {
-  var _a, _b, _c;
+  var _a3, _b, _c;
   for (const el of $$2("[data-xz-datepicker]", root2)) {
     if (ready2(el)) continue;
     const range = el.dataset.xzDatepicker === "range";
@@ -517,7 +544,7 @@ function initDatepickers(root2, icon4) {
     const trigger = el.querySelector("button");
     const hidden = $$2('input[type="hidden"]', el);
     if (!input && !inline) continue;
-    const picks = new Set(many ? (((_a = hidden[0]) == null ? void 0 : _a.value) || "").split(",").map((s) => s.trim()).filter((s) => fromIso(s)) : []);
+    const picks = new Set(many ? (((_a3 = hidden[0]) == null ? void 0 : _a3.value) || "").split(",").map((s) => s.trim()).filter((s) => fromIso(s)) : []);
     const min = fromIso(el.dataset.xzMin);
     const max = fromIso(el.dataset.xzMax);
     const weekStart = el.dataset.xzWeekStart === "0" ? 0 : 1;
@@ -589,8 +616,8 @@ function initDatepickers(root2, icon4) {
         </div>`;
     };
     const focusCursor = () => {
-      var _a2;
-      return (_a2 = panel.querySelector('[tabindex="0"]')) == null ? void 0 : _a2.focus({ preventScroll: true });
+      var _a4;
+      return (_a4 = panel.querySelector('[tabindex="0"]')) == null ? void 0 : _a4.focus({ preventScroll: true });
     };
     const api = {
       el,
@@ -659,7 +686,7 @@ function initDatepickers(root2, icon4) {
       write();
     });
     panel.addEventListener("click", (e) => {
-      var _a2;
+      var _a4;
       const day = e.target.closest("[data-date]");
       const nav = e.target.closest("[data-nav]");
       const preset = e.target.closest("[data-preset]");
@@ -670,7 +697,7 @@ function initDatepickers(root2, icon4) {
         write();
         if (inline) {
           draw();
-          (_a2 = panel.querySelector(`[data-preset="${preset.dataset.preset}"]`)) == null ? void 0 : _a2.focus({ preventScroll: true });
+          (_a4 = panel.querySelector(`[data-preset="${preset.dataset.preset}"]`)) == null ? void 0 : _a4.focus({ preventScroll: true });
         } else api.close(true);
       } else if (nav) {
         cursor = clamp2(new Date(cursor.getFullYear(), cursor.getMonth() + Number(nav.dataset.nav), 1));
@@ -726,7 +753,7 @@ function parseTime(text) {
   return h * 60 + min;
 }
 function initTimepickers(root2) {
-  var _a, _b;
+  var _a3, _b;
   for (const el of $$2("[data-xz-timepicker]", root2)) {
     if (ready2(el)) continue;
     const input = el.querySelector('input:not([type="hidden"])');
@@ -734,7 +761,7 @@ function initTimepickers(root2) {
     const hidden = el.querySelector('input[type="hidden"]');
     if (!input) continue;
     const step = Math.max(1, Number(el.dataset.xzStep) || 30);
-    const min = (_a = fromHm(el.dataset.xzMin)) != null ? _a : 0;
+    const min = (_a3 = fromHm(el.dataset.xzMin)) != null ? _a3 : 0;
     const max = (_b = fromHm(el.dataset.xzMax)) != null ? _b : 23 * 60 + 59;
     const times = [];
     for (let t = min; t <= max; t += step) times.push(t);
@@ -899,8 +926,8 @@ function bindGlobal2() {
   if (bound) return;
   bound = true;
   document.addEventListener("pointerdown", (e) => {
-    var _a;
-    if (current && !current.panel.contains(e.target) && !((_a = current.trigger) == null ? void 0 : _a.contains(e.target))) current.close(false);
+    var _a3;
+    if (current && !current.panel.contains(e.target) && !((_a3 = current.trigger) == null ? void 0 : _a3.contains(e.target))) current.close(false);
   });
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && current) {
@@ -909,7 +936,7 @@ function bindGlobal2() {
     }
   });
   const moved = (e) => {
-    if (!current || e && e.target !== document && current.panel.contains(e.target)) return;
+    if (!current || anchored(current.panel) || e && e.target !== document && current.panel.contains(e.target)) return;
     if (current.follow) current.follow();
     else current.close(false);
   };
@@ -1035,8 +1062,8 @@ async function fetchItems(url, q, signal) {
   if (!res.ok) throw new Error(res.statusText);
   const data = await res.json();
   return (Array.isArray(data) ? data : []).map((d) => {
-    var _a;
-    return { label: String((_a = d.label) != null ? _a : ""), group: d.group || "", href: d.href || "", meta: d.meta || "", icon: d.icon || "", keywords: d.keywords || "" };
+    var _a3;
+    return { label: String((_a3 = d.label) != null ? _a3 : ""), group: d.group || "", href: d.href || "", meta: d.meta || "", icon: d.icon || "", keywords: d.keywords || "" };
   });
 }
 function keepInView(list, el) {
@@ -1087,15 +1114,15 @@ function initNotifications(root2) {
     const list = box2.querySelector(".xz-notifications__list");
     if (!trigger || !list) continue;
     const label = trigger.getAttribute("aria-label") || "Notifications";
-    let count = box2.querySelector(".xz-notify-count");
-    if (!count) {
-      count = Object.assign(document.createElement("span"), { className: "xz-notify-count" });
-      count.setAttribute("aria-hidden", "true");
-      trigger.append(count);
+    let count2 = box2.querySelector(".xz-notify-count");
+    if (!count2) {
+      count2 = Object.assign(document.createElement("span"), { className: "xz-notify-count" });
+      count2.setAttribute("aria-hidden", "true");
+      trigger.append(count2);
     }
     const markAll = box2.querySelector("[data-xz-mark-all]");
     const sync = () => {
-      var _a;
+      var _a3;
       const items = $$3(".xz-notification", list);
       const unread = items.filter((n) => n.classList.contains("is-unread"));
       for (const n of items) {
@@ -1105,11 +1132,11 @@ function initNotifications(root2) {
           (n.querySelector(".xz-notification__body") || n).prepend(flag);
         } else if (!n.classList.contains("is-unread") && flag) flag.remove();
       }
-      count.textContent = unread.length > 9 ? "9+" : String(unread.length);
-      count.hidden = unread.length === 0;
+      count2.textContent = unread.length > 9 ? "9+" : String(unread.length);
+      count2.hidden = unread.length === 0;
       trigger.setAttribute("aria-label", unread.length ? `${label}, ${unread.length} unread` : label);
       if (markAll) markAll.disabled = unread.length === 0;
-      (_a = box2.querySelector(".xz-notifications__empty")) == null ? void 0 : _a.toggleAttribute("hidden", items.length > 0);
+      (_a3 = box2.querySelector(".xz-notifications__empty")) == null ? void 0 : _a3.toggleAttribute("hidden", items.length > 0);
     };
     const read = (items) => {
       const changed2 = items.filter((n) => n.classList.contains("is-unread"));
@@ -1148,14 +1175,14 @@ function initMegaMenus(root2) {
 }
 function menuKeys(list, close) {
   list.addEventListener("keydown", (e) => {
-    var _a;
+    var _a3;
     const all = $$3(".xz-menu__item:not(:disabled)", list);
     const i = all.indexOf(document.activeElement);
     if (e.key === "Tab") return close(false);
     const next = { ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: all.length - 1 }[e.key];
     if (next === void 0) return;
     e.preventDefault();
-    (_a = all[(next + all.length) % all.length]) == null ? void 0 : _a.focus();
+    (_a3 = all[(next + all.length) % all.length]) == null ? void 0 : _a3.focus();
   });
 }
 function initContextMenus(root2) {
@@ -1175,11 +1202,11 @@ function initContextMenus(root2) {
       }
       document.body.append(list);
       const close = (refocus) => {
-        var _a;
+        var _a3;
         if (list.hidden) return;
         list.hidden = true;
         releaseFloating(list);
-        if (refocus) (_a = list.xzTarget) == null ? void 0 : _a.focus();
+        if (refocus) (_a3 = list.xzTarget) == null ? void 0 : _a3.focus();
       };
       list.xzClose = close;
       menuKeys(list, close);
@@ -1194,13 +1221,13 @@ function initContextMenus(root2) {
     if (!target2.hasAttribute("tabindex") && !target2.matches("a, button, input, select, textarea")) target2.tabIndex = 0;
     target2.setAttribute("aria-haspopup", "menu");
     const open = (x, y) => {
-      var _a;
+      var _a3;
       openFloating({ panel: list, trigger: null, close: list.xzClose });
       list.xzTarget = target2;
       list.hidden = false;
       placeAt(list, x, y);
       fire3(target2, "xz:open");
-      (_a = list.querySelector(".xz-menu__item:not(:disabled)")) == null ? void 0 : _a.focus({ preventScroll: true });
+      (_a3 = list.querySelector(".xz-menu__item:not(:disabled)")) == null ? void 0 : _a3.focus({ preventScroll: true });
     };
     target2.addEventListener("contextmenu", (e) => {
       e.preventDefault();
@@ -1351,12 +1378,12 @@ function initSearches(root2) {
     input.addEventListener("input", update2);
     input.addEventListener("focus", () => !input.value.trim() && update2());
     input.addEventListener("keydown", (e) => {
-      const count = options.length;
+      const count2 = options.length;
       if (e.key === "ArrowDown" || e.key === "ArrowUp") {
         e.preventDefault();
         if (list.hidden) return update2();
-        if (!count) return;
-        setActive(e.key === "ArrowDown" ? (active + 1) % count : (active - 1 + count) % count);
+        if (!count2) return;
+        setActive(e.key === "ArrowDown" ? (active + 1) % count2 : (active - 1 + count2) % count2);
       } else if (e.key === "Enter") {
         if (!list.hidden && active >= 0) {
           e.preventDefault();
@@ -1473,7 +1500,7 @@ function initWizards(root2) {
     const back = form.querySelector("[data-xz-wizard-back]");
     const next = form.querySelector("[data-xz-wizard-next]");
     const done = form.querySelector("[data-xz-wizard-submit]");
-    const count = form.querySelector(".xz-wizard__count");
+    const count2 = form.querySelector(".xz-wizard__count");
     let at = 0;
     let furthest = 0;
     const stepButtons = stepItems.map((li, i) => {
@@ -1508,7 +1535,7 @@ function initWizards(root2) {
       if (back) back.hidden = i === 0;
       if (next) next.hidden = i === panels.length - 1;
       if (done) done.hidden = i !== panels.length - 1;
-      if (count) count.textContent = `Step ${i + 1} of ${panels.length}`;
+      if (count2) count2.textContent = `Step ${i + 1} of ${panels.length}`;
       form.style.setProperty("--xz-wizard-progress", `${i / Math.max(1, panels.length - 1) * 100}%`);
       if (focus) {
         const title = panels[i].querySelector(".xz-wizard__title, legend, h2, h3") || panels[i];
@@ -1611,7 +1638,7 @@ function lightbox() {
   document.body.append(dlg);
   const img = dlg.querySelector(".xz-lightbox__img");
   const cap = dlg.querySelector(".xz-lightbox__caption");
-  const count = dlg.querySelector(".xz-lightbox__count");
+  const count2 = dlg.querySelector(".xz-lightbox__count");
   const prev = dlg.querySelector(".xz-lightbox__nav--prev");
   const next = dlg.querySelector(".xz-lightbox__nav--next");
   let items = [];
@@ -1623,7 +1650,7 @@ function lightbox() {
     img.alt = it.alt;
     cap.textContent = it.caption;
     cap.hidden = !it.caption;
-    count.textContent = `${at + 1} of ${items.length}`;
+    count2.textContent = `${at + 1} of ${items.length}`;
     prev.hidden = next.hidden = items.length < 2;
   };
   prev.addEventListener("click", () => show2(at - 1));
@@ -1668,8 +1695,8 @@ function initLightboxes(root2) {
       e.preventDefault();
       const links = $$3("a[href]", gallery);
       const items = links.map((l) => {
-        var _a;
-        return { href: l.href, alt: ((_a = l.querySelector("img")) == null ? void 0 : _a.alt) || "", caption: l.dataset.caption || "" };
+        var _a3;
+        return { href: l.href, alt: ((_a3 = l.querySelector("img")) == null ? void 0 : _a3.alt) || "", caption: l.dataset.caption || "" };
       });
       lightbox().open(items, links.indexOf(a), a);
     });
@@ -1787,10 +1814,10 @@ function initPlayers(root2) {
       syncTime();
     };
     const fullscreen = () => {
-      var _a;
+      var _a3;
       if (document.fullscreenElement) return document.exitFullscreen();
       if (player.requestFullscreen) player.requestFullscreen();
-      else (_a = media.webkitEnterFullscreen) == null ? void 0 : _a.call(media);
+      else (_a3 = media.webkitEnterFullscreen) == null ? void 0 : _a3.call(media);
     };
     media.addEventListener("play", syncPlay);
     media.addEventListener("pause", syncPlay);
@@ -1816,8 +1843,8 @@ function initPlayers(root2) {
       media.muted = media.volume === 0;
     });
     bar.addEventListener("click", (e) => {
-      var _a;
-      const act = (_a = e.target.closest("[data-act]")) == null ? void 0 : _a.dataset.act;
+      var _a3;
+      const act = (_a3 = e.target.closest("[data-act]")) == null ? void 0 : _a3.dataset.act;
       if (act === "play") media.paused ? media.play() : media.pause();
       if (act === "mute") {
         if (media.muted || media.volume === 0) {
@@ -1962,8 +1989,8 @@ function setup(table, { icon: icon4, init: init2 }) {
     return out;
   };
   const prepare = (row) => {
-    var _a, _b;
-    if ((_a = row.box) == null ? void 0 : _a.checked) selected.add(row);
+    var _a3, _b;
+    if ((_a3 = row.box) == null ? void 0 : _a3.checked) selected.add(row);
     row.tr.classList.toggle("is-selected", selected.has(row));
     const btns = $$("[data-xz-expand]", row.tr);
     if (row.detail) {
@@ -1979,16 +2006,16 @@ function setup(table, { icon: icon4, init: init2 }) {
   rows = scan(Array.from(tbody.rows));
   rows.forEach(prepare);
   const textOf = (row) => {
-    var _a;
-    return (_a = row.text) != null ? _a : row.text = dataCols.map((c) => {
-      var _a2;
-      return ((_a2 = row.tr.cells[c.i]) == null ? void 0 : _a2.textContent) || "";
+    var _a3;
+    return (_a3 = row.text) != null ? _a3 : row.text = dataCols.map((c) => {
+      var _a4;
+      return ((_a4 = row.tr.cells[c.i]) == null ? void 0 : _a4.textContent) || "";
     }).join(" ").replace(/\s+/g, " ").toLowerCase();
   };
   const raw = (row, c) => {
-    var _a;
+    var _a3;
     const cell = row.tr.cells[c.i];
-    return cell ? (_a = cell.getAttribute("data-value")) != null ? _a : cell.textContent.trim() : "";
+    return cell ? (_a3 = cell.getAttribute("data-value")) != null ? _a3 : cell.textContent.trim() : "";
   };
   const sortValue = (row, c, type) => {
     const v = raw(row, c);
@@ -2025,8 +2052,8 @@ function setup(table, { icon: icon4, init: init2 }) {
         if (cell) cell.hidden = hide;
       }
     }
-    const count = cols.filter((c) => !c.th.hidden).length;
-    for (const r of rows) if (r.detail && r.detail.cells.length === 1) r.detail.cells[0].colSpan = count;
+    const count2 = cols.filter((c) => !c.th.hidden).length;
+    for (const r of rows) if (r.detail && r.detail.cells.length === 1) r.detail.cells[0].colSpan = count2;
   };
   const setColumn = (key, show2) => {
     if (show2) hiddenKeys.delete(key);
@@ -2039,7 +2066,7 @@ function setup(table, { icon: icon4, init: init2 }) {
   let observer = null;
   const filtersNow = () => Object.fromEntries([...state.filters].filter(([, v]) => v.size).map(([k, v]) => [k, [...v]]));
   const update2 = () => {
-    var _a;
+    var _a3;
     const next = rows.filter(matches);
     if (state.sort >= 0) {
       const c = cols[state.sort];
@@ -2054,7 +2081,7 @@ function setup(table, { icon: icon4, init: init2 }) {
     tbody.replaceChildren(...shown.flatMap((r) => r.detail ? [r.tr, r.detail] : [r.tr]));
     observer == null ? void 0 : observer.takeRecords();
     if (empty) empty.hidden = total > 0;
-    (_a = table.closest(".xz-table-wrap")) == null ? void 0 : _a.toggleAttribute("hidden", Boolean(empty) && total === 0);
+    (_a3 = table.closest(".xz-table-wrap")) == null ? void 0 : _a3.toggleAttribute("hidden", Boolean(empty) && total === 0);
     if (pager) renderPager(pager, { page: state.page, pages, total, from, count: shown.length, go: (p) => (state.page = p, update2()) });
     syncSelection();
     fire(table, "xz:table", { total, page: state.page, pages, query: state.query, filters: filtersNow(), sort: state.sort >= 0 ? { key: cols[state.sort].key, dir: state.dir === 1 ? "ascending" : "descending" } : null, selected: selected.size });
@@ -2157,10 +2184,10 @@ function setup(table, { icon: icon4, init: init2 }) {
     const selectable = list.filter((r) => r.box && !r.box.disabled);
     for (const bar of bars2) {
       bar.hidden = selected.size === 0;
-      const count = bar.querySelector("[data-xz-bulk-count]");
-      if (count) {
+      const count2 = bar.querySelector("[data-xz-bulk-count]");
+      if (count2) {
         const away = [...selected].filter((r) => !inList.has(r)).length;
-        count.textContent = `${selected.size} selected${away ? `, ${away} not shown` : ""}`;
+        count2.textContent = `${selected.size} selected${away ? `, ${away} not shown` : ""}`;
       }
       const all = bar.querySelector("[data-xz-bulk-all]");
       if (all) {
@@ -2197,7 +2224,7 @@ function setup(table, { icon: icon4, init: init2 }) {
       if (act && !fire(table, "xz:bulk", { action: act.getAttribute("data-xz-bulk-action"), rows: [...selected].map((r) => r.tr), ids: ids() }, true)) e.preventDefault();
     });
   }
-  const expand = (row, open = Boolean(((_a) => (_a = row.detail) == null ? void 0 : _a.hidden)())) => {
+  const expand = (row, open = Boolean(((_a3) => (_a3 = row.detail) == null ? void 0 : _a3.hidden)())) => {
     if (!row.detail) return;
     row.detail.hidden = !open;
     row.tr.classList.toggle("is-expanded", open);
@@ -2342,12 +2369,12 @@ function setup(table, { icon: icon4, init: init2 }) {
   applyColumns();
   update2();
 }
-function renderPager(el, { page, pages, total, from, count, go }) {
+function renderPager(el, { page, pages, total, from, count: count2, go }) {
   el.innerHTML = "";
   el.classList.add("xz-pagination");
   el.setAttribute("role", "navigation");
   el.setAttribute("aria-label", "Pagination");
-  const info = Object.assign(document.createElement("span"), { className: "xz-pagination__info", textContent: total ? `Showing ${from + 1} to ${from + count} of ${total}` : "No results" });
+  const info = Object.assign(document.createElement("span"), { className: "xz-pagination__info", textContent: total ? `Showing ${from + 1} to ${from + count2} of ${total}` : "No results" });
   info.setAttribute("aria-live", "polite");
   el.append(info);
   const button = (label, target2, { current: current2, disabled, aria } = {}) => {
@@ -2397,9 +2424,9 @@ function initCommands(root2, helpers2 = {}) {
   if (!bound2 && typeof document !== "undefined") {
     bound2 = true;
     document.addEventListener("keydown", (e) => {
-      var _a;
+      var _a3;
       for (const dlg of $$("dialog[data-xz-command]")) {
-        const sc = (_a = dlg.xzCommand) == null ? void 0 : _a.shortcut;
+        const sc = (_a3 = dlg.xzCommand) == null ? void 0 : _a3.shortcut;
         if (!sc || !matchShortcut(e, sc)) continue;
         if (dlg.open) {
           e.preventDefault();
@@ -2415,7 +2442,7 @@ function initCommands(root2, helpers2 = {}) {
   }
 }
 function build(dlg) {
-  var _a, _b;
+  var _a3, _b;
   dlg.classList.add("xz-command-palette");
   if (!dlg.hasAttribute("aria-label") && !dlg.hasAttribute("aria-labelledby")) dlg.setAttribute("aria-label", "Command menu");
   const listId = nextId("command");
@@ -2437,7 +2464,7 @@ function build(dlg) {
   input.setAttribute("aria-expanded", "true");
   input.setAttribute("aria-autocomplete", "list");
   input.setAttribute("aria-controls", listId);
-  if (!input.hasAttribute("aria-label") && !((_a = input.labels) == null ? void 0 : _a.length)) input.setAttribute("aria-label", dlg.getAttribute("aria-label") || "Search");
+  if (!input.hasAttribute("aria-label") && !((_a3 = input.labels) == null ? void 0 : _a3.length)) input.setAttribute("aria-label", dlg.getAttribute("aria-label") || "Search");
   const esc_ = Object.assign(document.createElement("kbd"), { className: "xz-kbd", textContent: "Esc" });
   esc_.setAttribute("aria-hidden", "true");
   head.append(input, esc_);
@@ -2532,17 +2559,17 @@ function build(dlg) {
       }).join("");
       return `<div role="group"${g.name ? ` aria-labelledby="${gid}"` : ' aria-label="More"'}>${head2}${opts}</div>`;
     }).join("");
-    const count = state.shown.filter((it) => it.kind !== "query").length;
-    note.hidden = !(state.pending || terms.length && count === 0);
+    const count2 = state.shown.filter((it) => it.kind !== "query").length;
+    note.hidden = !(state.pending || terms.length && count2 === 0);
     note.textContent = state.pending ? "Searching\u2026" : `No results for \u201C${q}\u201D`;
     setActive(state.shown.length ? 0 : -1);
     clearTimeout(state.announce);
-    state.announce = setTimeout(() => status.textContent = terms.length ? count ? `${count} result${count === 1 ? "" : "s"}` : "No results" : "", 400);
+    state.announce = setTimeout(() => status.textContent = terms.length ? count2 ? `${count2} result${count2 === 1 ? "" : "s"}` : "No results" : "", 400);
   };
   const askRemote = () => {
-    var _a2;
+    var _a4;
     clearTimeout(state.timer);
-    (_a2 = state.pending) == null ? void 0 : _a2.abort();
+    (_a4 = state.pending) == null ? void 0 : _a4.abort();
     state.pending = null;
     state.remote = [];
     const q = input.value.trim();
@@ -2583,13 +2610,13 @@ function build(dlg) {
   };
   input.addEventListener("input", askRemote);
   input.addEventListener("keydown", (e) => {
-    const count = state.shown.length;
+    const count2 = state.shown.length;
     if (e.key === "ArrowDown" || e.key === "ArrowUp") {
       e.preventDefault();
-      if (count) setActive((state.active + (e.key === "ArrowDown" ? 1 : -1) + count) % count);
+      if (count2) setActive((state.active + (e.key === "ArrowDown" ? 1 : -1) + count2) % count2);
     } else if (e.key === "PageDown" || e.key === "PageUp") {
       e.preventDefault();
-      if (count) setActive(Math.max(0, Math.min(count - 1, state.active + (e.key === "PageDown" ? 8 : -8))));
+      if (count2) setActive(Math.max(0, Math.min(count2 - 1, state.active + (e.key === "PageDown" ? 8 : -8))));
     } else if (e.key === "Enter") {
       if (composing(e)) return;
       e.preventDefault();
@@ -2606,9 +2633,9 @@ function build(dlg) {
     if (el && Number(el.dataset.index) !== state.active) setActive(Number(el.dataset.index));
   });
   dlg.addEventListener("close", () => {
-    var _a2;
+    var _a4;
     clearTimeout(state.timer);
-    (_a2 = state.pending) == null ? void 0 : _a2.abort();
+    (_a4 = state.pending) == null ? void 0 : _a4.abort();
     state.pending = null;
     if (!state.chosen) finish(null);
     else finish(state.chosen);
@@ -2648,8 +2675,8 @@ function build(dlg) {
     document.addEventListener(
       "click",
       (e) => {
-        var _a2, _b2;
-        const t = (_b2 = (_a2 = e.target).closest) == null ? void 0 : _b2.call(_a2, "[data-xz-open]");
+        var _a4, _b2;
+        const t = (_b2 = (_a4 = e.target).closest) == null ? void 0 : _b2.call(_a4, "[data-xz-open]");
         if (t && t.getAttribute("data-xz-open") === `#${dlg.id}`) state.opener = t;
       },
       true
@@ -2706,8 +2733,8 @@ var command = {
     extra.get(dlg).add(value);
     dlg.xzCommand.refresh();
     return () => {
-      var _a;
-      (_a = extra.get(dlg)) == null ? void 0 : _a.delete(value);
+      var _a3;
+      (_a3 = extra.get(dlg)) == null ? void 0 : _a3.delete(value);
       dlg.xzCommand.refresh();
     };
   }
@@ -2878,7 +2905,7 @@ function confirm(options = {}) {
   const o = typeof options === "string" ? { message: options } : options;
   const back = document.activeElement;
   return new Promise((resolve) => {
-    var _a;
+    var _a3;
     const dlg = document.createElement("dialog");
     const titleId = nextId("confirm");
     dlg.className = "xz-modal xz-modal--sm xz-modal--alert";
@@ -2886,13 +2913,13 @@ function confirm(options = {}) {
     dlg.setAttribute("data-xz-static", "");
     dlg.setAttribute("aria-labelledby", titleId);
     dlg.setAttribute("aria-describedby", `${titleId}-text`);
-    const icon4 = o.danger ? ((_a = H.icon) == null ? void 0 : _a.call(H, "triangle-alert")) || "" : "";
+    const icon4 = o.danger ? ((_a3 = H.icon) == null ? void 0 : _a3.call(H, "triangle-alert")) || "" : "";
     dlg.innerHTML = `<div class="xz-modal__body">${icon4 ? `<span class="xz-modal__icon">${icon4}</span>` : ""}<h2 class="xz-modal__title" id="${titleId}">${esc(o.title || "Are you sure?")}</h2><p id="${titleId}-text">${esc(o.message || "")}</p></div><div class="xz-modal__footer"><button class="xz-btn" type="button" value="">${esc(o.cancel || "Cancel")}</button><button class="xz-btn ${o.danger ? "xz-btn--danger" : "xz-btn--primary"}" type="button" value="ok">${esc(o.confirm || "Continue")}</button></div>`;
     const done = (yes) => {
-      var _a2;
+      var _a4;
       dlg.close();
       dlg.remove();
-      (_a2 = back == null ? void 0 : back.focus) == null ? void 0 : _a2.call(back);
+      (_a4 = back == null ? void 0 : back.focus) == null ? void 0 : _a4.call(back);
       resolve(yes);
     };
     dlg.addEventListener("click", (e) => {
@@ -2918,15 +2945,15 @@ function actions(o = {}) {
     else dlg.setAttribute("aria-label", o.label || "Actions");
     const lead = o.title || o.message ? `<p class="xz-sheet__lead">${o.title ? `<strong id="${titleId}">${esc(o.title)}</strong>` : ""}${esc(o.message || "")}</p>` : "";
     const items = (o.actions || []).map((a, i) => {
-      var _a, _b;
-      return `<button class="xz-sheet__action${a.danger ? " xz-sheet__action--danger" : ""}" value="${esc((_a = a.value) != null ? _a : i)}">${a.icon ? ((_b = H.icon) == null ? void 0 : _b.call(H, a.icon)) || "" : ""}${esc(a.label)}</button>`;
+      var _a3, _b;
+      return `<button class="xz-sheet__action${a.danger ? " xz-sheet__action--danger" : ""}" value="${esc((_a3 = a.value) != null ? _a3 : i)}">${a.icon ? ((_b = H.icon) == null ? void 0 : _b.call(H, a.icon)) || "" : ""}${esc(a.label)}</button>`;
     }).join("");
     dlg.innerHTML = `<form method="dialog">${lead}<div class="xz-sheet__actions">${items}</div><button class="xz-sheet__action xz-sheet__action--cancel" value="">${esc(o.cancel || "Cancel")}</button></form>`;
     dlg.addEventListener("close", () => {
-      var _a;
+      var _a3;
       const v = dlg.returnValue;
       dlg.remove();
-      (_a = back == null ? void 0 : back.focus) == null ? void 0 : _a.call(back);
+      (_a3 = back == null ? void 0 : back.focus) == null ? void 0 : _a3.call(back);
       resolve(v === "" ? null : v);
     });
     document.body.append(dlg);
@@ -2961,8 +2988,8 @@ function initConsent(root2) {
 }
 var consentLinks = false;
 function openConsent(e) {
-  var _a, _b, _c;
-  const link = (_b = (_a = e.target).closest) == null ? void 0 : _b.call(_a, "[data-xz-consent-open]");
+  var _a3, _b, _c;
+  const link = (_b = (_a3 = e.target).closest) == null ? void 0 : _b.call(_a3, "[data-xz-consent-open]");
   if (!link) return;
   e.preventDefault();
   const box2 = document.querySelector(link.getAttribute("data-xz-consent-open") || "[data-xz-consent]");
@@ -3039,6 +3066,8 @@ function initMotion(root2, { icon: icon4 }) {
 }
 
 // src/blocks/motion/reveal.js
+var _a2;
+var TIMED = typeof CSS !== "undefined" && ((_a2 = CSS.supports) == null ? void 0 : _a2.call(CSS, "animation-timeline: view()"));
 var io = null;
 var waiting = /* @__PURE__ */ new Set();
 function show(el) {
@@ -3064,7 +3093,10 @@ function initReveal(root2) {
       if (step) el.style.setProperty("--xz-stagger", `${parseInt(step, 10) || 80}ms`);
     });
   }
-  const items = $$("[data-xz-reveal]", root2).filter((el) => el.getAttribute("data-xz-reveal") !== "load" && !ready(el, "Reveal"));
+  const items = $$("[data-xz-reveal]", root2).filter((el) => {
+    const kind = el.getAttribute("data-xz-reveal");
+    return kind !== "load" && !(kind === "scroll" && TIMED) && !ready(el, "Reveal");
+  });
   if (!items.length || !motionOn() || typeof IntersectionObserver !== "function") return;
   io || (io = new IntersectionObserver(
     (entries) => entries.forEach((e) => e.isIntersecting && show(e.target)),
@@ -3089,7 +3121,7 @@ var listFormat = (words) => {
   }
 };
 function initRotators(root2) {
-  var _a;
+  var _a3;
   for (const rot of $$("[data-xz-rotator]", root2)) {
     if (ready(rot, "Rotator")) continue;
     const items = $$(":scope > .xz-rotator__item", rot);
@@ -3165,7 +3197,7 @@ function initRotators(root2) {
     });
     const refit = perFrame(() => place2(true));
     addEventListener("resize", refit);
-    (_a = document.fonts) == null ? void 0 : _a.ready.then(refit);
+    (_a3 = document.fonts) == null ? void 0 : _a3.ready.then(refit);
     place2(true);
     rot.xzRotator = {
       next,
@@ -3332,11 +3364,11 @@ function initDotfields(root2) {
 function initLayers(root2) {
   for (const box2 of $$("[data-xz-layers]", root2)) {
     if (ready(box2, "Layers")) continue;
-    const count = clamp(parseInt(box2.getAttribute("data-xz-layers"), 10) || 5, 2, 12);
+    const count2 = clamp(parseInt(box2.getAttribute("data-xz-layers"), 10) || 5, 2, 12);
     const face = box2.querySelector(".xz-layers__face");
     const stack = document.createElement("div");
     stack.className = "xz-layers__stack";
-    for (let i = 0; i < count; i++) {
+    for (let i = 0; i < count2; i++) {
       const plate = document.createElement("span");
       plate.className = "xz-layers__plate";
       plate.style.setProperty("--i", String(i));
@@ -3344,7 +3376,7 @@ function initLayers(root2) {
     }
     if (face) stack.lastElementChild.append(face);
     box2.append(stack);
-    box2.style.setProperty("--xz-layers-count", String(count));
+    box2.style.setProperty("--xz-layers-count", String(count2));
     if (box2.hasAttribute("aria-label")) box2.setAttribute("role", "img");
     else box2.setAttribute("aria-hidden", "true");
     const area = box2.closest("[data-xz-tilt-area]") || box2.closest("section") || box2;
@@ -3373,7 +3405,7 @@ function initLayers(root2) {
 
 // src/blocks/motion/depth.js
 function initDepth(root2) {
-  var _a;
+  var _a3;
   for (const box2 of $$("[data-xz-depth]", root2)) {
     if (ready(box2, "Depth")) continue;
     const media = matchMedia("(min-width: 1024px) and (pointer: fine)");
@@ -3418,7 +3450,7 @@ function initDepth(root2) {
     addEventListener("resize", perFrame(sync));
     media.addEventListener("change", sync);
     onMotion(sync);
-    (_a = document.fonts) == null ? void 0 : _a.ready.then(sync);
+    (_a3 = document.fonts) == null ? void 0 : _a3.ready.then(sync);
     addEventListener("load", sync, { once: true });
     if (typeof ResizeObserver === "function") new ResizeObserver(perFrame(sync)).observe(document.body);
     sync();
@@ -3523,7 +3555,7 @@ function initTabsExpand(root2) {
 
 // src/blocks/content/marquee.js
 function initMarquees(root2) {
-  var _a;
+  var _a3;
   for (const box2 of $$(".xz-marquee", root2)) {
     if (ready(box2, "Marquee")) continue;
     const track = box2.querySelector(".xz-marquee__track");
@@ -3539,7 +3571,7 @@ function initMarquees(root2) {
     const size = () => box2.style.setProperty("--xz-marquee-duration", `${(track.scrollWidth / 2 / speed).toFixed(1)}s`);
     size();
     addEventListener("resize", perFrame(size));
-    (_a = document.fonts) == null ? void 0 : _a.ready.then(size);
+    (_a3 = document.fonts) == null ? void 0 : _a3.ready.then(size);
     box2.classList.add("is-ready");
     let held = false;
     let visible = true;
@@ -3580,10 +3612,10 @@ async function copy(text) {
   }
 }
 function source(btn) {
-  var _a;
+  var _a3;
   const literal = btn.getAttribute("data-xz-copy");
   if (literal) return { text: literal };
-  const target2 = btn.hasAttribute("data-xz-copy-target") ? document.querySelector(btn.getAttribute("data-xz-copy-target")) : (_a = btn.closest(".xz-command")) == null ? void 0 : _a.querySelector(".xz-command__text");
+  const target2 = btn.hasAttribute("data-xz-copy-target") ? document.querySelector(btn.getAttribute("data-xz-copy-target")) : (_a3 = btn.closest(".xz-command")) == null ? void 0 : _a3.querySelector(".xz-command__text");
   if (!target2) return { text: "" };
   return { text: "value" in target2 && typeof target2.value === "string" ? target2.value : target2.textContent.trim(), target: target2 };
 }
@@ -3621,7 +3653,7 @@ function initCopy(root2, { icon: icon4 }) {
 // src/blocks/data-display/flow.js
 var NS = "http://www.w3.org/2000/svg";
 function initFlows(root2) {
-  var _a;
+  var _a3;
   for (const flow of $$("[data-xz-flow]", root2)) {
     if (ready(flow, "Flow")) continue;
     const source2 = flow.querySelector(".xz-flow__source");
@@ -3650,11 +3682,11 @@ function initFlows(root2) {
       return p;
     };
     const paint = () => {
-      var _a2;
+      var _a4;
       for (const p of svg.querySelectorAll(".xz-flow__line")) {
         p.classList.toggle("is-active", active >= 0 && (p.dataset.route === "in" || Number(p.dataset.route) === active));
       }
-      (_a2 = svg.querySelector(".xz-flow__pulse")) == null ? void 0 : _a2.remove();
+      (_a4 = svg.querySelector(".xz-flow__pulse")) == null ? void 0 : _a4.remove();
       if (active >= 0 && routes[active]) path(routes[active].full, "xz-flow__pulse");
       targets.forEach((t, i) => {
         t.classList.toggle("is-active", i === active);
@@ -3733,7 +3765,7 @@ function initFlows(root2) {
     const redraw = perFrame(draw);
     if (typeof ResizeObserver === "function") new ResizeObserver(redraw).observe(flow);
     addEventListener("resize", redraw);
-    (_a = document.fonts) == null ? void 0 : _a.ready.then(redraw);
+    (_a3 = document.fonts) == null ? void 0 : _a3.ready.then(redraw);
     watch(flow, (v) => (visible = v, start()));
     onMotion(start);
     draw();
@@ -3748,8 +3780,8 @@ function initBlocks(root2, { icon: icon4 }) {
     bound4 = true;
     motion.restore();
     document.addEventListener("click", (e) => {
-      var _a, _b;
-      if ((_b = (_a = e.target).closest) == null ? void 0 : _b.call(_a, "[data-xz-motion-toggle]")) motion.toggle();
+      var _a3, _b;
+      if ((_b = (_a3 = e.target).closest) == null ? void 0 : _b.call(_a3, "[data-xz-motion-toggle]")) motion.toggle();
     });
   }
   initMotion(root2, { icon: icon4 });
@@ -3777,8 +3809,8 @@ var uid4 = 0;
 var id = (prefix) => `xz-${prefix}-${++uid4}`;
 var ALONG = /^(arrow-(?:[a-z-]+-)?(left|right)|arrow-(up|down)-(left|right)|chevrons?-(left|right)|chevron-(first|last)|undo(-2|-dot)?|redo(-2|-dot)?|log-(in|out)|external-link|send(-horizontal)?|panel-(left|right)[a-z-]*|move-(left|right)|corner-[a-z]+-(left|right)|reply(-all)?|forward)$/;
 var more = (name) => {
-  var _a;
-  return (_a = globalThis.XsenzeIcons) == null ? void 0 : _a[name];
+  var _a3;
+  return (_a3 = globalThis.XsenzeIcons) == null ? void 0 : _a3[name];
 };
 function icon3(name, { size, label } = {}) {
   const body = icons_generated_default[name] || more(name);
@@ -3883,8 +3915,8 @@ function toast(options) {
   if (action) {
     const btn = Object.assign(document.createElement("button"), { className: "xz-toast__action", type: "button", textContent: action.label });
     btn.addEventListener("click", () => {
-      var _a;
-      (_a = action.onClick) == null ? void 0 : _a.call(action);
+      var _a3;
+      (_a3 = action.onClick) == null ? void 0 : _a3.call(action);
       dismiss();
     });
     el.append(btn);
@@ -3922,12 +3954,12 @@ function initTabs(root2) {
       tabs.dispatchEvent(new CustomEvent("xz:tab", { bubbles: true, detail: { index: tabEls.indexOf(tab) } }));
     };
     tabEls.forEach((t, i) => {
-      var _a;
+      var _a3;
       t.setAttribute("role", "tab");
       t.type = "button";
       t.id || (t.id = id("tab"));
       if (panels[i]) {
-        (_a = panels[i]).id || (_a.id = id("panel"));
+        (_a3 = panels[i]).id || (_a3.id = id("panel"));
         panels[i].setAttribute("role", "tabpanel");
         panels[i].setAttribute("aria-labelledby", t.id);
         panels[i].tabIndex = 0;
@@ -3975,22 +4007,15 @@ function initMenus(root2) {
       i.tabIndex = -1;
     });
     const open = (focusLast) => {
-      var _a;
+      var _a3;
       closeMenus(menu);
       menu.classList.add("is-open");
       list.hidden = false;
       trigger.setAttribute("aria-expanded", "true");
       list.classList.add("is-fixed");
-      const t = trigger.getBoundingClientRect();
-      const l = list.getBoundingClientRect();
-      let left = menu.classList.contains("xz-menu--end") ? t.right - l.width : t.left;
-      left = Math.min(Math.max(8, left), innerWidth - l.width - 8);
-      let top = t.bottom + 4;
-      if (top + l.height > innerHeight - 8 && t.top - l.height - 4 > 8) top = t.top - l.height - 4;
-      list.style.left = `${left}px`;
-      list.style.top = `${top}px`;
+      place(list, trigger, { align: menu.classList.contains("xz-menu--end") ? "end" : "start" });
       const all = items();
-      (_a = focusLast ? all[all.length - 1] : all[0]) == null ? void 0 : _a.focus();
+      (_a3 = focusLast ? all[all.length - 1] : all[0]) == null ? void 0 : _a3.focus();
     };
     const close = (refocus) => {
       closeMenus();
@@ -4053,7 +4078,7 @@ function hideTip() {
   tip = null;
 }
 function initComboboxes(root2) {
-  var _a, _b;
+  var _a3, _b;
   for (const box2 of $$4("[data-xz-combobox]", root2)) {
     if (box2.xzReady) continue;
     const select = $("select", box2);
@@ -4063,7 +4088,7 @@ function initComboboxes(root2) {
     const multi = select.multiple;
     const options = $$4("option", select).filter((o) => o.value !== "").map((o) => ({ value: o.value, label: o.textContent.trim(), opt: o }));
     const picked = (o) => multi ? o.opt.selected : o.value === select.value;
-    const placeholder = ((_a = $('option[value=""]', select)) == null ? void 0 : _a.textContent.trim()) || box2.getAttribute("data-placeholder") || "Search";
+    const placeholder = ((_a3 = $('option[value=""]', select)) == null ? void 0 : _a3.textContent.trim()) || box2.getAttribute("data-placeholder") || "Search";
     const input = document.createElement("input");
     const list = document.createElement("ul");
     list.className = "xz-combobox__list";
@@ -4139,12 +4164,12 @@ function initComboboxes(root2) {
       setActive(shown.length ? Math.max(0, multi ? Math.min(active, shown.length - 1) : shown.findIndex(picked)) : -1);
     };
     const setActive = (i) => {
-      var _a2;
+      var _a4;
       active = i;
       $$4(".xz-combobox__option", list).forEach((li, n) => li.classList.toggle("is-active", n === i));
       if (i >= 0) {
         input.setAttribute("aria-activedescendant", `${list.id}-${i}`);
-        (_a2 = list.children[i]) == null ? void 0 : _a2.scrollIntoView({ block: "nearest" });
+        (_a4 = list.children[i]) == null ? void 0 : _a4.scrollIntoView({ block: "nearest" });
       } else input.removeAttribute("aria-activedescendant");
     };
     const open = (query2 = "") => {
@@ -4218,8 +4243,8 @@ var messages = {
   badInput: () => "Enter a valid value"
 };
 function fieldName(f) {
-  var _a, _b;
-  const label = (_b = (_a = f.labels) == null ? void 0 : _a[0]) == null ? void 0 : _b.textContent.replace(/[*]|\(optional\)/gi, "").trim();
+  var _a3, _b;
+  const label = (_b = (_a3 = f.labels) == null ? void 0 : _a3[0]) == null ? void 0 : _b.textContent.replace(/[*]|\(optional\)/gi, "").trim();
   const personal = ["email", "password", "tel"].includes(f.type) || f.autocomplete && f.autocomplete !== "off";
   return label ? `${personal ? "your" : "the"} ${label.toLowerCase()}` : "a value";
 }
@@ -4237,9 +4262,9 @@ function fieldMessage(f) {
   return f.validationMessage;
 }
 function validateField2(f) {
-  var _a;
+  var _a3;
   const msg = fieldMessage(f);
-  const field = f.closest(".xz-field") || ((_a = f.closest("label")) == null ? void 0 : _a.parentElement) || f.parentElement;
+  const field = f.closest(".xz-field") || ((_a3 = f.closest("label")) == null ? void 0 : _a3.parentElement) || f.parentElement;
   let err = field.querySelector(".xz-error");
   const shown = f.hidden ? field.querySelector('[role="combobox"]') || f : f;
   if (msg) {
@@ -4262,12 +4287,12 @@ function validateField2(f) {
   return !msg;
 }
 function validate(form) {
-  var _a;
+  var _a3;
   const fields = Array.from(form.elements).filter((f) => f.willValidate);
   const invalid = fields.filter((f) => !validateField2(f));
   if (invalid[0]) {
     const first = invalid[0];
-    (_a = first.hidden ? (first.closest(".xz-field") || form).querySelector('[role="combobox"]') : first) == null ? void 0 : _a.focus();
+    (_a3 = first.hidden ? (first.closest(".xz-field") || form).querySelector('[role="combobox"]') : first) == null ? void 0 : _a3.focus();
   }
   return invalid.length === 0;
 }
@@ -4283,13 +4308,13 @@ function initForms(root2) {
       }
     });
     form.addEventListener("input", (e) => {
-      var _a;
+      var _a3;
       const f = e.target;
-      if (f.willValidate && (f.getAttribute("aria-invalid") === "true" || ((_a = f.closest(".xz-field")) == null ? void 0 : _a.querySelector('[aria-invalid="true"]')))) validateField2(f);
+      if (f.willValidate && (f.getAttribute("aria-invalid") === "true" || ((_a3 = f.closest(".xz-field")) == null ? void 0 : _a3.querySelector('[aria-invalid="true"]')))) validateField2(f);
     });
     form.addEventListener("change", (e) => {
-      var _a;
-      if (e.target.willValidate && ((_a = e.target.closest(".xz-field")) == null ? void 0 : _a.querySelector('[aria-invalid="true"]'))) validateField2(e.target);
+      var _a3;
+      if (e.target.willValidate && ((_a3 = e.target.closest(".xz-field")) == null ? void 0 : _a3.querySelector('[aria-invalid="true"]'))) validateField2(e.target);
     });
   }
 }
@@ -4305,7 +4330,7 @@ function initFormats(root2) {
 }
 function listen() {
   document.addEventListener("click", (e) => {
-    var _a, _b, _c;
+    var _a3, _b, _c;
     const t = e.target;
     const opener = t.closest("[data-xz-open]");
     if (opener) {
@@ -4314,7 +4339,7 @@ function listen() {
     }
     const closer = t.closest("[data-xz-close]");
     if (closer) closeDialog2(closer.closest("dialog"), closer.getAttribute("data-xz-close") || void 0);
-    if (((_a = t.matches) == null ? void 0 : _a.call(t, "dialog.xz-modal, dialog.xz-drawer, dialog.xz-sheet, dialog.xz-command-palette")) && !t.hasAttribute("data-xz-static")) {
+    if (((_a3 = t.matches) == null ? void 0 : _a3.call(t, "dialog.xz-modal, dialog.xz-drawer, dialog.xz-sheet, dialog.xz-command-palette")) && !t.hasAttribute("data-xz-static")) {
       const r = t.getBoundingClientRect();
       if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) t.close();
     }
@@ -4347,12 +4372,12 @@ function listen() {
   });
   addEventListener("resize", () => closeMenus());
   document.addEventListener("scroll", (e) => {
-    var _a, _b;
-    return !((_b = (_a = e.target).closest) == null ? void 0 : _b.call(_a, ".xz-menu__list")) && closeMenus();
+    var _a3, _b;
+    return !((_b = (_a3 = e.target).closest) == null ? void 0 : _b.call(_a3, ".xz-menu__list")) && closeMenus($$4("[data-xz-menu].is-open").find((m) => $(".xz-menu__list[data-xz-anchored]", m)));
   }, true);
   const tipTarget = (e) => {
-    var _a, _b;
-    return (_b = (_a = e.target).closest) == null ? void 0 : _b.call(_a, "[data-xz-tooltip]");
+    var _a3, _b;
+    return (_b = (_a3 = e.target).closest) == null ? void 0 : _b.call(_a3, "[data-xz-tooltip]");
   };
   document.addEventListener("mouseover", (e) => tipTarget(e) && (tip == null ? void 0 : tip.xzFor) !== tipTarget(e) && showTip(tipTarget(e)));
   document.addEventListener("mouseout", (e) => tipTarget(e) && !tipTarget(e).contains(e.relatedTarget) && hideTip());
@@ -4364,16 +4389,16 @@ var plugins = [];
 var started = false;
 var helpers = { icon: icon3, format: format_exports, place, placeAt, fire, esc, nextId, store, watch, perFrame, motionOn, onMotion, isRtl, dirKey, ready, sanitize, copy, toast, openDialog: openDialog2, closeDialog: closeDialog2, init };
 function use(plugin) {
-  var _a;
+  var _a3;
   if (!plugin || plugins.includes(plugin)) return Xsenze;
   plugins.push(plugin);
   if (plugin.name && plugin.api) Xsenze[plugin.name] = plugin.api;
-  if (started && typeof document !== "undefined") (_a = plugin.init) == null ? void 0 : _a.call(plugin, document, helpers);
+  if (started && typeof document !== "undefined") (_a3 = plugin.init) == null ? void 0 : _a3.call(plugin, document, helpers);
   return Xsenze;
 }
 var listening = false;
 function init(root2 = document) {
-  var _a;
+  var _a3;
   if (!listening) {
     listening = true;
     theme.restore();
@@ -4393,7 +4418,7 @@ function init(root2 = document) {
   initHovercards(root2);
   initLayout(root2, { icon: icon3 });
   initBlocks(root2, { icon: icon3 });
-  for (const p of plugins) (_a = p.init) == null ? void 0 : _a.call(p, root2, helpers);
+  for (const p of plugins) (_a3 = p.init) == null ? void 0 : _a3.call(p, root2, helpers);
   started = true;
   theme.sync();
 }

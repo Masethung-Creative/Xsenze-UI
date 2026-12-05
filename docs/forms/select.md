@@ -46,6 +46,23 @@ Use a native select for up to about ten options. Past that, use the searchable c
 </div>
 ```
 
+## Options with icons
+
+Where the browser lets a select be styled, its list opens in the kit's look: rounded rows, a tick beside the chosen one, and options that can hold an icon or a small picture next to their words. Put `<button><selectedcontent></selectedcontent></button>` first inside the select to show the chosen icon in the box too. Other browsers show their own list with the same words, so make the words complete on their own. No script is needed.
+
+```html
+<div class="xz-field" style="max-width: 22rem">
+  <label class="xz-label" for="sel-pay">Pay with</label>
+  <select class="xz-select" id="sel-pay" name="pay">
+    <button><selectedcontent></selectedcontent></button>
+    <option value="upi" selected><i data-xz-icon="smartphone" data-size="sm"></i>UPI</option>
+    <option value="card"><i data-xz-icon="credit-card" data-size="sm"></i>Debit or credit card</option>
+    <option value="netbanking"><i data-xz-icon="building-2" data-size="sm"></i>Net banking</option>
+    <option value="emi"><i data-xz-icon="calendar-range" data-size="sm"></i>EMI over 3 to 12 months</option>
+  </select>
+</div>
+```
+
 ## Searchable combobox
 
 Wrap a normal select in `data-xz-combobox`. Without script it stays a working select; with it, people can type to filter, move with the arrow keys and choose with Enter. The select keeps the value, so forms submit as usual.
@@ -110,7 +127,8 @@ Put a `select multiple` in the combobox to choose several items from a long list
 
 | Class or attribute | What it does |
 | --- | --- |
-| `xz-select` | Styled native select. Sizes: `xz-select--sm`, `xz-select--lg`. |
+| `xz-select` | Styled native select. Sizes: `xz-select--sm`, `xz-select--lg`. Where the browser allows, its list is styled too, and options can hold icons. |
+| `button > selectedcontent` | First inside the select: the box shows the chosen option with its icon. |
 | `data-xz-combobox` | On a wrapper around the select. Turns it into a searchable list. |
 | `option value=""` | Its text becomes the combobox placeholder. |
 | `data-empty` | Message shown when nothing matches. |

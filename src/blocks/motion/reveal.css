@@ -1,6 +1,8 @@
 /* Reveal: content rises into place, from soft to sharp.
    data-xz-reveal="load" plays as the page loads and needs no script, so it never hides content.
    data-xz-reveal plays when the element scrolls into view; the script hides it only while it waits off screen.
+   data-xz-reveal="scroll" is timed by the scroll itself where the browser can, with no script, so scrolling back
+   plays it in reverse; elsewhere it plays once like the plain one.
    --xz-i (set inline, or by data-xz-stagger on a parent) delays each item by one stagger step. */
 @keyframes xz-reveal {
   from { opacity: 0; filter: blur(var(--xz-blur-md)); transform: translateY(var(--xz-space-6)); }
@@ -11,6 +13,12 @@
   animation-delay: calc(var(--xz-reveal-delay, 0ms) + var(--xz-i, 0) * var(--xz-stagger, 80ms));
 }
 [data-xz-reveal].is-pending { opacity: 0; }
+/* In a stagger group, each one starts a little further into the scroll, up to the fifth. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    [data-xz-reveal="scroll"] { animation: xz-reveal linear both; animation-timeline: view(); animation-range: entry calc(min(var(--xz-i, 0), 4) * 8%) entry calc(70% + min(var(--xz-i, 0), 4) * 8%); }
+  }
+}
 [data-xz-motion="off"] [data-xz-reveal] { animation: none; }
 @media (prefers-reduced-motion: reduce) {
   [data-xz-reveal] { animation: none !important; }

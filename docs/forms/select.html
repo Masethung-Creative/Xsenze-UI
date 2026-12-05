@@ -88,6 +88,21 @@
     </div>
   </div>
 
+  <h3 id="select--rich">Options with icons</h3>
+  <p>Where the browser lets a select be styled, its list opens in the kit's look: rounded rows, a tick beside the chosen one, and options that can hold an icon or a small picture next to their words. Put <code class="xz-code">&lt;button&gt;&lt;selectedcontent&gt;&lt;/selectedcontent&gt;&lt;/button&gt;</code> first inside the select to show the chosen icon in the box too. Other browsers show their own list with the same words, so make the words complete on their own. No script is needed.</p>
+  <div class="doc-example" data-layout="stack">
+    <div class="xz-field" style="max-width: 22rem">
+      <label class="xz-label" for="sel-pay">Pay with</label>
+      <select class="xz-select" id="sel-pay" name="pay">
+        <button><selectedcontent></selectedcontent></button>
+        <option value="upi" selected><i data-xz-icon="smartphone" data-size="sm"></i>UPI</option>
+        <option value="card"><i data-xz-icon="credit-card" data-size="sm"></i>Debit or credit card</option>
+        <option value="netbanking"><i data-xz-icon="building-2" data-size="sm"></i>Net banking</option>
+        <option value="emi"><i data-xz-icon="calendar-range" data-size="sm"></i>EMI over 3 to 12 months</option>
+      </select>
+    </div>
+  </div>
+
   <h3 id="select--searchable-combobox">Searchable combobox</h3>
   <p>Wrap a normal select in <code class="xz-code">data-xz-combobox</code>. Without script it stays a working select; with it, people can type to filter, move with the arrow keys and choose with Enter. The select keeps the value, so forms submit as usual.</p>
   <div class="doc-example" data-layout="stack">
@@ -149,7 +164,8 @@
   <div class="doc-table-wrap"><table class="doc-table">
     <thead><tr><th>Class or attribute</th><th>What it does</th></tr></thead>
     <tbody>
-      <tr><td><code>xz-select</code></td><td>Styled native select. Sizes: <code>xz-select--sm</code>, <code>xz-select--lg</code>.</td></tr>
+      <tr><td><code>xz-select</code></td><td>Styled native select. Sizes: <code>xz-select--sm</code>, <code>xz-select--lg</code>. Where the browser allows, its list is styled too, and options can hold icons.</td></tr>
+      <tr><td><code>button &gt; selectedcontent</code></td><td>First inside the select: the box shows the chosen option with its icon.</td></tr>
       <tr><td><code>data-xz-combobox</code></td><td>On a wrapper around the select. Turns it into a searchable list.</td></tr>
       <tr><td><code>option value=""</code></td><td>Its text becomes the combobox placeholder.</td></tr>
       <tr><td><code>data-empty</code></td><td>Message shown when nothing matches.</td></tr>

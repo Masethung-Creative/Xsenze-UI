@@ -1,6 +1,9 @@
 // Reveal on scroll. Elements already on screen when the page opens should use data-xz-reveal="load",
 // which is pure CSS. Everything else waits off screen and rises in as it arrives.
+// data-xz-reveal="scroll" is left to CSS where the browser can time an animation by the scroll.
 import { $$, ready, fire, motionOn, onMotion } from '../shared.js';
+
+const TIMED = typeof CSS !== 'undefined' && CSS.supports?.('animation-timeline: view()');
 
 let io = null;
 const waiting = new Set();
@@ -32,7 +35,10 @@ export function initReveal(root) {
         if (step) el.style.setProperty('--xz-stagger', `${parseInt(step, 10) || 80}ms`);
       });
   }
-  const items = $$('[data-xz-reveal]', root).filter((el) => el.getAttribute('data-xz-reveal') !== 'load' && !ready(el, 'Reveal'));
+  const items = $$('[data-xz-reveal]', root).filter((el) => {
+    const kind = el.getAttribute('data-xz-reveal');
+    return kind !== 'load' && !(kind === 'scroll' && TIMED) && !ready(el, 'Reveal');
+  });
   if (!items.length || !motionOn() || typeof IntersectionObserver !== 'function') return;
   io ||= new IntersectionObserver(
     (entries) => entries.forEach((e) => e.isIntersecting && show(e.target)),

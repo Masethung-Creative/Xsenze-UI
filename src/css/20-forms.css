@@ -41,6 +41,10 @@
 .xz-input--sm, .xz-select--sm { min-height: var(--xz-control-sm); font-size: var(--xz-font-size-xs); }
 .xz-input--lg, .xz-select--lg { min-height: var(--xz-control-lg); font-size: var(--xz-font-size-md); padding-inline: var(--xz-space-4); }
 .xz-textarea { min-height: 6rem; padding-block: var(--xz-space-2); resize: vertical; line-height: var(--xz-line-height-normal); }
+/* Grows with its text, from --xz-rows-min lines (2) up to --xz-rows-max (10), then scrolls. Browsers that cannot
+   size a field to its text keep a box of the smaller height that people can drag taller. */
+.xz-textarea--grow { min-height: calc(var(--xz-rows-min, 2) * 1lh + var(--xz-space-2) * 2 + 2px); max-height: calc(var(--xz-rows-max, 10) * 1lh + var(--xz-space-2) * 2 + 2px); }
+@supports (field-sizing: content) { .xz-textarea--grow { field-sizing: content; resize: none; } }
 
 .xz-input[aria-invalid="true"], .xz-textarea[aria-invalid="true"], .xz-select[aria-invalid="true"], .xz-input.is-invalid {
   border-color: var(--xz-danger);
@@ -68,6 +72,29 @@
   cursor: pointer;
 }
 .xz-select option { background: var(--xz-surface); color: var(--xz-text); }
+/* Where the browser lets a select be styled, its list opens in the kit's look: rounded rows, a tick at the end,
+   and options that can hold an icon. A <button><selectedcontent></selectedcontent></button> first inside the
+   select shows the icon in the box too. Other browsers keep their own list, with the same text. */
+@supports (appearance: base-select) {
+  select.xz-select:not([multiple], [size]), select.xz-select:not([multiple], [size])::picker(select) { appearance: base-select; }
+  select.xz-select:not([multiple], [size]) { display: flex; align-items: center; gap: var(--xz-space-2); }
+  select.xz-select::picker-icon { display: none; }
+  select.xz-select > button { display: flex; flex: 1; align-items: center; min-width: 0; padding: 0; background: none; border: 0; color: inherit; font: inherit; }
+  select.xz-select selectedcontent { display: flex; align-items: center; gap: var(--xz-space-2); min-width: 0; overflow: hidden; white-space: nowrap; }
+  select.xz-select::picker(select) { margin-block: 4px; padding: var(--xz-space-1); max-height: min(20rem, 60dvh); background: var(--xz-surface); color: var(--xz-text); border: 1px solid var(--xz-border); border-radius: var(--xz-radius-control); box-shadow: var(--xz-shadow-lg); opacity: 1; translate: 0; transition: opacity var(--xz-duration-fast) var(--xz-ease-out), translate var(--xz-duration-fast) var(--xz-ease-out), overlay var(--xz-duration-fast) allow-discrete, display var(--xz-duration-fast) allow-discrete; }
+  select.xz-select:not(:open)::picker(select) { opacity: 0; translate: 0 -4px; }
+  @starting-style { select.xz-select:open::picker(select) { opacity: 0; translate: 0 -4px; } }
+  select.xz-select option { display: flex; align-items: center; gap: var(--xz-space-2); min-height: 2.25rem; padding: 0 var(--xz-space-3); border-radius: var(--xz-radius-sm); font-size: var(--xz-font-size-sm); cursor: pointer; }
+  select.xz-select option::checkmark { order: 1; margin-inline-start: auto; color: var(--xz-accent-text); }
+  select.xz-select option:is(:hover, :focus-visible) { background: var(--xz-surface-2); outline: none; }
+  select.xz-select option:checked { font-weight: var(--xz-font-weight-semibold); }
+  select.xz-select option:disabled { color: var(--xz-disabled-text); cursor: not-allowed; }
+  select.xz-select optgroup { padding-block-start: var(--xz-space-1); }
+  select.xz-select optgroup legend { padding: var(--xz-space-1) var(--xz-space-3); color: var(--xz-text-muted); font-size: var(--xz-font-size-xs); font-weight: var(--xz-font-weight-semibold); letter-spacing: var(--xz-letter-spacing-label); text-transform: uppercase; }
+  select.xz-select :is(option, selectedcontent) :is(svg, img) { flex: none; width: 1.125rem; height: 1.125rem; }
+  select.xz-select :is(option, selectedcontent) img { border-radius: 50%; object-fit: cover; }
+  @media (prefers-reduced-motion: reduce) { select.xz-select::picker(select) { transition: none; } }
+}
 
 /* Input with a leading or trailing icon, button or text. */
 .xz-input-group { position: relative; display: flex; align-items: stretch; width: 100%; }

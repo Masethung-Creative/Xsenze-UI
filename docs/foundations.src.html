@@ -188,6 +188,15 @@
     </div>
   </div>
   <p>For a row of equal cards that wraps by itself, use <code class="xz-code">xz-grid xz-grid--auto</code> and set the smallest card width with <code class="xz-code">--xz-grid-min</code>.</p>
+  <h3 id="spacing--fit-the-space">Fit the space</h3>
+  <p>Some parts change shape on small screens: a label beside its field stacks above it, a card with a picture beside its text puts the picture on top, grid columns go one under another. They also change inside a narrow box on a wide screen, because each cell of <code class="xz-code">xz-grid</code>, the page area of the app shell and the bodies of dialogs, drawers and bottom sheets say how wide they are. Put <code class="xz-code">xz-cq</code> on any other box to do the same for the parts inside it. Below, the same settings row sits in a narrow cell and a wide one.</p>
+  <div class="doc-example" data-layout="block">
+    <div class="xz-grid" style="width: 100%">
+      <div class="xz-col-12 xz-col-md-4"><div class="xz-card"><div class="xz-card__body"><div class="xz-field xz-field--row"><div class="xz-field__text"><label class="xz-label" for="fit-narrow">Batch name</label><p class="xz-help">Learners see this on their timetable.</p></div><input class="xz-input" id="fit-narrow" value="Data Analytics B-15"></div></div></div></div>
+      <div class="xz-col-12 xz-col-md-8"><div class="xz-card"><div class="xz-card__body"><div class="xz-field xz-field--row"><div class="xz-field__text"><label class="xz-label" for="fit-wide">Batch name</label><p class="xz-help">Learners see this on their timetable.</p></div><input class="xz-input" id="fit-wide" value="Data Analytics B-15"></div></div></div></div>
+    </div>
+  </div>
+
   <h3 id="spacing--stack-and-row">Stack and row</h3>
   <p><code class="xz-code">xz-stack</code> places items in a column and <code class="xz-code">xz-row</code> in a wrapping line. Set the gap with <code class="xz-code">xz-gap-1</code> to <code class="xz-code">xz-gap-8</code>.</p>
   <h3 id="effects--aspect-ratios">Aspect ratios</h3>
@@ -261,6 +270,29 @@
     <button type="button" class="doc-box xz-slide-up" data-motion="xz-slide-up">slide-up</button>
     <button type="button" class="doc-box xz-scale-in" data-motion="xz-scale-in">scale-in</button>
   </div>
+  <h3 id="motion--reveal-on-scroll">Reveal on scroll</h3>
+  <p><code class="xz-code">data-xz-reveal="scroll"</code> fades an element up into place as it scrolls into view. Where the browser can time an animation by the scroll, CSS does it all, with no script, and scrolling back plays it in reverse. Elsewhere the script plays it once as the element arrives. Put <code class="xz-code">data-xz-stagger</code> on the parent so a row of cards arrives one after another. Content is never hidden without the script, and nothing moves for people who ask for less motion. Scroll inside the box below; the <a class="xz-link" href="blocks.html#reveal">other reveals</a> play on load or once in view.</p>
+  <div class="doc-example" data-layout="block">
+    <div class="xz-scroll" tabindex="0" role="region" aria-label="Scroll to see the cards arrive" style="--xz-scroll-height: 20rem; width: 100%">
+      <p class="xz-caption" style="padding-block: 16rem 1rem; text-align: center">Keep scrolling</p>
+      <div class="xz-grid xz-grid--auto" data-xz-stagger style="--xz-grid-min: 10rem; padding: 0 var(--xz-space-2) var(--xz-space-6)">
+        <article class="xz-card" data-xz-reveal="scroll"><div class="xz-card__body"><p class="xz-card__eyebrow">Week 1</p><h4 class="xz-card__title">Spreadsheets</h4><p class="xz-caption">Formulas, tables and charts</p></div></article>
+        <article class="xz-card" data-xz-reveal="scroll"><div class="xz-card__body"><p class="xz-card__eyebrow">Week 2</p><h4 class="xz-card__title">Data cleaning</h4><p class="xz-caption">Text, dates and duplicates</p></div></article>
+        <article class="xz-card" data-xz-reveal="scroll"><div class="xz-card__body"><p class="xz-card__eyebrow">Week 3</p><h4 class="xz-card__title">Pivot tables</h4><p class="xz-caption">Summaries in a few clicks</p></div></article>
+        <article class="xz-card" data-xz-reveal="scroll"><div class="xz-card__body"><p class="xz-card__eyebrow">Week 4</p><h4 class="xz-card__title">SQL basics</h4><p class="xz-caption">Select, filter and join</p></div></article>
+        <article class="xz-card" data-xz-reveal="scroll"><div class="xz-card__body"><p class="xz-card__eyebrow">Week 5</p><h4 class="xz-card__title">Dashboards</h4><p class="xz-caption">Power BI from the first page</p></div></article>
+        <article class="xz-card" data-xz-reveal="scroll"><div class="xz-card__body"><p class="xz-card__eyebrow">Week 6</p><h4 class="xz-card__title">Project</h4><p class="xz-caption">A report for a real shop</p></div></article>
+      </div>
+      <div data-xz-reveal="scroll" style="padding: 0 var(--xz-space-2) var(--xz-space-8)"><div class="doc-box" style="width: 100%; height: 6rem">data-xz-reveal="scroll"</div></div>
+    </div>
+  </div>
+  <div class="doc-table-wrap"><table class="doc-table">
+    <thead><tr><th>Attribute</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td><code>data-xz-reveal="scroll"</code></td><td>The element rises and fades in as it scrolls into view, timed by the scroll.</td></tr>
+      <tr><td><code>data-xz-stagger</code></td><td>On a parent: each reveal inside starts a little further into the scroll, up to the fifth.</td></tr>
+    </tbody>
+  </table></div>
 </section>
 
 <!-- ================= FAMILY: PICTURES AND BRAND ================= -->

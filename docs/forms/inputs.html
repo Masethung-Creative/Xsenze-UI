@@ -122,6 +122,15 @@
     </div>
   </div>
 
+  <h3 id="inputs--grow">Text that grows</h3>
+  <p><code class="xz-code">xz-textarea--grow</code> starts at two lines and grows with the text up to ten, then scrolls. Set <code class="xz-code">--xz-rows-min</code> and <code class="xz-code">--xz-rows-max</code> to change that. The browser does the growing, with no script; a browser that cannot keeps a two-line box that people can drag taller.</p>
+  <div class="doc-example" data-layout="stack">
+    <div class="xz-field" style="max-width: 32rem">
+      <label class="xz-label" for="in-reply">Reply to the learner</label>
+      <textarea class="xz-textarea xz-textarea--grow" id="in-reply" style="--xz-rows-max: 6" placeholder="Write a reply"></textarea>
+    </div>
+  </div>
+
   <h3 id="inputs--box">Words, buttons and a bar inside the box</h3>
   <p>With <code class="xz-code">xz-input-group--box</code> the group draws the border, so words such as ₹ or https://, an icon, a button or a bar of tools sit inside the box with the field. The whole box shows focus and errors. Add <code class="xz-code">--area</code> for a text area with a bar under it.</p>
   <div class="doc-example" data-layout="stack">
@@ -243,6 +252,7 @@
       <tr><td><code>xz-field</code></td><td>Stacks label, control, helper text and error.</td></tr>
       <tr><td><code>xz-label</code> <code>xz-help</code> <code>xz-error</code></td><td>Label, helper text, error message.</td></tr>
       <tr><td><code>xz-input</code> <code>xz-textarea</code></td><td>The control. Sizes: <code>xz-input--sm</code>, <code>xz-input--lg</code>.</td></tr>
+      <tr><td><code>xz-textarea--grow</code></td><td>A text box that grows with its text, from <code>--xz-rows-min</code> (2) to <code>--xz-rows-max</code> (10) lines.</td></tr>
       <tr><td><code>xz-input-group</code></td><td>Wraps an input with <code>__icon</code>, <code>__addon</code>, <code>__action</code> or <code>__kbd</code>. Add <code>--action</code> when there is a trailing button.</td></tr>
       <tr><td><code>xz-input-group--box</code></td><td>The group draws the border. Inside: <code>__text</code> (words such as ₹), an icon, a button. <code>--area</code> with a text area and <code>__bar</code> under it.</td></tr>
       <tr><td><code>xz-field--row</code> + <code>xz-field__text</code></td><td>Label and help beside the control from 640px up.</td></tr>

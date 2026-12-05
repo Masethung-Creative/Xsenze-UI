@@ -195,6 +195,7 @@ A link that opens a list of sub-pages is a `details.xz-sidebar__group`: its `sum
 | Class | What it does |
 | --- | --- |
 | `xz-navbar` | Sticky top bar. Parts: `__nav`, `__link`, `__spacer`, `__actions`, `__title`. |
+| `xz-navbar--raise` | The bar gains a shadow once the page scrolls under it, timed by the scroll with no script. Browsers that cannot keep the plain line. |
 | `xz-shell` | Page layout: sidebar plus `xz-shell__main` and `xz-shell__content`. |
 | `xz-sidebar` | Parts: `__header`, `__section`, `__heading`, `__nav`, `__link`, `__footer`. |
 | `data-xz-sidebar-toggle` | On a button (with `xz-sidebar__toggle` in the header): folds the sidebar to a rail and back. Give it a selector to fold another sidebar. Fires `xz:sidebar` with `collapsed`. |

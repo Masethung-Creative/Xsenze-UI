@@ -180,12 +180,19 @@ function initChats(root, helpers) {
   for (const chat of $$("[data-xz-chat]", root)) if (!ready(chat, "Chat")) messages(chat);
 }
 function prompt(form) {
+  var _a;
   form.classList.add("xz-prompt");
   const field = form.querySelector("textarea");
   if (!field) return;
   const send = form.querySelector('button[type="submit"]');
   const maxRows = Number(form.getAttribute("data-xz-max-rows") || 8);
+  const native = (_a = CSS.supports) == null ? void 0 : _a.call(CSS, "field-sizing: content");
+  if (native) {
+    field.style.setProperty("field-sizing", "content");
+    field.style.maxHeight = `calc(${maxRows}lh + 16px)`;
+  }
   const grow = () => {
+    if (native) return;
     field.style.height = "auto";
     const line = parseFloat(getComputedStyle(field).lineHeight) || 20;
     field.style.height = `${Math.min(field.scrollHeight, line * maxRows + 16)}px`;
@@ -228,22 +235,22 @@ function prompt(form) {
       grow();
     },
     clear() {
-      var _a;
+      var _a2;
       field.value = "";
       for (const i of $$('input[type="file"]', form)) i.value = "";
-      for (const d of [form, ...$$("[data-xz-dropzone]", form)]) (_a = d.xzDropzone) == null ? void 0 : _a.clear();
+      for (const d of [form, ...$$("[data-xz-dropzone]", form)]) (_a2 = d.xzDropzone) == null ? void 0 : _a2.clear();
       grow();
       field.focus();
     },
     focus: () => field.focus(),
     /** While a reply is being written, the send button becomes Stop and fires xz:stop. */
     busy(on = true) {
-      var _a;
+      var _a2;
       busy = on;
       form.classList.toggle("is-busy", on);
       if (send) {
         send.setAttribute("aria-label", on ? "Stop" : stopLabel);
-        send.innerHTML = on ? ((_a = H.icon) == null ? void 0 : _a.call(H, "square", { size: "sm" })) || "Stop" : sendIcon;
+        send.innerHTML = on ? ((_a2 = H.icon) == null ? void 0 : _a2.call(H, "square", { size: "sm" })) || "Stop" : sendIcon;
       }
     }
   };

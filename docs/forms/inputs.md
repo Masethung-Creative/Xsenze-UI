@@ -83,6 +83,17 @@ Use an input for short free text and a textarea for longer answers. Every input 
 </div>
 ```
 
+## Text that grows
+
+`xz-textarea--grow` starts at two lines and grows with the text up to ten, then scrolls. Set `--xz-rows-min` and `--xz-rows-max` to change that. The browser does the growing, with no script; a browser that cannot keeps a two-line box that people can drag taller.
+
+```html
+<div class="xz-field" style="max-width: 32rem">
+  <label class="xz-label" for="in-reply">Reply to the learner</label>
+  <textarea class="xz-textarea xz-textarea--grow" id="in-reply" style="--xz-rows-max: 6" placeholder="Write a reply"></textarea>
+</div>
+```
+
 ## Words, buttons and a bar inside the box
 
 With `xz-input-group--box` the group draws the border, so words such as ₹ or https://, an icon, a button or a bar of tools sit inside the box with the field. The whole box shows focus and errors. Add `--area` for a text area with a bar under it.
@@ -212,6 +223,7 @@ An error message says what went wrong and how to fix it. Link it to the input wi
 | `xz-field` | Stacks label, control, helper text and error. |
 | `xz-label` `xz-help` `xz-error` | Label, helper text, error message. |
 | `xz-input` `xz-textarea` | The control. Sizes: `xz-input--sm`, `xz-input--lg`. |
+| `xz-textarea--grow` | A text box that grows with its text, from `--xz-rows-min` (2) to `--xz-rows-max` (10) lines. |
 | `xz-input-group` | Wraps an input with `__icon`, `__addon`, `__action` or `__kbd`. Add `--action` when there is a trailing button. |
 | `xz-input-group--box` | The group draws the border. Inside: `__text` (words such as ₹), an icon, a button. `--area` with a text area and `__bar` under it. |
 | `xz-field--row` + `xz-field__text` | Label and help beside the control from 640px up. |

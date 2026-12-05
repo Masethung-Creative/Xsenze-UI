@@ -493,7 +493,7 @@
   </table></div>
 
   <h3 id="reveal">Reveal</h3>
-  <p>Content rises into place, from soft to sharp. <code class="xz-code">data-xz-reveal="load"</code> plays as the page opens and needs no script. Plain <code class="xz-code">data-xz-reveal</code> waits until the element scrolls into view.</p>
+  <p>Content rises into place, from soft to sharp. <code class="xz-code">data-xz-reveal="load"</code> plays as the page opens and needs no script. Plain <code class="xz-code">data-xz-reveal</code> waits until the element scrolls into view. <code class="xz-code">data-xz-reveal="scroll"</code> is timed by the scroll itself where the browser can, with no script, so it plays back as you scroll up; other browsers play it once.</p>
   <div class="doc-example" data-layout="block">
     <div class="xz-grid xz-grid--auto" style="--xz-grid-min: 10rem" data-xz-stagger="120">
       <div class="xz-stat" data-xz-reveal><div class="xz-stat__label">Institutes</div><div class="xz-stat__value">1,200+</div></div>
@@ -504,7 +504,7 @@
   <div class="doc-table-wrap"><table class="doc-table">
     <thead><tr><th>Kind</th><th>Name</th><th>What it does</th></tr></thead>
     <tbody>
-      <tr><td>Option</td><td><code>data-xz-reveal</code>, <code>="load"</code></td><td>Reveal on scroll, or as the page opens. Use <code>load</code> for anything visible when the page opens.</td></tr>
+      <tr><td>Option</td><td><code>data-xz-reveal</code>, <code>="load"</code>, <code>="scroll"</code></td><td>Reveal on scroll, or as the page opens, or timed by the scroll. Use <code>load</code> for anything visible when the page opens.</td></tr>
       <tr><td>Option</td><td><code>data-xz-stagger="120"</code></td><td>On a parent: its reveals follow each other this many milliseconds apart (default 80).</td></tr>
       <tr><td>Option</td><td><code>--xz-i</code>, <code>--xz-reveal-delay</code></td><td>Position in a stagger (set it inline for <code>load</code>); extra delay.</td></tr>
       <tr><td>States</td><td><code>is-pending</code> → <code>is-revealing</code></td><td>Waiting off screen; playing.</td></tr>

@@ -37,5 +37,6 @@ A small panel that opens from a button and holds a few controls or details. Unli
 | `data-xz-popover` | On the wrapper. The first button opens the panel. Use the value `end` to line the panel up with the button's right edge. |
 | `xz-popover__panel` | The panel. Gets `role="dialog"` and is named by `xz-popover__title`. |
 | `data-xz-popover-close` | Closes the panel and returns focus to the button. |
+| Placement | Where the browser can anchor one element to another, it keeps the panel beside its button as the page scrolls, and moves it above or to the other side when there is no room; the panel stays open while the page scrolls. Elsewhere the script places it and it closes on scroll. The same goes for menus, the date picker, search suggestions and hover cards. `data-xz-no-anchor` on a panel keeps the script's way. |
 | `--xz-popover-width` | Maximum width. Default 20rem. |
 | `xz:open` `xz:close` | Events on the wrapper. |

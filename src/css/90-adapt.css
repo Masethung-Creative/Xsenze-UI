@@ -1,0 +1,31 @@
+/* ---------- Fit the space, not the screen ----------
+   Some parts change shape on small screens. Inside a narrow box on a wide screen (a dialog, a drawer, a side column,
+   a cell of the grid) they now change shape too, because these boxes say how wide they are.
+   Put xz-cq on any other box to do the same for the parts inside it. */
+.xz-cq, .xz-grid > *, .xz-shell__content, .xz-modal__body, .xz-drawer__body, .xz-sheet__body { container: xz / inline-size; }
+
+@container xz (max-width: 34rem) {
+  /* Label beside its control: stacked. */
+  .xz-field--row { grid-template-columns: minmax(0, 1fr); }
+  .xz-field--row > :is(.xz-error, .xz-help) { grid-column: auto; }
+  .xz-field--row > :is(.xz-toggle, .xz-check, .xz-btn) { justify-self: start; }
+  /* Picture beside the text: the picture on top. */
+  .xz-card--horizontal { flex-direction: column; }
+  .xz-card--horizontal > .xz-card__media { flex: none; aspect-ratio: 16 / 9; min-height: 0; border-radius: var(--xz-radius-surface) var(--xz-radius-surface) 0 0; }
+  /* Grid columns: one under another. */
+  .xz-grid > [class*="xz-col-"] { grid-column: span 12; }
+  /* Steps: only the current one keeps its label. */
+  .xz-wizard__steps > li:not(.is-current) .xz-wizard__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); }
+  /* One slide at a time. */
+  .xz-carousel:is(.xz-carousel--2, .xz-carousel--3) { --xz-carousel-per-view: 1; }
+}
+@container xz (max-width: 52rem) {
+  .xz-carousel--3 { --xz-carousel-per-view: 2; }
+  .xz-grid > [class*="xz-col-lg-"]:not([class*="xz-col-md-"], [class*="xz-col-sm-"]) { grid-column: span 12; }
+}
+
+/* A sticky bar that gains a shadow once the page scrolls under it, timed by the scroll, with no script. */
+@supports (animation-timeline: scroll()) {
+  .xz-navbar--raise { animation: xz-raise linear both; animation-timeline: scroll(root); animation-range: 0px 64px; }
+}
+@keyframes xz-raise { to { box-shadow: var(--xz-shadow-md); border-bottom-color: transparent; } }

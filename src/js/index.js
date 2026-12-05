@@ -235,14 +235,7 @@ function initMenus(root) {
       trigger.setAttribute('aria-expanded', 'true');
       // Pin to the viewport: align to the trigger, flip up when there is no room below.
       list.classList.add('is-fixed');
-      const t = trigger.getBoundingClientRect();
-      const l = list.getBoundingClientRect();
-      let left = menu.classList.contains('xz-menu--end') ? t.right - l.width : t.left;
-      left = Math.min(Math.max(8, left), innerWidth - l.width - 8);
-      let top = t.bottom + 4;
-      if (top + l.height > innerHeight - 8 && t.top - l.height - 4 > 8) top = t.top - l.height - 4;
-      list.style.left = `${left}px`;
-      list.style.top = `${top}px`;
+      place(list, trigger, { align: menu.classList.contains('xz-menu--end') ? 'end' : 'start' });
       const all = items();
       (focusLast ? all[all.length - 1] : all[0])?.focus();
     };
@@ -614,7 +607,8 @@ function listen() {
   });
   // An open menu is pinned to the viewport, so close it when the page moves.
   addEventListener('resize', () => closeMenus());
-  document.addEventListener('scroll', (e) => !e.target.closest?.('.xz-menu__list') && closeMenus(), true);
+  // A menu the browser anchors moves with its button, so scrolling leaves it open.
+  document.addEventListener('scroll', (e) => !e.target.closest?.('.xz-menu__list') && closeMenus($$('[data-xz-menu].is-open').find((m) => $('.xz-menu__list[data-xz-anchored]', m))), true);
   const tipTarget = (e) => e.target.closest?.('[data-xz-tooltip]');
   document.addEventListener('mouseover', (e) => tipTarget(e) && tip?.xzFor !== tipTarget(e) && showTip(tipTarget(e)));
   document.addEventListener('mouseout', (e) => tipTarget(e) && !tipTarget(e).contains(e.relatedTarget) && hideTip());

@@ -46,6 +46,17 @@ The grid has 12 columns. A column is full width until you give it a span, and sp
 
 For a row of equal cards that wraps by itself, use `xz-grid xz-grid--auto` and set the smallest card width with `--xz-grid-min`.
 
+## Fit the space
+
+Some parts change shape on small screens: a label beside its field stacks above it, a card with a picture beside its text puts the picture on top, grid columns go one under another. They also change inside a narrow box on a wide screen, because each cell of `xz-grid`, the page area of the app shell and the bodies of dialogs, drawers and bottom sheets say how wide they are. Put `xz-cq` on any other box to do the same for the parts inside it. Below, the same settings row sits in a narrow cell and a wide one.
+
+```html
+<div class="xz-grid" style="width: 100%">
+  <div class="xz-col-12 xz-col-md-4"><div class="xz-card"><div class="xz-card__body"><div class="xz-field xz-field--row"><div class="xz-field__text"><label class="xz-label" for="fit-narrow">Batch name</label><p class="xz-help">Learners see this on their timetable.</p></div><input class="xz-input" id="fit-narrow" value="Data Analytics B-15"></div></div></div></div>
+  <div class="xz-col-12 xz-col-md-8"><div class="xz-card"><div class="xz-card__body"><div class="xz-field xz-field--row"><div class="xz-field__text"><label class="xz-label" for="fit-wide">Batch name</label><p class="xz-help">Learners see this on their timetable.</p></div><input class="xz-input" id="fit-wide" value="Data Analytics B-15"></div></div></div></div>
+</div>
+```
+
 ## Stack and row
 
 `xz-stack` places items in a column and `xz-row` in a wrapping line. Set the gap with `xz-gap-1` to `xz-gap-8`.

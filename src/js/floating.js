@@ -2,6 +2,7 @@
 // Popovers, the mega menu, context menus, search suggestions and table menus share this,
 // so opening one closes the others.
 import { fire, nextId } from './shared.js';
+import { anchored } from './place.js';
 
 let current = null;
 export function openFloating(entry) {
@@ -32,8 +33,9 @@ export function bindGlobal() {
   });
   // Panels are pinned to the viewport. When the page moves under them, most close;
   // search suggestions follow their field instead, because phones scroll the page as the keyboard opens.
+  // Where the browser anchors the panel itself, it already moves with its button, so it stays open.
   const moved = (e) => {
-    if (!current || (e && e.target !== document && current.panel.contains(e.target))) return;
+    if (!current || anchored(current.panel) || (e && e.target !== document && current.panel.contains(e.target))) return;
     if (current.follow) current.follow();
     else current.close(false);
   };

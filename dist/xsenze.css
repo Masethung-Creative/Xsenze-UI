@@ -745,6 +745,10 @@ button, input, select, textarea {
 .xz-input--sm, .xz-select--sm { min-height: var(--xz-control-sm); font-size: var(--xz-font-size-xs); }
 .xz-input--lg, .xz-select--lg { min-height: var(--xz-control-lg); font-size: var(--xz-font-size-md); padding-inline: var(--xz-space-4); }
 .xz-textarea { min-height: 6rem; padding-block: var(--xz-space-2); resize: vertical; line-height: var(--xz-line-height-normal); }
+/* Grows with its text, from --xz-rows-min lines (2) up to --xz-rows-max (10), then scrolls. Browsers that cannot
+   size a field to its text keep a box of the smaller height that people can drag taller. */
+.xz-textarea--grow { min-height: calc(var(--xz-rows-min, 2) * 1lh + var(--xz-space-2) * 2 + 2px); max-height: calc(var(--xz-rows-max, 10) * 1lh + var(--xz-space-2) * 2 + 2px); }
+@supports (field-sizing: content) { .xz-textarea--grow { field-sizing: content; resize: none; } }
 
 .xz-input[aria-invalid="true"], .xz-textarea[aria-invalid="true"], .xz-select[aria-invalid="true"], .xz-input.is-invalid {
   border-color: var(--xz-danger);
@@ -772,6 +776,29 @@ button, input, select, textarea {
   cursor: pointer;
 }
 .xz-select option { background: var(--xz-surface); color: var(--xz-text); }
+/* Where the browser lets a select be styled, its list opens in the kit's look: rounded rows, a tick at the end,
+   and options that can hold an icon. A <button><selectedcontent></selectedcontent></button> first inside the
+   select shows the icon in the box too. Other browsers keep their own list, with the same text. */
+@supports (appearance: base-select) {
+  select.xz-select:not([multiple], [size]), select.xz-select:not([multiple], [size])::picker(select) { appearance: base-select; }
+  select.xz-select:not([multiple], [size]) { display: flex; align-items: center; gap: var(--xz-space-2); }
+  select.xz-select::picker-icon { display: none; }
+  select.xz-select > button { display: flex; flex: 1; align-items: center; min-width: 0; padding: 0; background: none; border: 0; color: inherit; font: inherit; }
+  select.xz-select selectedcontent { display: flex; align-items: center; gap: var(--xz-space-2); min-width: 0; overflow: hidden; white-space: nowrap; }
+  select.xz-select::picker(select) { margin-block: 4px; padding: var(--xz-space-1); max-height: min(20rem, 60dvh); background: var(--xz-surface); color: var(--xz-text); border: 1px solid var(--xz-border); border-radius: var(--xz-radius-control); box-shadow: var(--xz-shadow-lg); opacity: 1; translate: 0; transition: opacity var(--xz-duration-fast) var(--xz-ease-out), translate var(--xz-duration-fast) var(--xz-ease-out), overlay var(--xz-duration-fast) allow-discrete, display var(--xz-duration-fast) allow-discrete; }
+  select.xz-select:not(:open)::picker(select) { opacity: 0; translate: 0 -4px; }
+  @starting-style { select.xz-select:open::picker(select) { opacity: 0; translate: 0 -4px; } }
+  select.xz-select option { display: flex; align-items: center; gap: var(--xz-space-2); min-height: 2.25rem; padding: 0 var(--xz-space-3); border-radius: var(--xz-radius-sm); font-size: var(--xz-font-size-sm); cursor: pointer; }
+  select.xz-select option::checkmark { order: 1; margin-inline-start: auto; color: var(--xz-accent-text); }
+  select.xz-select option:is(:hover, :focus-visible) { background: var(--xz-surface-2); outline: none; }
+  select.xz-select option:checked { font-weight: var(--xz-font-weight-semibold); }
+  select.xz-select option:disabled { color: var(--xz-disabled-text); cursor: not-allowed; }
+  select.xz-select optgroup { padding-block-start: var(--xz-space-1); }
+  select.xz-select optgroup legend { padding: var(--xz-space-1) var(--xz-space-3); color: var(--xz-text-muted); font-size: var(--xz-font-size-xs); font-weight: var(--xz-font-weight-semibold); letter-spacing: var(--xz-letter-spacing-label); text-transform: uppercase; }
+  select.xz-select :is(option, selectedcontent) :is(svg, img) { flex: none; width: 1.125rem; height: 1.125rem; }
+  select.xz-select :is(option, selectedcontent) img { border-radius: 50%; object-fit: cover; }
+  @media (prefers-reduced-motion: reduce) { select.xz-select::picker(select) { transition: none; } }
+}
 
 /* Input with a leading or trailing icon, button or text. */
 .xz-input-group { position: relative; display: flex; align-items: stretch; width: 100%; }
@@ -2235,6 +2262,39 @@ th[aria-sort="descending"] .xz-table__sort::after { content: "↓"; opacity: 1; 
   body { background: #fff; color: #000; }
 }
 
+/* ---- adapt ---- */
+/* ---------- Fit the space, not the screen ----------
+   Some parts change shape on small screens. Inside a narrow box on a wide screen (a dialog, a drawer, a side column,
+   a cell of the grid) they now change shape too, because these boxes say how wide they are.
+   Put xz-cq on any other box to do the same for the parts inside it. */
+.xz-cq, .xz-grid > *, .xz-shell__content, .xz-modal__body, .xz-drawer__body, .xz-sheet__body { container: xz / inline-size; }
+
+@container xz (max-width: 34rem) {
+  /* Label beside its control: stacked. */
+  .xz-field--row { grid-template-columns: minmax(0, 1fr); }
+  .xz-field--row > :is(.xz-error, .xz-help) { grid-column: auto; }
+  .xz-field--row > :is(.xz-toggle, .xz-check, .xz-btn) { justify-self: start; }
+  /* Picture beside the text: the picture on top. */
+  .xz-card--horizontal { flex-direction: column; }
+  .xz-card--horizontal > .xz-card__media { flex: none; aspect-ratio: 16 / 9; min-height: 0; border-radius: var(--xz-radius-surface) var(--xz-radius-surface) 0 0; }
+  /* Grid columns: one under another. */
+  .xz-grid > [class*="xz-col-"] { grid-column: span 12; }
+  /* Steps: only the current one keeps its label. */
+  .xz-wizard__steps > li:not(.is-current) .xz-wizard__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); }
+  /* One slide at a time. */
+  .xz-carousel:is(.xz-carousel--2, .xz-carousel--3) { --xz-carousel-per-view: 1; }
+}
+@container xz (max-width: 52rem) {
+  .xz-carousel--3 { --xz-carousel-per-view: 2; }
+  .xz-grid > [class*="xz-col-lg-"]:not([class*="xz-col-md-"], [class*="xz-col-sm-"]) { grid-column: span 12; }
+}
+
+/* A sticky bar that gains a shadow once the page scrolls under it, timed by the scroll, with no script. */
+@supports (animation-timeline: scroll()) {
+  .xz-navbar--raise { animation: xz-raise linear both; animation-timeline: scroll(root); animation-range: 0px 64px; }
+}
+@keyframes xz-raise { to { box-shadow: var(--xz-shadow-md); border-bottom-color: transparent; } }
+
 /* ---- blocks/motion/beam ---- */
 /* Beam: a bright arc that travels around a box's border while it is hovered or focused.
    Put .xz-beam on any box with a border radius. .xz-beam--always runs it all the time. */
@@ -2396,6 +2456,8 @@ th[aria-sort="descending"] .xz-table__sort::after { content: "↓"; opacity: 1; 
 /* Reveal: content rises into place, from soft to sharp.
    data-xz-reveal="load" plays as the page loads and needs no script, so it never hides content.
    data-xz-reveal plays when the element scrolls into view; the script hides it only while it waits off screen.
+   data-xz-reveal="scroll" is timed by the scroll itself where the browser can, with no script, so scrolling back
+   plays it in reverse; elsewhere it plays once like the plain one.
    --xz-i (set inline, or by data-xz-stagger on a parent) delays each item by one stagger step. */
 @keyframes xz-reveal {
   from { opacity: 0; filter: blur(var(--xz-blur-md)); transform: translateY(var(--xz-space-6)); }
@@ -2406,6 +2468,12 @@ th[aria-sort="descending"] .xz-table__sort::after { content: "↓"; opacity: 1; 
   animation-delay: calc(var(--xz-reveal-delay, 0ms) + var(--xz-i, 0) * var(--xz-stagger, 80ms));
 }
 [data-xz-reveal].is-pending { opacity: 0; }
+/* In a stagger group, each one starts a little further into the scroll, up to the fifth. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    [data-xz-reveal="scroll"] { animation: xz-reveal linear both; animation-timeline: view(); animation-range: entry calc(min(var(--xz-i, 0), 4) * 8%) entry calc(70% + min(var(--xz-i, 0), 4) * 8%); }
+  }
+}
 [data-xz-motion="off"] [data-xz-reveal] { animation: none; }
 @media (prefers-reduced-motion: reduce) {
   [data-xz-reveal] { animation: none !important; }

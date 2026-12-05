@@ -37,7 +37,14 @@ function prompt(form) {
   if (!field) return;
   const send = form.querySelector('button[type="submit"]');
   const maxRows = Number(form.getAttribute('data-xz-max-rows') || 8);
+  // Where the browser sizes a field to its text, CSS does the growing; elsewhere the script does.
+  const native = CSS.supports?.('field-sizing: content');
+  if (native) {
+    field.style.setProperty('field-sizing', 'content');
+    field.style.maxHeight = `calc(${maxRows}lh + 16px)`;
+  }
   const grow = () => {
+    if (native) return;
     field.style.height = 'auto';
     const line = parseFloat(getComputedStyle(field).lineHeight) || 20;
     field.style.height = `${Math.min(field.scrollHeight, line * maxRows + 16)}px`;

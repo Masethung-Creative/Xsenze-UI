@@ -896,6 +896,7 @@ Built and in the [changelog](https://xsenze-ui.vercel.app/docs/changelog.html#un
 - AI parts: reasoning, tool steps, citations, an approval card, and the AI label and summary, with streamed chat replies that show their reasoning and steps
 - The India pack: PAN, GSTIN, Aadhaar, IFSC and PIN fields, an address that fills in from the PIN code, UPI payment with its QR code, and a GST invoice
 - The data pack: a data grid for thousands of rows, a board and lists to put in order by drag or keyboard, a Gantt chart and an org chart; plus a multi-select and quick date ranges
+- Less script where the browser can do the work: panels that stay beside their button as the page scrolls, a select whose list is styled and can show icons, content that rises into view as it scrolls, parts that fit the box they are in, and text boxes that grow
 
 ## Next
 
@@ -1355,6 +1356,17 @@ The grid has 12 columns. A column is full width until you give it a span, and sp
 
 For a row of equal cards that wraps by itself, use `xz-grid xz-grid--auto` and set the smallest card width with `--xz-grid-min`.
 
+## Fit the space
+
+Some parts change shape on small screens: a label beside its field stacks above it, a card with a picture beside its text puts the picture on top, grid columns go one under another. They also change inside a narrow box on a wide screen, because each cell of `xz-grid`, the page area of the app shell and the bodies of dialogs, drawers and bottom sheets say how wide they are. Put `xz-cq` on any other box to do the same for the parts inside it. Below, the same settings row sits in a narrow cell and a wide one.
+
+```html
+<div class="xz-grid" style="width: 100%">
+  <div class="xz-col-12 xz-col-md-4"><div class="xz-card"><div class="xz-card__body"><div class="xz-field xz-field--row"><div class="xz-field__text"><label class="xz-label" for="fit-narrow">Batch name</label><p class="xz-help">Learners see this on their timetable.</p></div><input class="xz-input" id="fit-narrow" value="Data Analytics B-15"></div></div></div></div>
+  <div class="xz-col-12 xz-col-md-8"><div class="xz-card"><div class="xz-card__body"><div class="xz-field xz-field--row"><div class="xz-field__text"><label class="xz-label" for="fit-wide">Batch name</label><p class="xz-help">Learners see this on their timetable.</p></div><input class="xz-input" id="fit-wide" value="Data Analytics B-15"></div></div></div></div>
+</div>
+```
+
 ## Stack and row
 
 `xz-stack` places items in a column and `xz-row` in a wrapping line. Set the gap with `xz-gap-1` to `xz-gap-8`.
@@ -1441,6 +1453,30 @@ Add one of these classes when you show an element. Select a box to play it again
 <button type="button" class="doc-box xz-slide-up" data-motion="xz-slide-up">slide-up</button>
 <button type="button" class="doc-box xz-scale-in" data-motion="xz-scale-in">scale-in</button>
 ```
+
+## Reveal on scroll
+
+`data-xz-reveal="scroll"` fades an element up into place as it scrolls into view. Where the browser can time an animation by the scroll, CSS does it all, with no script, and scrolling back plays it in reverse. Elsewhere the script plays it once as the element arrives. Put `data-xz-stagger` on the parent so a row of cards arrives one after another. Content is never hidden without the script, and nothing moves for people who ask for less motion. Scroll inside the box below; the [other reveals](https://xsenze-ui.vercel.app/docs/blocks.html#reveal) play on load or once in view.
+
+```html
+<div class="xz-scroll" tabindex="0" role="region" aria-label="Scroll to see the cards arrive" style="--xz-scroll-height: 20rem; width: 100%">
+  <p class="xz-caption" style="padding-block: 16rem 1rem; text-align: center">Keep scrolling</p>
+  <div class="xz-grid xz-grid--auto" data-xz-stagger style="--xz-grid-min: 10rem; padding: 0 var(--xz-space-2) var(--xz-space-6)">
+    <article class="xz-card" data-xz-reveal="scroll"><div class="xz-card__body"><p class="xz-card__eyebrow">Week 1</p><h4 class="xz-card__title">Spreadsheets</h4><p class="xz-caption">Formulas, tables and charts</p></div></article>
+    <article class="xz-card" data-xz-reveal="scroll"><div class="xz-card__body"><p class="xz-card__eyebrow">Week 2</p><h4 class="xz-card__title">Data cleaning</h4><p class="xz-caption">Text, dates and duplicates</p></div></article>
+    <article class="xz-card" data-xz-reveal="scroll"><div class="xz-card__body"><p class="xz-card__eyebrow">Week 3</p><h4 class="xz-card__title">Pivot tables</h4><p class="xz-caption">Summaries in a few clicks</p></div></article>
+    <article class="xz-card" data-xz-reveal="scroll"><div class="xz-card__body"><p class="xz-card__eyebrow">Week 4</p><h4 class="xz-card__title">SQL basics</h4><p class="xz-caption">Select, filter and join</p></div></article>
+    <article class="xz-card" data-xz-reveal="scroll"><div class="xz-card__body"><p class="xz-card__eyebrow">Week 5</p><h4 class="xz-card__title">Dashboards</h4><p class="xz-caption">Power BI from the first page</p></div></article>
+    <article class="xz-card" data-xz-reveal="scroll"><div class="xz-card__body"><p class="xz-card__eyebrow">Week 6</p><h4 class="xz-card__title">Project</h4><p class="xz-caption">A report for a real shop</p></div></article>
+  </div>
+  <div data-xz-reveal="scroll" style="padding: 0 var(--xz-space-2) var(--xz-space-8)"><div class="doc-box" style="width: 100%; height: 6rem">data-xz-reveal="scroll"</div></div>
+</div>
+```
+
+| Attribute | What it does |
+| --- | --- |
+| `data-xz-reveal="scroll"` | The element rises and fades in as it scrolls into view, timed by the scroll. |
+| `data-xz-stagger` | On a parent: each reveal inside starts a little further into the scroll, up to the fifth. |
 
 ---
 
@@ -3090,6 +3126,7 @@ A link that opens a list of sub-pages is a `details.xz-sidebar__group`: its `sum
 | Class | What it does |
 | --- | --- |
 | `xz-navbar` | Sticky top bar. Parts: `__nav`, `__link`, `__spacer`, `__actions`, `__title`. |
+| `xz-navbar--raise` | The bar gains a shadow once the page scrolls under it, timed by the scroll with no script. Browsers that cannot keep the plain line. |
 | `xz-shell` | Page layout: sidebar plus `xz-shell__main` and `xz-shell__content`. |
 | `xz-sidebar` | Parts: `__header`, `__section`, `__heading`, `__nav`, `__link`, `__footer`. |
 | `data-xz-sidebar-toggle` | On a button (with `xz-sidebar__toggle` in the header): folds the sidebar to a rail and back. Give it a selector to fold another sidebar. Fires `xz:sidebar` with `collapsed`. |
@@ -4117,6 +4154,7 @@ A small panel that opens from a button and holds a few controls or details. Unli
 | `data-xz-popover` | On the wrapper. The first button opens the panel. Use the value `end` to line the panel up with the button's right edge. |
 | `xz-popover__panel` | The panel. Gets `role="dialog"` and is named by `xz-popover__title`. |
 | `data-xz-popover-close` | Closes the panel and returns focus to the button. |
+| Placement | Where the browser can anchor one element to another, it keeps the panel beside its button as the page scrolls, and moves it above or to the other side when there is no room; the panel stays open while the page scrolls. Elsewhere the script places it and it closes on scroll. The same goes for menus, the date picker, search suggestions and hover cards. `data-xz-no-anchor` on a panel keeps the script's way. |
 | `--xz-popover-width` | Maximum width. Default 20rem. |
 | `xz:open` `xz:close` | Events on the wrapper. |
 
@@ -6533,6 +6571,17 @@ Use an input for short free text and a textarea for longer answers. Every input 
 </div>
 ```
 
+## Text that grows
+
+`xz-textarea--grow` starts at two lines and grows with the text up to ten, then scrolls. Set `--xz-rows-min` and `--xz-rows-max` to change that. The browser does the growing, with no script; a browser that cannot keeps a two-line box that people can drag taller.
+
+```html
+<div class="xz-field" style="max-width: 32rem">
+  <label class="xz-label" for="in-reply">Reply to the learner</label>
+  <textarea class="xz-textarea xz-textarea--grow" id="in-reply" style="--xz-rows-max: 6" placeholder="Write a reply"></textarea>
+</div>
+```
+
 ## Words, buttons and a bar inside the box
 
 With `xz-input-group--box` the group draws the border, so words such as ₹ or https://, an icon, a button or a bar of tools sit inside the box with the field. The whole box shows focus and errors. Add `--area` for a text area with a bar under it.
@@ -6662,6 +6711,7 @@ An error message says what went wrong and how to fix it. Link it to the input wi
 | `xz-field` | Stacks label, control, helper text and error. |
 | `xz-label` `xz-help` `xz-error` | Label, helper text, error message. |
 | `xz-input` `xz-textarea` | The control. Sizes: `xz-input--sm`, `xz-input--lg`. |
+| `xz-textarea--grow` | A text box that grows with its text, from `--xz-rows-min` (2) to `--xz-rows-max` (10) lines. |
 | `xz-input-group` | Wraps an input with `__icon`, `__addon`, `__action` or `__kbd`. Add `--action` when there is a trailing button. |
 | `xz-input-group--box` | The group draws the border. Inside: `__text` (words such as ₹), an icon, a button. `--area` with a text area and `__bar` under it. |
 | `xz-field--row` + `xz-field__text` | Label and help beside the control from 640px up. |
@@ -6716,6 +6766,23 @@ Use a native select for up to about ten options. Past that, use the searchable c
 <div class="xz-field">
   <label class="xz-label" for="sel-disabled">Disabled</label>
   <select class="xz-select" id="sel-disabled" disabled><option>FY 2026-27</option></select>
+</div>
+```
+
+## Options with icons
+
+Where the browser lets a select be styled, its list opens in the kit's look: rounded rows, a tick beside the chosen one, and options that can hold an icon or a small picture next to their words. Put `<button><selectedcontent></selectedcontent></button>` first inside the select to show the chosen icon in the box too. Other browsers show their own list with the same words, so make the words complete on their own. No script is needed.
+
+```html
+<div class="xz-field" style="max-width: 22rem">
+  <label class="xz-label" for="sel-pay">Pay with</label>
+  <select class="xz-select" id="sel-pay" name="pay">
+    <button><selectedcontent></selectedcontent></button>
+    <option value="upi" selected><i data-xz-icon="smartphone" data-size="sm"></i>UPI</option>
+    <option value="card"><i data-xz-icon="credit-card" data-size="sm"></i>Debit or credit card</option>
+    <option value="netbanking"><i data-xz-icon="building-2" data-size="sm"></i>Net banking</option>
+    <option value="emi"><i data-xz-icon="calendar-range" data-size="sm"></i>EMI over 3 to 12 months</option>
+  </select>
 </div>
 ```
 
@@ -6783,7 +6850,8 @@ Put a `select multiple` in the combobox to choose several items from a long list
 
 | Class or attribute | What it does |
 | --- | --- |
-| `xz-select` | Styled native select. Sizes: `xz-select--sm`, `xz-select--lg`. |
+| `xz-select` | Styled native select. Sizes: `xz-select--sm`, `xz-select--lg`. Where the browser allows, its list is styled too, and options can hold icons. |
+| `button > selectedcontent` | First inside the select: the box shows the chosen option with its icon. |
 | `data-xz-combobox` | On a wrapper around the select. Turns it into a searchable list. |
 | `option value=""` | Its text becomes the combobox placeholder. |
 | `data-empty` | Message shown when nothing matches. |
