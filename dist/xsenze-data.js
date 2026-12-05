@@ -969,6 +969,7 @@ var XsenzeData = (() => {
   // src/js/data/radial.js
   var NS2 = "http://www.w3.org/2000/svg";
   var TAU = Math.PI * 2;
+  var uids = 0;
   function initRadials(root) {
     var _a, _b, _c;
     for (const map of $$("[data-xz-radial]", root)) {
@@ -988,12 +989,17 @@ var XsenzeData = (() => {
       svg.setAttribute("focusable", "false");
       map.prepend(svg);
       const lines = /* @__PURE__ */ new Map();
+      const sparks = /* @__PURE__ */ new Map();
+      const uid = `xz-radial-${++uids}`;
+      let lit = null;
       const draw = () => {
+        var _a2;
         const W = map.clientWidth;
         const ring = W >= min;
         map.classList.toggle("is-ring", ring);
         svg.replaceChildren();
         lines.clear();
+        sparks.clear();
         if (!ring) return;
         const H2 = map.clientHeight;
         const size = all[0].offsetWidth || 40;
@@ -1005,20 +1011,48 @@ var XsenzeData = (() => {
         const fit = Math.max(6, Math.floor(perimeter / (size * 1.3)));
         const rings = Math.min(5, Math.max(1, Math.ceil(all.length / (fit * 0.82))));
         const step = Math.min(0.17, 0.5 / rings);
-        const hubR = Math.min(rx, ry) * 0.3;
-        const pad = groups.length > 1 ? 0.05 : 0;
-        svg.setAttribute("viewBox", `0 0 ${W} ${H2}`);
-        let a0 = -Math.PI / 2;
-        let n = 0;
+        const q = Math.sqrt(ry / rx);
+        const mids = [];
+        let acc = -Math.PI / 2;
         for (const g of groups) {
           const span = TAU * g.items.length / all.length;
-          const mid = a0 + span / 2;
+          mids.push(acc + span / 2);
+          acc += span;
+        }
+        const gap = (((_a2 = groups[0].hub) == null ? void 0 : _a2.offsetWidth) || 48) * 2.1;
+        let hubR = Math.min(rx, ry) * 0.3;
+        const tight = () => mids.some((m, i) => mids.some((o, k) => k > i && Math.hypot((Math.cos(m) - Math.cos(o)) * hubR, (Math.sin(m) - Math.sin(o)) * hubR * q) < gap));
+        while (groups.length > 1 && tight() && hubR < Math.min(rx, ry) * 0.55) hubR *= 1.06;
+        const pad = groups.length > 1 ? 0.05 : 0;
+        svg.setAttribute("viewBox", `0 0 ${W} ${H2}`);
+        const el = (tag, cls, attrs) => {
+          const e = document.createElementNS(NS2, tag);
+          if (cls) e.setAttribute("class", cls);
+          for (const k in attrs) e.setAttribute(k, attrs[k]);
+          return e;
+        };
+        const defs = document.createElementNS(NS2, "defs");
+        const back = document.createElementNS(NS2, "g");
+        const front = document.createElementNS(NS2, "g");
+        svg.append(defs, back, front);
+        for (let r = 0; r < rings; r++) back.append(el("ellipse", "xz-radial__orbit", { cx, cy, rx: rx * (1 - r * step), ry: ry * (1 - r * step) }));
+        let a0 = -Math.PI / 2;
+        let n = 0;
+        groups.forEach((g, gi) => {
+          const span = TAU * g.items.length / all.length;
+          const mid = mids[gi];
           const hx = cx + Math.cos(mid) * hubR;
-          const hy = cy + Math.sin(mid) * hubR * (ry / rx);
+          const hy = cy + Math.sin(mid) * hubR * q;
           if (g.hub) {
             g.hub.style.left = `${hx}px`;
             g.hub.style.top = `${hy}px`;
           }
+          const tx = cx + Math.cos(mid - 0.9) * hubR * 0.7;
+          const ty = cy + Math.sin(mid - 0.9) * hubR * 0.7 * q;
+          const trunk = el("path", "xz-radial__trunk", { d: `M${cx},${cy} Q${tx},${ty} ${hx},${hy}` });
+          trunk.style.stroke = g.color;
+          back.append(trunk);
+          g.trunk = trunk;
           g.items.forEach((item, j) => {
             const r = j % rings;
             const inRing = Math.ceil((g.items.length - r) / rings);
@@ -1031,41 +1065,56 @@ var XsenzeData = (() => {
             item.style.left = `${x}px`;
             item.style.top = `${y}px`;
             item.style.setProperty("--xz-i", String(n++));
-            const c1x = cx + Math.cos(mid) * hubR * 1.9;
-            const c1y = cy + Math.sin(mid) * hubR * 1.9 * (ry / rx);
+            const reach = hubR + Math.min(hubR * 0.9, Math.min(rx, ry) * 0.25);
+            const c1x = cx + Math.cos(mid) * reach;
+            const c1y = cy + Math.sin(mid) * reach * q;
             const c2x = cx + Math.cos(a) * rx * f * 0.62;
             const c2y = cy + Math.sin(a) * ry * f * 0.62;
-            const p = document.createElementNS(NS2, "path");
-            p.setAttribute("d", `M${hx},${hy} C${c1x},${c1y} ${c2x},${c2y} ${x},${y}`);
-            p.setAttribute("class", "xz-radial__line");
-            p.setAttribute("pathLength", "100");
-            p.style.stroke = g.color;
+            const id = `${uid}-${n}`;
+            const grad = el("linearGradient", 0, { id, gradientUnits: "userSpaceOnUse", x1: hx, y1: hy, x2: x, y2: y });
+            for (const [o, op] of [[0, 1], [1, 0.3]]) {
+              const s = el("stop", 0, { offset: o, "stop-opacity": op });
+              s.style.stopColor = g.color;
+              grad.append(s);
+            }
+            defs.append(grad);
+            const d = `M${hx},${hy} C${c1x},${c1y} ${c2x},${c2y} ${x},${y}`;
+            const p = el("path", "xz-radial__line", { d, pathLength: 100, stroke: `url(#${id})` });
             p.style.setProperty("--xz-i", String(n));
-            svg.append(p);
+            const spark = el("path", "xz-radial__spark", { d, pathLength: 100 });
+            spark.style.color = g.color;
+            spark.style.setProperty("--xz-j", String(j));
+            spark.style.setProperty("--xz-i", String(n));
+            back.append(p);
+            front.append(spark);
             lines.set(item, p);
+            sparks.set(item, spark);
           });
           a0 += span;
-        }
+        });
+        front.append(el("circle", "xz-radial__core", { cx, cy, r: 4 }));
+        if (lit) light(lit.group, lit.item, true);
       };
-      let lit = null;
-      const light = (group, item) => {
-        var _a2, _b2, _c2, _d, _e;
+      const light = (group, item, quiet) => {
+        var _a2, _b2, _c2, _d, _e, _f, _g;
         if (lit) {
           lit.group.el.classList.remove("is-lit");
           (_a2 = lit.item) == null ? void 0 : _a2.classList.remove("is-lit");
-          if (lit.item) (_b2 = lines.get(lit.item)) == null ? void 0 : _b2.classList.remove("is-lit");
-          for (const it of lit.group.items) (_c2 = lines.get(it)) == null ? void 0 : _c2.classList.remove("is-near");
+          if (lit.item) for (const m of [lines, sparks]) (_b2 = m.get(lit.item)) == null ? void 0 : _b2.classList.remove("is-lit");
+          (_c2 = lit.group.trunk) == null ? void 0 : _c2.classList.remove("is-near");
+          for (const it of lit.group.items) for (const m of [lines, sparks]) (_d = m.get(it)) == null ? void 0 : _d.classList.remove("is-near");
         }
         lit = group ? { group, item } : null;
         map.classList.toggle("is-focus", !!group);
         if (!group) return;
         group.el.classList.add("is-lit");
-        for (const it of group.items) (_d = lines.get(it)) == null ? void 0 : _d.classList.add("is-near");
+        (_e = group.trunk) == null ? void 0 : _e.classList.add("is-near");
+        for (const it of group.items) for (const m of [lines, sparks]) (_f = m.get(it)) == null ? void 0 : _f.classList.add("is-near");
         if (item) {
           item.classList.add("is-lit");
-          (_e = lines.get(item)) == null ? void 0 : _e.classList.add("is-lit");
+          for (const m of [lines, sparks]) (_g = m.get(item)) == null ? void 0 : _g.classList.add("is-lit");
         }
-        fire(map, "xz:radial", { group: group.el, item });
+        if (!quiet) fire(map, "xz:radial", { group: group.el, item });
       };
       for (const g of groups) {
         for (const item of g.items) {

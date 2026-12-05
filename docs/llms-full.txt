@@ -5692,6 +5692,55 @@ Many items in a few groups, set in rings around a middle, each group in its own 
 </div>
 ```
 
+## Flowing lines
+
+Each line is strong at its hub and fades towards its item, and a trunk joins every hub to the middle. Lighting a group sends sparks along its lines. With `xz-radial--flow` the sparks keep running along every line, slowly, so the map feels alive on a launch page; give it a pause button, as here. Sparks never run when motion is reduced or turned off.
+
+```html
+<div style="position: relative; width: 100%">
+  <div class="xz-radial xz-radial--flow xz-dotgrid" data-xz-radial id="radial-flow-demo" style="--xz-radial-ratio: 16 / 10">
+  <ul class="xz-radial__groups" aria-label="What the clinic runs on">
+    <li class="xz-radial__group">
+      <h4 class="xz-radial__hub"><i data-xz-icon="users"></i><span>Patients</span></h4>
+      <ul class="xz-radial__items">
+        <li><a class="xz-radial__item" href="#radial-map--flow"><i data-xz-icon="calendar"></i><span class="xz-radial__label">Appointments</span></a></li>
+        <li><a class="xz-radial__item" href="#radial-map--flow"><i data-xz-icon="clipboard-list"></i><span class="xz-radial__label">Check-in</span></a></li>
+        <li><a class="xz-radial__item" href="#radial-map--flow"><i data-xz-icon="bell"></i><span class="xz-radial__label">Reminders</span></a></li>
+        <li><a class="xz-radial__item" href="#radial-map--flow"><i data-xz-icon="message-square"></i><span class="xz-radial__label">Messages</span></a></li>
+      </ul>
+    </li>
+    <li class="xz-radial__group">
+      <h4 class="xz-radial__hub"><i data-xz-icon="heart"></i><span>Care</span></h4>
+      <ul class="xz-radial__items">
+        <li><a class="xz-radial__item" href="#radial-map--flow"><i data-xz-icon="file-text"></i><span class="xz-radial__label">Records</span></a></li>
+        <li><a class="xz-radial__item" href="#radial-map--flow"><i data-xz-icon="shield-check"></i><span class="xz-radial__label">Consent</span></a></li>
+        <li><a class="xz-radial__item" href="#radial-map--flow"><i data-xz-icon="timer"></i><span class="xz-radial__label">Wait times</span></a></li>
+        <li><a class="xz-radial__item" href="#radial-map--flow"><i data-xz-icon="book-open"></i><span class="xz-radial__label">Care plans</span></a></li>
+      </ul>
+    </li>
+    <li class="xz-radial__group">
+      <h4 class="xz-radial__hub"><i data-xz-icon="receipt"></i><span>Billing</span></h4>
+      <ul class="xz-radial__items">
+        <li><a class="xz-radial__item" href="#radial-map--flow"><i data-xz-icon="credit-card"></i><span class="xz-radial__label">Payments</span></a></li>
+        <li><a class="xz-radial__item" href="#radial-map--flow"><i data-xz-icon="wallet"></i><span class="xz-radial__label">Insurance</span></a></li>
+        <li><a class="xz-radial__item" href="#radial-map--flow"><i data-xz-icon="indian-rupee"></i><span class="xz-radial__label">Refunds</span></a></li>
+        <li><a class="xz-radial__item" href="#radial-map--flow"><i data-xz-icon="chart-column"></i><span class="xz-radial__label">Day totals</span></a></li>
+      </ul>
+    </li>
+    <li class="xz-radial__group">
+      <h4 class="xz-radial__hub"><i data-xz-icon="briefcase"></i><span>Staff</span></h4>
+      <ul class="xz-radial__items">
+        <li><a class="xz-radial__item" href="#radial-map--flow"><i data-xz-icon="user"></i><span class="xz-radial__label">Doctors</span></a></li>
+        <li><a class="xz-radial__item" href="#radial-map--flow"><i data-xz-icon="clock"></i><span class="xz-radial__label">Shifts</span></a></li>
+        <li><a class="xz-radial__item" href="#radial-map--flow"><i data-xz-icon="award"></i><span class="xz-radial__label">Training</span></a></li>
+      </ul>
+    </li>
+  </ul>
+  </div>
+  <button class="xz-pause--corner" type="button" data-xz-pause="#radial-flow-demo" aria-label="Pause the moving lines"></button>
+</div>
+```
+
 | Class or attribute | What it does |
 | --- | --- |
 | `xz-radial` + `data-xz-radial` | The map. Inside, `ul.xz-radial__groups` with an `aria-label`, one `li.xz-radial__group` per group. |
@@ -5699,6 +5748,7 @@ Many items in a few groups, set in rings around a middle, each group in its own 
 | `xz-radial__item` + `__label` | A link or button per item, with an icon or a picture and its name. In rings the name shows when the item is pointed at or focused. |
 | `--xz-radial-color` | On a group: its colour. By default groups take the chart colours in order. |
 | `xz-radial--photos` | Square items, for pictures. |
+| `xz-radial--flow` | Sparks keep running along every line. Pair it with a pause button (`data-xz-pause`). |
 | `data-xz-radial-min` `--xz-radial-size` `--xz-radial-ratio` | The width in pixels from which it shows rings (560); the item size (2.5rem); the map's shape (4 / 3). |
 | `is-ring` `is-lit` `is-focus` | States the script sets: in rings; the lit item and group; one group lit while the rest fade back. |
 | `xz:radial` | Fires when an item or hub is lit, with `{ group, item }`. |
