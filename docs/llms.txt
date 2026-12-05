@@ -161,6 +161,15 @@ The same parts are JSON files in the registry (https://cdn.jsdelivr.net/gh/Maset
 - [Attendance grid](https://xsenze-ui.vercel.app/docs/components/attendance.md): A class's attendance for the week: each cell is Present, Absent, Late or not marked yet. (Apps file)
 - [Leaderboard](https://xsenze-ui.vercel.app/docs/components/leaderboard.md): A ranked list for a class or a quiz: the top three stand out, each row shows the points as a bar and the change since last week, and the learner's own row is marked.
 
+### Work
+
+- [Task panel](https://xsenze-ui.vercel.app/docs/components/task-panel.md): One piece of work, with everything about it in one place: its key and status, a title that edits in place, who has it and by when, the description, sub-tasks with their progress, then comments and the history of every change. (Work file)
+- [Backlog and sprint planning](https://xsenze-ui.vercel.app/docs/components/backlog.md): Work waiting to be done, in order of importance, and the part of it the team takes on next. (Work file)
+- [Sprint](https://xsenze-ui.vercel.app/docs/components/sprint.md): The header of a sprint in progress: its name and dates, its goal, how far through the time it is, what was taken on and what is left, and a burndown chart. (Work file)
+- [Roadmap](https://xsenze-ui.vercel.app/docs/components/roadmap.md): What a team will build and roughly when: columns for Now, Next and Later (or for quarters), and a card for each piece of work, marked with the colour of its theme, how far along it is and who leads it. (Work file)
+- [Goals and key results](https://xsenze-ui.vercel.app/docs/components/goals.md): A goal and the measures that show it is being met. (Work file)
+- [Milestones](https://xsenze-ui.vercel.app/docs/components/milestones.md): The points a project has to pass, in order along a line: done ones are filled, the next one is ringed and a late one turns red with its date. (Work file)
+
 ### India
 
 - [UPI payment](https://xsenze-ui.vercel.app/docs/components/upi.md): Take a payment by UPI: the amount, a QR code to scan with any UPI app, a button that opens the app on phones, and the UPI ID to copy. (India file)
@@ -587,6 +596,15 @@ The same parts are JSON files in the registry (https://cdn.jsdelivr.net/gh/Maset
 - [Billing](https://xsenze-ui.vercel.app/docs/screens/billing.md): The plan and what it costs this year, how it is paid, and invoices with their status and downloads.
 - [Help centre](https://xsenze-ui.vercel.app/docs/screens/help-centre.md): A help home: a search box, topics as tiles, popular articles and a card to reach a person.
 - [File manager](https://xsenze-ui.vercel.app/docs/screens/file-manager.md): Files in a folder with a breadcrumb, who added them, dates and sizes, and a drop area to upload more.
+
+### Projects and planning
+
+- [Project overview](https://xsenze-ui.vercel.app/docs/screens/project-overview.md): One project at a glance: its health and lead, four numbers, the milestones along a line, the risks with their priority and the team with their load.
+- [Portfolio](https://xsenze-ui.vercel.app/docs/screens/portfolio.md): Many projects in one table: each with its health, a progress bar, the budget used against the whole, the opening date and the lead, sorted by any column.
+- [Company goals](https://xsenze-ui.vercel.app/docs/screens/company-goals.md): The goals for a quarter, each with its score and results; the last goal takes weekly check-ins that move its bars as people type.
+- [Sprint planning](https://xsenze-ui.vercel.app/docs/screens/sprint-planning.md): The next sprint and the backlog side by side: drag work into the sprint and its load counts itself again, warning past what the team usually finishes.
+- [Product roadmap](https://xsenze-ui.vercel.app/docs/screens/product-roadmap.md): A roadmap by quarter with a column for what has shipped: cards in their theme colours, with progress and a lead, that move between quarters.
+- [Task page](https://xsenze-ui.vercel.app/docs/screens/task-page.md): A task on a page of its own: the description, sub-tasks, comments and history on the left, and its facts in a column at the side that stays in view.
 
 ### Settings and admin
 

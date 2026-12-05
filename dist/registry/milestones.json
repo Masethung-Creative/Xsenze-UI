@@ -1,0 +1,30 @@
+{
+ "name": "milestones",
+ "type": "component",
+ "title": "Milestones",
+ "family": "Work",
+ "description": "The points a project has to pass, in order along a line: done ones are filled, the next one is ringed and a late one turns red with its date.",
+ "needs": [
+  "work"
+ ],
+ "docs": "https://xsenze-ui.vercel.app/docs/components/milestones.html",
+ "markdown": "https://xsenze-ui.vercel.app/docs/components/milestones.md",
+ "examples": [
+  {
+   "title": "Milestones",
+   "html": "<ol class=\"xz-milestones\" aria-label=\"Clinic fit-out milestones\" style=\"width: 100%\">\n  <li class=\"is-done\"><span class=\"xz-milestones__dot\"></span><span class=\"xz-milestones__name\">Site handed over</span><span class=\"xz-milestones__date\">4 Sep</span></li>\n  <li class=\"is-done\"><span class=\"xz-milestones__dot\"></span><span class=\"xz-milestones__name\">Walls and wiring</span><span class=\"xz-milestones__date\">18 Oct</span></li>\n  <li class=\"is-next is-late\"><span class=\"xz-milestones__dot\"></span><span class=\"xz-milestones__name\">Fire safety check</span><span class=\"xz-milestones__date\">Due 28 Nov · 7 days late</span></li>\n  <li><span class=\"xz-milestones__dot\"></span><span class=\"xz-milestones__name\">Equipment in</span><span class=\"xz-milestones__date\">15 Dec</span></li>\n  <li><span class=\"xz-milestones__dot\"></span><span class=\"xz-milestones__name\">Opening day</span><span class=\"xz-milestones__date\">12 Jan</span></li>\n</ol>"
+  }
+ ],
+ "guide": "# Milestones\n\nComponents › Work. Needs xsenze-work.min.css and xsenze-work.min.js as well as the main files. Page with live previews: https://xsenze-ui.vercel.app/docs/components/milestones.html\n\nThe points a project has to pass, in order along a line: done ones are filled, the next one is ringed and a late one turns red with its date. On phones it becomes a column. It is an ordered list, so it reads in order without the styles. CSS only.\n\n```html\n<ol class=\"xz-milestones\" aria-label=\"Clinic fit-out milestones\" style=\"width: 100%\">\n  <li class=\"is-done\"><span class=\"xz-milestones__dot\"></span><span class=\"xz-milestones__name\">Site handed over</span><span class=\"xz-milestones__date\">4 Sep</span></li>\n  <li class=\"is-done\"><span class=\"xz-milestones__dot\"></span><span class=\"xz-milestones__name\">Walls and wiring</span><span class=\"xz-milestones__date\">18 Oct</span></li>\n  <li class=\"is-next is-late\"><span class=\"xz-milestones__dot\"></span><span class=\"xz-milestones__name\">Fire safety check</span><span class=\"xz-milestones__date\">Due 28 Nov · 7 days late</span></li>\n  <li><span class=\"xz-milestones__dot\"></span><span class=\"xz-milestones__name\">Equipment in</span><span class=\"xz-milestones__date\">15 Dec</span></li>\n  <li><span class=\"xz-milestones__dot\"></span><span class=\"xz-milestones__name\">Opening day</span><span class=\"xz-milestones__date\">12 Jan</span></li>\n</ol>\n```\n\n| Class or attribute | What it does |\n| --- | --- |\n| `xz-milestones` | On an `ol`. Each `li` holds `__dot`, `__name` and `__date`. |\n| `is-done` `is-next` `is-late` | Passed (filled, and the line on to the next is filled); the next one (ringed); late (red, with the delay in its date). |\n\n- **Accessibility:** say the state in words where it matters, as \"7 days late\" above; the fill alone is not enough.\n",
+ "version": "0.15.0",
+ "files": {
+  "css": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.css",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze-work.min.css"
+  ],
+  "js": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.js",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze-work.min.js"
+  ]
+ }
+}

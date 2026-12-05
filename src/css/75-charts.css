@@ -13,6 +13,7 @@
 .xz-chart__grid text, .xz-chart__axis text { fill: var(--xz-text-muted); font-variant-numeric: tabular-nums; }
 .xz-chart__bar { fill: var(--_c); }
 .xz-chart__line { fill: none; stroke: var(--_c); stroke-width: var(--xz-chart-line); stroke-linejoin: round; stroke-linecap: round; }
+.xz-chart__series.is-dashed .xz-chart__line { stroke-width: calc(var(--xz-chart-line) * 0.75); stroke-linecap: butt; opacity: 0.85; }
 .xz-chart__area { fill: var(--_c); fill-opacity: var(--xz-chart-area); stroke: none; }
 .xz-chart__area.is-gradient { fill-opacity: 1; }
 /* Radar: rings of the grid, and one shape per series */
@@ -79,6 +80,8 @@
 .xz-chart__svg.is-entering .xz-chart__bar.is-negative { transform-origin: 50% 0; }
 .xz-chart__svg.is-horizontal.is-entering .xz-chart__bar { transform-origin: 0 50%; animation-name: xz-chart-grow-x; }
 .xz-chart__svg.is-entering .xz-chart__line { stroke-dasharray: 1 1; animation: xz-chart-draw var(--xz-duration-reveal) var(--xz-ease-out) both; }
+/* Dashed lines (patterns, ideal and forecast lines) keep their dashes and fade in. */
+.xz-chart__svg.is-entering .xz-chart__line.is-dashed { animation-name: xz-chart-fade; }
 .xz-chart__svg.is-entering :is(.xz-chart__area, .xz-chart__point, .xz-chart__total) { animation: xz-fade-in var(--xz-duration-reveal) var(--xz-ease-out) both; }
 .xz-chart__svg.is-entering :is(.xz-chart__slices, .xz-chart__rings) { transform-box: fill-box; transform-origin: center; animation: xz-chart-pop var(--xz-duration-reveal) var(--xz-ease-out) both; }
 .xz-chart__svg.is-entering .xz-chart__radar { transform-box: view-box; transform-origin: center; animation: xz-chart-spread var(--xz-duration-reveal) var(--xz-ease-out) both; }
@@ -88,3 +91,4 @@
 @keyframes xz-chart-draw { from { stroke-dashoffset: 1; } }
 @keyframes xz-chart-pop { from { opacity: 0; transform: scale(0.9) rotate(-8deg); } }
 @keyframes xz-chart-spread { from { opacity: 0; transform: scale(0.4); } }
+@keyframes xz-chart-fade { from { opacity: 0; } }

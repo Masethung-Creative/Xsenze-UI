@@ -5,11 +5,12 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:,">
 <title>Browse · Xsenze UI Kit</title>
-<meta name="description" content="Every part of the Xsenze UI Kit in one place: 304 parts with live previews, to search and filter by area and family.">
+<meta name="description" content="Every part of the Xsenze UI Kit in one place: 316 parts with live previews, to search and filter by area and family.">
 <link rel="stylesheet" href="../dist/xsenze.css">
 <link rel="stylesheet" href="../dist/xsenze-apps.css">
 <link rel="stylesheet" href="../dist/xsenze-india.css">
 <link rel="stylesheet" href="../dist/xsenze-data.css">
+<link rel="stylesheet" href="../dist/xsenze-work.css">
 <link rel="stylesheet" href="../dist/xsenze-tools.css">
 <link rel="stylesheet" href="../dist/xsenze-fx.css">
 <link rel="stylesheet" href="docs.css">
@@ -22,6 +23,7 @@
 <script src="../dist/xsenze-apps.js" defer></script>
 <script src="../dist/xsenze-india.js" defer></script>
 <script src="../dist/xsenze-data.js" defer></script>
+<script src="../dist/xsenze-work.js" defer></script>
 <script src="families.js" defer></script>
 <script src="browse.js" defer></script>
 </head>
@@ -35,14 +37,14 @@
 <header class="doc-hero">
   <p class="xz-overline">Browse</p>
   <h1 class="xz-h1">Every part in one place</h1>
-  <p class="xz-lead">All 304 parts of the kit, each with a small live preview. Search by name or use, pick an area and a family, or show only what is new. Open a part for its full page, then come back to the same results.</p>
+  <p class="xz-lead">All 316 parts of the kit, each with a small live preview. Search by name or use, pick an area and a family, or show only what is new. Open a part for its full page, then come back to the same results.</p>
 </header>
 
 <div class="doc-browse" data-doc-browse>
   <div class="doc-browse__bar">
     <div class="xz-input-group doc-browse__search">
       <i data-xz-icon="search" data-size="sm" class="xz-input-group__icon"></i>
-      <input class="xz-input" id="browse-q" type="search" placeholder="Search 304 parts" aria-label="Search parts" autocomplete="off">
+      <input class="xz-input" id="browse-q" type="search" placeholder="Search 316 parts" aria-label="Search parts" autocomplete="off">
     </div>
     <label class="doc-browse__sort"><span>Sort</span>
       <select class="xz-select" id="browse-sort">
@@ -53,18 +55,18 @@
     </label>
   </div>
   <div class="doc-browse__chips" role="group" aria-label="Area">
-    <button class="xz-chip" type="button" data-area="" aria-pressed="true">All<span class="doc-browse__n">304</span></button>
-    <button class="xz-chip" type="button" data-area="components" aria-pressed="false">Components<span class="doc-browse__n">71</span></button>
+    <button class="xz-chip" type="button" data-area="" aria-pressed="true">All<span class="doc-browse__n">316</span></button>
+    <button class="xz-chip" type="button" data-area="components" aria-pressed="false">Components<span class="doc-browse__n">77</span></button>
     <button class="xz-chip" type="button" data-area="forms" aria-pressed="false">Forms<span class="doc-browse__n">18</span></button>
     <button class="xz-chip" type="button" data-area="sections" aria-pressed="false">Sections<span class="doc-browse__n">73</span></button>
-    <button class="xz-chip" type="button" data-area="screens" aria-pressed="false">App screens<span class="doc-browse__n">47</span></button>
+    <button class="xz-chip" type="button" data-area="screens" aria-pressed="false">App screens<span class="doc-browse__n">53</span></button>
     <button class="xz-chip" type="button" data-area="effects" aria-pressed="false">Effects<span class="doc-browse__n">79</span></button>
     <button class="xz-chip" type="button" data-area="tools" aria-pressed="false">Tools<span class="doc-browse__n">7</span></button>
     <button class="xz-chip" type="button" data-area="foundations" aria-pressed="false">Foundations<span class="doc-browse__n">9</span></button>
-    <button class="xz-chip" type="button" data-new aria-pressed="false"><i data-xz-icon="star" data-size="sm"></i>New<span class="doc-browse__n">94</span></button>
+    <button class="xz-chip" type="button" data-new aria-pressed="false"><i data-xz-icon="star" data-size="sm"></i>New<span class="doc-browse__n">107</span></button>
   </div>
   <div class="doc-browse__chips doc-browse__families" role="group" aria-label="Families in Components" data-for="components" hidden>
-    <button class="xz-chip" type="button" data-family="" aria-pressed="true">All components<span class="doc-browse__n">71</span></button>
+    <button class="xz-chip" type="button" data-family="" aria-pressed="true">All components<span class="doc-browse__n">77</span></button>
     <button class="xz-chip" type="button" data-family="components:family-actions" aria-pressed="false">Actions<span class="doc-browse__n">3</span></button>
     <button class="xz-chip" type="button" data-family="components:family-labels-and-status" aria-pressed="false">Labels and status<span class="doc-browse__n">3</span></button>
     <button class="xz-chip" type="button" data-family="components:family-messages" aria-pressed="false">Messages<span class="doc-browse__n">4</span></button>
@@ -80,6 +82,7 @@
     <button class="xz-chip" type="button" data-family="components:family-flows-and-apps" aria-pressed="false">Flows and apps<span class="doc-browse__n">2</span></button>
     <button class="xz-chip" type="button" data-family="components:family-ai" aria-pressed="false">AI<span class="doc-browse__n">6</span></button>
     <button class="xz-chip" type="button" data-family="components:family-learning" aria-pressed="false">Learning<span class="doc-browse__n">4</span></button>
+    <button class="xz-chip" type="button" data-family="components:family-work" aria-pressed="false">Work<span class="doc-browse__n">6</span></button>
     <button class="xz-chip" type="button" data-family="components:family-india" aria-pressed="false">India<span class="doc-browse__n">2</span></button>
   </div>
   <div class="doc-browse__chips doc-browse__families" role="group" aria-label="Families in Forms" data-for="forms" hidden>
@@ -129,13 +132,14 @@
     <button class="xz-chip" type="button" data-family="sections:family-errors" aria-pressed="false">Error pages<span class="doc-browse__n">2</span></button>
   </div>
   <div class="doc-browse__chips doc-browse__families" role="group" aria-label="Families in App screens" data-for="screens" hidden>
-    <button class="xz-chip" type="button" data-family="" aria-pressed="true">All app screens<span class="doc-browse__n">47</span></button>
+    <button class="xz-chip" type="button" data-family="" aria-pressed="true">All app screens<span class="doc-browse__n">53</span></button>
     <button class="xz-chip" type="button" data-family="screens:family-sign-in" aria-pressed="false">Sign in and accounts<span class="doc-browse__n">4</span></button>
     <button class="xz-chip" type="button" data-family="screens:family-ai" aria-pressed="false">AI and assistant<span class="doc-browse__n">7</span></button>
     <button class="xz-chip" type="button" data-family="screens:family-shell" aria-pressed="false">App shell<span class="doc-browse__n">3</span></button>
     <button class="xz-chip" type="button" data-family="screens:family-basics" aria-pressed="false">App basics<span class="doc-browse__n">5</span></button>
     <button class="xz-chip" type="button" data-family="screens:family-data" aria-pressed="false">Data<span class="doc-browse__n">6</span></button>
     <button class="xz-chip" type="button" data-family="screens:family-workflows" aria-pressed="false">Workflows<span class="doc-browse__n">7</span></button>
+    <button class="xz-chip" type="button" data-family="screens:family-projects" aria-pressed="false">Projects and planning<span class="doc-browse__n">6</span></button>
     <button class="xz-chip" type="button" data-family="screens:family-settings" aria-pressed="false">Settings and admin<span class="doc-browse__n">8</span></button>
     <button class="xz-chip" type="button" data-family="screens:family-learning" aria-pressed="false">Learning<span class="doc-browse__n">3</span></button>
     <button class="xz-chip" type="button" data-family="screens:family-phone" aria-pressed="false">Phone<span class="doc-browse__n">3</span></button>
@@ -172,7 +176,7 @@
     <button class="xz-chip" type="button" data-family="foundations:family-shape-and-motion" aria-pressed="false">Shape and motion<span class="doc-browse__n">2</span></button>
     <button class="xz-chip" type="button" data-family="foundations:family-pictures-and-brand" aria-pressed="false">Pictures and brand<span class="doc-browse__n">3</span></button>
   </div>
-  <p class="doc-browse__count" id="browse-count" role="status">304 parts</p>
+  <p class="doc-browse__count" id="browse-count" role="status">316 parts</p>
   <ul class="doc-tiles doc-browse__grid">
   <li class="doc-tile" data-area="components" data-family="components:family-actions" data-name="Buttons" data-words="buttons actions components use a button for an action and a link for navigation. give each screen one primary button, and label it with a verb and an object: &quot;save changes&quot;, not &quot;ok&quot;.">
     <div class="doc-tile__preview" aria-hidden="true" inert><template><div class="doc-tile__stage doc-tile__stage--row"><button class="xz-btn xz-btn--primary" type="button">Save changes</button>
@@ -3599,6 +3603,446 @@
     <p class="doc-tile__where">Components · Learning</p>
     <p class="doc-tile__text">A ranked list for a class or a quiz: the top three stand out, each row shows the points as a bar and the change since last week, and the learner's own row is marked.</p>
   </li>
+  <li class="doc-tile" data-area="components" data-family="components:family-work" data-name="Task panel" data-words="task panel work components one piece of work, with everything about it in one place: its key and status, a title that edits in place, who has it and by when, the description, sub-tasks with their progress, then comments and the history of every change. the fields are ordinary form fields, so it posts as a form without the script. with it, ticking a sub-task moves the bar, typing a new one and pressing enter adds it, and every change is written at the top of the history." data-new>
+    <div class="doc-tile__preview" aria-hidden="true" inert><template><div class="doc-tile__stage doc-tile__stage--block"><article class="xz-task" data-xz-task data-xz-task-me="Meera Iyer" aria-labelledby="components-tp-title-label" style="width: 100%; max-width: 44rem">
+  <header class="xz-task__head">
+    <span class="xz-task__key">PAY-142</span>
+    <div class="xz-task__status">
+      <select class="xz-select xz-select--sm" name="status" aria-label="Status">
+        <option value="todo">To do</option>
+        <option value="doing" data-tone="info" selected>In progress</option>
+        <option value="review" data-tone="warning">In review</option>
+        <option value="done" data-tone="success">Done</option>
+      </select>
+    </div>
+    <div class="xz-task__actions">
+      <button class="xz-btn xz-btn--ghost xz-btn--icon xz-btn--sm" type="button" aria-label="Copy link to this task" data-xz-tooltip="Copy link"><i data-xz-icon="link" data-size="sm"></i></button>
+      <button class="xz-btn xz-btn--ghost xz-btn--icon xz-btn--sm" type="button" aria-label="More actions" data-xz-tooltip="More"><i data-xz-icon="ellipsis" data-size="sm"></i></button>
+    </div>
+  </header>
+  <label class="xz-sr-only" id="components-tp-title-label" for="components-tp-title">Task title</label>
+  <input class="xz-task__title" id="components-tp-title" name="title" value="Let customers turn on UPI autopay for their plan">
+  <dl class="xz-task__props">
+    <div class="xz-task__prop"><dt><i data-xz-icon="user" data-size="sm"></i>Assignee</dt><dd>
+      <div data-xz-combobox="people" style="width: 100%; max-width: 18rem">
+        <select class="xz-select xz-select--sm" name="assignee" aria-label="Assignee">
+          <option value="">Choose a person</option>
+          <option value="kavya" data-meta="Payments" selected>Kavya Rao</option>
+          <option value="arjun" data-meta="Mobile app">Arjun Mehta</option>
+          <option value="fatima" data-meta="Design">Fatima Shaikh</option>
+          <option value="rohan" data-meta="Quality">Rohan Das</option>
+        </select>
+      </div></dd></div>
+    <div class="xz-task__prop"><dt><i data-xz-icon="calendar" data-size="sm"></i>Due</dt><dd><input class="xz-input xz-input--sm" type="date" name="due" value="2026-12-12" aria-label="Due date"></dd></div>
+    <div class="xz-task__prop"><dt><i data-xz-icon="flag" data-size="sm"></i>Priority</dt><dd>
+      <select class="xz-select xz-select--sm" name="priority" aria-label="Priority"><option>Low</option><option>Medium</option><option selected>High</option><option>Urgent</option></select></dd></div>
+    <div class="xz-task__prop"><dt><i data-xz-icon="tag" data-size="sm"></i>Labels</dt><dd><span class="xz-badge xz-badge--info">Payments</span><span class="xz-badge">Web</span><span class="xz-points" aria-label="5 points">5</span></dd></div>
+  </dl>
+  <section class="xz-task__section" aria-labelledby="components-tp-desc">
+    <div class="xz-task__section-head"><h3 id="components-tp-desc">Description</h3></div>
+    <textarea class="xz-textarea" name="description" rows="3" aria-labelledby="components-tp-desc" data-xz-grow>Customers on yearly plans want to pay each month. Offer UPI autopay on the plan page, with a clear limit and the date of each charge.</textarea>
+  </section>
+  <section class="xz-task__section" aria-labelledby="components-tp-sub">
+    <div class="xz-task__section-head"><h3 id="components-tp-sub">Sub-tasks</h3><span class="xz-task__count">2 of 4 done</span></div>
+    <div class="xz-progress xz-progress--sm xz-task__progress" style="--xz-progress: 50%"><div class="xz-progress__bar"></div></div>
+    <ul class="xz-task__subtasks" data-name="subtasks[]">
+      <li><label class="xz-check"><input type="checkbox" name="subtasks[]" value="mandate" checked><span>Create the mandate with the bank</span></label><span class="xz-avatar xz-avatar--xs xz-avatar--round" aria-hidden="true">KR</span></li>
+      <li><label class="xz-check"><input type="checkbox" name="subtasks[]" value="limit" checked><span>Show the monthly limit and the charge date</span></label><span class="xz-avatar xz-avatar--xs xz-avatar--round" aria-hidden="true">FS</span></li>
+      <li><label class="xz-check"><input type="checkbox" name="subtasks[]" value="fail"><span>Email when a charge fails</span></label><time datetime="2026-12-10">10 Dec</time></li>
+      <li><label class="xz-check"><input type="checkbox" name="subtasks[]" value="test"><span>Test with three banks</span></label><span class="xz-avatar xz-avatar--xs xz-avatar--round" aria-hidden="true">RD</span></li>
+    </ul>
+    <div class="xz-task__add"><input class="xz-input xz-input--sm" type="text" placeholder="Add a sub-task and press Enter" aria-label="New sub-task"></div>
+  </section>
+  <div class="xz-tabs" data-xz-tabs>
+    <div class="xz-tabs__list" aria-label="Talk and history">
+      <button class="xz-tabs__tab" aria-selected="true">Comments <span class="xz-badge xz-badge--count">2</span></button>
+      <button class="xz-tabs__tab">History</button>
+    </div>
+    <div class="xz-tabs__panel">
+      <ol class="xz-task__comments">
+        <li class="xz-task__note"><span class="xz-avatar xz-avatar--sm xz-avatar--round" aria-hidden="true">KR</span><div><p class="xz-task__note-head"><b>Kavya Rao</b> <time datetime="2026-12-04T11:20">4 Dec, 11:20 am</time></p><p>The bank's sandbox is back. Mandates go through in about 40 seconds.</p></div></li>
+        <li class="xz-task__note"><span class="xz-avatar xz-avatar--sm xz-avatar--round" aria-hidden="true">FS</span><div><p class="xz-task__note-head"><b>Fatima Shaikh</b> <time datetime="2026-12-04T15:05">4 Dec, 3:05 pm</time></p><p>The limit screen is ready to review. I kept the charge date in bold.</p></div></li>
+      </ol>
+      <form class="xz-task__comment">
+        <textarea class="xz-textarea" rows="2" aria-label="Write a comment" placeholder="Write a comment" data-xz-grow></textarea>
+        <div><button class="xz-btn xz-btn--primary xz-btn--sm" type="submit">Comment</button></div>
+      </form>
+    </div>
+    <div class="xz-tabs__panel">
+      <ol class="xz-task__history">
+        <li><span class="xz-avatar xz-avatar--xs xz-avatar--round" aria-hidden="true">KR</span><span><b>Kavya Rao</b> changed <b>Status</b> to <b>In progress</b> <time datetime="2026-12-03T10:00">3 Dec</time></span></li>
+        <li><span class="xz-avatar xz-avatar--xs xz-avatar--round" aria-hidden="true">AM</span><span><b>Arjun Mehta</b> created the task <time datetime="2026-12-01T09:30">1 Dec</time></span></li>
+      </ol>
+    </div>
+  </div>
+</article></div></template></div>
+    <textarea class="doc-tile__code" hidden>    &lt;article class="xz-task" data-xz-task data-xz-task-me="Meera Iyer" aria-labelledby="tp-title-label" style="width: 100%; max-width: 44rem">
+      &lt;header class="xz-task__head">
+        &lt;span class="xz-task__key">PAY-142&lt;/span>
+        &lt;div class="xz-task__status">
+          &lt;select class="xz-select xz-select--sm" name="status" aria-label="Status">
+            &lt;option value="todo">To do&lt;/option>
+            &lt;option value="doing" data-tone="info" selected>In progress&lt;/option>
+            &lt;option value="review" data-tone="warning">In review&lt;/option>
+            &lt;option value="done" data-tone="success">Done&lt;/option>
+          &lt;/select>
+        &lt;/div>
+        &lt;div class="xz-task__actions">
+          &lt;button class="xz-btn xz-btn--ghost xz-btn--icon xz-btn--sm" type="button" aria-label="Copy link to this task" data-xz-tooltip="Copy link">&lt;i data-xz-icon="link" data-size="sm">&lt;/i>&lt;/button>
+          &lt;button class="xz-btn xz-btn--ghost xz-btn--icon xz-btn--sm" type="button" aria-label="More actions" data-xz-tooltip="More">&lt;i data-xz-icon="ellipsis" data-size="sm">&lt;/i>&lt;/button>
+        &lt;/div>
+      &lt;/header>
+      &lt;label class="xz-sr-only" id="tp-title-label" for="tp-title">Task title&lt;/label>
+      &lt;input class="xz-task__title" id="tp-title" name="title" value="Let customers turn on UPI autopay for their plan">
+      &lt;dl class="xz-task__props">
+        &lt;div class="xz-task__prop">&lt;dt>&lt;i data-xz-icon="user" data-size="sm">&lt;/i>Assignee&lt;/dt>&lt;dd>
+          &lt;div data-xz-combobox="people" style="width: 100%; max-width: 18rem">
+            &lt;select class="xz-select xz-select--sm" name="assignee" aria-label="Assignee">
+              &lt;option value="">Choose a person&lt;/option>
+              &lt;option value="kavya" data-meta="Payments" selected>Kavya Rao&lt;/option>
+              &lt;option value="arjun" data-meta="Mobile app">Arjun Mehta&lt;/option>
+              &lt;option value="fatima" data-meta="Design">Fatima Shaikh&lt;/option>
+              &lt;option value="rohan" data-meta="Quality">Rohan Das&lt;/option>
+            &lt;/select>
+          &lt;/div>&lt;/dd>&lt;/div>
+        &lt;div class="xz-task__prop">&lt;dt>&lt;i data-xz-icon="calendar" data-size="sm">&lt;/i>Due&lt;/dt>&lt;dd>&lt;input class="xz-input xz-input--sm" type="date" name="due" value="2026-12-12" aria-label="Due date">&lt;/dd>&lt;/div>
+        &lt;div class="xz-task__prop">&lt;dt>&lt;i data-xz-icon="flag" data-size="sm">&lt;/i>Priority&lt;/dt>&lt;dd>
+          &lt;select class="xz-select xz-select--sm" name="priority" aria-label="Priority">&lt;option>Low&lt;/option>&lt;option>Medium&lt;/option>&lt;option selected>High&lt;/option>&lt;option>Urgent&lt;/option>&lt;/select>&lt;/dd>&lt;/div>
+        &lt;div class="xz-task__prop">&lt;dt>&lt;i data-xz-icon="tag" data-size="sm">&lt;/i>Labels&lt;/dt>&lt;dd>&lt;span class="xz-badge xz-badge--info">Payments&lt;/span>&lt;span class="xz-badge">Web&lt;/span>&lt;span class="xz-points" aria-label="5 points">5&lt;/span>&lt;/dd>&lt;/div>
+      &lt;/dl>
+      &lt;section class="xz-task__section" aria-labelledby="tp-desc">
+        &lt;div class="xz-task__section-head">&lt;h3 id="tp-desc">Description&lt;/h3>&lt;/div>
+        &lt;textarea class="xz-textarea" name="description" rows="3" aria-labelledby="tp-desc" data-xz-grow>Customers on yearly plans want to pay each month. Offer UPI autopay on the plan page, with a clear limit and the date of each charge.&lt;/textarea>
+      &lt;/section>
+      &lt;section class="xz-task__section" aria-labelledby="tp-sub">
+        &lt;div class="xz-task__section-head">&lt;h3 id="tp-sub">Sub-tasks&lt;/h3>&lt;span class="xz-task__count">2 of 4 done&lt;/span>&lt;/div>
+        &lt;div class="xz-progress xz-progress--sm xz-task__progress" style="--xz-progress: 50%">&lt;div class="xz-progress__bar">&lt;/div>&lt;/div>
+        &lt;ul class="xz-task__subtasks" data-name="subtasks[]">
+          &lt;li>&lt;label class="xz-check">&lt;input type="checkbox" name="subtasks[]" value="mandate" checked>&lt;span>Create the mandate with the bank&lt;/span>&lt;/label>&lt;span class="xz-avatar xz-avatar--xs xz-avatar--round" aria-hidden="true">KR&lt;/span>&lt;/li>
+          &lt;li>&lt;label class="xz-check">&lt;input type="checkbox" name="subtasks[]" value="limit" checked>&lt;span>Show the monthly limit and the charge date&lt;/span>&lt;/label>&lt;span class="xz-avatar xz-avatar--xs xz-avatar--round" aria-hidden="true">FS&lt;/span>&lt;/li>
+          &lt;li>&lt;label class="xz-check">&lt;input type="checkbox" name="subtasks[]" value="fail">&lt;span>Email when a charge fails&lt;/span>&lt;/label>&lt;time datetime="2026-12-10">10 Dec&lt;/time>&lt;/li>
+          &lt;li>&lt;label class="xz-check">&lt;input type="checkbox" name="subtasks[]" value="test">&lt;span>Test with three banks&lt;/span>&lt;/label>&lt;span class="xz-avatar xz-avatar--xs xz-avatar--round" aria-hidden="true">RD&lt;/span>&lt;/li>
+        &lt;/ul>
+        &lt;div class="xz-task__add">&lt;input class="xz-input xz-input--sm" type="text" placeholder="Add a sub-task and press Enter" aria-label="New sub-task">&lt;/div>
+      &lt;/section>
+      &lt;div class="xz-tabs" data-xz-tabs>
+        &lt;div class="xz-tabs__list" aria-label="Talk and history">
+          &lt;button class="xz-tabs__tab" aria-selected="true">Comments &lt;span class="xz-badge xz-badge--count">2&lt;/span>&lt;/button>
+          &lt;button class="xz-tabs__tab">History&lt;/button>
+        &lt;/div>
+        &lt;div class="xz-tabs__panel">
+          &lt;ol class="xz-task__comments">
+            &lt;li class="xz-task__note">&lt;span class="xz-avatar xz-avatar--sm xz-avatar--round" aria-hidden="true">KR&lt;/span>&lt;div>&lt;p class="xz-task__note-head">&lt;b>Kavya Rao&lt;/b> &lt;time datetime="2026-12-04T11:20">4 Dec, 11:20 am&lt;/time>&lt;/p>&lt;p>The bank's sandbox is back. Mandates go through in about 40 seconds.&lt;/p>&lt;/div>&lt;/li>
+            &lt;li class="xz-task__note">&lt;span class="xz-avatar xz-avatar--sm xz-avatar--round" aria-hidden="true">FS&lt;/span>&lt;div>&lt;p class="xz-task__note-head">&lt;b>Fatima Shaikh&lt;/b> &lt;time datetime="2026-12-04T15:05">4 Dec, 3:05 pm&lt;/time>&lt;/p>&lt;p>The limit screen is ready to review. I kept the charge date in bold.&lt;/p>&lt;/div>&lt;/li>
+          &lt;/ol>
+          &lt;form class="xz-task__comment">
+            &lt;textarea class="xz-textarea" rows="2" aria-label="Write a comment" placeholder="Write a comment" data-xz-grow>&lt;/textarea>
+            &lt;div>&lt;button class="xz-btn xz-btn--primary xz-btn--sm" type="submit">Comment&lt;/button>&lt;/div>
+          &lt;/form>
+        &lt;/div>
+        &lt;div class="xz-tabs__panel">
+          &lt;ol class="xz-task__history">
+            &lt;li>&lt;span class="xz-avatar xz-avatar--xs xz-avatar--round" aria-hidden="true">KR&lt;/span>&lt;span>&lt;b>Kavya Rao&lt;/b> changed &lt;b>Status&lt;/b> to &lt;b>In progress&lt;/b> &lt;time datetime="2026-12-03T10:00">3 Dec&lt;/time>&lt;/span>&lt;/li>
+            &lt;li>&lt;span class="xz-avatar xz-avatar--xs xz-avatar--round" aria-hidden="true">AM&lt;/span>&lt;span>&lt;b>Arjun Mehta&lt;/b> created the task &lt;time datetime="2026-12-01T09:30">1 Dec&lt;/time>&lt;/span>&lt;/li>
+          &lt;/ol>
+        &lt;/div>
+      &lt;/div>
+    &lt;/article></textarea>
+    <a class="doc-tile__link" href="components/task-panel.html?from=browse"><span class="doc-tile__name">Task panel</span><span class="xz-badge xz-badge--accent">New</span><span class="doc-file">Work file</span></a>
+    <p class="doc-tile__where">Components · Work</p>
+    <p class="doc-tile__text">One piece of work, with everything about it in one place: its key and status, a title that edits in place, who has it and by when, the description, sub-tasks with their progress, then comments and the history of every change.</p>
+  </li>
+  <li class="doc-tile" data-area="components" data-family="components:family-work" data-name="Backlog and sprint planning" data-words="backlog and sprint planning work components work waiting to be done, in order of importance, and the part of it the team takes on next. drag a row, or pick it up with space and move it with the arrow keys, to put it in order or move it into the sprint; the sprint's load counts itself again and warns when it goes past what the team can do. each row shows its kind, key, title, priority, points and who has it. the lists are the data pack's lists in order; the totals come from the work pack." data-new>
+    <div class="doc-tile__preview" aria-hidden="true" inert><template><div class="doc-tile__stage doc-tile__stage--block"><div class="xz-stack xz-gap-6" style="width: 100%">
+  <section class="xz-backlog-group" aria-labelledby="components-bl-sprint">
+    <div class="xz-backlog-group__head">
+      <h3 id="components-bl-sprint">Sprint 14 <span class="xz-badge xz-badge--success">Planning</span></h3>
+      <span class="xz-text-muted xz-small">2 Dec to 15 Dec</span>
+      <div class="xz-capacity" data-xz-sum="#components-bl-sprint-list" data-xz-sum-max="21" data-xz-sum-unit="points">
+        <span class="xz-capacity__label">Load</span><span class="xz-capacity__value">16 of 21 points</span><span class="xz-capacity__bar" style="--xz-fill: 76%"></span>
+      </div>
+    </div>
+    <ol class="xz-sortable--rows xz-backlog" id="components-bl-sprint-list" data-xz-sortable="clinic-backlog" aria-labelledby="components-bl-sprint" data-empty="Drag work here to plan the sprint">
+      <li data-points="8" data-id="BOOK-212"><button type="button" data-xz-handle aria-label="Move BOOK-212"><i data-xz-icon="grip-vertical" data-size="sm"></i></button><span class="xz-backlog__type xz-backlog__type--story" title="Story"><i data-xz-icon="book-open"></i></span><span class="xz-backlog__key">BOOK-212</span><span class="xz-backlog__title"><a href="#">Book a follow-up visit from the receipt</a></span><span class="xz-backlog__facts"><span class="xz-priority xz-priority--high">High</span><span class="xz-points" aria-label="8 points">8</span><span class="xz-avatar xz-avatar--xs xz-avatar--round" title="Nisha Verma">NV</span></span></li>
+      <li data-points="5" data-id="BOOK-219"><button type="button" data-xz-handle aria-label="Move BOOK-219"><i data-xz-icon="grip-vertical" data-size="sm"></i></button><span class="xz-backlog__type xz-backlog__type--bug" title="Bug"><i data-xz-icon="circle-alert"></i></span><span class="xz-backlog__key">BOOK-219</span><span class="xz-backlog__title"><a href="#">Doctor's leave still shows open slots</a></span><span class="xz-backlog__facts"><span class="xz-priority xz-priority--urgent">Urgent</span><span class="xz-points" aria-label="5 points">5</span><span class="xz-avatar xz-avatar--xs xz-avatar--round" title="Rahul Bose">RB</span></span></li>
+      <li data-points="3" data-id="BOOK-224"><button type="button" data-xz-handle aria-label="Move BOOK-224"><i data-xz-icon="grip-vertical" data-size="sm"></i></button><span class="xz-backlog__type xz-backlog__type--task" title="Task"><i data-xz-icon="square-check"></i></span><span class="xz-backlog__key">BOOK-224</span><span class="xz-backlog__title"><a href="#">Add Kannada to the reminder SMS</a></span><span class="xz-backlog__facts"><span class="xz-priority xz-priority--medium">Medium</span><span class="xz-points" aria-label="3 points">3</span><span class="xz-avatar xz-avatar--xs xz-avatar--round" title="Ananya Gupta">AG</span></span></li>
+    </ol>
+  </section>
+  <section class="xz-backlog-group" aria-labelledby="components-bl-backlog">
+    <div class="xz-backlog-group__head">
+      <h3 id="components-bl-backlog">Backlog</h3>
+      <div class="xz-capacity" data-xz-sum="#components-bl-backlog-list" data-xz-sum-unit="points"><span class="xz-capacity__label">Waiting</span><span class="xz-capacity__value">18 points</span></div>
+    </div>
+    <ol class="xz-sortable--rows xz-backlog" id="components-bl-backlog-list" data-xz-sortable="clinic-backlog" aria-labelledby="components-bl-backlog">
+      <li data-points="8" data-id="BOOK-201"><button type="button" data-xz-handle aria-label="Move BOOK-201"><i data-xz-icon="grip-vertical" data-size="sm"></i></button><span class="xz-backlog__type xz-backlog__type--story" title="Story"><i data-xz-icon="book-open"></i></span><span class="xz-backlog__key">BOOK-201</span><span class="xz-backlog__title"><a href="#">Family members on one account</a></span><span class="xz-backlog__facts"><span class="xz-priority xz-priority--medium">Medium</span><span class="xz-points" aria-label="8 points">8</span><span class="xz-avatar xz-avatar--xs xz-avatar--round" title="Nobody yet">?</span></span></li>
+      <li data-points="5" data-id="BOOK-226"><button type="button" data-xz-handle aria-label="Move BOOK-226"><i data-xz-icon="grip-vertical" data-size="sm"></i></button><span class="xz-backlog__type xz-backlog__type--story" title="Story"><i data-xz-icon="book-open"></i></span><span class="xz-backlog__key">BOOK-226</span><span class="xz-backlog__title"><a href="#">Pay the consultation fee by UPI before the visit</a></span><span class="xz-backlog__facts"><span class="xz-priority xz-priority--high">High</span><span class="xz-points" aria-label="5 points">5</span><span class="xz-avatar xz-avatar--xs xz-avatar--round" title="Rahul Bose">RB</span></span></li>
+      <li data-points="2" data-id="BOOK-230"><button type="button" data-xz-handle aria-label="Move BOOK-230"><i data-xz-icon="grip-vertical" data-size="sm"></i></button><span class="xz-backlog__type xz-backlog__type--bug" title="Bug"><i data-xz-icon="circle-alert"></i></span><span class="xz-backlog__key">BOOK-230</span><span class="xz-backlog__title"><a href="#">Clinic map pin is off by one street</a></span><span class="xz-backlog__facts"><span class="xz-priority xz-priority--low">Low</span><span class="xz-points" aria-label="2 points">2</span><span class="xz-avatar xz-avatar--xs xz-avatar--round" title="Ananya Gupta">AG</span></span></li>
+      <li data-points="3" data-id="BOOK-233"><button type="button" data-xz-handle aria-label="Move BOOK-233"><i data-xz-icon="grip-vertical" data-size="sm"></i></button><span class="xz-backlog__type xz-backlog__type--task" title="Task"><i data-xz-icon="square-check"></i></span><span class="xz-backlog__key">BOOK-233</span><span class="xz-backlog__title"><a href="#">Weekly report of missed appointments</a></span><span class="xz-backlog__facts"><span class="xz-priority xz-priority--low">Low</span><span class="xz-points" aria-label="3 points">3</span><span class="xz-avatar xz-avatar--xs xz-avatar--round" title="Nisha Verma">NV</span></span></li>
+    </ol>
+  </section>
+</div></div></template></div>
+    <textarea class="doc-tile__code" hidden>    &lt;div class="xz-stack xz-gap-6" style="width: 100%">
+      &lt;section class="xz-backlog-group" aria-labelledby="bl-sprint">
+        &lt;div class="xz-backlog-group__head">
+          &lt;h3 id="bl-sprint">Sprint 14 &lt;span class="xz-badge xz-badge--success">Planning&lt;/span>&lt;/h3>
+          &lt;span class="xz-text-muted xz-small">2 Dec to 15 Dec&lt;/span>
+          &lt;div class="xz-capacity" data-xz-sum="#bl-sprint-list" data-xz-sum-max="21" data-xz-sum-unit="points">
+            &lt;span class="xz-capacity__label">Load&lt;/span>&lt;span class="xz-capacity__value">16 of 21 points&lt;/span>&lt;span class="xz-capacity__bar" style="--xz-fill: 76%">&lt;/span>
+          &lt;/div>
+        &lt;/div>
+        &lt;ol class="xz-sortable--rows xz-backlog" id="bl-sprint-list" data-xz-sortable="clinic-backlog" aria-labelledby="bl-sprint" data-empty="Drag work here to plan the sprint">
+          &lt;li data-points="8" data-id="BOOK-212">&lt;button type="button" data-xz-handle aria-label="Move BOOK-212">&lt;i data-xz-icon="grip-vertical" data-size="sm">&lt;/i>&lt;/button>&lt;span class="xz-backlog__type xz-backlog__type--story" title="Story">&lt;i data-xz-icon="book-open">&lt;/i>&lt;/span>&lt;span class="xz-backlog__key">BOOK-212&lt;/span>&lt;span class="xz-backlog__title">&lt;a href="#task-panel">Book a follow-up visit from the receipt&lt;/a>&lt;/span>&lt;span class="xz-backlog__facts">&lt;span class="xz-priority xz-priority--high">High&lt;/span>&lt;span class="xz-points" aria-label="8 points">8&lt;/span>&lt;span class="xz-avatar xz-avatar--xs xz-avatar--round" title="Nisha Verma">NV&lt;/span>&lt;/span>&lt;/li>
+          &lt;li data-points="5" data-id="BOOK-219">&lt;button type="button" data-xz-handle aria-label="Move BOOK-219">&lt;i data-xz-icon="grip-vertical" data-size="sm">&lt;/i>&lt;/button>&lt;span class="xz-backlog__type xz-backlog__type--bug" title="Bug">&lt;i data-xz-icon="circle-alert">&lt;/i>&lt;/span>&lt;span class="xz-backlog__key">BOOK-219&lt;/span>&lt;span class="xz-backlog__title">&lt;a href="#task-panel">Doctor's leave still shows open slots&lt;/a>&lt;/span>&lt;span class="xz-backlog__facts">&lt;span class="xz-priority xz-priority--urgent">Urgent&lt;/span>&lt;span class="xz-points" aria-label="5 points">5&lt;/span>&lt;span class="xz-avatar xz-avatar--xs xz-avatar--round" title="Rahul Bose">RB&lt;/span>&lt;/span>&lt;/li>
+          &lt;li data-points="3" data-id="BOOK-224">&lt;button type="button" data-xz-handle aria-label="Move BOOK-224">&lt;i data-xz-icon="grip-vertical" data-size="sm">&lt;/i>&lt;/button>&lt;span class="xz-backlog__type xz-backlog__type--task" title="Task">&lt;i data-xz-icon="square-check">&lt;/i>&lt;/span>&lt;span class="xz-backlog__key">BOOK-224&lt;/span>&lt;span class="xz-backlog__title">&lt;a href="#task-panel">Add Kannada to the reminder SMS&lt;/a>&lt;/span>&lt;span class="xz-backlog__facts">&lt;span class="xz-priority xz-priority--medium">Medium&lt;/span>&lt;span class="xz-points" aria-label="3 points">3&lt;/span>&lt;span class="xz-avatar xz-avatar--xs xz-avatar--round" title="Ananya Gupta">AG&lt;/span>&lt;/span>&lt;/li>
+        &lt;/ol>
+      &lt;/section>
+      &lt;section class="xz-backlog-group" aria-labelledby="bl-backlog">
+        &lt;div class="xz-backlog-group__head">
+          &lt;h3 id="bl-backlog">Backlog&lt;/h3>
+          &lt;div class="xz-capacity" data-xz-sum="#bl-backlog-list" data-xz-sum-unit="points">&lt;span class="xz-capacity__label">Waiting&lt;/span>&lt;span class="xz-capacity__value">18 points&lt;/span>&lt;/div>
+        &lt;/div>
+        &lt;ol class="xz-sortable--rows xz-backlog" id="bl-backlog-list" data-xz-sortable="clinic-backlog" aria-labelledby="bl-backlog">
+          &lt;li data-points="8" data-id="BOOK-201">&lt;button type="button" data-xz-handle aria-label="Move BOOK-201">&lt;i data-xz-icon="grip-vertical" data-size="sm">&lt;/i>&lt;/button>&lt;span class="xz-backlog__type xz-backlog__type--story" title="Story">&lt;i data-xz-icon="book-open">&lt;/i>&lt;/span>&lt;span class="xz-backlog__key">BOOK-201&lt;/span>&lt;span class="xz-backlog__title">&lt;a href="#task-panel">Family members on one account&lt;/a>&lt;/span>&lt;span class="xz-backlog__facts">&lt;span class="xz-priority xz-priority--medium">Medium&lt;/span>&lt;span class="xz-points" aria-label="8 points">8&lt;/span>&lt;span class="xz-avatar xz-avatar--xs xz-avatar--round" title="Nobody yet">?&lt;/span>&lt;/span>&lt;/li>
+          &lt;li data-points="5" data-id="BOOK-226">&lt;button type="button" data-xz-handle aria-label="Move BOOK-226">&lt;i data-xz-icon="grip-vertical" data-size="sm">&lt;/i>&lt;/button>&lt;span class="xz-backlog__type xz-backlog__type--story" title="Story">&lt;i data-xz-icon="book-open">&lt;/i>&lt;/span>&lt;span class="xz-backlog__key">BOOK-226&lt;/span>&lt;span class="xz-backlog__title">&lt;a href="#task-panel">Pay the consultation fee by UPI before the visit&lt;/a>&lt;/span>&lt;span class="xz-backlog__facts">&lt;span class="xz-priority xz-priority--high">High&lt;/span>&lt;span class="xz-points" aria-label="5 points">5&lt;/span>&lt;span class="xz-avatar xz-avatar--xs xz-avatar--round" title="Rahul Bose">RB&lt;/span>&lt;/span>&lt;/li>
+          &lt;li data-points="2" data-id="BOOK-230">&lt;button type="button" data-xz-handle aria-label="Move BOOK-230">&lt;i data-xz-icon="grip-vertical" data-size="sm">&lt;/i>&lt;/button>&lt;span class="xz-backlog__type xz-backlog__type--bug" title="Bug">&lt;i data-xz-icon="circle-alert">&lt;/i>&lt;/span>&lt;span class="xz-backlog__key">BOOK-230&lt;/span>&lt;span class="xz-backlog__title">&lt;a href="#task-panel">Clinic map pin is off by one street&lt;/a>&lt;/span>&lt;span class="xz-backlog__facts">&lt;span class="xz-priority xz-priority--low">Low&lt;/span>&lt;span class="xz-points" aria-label="2 points">2&lt;/span>&lt;span class="xz-avatar xz-avatar--xs xz-avatar--round" title="Ananya Gupta">AG&lt;/span>&lt;/span>&lt;/li>
+          &lt;li data-points="3" data-id="BOOK-233">&lt;button type="button" data-xz-handle aria-label="Move BOOK-233">&lt;i data-xz-icon="grip-vertical" data-size="sm">&lt;/i>&lt;/button>&lt;span class="xz-backlog__type xz-backlog__type--task" title="Task">&lt;i data-xz-icon="square-check">&lt;/i>&lt;/span>&lt;span class="xz-backlog__key">BOOK-233&lt;/span>&lt;span class="xz-backlog__title">&lt;a href="#task-panel">Weekly report of missed appointments&lt;/a>&lt;/span>&lt;span class="xz-backlog__facts">&lt;span class="xz-priority xz-priority--low">Low&lt;/span>&lt;span class="xz-points" aria-label="3 points">3&lt;/span>&lt;span class="xz-avatar xz-avatar--xs xz-avatar--round" title="Nisha Verma">NV&lt;/span>&lt;/span>&lt;/li>
+        &lt;/ol>
+      &lt;/section>
+    &lt;/div></textarea>
+    <a class="doc-tile__link" href="components/backlog.html?from=browse"><span class="doc-tile__name">Backlog and sprint planning</span><span class="xz-badge xz-badge--accent">New</span><span class="doc-file">Work file</span></a>
+    <p class="doc-tile__where">Components · Work</p>
+    <p class="doc-tile__text">Work waiting to be done, in order of importance, and the part of it the team takes on next.</p>
+  </li>
+  <li class="doc-tile" data-area="components" data-family="components:family-work" data-name="Sprint" data-words="sprint work components the header of a sprint in progress: its name and dates, its goal, how far through the time it is, what was taken on and what is left, and a burndown chart. the burndown is a line chart (charts file) with a second, dashed series for the ideal line: add data-xz-style=&quot;dashed&quot; to that series' heading." data-new>
+    <div class="doc-tile__preview" aria-hidden="true" inert><template><div class="doc-tile__stage doc-tile__stage--block"><section class="xz-sprint" aria-labelledby="components-sp-name" style="width: 100%">
+  <div class="xz-sprint__head">
+    <div>
+      <h3 class="xz-sprint__name" id="components-sp-name">Sprint 9: Warehouse scanner <span class="xz-badge xz-badge--info">Day 7 of 10</span></h3>
+      <p class="xz-sprint__dates">24 Nov to 5 Dec 2026 · 3 working days left</p>
+    </div>
+    <div class="xz-sprint__actions">
+      <button class="xz-btn xz-btn--sm" type="button"><i data-xz-icon="layout-grid" data-size="sm"></i>Board</button>
+      <button class="xz-btn xz-btn--sm xz-btn--primary" type="button">Finish sprint</button>
+    </div>
+  </div>
+  <p class="xz-sprint__goal"><i data-xz-icon="flag" data-size="sm"></i><span><b>Goal:</b> pickers scan a whole order without going back to the desk.</span></p>
+  <div class="xz-sprint__time">
+    <div><span>Time used</span><span>70%</span></div>
+    <div class="xz-progress xz-progress--sm" role="progressbar" aria-label="Time used" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100" style="--xz-progress: 70%"><div class="xz-progress__bar"></div></div>
+  </div>
+  <dl class="xz-sprint__stats">
+    <div><dt>Taken on</dt><dd>40 <small>points</small></dd></div>
+    <div><dt>Done</dt><dd>26 <small>points</small></dd></div>
+    <div><dt>Left</dt><dd>14 <small>points</small></dd></div>
+    <div><dt>Added since start</dt><dd>3 <small>points</small></dd></div>
+  </dl>
+  <figure class="xz-chart" data-xz-chart="line" style="--xz-chart-height: 13rem">
+    <figcaption>Points left each day</figcaption>
+    <table>
+      <thead><tr><th>Day</th><th>Left</th><th data-xz-style="dashed" data-xz-color="var(--xz-text-subtle)">Ideal</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">24 Nov</th><td>40</td><td>40</td></tr>
+        <tr><th scope="row">25 Nov</th><td>38</td><td>36</td></tr>
+        <tr><th scope="row">26 Nov</th><td>35</td><td>32</td></tr>
+        <tr><th scope="row">27 Nov</th><td>33</td><td>28</td></tr>
+        <tr><th scope="row">28 Nov</th><td>27</td><td>24</td></tr>
+        <tr><th scope="row">1 Dec</th><td>22</td><td>20</td></tr>
+        <tr><th scope="row">2 Dec</th><td>14</td><td>16</td></tr>
+        <tr><th scope="row">3 Dec</th><td>–</td><td>12</td></tr>
+        <tr><th scope="row">4 Dec</th><td>–</td><td>8</td></tr>
+        <tr><th scope="row">5 Dec</th><td>–</td><td>0</td></tr>
+      </tbody>
+    </table>
+  </figure>
+</section></div></template></div>
+    <textarea class="doc-tile__code" hidden>    &lt;section class="xz-sprint" aria-labelledby="sp-name" style="width: 100%">
+      &lt;div class="xz-sprint__head">
+        &lt;div>
+          &lt;h3 class="xz-sprint__name" id="sp-name">Sprint 9: Warehouse scanner &lt;span class="xz-badge xz-badge--info">Day 7 of 10&lt;/span>&lt;/h3>
+          &lt;p class="xz-sprint__dates">24 Nov to 5 Dec 2026 · 3 working days left&lt;/p>
+        &lt;/div>
+        &lt;div class="xz-sprint__actions">
+          &lt;button class="xz-btn xz-btn--sm" type="button">&lt;i data-xz-icon="layout-grid" data-size="sm">&lt;/i>Board&lt;/button>
+          &lt;button class="xz-btn xz-btn--sm xz-btn--primary" type="button">Finish sprint&lt;/button>
+        &lt;/div>
+      &lt;/div>
+      &lt;p class="xz-sprint__goal">&lt;i data-xz-icon="flag" data-size="sm">&lt;/i>&lt;span>&lt;b>Goal:&lt;/b> pickers scan a whole order without going back to the desk.&lt;/span>&lt;/p>
+      &lt;div class="xz-sprint__time">
+        &lt;div>&lt;span>Time used&lt;/span>&lt;span>70%&lt;/span>&lt;/div>
+        &lt;div class="xz-progress xz-progress--sm" role="progressbar" aria-label="Time used" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100" style="--xz-progress: 70%">&lt;div class="xz-progress__bar">&lt;/div>&lt;/div>
+      &lt;/div>
+      &lt;dl class="xz-sprint__stats">
+        &lt;div>&lt;dt>Taken on&lt;/dt>&lt;dd>40 &lt;small>points&lt;/small>&lt;/dd>&lt;/div>
+        &lt;div>&lt;dt>Done&lt;/dt>&lt;dd>26 &lt;small>points&lt;/small>&lt;/dd>&lt;/div>
+        &lt;div>&lt;dt>Left&lt;/dt>&lt;dd>14 &lt;small>points&lt;/small>&lt;/dd>&lt;/div>
+        &lt;div>&lt;dt>Added since start&lt;/dt>&lt;dd>3 &lt;small>points&lt;/small>&lt;/dd>&lt;/div>
+      &lt;/dl>
+      &lt;figure class="xz-chart" data-xz-chart="line" style="--xz-chart-height: 13rem">
+        &lt;figcaption>Points left each day&lt;/figcaption>
+        &lt;table>
+          &lt;thead>&lt;tr>&lt;th>Day&lt;/th>&lt;th>Left&lt;/th>&lt;th data-xz-style="dashed" data-xz-color="var(--xz-text-subtle)">Ideal&lt;/th>&lt;/tr>&lt;/thead>
+          &lt;tbody>
+            &lt;tr>&lt;th scope="row">24 Nov&lt;/th>&lt;td>40&lt;/td>&lt;td>40&lt;/td>&lt;/tr>
+            &lt;tr>&lt;th scope="row">25 Nov&lt;/th>&lt;td>38&lt;/td>&lt;td>36&lt;/td>&lt;/tr>
+            &lt;tr>&lt;th scope="row">26 Nov&lt;/th>&lt;td>35&lt;/td>&lt;td>32&lt;/td>&lt;/tr>
+            &lt;tr>&lt;th scope="row">27 Nov&lt;/th>&lt;td>33&lt;/td>&lt;td>28&lt;/td>&lt;/tr>
+            &lt;tr>&lt;th scope="row">28 Nov&lt;/th>&lt;td>27&lt;/td>&lt;td>24&lt;/td>&lt;/tr>
+            &lt;tr>&lt;th scope="row">1 Dec&lt;/th>&lt;td>22&lt;/td>&lt;td>20&lt;/td>&lt;/tr>
+            &lt;tr>&lt;th scope="row">2 Dec&lt;/th>&lt;td>14&lt;/td>&lt;td>16&lt;/td>&lt;/tr>
+            &lt;tr>&lt;th scope="row">3 Dec&lt;/th>&lt;td>–&lt;/td>&lt;td>12&lt;/td>&lt;/tr>
+            &lt;tr>&lt;th scope="row">4 Dec&lt;/th>&lt;td>–&lt;/td>&lt;td>8&lt;/td>&lt;/tr>
+            &lt;tr>&lt;th scope="row">5 Dec&lt;/th>&lt;td>–&lt;/td>&lt;td>0&lt;/td>&lt;/tr>
+          &lt;/tbody>
+        &lt;/table>
+      &lt;/figure>
+    &lt;/section></textarea>
+    <a class="doc-tile__link" href="components/sprint.html?from=browse"><span class="doc-tile__name">Sprint</span><span class="xz-badge xz-badge--accent">New</span><span class="doc-file">Work file</span></a>
+    <p class="doc-tile__where">Components · Work</p>
+    <p class="doc-tile__text">The header of a sprint in progress: its name and dates, its goal, how far through the time it is, what was taken on and what is left, and a burndown chart.</p>
+  </li>
+  <li class="doc-tile" data-area="components" data-family="components:family-work" data-name="Roadmap" data-words="roadmap work components what a team will build and roughly when: columns for now, next and later (or for quarters), and a card for each piece of work, marked with the colour of its theme, how far along it is and who leads it. cards move between columns by drag or keyboard, as on any board. keep dates loose in the later columns; promise only what is in now." data-new>
+    <div class="doc-tile__preview" aria-hidden="true" inert><template><div class="doc-tile__stage doc-tile__stage--block"><div class="xz-stack xz-gap-4" style="width: 100%">
+  <ul class="xz-roadmap__legend" aria-label="Themes">
+    <li style="--xz-lane: var(--xz-viz-1)">Tracking</li>
+    <li style="--xz-lane: var(--xz-viz-2)">Payments</li>
+    <li style="--xz-lane: var(--xz-viz-3)">Warehouse</li>
+    <li style="--xz-lane: var(--xz-viz-4)">Drivers' app</li>
+  </ul>
+  <div class="xz-board xz-roadmap" role="group" aria-label="Delivery app roadmap">
+    <section class="xz-board__column">
+      <div class="xz-board__head"><h3 id="components-rm-now">Now<span class="xz-roadmap__when">October to December</span></h3><span class="xz-board__count">3</span></div>
+      <ul class="xz-board__list" data-xz-sortable="roadmap" aria-labelledby="components-rm-now">
+        <li class="xz-board__card xz-roadmap__card" style="--xz-lane: var(--xz-viz-1)"><span class="xz-roadmap__theme">Tracking</span><p class="xz-board__title">Live map for every parcel</p><div class="xz-progress" role="progressbar" aria-label="Live map progress" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100" style="--xz-progress: 80%"><div class="xz-progress__bar"></div></div><div class="xz-board__meta"><span>80%</span><span class="xz-avatar xz-avatar--xs xz-avatar--round" title="Priya Nair">PN</span></div></li>
+        <li class="xz-board__card xz-roadmap__card" style="--xz-lane: var(--xz-viz-2)"><span class="xz-roadmap__theme">Payments</span><p class="xz-board__title">Cash on delivery by UPI QR</p><div class="xz-progress" role="progressbar" aria-label="UPI QR progress" aria-valuenow="45" aria-valuemin="0" aria-valuemax="100" style="--xz-progress: 45%"><div class="xz-progress__bar"></div></div><div class="xz-board__meta"><span>45%</span><span class="xz-avatar xz-avatar--xs xz-avatar--round" title="Aman Khurana">AK</span></div></li>
+        <li class="xz-board__card xz-roadmap__card is-shipped" style="--xz-lane: var(--xz-viz-4)"><span class="xz-roadmap__theme">Drivers' app</span><p class="xz-board__title">Proof of delivery photo</p><div class="xz-board__meta"><span class="xz-badge xz-badge--success">Shipped</span></div></li>
+      </ul>
+    </section>
+    <section class="xz-board__column">
+      <div class="xz-board__head"><h3 id="components-rm-next">Next<span class="xz-roadmap__when">January to March</span></h3><span class="xz-board__count">2</span></div>
+      <ul class="xz-board__list" data-xz-sortable="roadmap" aria-labelledby="components-rm-next">
+        <li class="xz-board__card xz-roadmap__card" style="--xz-lane: var(--xz-viz-3)"><span class="xz-roadmap__theme">Warehouse</span><p class="xz-board__title">Scan a whole order in one go</p><div class="xz-board__meta"><span>Planned</span><span class="xz-avatar xz-avatar--xs xz-avatar--round" title="Deepa Kulkarni">DK</span></div></li>
+        <li class="xz-board__card xz-roadmap__card" style="--xz-lane: var(--xz-viz-1)"><span class="xz-roadmap__theme">Tracking</span><p class="xz-board__title">Delivery window to the half hour</p><div class="xz-board__meta"><span>Planned</span><span class="xz-avatar xz-avatar--xs xz-avatar--round" title="Priya Nair">PN</span></div></li>
+      </ul>
+    </section>
+    <section class="xz-board__column">
+      <div class="xz-board__head"><h3 id="components-rm-later">Later<span class="xz-roadmap__when">After March</span></h3><span class="xz-board__count">2</span></div>
+      <ul class="xz-board__list" data-xz-sortable="roadmap" aria-labelledby="components-rm-later">
+        <li class="xz-board__card xz-roadmap__card" style="--xz-lane: var(--xz-viz-2)"><span class="xz-roadmap__theme">Payments</span><p class="xz-board__title">Pay for several orders at once</p><div class="xz-board__meta"><span>Idea</span></div></li>
+        <li class="xz-board__card xz-roadmap__card" style="--xz-lane: var(--xz-viz-4)"><span class="xz-roadmap__theme">Drivers' app</span><p class="xz-board__title">Routes that avoid flooded roads</p><div class="xz-board__meta"><span>Idea</span></div></li>
+      </ul>
+    </section>
+  </div>
+</div></div></template></div>
+    <textarea class="doc-tile__code" hidden>    &lt;div class="xz-stack xz-gap-4" style="width: 100%">
+      &lt;ul class="xz-roadmap__legend" aria-label="Themes">
+        &lt;li style="--xz-lane: var(--xz-viz-1)">Tracking&lt;/li>
+        &lt;li style="--xz-lane: var(--xz-viz-2)">Payments&lt;/li>
+        &lt;li style="--xz-lane: var(--xz-viz-3)">Warehouse&lt;/li>
+        &lt;li style="--xz-lane: var(--xz-viz-4)">Drivers' app&lt;/li>
+      &lt;/ul>
+      &lt;div class="xz-board xz-roadmap" role="group" aria-label="Delivery app roadmap">
+        &lt;section class="xz-board__column">
+          &lt;div class="xz-board__head">&lt;h3 id="rm-now">Now&lt;span class="xz-roadmap__when">October to December&lt;/span>&lt;/h3>&lt;span class="xz-board__count">3&lt;/span>&lt;/div>
+          &lt;ul class="xz-board__list" data-xz-sortable="roadmap" aria-labelledby="rm-now">
+            &lt;li class="xz-board__card xz-roadmap__card" style="--xz-lane: var(--xz-viz-1)">&lt;span class="xz-roadmap__theme">Tracking&lt;/span>&lt;p class="xz-board__title">Live map for every parcel&lt;/p>&lt;div class="xz-progress" role="progressbar" aria-label="Live map progress" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100" style="--xz-progress: 80%">&lt;div class="xz-progress__bar">&lt;/div>&lt;/div>&lt;div class="xz-board__meta">&lt;span>80%&lt;/span>&lt;span class="xz-avatar xz-avatar--xs xz-avatar--round" title="Priya Nair">PN&lt;/span>&lt;/div>&lt;/li>
+            &lt;li class="xz-board__card xz-roadmap__card" style="--xz-lane: var(--xz-viz-2)">&lt;span class="xz-roadmap__theme">Payments&lt;/span>&lt;p class="xz-board__title">Cash on delivery by UPI QR&lt;/p>&lt;div class="xz-progress" role="progressbar" aria-label="UPI QR progress" aria-valuenow="45" aria-valuemin="0" aria-valuemax="100" style="--xz-progress: 45%">&lt;div class="xz-progress__bar">&lt;/div>&lt;/div>&lt;div class="xz-board__meta">&lt;span>45%&lt;/span>&lt;span class="xz-avatar xz-avatar--xs xz-avatar--round" title="Aman Khurana">AK&lt;/span>&lt;/div>&lt;/li>
+            &lt;li class="xz-board__card xz-roadmap__card is-shipped" style="--xz-lane: var(--xz-viz-4)">&lt;span class="xz-roadmap__theme">Drivers' app&lt;/span>&lt;p class="xz-board__title">Proof of delivery photo&lt;/p>&lt;div class="xz-board__meta">&lt;span class="xz-badge xz-badge--success">Shipped&lt;/span>&lt;/div>&lt;/li>
+          &lt;/ul>
+        &lt;/section>
+        &lt;section class="xz-board__column">
+          &lt;div class="xz-board__head">&lt;h3 id="rm-next">Next&lt;span class="xz-roadmap__when">January to March&lt;/span>&lt;/h3>&lt;span class="xz-board__count">2&lt;/span>&lt;/div>
+          &lt;ul class="xz-board__list" data-xz-sortable="roadmap" aria-labelledby="rm-next">
+            &lt;li class="xz-board__card xz-roadmap__card" style="--xz-lane: var(--xz-viz-3)">&lt;span class="xz-roadmap__theme">Warehouse&lt;/span>&lt;p class="xz-board__title">Scan a whole order in one go&lt;/p>&lt;div class="xz-board__meta">&lt;span>Planned&lt;/span>&lt;span class="xz-avatar xz-avatar--xs xz-avatar--round" title="Deepa Kulkarni">DK&lt;/span>&lt;/div>&lt;/li>
+            &lt;li class="xz-board__card xz-roadmap__card" style="--xz-lane: var(--xz-viz-1)">&lt;span class="xz-roadmap__theme">Tracking&lt;/span>&lt;p class="xz-board__title">Delivery window to the half hour&lt;/p>&lt;div class="xz-board__meta">&lt;span>Planned&lt;/span>&lt;span class="xz-avatar xz-avatar--xs xz-avatar--round" title="Priya Nair">PN&lt;/span>&lt;/div>&lt;/li>
+          &lt;/ul>
+        &lt;/section>
+        &lt;section class="xz-board__column">
+          &lt;div class="xz-board__head">&lt;h3 id="rm-later">Later&lt;span class="xz-roadmap__when">After March&lt;/span>&lt;/h3>&lt;span class="xz-board__count">2&lt;/span>&lt;/div>
+          &lt;ul class="xz-board__list" data-xz-sortable="roadmap" aria-labelledby="rm-later">
+            &lt;li class="xz-board__card xz-roadmap__card" style="--xz-lane: var(--xz-viz-2)">&lt;span class="xz-roadmap__theme">Payments&lt;/span>&lt;p class="xz-board__title">Pay for several orders at once&lt;/p>&lt;div class="xz-board__meta">&lt;span>Idea&lt;/span>&lt;/div>&lt;/li>
+            &lt;li class="xz-board__card xz-roadmap__card" style="--xz-lane: var(--xz-viz-4)">&lt;span class="xz-roadmap__theme">Drivers' app&lt;/span>&lt;p class="xz-board__title">Routes that avoid flooded roads&lt;/p>&lt;div class="xz-board__meta">&lt;span>Idea&lt;/span>&lt;/div>&lt;/li>
+          &lt;/ul>
+        &lt;/section>
+      &lt;/div>
+    &lt;/div></textarea>
+    <a class="doc-tile__link" href="components/roadmap.html?from=browse"><span class="doc-tile__name">Roadmap</span><span class="xz-badge xz-badge--accent">New</span><span class="doc-file">Work file</span></a>
+    <p class="doc-tile__where">Components · Work</p>
+    <p class="doc-tile__text">What a team will build and roughly when: columns for Now, Next and Later (or for quarters), and a card for each piece of work, marked with the colour of its theme, how far along it is and who leads it.</p>
+  </li>
+  <li class="doc-tile" data-area="components" data-family="components:family-work" data-name="Goals and key results" data-words="goals and key results work components a goal and the measures that show it is being met. each result says where it started, where it should get to and where it is now; the script fills its bar and words and works out the goal's score, coloured on track (70% and over), at risk or behind. a number field in a result is a check-in: type the new figure and the bar and score move at once." data-new>
+    <div class="doc-tile__preview" aria-hidden="true" inert><template><div class="doc-tile__stage doc-tile__stage--block"><div class="xz-grid" style="width: 100%; align-items: start">
+  <section class="xz-okr xz-col-12 xz-col-lg-6" data-xz-okr aria-labelledby="components-okr-1">
+    <div class="xz-okr__head">
+      <div class="xz-okr__ring" style="--xz-score: 64%"><span class="xz-okr__score">64%</span></div>
+      <div><h3 class="xz-okr__title" id="components-okr-1">Make store pickup the easy choice</h3><p class="xz-okr__meta">Oct to Dec 2026 · Owner: Kavitha Reddy</p></div>
+      <span class="xz-okr__state">At risk</span>
+    </div>
+    <ul class="xz-okr__results">
+      <li class="xz-okr__kr" data-start="12" data-target="50" data-value="38" data-unit="stores"><span class="xz-okr__name">Stores with same-day pickup</span><span class="xz-okr__value">38 of 50 stores</span><div class="xz-progress"><div class="xz-progress__bar"></div></div></li>
+      <li class="xz-okr__kr" data-start="9" data-target="4" data-value="6" data-unit="minutes"><span class="xz-okr__name">Wait at the pickup desk</span><span class="xz-okr__value">6 minutes, aiming for 4</span><div class="xz-progress"><div class="xz-progress__bar"></div></div></li>
+      <li class="xz-okr__kr" data-start="1200000" data-target="5000000" data-value="2100000" data-format="inr"><span class="xz-okr__name">Pickup orders each month</span><span class="xz-okr__value">₹21 L of ₹50 L</span><div class="xz-progress"><div class="xz-progress__bar"></div></div></li>
+    </ul>
+  </section>
+  <section class="xz-okr xz-col-12 xz-col-lg-6" data-xz-okr aria-labelledby="components-okr-2">
+    <div class="xz-okr__head">
+      <div class="xz-okr__ring"><span class="xz-okr__score">0%</span></div>
+      <div><h3 class="xz-okr__title" id="components-okr-2">Shorter waits in the outpatient wing</h3><p class="xz-okr__meta">This quarter · Owner: Dr. Sameer Joshi</p></div>
+      <span class="xz-okr__state">On track</span>
+    </div>
+    <ul class="xz-okr__results">
+      <li class="xz-okr__kr" data-start="35" data-target="80" data-value="71" data-format="percent"><span class="xz-okr__name">Patients seen within 20 minutes</span><span class="xz-okr__value">71% of 80%</span><div class="xz-progress"><div class="xz-progress__bar"></div></div><label class="xz-okr__checkin">This week <input class="xz-input xz-input--sm xz-okr__input" type="number" min="0" max="100" value="71" aria-label="Patients seen within 20 minutes, this week, in percent"></label></li>
+      <li class="xz-okr__kr" data-start="0" data-target="6" data-value="5" data-unit="counters"><span class="xz-okr__name">Self check-in counters open</span><span class="xz-okr__value">5 of 6 counters</span><div class="xz-progress"><div class="xz-progress__bar"></div></div><label class="xz-okr__checkin">Now <input class="xz-input xz-input--sm xz-okr__input" type="number" min="0" max="6" value="5" aria-label="Self check-in counters open now"></label></li>
+    </ul>
+  </section>
+</div></div></template></div>
+    <textarea class="doc-tile__code" hidden>    &lt;div class="xz-grid" style="width: 100%; align-items: start">
+      &lt;section class="xz-okr xz-col-12 xz-col-lg-6" data-xz-okr aria-labelledby="okr-1">
+        &lt;div class="xz-okr__head">
+          &lt;div class="xz-okr__ring" style="--xz-score: 64%">&lt;span class="xz-okr__score">64%&lt;/span>&lt;/div>
+          &lt;div>&lt;h3 class="xz-okr__title" id="okr-1">Make store pickup the easy choice&lt;/h3>&lt;p class="xz-okr__meta">Oct to Dec 2026 · Owner: Kavitha Reddy&lt;/p>&lt;/div>
+          &lt;span class="xz-okr__state">At risk&lt;/span>
+        &lt;/div>
+        &lt;ul class="xz-okr__results">
+          &lt;li class="xz-okr__kr" data-start="12" data-target="50" data-value="38" data-unit="stores">&lt;span class="xz-okr__name">Stores with same-day pickup&lt;/span>&lt;span class="xz-okr__value">38 of 50 stores&lt;/span>&lt;div class="xz-progress">&lt;div class="xz-progress__bar">&lt;/div>&lt;/div>&lt;/li>
+          &lt;li class="xz-okr__kr" data-start="9" data-target="4" data-value="6" data-unit="minutes">&lt;span class="xz-okr__name">Wait at the pickup desk&lt;/span>&lt;span class="xz-okr__value">6 minutes, aiming for 4&lt;/span>&lt;div class="xz-progress">&lt;div class="xz-progress__bar">&lt;/div>&lt;/div>&lt;/li>
+          &lt;li class="xz-okr__kr" data-start="1200000" data-target="5000000" data-value="2100000" data-format="inr">&lt;span class="xz-okr__name">Pickup orders each month&lt;/span>&lt;span class="xz-okr__value">₹21 L of ₹50 L&lt;/span>&lt;div class="xz-progress">&lt;div class="xz-progress__bar">&lt;/div>&lt;/div>&lt;/li>
+        &lt;/ul>
+      &lt;/section>
+      &lt;section class="xz-okr xz-col-12 xz-col-lg-6" data-xz-okr aria-labelledby="okr-2">
+        &lt;div class="xz-okr__head">
+          &lt;div class="xz-okr__ring">&lt;span class="xz-okr__score">0%&lt;/span>&lt;/div>
+          &lt;div>&lt;h3 class="xz-okr__title" id="okr-2">Shorter waits in the outpatient wing&lt;/h3>&lt;p class="xz-okr__meta">This quarter · Owner: Dr. Sameer Joshi&lt;/p>&lt;/div>
+          &lt;span class="xz-okr__state">On track&lt;/span>
+        &lt;/div>
+        &lt;ul class="xz-okr__results">
+          &lt;li class="xz-okr__kr" data-start="35" data-target="80" data-value="71" data-format="percent">&lt;span class="xz-okr__name">Patients seen within 20 minutes&lt;/span>&lt;span class="xz-okr__value">71% of 80%&lt;/span>&lt;div class="xz-progress">&lt;div class="xz-progress__bar">&lt;/div>&lt;/div>&lt;label class="xz-okr__checkin">This week &lt;input class="xz-input xz-input--sm xz-okr__input" type="number" min="0" max="100" value="71" aria-label="Patients seen within 20 minutes, this week, in percent">&lt;/label>&lt;/li>
+          &lt;li class="xz-okr__kr" data-start="0" data-target="6" data-value="5" data-unit="counters">&lt;span class="xz-okr__name">Self check-in counters open&lt;/span>&lt;span class="xz-okr__value">5 of 6 counters&lt;/span>&lt;div class="xz-progress">&lt;div class="xz-progress__bar">&lt;/div>&lt;/div>&lt;label class="xz-okr__checkin">Now &lt;input class="xz-input xz-input--sm xz-okr__input" type="number" min="0" max="6" value="5" aria-label="Self check-in counters open now">&lt;/label>&lt;/li>
+        &lt;/ul>
+      &lt;/section>
+    &lt;/div></textarea>
+    <a class="doc-tile__link" href="components/goals.html?from=browse"><span class="doc-tile__name">Goals and key results</span><span class="xz-badge xz-badge--accent">New</span><span class="doc-file">Work file</span></a>
+    <p class="doc-tile__where">Components · Work</p>
+    <p class="doc-tile__text">A goal and the measures that show it is being met.</p>
+  </li>
+  <li class="doc-tile" data-area="components" data-family="components:family-work" data-name="Milestones" data-words="milestones work components the points a project has to pass, in order along a line: done ones are filled, the next one is ringed and a late one turns red with its date. on phones it becomes a column. it is an ordered list, so it reads in order without the styles. css only." data-new>
+    <div class="doc-tile__preview" aria-hidden="true" inert><template><div class="doc-tile__stage doc-tile__stage--block"><ol class="xz-milestones" aria-label="Clinic fit-out milestones" style="width: 100%">
+  <li class="is-done"><span class="xz-milestones__dot"></span><span class="xz-milestones__name">Site handed over</span><span class="xz-milestones__date">4 Sep</span></li>
+  <li class="is-done"><span class="xz-milestones__dot"></span><span class="xz-milestones__name">Walls and wiring</span><span class="xz-milestones__date">18 Oct</span></li>
+  <li class="is-next is-late"><span class="xz-milestones__dot"></span><span class="xz-milestones__name">Fire safety check</span><span class="xz-milestones__date">Due 28 Nov · 7 days late</span></li>
+  <li><span class="xz-milestones__dot"></span><span class="xz-milestones__name">Equipment in</span><span class="xz-milestones__date">15 Dec</span></li>
+  <li><span class="xz-milestones__dot"></span><span class="xz-milestones__name">Opening day</span><span class="xz-milestones__date">12 Jan</span></li>
+</ol></div></template></div>
+    <textarea class="doc-tile__code" hidden>    &lt;ol class="xz-milestones" aria-label="Clinic fit-out milestones" style="width: 100%">
+      &lt;li class="is-done">&lt;span class="xz-milestones__dot">&lt;/span>&lt;span class="xz-milestones__name">Site handed over&lt;/span>&lt;span class="xz-milestones__date">4 Sep&lt;/span>&lt;/li>
+      &lt;li class="is-done">&lt;span class="xz-milestones__dot">&lt;/span>&lt;span class="xz-milestones__name">Walls and wiring&lt;/span>&lt;span class="xz-milestones__date">18 Oct&lt;/span>&lt;/li>
+      &lt;li class="is-next is-late">&lt;span class="xz-milestones__dot">&lt;/span>&lt;span class="xz-milestones__name">Fire safety check&lt;/span>&lt;span class="xz-milestones__date">Due 28 Nov · 7 days late&lt;/span>&lt;/li>
+      &lt;li>&lt;span class="xz-milestones__dot">&lt;/span>&lt;span class="xz-milestones__name">Equipment in&lt;/span>&lt;span class="xz-milestones__date">15 Dec&lt;/span>&lt;/li>
+      &lt;li>&lt;span class="xz-milestones__dot">&lt;/span>&lt;span class="xz-milestones__name">Opening day&lt;/span>&lt;span class="xz-milestones__date">12 Jan&lt;/span>&lt;/li>
+    &lt;/ol></textarea>
+    <a class="doc-tile__link" href="components/milestones.html?from=browse"><span class="doc-tile__name">Milestones</span><span class="xz-badge xz-badge--accent">New</span><span class="doc-file">Work file</span></a>
+    <p class="doc-tile__where">Components · Work</p>
+    <p class="doc-tile__text">The points a project has to pass, in order along a line: done ones are filled, the next one is ringed and a late one turns red with its date.</p>
+  </li>
   <li class="doc-tile" data-area="components" data-family="components:family-india" data-name="UPI payment" data-words="upi payment india components take a payment by upi: the amount, a qr code to scan with any upi app, a button that opens the app on phones, and the upi id to copy. the script writes the payment link, draws its qr code and counts down to when the code expires; your page says when the money arrives. the code stays dark on white in both themes, because phone cameras need that." data-new>
     <div class="doc-tile__preview" aria-hidden="true" inert><template><div class="doc-tile__stage doc-tile__stage--block"><div class="xz-stack xz-gap-3" style="align-items: center">
   <section class="xz-upi" id="components-upi-demo" data-xz-upi data-upi-id="fees@xsenzebank" data-upi-name="Xsenze Academy" data-upi-amount="9000" data-upi-note="Batch B-14 fees, instalment 2" data-upi-ref="INV-2026-0142" data-upi-expires="5">
@@ -3796,7 +4240,7 @@
     <p class="doc-tile__where">Forms · Fields</p>
     <p class="doc-tile__text">Use an input for short free text and a textarea for longer answers.</p>
   </li>
-  <li class="doc-tile" data-area="forms" data-family="forms:family-fields" data-name="Select and combobox" data-words="select and combobox fields forms use a native select for up to about ten options. past that, use the searchable combobox so people can type to filter. for two or three options, radios are quicker.">
+  <li class="doc-tile" data-area="forms" data-family="forms:family-fields" data-name="Select and combobox" data-words="select and combobox fields forms use a native select for up to about ten options. past that, use the searchable combobox so people can type to filter. for two or three options, radios are quicker." data-new>
     <div class="doc-tile__preview" aria-hidden="true" inert><template><div class="doc-tile__stage doc-tile__stage--stack"><div class="xz-field">
   <label class="xz-label" for="forms-sel-role">Role</label>
   <select class="xz-select" id="forms-sel-role">
@@ -3815,7 +4259,7 @@
         &lt;option value="learner">Learner&lt;/option>
       &lt;/select>
     &lt;/div></textarea>
-    <a class="doc-tile__link" href="forms/select.html?from=browse"><span class="doc-tile__name">Select and combobox</span></a>
+    <a class="doc-tile__link" href="forms/select.html?from=browse"><span class="doc-tile__name">Select and combobox</span><span class="xz-badge xz-badge--accent">New</span></a>
     <p class="doc-tile__where">Forms · Fields</p>
     <p class="doc-tile__text">Use a native select for up to about ten options.</p>
   </li>
@@ -5024,6 +5468,42 @@
     <a class="doc-tile__link" href="screens/file-manager.html?from=browse"><span class="doc-tile__name">File manager</span></a>
     <p class="doc-tile__where">App screens · Workflows</p>
     <p class="doc-tile__text">Files in a folder with a breadcrumb, who added them, dates and sizes, and a drop area to upload more.</p>
+  </li>
+  <li class="doc-tile" data-area="screens" data-family="screens:family-projects" data-name="Project overview" data-words="project overview projects and planning app screens one project at a glance: its health and lead, four numbers, the milestones along a line, the risks with their priority and the team with their load." data-new>
+    <div class="doc-tile__preview" aria-hidden="true" inert><template><div class="doc-tile__stage doc-tile__stage--frame"><iframe class="doc-tile__frame" src="section-frame.html?t=screens/projects&amp;s=project-overview" loading="lazy" tabindex="-1" title=""></iframe></div></template></div>
+    <a class="doc-tile__link" href="screens/project-overview.html?from=browse"><span class="doc-tile__name">Project overview</span><span class="xz-badge xz-badge--accent">New</span></a>
+    <p class="doc-tile__where">App screens · Projects and planning</p>
+    <p class="doc-tile__text">One project at a glance: its health and lead, four numbers, the milestones along a line, the risks with their priority and the team with their load.</p>
+  </li>
+  <li class="doc-tile" data-area="screens" data-family="screens:family-projects" data-name="Portfolio" data-words="portfolio projects and planning app screens many projects in one table: each with its health, a progress bar, the budget used against the whole, the opening date and the lead, sorted by any column." data-new>
+    <div class="doc-tile__preview" aria-hidden="true" inert><template><div class="doc-tile__stage doc-tile__stage--frame"><iframe class="doc-tile__frame" src="section-frame.html?t=screens/projects&amp;s=portfolio" loading="lazy" tabindex="-1" title=""></iframe></div></template></div>
+    <a class="doc-tile__link" href="screens/portfolio.html?from=browse"><span class="doc-tile__name">Portfolio</span><span class="xz-badge xz-badge--accent">New</span></a>
+    <p class="doc-tile__where">App screens · Projects and planning</p>
+    <p class="doc-tile__text">Many projects in one table: each with its health, a progress bar, the budget used against the whole, the opening date and the lead, sorted by any column.</p>
+  </li>
+  <li class="doc-tile" data-area="screens" data-family="screens:family-projects" data-name="Company goals" data-words="company goals projects and planning app screens the goals for a quarter, each with its score and results; the last goal takes weekly check-ins that move its bars as people type." data-new>
+    <div class="doc-tile__preview" aria-hidden="true" inert><template><div class="doc-tile__stage doc-tile__stage--frame"><iframe class="doc-tile__frame" src="section-frame.html?t=screens/projects&amp;s=company-goals" loading="lazy" tabindex="-1" title=""></iframe></div></template></div>
+    <a class="doc-tile__link" href="screens/company-goals.html?from=browse"><span class="doc-tile__name">Company goals</span><span class="xz-badge xz-badge--accent">New</span></a>
+    <p class="doc-tile__where">App screens · Projects and planning</p>
+    <p class="doc-tile__text">The goals for a quarter, each with its score and results; the last goal takes weekly check-ins that move its bars as people type.</p>
+  </li>
+  <li class="doc-tile" data-area="screens" data-family="screens:family-projects" data-name="Sprint planning" data-words="sprint planning projects and planning app screens the next sprint and the backlog side by side: drag work into the sprint and its load counts itself again, warning past what the team usually finishes." data-new>
+    <div class="doc-tile__preview" aria-hidden="true" inert><template><div class="doc-tile__stage doc-tile__stage--frame"><iframe class="doc-tile__frame" src="section-frame.html?t=screens/projects&amp;s=sprint-planning" loading="lazy" tabindex="-1" title=""></iframe></div></template></div>
+    <a class="doc-tile__link" href="screens/sprint-planning.html?from=browse"><span class="doc-tile__name">Sprint planning</span><span class="xz-badge xz-badge--accent">New</span></a>
+    <p class="doc-tile__where">App screens · Projects and planning</p>
+    <p class="doc-tile__text">The next sprint and the backlog side by side: drag work into the sprint and its load counts itself again, warning past what the team usually finishes.</p>
+  </li>
+  <li class="doc-tile" data-area="screens" data-family="screens:family-projects" data-name="Product roadmap" data-words="product roadmap projects and planning app screens a roadmap by quarter with a column for what has shipped: cards in their theme colours, with progress and a lead, that move between quarters." data-new>
+    <div class="doc-tile__preview" aria-hidden="true" inert><template><div class="doc-tile__stage doc-tile__stage--frame"><iframe class="doc-tile__frame" src="section-frame.html?t=screens/projects&amp;s=product-roadmap" loading="lazy" tabindex="-1" title=""></iframe></div></template></div>
+    <a class="doc-tile__link" href="screens/product-roadmap.html?from=browse"><span class="doc-tile__name">Product roadmap</span><span class="xz-badge xz-badge--accent">New</span></a>
+    <p class="doc-tile__where">App screens · Projects and planning</p>
+    <p class="doc-tile__text">A roadmap by quarter with a column for what has shipped: cards in their theme colours, with progress and a lead, that move between quarters.</p>
+  </li>
+  <li class="doc-tile" data-area="screens" data-family="screens:family-projects" data-name="Task page" data-words="task page projects and planning app screens a task on a page of its own: the description, sub-tasks, comments and history on the left, and its facts in a column at the side that stays in view." data-new>
+    <div class="doc-tile__preview" aria-hidden="true" inert><template><div class="doc-tile__stage doc-tile__stage--frame"><iframe class="doc-tile__frame" src="section-frame.html?t=screens/projects&amp;s=task-page" loading="lazy" tabindex="-1" title=""></iframe></div></template></div>
+    <a class="doc-tile__link" href="screens/task-page.html?from=browse"><span class="doc-tile__name">Task page</span><span class="xz-badge xz-badge--accent">New</span></a>
+    <p class="doc-tile__where">App screens · Projects and planning</p>
+    <p class="doc-tile__text">A task on a page of its own: the description, sub-tasks, comments and history on the left, and its facts in a column at the side that stays in view.</p>
   </li>
   <li class="doc-tile" data-area="screens" data-family="screens:family-settings" data-name="Settings" data-words="settings settings and admin app screens a whole settings page in two columns of panels, with one save bar at the foot and a confirm before anything is deleted.">
     <div class="doc-tile__preview" aria-hidden="true" inert><template><div class="doc-tile__stage doc-tile__stage--frame"><iframe class="doc-tile__frame" src="section-frame.html?t=settings" loading="lazy" tabindex="-1" title=""></iframe></div></template></div>

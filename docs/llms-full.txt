@@ -75,6 +75,10 @@ The files are served from the kit's GitHub repository by jsDelivr, a free public
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze-data.min.css">
 <script src="https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze-data.min.js" defer></script>
 
+<!-- Only on pages with work parts: the task panel, backlog and sprint totals, roadmap and goals -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze-work.min.css">
+<script src="https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze-work.min.js" defer></script>
+
 <!-- Only on pages that use icons beyond the common ones built into the main script -->
 <script src="https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze-icons.min.js" defer></script>
 
@@ -273,6 +277,7 @@ The markup comes from the same templates as these docs, with pictures linked fro
 | `xsenze-apps.min.css`, `xsenze-apps.min.js` | Chat, quiz, lesson player, attendance grid, swipe actions, pull to refresh, calendar month view, tree view and rich text editor. Optional: load the stylesheet after the main one and the script after the main script, only on pages that use them. `xsenze-apps.css` and `xsenze-apps.esm.js` are the full and module versions. |
 | `xsenze-india.min.css`, `xsenze-india.min.js` | PAN, GSTIN, Aadhaar, IFSC and PIN fields, the states list, the address with PIN lookup, UPI payment with its QR code, and the GST invoice. Optional: load the stylesheet after the main one and the script after the main script. `xsenze-india.css` and `xsenze-india.esm.js` are the full and module versions. |
 | `xsenze-data.min.css`, `xsenze-data.min.js` | The data grid, the board and lists to put in order, the Gantt chart and the org chart. Optional: load the stylesheet after the main one and the script after the main script. `xsenze-data.css` and `xsenze-data.esm.js` are the full and module versions. |
+| `xsenze-work.min.css`, `xsenze-work.min.js` | Parts of work software: the task panel, totals for backlogs and sprints, roadmaps and goals. Optional: load the stylesheet after the main one and the script after the main script. `xsenze-work.css` and `xsenze-work.esm.js` are the full and module versions. |
 | `xsenze-icons.min.js` | Every icon (over two thousand) by name, beyond the common ones in the main script. Optional and large (about 94 KB gzipped): load it only where you need it, before or after the main script. `xsenze-icons.esm.js` is the module version. |
 | `icons/` | Every icon as its own SVG file, with `tags.json` (the words each is known by) and the icons' licence. |
 | `xsenze-tools.min.css`, `xsenze-tools.min.js` | The [tools](https://xsenze-ui.vercel.app/docs/tools.html): panels, split view, menu bar, dual list, readouts, colour and maths. Optional: load both after the main files, only on pages that use them. `xsenze-tools.css` and `xsenze-tools.esm.js` are the readable and module versions. |
@@ -897,6 +902,7 @@ Built and in the [changelog](https://xsenze-ui.vercel.app/docs/changelog.html#un
 - The India pack: PAN, GSTIN, Aadhaar, IFSC and PIN fields, an address that fills in from the PIN code, UPI payment with its QR code, and a GST invoice
 - The data pack: a data grid for thousands of rows, a board and lists to put in order by drag or keyboard, a Gantt chart and an org chart; plus a multi-select and quick date ranges
 - Less script where the browser can do the work: panels that stay beside their button as the page scrolls, a select whose list is styled and can show icons, content that rises into view as it scrolls, parts that fit the box they are in, and text boxes that grow
+- The work pack: a task panel, a backlog that totals its points, sprints with a burndown, a roadmap, goals with key results and milestones; a people picker, and screens for projects, goals and planning
 - Diagrams and launch-page parts: a path diagram, a radial map, a top-to-bottom flow, a pause button for anything that moves by itself, a sign-up form, a welcome dialog, a toolbar, an editorial serif heading and big figures
 
 ## Next
@@ -6684,6 +6690,410 @@ CSS only. Say what the points are for and over what time, and keep the change in
 
 ---
 
+# Task panel
+
+Components › Work. Needs xsenze-work.min.css and xsenze-work.min.js as well as the main files. Page with live previews: https://xsenze-ui.vercel.app/docs/components/task-panel.html
+
+
+One piece of work, with everything about it in one place: its key and status, a title that edits in place, who has it and by when, the description, sub-tasks with their progress, then comments and the history of every change. The fields are ordinary form fields, so it posts as a form without the script. With it, ticking a sub-task moves the bar, typing a new one and pressing Enter adds it, and every change is written at the top of the history.
+
+```html
+<article class="xz-task" data-xz-task data-xz-task-me="Meera Iyer" aria-labelledby="tp-title-label" style="width: 100%; max-width: 44rem">
+  <header class="xz-task__head">
+    <span class="xz-task__key">PAY-142</span>
+    <div class="xz-task__status">
+      <select class="xz-select xz-select--sm" name="status" aria-label="Status">
+        <option value="todo">To do</option>
+        <option value="doing" data-tone="info" selected>In progress</option>
+        <option value="review" data-tone="warning">In review</option>
+        <option value="done" data-tone="success">Done</option>
+      </select>
+    </div>
+    <div class="xz-task__actions">
+      <button class="xz-btn xz-btn--ghost xz-btn--icon xz-btn--sm" type="button" aria-label="Copy link to this task" data-xz-tooltip="Copy link"><i data-xz-icon="link" data-size="sm"></i></button>
+      <button class="xz-btn xz-btn--ghost xz-btn--icon xz-btn--sm" type="button" aria-label="More actions" data-xz-tooltip="More"><i data-xz-icon="ellipsis" data-size="sm"></i></button>
+    </div>
+  </header>
+  <label class="xz-sr-only" id="tp-title-label" for="tp-title">Task title</label>
+  <input class="xz-task__title" id="tp-title" name="title" value="Let customers turn on UPI autopay for their plan">
+  <dl class="xz-task__props">
+    <div class="xz-task__prop"><dt><i data-xz-icon="user" data-size="sm"></i>Assignee</dt><dd>
+      <div data-xz-combobox="people" style="width: 100%; max-width: 18rem">
+        <select class="xz-select xz-select--sm" name="assignee" aria-label="Assignee">
+          <option value="">Choose a person</option>
+          <option value="kavya" data-meta="Payments" selected>Kavya Rao</option>
+          <option value="arjun" data-meta="Mobile app">Arjun Mehta</option>
+          <option value="fatima" data-meta="Design">Fatima Shaikh</option>
+          <option value="rohan" data-meta="Quality">Rohan Das</option>
+        </select>
+      </div></dd></div>
+    <div class="xz-task__prop"><dt><i data-xz-icon="calendar" data-size="sm"></i>Due</dt><dd><input class="xz-input xz-input--sm" type="date" name="due" value="2026-12-12" aria-label="Due date"></dd></div>
+    <div class="xz-task__prop"><dt><i data-xz-icon="flag" data-size="sm"></i>Priority</dt><dd>
+      <select class="xz-select xz-select--sm" name="priority" aria-label="Priority"><option>Low</option><option>Medium</option><option selected>High</option><option>Urgent</option></select></dd></div>
+    <div class="xz-task__prop"><dt><i data-xz-icon="tag" data-size="sm"></i>Labels</dt><dd><span class="xz-badge xz-badge--info">Payments</span><span class="xz-badge">Web</span><span class="xz-points" aria-label="5 points">5</span></dd></div>
+  </dl>
+  <section class="xz-task__section" aria-labelledby="tp-desc">
+    <div class="xz-task__section-head"><h3 id="tp-desc">Description</h3></div>
+    <textarea class="xz-textarea" name="description" rows="3" aria-labelledby="tp-desc" data-xz-grow>Customers on yearly plans want to pay each month. Offer UPI autopay on the plan page, with a clear limit and the date of each charge.</textarea>
+  </section>
+  <section class="xz-task__section" aria-labelledby="tp-sub">
+    <div class="xz-task__section-head"><h3 id="tp-sub">Sub-tasks</h3><span class="xz-task__count">2 of 4 done</span></div>
+    <div class="xz-progress xz-progress--sm xz-task__progress" style="--xz-progress: 50%"><div class="xz-progress__bar"></div></div>
+    <ul class="xz-task__subtasks" data-name="subtasks[]">
+      <li><label class="xz-check"><input type="checkbox" name="subtasks[]" value="mandate" checked><span>Create the mandate with the bank</span></label><span class="xz-avatar xz-avatar--xs xz-avatar--round" aria-hidden="true">KR</span></li>
+      <li><label class="xz-check"><input type="checkbox" name="subtasks[]" value="limit" checked><span>Show the monthly limit and the charge date</span></label><span class="xz-avatar xz-avatar--xs xz-avatar--round" aria-hidden="true">FS</span></li>
+      <li><label class="xz-check"><input type="checkbox" name="subtasks[]" value="fail"><span>Email when a charge fails</span></label><time datetime="2026-12-10">10 Dec</time></li>
+      <li><label class="xz-check"><input type="checkbox" name="subtasks[]" value="test"><span>Test with three banks</span></label><span class="xz-avatar xz-avatar--xs xz-avatar--round" aria-hidden="true">RD</span></li>
+    </ul>
+    <div class="xz-task__add"><input class="xz-input xz-input--sm" type="text" placeholder="Add a sub-task and press Enter" aria-label="New sub-task"></div>
+  </section>
+  <div class="xz-tabs" data-xz-tabs>
+    <div class="xz-tabs__list" aria-label="Talk and history">
+      <button class="xz-tabs__tab" aria-selected="true">Comments <span class="xz-badge xz-badge--count">2</span></button>
+      <button class="xz-tabs__tab">History</button>
+    </div>
+    <div class="xz-tabs__panel">
+      <ol class="xz-task__comments">
+        <li class="xz-task__note"><span class="xz-avatar xz-avatar--sm xz-avatar--round" aria-hidden="true">KR</span><div><p class="xz-task__note-head"><b>Kavya Rao</b> <time datetime="2026-12-04T11:20">4 Dec, 11:20 am</time></p><p>The bank's sandbox is back. Mandates go through in about 40 seconds.</p></div></li>
+        <li class="xz-task__note"><span class="xz-avatar xz-avatar--sm xz-avatar--round" aria-hidden="true">FS</span><div><p class="xz-task__note-head"><b>Fatima Shaikh</b> <time datetime="2026-12-04T15:05">4 Dec, 3:05 pm</time></p><p>The limit screen is ready to review. I kept the charge date in bold.</p></div></li>
+      </ol>
+      <form class="xz-task__comment">
+        <textarea class="xz-textarea" rows="2" aria-label="Write a comment" placeholder="Write a comment" data-xz-grow></textarea>
+        <div><button class="xz-btn xz-btn--primary xz-btn--sm" type="submit">Comment</button></div>
+      </form>
+    </div>
+    <div class="xz-tabs__panel">
+      <ol class="xz-task__history">
+        <li><span class="xz-avatar xz-avatar--xs xz-avatar--round" aria-hidden="true">KR</span><span><b>Kavya Rao</b> changed <b>Status</b> to <b>In progress</b> <time datetime="2026-12-03T10:00">3 Dec</time></span></li>
+        <li><span class="xz-avatar xz-avatar--xs xz-avatar--round" aria-hidden="true">AM</span><span><b>Arjun Mehta</b> created the task <time datetime="2026-12-01T09:30">1 Dec</time></span></li>
+      </ol>
+    </div>
+  </div>
+</article>
+```
+
+## In a drawer
+
+Open a task beside a board or a list in a drawer, so people keep their place. Add `xz-task--page` on a page of its own, and put the facts in `.xz-task__side`: from 900px they move to a column at the side.
+
+```html
+<button class="xz-btn" type="button" data-xz-open="#tp-drawer"><i data-xz-icon="panel-left" data-size="sm"></i>Open DEL-87</button>
+<dialog class="xz-drawer" id="tp-drawer" aria-labelledby="tp2-title-label" style="--xz-drawer-width: 34rem">
+  <div class="xz-drawer__header">
+    <h3 class="xz-drawer__title">Delivery task</h3>
+    <button class="xz-btn xz-btn--ghost xz-btn--icon xz-btn--sm xz-modal__close" type="button" data-xz-close aria-label="Close"><i data-xz-icon="x" data-size="sm"></i></button>
+  </div>
+  <div class="xz-drawer__body">
+    <article class="xz-task" data-xz-task data-xz-task-me="Vikram Singh">
+      <header class="xz-task__head">
+        <span class="xz-task__key">DEL-87</span>
+        <div class="xz-task__status"><select class="xz-select xz-select--sm" name="status" aria-label="Status"><option data-tone="warning" selected>Waiting on customer</option><option data-tone="info">Out for delivery</option><option data-tone="success">Delivered</option></select></div>
+      </header>
+      <label class="xz-sr-only" id="tp2-title-label" for="tp2-title">Task title</label>
+      <input class="xz-task__title" id="tp2-title" name="title" value="Redeliver order 40921 to the new address">
+      <dl class="xz-task__props">
+        <div class="xz-task__prop"><dt>Driver</dt><dd><span class="xz-avatar xz-avatar--xs xz-avatar--round" aria-hidden="true">SP</span>Suresh Pillai</dd></div>
+        <div class="xz-task__prop"><dt>Slot</dt><dd>Tomorrow, 10 am to 1 pm</dd></div>
+        <div class="xz-task__prop"><dt>Priority</dt><dd><span class="xz-priority xz-priority--high">High</span></dd></div>
+      </dl>
+      <section class="xz-task__section" aria-labelledby="tp2-sub">
+        <div class="xz-task__section-head"><h3 id="tp2-sub">Steps</h3><span class="xz-task__count">1 of 3 done</span></div>
+        <div class="xz-progress xz-progress--sm xz-task__progress"><div class="xz-progress__bar"></div></div>
+        <ul class="xz-task__subtasks">
+          <li><label class="xz-check"><input type="checkbox" checked><span>Confirm the address by phone</span></label></li>
+          <li><label class="xz-check"><input type="checkbox"><span>Move the parcel to the Andheri hub</span></label></li>
+          <li><label class="xz-check"><input type="checkbox"><span>Send the new slot by SMS</span></label></li>
+        </ul>
+      </section>
+      <section class="xz-task__section" aria-labelledby="tp2-hist">
+        <div class="xz-task__section-head"><h3 id="tp2-hist">History</h3></div>
+        <ol class="xz-task__history">
+          <li><span class="xz-avatar xz-avatar--xs xz-avatar--round" aria-hidden="true">SP</span><span><b>Suresh Pillai</b> marked it <b>Waiting on customer</b> <time datetime="2026-12-05T09:12">9:12 am</time></span></li>
+        </ol>
+      </section>
+    </article>
+  </div>
+</dialog>
+```
+
+| Class or attribute | What it does |
+| --- | --- |
+| `xz-task` + `data-xz-task` | The panel. `data-xz-task-me` names the person using the page, for the history and new comments ("You" if not set). |
+| `__head` `__key` `__status` `__actions` | The top row. A select in `__status` takes its colour from the chosen option's `data-tone`: `success`, `warning`, `danger` or `info`. |
+| `__title` | An input that reads as a heading and edits in place. Give it a label (it can be hidden). |
+| `__props` `__prop` | A `dl` of facts, one `div.__prop` with a `dt` and a `dd` each. The `dt` names the field in the history. |
+| `__section` `__section-head` `__count` | A part of the panel with its heading and a count on the right. |
+| `__subtasks` `__progress` `__add` | Sub-tasks as checkboxes, the bar they fill, and a field that adds one with Enter. `data-name` on the list names the new checkboxes (`subtasks[]`). |
+| `__comments` `__note` `__comment` | The thread and the form to add to it. With an `action`, the form posts as usual; without, the comment is added in the page. |
+| `__history` | Changes, newest first. The script adds a line for each change to a named field. |
+| `xz-task--page` `__side` | On a page of its own: the facts in a column at the side from 900px. |
+| `xz:task` `xz:comment` | `xz:task` fires on each change with `{ field, label, value, text }`. `xz:comment` fires with `{ text }` before a comment is added; cancel it to add it yourself after your server saves it. |
+| `el.xzTask.log(text)` `.addSubtask(text)` | Write a line in the history (say, a change from another person) or add a sub-task from your own code. |
+
+- **Accessibility:** every field has a label, the bar is a progress bar with its value, and the history is a plain list in order. Keep the history to what changed and who changed it.
+
+---
+
+# Backlog and sprint planning
+
+Components › Work. Needs xsenze-work.min.css and xsenze-work.min.js as well as the main files. Page with live previews: https://xsenze-ui.vercel.app/docs/components/backlog.html
+
+
+Work waiting to be done, in order of importance, and the part of it the team takes on next. Drag a row, or pick it up with Space and move it with the arrow keys, to put it in order or move it into the sprint; the sprint's load counts itself again and warns when it goes past what the team can do. Each row shows its kind, key, title, priority, points and who has it. The lists are the data pack's lists in order; the totals come from the work pack.
+
+```html
+<div class="xz-stack xz-gap-6" style="width: 100%">
+  <section class="xz-backlog-group" aria-labelledby="bl-sprint">
+    <div class="xz-backlog-group__head">
+      <h3 id="bl-sprint">Sprint 14 <span class="xz-badge xz-badge--success">Planning</span></h3>
+      <span class="xz-text-muted xz-small">2 Dec to 15 Dec</span>
+      <div class="xz-capacity" data-xz-sum="#bl-sprint-list" data-xz-sum-max="21" data-xz-sum-unit="points">
+        <span class="xz-capacity__label">Load</span><span class="xz-capacity__value">16 of 21 points</span><span class="xz-capacity__bar" style="--xz-fill: 76%"></span>
+      </div>
+    </div>
+    <ol class="xz-sortable--rows xz-backlog" id="bl-sprint-list" data-xz-sortable="clinic-backlog" aria-labelledby="bl-sprint" data-empty="Drag work here to plan the sprint">
+      <li data-points="8" data-id="BOOK-212"><button type="button" data-xz-handle aria-label="Move BOOK-212"><i data-xz-icon="grip-vertical" data-size="sm"></i></button><span class="xz-backlog__type xz-backlog__type--story" title="Story"><i data-xz-icon="book-open"></i></span><span class="xz-backlog__key">BOOK-212</span><span class="xz-backlog__title"><a href="#task-panel">Book a follow-up visit from the receipt</a></span><span class="xz-backlog__facts"><span class="xz-priority xz-priority--high">High</span><span class="xz-points" aria-label="8 points">8</span><span class="xz-avatar xz-avatar--xs xz-avatar--round" title="Nisha Verma">NV</span></span></li>
+      <li data-points="5" data-id="BOOK-219"><button type="button" data-xz-handle aria-label="Move BOOK-219"><i data-xz-icon="grip-vertical" data-size="sm"></i></button><span class="xz-backlog__type xz-backlog__type--bug" title="Bug"><i data-xz-icon="circle-alert"></i></span><span class="xz-backlog__key">BOOK-219</span><span class="xz-backlog__title"><a href="#task-panel">Doctor's leave still shows open slots</a></span><span class="xz-backlog__facts"><span class="xz-priority xz-priority--urgent">Urgent</span><span class="xz-points" aria-label="5 points">5</span><span class="xz-avatar xz-avatar--xs xz-avatar--round" title="Rahul Bose">RB</span></span></li>
+      <li data-points="3" data-id="BOOK-224"><button type="button" data-xz-handle aria-label="Move BOOK-224"><i data-xz-icon="grip-vertical" data-size="sm"></i></button><span class="xz-backlog__type xz-backlog__type--task" title="Task"><i data-xz-icon="square-check"></i></span><span class="xz-backlog__key">BOOK-224</span><span class="xz-backlog__title"><a href="#task-panel">Add Kannada to the reminder SMS</a></span><span class="xz-backlog__facts"><span class="xz-priority xz-priority--medium">Medium</span><span class="xz-points" aria-label="3 points">3</span><span class="xz-avatar xz-avatar--xs xz-avatar--round" title="Ananya Gupta">AG</span></span></li>
+    </ol>
+  </section>
+  <section class="xz-backlog-group" aria-labelledby="bl-backlog">
+    <div class="xz-backlog-group__head">
+      <h3 id="bl-backlog">Backlog</h3>
+      <div class="xz-capacity" data-xz-sum="#bl-backlog-list" data-xz-sum-unit="points"><span class="xz-capacity__label">Waiting</span><span class="xz-capacity__value">18 points</span></div>
+    </div>
+    <ol class="xz-sortable--rows xz-backlog" id="bl-backlog-list" data-xz-sortable="clinic-backlog" aria-labelledby="bl-backlog">
+      <li data-points="8" data-id="BOOK-201"><button type="button" data-xz-handle aria-label="Move BOOK-201"><i data-xz-icon="grip-vertical" data-size="sm"></i></button><span class="xz-backlog__type xz-backlog__type--story" title="Story"><i data-xz-icon="book-open"></i></span><span class="xz-backlog__key">BOOK-201</span><span class="xz-backlog__title"><a href="#task-panel">Family members on one account</a></span><span class="xz-backlog__facts"><span class="xz-priority xz-priority--medium">Medium</span><span class="xz-points" aria-label="8 points">8</span><span class="xz-avatar xz-avatar--xs xz-avatar--round" title="Nobody yet">?</span></span></li>
+      <li data-points="5" data-id="BOOK-226"><button type="button" data-xz-handle aria-label="Move BOOK-226"><i data-xz-icon="grip-vertical" data-size="sm"></i></button><span class="xz-backlog__type xz-backlog__type--story" title="Story"><i data-xz-icon="book-open"></i></span><span class="xz-backlog__key">BOOK-226</span><span class="xz-backlog__title"><a href="#task-panel">Pay the consultation fee by UPI before the visit</a></span><span class="xz-backlog__facts"><span class="xz-priority xz-priority--high">High</span><span class="xz-points" aria-label="5 points">5</span><span class="xz-avatar xz-avatar--xs xz-avatar--round" title="Rahul Bose">RB</span></span></li>
+      <li data-points="2" data-id="BOOK-230"><button type="button" data-xz-handle aria-label="Move BOOK-230"><i data-xz-icon="grip-vertical" data-size="sm"></i></button><span class="xz-backlog__type xz-backlog__type--bug" title="Bug"><i data-xz-icon="circle-alert"></i></span><span class="xz-backlog__key">BOOK-230</span><span class="xz-backlog__title"><a href="#task-panel">Clinic map pin is off by one street</a></span><span class="xz-backlog__facts"><span class="xz-priority xz-priority--low">Low</span><span class="xz-points" aria-label="2 points">2</span><span class="xz-avatar xz-avatar--xs xz-avatar--round" title="Ananya Gupta">AG</span></span></li>
+      <li data-points="3" data-id="BOOK-233"><button type="button" data-xz-handle aria-label="Move BOOK-233"><i data-xz-icon="grip-vertical" data-size="sm"></i></button><span class="xz-backlog__type xz-backlog__type--task" title="Task"><i data-xz-icon="square-check"></i></span><span class="xz-backlog__key">BOOK-233</span><span class="xz-backlog__title"><a href="#task-panel">Weekly report of missed appointments</a></span><span class="xz-backlog__facts"><span class="xz-priority xz-priority--low">Low</span><span class="xz-points" aria-label="3 points">3</span><span class="xz-avatar xz-avatar--xs xz-avatar--round" title="Nisha Verma">NV</span></span></li>
+    </ol>
+  </section>
+</div>
+```
+
+## Priority, points and health
+
+Small marks for lists, boards and tables of work. Priority fills one, two or three bars and always keeps its word; health is a coloured dot with a word; points are a small count of effort.
+
+```html
+<span class="xz-priority xz-priority--urgent">Urgent</span>
+<span class="xz-priority xz-priority--high">High</span>
+<span class="xz-priority xz-priority--medium">Medium</span>
+<span class="xz-priority xz-priority--low">Low</span>
+<span class="xz-points" aria-label="8 points">8</span>
+<span class="xz-health xz-health--on-track">On track</span>
+<span class="xz-health xz-health--at-risk">At risk</span>
+<span class="xz-health xz-health--off-track">Off track</span>
+<span class="xz-health xz-health--done">Done</span>
+<span class="xz-health xz-health--paused">Paused</span>
+```
+
+| Class or attribute | What it does |
+| --- | --- |
+| `xz-backlog` | On an `xz-sortable--rows` list (data pack): rows with `__type` (`--story`, `--bug`, `--task`), `__key`, `__title` and `__facts` on the right. Facts wrap under the title on phones. |
+| `data-xz-sortable="name"` | Give the sprint and the backlog the same name so rows move between them. |
+| `xz-backlog-group`, `__head` | A heading row for a list, with its load on the right. |
+| `xz-capacity` + `data-xz-sum="#list"` | Adds up `data-points` on the rows of the list (or every list the selector finds) and counts again on each move. `data-xz-sum-key="hours"` reads `data-hours` instead; `data-xz-sum-unit` names the unit. |
+| `data-xz-sum-max` | The limit: the bar (`__bar`, a meter) fills against it and the part warns past it (`is-over`). |
+| `xz-priority` `--urgent` `--high` `--medium` `--low` | Priority as bars and a word. |
+| `xz-points` | Points. Give it an `aria-label` such as "8 points". |
+| `xz-health` `--on-track` `--at-risk` `--off-track` `--done` `--paused` | How a project or piece of work is doing. |
+| `xz:sum` | Fires on the total with `{ total, max, over }` each time it changes. |
+
+- **Accessibility:** every move is said aloud by the list, the load bar is a meter with its value in words, and the colour of a priority or health mark always sits beside its word.
+
+---
+
+# Sprint
+
+Components › Work. Needs xsenze-work.min.css and xsenze-work.min.js as well as the main files. Page with live previews: https://xsenze-ui.vercel.app/docs/components/sprint.html
+
+
+The header of a sprint in progress: its name and dates, its goal, how far through the time it is, what was taken on and what is left, and a burndown chart. The burndown is a line chart (charts file) with a second, dashed series for the ideal line: add `data-xz-style="dashed"` to that series' heading.
+
+```html
+<section class="xz-sprint" aria-labelledby="sp-name" style="width: 100%">
+  <div class="xz-sprint__head">
+    <div>
+      <h3 class="xz-sprint__name" id="sp-name">Sprint 9: Warehouse scanner <span class="xz-badge xz-badge--info">Day 7 of 10</span></h3>
+      <p class="xz-sprint__dates">24 Nov to 5 Dec 2026 · 3 working days left</p>
+    </div>
+    <div class="xz-sprint__actions">
+      <button class="xz-btn xz-btn--sm" type="button"><i data-xz-icon="layout-grid" data-size="sm"></i>Board</button>
+      <button class="xz-btn xz-btn--sm xz-btn--primary" type="button">Finish sprint</button>
+    </div>
+  </div>
+  <p class="xz-sprint__goal"><i data-xz-icon="flag" data-size="sm"></i><span><b>Goal:</b> pickers scan a whole order without going back to the desk.</span></p>
+  <div class="xz-sprint__time">
+    <div><span>Time used</span><span>70%</span></div>
+    <div class="xz-progress xz-progress--sm" role="progressbar" aria-label="Time used" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100" style="--xz-progress: 70%"><div class="xz-progress__bar"></div></div>
+  </div>
+  <dl class="xz-sprint__stats">
+    <div><dt>Taken on</dt><dd>40 <small>points</small></dd></div>
+    <div><dt>Done</dt><dd>26 <small>points</small></dd></div>
+    <div><dt>Left</dt><dd>14 <small>points</small></dd></div>
+    <div><dt>Added since start</dt><dd>3 <small>points</small></dd></div>
+  </dl>
+  <figure class="xz-chart" data-xz-chart="line" style="--xz-chart-height: 13rem">
+    <figcaption>Points left each day</figcaption>
+    <table>
+      <thead><tr><th>Day</th><th>Left</th><th data-xz-style="dashed" data-xz-color="var(--xz-text-subtle)">Ideal</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">24 Nov</th><td>40</td><td>40</td></tr>
+        <tr><th scope="row">25 Nov</th><td>38</td><td>36</td></tr>
+        <tr><th scope="row">26 Nov</th><td>35</td><td>32</td></tr>
+        <tr><th scope="row">27 Nov</th><td>33</td><td>28</td></tr>
+        <tr><th scope="row">28 Nov</th><td>27</td><td>24</td></tr>
+        <tr><th scope="row">1 Dec</th><td>22</td><td>20</td></tr>
+        <tr><th scope="row">2 Dec</th><td>14</td><td>16</td></tr>
+        <tr><th scope="row">3 Dec</th><td>–</td><td>12</td></tr>
+        <tr><th scope="row">4 Dec</th><td>–</td><td>8</td></tr>
+        <tr><th scope="row">5 Dec</th><td>–</td><td>0</td></tr>
+      </tbody>
+    </table>
+  </figure>
+</section>
+```
+
+| Class or attribute | What it does |
+| --- | --- |
+| `xz-sprint` | The header, as a card. Inside: `__head` with `__name`, `__dates` and `__actions`; `__goal`; `__time` with a progress bar; `__stats`, a `dl` of figures. |
+| `th data-xz-style="dashed"` | In a line chart's table: that series is drawn dashed and without points, for an ideal line, a target or a forecast. `data-xz-color` sets its colour. |
+| A dash (`–`) in a cell | No value yet: the line stops there. |
+
+- **Accessibility:** the chart keeps its table for screen readers, and the figures above it say the same in words.
+
+---
+
+# Roadmap
+
+Components › Work. Needs xsenze-work.min.css and xsenze-work.min.js as well as the main files. Page with live previews: https://xsenze-ui.vercel.app/docs/components/roadmap.html
+
+
+What a team will build and roughly when: columns for Now, Next and Later (or for quarters), and a card for each piece of work, marked with the colour of its theme, how far along it is and who leads it. Cards move between columns by drag or keyboard, as on any board. Keep dates loose in the later columns; promise only what is in Now.
+
+```html
+<div class="xz-stack xz-gap-4" style="width: 100%">
+  <ul class="xz-roadmap__legend" aria-label="Themes">
+    <li style="--xz-lane: var(--xz-viz-1)">Tracking</li>
+    <li style="--xz-lane: var(--xz-viz-2)">Payments</li>
+    <li style="--xz-lane: var(--xz-viz-3)">Warehouse</li>
+    <li style="--xz-lane: var(--xz-viz-4)">Drivers' app</li>
+  </ul>
+  <div class="xz-board xz-roadmap" role="group" aria-label="Delivery app roadmap">
+    <section class="xz-board__column">
+      <div class="xz-board__head"><h3 id="rm-now">Now<span class="xz-roadmap__when">October to December</span></h3><span class="xz-board__count">3</span></div>
+      <ul class="xz-board__list" data-xz-sortable="roadmap" aria-labelledby="rm-now">
+        <li class="xz-board__card xz-roadmap__card" style="--xz-lane: var(--xz-viz-1)"><span class="xz-roadmap__theme">Tracking</span><p class="xz-board__title">Live map for every parcel</p><div class="xz-progress" role="progressbar" aria-label="Live map progress" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100" style="--xz-progress: 80%"><div class="xz-progress__bar"></div></div><div class="xz-board__meta"><span>80%</span><span class="xz-avatar xz-avatar--xs xz-avatar--round" title="Priya Nair">PN</span></div></li>
+        <li class="xz-board__card xz-roadmap__card" style="--xz-lane: var(--xz-viz-2)"><span class="xz-roadmap__theme">Payments</span><p class="xz-board__title">Cash on delivery by UPI QR</p><div class="xz-progress" role="progressbar" aria-label="UPI QR progress" aria-valuenow="45" aria-valuemin="0" aria-valuemax="100" style="--xz-progress: 45%"><div class="xz-progress__bar"></div></div><div class="xz-board__meta"><span>45%</span><span class="xz-avatar xz-avatar--xs xz-avatar--round" title="Aman Khurana">AK</span></div></li>
+        <li class="xz-board__card xz-roadmap__card is-shipped" style="--xz-lane: var(--xz-viz-4)"><span class="xz-roadmap__theme">Drivers' app</span><p class="xz-board__title">Proof of delivery photo</p><div class="xz-board__meta"><span class="xz-badge xz-badge--success">Shipped</span></div></li>
+      </ul>
+    </section>
+    <section class="xz-board__column">
+      <div class="xz-board__head"><h3 id="rm-next">Next<span class="xz-roadmap__when">January to March</span></h3><span class="xz-board__count">2</span></div>
+      <ul class="xz-board__list" data-xz-sortable="roadmap" aria-labelledby="rm-next">
+        <li class="xz-board__card xz-roadmap__card" style="--xz-lane: var(--xz-viz-3)"><span class="xz-roadmap__theme">Warehouse</span><p class="xz-board__title">Scan a whole order in one go</p><div class="xz-board__meta"><span>Planned</span><span class="xz-avatar xz-avatar--xs xz-avatar--round" title="Deepa Kulkarni">DK</span></div></li>
+        <li class="xz-board__card xz-roadmap__card" style="--xz-lane: var(--xz-viz-1)"><span class="xz-roadmap__theme">Tracking</span><p class="xz-board__title">Delivery window to the half hour</p><div class="xz-board__meta"><span>Planned</span><span class="xz-avatar xz-avatar--xs xz-avatar--round" title="Priya Nair">PN</span></div></li>
+      </ul>
+    </section>
+    <section class="xz-board__column">
+      <div class="xz-board__head"><h3 id="rm-later">Later<span class="xz-roadmap__when">After March</span></h3><span class="xz-board__count">2</span></div>
+      <ul class="xz-board__list" data-xz-sortable="roadmap" aria-labelledby="rm-later">
+        <li class="xz-board__card xz-roadmap__card" style="--xz-lane: var(--xz-viz-2)"><span class="xz-roadmap__theme">Payments</span><p class="xz-board__title">Pay for several orders at once</p><div class="xz-board__meta"><span>Idea</span></div></li>
+        <li class="xz-board__card xz-roadmap__card" style="--xz-lane: var(--xz-viz-4)"><span class="xz-roadmap__theme">Drivers' app</span><p class="xz-board__title">Routes that avoid flooded roads</p><div class="xz-board__meta"><span>Idea</span></div></li>
+      </ul>
+    </section>
+  </div>
+</div>
+```
+
+| Class or attribute | What it does |
+| --- | --- |
+| `xz-roadmap` | On an `xz-board` (data pack): columns share the width and scroll sideways on narrow screens. Put `__when` in a column's heading for its time. |
+| `xz-roadmap__card` + `--xz-lane` | On a board card: a stripe and a bar in the theme's colour. Use the chart colours (`var(--xz-viz-1)` to `8`) so themes stay apart in both themes. |
+| `__theme` | The theme's name, with a dot in its colour. |
+| `is-shipped` | Done work: faded and struck through, with its badge. |
+| `xz-roadmap__legend` | A list of the themes, each with `--xz-lane`. |
+
+- **Accessibility:** the theme is always written on the card, not only shown by colour, and each bar is a progress bar with its own label.
+
+---
+
+# Goals and key results
+
+Components › Work. Needs xsenze-work.min.css and xsenze-work.min.js as well as the main files. Page with live previews: https://xsenze-ui.vercel.app/docs/components/goals.html
+
+
+A goal and the measures that show it is being met. Each result says where it started, where it should get to and where it is now; the script fills its bar and words and works out the goal's score, coloured on track (70% and over), at risk or behind. A number field in a result is a check-in: type the new figure and the bar and score move at once.
+
+```html
+<div class="xz-grid" style="width: 100%; align-items: start">
+  <section class="xz-okr xz-col-12 xz-col-lg-6" data-xz-okr aria-labelledby="okr-1">
+    <div class="xz-okr__head">
+      <div class="xz-okr__ring" style="--xz-score: 64%"><span class="xz-okr__score">64%</span></div>
+      <div><h3 class="xz-okr__title" id="okr-1">Make store pickup the easy choice</h3><p class="xz-okr__meta">Oct to Dec 2026 · Owner: Kavitha Reddy</p></div>
+      <span class="xz-okr__state">At risk</span>
+    </div>
+    <ul class="xz-okr__results">
+      <li class="xz-okr__kr" data-start="12" data-target="50" data-value="38" data-unit="stores"><span class="xz-okr__name">Stores with same-day pickup</span><span class="xz-okr__value">38 of 50 stores</span><div class="xz-progress"><div class="xz-progress__bar"></div></div></li>
+      <li class="xz-okr__kr" data-start="9" data-target="4" data-value="6" data-unit="minutes"><span class="xz-okr__name">Wait at the pickup desk</span><span class="xz-okr__value">6 minutes, aiming for 4</span><div class="xz-progress"><div class="xz-progress__bar"></div></div></li>
+      <li class="xz-okr__kr" data-start="1200000" data-target="5000000" data-value="2100000" data-format="inr"><span class="xz-okr__name">Pickup orders each month</span><span class="xz-okr__value">₹21 L of ₹50 L</span><div class="xz-progress"><div class="xz-progress__bar"></div></div></li>
+    </ul>
+  </section>
+  <section class="xz-okr xz-col-12 xz-col-lg-6" data-xz-okr aria-labelledby="okr-2">
+    <div class="xz-okr__head">
+      <div class="xz-okr__ring"><span class="xz-okr__score">0%</span></div>
+      <div><h3 class="xz-okr__title" id="okr-2">Shorter waits in the outpatient wing</h3><p class="xz-okr__meta">This quarter · Owner: Dr. Sameer Joshi</p></div>
+      <span class="xz-okr__state">On track</span>
+    </div>
+    <ul class="xz-okr__results">
+      <li class="xz-okr__kr" data-start="35" data-target="80" data-value="71" data-format="percent"><span class="xz-okr__name">Patients seen within 20 minutes</span><span class="xz-okr__value">71% of 80%</span><div class="xz-progress"><div class="xz-progress__bar"></div></div><label class="xz-okr__checkin">This week <input class="xz-input xz-input--sm xz-okr__input" type="number" min="0" max="100" value="71" aria-label="Patients seen within 20 minutes, this week, in percent"></label></li>
+      <li class="xz-okr__kr" data-start="0" data-target="6" data-value="5" data-unit="counters"><span class="xz-okr__name">Self check-in counters open</span><span class="xz-okr__value">5 of 6 counters</span><div class="xz-progress"><div class="xz-progress__bar"></div></div><label class="xz-okr__checkin">Now <input class="xz-input xz-input--sm xz-okr__input" type="number" min="0" max="6" value="5" aria-label="Self check-in counters open now"></label></li>
+    </ul>
+  </section>
+</div>
+```
+
+| Class or attribute | What it does |
+| --- | --- |
+| `xz-okr` + `data-xz-okr` | One goal. `__head` holds `__ring` (with `__score`), the title (`__title`) and `__meta`, and `__state`. |
+| `__kr` + `data-start` `data-target` `data-value` | One result, with `__name`, `__value` (the words) and an `xz-progress`. A result that should go down starts higher than its target. |
+| `data-format` `data-unit` | `inr` (in lakhs and crores), `percent` (values from 0 to 100) or `number`; the unit is said after the target. |
+| `__checkin` + `__input` | A number field that updates the result as people type. |
+| `data-tone` | Set by the script on the goal and each result: `success`, `warning` or `danger`. Write it yourself to show a goal without the script. |
+| `xz:checkin` | Fires on the goal with `{ result, value, pct }` after a check-in. |
+
+- **Accessibility:** each bar is a progress bar named after its result, the score is said with its state, and the state is written as a word next to the colour.
+
+---
+
+# Milestones
+
+Components › Work. Needs xsenze-work.min.css and xsenze-work.min.js as well as the main files. Page with live previews: https://xsenze-ui.vercel.app/docs/components/milestones.html
+
+
+The points a project has to pass, in order along a line: done ones are filled, the next one is ringed and a late one turns red with its date. On phones it becomes a column. It is an ordered list, so it reads in order without the styles. CSS only.
+
+```html
+<ol class="xz-milestones" aria-label="Clinic fit-out milestones" style="width: 100%">
+  <li class="is-done"><span class="xz-milestones__dot"></span><span class="xz-milestones__name">Site handed over</span><span class="xz-milestones__date">4 Sep</span></li>
+  <li class="is-done"><span class="xz-milestones__dot"></span><span class="xz-milestones__name">Walls and wiring</span><span class="xz-milestones__date">18 Oct</span></li>
+  <li class="is-next is-late"><span class="xz-milestones__dot"></span><span class="xz-milestones__name">Fire safety check</span><span class="xz-milestones__date">Due 28 Nov · 7 days late</span></li>
+  <li><span class="xz-milestones__dot"></span><span class="xz-milestones__name">Equipment in</span><span class="xz-milestones__date">15 Dec</span></li>
+  <li><span class="xz-milestones__dot"></span><span class="xz-milestones__name">Opening day</span><span class="xz-milestones__date">12 Jan</span></li>
+</ol>
+```
+
+| Class or attribute | What it does |
+| --- | --- |
+| `xz-milestones` | On an `ol`. Each `li` holds `__dot`, `__name` and `__date`. |
+| `is-done` `is-next` `is-late` | Passed (filled, and the line on to the next is filled); the next one (ringed); late (red, with the delay in its date). |
+
+- **Accessibility:** say the state in words where it matters, as "7 days late" above; the fill alone is not enough.
+
+---
+
 # UPI payment
 
 Components › India. Needs xsenze-india.min.css and xsenze-india.min.js as well as the main files. Page with live previews: https://xsenze-ui.vercel.app/docs/components/upi.html
@@ -7182,6 +7592,40 @@ Put a `select multiple` in the combobox to choose several items from a long list
 </div>
 ```
 
+## People picker
+
+Use `data-xz-combobox="people"` to choose a person: each option shows an avatar (a picture from `data-avatar`, or their initials) and a line under the name from `data-meta`, such as their team. With `select multiple`, the chosen people show as chips with their avatars. People can search by name as usual.
+
+```html
+<div class="xz-field" style="max-width: 22rem">
+  <label class="xz-label" for="sel-assignee">Assignee</label>
+  <div data-xz-combobox="people" data-empty="Nobody by that name in this team.">
+    <select class="xz-select" id="sel-assignee" name="assignee">
+      <option value="">Search people</option>
+      <option value="kavya" data-meta="Payments · Bengaluru" selected>Kavya Rao</option>
+      <option value="arjun" data-meta="Mobile app · Pune">Arjun Mehta</option>
+      <option value="fatima" data-meta="Design · Mumbai">Fatima Shaikh</option>
+      <option value="rohan" data-meta="Quality · Kolkata">Rohan Das</option>
+      <option value="gurpreet" data-meta="Support · Chandigarh">Gurpreet Kaur</option>
+    </select>
+  </div>
+</div>
+<div class="xz-field" style="max-width: 28rem">
+  <label class="xz-label" for="sel-reviewers">Reviewers</label>
+  <div data-xz-combobox="people" data-empty="Nobody by that name in this team.">
+    <select class="xz-select" id="sel-reviewers" name="reviewers" multiple>
+      <option value="">Add reviewers</option>
+      <option value="kavya" data-meta="Payments" selected>Kavya Rao</option>
+      <option value="arjun" data-meta="Mobile app">Arjun Mehta</option>
+      <option value="fatima" data-meta="Design" selected>Fatima Shaikh</option>
+      <option value="rohan" data-meta="Quality">Rohan Das</option>
+      <option value="gurpreet" data-meta="Support">Gurpreet Kaur</option>
+    </select>
+  </div>
+  <p class="xz-help">Each reviewer gets an email when the work is ready.</p>
+</div>
+```
+
 | Class or attribute | What it does |
 | --- | --- |
 | `xz-select` | Styled native select. Sizes: `xz-select--sm`, `xz-select--lg`. Where the browser allows, its list is styled too, and options can hold icons. |
@@ -7190,6 +7634,7 @@ Put a `select multiple` in the combobox to choose several items from a long list
 | `option value=""` | Its text becomes the combobox placeholder. |
 | `data-empty` | Message shown when nothing matches. |
 | `select multiple` | Inside `data-xz-combobox`: a multi-select, below. |
+| `data-xz-combobox="people"` | A people picker: options show an avatar (`data-avatar` for a picture, or initials) and `data-meta` under the name. |
 | `change` event | Fires on the select when the choice changes. |
 
 ---
@@ -17132,6 +17577,330 @@ Files in a folder with a breadcrumb, who added them, dates and sizes, and a drop
 **Built from** [table](https://xsenze-ui.vercel.app/docs/components/table.html), [file upload](https://xsenze-ui.vercel.app/docs/forms/upload.html), [breadcrumbs](https://xsenze-ui.vercel.app/docs/components/wayfinding.html).
 
 From the [screen library](https://xsenze-ui.vercel.app/templates/screens/work.html). It needs the main files.
+
+---
+
+# Project overview
+
+App screens › Projects and planning. Page with live previews: https://xsenze-ui.vercel.app/docs/screens/project-overview.html
+
+
+One project at a glance: its health and lead, four numbers, the milestones along a line, the risks with their priority and the team with their load.
+
+```html
+<div class="xz-container" style="padding-block: var(--xz-space-8)">
+  <div class="xz-stack xz-gap-6">
+    <div class="xz-page-header">
+      <div>
+        <p class="xz-small xz-text-muted" style="margin: 0">Operations · Project</p>
+        <h1 class="xz-page-header__title">Move the Thane warehouse to Bhiwandi</h1>
+        <p class="xz-page-header__text"><span class="xz-health xz-health--at-risk">At risk</span> · Lead: Deepa Kulkarni · 1 Sep 2026 to 31 Jan 2027</p>
+      </div>
+      <div class="xz-page-header__actions">
+        <button class="xz-btn" type="button"><i data-xz-icon="share-2" data-size="sm"></i>Share</button>
+        <button class="xz-btn xz-btn--primary" type="button"><i data-xz-icon="plus" data-size="sm"></i>Add task</button>
+      </div>
+    </div>
+    <div class="xz-grid">
+      <div class="xz-card xz-col-12 xz-col-sm-6 xz-col-lg-3"><div class="xz-card__body xz-stat"><p class="xz-stat__label">Done</p><p class="xz-stat__value">58%</p><div class="xz-progress xz-progress--sm" role="progressbar" aria-label="Project done" aria-valuenow="58" aria-valuemin="0" aria-valuemax="100" style="--xz-progress: 58%"><div class="xz-progress__bar"></div></div></div></div>
+      <div class="xz-card xz-col-12 xz-col-sm-6 xz-col-lg-3"><div class="xz-card__body xz-stat"><p class="xz-stat__label">Budget used</p><p class="xz-stat__value">₹1.42 Cr</p><p class="xz-stat__meta">of ₹2.1 Cr · 68%</p></div></div>
+      <div class="xz-card xz-col-12 xz-col-sm-6 xz-col-lg-3"><div class="xz-card__body xz-stat"><p class="xz-stat__label">Open tasks</p><p class="xz-stat__value">37</p><p class="xz-stat__meta">6 overdue</p></div></div>
+      <div class="xz-card xz-col-12 xz-col-sm-6 xz-col-lg-3"><div class="xz-card__body xz-stat"><p class="xz-stat__label">Go-live</p><p class="xz-stat__value">57 days</p><p class="xz-stat__meta">31 Jan 2027</p></div></div>
+    </div>
+    <section class="xz-card" aria-labelledby="po-ms"><div class="xz-card__body xz-stack xz-gap-4">
+      <h2 class="xz-h6" id="po-ms" style="margin: 0">Milestones</h2>
+      <ol class="xz-milestones" aria-labelledby="po-ms">
+        <li class="is-done"><span class="xz-milestones__dot"></span><span class="xz-milestones__name">Lease signed</span><span class="xz-milestones__date">12 Sep</span></li>
+        <li class="is-done"><span class="xz-milestones__dot"></span><span class="xz-milestones__name">Racks installed</span><span class="xz-milestones__date">30 Oct</span></li>
+        <li class="is-next is-late"><span class="xz-milestones__dot"></span><span class="xz-milestones__name">Scanners and Wi-Fi</span><span class="xz-milestones__date">Due 1 Dec · 4 days late</span></li>
+        <li><span class="xz-milestones__dot"></span><span class="xz-milestones__name">Stock moved</span><span class="xz-milestones__date">10 Jan</span></li>
+        <li><span class="xz-milestones__dot"></span><span class="xz-milestones__name">Go-live</span><span class="xz-milestones__date">31 Jan</span></li>
+      </ol>
+    </div></section>
+    <div class="xz-grid" style="align-items: start">
+      <section class="xz-card xz-col-12 xz-col-lg-7" aria-labelledby="po-risks"><div class="xz-card__body xz-stack xz-gap-3">
+        <div class="xz-row xz-row--between"><h2 class="xz-h6" id="po-risks" style="margin: 0">Risks</h2><span class="xz-badge xz-badge--count">3</span></div>
+        <ul class="xz-list">
+          <li class="xz-list__item"><div class="xz-list__body"><div class="xz-list__title">Wi-Fi vendor short of access points</div><div class="xz-list__text">Delays scanner set-up by about two weeks. Asked a second vendor for a quote.</div></div><span class="xz-priority xz-priority--high">High</span></li>
+          <li class="xz-list__item"><div class="xz-list__body"><div class="xz-list__title">Monsoon-damaged access road</div><div class="xz-list__text">Trucks over 20 tonnes cannot use it until the council repairs it.</div></div><span class="xz-priority xz-priority--medium">Medium</span></li>
+          <li class="xz-list__item"><div class="xz-list__body"><div class="xz-list__title">Two shift leads leaving in January</div><div class="xz-list__text">Hiring has started; training overlaps the move.</div></div><span class="xz-priority xz-priority--low">Low</span></li>
+        </ul>
+      </div></section>
+      <section class="xz-card xz-col-12 xz-col-lg-5" aria-labelledby="po-team"><div class="xz-card__body xz-stack xz-gap-3">
+        <h2 class="xz-h6" id="po-team" style="margin: 0">Team</h2>
+        <ul class="xz-list">
+          <li class="xz-list__item"><span class="xz-avatar xz-avatar--sm xz-avatar--round" aria-hidden="true">DK</span><div class="xz-list__body"><div class="xz-list__title">Deepa Kulkarni</div><div class="xz-list__text">Project lead</div></div><span class="xz-text-muted xz-small">14 tasks</span></li>
+          <li class="xz-list__item"><span class="xz-avatar xz-avatar--sm xz-avatar--round" aria-hidden="true">IA</span><div class="xz-list__body"><div class="xz-list__title">Irfan Ansari</div><div class="xz-list__text">Facilities</div></div><span class="xz-text-muted xz-small">9 tasks</span></li>
+          <li class="xz-list__item"><span class="xz-avatar xz-avatar--sm xz-avatar--round" aria-hidden="true">LM</span><div class="xz-list__body"><div class="xz-list__title">Lakshmi Menon</div><div class="xz-list__text">IT and scanners</div></div><span class="xz-text-muted xz-small">8 tasks</span></li>
+          <li class="xz-list__item"><span class="xz-avatar xz-avatar--sm xz-avatar--round" aria-hidden="true">HS</span><div class="xz-list__body"><div class="xz-list__title">Harpreet Sandhu</div><div class="xz-list__text">Transport</div></div><span class="xz-text-muted xz-small">6 tasks</span></li>
+        </ul>
+      </div></section>
+    </div>
+  </div>
+</div>
+```
+
+**Built from** [milestones](https://xsenze-ui.vercel.app/docs/components/milestones.html), [health and priority](https://xsenze-ui.vercel.app/docs/components/backlog.html), [stat cards](https://xsenze-ui.vercel.app/docs/components/cards.html), [list rows](https://xsenze-ui.vercel.app/docs/components/list-rows.html).
+
+From the [screen library](https://xsenze-ui.vercel.app/templates/screens/projects.html). It needs the main files, the [data file](https://xsenze-ui.vercel.app/docs/components/board.html) and the [work file](https://xsenze-ui.vercel.app/docs/components/task-panel.html).
+
+---
+
+# Portfolio
+
+App screens › Projects and planning. Page with live previews: https://xsenze-ui.vercel.app/docs/screens/portfolio.html
+
+
+Many projects in one table: each with its health, a progress bar, the budget used against the whole, the opening date and the lead, sorted by any column.
+
+```html
+<div class="xz-container" style="padding-block: var(--xz-space-8)">
+  <div class="xz-stack xz-gap-6">
+    <div class="xz-page-header">
+      <div><h1 class="xz-page-header__title">Store openings 2026</h1><p class="xz-page-header__text">8 projects · ₹9.6 Cr budget · 2 need attention</p></div>
+      <div class="xz-page-header__actions"><button class="xz-btn xz-btn--primary" type="button"><i data-xz-icon="plus" data-size="sm"></i>New project</button></div>
+    </div>
+    <div class="xz-row xz-gap-3" style="flex-wrap: wrap">
+      <span class="xz-health xz-health--on-track">5 on track</span>
+      <span class="xz-health xz-health--at-risk">2 at risk</span>
+      <span class="xz-health xz-health--off-track">1 off track</span>
+    </div>
+    <div class="xz-table-wrap">
+      <table class="xz-table" data-xz-table>
+        <caption class="xz-sr-only">Store opening projects, with health, progress, budget, opening date and lead</caption>
+        <thead><tr><th scope="col" data-xz-sort="text">Store</th><th scope="col" data-xz-sort="text">Health</th><th scope="col" data-xz-sort="number">Progress</th><th scope="col" class="xz-table__num" data-xz-sort="number">Budget used</th><th scope="col" data-xz-sort="date">Opens</th><th scope="col">Lead</th></tr></thead>
+        <tbody>
+          <tr><td><span class="xz-table__primary">Kochi, Lulu Mall</span><span class="xz-table__secondary">2,400 sq ft</span></td><td><span class="xz-health xz-health--on-track">On track</span></td><td data-value="82"><div class="xz-row xz-gap-2"><div class="xz-progress xz-progress--sm" style="--xz-progress: 82%; width: 6rem" role="progressbar" aria-label="Kochi progress" aria-valuenow="82" aria-valuemin="0" aria-valuemax="100"><div class="xz-progress__bar"></div></div><span class="xz-small xz-num">82%</span></div></td><td class="xz-table__num" data-value="9800000">₹98 L <span class="xz-text-muted">of ₹1.2 Cr</span></td><td data-value="2026-12-20">20 Dec 2026</td><td><span class="xz-avatar xz-avatar--xs xz-avatar--round" title="Anil Thomas">AT</span></td></tr>
+          <tr><td><span class="xz-table__primary">Indore, Vijay Nagar</span><span class="xz-table__secondary">1,800 sq ft</span></td><td><span class="xz-health xz-health--at-risk">At risk</span></td><td data-value="54"><div class="xz-row xz-gap-2"><div class="xz-progress xz-progress--sm xz-progress--warning" style="--xz-progress: 54%; width: 6rem" role="progressbar" aria-label="Indore progress" aria-valuenow="54" aria-valuemin="0" aria-valuemax="100"><div class="xz-progress__bar"></div></div><span class="xz-small xz-num">54%</span></div></td><td class="xz-table__num" data-value="8700000">₹87 L <span class="xz-text-muted">of ₹1.1 Cr</span></td><td data-value="2027-01-15">15 Jan 2027</td><td><span class="xz-avatar xz-avatar--xs xz-avatar--round" title="Ritu Agarwal">RA</span></td></tr>
+          <tr><td><span class="xz-table__primary">Guwahati, GS Road</span><span class="xz-table__secondary">2,000 sq ft</span></td><td><span class="xz-health xz-health--off-track">Off track</span></td><td data-value="31"><div class="xz-row xz-gap-2"><div class="xz-progress xz-progress--sm xz-progress--danger" style="--xz-progress: 31%; width: 6rem" role="progressbar" aria-label="Guwahati progress" aria-valuenow="31" aria-valuemin="0" aria-valuemax="100"><div class="xz-progress__bar"></div></div><span class="xz-small xz-num">31%</span></div></td><td class="xz-table__num" data-value="6100000">₹61 L <span class="xz-text-muted">of ₹1 Cr</span></td><td data-value="2027-02-10">10 Feb 2027</td><td><span class="xz-avatar xz-avatar--xs xz-avatar--round" title="Bikash Saikia">BS</span></td></tr>
+          <tr><td><span class="xz-table__primary">Mysuru, Sayyaji Rao Road</span><span class="xz-table__secondary">1,500 sq ft</span></td><td><span class="xz-health xz-health--on-track">On track</span></td><td data-value="67"><div class="xz-row xz-gap-2"><div class="xz-progress xz-progress--sm" style="--xz-progress: 67%; width: 6rem" role="progressbar" aria-label="Mysuru progress" aria-valuenow="67" aria-valuemin="0" aria-valuemax="100"><div class="xz-progress__bar"></div></div><span class="xz-small xz-num">67%</span></div></td><td class="xz-table__num" data-value="5400000">₹54 L <span class="xz-text-muted">of ₹90 L</span></td><td data-value="2027-01-05">5 Jan 2027</td><td><span class="xz-avatar xz-avatar--xs xz-avatar--round" title="Meghana Hegde">MH</span></td></tr>
+          <tr><td><span class="xz-table__primary">Surat, Vesu</span><span class="xz-table__secondary">2,200 sq ft</span></td><td><span class="xz-health xz-health--done">Open</span></td><td data-value="100"><div class="xz-row xz-gap-2"><div class="xz-progress xz-progress--sm xz-progress--success" style="--xz-progress: 100%; width: 6rem" role="progressbar" aria-label="Surat progress" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"><div class="xz-progress__bar"></div></div><span class="xz-small xz-num">100%</span></div></td><td class="xz-table__num" data-value="11500000">₹1.15 Cr <span class="xz-text-muted">of ₹1.2 Cr</span></td><td data-value="2026-11-14">14 Nov 2026</td><td><span class="xz-avatar xz-avatar--xs xz-avatar--round" title="Jignesh Patel">JP</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+```
+
+**Built from** [table](https://xsenze-ui.vercel.app/docs/components/table.html), [health](https://xsenze-ui.vercel.app/docs/components/backlog.html), [progress bars](https://xsenze-ui.vercel.app/docs/components/loading.html), [avatars](https://xsenze-ui.vercel.app/docs/components/avatars.html).
+
+From the [screen library](https://xsenze-ui.vercel.app/templates/screens/projects.html). It needs the main files, the [data file](https://xsenze-ui.vercel.app/docs/components/board.html) and the [work file](https://xsenze-ui.vercel.app/docs/components/task-panel.html).
+
+---
+
+# Company goals
+
+App screens › Projects and planning. Page with live previews: https://xsenze-ui.vercel.app/docs/screens/company-goals.html
+
+
+The goals for a quarter, each with its score and results; the last goal takes weekly check-ins that move its bars as people type.
+
+```html
+<div class="xz-container" style="padding-block: var(--xz-space-8)">
+  <div class="xz-stack xz-gap-6">
+    <div class="xz-page-header">
+      <div><h1 class="xz-page-header__title">Company goals</h1><p class="xz-page-header__text">October to December 2026 · Updated every Friday</p></div>
+      <div class="xz-page-header__actions">
+        <select class="xz-select" aria-label="Quarter" style="width: auto"><option>Oct to Dec 2026</option><option>Jul to Sep 2026</option></select>
+        <button class="xz-btn xz-btn--primary" type="button"><i data-xz-icon="plus" data-size="sm"></i>New goal</button>
+      </div>
+    </div>
+    <div class="xz-grid" style="align-items: start">
+      <section class="xz-okr xz-col-12 xz-col-lg-6" data-xz-okr aria-labelledby="g-1">
+        <div class="xz-okr__head"><div class="xz-okr__ring"><span class="xz-okr__score"></span></div><div><h2 class="xz-okr__title" id="g-1">Win back small restaurants</h2><p class="xz-okr__meta">Sales · Owner: Rajesh Iyer</p></div><span class="xz-okr__state"></span></div>
+        <ul class="xz-okr__results">
+          <li class="xz-okr__kr" data-start="410" data-target="600" data-value="532" data-unit="restaurants"><span class="xz-okr__name">Restaurants ordering every week</span><span class="xz-okr__value"></span><div class="xz-progress"><div class="xz-progress__bar"></div></div></li>
+          <li class="xz-okr__kr" data-start="14" data-target="8" data-value="9" data-format="percent"><span class="xz-okr__name">Restaurants who leave in a month</span><span class="xz-okr__value"></span><div class="xz-progress"><div class="xz-progress__bar"></div></div></li>
+        </ul>
+      </section>
+      <section class="xz-okr xz-col-12 xz-col-lg-6" data-xz-okr aria-labelledby="g-2">
+        <div class="xz-okr__head"><div class="xz-okr__ring"><span class="xz-okr__score"></span></div><div><h2 class="xz-okr__title" id="g-2">Deliver fresh produce faster</h2><p class="xz-okr__meta">Operations · Owner: Sunita Rawat</p></div><span class="xz-okr__state"></span></div>
+        <ul class="xz-okr__results">
+          <li class="xz-okr__kr" data-start="6" data-target="3" data-value="5" data-unit="hours"><span class="xz-okr__name">Farm to kitchen</span><span class="xz-okr__value"></span><div class="xz-progress"><div class="xz-progress__bar"></div></div></li>
+          <li class="xz-okr__kr" data-start="0" data-target="12" data-value="4" data-unit="cold rooms"><span class="xz-okr__name">Cold rooms in the hubs</span><span class="xz-okr__value"></span><div class="xz-progress"><div class="xz-progress__bar"></div></div></li>
+          <li class="xz-okr__kr" data-start="2500000" data-target="1500000" data-value="2200000" data-format="inr"><span class="xz-okr__name">Produce thrown away each month</span><span class="xz-okr__value"></span><div class="xz-progress"><div class="xz-progress__bar"></div></div></li>
+        </ul>
+      </section>
+      <section class="xz-okr xz-col-12 xz-col-lg-6" data-xz-okr aria-labelledby="g-3">
+        <div class="xz-okr__head"><div class="xz-okr__ring"><span class="xz-okr__score"></span></div><div><h2 class="xz-okr__title" id="g-3">Happier delivery partners</h2><p class="xz-okr__meta">People · Owner: Zoya Khan</p></div><span class="xz-okr__state"></span></div>
+        <ul class="xz-okr__results">
+          <li class="xz-okr__kr" data-start="3.6" data-target="4.4" data-value="4.3"><span class="xz-okr__name">Partner rating of the app, out of 5</span><span class="xz-okr__value"></span><div class="xz-progress"><div class="xz-progress__bar"></div></div><label class="xz-okr__checkin">This week <input class="xz-input xz-input--sm xz-okr__input" type="number" step="0.1" min="1" max="5" value="4.3" aria-label="Partner rating this week, out of 5"></label></li>
+          <li class="xz-okr__kr" data-start="0" data-target="100" data-value="88" data-format="percent"><span class="xz-okr__name">Partners paid the same day</span><span class="xz-okr__value"></span><div class="xz-progress"><div class="xz-progress__bar"></div></div><label class="xz-okr__checkin">This week <input class="xz-input xz-input--sm xz-okr__input" type="number" min="0" max="100" value="88" aria-label="Partners paid the same day this week, in percent"></label></li>
+        </ul>
+      </section>
+    </div>
+  </div>
+</div>
+```
+
+**Built from** [goals and key results](https://xsenze-ui.vercel.app/docs/components/goals.html), [select](https://xsenze-ui.vercel.app/docs/forms/select.html).
+
+From the [screen library](https://xsenze-ui.vercel.app/templates/screens/projects.html). It needs the main files, the [data file](https://xsenze-ui.vercel.app/docs/components/board.html) and the [work file](https://xsenze-ui.vercel.app/docs/components/task-panel.html).
+
+---
+
+# Sprint planning
+
+App screens › Projects and planning. Page with live previews: https://xsenze-ui.vercel.app/docs/screens/sprint-planning.html
+
+
+The next sprint and the backlog side by side: drag work into the sprint and its load counts itself again, warning past what the team usually finishes.
+
+```html
+<div class="xz-container" style="padding-block: var(--xz-space-8)">
+  <div class="xz-stack xz-gap-6">
+    <div class="xz-page-header">
+      <div><h1 class="xz-page-header__title">Plan the next sprint</h1><p class="xz-page-header__text">Investing app · Team Orbit · 5 people, 32 points a sprint on average</p></div>
+      <div class="xz-page-header__actions"><button class="xz-btn" type="button">Save draft</button><button class="xz-btn xz-btn--primary" type="button">Start sprint</button></div>
+    </div>
+    <section class="xz-backlog-group" aria-labelledby="sp2-sprint">
+      <div class="xz-backlog-group__head">
+        <h2 id="sp2-sprint">Sprint 22</h2>
+        <span class="xz-text-muted xz-small">8 Dec to 19 Dec · Goal: let people start a SIP in under a minute</span>
+        <div class="xz-capacity" data-xz-sum="#sp2-sprint-list" data-xz-sum-max="32" data-xz-sum-unit="points"><span class="xz-capacity__label">Load</span><span class="xz-capacity__value"></span><span class="xz-capacity__bar"></span></div>
+      </div>
+      <ol class="xz-sortable--rows xz-backlog" id="sp2-sprint-list" data-xz-sortable="invest" aria-labelledby="sp2-sprint" data-empty="Drag work here to plan the sprint">
+        <li data-points="13"><button type="button" data-xz-handle aria-label="Move INV-301"><i data-xz-icon="grip-vertical" data-size="sm"></i></button><span class="xz-backlog__type xz-backlog__type--story" title="Story"><i data-xz-icon="book-open"></i></span><span class="xz-backlog__key">INV-301</span><span class="xz-backlog__title">Start a SIP from the fund page in three steps</span><span class="xz-backlog__facts"><span class="xz-priority xz-priority--high">High</span><span class="xz-points" aria-label="13 points">13</span><span class="xz-avatar xz-avatar--xs xz-avatar--round" title="Tanvi Shah">TS</span></span></li>
+        <li data-points="8"><button type="button" data-xz-handle aria-label="Move INV-305"><i data-xz-icon="grip-vertical" data-size="sm"></i></button><span class="xz-backlog__type xz-backlog__type--story" title="Story"><i data-xz-icon="book-open"></i></span><span class="xz-backlog__key">INV-305</span><span class="xz-backlog__title">UPI mandate for the monthly amount</span><span class="xz-backlog__facts"><span class="xz-priority xz-priority--high">High</span><span class="xz-points" aria-label="8 points">8</span><span class="xz-avatar xz-avatar--xs xz-avatar--round" title="Varun Pillai">VP</span></span></li>
+        <li data-points="3"><button type="button" data-xz-handle aria-label="Move INV-311"><i data-xz-icon="grip-vertical" data-size="sm"></i></button><span class="xz-backlog__type xz-backlog__type--bug" title="Bug"><i data-xz-icon="circle-alert"></i></span><span class="xz-backlog__key">INV-311</span><span class="xz-backlog__title">NAV date shows a day late on weekends</span><span class="xz-backlog__facts"><span class="xz-priority xz-priority--urgent">Urgent</span><span class="xz-points" aria-label="3 points">3</span><span class="xz-avatar xz-avatar--xs xz-avatar--round" title="Neha Bansal">NB</span></span></li>
+      </ol>
+    </section>
+    <section class="xz-backlog-group" aria-labelledby="sp2-backlog">
+      <div class="xz-backlog-group__head">
+        <h2 id="sp2-backlog">Backlog</h2>
+        <div class="xz-capacity" data-xz-sum="#sp2-backlog-list" data-xz-sum-unit="points"><span class="xz-capacity__label">Waiting</span><span class="xz-capacity__value"></span></div>
+      </div>
+      <ol class="xz-sortable--rows xz-backlog" id="sp2-backlog-list" data-xz-sortable="invest" aria-labelledby="sp2-backlog">
+        <li data-points="8"><button type="button" data-xz-handle aria-label="Move INV-288"><i data-xz-icon="grip-vertical" data-size="sm"></i></button><span class="xz-backlog__type xz-backlog__type--story" title="Story"><i data-xz-icon="book-open"></i></span><span class="xz-backlog__key">INV-288</span><span class="xz-backlog__title">Tax statement for the financial year as a PDF</span><span class="xz-backlog__facts"><span class="xz-priority xz-priority--medium">Medium</span><span class="xz-points" aria-label="8 points">8</span><span class="xz-avatar xz-avatar--xs xz-avatar--round" title="Neha Bansal">NB</span></span></li>
+        <li data-points="5"><button type="button" data-xz-handle aria-label="Move INV-296"><i data-xz-icon="grip-vertical" data-size="sm"></i></button><span class="xz-backlog__type xz-backlog__type--task" title="Task"><i data-xz-icon="square-check"></i></span><span class="xz-backlog__key">INV-296</span><span class="xz-backlog__title">Move price alerts to the new message service</span><span class="xz-backlog__facts"><span class="xz-priority xz-priority--low">Low</span><span class="xz-points" aria-label="5 points">5</span><span class="xz-avatar xz-avatar--xs xz-avatar--round" title="Varun Pillai">VP</span></span></li>
+        <li data-points="13"><button type="button" data-xz-handle aria-label="Move INV-299"><i data-xz-icon="grip-vertical" data-size="sm"></i></button><span class="xz-backlog__type xz-backlog__type--story" title="Story"><i data-xz-icon="book-open"></i></span><span class="xz-backlog__key">INV-299</span><span class="xz-backlog__title">Goals: save towards a house or a wedding</span><span class="xz-backlog__facts"><span class="xz-priority xz-priority--medium">Medium</span><span class="xz-points" aria-label="13 points">13</span><span class="xz-avatar xz-avatar--xs xz-avatar--round" title="Tanvi Shah">TS</span></span></li>
+        <li data-points="2"><button type="button" data-xz-handle aria-label="Move INV-314"><i data-xz-icon="grip-vertical" data-size="sm"></i></button><span class="xz-backlog__type xz-backlog__type--bug" title="Bug"><i data-xz-icon="circle-alert"></i></span><span class="xz-backlog__key">INV-314</span><span class="xz-backlog__title">Hindi labels cut off on small phones</span><span class="xz-backlog__facts"><span class="xz-priority xz-priority--medium">Medium</span><span class="xz-points" aria-label="2 points">2</span><span class="xz-avatar xz-avatar--xs xz-avatar--round" title="Omkar Joshi">OJ</span></span></li>
+      </ol>
+    </section>
+  </div>
+</div>
+```
+
+**Built from** [backlog and capacity](https://xsenze-ui.vercel.app/docs/components/backlog.html), [lists in order](https://xsenze-ui.vercel.app/docs/components/board.html).
+
+From the [screen library](https://xsenze-ui.vercel.app/templates/screens/projects.html). It needs the main files, the [data file](https://xsenze-ui.vercel.app/docs/components/board.html) and the [work file](https://xsenze-ui.vercel.app/docs/components/task-panel.html).
+
+---
+
+# Product roadmap
+
+App screens › Projects and planning. Page with live previews: https://xsenze-ui.vercel.app/docs/screens/product-roadmap.html
+
+
+A roadmap by quarter with a column for what has shipped: cards in their theme colours, with progress and a lead, that move between quarters.
+
+```html
+<div class="xz-container" style="padding-block: var(--xz-space-8)">
+  <div class="xz-stack xz-gap-5">
+    <div class="xz-page-header">
+      <div><h1 class="xz-page-header__title">Product roadmap</h1><p class="xz-page-header__text">Hospital records system · Shared with the board on 1 Dec</p></div>
+      <div class="xz-page-header__actions"><button class="xz-btn" type="button"><i data-xz-icon="download" data-size="sm"></i>Export</button><button class="xz-btn xz-btn--primary" type="button"><i data-xz-icon="plus" data-size="sm"></i>Add item</button></div>
+    </div>
+    <ul class="xz-roadmap__legend" aria-label="Themes">
+      <li style="--xz-lane: var(--xz-viz-1)">Patients</li>
+      <li style="--xz-lane: var(--xz-viz-2)">Billing</li>
+      <li style="--xz-lane: var(--xz-viz-3)">Lab</li>
+      <li style="--xz-lane: var(--xz-viz-5)">Compliance</li>
+    </ul>
+    <div class="xz-board xz-roadmap" role="group" aria-label="Roadmap by quarter">
+      <section class="xz-board__column"><div class="xz-board__head"><h2 id="rp-q4">Oct to Dec<span class="xz-roadmap__when">This quarter</span></h2><span class="xz-board__count">3</span></div>
+        <ul class="xz-board__list" data-xz-sortable="hospital-roadmap" aria-labelledby="rp-q4">
+          <li class="xz-board__card xz-roadmap__card" style="--xz-lane: var(--xz-viz-1)"><span class="xz-roadmap__theme">Patients</span><p class="xz-board__title">Discharge summary in Hindi and Marathi</p><div class="xz-progress" role="progressbar" aria-label="Discharge summary progress" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100" style="--xz-progress: 90%"><div class="xz-progress__bar"></div></div><div class="xz-board__meta"><span>90%</span><span class="xz-avatar xz-avatar--xs xz-avatar--round" title="Pooja Deshmukh">PD</span></div></li>
+          <li class="xz-board__card xz-roadmap__card" style="--xz-lane: var(--xz-viz-2)"><span class="xz-roadmap__theme">Billing</span><p class="xz-board__title">Cashless claims with insurers</p><div class="xz-progress" role="progressbar" aria-label="Cashless claims progress" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100" style="--xz-progress: 40%"><div class="xz-progress__bar"></div></div><div class="xz-board__meta"><span>40%</span><span class="xz-avatar xz-avatar--xs xz-avatar--round" title="Manoj Tiwari">MT</span></div></li>
+          <li class="xz-board__card xz-roadmap__card" style="--xz-lane: var(--xz-viz-5)"><span class="xz-roadmap__theme">Compliance</span><p class="xz-board__title">Health ID on every record</p><div class="xz-progress" role="progressbar" aria-label="Health ID progress" aria-valuenow="65" aria-valuemin="0" aria-valuemax="100" style="--xz-progress: 65%"><div class="xz-progress__bar"></div></div><div class="xz-board__meta"><span>65%</span><span class="xz-avatar xz-avatar--xs xz-avatar--round" title="Ayesha Siddiqui">AS</span></div></li>
+        </ul></section>
+      <section class="xz-board__column"><div class="xz-board__head"><h2 id="rp-q1">Jan to Mar<span class="xz-roadmap__when">Next quarter</span></h2><span class="xz-board__count">2</span></div>
+        <ul class="xz-board__list" data-xz-sortable="hospital-roadmap" aria-labelledby="rp-q1">
+          <li class="xz-board__card xz-roadmap__card" style="--xz-lane: var(--xz-viz-3)"><span class="xz-roadmap__theme">Lab</span><p class="xz-board__title">Reports on the patient's phone</p><div class="xz-board__meta"><span>Planned</span></div></li>
+          <li class="xz-board__card xz-roadmap__card" style="--xz-lane: var(--xz-viz-1)"><span class="xz-roadmap__theme">Patients</span><p class="xz-board__title">Book a bed from the emergency desk</p><div class="xz-board__meta"><span>Planned</span></div></li>
+        </ul></section>
+      <section class="xz-board__column"><div class="xz-board__head"><h2 id="rp-q2">Apr to Jun<span class="xz-roadmap__when">Later</span></h2><span class="xz-board__count">1</span></div>
+        <ul class="xz-board__list" data-xz-sortable="hospital-roadmap" aria-labelledby="rp-q2">
+          <li class="xz-board__card xz-roadmap__card" style="--xz-lane: var(--xz-viz-2)"><span class="xz-roadmap__theme">Billing</span><p class="xz-board__title">One bill for a family's visits</p><div class="xz-board__meta"><span>Idea</span></div></li>
+        </ul></section>
+      <section class="xz-board__column"><div class="xz-board__head"><h2 id="rp-done">Shipped<span class="xz-roadmap__when">Since July</span></h2><span class="xz-board__count">1</span></div>
+        <ul class="xz-board__list" data-xz-sortable="hospital-roadmap" aria-labelledby="rp-done">
+          <li class="xz-board__card xz-roadmap__card is-shipped" style="--xz-lane: var(--xz-viz-3)"><span class="xz-roadmap__theme">Lab</span><p class="xz-board__title">Barcode on every sample</p><div class="xz-board__meta"><span class="xz-badge xz-badge--success">Shipped</span></div></li>
+        </ul></section>
+    </div>
+  </div>
+</div>
+```
+
+**Built from** [roadmap](https://xsenze-ui.vercel.app/docs/components/roadmap.html), [board](https://xsenze-ui.vercel.app/docs/components/board.html).
+
+From the [screen library](https://xsenze-ui.vercel.app/templates/screens/projects.html). It needs the main files, the [data file](https://xsenze-ui.vercel.app/docs/components/board.html) and the [work file](https://xsenze-ui.vercel.app/docs/components/task-panel.html).
+
+---
+
+# Task page
+
+App screens › Projects and planning. Page with live previews: https://xsenze-ui.vercel.app/docs/screens/task-page.html
+
+
+A task on a page of its own: the description, sub-tasks, comments and history on the left, and its facts in a column at the side that stays in view.
+
+```html
+<div class="xz-container" style="padding-block: var(--xz-space-8)">
+  <nav aria-label="Breadcrumb" style="margin-block-end: var(--xz-space-4)"><ol class="xz-breadcrumbs"><li><a href="#">Marketing site</a></li><li><a href="#">Board</a></li><li><span aria-current="page">WEB-58</span></li></ol></nav>
+  <article class="xz-task xz-task--page" data-xz-task data-xz-task-me="Ishaan Malhotra">
+    <header class="xz-task__head">
+      <span class="xz-task__key">WEB-58</span>
+      <div class="xz-task__status"><select class="xz-select xz-select--sm" name="status" aria-label="Status"><option>To do</option><option data-tone="info">In progress</option><option data-tone="warning" selected>In review</option><option data-tone="success">Done</option></select></div>
+      <div class="xz-task__actions"><button class="xz-btn xz-btn--ghost xz-btn--icon xz-btn--sm" type="button" aria-label="Copy link to this task" data-xz-tooltip="Copy link"><i data-xz-icon="link" data-size="sm"></i></button></div>
+    </header>
+    <label class="xz-sr-only" for="tk-title">Task title</label>
+    <input class="xz-task__title" id="tk-title" name="title" value="New pricing page for the yoga studio chain">
+    <aside class="xz-task__side" aria-label="Details">
+      <dl class="xz-task__props">
+        <div class="xz-task__prop"><dt>Assignee</dt><dd><div data-xz-combobox="people" style="width: 100%"><select class="xz-select xz-select--sm" name="assignee" aria-label="Assignee"><option value="">Choose a person</option><option data-meta="Design" selected>Sana Mirza</option><option data-meta="Front end">Ishaan Malhotra</option><option data-meta="Copy">Nikhil Rao</option></select></div></dd></div>
+        <div class="xz-task__prop"><dt>Due</dt><dd><input class="xz-input xz-input--sm" type="date" name="due" value="2026-12-09" aria-label="Due date"></dd></div>
+        <div class="xz-task__prop"><dt>Priority</dt><dd><select class="xz-select xz-select--sm" name="priority" aria-label="Priority"><option>Low</option><option selected>Medium</option><option>High</option></select></dd></div>
+        <div class="xz-task__prop"><dt>Points</dt><dd><span class="xz-points" aria-label="5 points">5</span></dd></div>
+        <div class="xz-task__prop"><dt>Labels</dt><dd><span class="xz-badge">Website</span><span class="xz-badge xz-badge--accent">Launch</span></dd></div>
+      </dl>
+    </aside>
+    <section class="xz-task__section" aria-labelledby="tk-desc">
+      <div class="xz-task__section-head"><h2 id="tk-desc">Description</h2></div>
+      <textarea class="xz-textarea" name="description" rows="3" aria-labelledby="tk-desc" data-xz-grow>Three plans (drop-in, monthly, yearly) with the studio near you first. Prices include GST. Link each plan to the sign-up form.</textarea>
+    </section>
+    <section class="xz-task__section" aria-labelledby="tk-sub">
+      <div class="xz-task__section-head"><h2 id="tk-sub">Sub-tasks</h2><span class="xz-task__count"></span></div>
+      <div class="xz-progress xz-progress--sm xz-task__progress"><div class="xz-progress__bar"></div></div>
+      <ul class="xz-task__subtasks">
+        <li><label class="xz-check"><input type="checkbox" name="subtasks[]" value="copy" checked><span>Write the plan names and what each includes</span></label></li>
+        <li><label class="xz-check"><input type="checkbox" name="subtasks[]" value="design" checked><span>Design the three plan cards</span></label></li>
+        <li><label class="xz-check"><input type="checkbox" name="subtasks[]" value="build" checked><span>Build the page</span></label></li>
+        <li><label class="xz-check"><input type="checkbox" name="subtasks[]" value="check"><span>Check prices with the finance team</span></label></li>
+      </ul>
+      <div class="xz-task__add"><input class="xz-input xz-input--sm" type="text" placeholder="Add a sub-task and press Enter" aria-label="New sub-task"></div>
+    </section>
+    <section class="xz-task__section" aria-labelledby="tk-talk">
+      <div class="xz-task__section-head"><h2 id="tk-talk">Comments</h2></div>
+      <ol class="xz-task__comments">
+        <li class="xz-task__note"><span class="xz-avatar xz-avatar--sm xz-avatar--round" aria-hidden="true">SM</span><div><p class="xz-task__note-head"><b>Sana Mirza</b> <time datetime="2026-12-04T16:40">Yesterday, 4:40 pm</time></p><p>Cards are on the preview link. The yearly plan now says how much it saves.</p></div></li>
+      </ol>
+      <form class="xz-task__comment"><textarea class="xz-textarea" rows="2" aria-label="Write a comment" placeholder="Write a comment" data-xz-grow></textarea><div><button class="xz-btn xz-btn--primary xz-btn--sm" type="submit">Comment</button></div></form>
+    </section>
+    <section class="xz-task__section" aria-labelledby="tk-hist">
+      <div class="xz-task__section-head"><h2 id="tk-hist">History</h2></div>
+      <ol class="xz-task__history">
+        <li><span class="xz-avatar xz-avatar--xs xz-avatar--round" aria-hidden="true">SM</span><span><b>Sana Mirza</b> changed <b>Status</b> to <b>In review</b> <time datetime="2026-12-04T16:41">Yesterday</time></span></li>
+        <li><span class="xz-avatar xz-avatar--xs xz-avatar--round" aria-hidden="true">NR</span><span><b>Nikhil Rao</b> created the task <time datetime="2026-11-28T10:00">28 Nov</time></span></li>
+      </ol>
+    </section>
+  </article>
+</div>
+```
+
+**Built from** [task panel](https://xsenze-ui.vercel.app/docs/components/task-panel.html), [people picker](https://xsenze-ui.vercel.app/docs/forms/select.html), [breadcrumbs](https://xsenze-ui.vercel.app/docs/components/wayfinding.html).
+
+From the [screen library](https://xsenze-ui.vercel.app/templates/screens/projects.html). It needs the main files, the [data file](https://xsenze-ui.vercel.app/docs/components/board.html) and the [work file](https://xsenze-ui.vercel.app/docs/components/task-panel.html).
 
 ---
 

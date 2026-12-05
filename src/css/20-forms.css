@@ -236,6 +236,12 @@
 .xz-combobox__chips .xz-chip { min-height: 1.75rem; padding-inline-start: var(--xz-space-2); font-size: var(--xz-font-size-xs); }
 .xz-combobox__search { flex: 1 1 6rem; min-width: 6rem; min-height: 1.75rem; padding: 0 var(--xz-space-1); background: transparent; border: 0; color: inherit; font: inherit; }
 .xz-combobox__search:focus { outline: none; }
+/* People: an avatar beside each name, with their role or team under it. */
+.xz-combobox__person { display: flex; align-items: center; gap: var(--xz-space-2); min-width: 0; }
+.xz-combobox__person > span:last-child { display: grid; min-width: 0; line-height: 1.25; }
+.xz-combobox__person small { color: var(--xz-text-muted); font-size: var(--xz-font-size-xs); font-weight: var(--xz-font-weight-regular, 400); }
+.xz-combobox--people .xz-combobox__option { min-height: 2.75rem; }
+.xz-combobox--people .xz-combobox__chips .xz-chip { gap: var(--xz-space-1); padding-inline-start: 2px; }
 .xz-combobox__search::placeholder { color: var(--xz-text-subtle); opacity: 1; }
 
 @media (pointer: coarse) {

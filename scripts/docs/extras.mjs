@@ -107,7 +107,7 @@ ${sections.join('\n\n')}
 
 // ---------- Markdown copies ----------
 
-const NEEDS = { tools: 'xsenze-tools.min.css and xsenze-tools.min.js', fx: 'xsenze-fx.min.css and xsenze-fx.min.js', charts: 'xsenze-charts.min.js', apps: 'xsenze-apps.min.css and xsenze-apps.min.js', india: 'xsenze-india.min.css and xsenze-india.min.js', data: 'xsenze-data.min.css and xsenze-data.min.js' };
+const NEEDS = { tools: 'xsenze-tools.min.css and xsenze-tools.min.js', fx: 'xsenze-fx.min.css and xsenze-fx.min.js', charts: 'xsenze-charts.min.js', apps: 'xsenze-apps.min.css and xsenze-apps.min.js', india: 'xsenze-india.min.css and xsenze-india.min.js', data: 'xsenze-data.min.css and xsenze-data.min.js', work: 'xsenze-work.min.css and xsenze-work.min.js' };
 const VOID = new Set(['br', 'hr', 'img', 'input', 'meta', 'link', 'source', 'col', 'wbr', 'area', 'track', 'embed']);
 // The elements directly inside a piece of HTML, in order.
 function* children(html) {

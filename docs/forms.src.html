@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="../dist/xsenze-apps.css">
 <link rel="stylesheet" href="../dist/xsenze-india.css">
 <link rel="stylesheet" href="../dist/xsenze-data.css">
+<link rel="stylesheet" href="../dist/xsenze-work.css">
 <link rel="stylesheet" href="../dist/xsenze-tools.css">
 <link rel="stylesheet" href="docs.css">
 <script src="data.generated.js" defer></script>
@@ -19,6 +20,7 @@
 <script src="../dist/xsenze-apps.js" defer></script>
 <script src="../dist/xsenze-india.js" defer></script>
 <script src="../dist/xsenze-data.js" defer></script>
+<script src="../dist/xsenze-work.js" defer></script>
 </head>
 <body class="doc" data-page="forms" data-doc-source>
 <a class="xz-skip-link" href="#main">Skip to content</a>
@@ -370,6 +372,38 @@
     </div>
   </div>
 
+  <h3 id="select--people">People picker</h3>
+  <p>Use <code class="xz-code">data-xz-combobox="people"</code> to choose a person: each option shows an avatar (a picture from <code class="xz-code">data-avatar</code>, or their initials) and a line under the name from <code class="xz-code">data-meta</code>, such as their team. With <code class="xz-code">select multiple</code>, the chosen people show as chips with their avatars. People can search by name as usual.</p>
+  <div class="doc-example" data-layout="stack">
+    <div class="xz-field" style="max-width: 22rem">
+      <label class="xz-label" for="sel-assignee">Assignee</label>
+      <div data-xz-combobox="people" data-empty="Nobody by that name in this team.">
+        <select class="xz-select" id="sel-assignee" name="assignee">
+          <option value="">Search people</option>
+          <option value="kavya" data-meta="Payments · Bengaluru" selected>Kavya Rao</option>
+          <option value="arjun" data-meta="Mobile app · Pune">Arjun Mehta</option>
+          <option value="fatima" data-meta="Design · Mumbai">Fatima Shaikh</option>
+          <option value="rohan" data-meta="Quality · Kolkata">Rohan Das</option>
+          <option value="gurpreet" data-meta="Support · Chandigarh">Gurpreet Kaur</option>
+        </select>
+      </div>
+    </div>
+    <div class="xz-field" style="max-width: 28rem">
+      <label class="xz-label" for="sel-reviewers">Reviewers</label>
+      <div data-xz-combobox="people" data-empty="Nobody by that name in this team.">
+        <select class="xz-select" id="sel-reviewers" name="reviewers" multiple>
+          <option value="">Add reviewers</option>
+          <option value="kavya" data-meta="Payments" selected>Kavya Rao</option>
+          <option value="arjun" data-meta="Mobile app">Arjun Mehta</option>
+          <option value="fatima" data-meta="Design" selected>Fatima Shaikh</option>
+          <option value="rohan" data-meta="Quality">Rohan Das</option>
+          <option value="gurpreet" data-meta="Support">Gurpreet Kaur</option>
+        </select>
+      </div>
+      <p class="xz-help">Each reviewer gets an email when the work is ready.</p>
+    </div>
+  </div>
+
   <div class="doc-table-wrap"><table class="doc-table">
     <thead><tr><th>Class or attribute</th><th>What it does</th></tr></thead>
     <tbody>
@@ -379,6 +413,7 @@
       <tr><td><code>option value=""</code></td><td>Its text becomes the combobox placeholder.</td></tr>
       <tr><td><code>data-empty</code></td><td>Message shown when nothing matches.</td></tr>
       <tr><td><code>select multiple</code></td><td>Inside <code>data-xz-combobox</code>: a multi-select, below.</td></tr>
+      <tr><td><code>data-xz-combobox="people"</code></td><td>A people picker: options show an avatar (<code>data-avatar</code> for a picture, or initials) and <code>data-meta</code> under the name.</td></tr>
       <tr><td><code>change</code> event</td><td>Fires on the select when the choice changes.</td></tr>
     </tbody>
   </table></div>

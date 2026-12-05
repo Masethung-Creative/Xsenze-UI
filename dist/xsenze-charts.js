@@ -498,7 +498,7 @@ var XsenzeCharts = (() => {
     var _a, _b, _c;
     const head = ((_a = table.tHead) == null ? void 0 : _a.rows[0]) || table.rows[0];
     if (!head) return { labels: [], series: [] };
-    const series = Array.from(head.cells).slice(1).map((th, i) => ({ name: th.textContent.trim(), color: th.getAttribute("data-xz-color") || "", as: th.getAttribute("data-xz-type") || "", axis: th.getAttribute("data-xz-axis") || "", format: th.getAttribute("data-xz-chart-format") || "", values: [], i }));
+    const series = Array.from(head.cells).slice(1).map((th, i) => ({ name: th.textContent.trim(), color: th.getAttribute("data-xz-color") || "", as: th.getAttribute("data-xz-type") || "", axis: th.getAttribute("data-xz-axis") || "", format: th.getAttribute("data-xz-chart-format") || "", dashed: th.getAttribute("data-xz-style") === "dashed", values: [], i }));
     const labels = [];
     const totals = [];
     const links = [];
@@ -526,6 +526,7 @@ var XsenzeCharts = (() => {
         as: s.as || s.type || "",
         axis: s.axis || "",
         format: s.format || "",
+        dashed: Boolean(s.dashed) || s.style === "dashed",
         values: labels.map((_, j) => {
           var _a2;
           const v = (_a2 = s.values) == null ? void 0 : _a2[j];
@@ -865,13 +866,13 @@ var XsenzeCharts = (() => {
         }
         layers.forEach(({ s, pts }, k) => {
           var _a3;
-          const dash = cfg.patterns ? ["", "6 4", "2 3", "10 4 2 4", "1 4", "8 3 2 3 2 3"][k % 6] : "";
-          out += `<g class="xz-chart__series" style="--_c:${s.color}">`;
-          for (const run of runs(pts)) out += `<path class="xz-chart__line" pathLength="1" d="${pathOf(run.map((p) => [p.x, p.y]), cfg.curve)}"${dash ? ` style="stroke-dasharray:${dash}"` : ""}/>`;
+          const dash = s.dashed ? "6 5" : cfg.patterns ? ["", "6 4", "2 3", "10 4 2 4", "1 4", "8 3 2 3 2 3"][k % 6] : "";
+          out += `<g class="xz-chart__series${s.dashed ? " is-dashed" : ""}" style="--_c:${s.color}">`;
+          for (const run of runs(pts)) out += `<path class="xz-chart__line${dash ? " is-dashed" : ""}"${dash ? "" : ' pathLength="1"'} d="${pathOf(run.map((p) => [p.x, p.y]), cfg.curve)}"${dash ? ` style="stroke-dasharray:${dash}"` : ""}/>`;
           const showPoints = n <= 31;
           for (const p of pts) {
             if (!p) continue;
-            if (showPoints) out += pointShape(p.x, p.y, cfg.patterns ? k % 4 : 0, "xz-chart__point");
+            if (showPoints && !s.dashed) out += pointShape(p.x, p.y, cfg.patterns ? k % 4 : 0, "xz-chart__point");
             cats[p.i].items.push({ s: s.i, name: s.name, color: s.color, value: p.v, raw: (_a3 = s.raw) == null ? void 0 : _a3[p.i], x: p.x, y: p.y, line: true, fmt: s.format ? formatter(s.format) : null });
           }
           out += "</g>";

@@ -947,6 +947,12 @@ button, input, select, textarea {
 .xz-combobox__chips .xz-chip { min-height: 1.75rem; padding-inline-start: var(--xz-space-2); font-size: var(--xz-font-size-xs); }
 .xz-combobox__search { flex: 1 1 6rem; min-width: 6rem; min-height: 1.75rem; padding: 0 var(--xz-space-1); background: transparent; border: 0; color: inherit; font: inherit; }
 .xz-combobox__search:focus { outline: none; }
+/* People: an avatar beside each name, with their role or team under it. */
+.xz-combobox__person { display: flex; align-items: center; gap: var(--xz-space-2); min-width: 0; }
+.xz-combobox__person > span:last-child { display: grid; min-width: 0; line-height: 1.25; }
+.xz-combobox__person small { color: var(--xz-text-muted); font-size: var(--xz-font-size-xs); font-weight: var(--xz-font-weight-regular, 400); }
+.xz-combobox--people .xz-combobox__option { min-height: 2.75rem; }
+.xz-combobox--people .xz-combobox__chips .xz-chip { gap: var(--xz-space-1); padding-inline-start: 2px; }
 .xz-combobox__search::placeholder { color: var(--xz-text-subtle); opacity: 1; }
 
 @media (pointer: coarse) {
@@ -2191,6 +2197,7 @@ th[aria-sort="descending"] .xz-table__sort::after { content: "↓"; opacity: 1; 
 .xz-chart__grid text, .xz-chart__axis text { fill: var(--xz-text-muted); font-variant-numeric: tabular-nums; }
 .xz-chart__bar { fill: var(--_c); }
 .xz-chart__line { fill: none; stroke: var(--_c); stroke-width: var(--xz-chart-line); stroke-linejoin: round; stroke-linecap: round; }
+.xz-chart__series.is-dashed .xz-chart__line { stroke-width: calc(var(--xz-chart-line) * 0.75); stroke-linecap: butt; opacity: 0.85; }
 .xz-chart__area { fill: var(--_c); fill-opacity: var(--xz-chart-area); stroke: none; }
 .xz-chart__area.is-gradient { fill-opacity: 1; }
 /* Radar: rings of the grid, and one shape per series */
@@ -2257,6 +2264,8 @@ th[aria-sort="descending"] .xz-table__sort::after { content: "↓"; opacity: 1; 
 .xz-chart__svg.is-entering .xz-chart__bar.is-negative { transform-origin: 50% 0; }
 .xz-chart__svg.is-horizontal.is-entering .xz-chart__bar { transform-origin: 0 50%; animation-name: xz-chart-grow-x; }
 .xz-chart__svg.is-entering .xz-chart__line { stroke-dasharray: 1 1; animation: xz-chart-draw var(--xz-duration-reveal) var(--xz-ease-out) both; }
+/* Dashed lines (patterns, ideal and forecast lines) keep their dashes and fade in. */
+.xz-chart__svg.is-entering .xz-chart__line.is-dashed { animation-name: xz-chart-fade; }
 .xz-chart__svg.is-entering :is(.xz-chart__area, .xz-chart__point, .xz-chart__total) { animation: xz-fade-in var(--xz-duration-reveal) var(--xz-ease-out) both; }
 .xz-chart__svg.is-entering :is(.xz-chart__slices, .xz-chart__rings) { transform-box: fill-box; transform-origin: center; animation: xz-chart-pop var(--xz-duration-reveal) var(--xz-ease-out) both; }
 .xz-chart__svg.is-entering .xz-chart__radar { transform-box: view-box; transform-origin: center; animation: xz-chart-spread var(--xz-duration-reveal) var(--xz-ease-out) both; }
@@ -2266,6 +2275,7 @@ th[aria-sort="descending"] .xz-table__sort::after { content: "↓"; opacity: 1; 
 @keyframes xz-chart-draw { from { stroke-dashoffset: 1; } }
 @keyframes xz-chart-pop { from { opacity: 0; transform: scale(0.9) rotate(-8deg); } }
 @keyframes xz-chart-spread { from { opacity: 0; transform: scale(0.4); } }
+@keyframes xz-chart-fade { from { opacity: 0; } }
 
 /* ---- templates ---- */
 /* ---- page header ---- */

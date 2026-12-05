@@ -1,0 +1,34 @@
+/* Health: a dot and a word for how a project is doing. xz-health--on-track, --at-risk, --off-track, --done, --paused. */
+.xz-health { --_c: var(--xz-text-muted); display: inline-flex; align-items: center; gap: var(--xz-space-2); color: var(--xz-text); font-size: var(--xz-font-size-sm); white-space: nowrap; }
+.xz-health::before { content: ""; flex: none; width: 0.625rem; height: 0.625rem; border-radius: 50%; background: var(--_c); box-shadow: 0 0 0 3px color-mix(in srgb, var(--_c) 22%, transparent); }
+.xz-health--on-track { --_c: var(--xz-success); }
+.xz-health--at-risk { --_c: var(--xz-warning); }
+.xz-health--off-track { --_c: var(--xz-danger); }
+.xz-health--done { --_c: var(--xz-info); }
+.xz-health--paused { --_c: var(--xz-text-subtle); color: var(--xz-text-muted); }
+
+/* Milestones: points along a line, done ones filled, the next one ringed, with their dates. Wraps into a column on
+   narrow screens. An ordered list, so it reads in order without the styles. */
+.xz-milestones { --_done: var(--xz-accent); display: grid; grid-auto-columns: minmax(0, 1fr); grid-auto-flow: column; margin: 0; padding: 0; list-style: none; counter-reset: none; }
+.xz-milestones > li { position: relative; display: grid; justify-items: center; gap: var(--xz-space-1); padding: 0 var(--xz-space-1); text-align: center; }
+/* Each point draws the line on to the next one; the line is filled once the point is done. */
+.xz-milestones > li::before { content: ""; position: absolute; inset-block-start: calc(0.5625rem - 1px); inset-inline-start: 50%; width: 100%; height: 2px; background: repeating-linear-gradient(to right, var(--xz-border-strong) 0 4px, transparent 4px 8px); }
+.xz-milestones > li:last-child::before { display: none; }
+.xz-milestones > li.is-done::before { background: var(--_done); }
+.xz-milestones__dot { position: relative; z-index: 1; display: grid; place-items: center; width: 1.125rem; height: 1.125rem; border: 2px solid var(--xz-border-strong); border-radius: 50%; background: var(--xz-surface); }
+.xz-milestones > li.is-done .xz-milestones__dot { border-color: var(--_done); background: var(--_done); }
+.xz-milestones > li.is-done .xz-milestones__dot::after { content: ""; width: 0.375rem; height: 0.25rem; margin-block-start: -2px; border: solid var(--xz-on-accent); border-width: 0 0 2px 2px; rotate: -45deg; }
+.xz-milestones > li.is-next .xz-milestones__dot { border-color: var(--_done); box-shadow: 0 0 0 4px var(--xz-accent-soft); }
+.xz-milestones > li.is-late .xz-milestones__dot { border-color: var(--xz-danger); }
+.xz-milestones__name { font-size: var(--xz-font-size-sm); font-weight: var(--xz-font-weight-semibold); }
+.xz-milestones__date { color: var(--xz-text-muted); font-size: var(--xz-font-size-xs); }
+.xz-milestones > li.is-late .xz-milestones__date { color: var(--xz-danger-text); }
+@media (max-width: 639px) {
+  .xz-milestones { grid-auto-flow: row; gap: var(--xz-space-3); }
+  .xz-milestones > li { grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "dot name" "dot date"; justify-items: start; column-gap: var(--xz-space-3); row-gap: 0; padding: 0; text-align: start; }
+  .xz-milestones__dot { grid-area: dot; align-self: start; margin-block-start: 2px; }
+  .xz-milestones__name { grid-area: name; }
+  .xz-milestones__date { grid-area: date; }
+  .xz-milestones > li::before { inset-block: 1.25rem calc(var(--xz-space-3) * -1 + 2px); inset-inline-start: calc(0.5625rem - 1px); width: 2px; height: auto; background: repeating-linear-gradient(to bottom, var(--xz-border-strong) 0 4px, transparent 4px 8px); }
+  .xz-milestones > li.is-done::before { background: var(--_done); }
+}

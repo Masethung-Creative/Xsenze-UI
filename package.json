@@ -39,6 +39,8 @@
     "./india.css": "./dist/xsenze-india.css",
     "./data": "./dist/xsenze-data.esm.js",
     "./data.css": "./dist/xsenze-data.css",
+    "./work": "./dist/xsenze-work.esm.js",
+    "./work.css": "./dist/xsenze-work.css",
     "./tools": "./dist/xsenze-tools.esm.js",
     "./tools.css": "./dist/xsenze-tools.css",
     "./fx": "./dist/xsenze-fx.esm.js",

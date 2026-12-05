@@ -33,6 +33,10 @@
    "xsenze-data.min.css",
    "xsenze-data.min.js"
   ],
+  "work": [
+   "xsenze-work.min.css",
+   "xsenze-work.min.js"
+  ],
   "icons": [
    "xsenze-icons.min.js"
   ]
@@ -50,7 +54,7 @@
    "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.js"
   ]
  },
- "guide": "# Xsenze skill\n\n> Teaches an AI coding tool to build with the Xsenze UI Kit correctly on the first try: the files, the class and attribute names, tokens, themes and the checks to run.\n\nGive this file to your coding tool before you ask it for a page. Then add a look, a brief or a recipe from the same kit.\n\n## Load the kit\n\n- Every page needs one stylesheet and one script: `xsenze.min.css` and `xsenze.min.js` (with `defer`). Copy the current lines from https://xsenze-ui.vercel.app/docs/getting-started.md.\n- Some parts need an optional pair as well. Each part's page says which: `xsenze-charts` (charts), `xsenze-icons` (any icon beyond the common ones in the main script; see the Icons page), `xsenze-apps` (chat and the AI parts: reasoning, tool steps, citations, approval, AI label and summary; quiz, lesson player, attendance grid, swipe actions, pull to refresh, calendar month view, tree view, rich text editor), `xsenze-india` (PAN, GSTIN, Aadhaar, IFSC and PIN fields, the address with PIN lookup, UPI payment, GST invoice), `xsenze-data` (data grid, board and lists in order, Gantt chart, org chart), `xsenze-tools` (panels, colour, maths, print) or `xsenze-fx` (effects).\n- No build step. Markup added after the page loads starts with `Xsenze.init(root)`.\n\n## Write markup the kit's way\n\n- Look up each part in the index before writing it: https://xsenze-ui.vercel.app/docs/llms.txt. Every link there is a Markdown copy with the part's markup and settings. Copy that markup, then change the words.\n- Classes start with `xz-` and follow block, element, modifier: `xz-card`, `xz-card__body`, `xz-btn--primary`.\n- Behaviour is switched on with `data-xz-` attributes, such as `data-xz-table`, `data-xz-reveal` or `data-xz-theme-toggle`. Do not write your own script for something a part already does.\n- Use real elements: `button` for actions, `a` for links, `label` for every field, `table` for tables. Keep the `aria-` attributes from the part's markup.\n\n## Assistants\n\n- Build an assistant from the kit's AI parts, not your own: `xz-reasoning` for what it thought, `xz-tool-steps` for what it did, `xz-cite` with `xz-sources` for where each fact came from, and `form.xz-approval` before it sends, pays or changes records.\n- For Indian forms and payments use the India pack: `input[data-xz-id=\"pan|gstin|aadhaar|ifsc|pin\"]` rather than your own patterns, `select[data-xz-states]` for the state, `fieldset.xz-address[data-xz-address]` for an address, `section.xz-upi[data-xz-upi]` to take a UPI payment (call `el.xzUpi.set('paid')` only after the server confirms it), and `article.xz-invoice[data-xz-invoice]` for a GST invoice.\n- For data-heavy screens: `div.xz-datagrid[data-xz-datagrid]` around a table for thousands of rows or editing in place (the plain `table[data-xz-table]` for pages of records with filters and bulk actions); `data-xz-sortable` lists, in an `xz-board` for stages, never a drag-only list; `figure.xz-gantt[data-xz-gantt]` with a table of tasks; `ul.xz-org[data-xz-org]` for teams; a `select multiple` in `data-xz-combobox` for several choices; `data-xz-presets` on range date pickers in reports.\n- Prefer what the browser does natively: `xz-textarea--grow` instead of a script that sizes a text box, `data-xz-reveal=\"scroll\"` for content that rises in as the page scrolls, `xz-cq` on a box whose parts should fit its width rather than the screen's. Options in an `xz-select` may hold an icon; keep their words complete on their own.\n- Anything that moves by itself for more than five seconds gets a pause button beside it (`data-xz-pause=\"#id\"`). Use `xz-signup` for an email sign-up, `xz-path` for the steps one thing went through and `xz-radial` for many items in a few groups (both need the data pack). Keep `xz-editorial` for one or two titles a page.\n- Mark anything AI wrote with `xz-ai-label`, and say how fresh it is.\n\n## Colour, type and space\n\n- Never type a colour, size or font into a component. Use the tokens: `var(--xz-text)`, `var(--xz-surface)`, `var(--xz-accent)`, `var(--xz-space-4)`, `var(--xz-radius-surface)`. The list is in https://xsenze-ui.vercel.app/docs/theming.md.\n- Brand colours go in a separate stylesheet after the kit's, with a value for the light and the dark theme for each token you change.\n- Set `data-theme=\"light\"`, `\"dark\"` or `\"auto\"` on `html`. A dark band on a light page is `data-theme=\"dark\"` on that band, with `background: var(--xz-bg)`.\n\n## For India\n\n- Money with `₹` and lakh and crore grouping, dates day first (`DD/MM/YYYY` or `1 Dec 2026`), mobile numbers as `+91` and ten digits. `Xsenze.format` has the helpers.\n- Keep Noto Sans in the font stack when the page has Indian-language text.\n\n## Before you hand the page back\n\n1. Every field has a label, every icon-only button has an `aria-label`, every image has `alt`.\n2. Text keeps 4.5:1 contrast in both themes. Do not put light grey text on white.\n3. The page works at 390px wide with no sideways scroll.\n4. Motion stops with \"reduce motion\": the kit's parts already do, so do not add your own animation without the same check.\n5. Forms post as plain HTML forms: set `action`, `method` and each field's `name`.\n",
+ "guide": "# Xsenze skill\n\n> Teaches an AI coding tool to build with the Xsenze UI Kit correctly on the first try: the files, the class and attribute names, tokens, themes and the checks to run.\n\nGive this file to your coding tool before you ask it for a page. Then add a look, a brief or a recipe from the same kit.\n\n## Load the kit\n\n- Every page needs one stylesheet and one script: `xsenze.min.css` and `xsenze.min.js` (with `defer`). Copy the current lines from https://xsenze-ui.vercel.app/docs/getting-started.md.\n- Some parts need an optional pair as well. Each part's page says which: `xsenze-charts` (charts), `xsenze-icons` (any icon beyond the common ones in the main script; see the Icons page), `xsenze-apps` (chat and the AI parts: reasoning, tool steps, citations, approval, AI label and summary; quiz, lesson player, attendance grid, swipe actions, pull to refresh, calendar month view, tree view, rich text editor), `xsenze-india` (PAN, GSTIN, Aadhaar, IFSC and PIN fields, the address with PIN lookup, UPI payment, GST invoice), `xsenze-data` (data grid, board and lists in order, Gantt chart, org chart), `xsenze-work` (task panel, backlog totals, sprint, roadmap, goals with key results, milestones; it needs the data pack too), `xsenze-tools` (panels, colour, maths, print) or `xsenze-fx` (effects).\n- No build step. Markup added after the page loads starts with `Xsenze.init(root)`.\n\n## Write markup the kit's way\n\n- Look up each part in the index before writing it: https://xsenze-ui.vercel.app/docs/llms.txt. Every link there is a Markdown copy with the part's markup and settings. Copy that markup, then change the words.\n- Classes start with `xz-` and follow block, element, modifier: `xz-card`, `xz-card__body`, `xz-btn--primary`.\n- Behaviour is switched on with `data-xz-` attributes, such as `data-xz-table`, `data-xz-reveal` or `data-xz-theme-toggle`. Do not write your own script for something a part already does.\n- Use real elements: `button` for actions, `a` for links, `label` for every field, `table` for tables. Keep the `aria-` attributes from the part's markup.\n\n## Assistants\n\n- Build an assistant from the kit's AI parts, not your own: `xz-reasoning` for what it thought, `xz-tool-steps` for what it did, `xz-cite` with `xz-sources` for where each fact came from, and `form.xz-approval` before it sends, pays or changes records.\n- For Indian forms and payments use the India pack: `input[data-xz-id=\"pan|gstin|aadhaar|ifsc|pin\"]` rather than your own patterns, `select[data-xz-states]` for the state, `fieldset.xz-address[data-xz-address]` for an address, `section.xz-upi[data-xz-upi]` to take a UPI payment (call `el.xzUpi.set('paid')` only after the server confirms it), and `article.xz-invoice[data-xz-invoice]` for a GST invoice.\n- For data-heavy screens: `div.xz-datagrid[data-xz-datagrid]` around a table for thousands of rows or editing in place (the plain `table[data-xz-table]` for pages of records with filters and bulk actions); `data-xz-sortable` lists, in an `xz-board` for stages, never a drag-only list; `figure.xz-gantt[data-xz-gantt]` with a table of tasks; `ul.xz-org[data-xz-org]` for teams; a `select multiple` in `data-xz-combobox` for several choices; `data-xz-presets` on range date pickers in reports.\n- Prefer what the browser does natively: `xz-textarea--grow` instead of a script that sizes a text box, `data-xz-reveal=\"scroll\"` for content that rises in as the page scrolls, `xz-cq` on a box whose parts should fit its width rather than the screen's. Options in an `xz-select` may hold an icon; keep their words complete on their own.\n- Anything that moves by itself for more than five seconds gets a pause button beside it (`data-xz-pause=\"#id\"`). Use `xz-signup` for an email sign-up, `xz-path` for the steps one thing went through and `xz-radial` for many items in a few groups (both need the data pack). Keep `xz-editorial` for one or two titles a page.\n- For work software, open a task in `xz-task` inside a drawer beside the board, not a new page; total a list's points with `data-xz-sum`; give each goal (`xz-okr`) two to four results people can measure; pick people with `data-xz-combobox=\"people\"`.\n- Mark anything AI wrote with `xz-ai-label`, and say how fresh it is.\n\n## Colour, type and space\n\n- Never type a colour, size or font into a component. Use the tokens: `var(--xz-text)`, `var(--xz-surface)`, `var(--xz-accent)`, `var(--xz-space-4)`, `var(--xz-radius-surface)`. The list is in https://xsenze-ui.vercel.app/docs/theming.md.\n- Brand colours go in a separate stylesheet after the kit's, with a value for the light and the dark theme for each token you change.\n- Set `data-theme=\"light\"`, `\"dark\"` or `\"auto\"` on `html`. A dark band on a light page is `data-theme=\"dark\"` on that band, with `background: var(--xz-bg)`.\n\n## For India\n\n- Money with `₹` and lakh and crore grouping, dates day first (`DD/MM/YYYY` or `1 Dec 2026`), mobile numbers as `+91` and ten digits. `Xsenze.format` has the helpers.\n- Keep Noto Sans in the font stack when the page has Indian-language text.\n\n## Before you hand the page back\n\n1. Every field has a label, every icon-only button has an `aria-label`, every image has `alt`.\n2. Text keeps 4.5:1 contrast in both themes. Do not put light grey text on white.\n3. The page works at 390px wide with no sideways scroll.\n4. Motion stops with \"reduce motion\": the kit's parts already do, so do not add your own animation without the same check.\n5. Forms post as plain HTML forms: set `action`, `method` and each field's `name`.\n",
  "items": [
   {
    "name": "buttons",
@@ -505,7 +509,8 @@
    "family": "Data",
    "description": "Cards in columns to move from stage to stage, such as enquiries from \"To call\" to \"Enrolled\", and lists to put in order, such as the lessons of a course.",
    "needs": [
-    "data"
+    "data",
+    "work"
    ],
    "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/registry/board.json"
   },
@@ -736,6 +741,75 @@
    "description": "A ranked list for a class or a quiz: the top three stand out, each row shows the points as a bar and the change since last week, and the learner's own row is marked.",
    "needs": [],
    "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/registry/leaderboard.json"
+  },
+  {
+   "name": "task-panel",
+   "type": "component",
+   "title": "Task panel",
+   "family": "Work",
+   "description": "One piece of work, with everything about it in one place: its key and status, a title that edits in place, who has it and by when, the description, sub-tasks with their progress, then comments and the history of every change.",
+   "needs": [
+    "work"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/registry/task-panel.json"
+  },
+  {
+   "name": "backlog",
+   "type": "component",
+   "title": "Backlog and sprint planning",
+   "family": "Work",
+   "description": "Work waiting to be done, in order of importance, and the part of it the team takes on next.",
+   "needs": [
+    "data",
+    "work"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/registry/backlog.json"
+  },
+  {
+   "name": "sprint",
+   "type": "component",
+   "title": "Sprint",
+   "family": "Work",
+   "description": "The header of a sprint in progress: its name and dates, its goal, how far through the time it is, what was taken on and what is left, and a burndown chart.",
+   "needs": [
+    "charts",
+    "work"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/registry/sprint.json"
+  },
+  {
+   "name": "roadmap",
+   "type": "component",
+   "title": "Roadmap",
+   "family": "Work",
+   "description": "What a team will build and roughly when: columns for Now, Next and Later (or for quarters), and a card for each piece of work, marked with the colour of its theme, how far along it is and who leads it.",
+   "needs": [
+    "data",
+    "work"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/registry/roadmap.json"
+  },
+  {
+   "name": "goals",
+   "type": "component",
+   "title": "Goals and key results",
+   "family": "Work",
+   "description": "A goal and the measures that show it is being met.",
+   "needs": [
+    "work"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/registry/goals.json"
+  },
+  {
+   "name": "milestones",
+   "type": "component",
+   "title": "Milestones",
+   "family": "Work",
+   "description": "The points a project has to pass, in order along a line: done ones are filled, the next one is ringed and a late one turns red with its date.",
+   "needs": [
+    "work"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/registry/milestones.json"
   },
   {
    "name": "upi",
@@ -2808,6 +2882,74 @@
    "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/registry/file-manager.json"
   },
   {
+   "name": "project-overview",
+   "type": "screen",
+   "title": "Project overview",
+   "family": "Projects and planning",
+   "description": "One project at a glance: its health and lead, four numbers, the milestones along a line, the risks with their priority and the team with their load.",
+   "needs": [
+    "work"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/registry/project-overview.json"
+  },
+  {
+   "name": "portfolio",
+   "type": "screen",
+   "title": "Portfolio",
+   "family": "Projects and planning",
+   "description": "Many projects in one table: each with its health, a progress bar, the budget used against the whole, the opening date and the lead, sorted by any column.",
+   "needs": [
+    "work"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/registry/portfolio.json"
+  },
+  {
+   "name": "company-goals",
+   "type": "screen",
+   "title": "Company goals",
+   "family": "Projects and planning",
+   "description": "The goals for a quarter, each with its score and results; the last goal takes weekly check-ins that move its bars as people type.",
+   "needs": [
+    "work"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/registry/company-goals.json"
+  },
+  {
+   "name": "sprint-planning",
+   "type": "screen",
+   "title": "Sprint planning",
+   "family": "Projects and planning",
+   "description": "The next sprint and the backlog side by side: drag work into the sprint and its load counts itself again, warning past what the team usually finishes.",
+   "needs": [
+    "data",
+    "work"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/registry/sprint-planning.json"
+  },
+  {
+   "name": "product-roadmap",
+   "type": "screen",
+   "title": "Product roadmap",
+   "family": "Projects and planning",
+   "description": "A roadmap by quarter with a column for what has shipped: cards in their theme colours, with progress and a lead, that move between quarters.",
+   "needs": [
+    "data",
+    "work"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/registry/product-roadmap.json"
+  },
+  {
+   "name": "task-page",
+   "type": "screen",
+   "title": "Task page",
+   "family": "Projects and planning",
+   "description": "A task on a page of its own: the description, sub-tasks, comments and history on the left, and its facts in a column at the side that stays in view.",
+   "needs": [
+    "work"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/registry/task-page.json"
+  },
+  {
    "name": "appearance",
    "type": "screen",
    "title": "Appearance panel",
@@ -3045,7 +3187,7 @@
    "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/registry/login.json"
   },
   {
-   "name": "portfolio",
+   "name": "page-portfolio",
    "type": "page",
    "title": "Xsenze Studio · Websites people remember",
    "family": "Templates",
@@ -3053,7 +3195,7 @@
    "needs": [
     "fx"
    ],
-   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/registry/portfolio.json"
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/registry/page-portfolio.json"
   },
   {
    "name": "product",

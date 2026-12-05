@@ -5,7 +5,8 @@
  "family": "Data",
  "description": "Cards in columns to move from stage to stage, such as enquiries from \"To call\" to \"Enrolled\", and lists to put in order, such as the lessons of a course.",
  "needs": [
-  "data"
+  "data",
+  "work"
  ],
  "docs": "https://xsenze-ui.vercel.app/docs/components/board.html",
  "markdown": "https://xsenze-ui.vercel.app/docs/components/board.md",
@@ -24,11 +25,13 @@
  "files": {
   "css": [
    "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.css",
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze-data.min.css"
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze-data.min.css",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze-work.min.css"
   ],
   "js": [
    "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.js",
-   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze-data.min.js"
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze-data.min.js",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze-work.min.js"
   ]
  }
 }

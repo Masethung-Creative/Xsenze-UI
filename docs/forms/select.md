@@ -125,6 +125,40 @@ Put a `select multiple` in the combobox to choose several items from a long list
 </div>
 ```
 
+## People picker
+
+Use `data-xz-combobox="people"` to choose a person: each option shows an avatar (a picture from `data-avatar`, or their initials) and a line under the name from `data-meta`, such as their team. With `select multiple`, the chosen people show as chips with their avatars. People can search by name as usual.
+
+```html
+<div class="xz-field" style="max-width: 22rem">
+  <label class="xz-label" for="sel-assignee">Assignee</label>
+  <div data-xz-combobox="people" data-empty="Nobody by that name in this team.">
+    <select class="xz-select" id="sel-assignee" name="assignee">
+      <option value="">Search people</option>
+      <option value="kavya" data-meta="Payments · Bengaluru" selected>Kavya Rao</option>
+      <option value="arjun" data-meta="Mobile app · Pune">Arjun Mehta</option>
+      <option value="fatima" data-meta="Design · Mumbai">Fatima Shaikh</option>
+      <option value="rohan" data-meta="Quality · Kolkata">Rohan Das</option>
+      <option value="gurpreet" data-meta="Support · Chandigarh">Gurpreet Kaur</option>
+    </select>
+  </div>
+</div>
+<div class="xz-field" style="max-width: 28rem">
+  <label class="xz-label" for="sel-reviewers">Reviewers</label>
+  <div data-xz-combobox="people" data-empty="Nobody by that name in this team.">
+    <select class="xz-select" id="sel-reviewers" name="reviewers" multiple>
+      <option value="">Add reviewers</option>
+      <option value="kavya" data-meta="Payments" selected>Kavya Rao</option>
+      <option value="arjun" data-meta="Mobile app">Arjun Mehta</option>
+      <option value="fatima" data-meta="Design" selected>Fatima Shaikh</option>
+      <option value="rohan" data-meta="Quality">Rohan Das</option>
+      <option value="gurpreet" data-meta="Support">Gurpreet Kaur</option>
+    </select>
+  </div>
+  <p class="xz-help">Each reviewer gets an email when the work is ready.</p>
+</div>
+```
+
 | Class or attribute | What it does |
 | --- | --- |
 | `xz-select` | Styled native select. Sizes: `xz-select--sm`, `xz-select--lg`. Where the browser allows, its list is styled too, and options can hold icons. |
@@ -133,4 +167,5 @@ Put a `select multiple` in the combobox to choose several items from a long list
 | `option value=""` | Its text becomes the combobox placeholder. |
 | `data-empty` | Message shown when nothing matches. |
 | `select multiple` | Inside `data-xz-combobox`: a multi-select, below. |
+| `data-xz-combobox="people"` | A people picker: options show an avatar (`data-avatar` for a picture, or initials) and `data-meta` under the name. |
 | `change` event | Fires on the select when the choice changes. |

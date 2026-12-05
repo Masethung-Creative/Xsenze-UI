@@ -1,0 +1,18 @@
+/* Roadmap: a board (data pack) whose columns are times (Now, Next, Later, or quarters) and whose cards are pieces of
+   work, each marked with its theme's colour (--xz-lane), how far along it is and who leads it. A legend names the
+   themes. Columns share the width; on narrow screens they scroll sideways like any board. */
+.xz-roadmap { gap: var(--xz-space-3); }
+.xz-roadmap > .xz-board__column { flex: 1 0 min(17rem, 85%); background: var(--xz-surface-2); }
+.xz-roadmap__when { display: block; color: var(--xz-text-muted); font-size: var(--xz-font-size-xs); font-weight: var(--xz-font-weight-regular); }
+.xz-roadmap .xz-board__head > :first-child { flex-direction: column; align-items: flex-start; gap: 0; }
+.xz-roadmap__card { --xz-lane: var(--xz-accent); position: relative; padding-inline-start: calc(var(--xz-space-3) + 4px); overflow: hidden; }
+.xz-roadmap__card::before { content: ""; position: absolute; inset-block: 0; inset-inline-start: 0; width: 4px; background: var(--xz-lane); }
+.xz-roadmap__theme { display: inline-flex; align-items: center; gap: var(--xz-space-1); color: var(--xz-text-muted); font-size: var(--xz-font-size-xs); font-weight: var(--xz-font-weight-semibold); letter-spacing: 0.02em; }
+.xz-roadmap__theme::before { content: ""; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--xz-lane); }
+.xz-roadmap__card .xz-progress { height: 0.25rem; }
+.xz-roadmap__card .xz-progress__bar { background: var(--xz-lane); }
+.xz-roadmap__card.is-shipped { opacity: 0.75; }
+.xz-roadmap__card.is-shipped .xz-board__title { text-decoration: line-through; text-decoration-color: var(--xz-text-subtle); }
+.xz-roadmap__legend { display: flex; flex-wrap: wrap; gap: var(--xz-space-2) var(--xz-space-4); margin: 0; padding: 0; list-style: none; color: var(--xz-text-muted); font-size: var(--xz-font-size-sm); }
+.xz-roadmap__legend > li { display: inline-flex; align-items: center; gap: var(--xz-space-2); }
+.xz-roadmap__legend > li::before { content: ""; width: 0.625rem; height: 0.625rem; border-radius: 3px; background: var(--xz-lane); }

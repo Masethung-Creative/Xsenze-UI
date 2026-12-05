@@ -1,0 +1,68 @@
+/* Task panel: a key and status on top, the title as a field, facts in two columns, the description, sub-tasks with
+   their progress, then comments and history. It fits a drawer (one column) and a page (with .xz-task--page, the
+   facts move to a side column from 900px). */
+.xz-task { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--xz-space-5); min-width: 0; color: var(--xz-text); }
+.xz-task__head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--xz-space-2) var(--xz-space-3); }
+.xz-task__key { padding: 2px var(--xz-space-2); border-radius: var(--xz-radius-sm); background: var(--xz-surface-2); color: var(--xz-text-muted); font-family: var(--xz-font-mono); font-size: var(--xz-font-size-xs); }
+.xz-task__actions { display: flex; gap: var(--xz-space-1); margin-inline-start: auto; }
+.xz-task__status .xz-select { min-width: 9rem; border-color: var(--_tone-border, var(--xz-border-strong)); background-color: var(--_tone-soft, var(--xz-surface)); color: var(--_tone-text, var(--xz-text)); font-weight: var(--xz-font-weight-semibold); }
+.xz-task__status[data-tone="success"] { --_tone-soft: var(--xz-success-soft); --_tone-text: var(--xz-success-text); --_tone-border: var(--xz-success-border); }
+.xz-task__status[data-tone="warning"] { --_tone-soft: var(--xz-warning-soft); --_tone-text: var(--xz-warning-text); --_tone-border: var(--xz-warning-border); }
+.xz-task__status[data-tone="danger"] { --_tone-soft: var(--xz-danger-soft); --_tone-text: var(--xz-danger-text); --_tone-border: var(--xz-danger-border); }
+.xz-task__status[data-tone="info"] { --_tone-soft: var(--xz-info-soft); --_tone-text: var(--xz-info-text); --_tone-border: var(--xz-info-border); }
+
+/* The title reads as a heading and edits in place. */
+.xz-task__title { width: 100%; margin: 0; padding: var(--xz-space-1) var(--xz-space-2); margin-inline-start: calc(var(--xz-space-2) * -1); border: 1px solid transparent; border-radius: var(--xz-radius-control); background: transparent; color: var(--xz-text); font-family: var(--xz-font-display); font-size: var(--xz-font-size-xl); font-weight: var(--xz-font-weight-semibold); line-height: 1.3; }
+.xz-task__title:hover { border-color: var(--xz-border); }
+.xz-task__title:focus { border-color: var(--xz-focus); outline: none; box-shadow: 0 0 0 1px var(--xz-focus); background: var(--xz-surface); }
+
+/* Facts: a label column and a value column. */
+.xz-task__props { display: grid; gap: var(--xz-space-1); margin: 0; }
+.xz-task__prop { display: grid; grid-template-columns: minmax(6.5rem, 9rem) minmax(0, 1fr); align-items: center; gap: var(--xz-space-3); min-height: 2.5rem; }
+.xz-task__prop > dt { display: flex; align-items: center; gap: var(--xz-space-2); color: var(--xz-text-muted); font-size: var(--xz-font-size-sm); }
+.xz-task__prop > dt > .xz-icon { flex: none; }
+.xz-task__prop > dd { display: flex; flex-wrap: wrap; align-items: center; gap: var(--xz-space-1); min-width: 0; margin: 0; font-size: var(--xz-font-size-sm); }
+.xz-task__prop :is(.xz-input, .xz-select) { width: 100%; max-width: 18rem; }
+
+/* Sections: a heading row with a count on the right. */
+.xz-task__section { display: grid; gap: var(--xz-space-3); }
+.xz-task__section-head { display: flex; align-items: center; justify-content: space-between; gap: var(--xz-space-3); }
+.xz-task__section-head > :first-child { margin: 0; font-family: var(--xz-font-display); font-size: var(--xz-font-size-md); font-weight: var(--xz-font-weight-semibold); }
+.xz-task__count { color: var(--xz-text-muted); font-size: var(--xz-font-size-sm); font-variant-numeric: tabular-nums; }
+
+/* Sub-tasks: a list of ticks; done ones fade and are struck through. */
+.xz-task__subtasks { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; border: 1px solid var(--xz-border); border-radius: var(--xz-radius-control); background: var(--xz-surface); }
+.xz-task__subtasks > li { display: flex; align-items: center; gap: var(--xz-space-2); min-height: 2.75rem; padding: var(--xz-space-1) var(--xz-space-3); }
+.xz-task__subtasks > li + li { border-block-start: 1px solid var(--xz-border); }
+.xz-task__subtasks > li > .xz-check { flex: 1; min-width: 0; }
+.xz-task__subtasks > li.is-done .xz-check > span { color: var(--xz-text-muted); text-decoration: line-through; text-decoration-color: var(--xz-text-subtle); }
+.xz-task__subtasks > li > :is(.xz-avatar, .xz-badge, time) { flex: none; }
+.xz-task__subtasks time { color: var(--xz-text-muted); font-size: var(--xz-font-size-xs); }
+.xz-task__add { display: flex; gap: var(--xz-space-2); }
+.xz-task__add .xz-input { flex: 1; }
+
+/* Comments and history. */
+.xz-task__comments, .xz-task__history { display: grid; gap: var(--xz-space-4); margin: 0; padding: 0; list-style: none; }
+.xz-task__note { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--xz-space-3); }
+.xz-task__note p { margin: 0; font-size: var(--xz-font-size-sm); }
+.xz-task__note-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--xz-space-2); margin-block-end: 2px !important; }
+.xz-task__note-head time { color: var(--xz-text-muted); font-size: var(--xz-font-size-xs); }
+.xz-task__comment { display: grid; gap: var(--xz-space-2); margin-block-start: var(--xz-space-4); }
+.xz-task__comment > div { display: flex; justify-content: flex-end; gap: var(--xz-space-2); }
+.xz-task__history { gap: var(--xz-space-3); }
+.xz-task__history > li { display: flex; align-items: flex-start; gap: var(--xz-space-2); color: var(--xz-text-muted); font-size: var(--xz-font-size-sm); }
+.xz-task__history > li > .xz-avatar { margin-block-start: 1px; }
+.xz-task__history b { color: var(--xz-text); font-weight: var(--xz-font-weight-semibold); }
+.xz-task__history time { white-space: nowrap; }
+.xz-task__history time::before { content: "· "; }
+
+/* On a page of its own: the facts move to a column at the side. */
+@media (min-width: 900px) {
+  .xz-task--page { grid-template-columns: minmax(0, 1fr) 19rem; align-items: start; column-gap: var(--xz-space-8); }
+  .xz-task--page > :not(.xz-task__side) { grid-column: 1; }
+  .xz-task--page > .xz-task__side { grid-column: 2; grid-row: 1 / span 20; position: sticky; inset-block-start: var(--xz-space-4); display: grid; gap: var(--xz-space-4); padding: var(--xz-space-4); border: 1px solid var(--xz-border); border-radius: var(--xz-radius-surface); background: var(--xz-surface); }
+  .xz-task--page .xz-task__side .xz-task__prop { grid-template-columns: 1fr; gap: var(--xz-space-1); }
+}
+@media (max-width: 479px) {
+  .xz-task__prop { grid-template-columns: 1fr; gap: var(--xz-space-1); }
+}

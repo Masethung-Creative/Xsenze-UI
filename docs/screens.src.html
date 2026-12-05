@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="../dist/xsenze-apps.css">
 <link rel="stylesheet" href="../dist/xsenze-india.css">
 <link rel="stylesheet" href="../dist/xsenze-data.css">
+<link rel="stylesheet" href="../dist/xsenze-work.css">
 <link rel="stylesheet" href="../dist/xsenze-tools.css">
 <link rel="stylesheet" href="../dist/xsenze-fx.css">
 <link rel="stylesheet" href="docs.css">
@@ -21,6 +22,7 @@
 <script src="../dist/xsenze-apps.js" defer></script>
 <script src="../dist/xsenze-india.js" defer></script>
 <script src="../dist/xsenze-data.js" defer></script>
+<script src="../dist/xsenze-work.js" defer></script>
 </head>
 <body class="doc" data-page="screens" data-doc-source>
 <a class="xz-skip-link" href="#main">Skip to content</a>
@@ -333,6 +335,62 @@
   <div class="doc-viewer" data-doc-viewer="fragment" data-template="../templates/screens/work.html" data-section="file-manager" data-title="File manager"></div>
   <p class="doc-built"><strong>Built from</strong> <a class="xz-link" href="components/table.html">table</a>, <a class="xz-link" href="forms/upload.html">file upload</a>, <a class="xz-link" href="components/wayfinding.html">breadcrumbs</a>.</p>
   <p>From the <a class="xz-link" href="../templates/screens/work.html">screen library</a>. It needs the main files.</p>
+</section>
+
+<!-- ================= FAMILY: PROJECTS ================= -->
+<p class="doc-family-label" id="family-projects">Projects and planning</p>
+<!-- ================= PROJECT OVERVIEW ================= -->
+<section class="doc-section" id="project-overview">
+  <h2>Project overview</h2>
+  <p>One project at a glance: its health and lead, four numbers, the milestones along a line, the risks with their priority and the team with their load.</p>
+  <div class="doc-viewer" data-doc-viewer="fragment" data-template="../templates/screens/projects.html" data-section="project-overview" data-title="Project overview"></div>
+  <p class="doc-built"><strong>Built from</strong> <a class="xz-link" href="components/milestones.html">milestones</a>, <a class="xz-link" href="components/backlog.html">health and priority</a>, <a class="xz-link" href="components/cards.html">stat cards</a>, <a class="xz-link" href="components/list-rows.html">list rows</a>.</p>
+  <p>From the <a class="xz-link" href="../templates/screens/projects.html">screen library</a>. It needs the main files, the <a class="xz-link" href="components/board.html">data file</a> and the <a class="xz-link" href="components/task-panel.html">work file</a>.</p>
+</section>
+
+<!-- ================= PORTFOLIO ================= -->
+<section class="doc-section" id="portfolio">
+  <h2>Portfolio</h2>
+  <p>Many projects in one table: each with its health, a progress bar, the budget used against the whole, the opening date and the lead, sorted by any column.</p>
+  <div class="doc-viewer" data-doc-viewer="fragment" data-template="../templates/screens/projects.html" data-section="portfolio" data-title="Portfolio"></div>
+  <p class="doc-built"><strong>Built from</strong> <a class="xz-link" href="components/table.html">table</a>, <a class="xz-link" href="components/backlog.html">health</a>, <a class="xz-link" href="components/loading.html">progress bars</a>, <a class="xz-link" href="components/avatars.html">avatars</a>.</p>
+  <p>From the <a class="xz-link" href="../templates/screens/projects.html">screen library</a>. It needs the main files, the <a class="xz-link" href="components/board.html">data file</a> and the <a class="xz-link" href="components/task-panel.html">work file</a>.</p>
+</section>
+
+<!-- ================= COMPANY GOALS ================= -->
+<section class="doc-section" id="company-goals">
+  <h2>Company goals</h2>
+  <p>The goals for a quarter, each with its score and results; the last goal takes weekly check-ins that move its bars as people type.</p>
+  <div class="doc-viewer" data-doc-viewer="fragment" data-template="../templates/screens/projects.html" data-section="company-goals" data-title="Company goals"></div>
+  <p class="doc-built"><strong>Built from</strong> <a class="xz-link" href="components/goals.html">goals and key results</a>, <a class="xz-link" href="forms/select.html">select</a>.</p>
+  <p>From the <a class="xz-link" href="../templates/screens/projects.html">screen library</a>. It needs the main files, the <a class="xz-link" href="components/board.html">data file</a> and the <a class="xz-link" href="components/task-panel.html">work file</a>.</p>
+</section>
+
+<!-- ================= SPRINT PLANNING ================= -->
+<section class="doc-section" id="sprint-planning">
+  <h2>Sprint planning</h2>
+  <p>The next sprint and the backlog side by side: drag work into the sprint and its load counts itself again, warning past what the team usually finishes.</p>
+  <div class="doc-viewer" data-doc-viewer="fragment" data-template="../templates/screens/projects.html" data-section="sprint-planning" data-title="Sprint planning"></div>
+  <p class="doc-built"><strong>Built from</strong> <a class="xz-link" href="components/backlog.html">backlog and capacity</a>, <a class="xz-link" href="components/board.html">lists in order</a>.</p>
+  <p>From the <a class="xz-link" href="../templates/screens/projects.html">screen library</a>. It needs the main files, the <a class="xz-link" href="components/board.html">data file</a> and the <a class="xz-link" href="components/task-panel.html">work file</a>.</p>
+</section>
+
+<!-- ================= PRODUCT ROADMAP ================= -->
+<section class="doc-section" id="product-roadmap">
+  <h2>Product roadmap</h2>
+  <p>A roadmap by quarter with a column for what has shipped: cards in their theme colours, with progress and a lead, that move between quarters.</p>
+  <div class="doc-viewer" data-doc-viewer="fragment" data-template="../templates/screens/projects.html" data-section="product-roadmap" data-title="Product roadmap"></div>
+  <p class="doc-built"><strong>Built from</strong> <a class="xz-link" href="components/roadmap.html">roadmap</a>, <a class="xz-link" href="components/board.html">board</a>.</p>
+  <p>From the <a class="xz-link" href="../templates/screens/projects.html">screen library</a>. It needs the main files, the <a class="xz-link" href="components/board.html">data file</a> and the <a class="xz-link" href="components/task-panel.html">work file</a>.</p>
+</section>
+
+<!-- ================= TASK PAGE ================= -->
+<section class="doc-section" id="task-page">
+  <h2>Task page</h2>
+  <p>A task on a page of its own: the description, sub-tasks, comments and history on the left, and its facts in a column at the side that stays in view.</p>
+  <div class="doc-viewer" data-doc-viewer="fragment" data-template="../templates/screens/projects.html" data-section="task-page" data-title="Task page"></div>
+  <p class="doc-built"><strong>Built from</strong> <a class="xz-link" href="components/task-panel.html">task panel</a>, <a class="xz-link" href="forms/select.html">people picker</a>, <a class="xz-link" href="components/wayfinding.html">breadcrumbs</a>.</p>
+  <p>From the <a class="xz-link" href="../templates/screens/projects.html">screen library</a>. It needs the main files, the <a class="xz-link" href="components/board.html">data file</a> and the <a class="xz-link" href="components/task-panel.html">work file</a>.</p>
 </section>
 
 <!-- ================= FAMILY: SETTINGS AND ADMIN ================= -->

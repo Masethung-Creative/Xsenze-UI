@@ -315,7 +315,11 @@ function initComboboxes(root) {
     box.xzReady = true;
     box.classList.add('xz-combobox');
     const multi = select.multiple;
-    const options = $$('option', select).filter((o) => o.value !== '').map((o) => ({ value: o.value, label: o.textContent.trim(), opt: o }));
+    const options = $$('option', select).filter((o) => o.value !== '').map((o) => ({ value: o.value, label: o.textContent.trim(), opt: o, meta: o.getAttribute('data-meta') || '', pic: o.getAttribute('data-avatar') || '' }));
+    // People: data-xz-combobox="people" shows each option with an avatar (data-avatar, or initials) and data-meta.
+    const people = box.getAttribute('data-xz-combobox') === 'people';
+    if (people) box.classList.add('xz-combobox--people');
+    const face = (o, size) => `<span class="xz-avatar xz-avatar--${size} xz-avatar--round" aria-hidden="true">${o.pic ? `<img src="${esc(o.pic)}" alt="">` : esc(o.label.split(/\s+/).slice(0, 2).map((w) => w[0] || '').join('').toUpperCase())}</span>`;
     const picked = (o) => (multi ? o.opt.selected : o.value === select.value);
     const placeholder = $('option[value=""]', select)?.textContent.trim() || box.getAttribute('data-placeholder') || 'Search';
     const input = document.createElement('input');
@@ -366,7 +370,7 @@ function initComboboxes(root) {
     const drawChips = () => {
       if (!multi) return;
       const on = options.filter(picked);
-      chips.innerHTML = on.map((o) => `<li><span class="xz-chip">${esc(o.label)}<button type="button" class="xz-chip__remove" data-value="${esc(o.value)}" aria-label="Remove ${esc(o.label)}">${icon('x', { size: 'xs' })}</button></span></li>`).join('');
+      chips.innerHTML = on.map((o) => `<li><span class="xz-chip">${people ? face(o, 'xs') : ''}${esc(o.label)}<button type="button" class="xz-chip__remove" data-value="${esc(o.value)}" aria-label="Remove ${esc(o.label)}">${icon('x', { size: 'xs' })}</button></span></li>`).join('');
       input.placeholder = on.length ? '' : placeholder;
     };
     drawChips();
@@ -384,6 +388,7 @@ function initComboboxes(root) {
       }
       shown.forEach((o, i) => {
         const li = Object.assign(document.createElement('li'), { className: 'xz-combobox__option', textContent: o.label, id: `${list.id}-${i}` });
+        if (people) li.innerHTML = `<span class="xz-combobox__person">${face(o, 'sm')}<span><span>${esc(o.label)}</span>${o.meta ? `<small>${esc(o.meta)}</small>` : ''}</span></span>`;
         li.setAttribute('role', 'option');
         li.setAttribute('aria-selected', String(picked(o)));
         li.addEventListener('mousedown', (e) => {
