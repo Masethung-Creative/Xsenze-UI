@@ -59,7 +59,7 @@ export function buildCatalog(root, splits, urls, version, icons, sources = {}) {
     if ([...used].some((c) => apps.has(c)) || attrs(/data-xz-(?:chat|prompt|quiz|calendar|tree|editor|lesson|attendance|swipe|pull|approval)\b/)) out.push('apps');
     if ([...used].some((c) => india.has(c)) || attrs(/data-xz-(?:id|address|states|upi|invoice)\b/)) out.push('india');
     if ([...used].some((c) => dataSet.has(c)) || attrs(/data-xz-(?:datagrid|sortable|gantt|org|path|radial)\b/)) out.push('data');
-    if ([...used].some((c) => workSet.has(c)) || attrs(/data-xz-(?:task|sum|okr|timesheet|tracker|permissions|chain|mention|activity|vote|presence)\b/)) out.push('work');
+    if ([...used].some((c) => workSet.has(c)) || attrs(/data-xz-(?:task|sum|okr|timesheet|tracker|permissions|chain|mention|activity|vote|presence|import|widgets)\b/)) out.push('work');
     return out;
   };
   const cut = (tpl, sec) => {

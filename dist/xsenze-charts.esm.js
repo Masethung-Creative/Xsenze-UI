@@ -539,7 +539,7 @@ function chart(el, options = {}) {
   return el.xzChart;
 }
 function create(fig, options) {
-  var _a, _b, _c, _d, _e, _f, _g, _h, _i, _j, _k, _l;
+  var _a, _b, _c, _d, _e, _f, _g, _h, _i, _j, _k, _l, _m, _n;
   fig.classList.add("xz-chart");
   const id = nextId("chart");
   const attr = (n) => fig.getAttribute(`data-xz-chart-${n}`);
@@ -565,7 +565,13 @@ function create(fig, options) {
     zero: (_h = options.zero) != null ? _h : type === "bar" || type === "area" || attr("zero") !== "false",
     min: (_i = options.min) != null ? _i : attr("min") !== null ? Number(attr("min")) : null,
     max: (_j = options.max) != null ? _j : attr("max") !== null ? Number(attr("max")) : null,
-    empty: options.empty || attr("empty") || "No data to show yet."
+    empty: options.empty || attr("empty") || "No data to show yet.",
+    // The last n categories are a forecast: a shaded stretch, dashed lines and paler bars.
+    forecast: Math.max(0, Math.floor(Number((_k = options.forecast) != null ? _k : attr("forecast")) || 0)),
+    forecastLabel: options.forecastLabel || attr("forecast-label") || "Forecast",
+    // A line across the plot at one value, such as a monthly target.
+    target: (_l = options.target) != null ? _l : attr("target") !== null && attr("target") !== "" ? parseValue(attr("target")) : null,
+    targetLabel: options.targetLabel || attr("target-label") || "Target"
   };
   const fmtName = options.format || attr("format") || "number";
   const fmt = formatter(fmtName);
@@ -623,11 +629,11 @@ function create(fig, options) {
   const hidden = /* @__PURE__ */ new Set();
   let geom = null;
   let active = null;
-  const keys = () => cfg.more ? [] : cfg.round ? sliceList().map((s) => ({ name: s.label, color: s.color, key: s.key })) : data.series.map((s, i) => ({ name: s.name, color: s.color, key: i }));
+  const keys = () => cfg.more ? [] : cfg.round ? sliceList().map((s) => ({ name: s.label, color: s.color, key: s.key })) : data.series.map((s, i) => ({ name: s.name, color: s.color, key: i, ghost: (s.as === "budget" || s.as === "target") && !cfg.round }));
   const drawLegend = () => {
     const list = keys();
     legend.hidden = !cfg.legend || list.length < 2;
-    legend.innerHTML = list.map((k, n) => `<button type="button" class="xz-chart__key" data-key="${k.key}" aria-pressed="${!hidden.has(k.key)}"><i class="xz-chart__swatch${cfg.patterns ? ` xz-chart__swatch--p${n % 6}` : ""}" style="--_c:${k.color}"></i>${esc(k.name)}</button>`).join("");
+    legend.innerHTML = list.map((k, n) => `<button type="button" class="xz-chart__key" data-key="${k.key}" aria-pressed="${!hidden.has(k.key)}"><i class="xz-chart__swatch${k.ghost ? " xz-chart__swatch--ghost" : cfg.patterns ? ` xz-chart__swatch--p${n % 6}` : ""}" style="--_c:${k.color}"></i>${esc(k.name)}</button>`).join("");
   };
   legend.addEventListener("click", (e) => {
     const b = e.target.closest(".xz-chart__key");
@@ -695,7 +701,8 @@ function create(fig, options) {
     if (cfg.more) return `${name}. ${type} chart, ${(geom == null ? void 0 : geom.what) || ""}. Use the arrow keys to read each value.`;
     const kind = cfg.round || type === "radar" ? `${type} chart` : `${cfg.horizontal ? "horizontal " : ""}${cfg.expand ? "100% stacked " : cfg.stacked ? "stacked " : ""}${type} chart`;
     const what = cfg.round ? `${sliceList().length} ${type === "radial" ? "rings" : "parts"}` : `${data.labels.length} points, ${data.series.length} series`;
-    return `${name}. ${kind}, ${what}. Use the arrow keys to read each value.`;
+    const extra = cfg.round ? "" : `${cfg.target != null && !cfg.expand ? ` ${cfg.targetLabel} ${fmt(cfg.target)}.` : ""}${cfg.forecast ? ` The last ${Math.min(cfg.forecast, data.labels.length - 1)} are a ${cfg.forecastLabel.toLowerCase()}.` : ""}`;
+    return `${name}. ${kind}, ${what}.${extra} Use the arrow keys to read each value.`;
   }
   function drawCartesian(W, H, visible, font, radius) {
     var _a2;
@@ -718,6 +725,10 @@ function create(fig, options) {
         let neg = 0;
         for (const s of main) {
           const v = (_a2 = s.values[i]) != null ? _a2 : 0;
+          if (s.as === "budget" || s.as === "target") {
+            hi = Math.max(hi, v);
+            continue;
+          }
           if (v >= 0) pos += v;
           else neg += v;
         }
@@ -734,6 +745,11 @@ function create(fig, options) {
     const endVals = ends.flatMap((s) => s.values).filter((v) => v != null);
     const sc2 = endVals.length ? scaleOf(Math.min(...endVals), Math.max(...endVals), { count: Math.max(3, Math.min(6, Math.floor(H / 56))), zero: true }) : null;
     const fmt2 = sc2 ? formatter(ends[0].format || fmtName, { axis: true }) : null;
+    const target = cfg.target != null && Number.isFinite(cfg.target) && !cfg.expand ? cfg.target : null;
+    if (target != null) {
+      lo = Math.min(lo, target);
+      hi = Math.max(hi, target);
+    }
     if (cfg.min != null) lo = cfg.min;
     if (cfg.max != null) hi = cfg.max;
     if (cfg.expand) [lo, hi] = [0, 1];
@@ -779,13 +795,37 @@ function create(fig, options) {
       else out += `<text x="${round(center(i))}" y="${H - 6}" text-anchor="middle">${esc(l)}</text>`;
     });
     out += "</g>";
-    const cats = data.labels.map((label, i) => ({ label, i, at: center(i), band: [bandStart(i), bandStart(i) + band], items: [] }));
+    const fc = Math.min(cfg.forecast, n - 1);
+    const fStart = fc > 0 ? n - fc : n;
+    if (fc > 0) {
+      const a = bandStart(fStart);
+      const label = esc(cfg.forecastLabel);
+      out += cfg.horizontal ? `<g class="xz-chart__forecast" aria-hidden="true"><rect x="${x0}" y="${round(a)}" width="${round(x1 - x0)}" height="${round((cfg.horizontal ? y1 : x1) - a)}"/><text x="${round(x1 - 4)}" y="${round(a + 12)}" text-anchor="end">${label}</text></g>` : `<g class="xz-chart__forecast" aria-hidden="true"><rect x="${round(a)}" y="${y0}" width="${round(x1 - a)}" height="${y1 - y0}"/><text x="${round(a + 6)}" y="${y0 + 12}">${label}</text></g>`;
+    }
+    const cats = data.labels.map((label, i) => ({ label, i, at: center(i), band: [bandStart(i), bandStart(i) + band], items: [], forecast: i >= fStart }));
     if (cfg.type === "bar" || combo) {
-      const bars = combo ? visible.filter((s) => s.as !== "line") : visible;
-      const inner = band * 0.72;
+      const all = combo ? visible.filter((s) => s.as !== "line") : visible;
+      const budgets = all.filter((s) => s.as === "budget" || s.as === "target");
+      const bars = all.filter((s) => s.as !== "budget" && s.as !== "target");
+      const inner = band * (budgets.length ? 0.8 : 0.72);
+      budgets.forEach((s) => {
+        out += `<g class="xz-chart__series is-budget" style="--_c:${s.color}">`;
+        s.values.forEach((v, i) => {
+          if (v == null) return;
+          const a = val(0);
+          const b = val(v);
+          const start = bandStart(i) + (band - inner) / 2;
+          const shape = cfg.horizontal ? barPath(Math.min(a, b), start, Math.abs(b - a), inner, 0, "", true) : barPath(start, Math.min(a, b), inner, Math.abs(b - a), 0, "", false);
+          out += `<path class="xz-chart__budget" d="${shape}"/>`;
+          cats[i].items.push({ s: s.i, name: s.name, color: s.color, value: v, x: cfg.horizontal ? Math.max(a, b) : start + inner / 2, y: cfg.horizontal ? start + inner / 2 : Math.min(a, b), budget: true });
+        });
+        out += "</g>";
+      });
+      const plan = budgets[0];
       const groups = cfg.stacked ? 1 : bars.length;
       const gap = groups > 1 ? Math.min(4, inner * 0.08) : 0;
-      const bw = Math.max(1, (inner - gap * (groups - 1)) / groups);
+      const fill = budgets.length ? inner * 0.56 : inner;
+      const bw = Math.max(1, (fill - gap * (groups - 1)) / groups);
       const pos = new Array(n).fill(0);
       const neg = new Array(n).fill(0);
       bars.forEach((s, k) => {
@@ -801,11 +841,18 @@ function create(fig, options) {
           }
           const a = val(from);
           const b = val(from + v);
-          const start = bandStart(i) + (band - inner) / 2 + (cfg.stacked ? 0 : k * (bw + gap));
+          const start = bandStart(i) + (band - fill) / 2 + (cfg.stacked ? 0 : k * (bw + gap));
           const r2 = Math.min(radius, bw / 2, Math.abs(b - a) / 2);
           const shape = cfg.horizontal ? barPath(Math.min(a, b), start, Math.abs(b - a), bw, r2, v >= 0 ? "end" : "start", true) : barPath(start, Math.min(a, b), bw, Math.abs(b - a), r2, v >= 0 ? "top" : "bottom", false);
           const neg_ = v < 0 ? " is-negative" : "";
-          out += `<path class="xz-chart__bar${neg_}" d="${shape}" style="fill:${fillOf(s.color, visible.indexOf(s))}"/>`;
+          const limit = plan == null ? void 0 : plan.values[i];
+          const spend = (plan == null ? void 0 : plan.as) === "budget";
+          const over = spend && bars.length === 1 && limit != null && v > limit;
+          if (plan && bars.length === 1 && limit != null) {
+            const what = plan.name.toLowerCase();
+            cats[i].note = spend ? v > limit ? `${fmt(v - limit)} over ${what}` : `${fmt(limit - v)} left of ${what}` : v >= limit ? `${fmt(v - limit)} above ${what}` : `${fmt(limit - v)} short of ${what}`;
+          }
+          out += `<path class="xz-chart__bar${neg_}${over ? " is-over" : ""}${i >= fStart ? " is-forecast" : ""}" d="${shape}" style="fill:${over ? "var(--xz-danger)" : fillOf(s.color, visible.indexOf(s))}"/>`;
           if (cfg.showValues && !cfg.stacked) {
             const label = esc(axisFmt(v));
             out += cfg.horizontal ? `<text class="xz-chart__value" x="${round(Math.max(a, b) + 6)}" y="${round(start + bw / 2)}" dominant-baseline="middle">${label}</text>` : `<text class="xz-chart__value" x="${round(start + bw / 2)}" y="${round(Math.min(a, b) - 6)}" text-anchor="middle">${label}</text>`;
@@ -831,10 +878,14 @@ function create(fig, options) {
       if (cfg.type === "area") {
         if (cfg.gradient) out += `<defs>${layers.map(({ s }, k) => `<linearGradient id="${id}-g${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:${s.color};stop-opacity:var(--xz-chart-fade)"/><stop offset="1" style="stop-color:${s.color};stop-opacity:0"/></linearGradient>`).join("")}</defs>`;
         layers.forEach(({ s, pts }, k) => {
-          for (const run of runs(pts)) {
-            const top = pathOf(run.map((p) => [p.x, p.y]), cfg.curve);
-            const bottom = pathOf(run.map((p) => [p.x, p.base]).reverse(), cfg.curve).replace(/^M/, "L");
-            out += `<path class="xz-chart__area${cfg.gradient ? " is-gradient" : ""}" d="${top}${bottom}Z" style="--_c:${s.color}${cfg.gradient ? `;fill:url(#${id}-g${k})` : ""}"/>`;
+          for (const whole of runs(pts)) {
+            const parts = fc > 0 ? [whole.filter((p) => p.i < fStart), whole.filter((p) => p.i >= fStart - 1)] : [whole];
+            parts.forEach((run, f) => {
+              if (run.length < 2) return;
+              const top = pathOf(run.map((p) => [p.x, p.y]), cfg.curve);
+              const bottom = pathOf(run.map((p) => [p.x, p.base]).reverse(), cfg.curve).replace(/^M/, "L");
+              out += `<path class="xz-chart__area${cfg.gradient ? " is-gradient" : ""}${f ? " is-forecast" : ""}" d="${top}${bottom}Z" style="--_c:${s.color}${cfg.gradient ? `;fill:url(#${id}-g${k})` : ""}"/>`;
+            });
           }
         });
       }
@@ -842,15 +893,25 @@ function create(fig, options) {
         var _a3;
         const dash = s.dashed ? "6 5" : cfg.patterns ? ["", "6 4", "2 3", "10 4 2 4", "1 4", "8 3 2 3 2 3"][k % 6] : "";
         out += `<g class="xz-chart__series${s.dashed ? " is-dashed" : ""}" style="--_c:${s.color}">`;
-        for (const run of runs(pts)) out += `<path class="xz-chart__line${dash ? " is-dashed" : ""}"${dash ? "" : ' pathLength="1"'} d="${pathOf(run.map((p) => [p.x, p.y]), cfg.curve)}"${dash ? ` style="stroke-dasharray:${dash}"` : ""}/>`;
+        for (const run of runs(pts)) {
+          const real = fc > 0 && !s.dashed ? run.filter((p) => p.i < fStart) : run;
+          const ahead = fc > 0 && !s.dashed ? run.filter((p) => p.i >= fStart - 1) : [];
+          if (real.length > 1) out += `<path class="xz-chart__line${dash ? " is-dashed" : ""}"${dash ? "" : ' pathLength="1"'} d="${pathOf(real.map((p) => [p.x, p.y]), cfg.curve)}"${dash ? ` style="stroke-dasharray:${dash}"` : ""}/>`;
+          if (ahead.length > 1) out += `<path class="xz-chart__line is-dashed is-forecast" d="${pathOf(ahead.map((p) => [p.x, p.y]), cfg.curve)}" style="stroke-dasharray:6 5"/>`;
+        }
         const showPoints = n <= 31;
         for (const p of pts) {
           if (!p) continue;
-          if (showPoints && !s.dashed) out += pointShape(p.x, p.y, cfg.patterns ? k % 4 : 0, "xz-chart__point");
+          if (showPoints && !s.dashed) out += pointShape(p.x, p.y, cfg.patterns ? k % 4 : 0, `xz-chart__point${p.i >= fStart ? " is-forecast" : ""}`);
           cats[p.i].items.push({ s: s.i, name: s.name, color: s.color, value: p.v, raw: (_a3 = s.raw) == null ? void 0 : _a3[p.i], x: p.x, y: p.y, line: true, fmt: s.format ? formatter(s.format) : null });
         }
         out += "</g>";
       });
+    }
+    if (target != null) {
+      const p = round(val(target));
+      const label = esc(`${cfg.targetLabel} ${axisFmt(target)}`);
+      out += cfg.horizontal ? `<g class="xz-chart__target" aria-hidden="true"><line x1="${p}" x2="${p}" y1="${y0}" y2="${y1}"/><text x="${p + 4}" y="${y0 + 10}">${label}</text></g>` : `<g class="xz-chart__target" aria-hidden="true"><line x1="${x0}" x2="${x1}" y1="${p}" y2="${p}"/><text x="${x1 - 2}" y="${p - 6}" text-anchor="end">${label}</text></g>`;
     }
     out += '<g class="xz-chart__focus" aria-hidden="true"></g>';
     geom = { kind: "cartesian", cats, x0, x1, y0, y1, horizontal: cfg.horizontal, total: cfg.stacked };
@@ -999,13 +1060,14 @@ function create(fig, options) {
         var _a3;
         return (it.fmt || fmt)((_a3 = it.raw) != null ? _a3 : it.value) + (it.raw != null ? ` \xB7 ${pct(it.value)}` : "");
       };
-      html = `<div class="xz-chart-tip__title">${esc(c.label)}</div>${items.map((it) => `<div class="xz-chart-tip__row${pick && pick.s !== it.s ? " is-quiet" : ""}"><i style="--_c:${it.color}"></i><span>${esc(it.name)}</span><b>${esc(shown(it))}</b></div>`).join("")}`;
-      if (geom.total && items.length > 1) html += `<div class="xz-chart-tip__meta">Total ${esc(fmt(items.reduce((t2, it) => {
+      html = `<div class="xz-chart-tip__title">${esc(c.label)}${c.forecast ? ` \xB7 ${esc(cfg.forecastLabel.toLowerCase())}` : ""}</div>${items.map((it) => `<div class="xz-chart-tip__row${pick && pick.s !== it.s ? " is-quiet" : ""}"><i style="--_c:${it.color}"></i><span>${esc(it.name)}</span><b>${esc(shown(it))}</b></div>`).join("")}`;
+      if (geom.total && items.length > 1) html += `<div class="xz-chart-tip__meta">Total ${esc(fmt(items.filter((it) => !it.budget).reduce((t2, it) => {
         var _a3;
         return t2 + ((_a3 = it.raw) != null ? _a3 : it.value);
       }, 0)))}</div>`;
+      if (c.note) html += `<div class="xz-chart-tip__meta">${esc(c.note)}</div>`;
       const read = pick ? [pick] : items;
-      say = `${c.label}: ${read.map((it) => `${it.name} ${shown(it)}`).join(", ") || "no value"}`;
+      say = `${c.label}${c.forecast ? `, ${cfg.forecastLabel.toLowerCase()}` : ""}: ${read.map((it) => `${it.name} ${shown(it)}`).join(", ") || "no value"}${c.note ? `, ${c.note}` : ""}`;
       const far = (it) => Math.hypot(it.x - geom.cx, it.y - geom.cy);
       f.innerHTML = (geom.kind === "radar" ? `<line class="xz-chart__guide" x1="${geom.cx}" y1="${geom.cy}" x2="${round(c.x)}" y2="${round(c.y)}"/>` : geom.horizontal ? `<rect class="xz-chart__band" x="${geom.x0}" y="${c.band[0]}" width="${geom.x1 - geom.x0}" height="${c.band[1] - c.band[0]}"/>` : cfg.type === "bar" || cfg.type === "combo" ? `<rect class="xz-chart__band" x="${c.band[0]}" y="${geom.y0}" width="${c.band[1] - c.band[0]}" height="${geom.y1 - geom.y0}"/>` : `<line class="xz-chart__guide" x1="${c.at}" x2="${c.at}" y1="${geom.y0}" y2="${geom.y1}"/>`) + (cfg.type === "bar" ? "" : items.filter((it) => it.line).map((it) => `<circle class="xz-chart__hit" cx="${it.x}" cy="${it.y}" r="5" style="--_c:${it.color}"/>`).join(""));
       const anchor = pick || items.reduce((m, it) => geom.kind === "radar" ? far(it) > far(m) ? it : m : geom.horizontal ? it.x > m.x ? it : m : it.y < m.y ? it : m, items[0] || { x: (_a2 = c.x) != null ? _a2 : c.at, y: (_b2 = c.y) != null ? _b2 : geom.y0 });
@@ -1117,7 +1179,7 @@ function create(fig, options) {
   const ro = typeof ResizeObserver === "function" ? new ResizeObserver(redraw) : null;
   ro == null ? void 0 : ro.observe(plot);
   addEventListener("resize", redraw);
-  (_l = (_k = document.fonts) == null ? void 0 : _k.ready) == null ? void 0 : _l.then(redraw);
+  (_n = (_m = document.fonts) == null ? void 0 : _m.ready) == null ? void 0 : _n.then(redraw);
   const scrollHide = () => active && document.activeElement !== svg && hideTip();
   document.addEventListener("scroll", scrollHide, true);
   let io = null;

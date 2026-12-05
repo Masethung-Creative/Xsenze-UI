@@ -3307,6 +3307,42 @@
       </table>
     </figure>
   </div>
+  <h3 id="charts--forecast-and-target">Forecast, target and budget</h3>
+  <p>Three marks for plans. <code class="xz-code">data-xz-chart-forecast="3"</code> treats the last three categories as a forecast: they sit in a shaded stretch, lines turn dashed and bars pale. <code class="xz-code">data-xz-chart-target</code> draws a line across at one value, named at its end. In a bar chart, a series headed <code class="xz-code">data-xz-type="budget"</code> becomes a wide, pale bar behind the actual one; an actual bar past its budget turns red, and the tooltip says by how much. For goals where more is better, such as sales, use <code class="xz-code">data-xz-type="target"</code>: the bars keep their colour.</p>
+  <div class="doc-example" data-layout="block">
+    <figure class="xz-chart" data-xz-chart="area" data-xz-chart-gradient data-xz-chart-forecast="3" data-xz-chart-target="5200" data-xz-chart-target-label="Monthly target">
+      <figcaption>Cold-store pallets moved, with the next quarter forecast</figcaption>
+      <table>
+        <thead><tr><th>Month</th><th>Pallets</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Jun</th><td>3980</td></tr>
+          <tr><th scope="row">Jul</th><td>4310</td></tr>
+          <tr><th scope="row">Aug</th><td>4150</td></tr>
+          <tr><th scope="row">Sep</th><td>4620</td></tr>
+          <tr><th scope="row">Oct</th><td>4870</td></tr>
+          <tr><th scope="row">Nov</th><td>5040</td></tr>
+          <tr><th scope="row">Dec (forecast)</th><td>5310</td></tr>
+          <tr><th scope="row">Jan (forecast)</th><td>5480</td></tr>
+          <tr><th scope="row">Feb (forecast)</th><td>5390</td></tr>
+        </tbody>
+      </table>
+    </figure>
+  </div>
+  <div class="doc-example" data-layout="block">
+    <figure class="xz-chart" data-xz-chart="bar" data-xz-chart-format="inr">
+      <figcaption>Spend against budget by team, November</figcaption>
+      <table>
+        <thead><tr><th>Team</th><th data-xz-type="budget" data-xz-color="var(--xz-text-subtle)">Budget</th><th data-xz-color="viz-1">Spent</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Field service</th><td>840000</td><td>792000</td></tr>
+          <tr><th scope="row">Warehouse</th><td>620000</td><td>671500</td></tr>
+          <tr><th scope="row">Fleet</th><td>1150000</td><td>1024000</td></tr>
+          <tr><th scope="row">Marketing</th><td>480000</td><td>356000</td></tr>
+          <tr><th scope="row">Support</th><td>310000</td><td>298400</td></tr>
+        </tbody>
+      </table>
+    </figure>
+  </div>
   <h3 id="charts--funnel">Funnel</h3>
   <p>Stages in order, each as a share of the first and of the one before: visits to sign-ups to paying customers.</p>
   <div class="doc-example" data-layout="block">
@@ -3571,6 +3607,10 @@
       <tr><td><code>data-xz-chart-values</code> <code>-patterns</code> <code>-legend="off"</code></td><td>Write values on bars, add patterns and line dashes so series differ by more than colour, hide the legend.</td></tr>
       <tr><td><code>data-xz-chart-zero="false"</code> <code>-min</code> <code>-max</code> <code>-empty</code></td><td>Let a line chart's axis start near the data, fix the axis ends, and change the text shown when there is no data.</td></tr>
       <tr><td><code>th[data-xz-type="line"]</code> <code>data-xz-axis="end"</code> <code>data-xz-chart-format</code></td><td>In a <code>combo</code> chart: draw this series as a line, on its own scale at the end side, in its own number format.</td></tr>
+      <tr><td><code>data-xz-chart-forecast="3"</code> <code>-forecast-label</code></td><td>The last three categories are a forecast: a shaded stretch named "Forecast" (or your label), dashed lines and pale bars. Screen readers hear it in the chart's name and in each point.</td></tr>
+      <tr><td><code>data-xz-chart-target="5200"</code> <code>-target-label</code></td><td>A dashed line across the plot at that value, named at its end ("Target" unless set). The axis stretches to show it.</td></tr>
+      <tr><td><code>th[data-xz-type="budget"]</code></td><td>In a bar chart: this series is a wide, pale bar behind the others. With one actual series, a bar past its budget turns red and the tooltip says how much is over or left.</td></tr>
+      <tr><td><code>th[data-xz-type="target"]</code></td><td>The same pale bar, for a goal where going past it is good, such as sales: bars keep their colour and the tooltip says how far above or short of the target each one is.</td></tr>
       <tr><td><code>tr[data-xz-total]</code> <code>data-xz-chart-bands="50,75"</code></td><td>A waterfall row that shows the running total (empty to work it out); the edges between poor, fair and good on a gauge.</td></tr>
       <tr><td>Sankey rows</td><td>Three cells each: from, to and the amount. <code>Xsenze.chart(el, { type: 'sankey', data: { links: [{ from, to, value }] } })</code> from a script.</td></tr>
       <tr><td><code>th[data-xz-color="viz-3"]</code></td><td>Pick a chart colour for a series. Colours come from the theme's <code>--xz-viz-1</code> to <code>--xz-viz-8</code>.</td></tr>
@@ -5938,6 +5978,110 @@
     });
   }
   </script>
+</section>
+
+<!-- ================= IMPORT MAPPER ================= -->
+<section class="doc-section" id="import-mapper" data-doc-file="work">
+  <h2>Import mapper</h2>
+  <p>Bring rows in from a spreadsheet in three steps. Drop a CSV file and it is read in the browser. Each column is matched to a field by its name, and you can change any match or leave a column out. Then you see the first rows as they will come in, and every row with a problem: a required value missing, an email, date or phone number that does not read. Rows with problems are skipped and can be downloaded to fix. Dates as people write them in India (14/03/2026, 14 Mar 2026) and amounts with lakh commas read correctly.</p>
+  <div class="doc-example" data-layout="block">
+    <form class="xz-import" data-xz-import data-xz-import-noun="lead" style="width: 100%; max-width: 44rem" aria-label="Import leads">
+      <div class="xz-import__start">
+        <div class="xz-dropzone xz-import__drop">
+          <input class="xz-sr-only" id="import-file" type="file" accept=".csv,text/csv">
+          <label class="xz-dropzone__area" for="import-file">
+            <i data-xz-icon="cloud-upload" data-size="lg"></i>
+            <span class="xz-dropzone__title">Drop a CSV file here or <u>browse</u></span>
+            <span class="xz-dropzone__hint">Save the sheet as CSV first. Up to 20 MB.</span>
+          </label>
+        </div>
+        <div class="xz-stack xz-gap-2">
+          <span class="xz-small xz-text-muted">Columns this file can have</span>
+          <ul class="xz-import__fields">
+            <li data-key="name" data-required data-match="customer,contact,full name">Name</li>
+            <li data-key="phone" data-required data-type="phone" data-match="mobile,contact number,whatsapp">Phone</li>
+            <li data-key="email" data-type="email" data-match="e-mail,mail id">Email</li>
+            <li data-key="city" data-match="town,location">City</li>
+            <li data-key="size" data-type="number" data-match="system,kw,capacity">System size (kW)</li>
+            <li data-key="visit" data-type="date" data-match="site visit,visit date">Site visit</li>
+          </ul>
+        </div>
+        <div class="xz-row"><button class="xz-btn xz-btn--sm" type="button" data-xz-import-sample="#import-sample" data-name="trade-fair-leads.csv">Try a sample file</button><a class="xz-link xz-small" href="#">Download a blank sheet</a></div>
+      </div>
+    </form>
+    <script type="text/csv" id="import-sample">
+      Contact name,Mobile,E-mail,Town,System (kW),Site visit date,Source
+      Farhan Qureshi,98201 44312,farhan.q@example.in,Pune,5,14/12/2026,Stall
+      Lalitha Raman,+91 94440 12873,lalitha.raman@example.in,Chennai,3.5,15 Dec 2026,Stall
+      Gurpreet Sandhu,0 98140 22671,gurpreet@example,Ludhiana,10,16/12/2026,Talk
+      "Mendonca, Agnes",9822033415,agnes.m@example.in,Panaji,4,2026-12-18,Stall
+      Hiten Shah,98250 1123,hiten.shah@example.in,Surat,7.5,19/12/2026,Stall
+      ,97310 88420,,Mysuru,3,20/12/2026,Form
+      Ruchika Bansal,98110 55091,ruchika.b@example.in,Jaipur,6,31/02/2026,Talk
+      Arvind Pillai,94470 66218,arvind.p@example.in,Kochi,5,21/12/2026,Stall
+    </script>
+  </div>
+  <div class="doc-table-wrap"><table class="doc-table">
+    <thead><tr><th>Class or attribute</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td><code>form.xz-import</code> + <code>data-xz-import</code></td><td>The mapper. <code>data-xz-import-noun="lead"</code> words the counts ("482 leads").</td></tr>
+      <tr><td><code>.xz-import__drop</code> with an <code>input type="file"</code></td><td>Where the file goes in: the dropzone's look, with drag and drop. Any <code>.xz-import__start</code> around it is the first step and hides after.</td></tr>
+      <tr><td><code>ul.xz-import__fields &gt; li[data-key]</code></td><td>The fields. <code>data-required</code>; <code>data-type</code>: <code>text</code>, <code>email</code>, <code>number</code>, <code>date</code> or <code>phone</code>; <code>data-match</code>: other names the column may have, comma separated.</td></tr>
+      <tr><td><code>data-xz-import-sample="#id"</code></td><td>On a button: loads the CSV text inside that element, so people can try it.</td></tr>
+      <tr><td><code>form.xzImport</code></td><td><code>load(text, name)</code> reads CSV text; <code>rows()</code> gives what would come in; <code>reset()</code>.</td></tr>
+      <tr><td><code>xz:import</code></td><td>Fires with <code>rows</code> (objects by field key: numbers as numbers, dates as YYYY-MM-DD, phones as 10 digits), <code>skipped</code>, <code>mapping</code> and <code>file</code>. Cancel it to stay on the check step, for example when your server says no.</td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li><strong>Accessibility:</strong> the steps are a list with the current one marked. Each match is a labelled select. Moving between steps puts focus on the step's heading, and counts and problems are said aloud.</li>
+    <li>Without the script it is a file field and a list of the columns the file needs, so the form still posts to your server.</li>
+    <li>The file never leaves the browser until you send the rows. Check them again on your server.</li>
+  </ul>
+</section>
+
+<!-- ================= WIDGET DASHBOARD ================= -->
+<section class="doc-section" id="widget-dashboard" data-doc-file="work">
+  <h2>Widget dashboard</h2>
+  <p>A home page each person arranges for themselves. Press Edit layout: each card gets a handle to drag it, a switch for small, medium or large, and a button to hide it. Hidden cards wait in a tray and come back with one press. The layout is kept on the device under the dashboard's name, and Reset puts the first one back. From the keyboard, focus a handle, press Space to pick the card up, the arrow keys to move it and Space to put it down.</p>
+  <div class="doc-example" data-layout="block">
+    <section class="xz-widgets" data-xz-widgets="docs-dispatch" aria-label="Dispatch home" style="width: 100%">
+      <div class="xz-widgets__bar">
+        <h2>Good morning, Kavya</h2>
+        <button class="xz-btn xz-btn--ghost xz-btn--sm" type="button" data-xz-widgets-reset hidden><i data-xz-icon="rotate-ccw"></i>Reset</button>
+        <button class="xz-btn xz-btn--sm" type="button" data-xz-widgets-edit><i data-xz-icon="layout-grid"></i><span class="xz-widgets__edit-label">Edit layout</span></button>
+      </div>
+      <ul class="xz-widgets__grid">
+        <li class="xz-widget" data-id="orders" data-size="s"><article class="xz-card"><header class="xz-card__header xz-widget__head"><h3 class="xz-card__title">Orders today</h3></header><div class="xz-card__body"><div class="xz-stat__value">1,284</div><p class="xz-small xz-text-muted" style="margin: 0">212 more than last Saturday</p></div></article></li>
+        <li class="xz-widget" data-id="on-time" data-size="s"><article class="xz-card"><header class="xz-card__header xz-widget__head"><h3 class="xz-card__title">Out on time</h3></header><div class="xz-card__body"><div class="xz-stat__value">96.2%</div><p class="xz-small xz-text-muted" style="margin: 0">Goal 95%</p></div></article></li>
+        <li class="xz-widget" data-id="alerts" data-size="s"><article class="xz-card"><header class="xz-card__header xz-widget__head"><h3 class="xz-card__title">Cold-chain alerts</h3></header><div class="xz-card__body"><div class="xz-stat__value">3</div><p class="xz-small xz-text-muted" style="margin: 0">Reefer TN 09 at 7.4 °C</p></div></article></li>
+        <li class="xz-widget" data-id="volume" data-size="m"><article class="xz-card"><header class="xz-card__header xz-widget__head"><h3 class="xz-card__title">Parcels this week</h3></header><div class="xz-card__body">
+          <figure class="xz-chart" data-xz-chart="bar" data-xz-chart-legend="off" data-xz-chart-forecast="2" style="--xz-chart-height: 10rem"><figcaption class="xz-sr-only">Parcels by day</figcaption><table><thead><tr><th>Day</th><th>Parcels</th></tr></thead><tbody><tr><th scope="row">Mon</th><td>1120</td></tr><tr><th scope="row">Tue</th><td>1310</td></tr><tr><th scope="row">Wed</th><td>1205</td></tr><tr><th scope="row">Thu</th><td>1388</td></tr><tr><th scope="row">Fri</th><td>1432</td></tr><tr><th scope="row">Sat</th><td>1284</td></tr><tr><th scope="row">Sun</th><td>760</td></tr></tbody></table></figure>
+        </div></article></li>
+        <li class="xz-widget" data-id="docks" data-size="m"><article class="xz-card"><header class="xz-card__header xz-widget__head"><h3 class="xz-card__title">Docks</h3></header><div class="xz-card__body">
+          <ul class="xz-stack xz-gap-2" style="margin: 0; padding: 0; list-style: none">
+            <li class="xz-row xz-row--between"><span>Dock 1 · Bengaluru line haul</span><span class="xz-badge xz-badge--success">Loading</span></li>
+            <li class="xz-row xz-row--between"><span>Dock 2 · Hosur milk run</span><span class="xz-badge xz-badge--warning">Late 20 min</span></li>
+            <li class="xz-row xz-row--between"><span>Dock 3 · Returns</span><span class="xz-badge">Free</span></li>
+          </ul>
+        </div></article></li>
+        <li class="xz-widget" data-id="notes" data-size="l"><article class="xz-card"><header class="xz-card__header xz-widget__head"><h3 class="xz-card__title">Shift notes</h3></header><div class="xz-card__body"><p style="margin: 0">Night shift: scanner 4 is charging slowly, swap the battery before 10 am. Two pallets for Madurai are held for an e-way bill.</p></div></article></li>
+      </ul>
+    </section>
+  </div>
+  <div class="doc-table-wrap"><table class="doc-table">
+    <thead><tr><th>Class or attribute</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td><code>section.xz-widgets</code> + <code>data-xz-widgets="name"</code></td><td>The dashboard. The name keeps each dashboard's layout apart. <code>data-xz-widgets-save="off"</code> keeps nothing on the device, so you can save it yourself.</td></tr>
+      <tr><td><code>ul.xz-widgets__grid &gt; li.xz-widget</code></td><td>The cards, each with <code>data-id</code> and <code>data-size</code>: <code>s</code> (a third), <code>m</code> (half) or <code>l</code> (the full width). On narrow screens they go two and then one across. Put the title in <code>.xz-widget__head</code>; the tools join it.</td></tr>
+      <tr><td><code>data-xz-widgets-edit</code>, <code>data-xz-widgets-reset</code></td><td>Buttons for editing (it reads "Done" while on; put the words in <code>.xz-widgets__edit-label</code> beside an icon) and for the first layout back.</td></tr>
+      <tr><td><code>section.xzWidgets</code></td><td><code>layout()</code> gives <code>{ order, size, hidden }</code>; <code>set(layout)</code>, <code>reset()</code>, <code>edit(on)</code>.</td></tr>
+      <tr><td><code>xz:widgets</code></td><td>Fires with <code>layout</code> and <code>change</code> (<code>move</code>, <code>size</code>, <code>hide</code>, <code>show</code>, <code>reset</code>) after each change.</td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li><strong>Accessibility:</strong> handles, sizes and hide buttons are named after their card ("Move Docks", "Size of Docks"). Moves, sizes and hiding are said aloud, and focus goes to the next card when one is hidden. The cards keep their order in the page, so what is read matches what is seen.</li>
+    <li>Moving cards uses the data pack's lists in order; load it too.</li>
+  </ul>
 </section>
 
 <p class="doc-family-label" id="family-india">India</p>

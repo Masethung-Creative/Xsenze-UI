@@ -486,7 +486,15 @@ var listName = (list) => {
 var lists = (list) => $$(`[data-xz-sortable="${CSS.escape(list.dataset.xzSortable)}"]`);
 var where = (item) => {
   const list = item.parentElement;
-  return `position ${items(list).indexOf(item) + 1} of ${items(list).length} in ${listName(list)}`;
+  const shown = items(list).filter((i) => !i.hidden);
+  return `position ${shown.indexOf(item) + 1} of ${shown.length} in ${listName(list)}`;
+};
+var sibling = (item, dir) => {
+  let s = item;
+  do
+    s = dir < 0 ? s.previousElementSibling : s.nextElementSibling;
+  while (s && s.hidden);
+  return s;
 };
 var count = (list) => {
   var _a;
@@ -531,12 +539,19 @@ function setup(list) {
     const side = { ArrowLeft: rtl ? 1 : -1, ArrowRight: rtl ? -1 : 1 }[e.key];
     if (step) {
       e.preventDefault();
-      const sib = step < 0 ? item.previousElementSibling : item.nextElementSibling;
+      const sib = sibling(item, step);
       if (!sib) return say(`${nameOf(item)} is already ${step < 0 ? "first" : "last"} in ${listName(here)}`);
       sib.insertAdjacentElement(step < 0 ? "beforebegin" : "afterend", item);
     } else if (side) {
       e.preventDefault();
       const to = group[group.indexOf(here) + side];
+      if (!to && group.length === 1) {
+        const sib = sibling(item, side);
+        if (!sib) return say(`${nameOf(item)} is already ${side < 0 ? "first" : "last"} in ${listName(here)}`);
+        sib.insertAdjacentElement(side < 0 ? "beforebegin" : "afterend", item);
+        grip.focus();
+        return say(`${nameOf(item)}, ${where(item)}`);
+      }
       if (!to) return say(`There is no list ${side < 0 ? "before" : "after"} ${listName(here)}`);
       const at = Math.min(items(here).indexOf(item), items(to).length);
       to.insertBefore(item, items(to)[at] || null);

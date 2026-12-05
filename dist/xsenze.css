@@ -2228,6 +2228,18 @@ th[aria-sort="descending"] .xz-table__sort::after { content: "↓"; opacity: 1; 
 .xz-chart__link { fill: var(--_c); fill-opacity: 0.32; }
 .xz-chart__link:hover { fill-opacity: 0.5; }
 .xz-chart__node { fill: var(--_c); }
+/* Forecast, target and budget */
+.xz-chart__forecast rect { fill: var(--xz-text); fill-opacity: 0.035; }
+.xz-chart__forecast text { fill: var(--xz-text-muted); font-size: 11px; letter-spacing: 0.02em; }
+.xz-chart__bar.is-forecast { fill-opacity: 0.42; stroke: var(--_c); stroke-width: 1px; stroke-dasharray: 3 2; }
+.xz-chart__area.is-forecast { fill-opacity: calc(var(--xz-chart-area) * 0.55); }
+.xz-chart__area.is-gradient.is-forecast { fill-opacity: 0.55; }
+.xz-chart__point.is-forecast { stroke-dasharray: 2 1.5; }
+.xz-chart__line.is-forecast { stroke-linecap: butt; }
+.xz-chart__target line { stroke: var(--xz-text); stroke-width: 1.5px; stroke-dasharray: 5 4; }
+.xz-chart__target text { fill: var(--xz-text); font-size: 11px; font-weight: var(--xz-font-weight-semibold); paint-order: stroke; stroke: var(--xz-surface); stroke-width: 4px; stroke-linejoin: round; }
+.xz-chart__budget { fill: var(--_c); fill-opacity: 0.16; stroke: var(--_c); stroke-opacity: 0.7; stroke-width: 1px; stroke-dasharray: 4 3; }
+.xz-chart__swatch--ghost { background: color-mix(in oklab, var(--_c) 18%, transparent); box-shadow: inset 0 0 0 1px var(--_c); }
 .xz-chart__svg.is-entering [data-i] { animation: xz-fade-in var(--xz-duration-reveal) var(--xz-ease-out) both; }
 
 /* Legend: buttons that show and hide each series */
@@ -2266,6 +2278,7 @@ th[aria-sort="descending"] .xz-table__sort::after { content: "↓"; opacity: 1; 
 .xz-chart__svg.is-entering .xz-chart__line { stroke-dasharray: 1 1; animation: xz-chart-draw var(--xz-duration-reveal) var(--xz-ease-out) both; }
 /* Dashed lines (patterns, ideal and forecast lines) keep their dashes and fade in. */
 .xz-chart__svg.is-entering .xz-chart__line.is-dashed { animation-name: xz-chart-fade; }
+.xz-chart__svg.is-entering :is(.xz-chart__forecast, .xz-chart__target, .xz-chart__budget) { animation: xz-fade-in var(--xz-duration-reveal) var(--xz-ease-out) both; }
 .xz-chart__svg.is-entering :is(.xz-chart__area, .xz-chart__point, .xz-chart__total) { animation: xz-fade-in var(--xz-duration-reveal) var(--xz-ease-out) both; }
 .xz-chart__svg.is-entering :is(.xz-chart__slices, .xz-chart__rings) { transform-box: fill-box; transform-origin: center; animation: xz-chart-pop var(--xz-duration-reveal) var(--xz-ease-out) both; }
 .xz-chart__svg.is-entering .xz-chart__radar { transform-box: view-box; transform-origin: center; animation: xz-chart-spread var(--xz-duration-reveal) var(--xz-ease-out) both; }

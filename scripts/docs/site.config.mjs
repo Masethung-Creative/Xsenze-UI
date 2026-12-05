@@ -45,6 +45,7 @@ export default {
     'effects/fan', 'effects/slices', 'effects/drift', 'effects/orbit', 'effects/rise-depth', 'effects/picture-trail', 'effects/cursor-label',
     'effects/progress-line', 'effects/read-along', 'effects/unveil', 'effects/stacked-cards', 'effects/scroll-story', 'effects/side-scroll', 'effects/sound',
     'effects/announce', 'effects/link-preview', 'effects/dock', 'effects/ring-timeline', 'effects/globe', 'effects/state-map',
+    'components/import-mapper', 'components/widget-dashboard', 'screens/data-connectors', 'screens/custom-dashboard', 'screens/report-builder',
     'components/mentions', 'components/activity-log', 'components/votes', 'components/presence', 'screens/idea-board', 'screens/share-dialog', 'screens/team-feed', 'screens/audit-log',
     'components/timesheet', 'components/time-tracker', 'components/permissions', 'components/approval-chain', 'components/shifts', 'screens/my-time', 'screens/timesheet-week', 'screens/shift-roster', 'screens/team-capacity', 'screens/people-directory', 'screens/person-profile', 'screens/expense-claim', 'screens/access-roles',
     'components/task-panel', 'components/backlog', 'components/sprint', 'components/roadmap', 'components/goals', 'components/milestones', 'forms/select', 'screens/project-overview', 'screens/portfolio', 'screens/company-goals', 'screens/sprint-planning', 'screens/product-roadmap', 'screens/task-page',

@@ -277,7 +277,7 @@ The markup comes from the same templates as these docs, with pictures linked fro
 | `xsenze-apps.min.css`, `xsenze-apps.min.js` | Chat, quiz, lesson player, attendance grid, swipe actions, pull to refresh, calendar month view, tree view and rich text editor. Optional: load the stylesheet after the main one and the script after the main script, only on pages that use them. `xsenze-apps.css` and `xsenze-apps.esm.js` are the full and module versions. |
 | `xsenze-india.min.css`, `xsenze-india.min.js` | PAN, GSTIN, Aadhaar, IFSC and PIN fields, the states list, the address with PIN lookup, UPI payment with its QR code, and the GST invoice. Optional: load the stylesheet after the main one and the script after the main script. `xsenze-india.css` and `xsenze-india.esm.js` are the full and module versions. |
 | `xsenze-data.min.css`, `xsenze-data.min.js` | The data grid, the board and lists to put in order, the Gantt chart and the org chart. Optional: load the stylesheet after the main one and the script after the main script. `xsenze-data.css` and `xsenze-data.esm.js` are the full and module versions. |
-| `xsenze-work.min.css`, `xsenze-work.min.js` | Parts of work software: the task panel, totals for backlogs and sprints, roadmaps and goals, timesheets, a time tracker, permissions, an approval chain, shifts and load, mentions, an activity log, votes and presence. Optional: load the stylesheet after the main one and the script after the main script. `xsenze-work.css` and `xsenze-work.esm.js` are the full and module versions. |
+| `xsenze-work.min.css`, `xsenze-work.min.js` | Parts of work software: the task panel, totals for backlogs and sprints, roadmaps and goals, timesheets, a time tracker, permissions, an approval chain, shifts and load, mentions, an activity log, votes and presence, an import mapper and a dashboard people arrange. Optional: load the stylesheet after the main one and the script after the main script. `xsenze-work.css` and `xsenze-work.esm.js` are the full and module versions. |
 | `xsenze-icons.min.js` | Every icon (over two thousand) by name, beyond the common ones in the main script. Optional and large (about 94 KB gzipped): load it only where you need it, before or after the main script. `xsenze-icons.esm.js` is the module version. |
 | `icons/` | Every icon as its own SVG file, with `tags.json` (the words each is known by) and the icons' licence. |
 | `xsenze-tools.min.css`, `xsenze-tools.min.js` | The [tools](https://xsenze-ui.vercel.app/docs/tools.html): panels, split view, menu bar, dual list, readouts, colour and maths. Optional: load both after the main files, only on pages that use them. `xsenze-tools.css` and `xsenze-tools.esm.js` are the readable and module versions. |
@@ -902,6 +902,7 @@ Built and in the [changelog](https://xsenze-ui.vercel.app/docs/changelog.html#un
 - The India pack: PAN, GSTIN, Aadhaar, IFSC and PIN fields, an address that fills in from the PIN code, UPI payment with its QR code, and a GST invoice
 - The data pack: a data grid for thousands of rows, a board and lists to put in order by drag or keyboard, a Gantt chart and an org chart; plus a multi-select and quick date ranges
 - Less script where the browser can do the work: panels that stay beside their button as the page scrolls, a select whose list is styled and can show icons, content that rises into view as it scrolls, parts that fit the box they are in, and text boxes that grow
+- Data and dashboards: an import mapper for CSV files, a dashboard of cards each person arranges, forecasts, targets and budgets on charts; screens for data connections, a custom dashboard and a report builder
 - Working together: mentions with @ in any language, an activity log and audit trail, votes and presence; screens for ideas, sharing, a team feed and an audit log
 - Time and people: a timesheet, a time tracker, a permissions grid, an approval chain, shifts and load; screens for tracked time, rosters, capacity, a people directory, expense claims and roles
 - The work pack: a task panel, a backlog that totals its points, sprints with a burndown, a roadmap, goals with key results and milestones; a people picker, and screens for projects, goals and planning
@@ -4901,6 +4902,46 @@ Bars and a line on one chart, such as revenue with its growth. A line marked `da
 </figure>
 ```
 
+## Forecast, target and budget
+
+Three marks for plans. `data-xz-chart-forecast="3"` treats the last three categories as a forecast: they sit in a shaded stretch, lines turn dashed and bars pale. `data-xz-chart-target` draws a line across at one value, named at its end. In a bar chart, a series headed `data-xz-type="budget"` becomes a wide, pale bar behind the actual one; an actual bar past its budget turns red, and the tooltip says by how much. For goals where more is better, such as sales, use `data-xz-type="target"`: the bars keep their colour.
+
+```html
+<figure class="xz-chart" data-xz-chart="area" data-xz-chart-gradient data-xz-chart-forecast="3" data-xz-chart-target="5200" data-xz-chart-target-label="Monthly target">
+  <figcaption>Cold-store pallets moved, with the next quarter forecast</figcaption>
+  <table>
+    <thead><tr><th>Month</th><th>Pallets</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Jun</th><td>3980</td></tr>
+      <tr><th scope="row">Jul</th><td>4310</td></tr>
+      <tr><th scope="row">Aug</th><td>4150</td></tr>
+      <tr><th scope="row">Sep</th><td>4620</td></tr>
+      <tr><th scope="row">Oct</th><td>4870</td></tr>
+      <tr><th scope="row">Nov</th><td>5040</td></tr>
+      <tr><th scope="row">Dec (forecast)</th><td>5310</td></tr>
+      <tr><th scope="row">Jan (forecast)</th><td>5480</td></tr>
+      <tr><th scope="row">Feb (forecast)</th><td>5390</td></tr>
+    </tbody>
+  </table>
+</figure>
+```
+
+```html
+<figure class="xz-chart" data-xz-chart="bar" data-xz-chart-format="inr">
+  <figcaption>Spend against budget by team, November</figcaption>
+  <table>
+    <thead><tr><th>Team</th><th data-xz-type="budget" data-xz-color="var(--xz-text-subtle)">Budget</th><th data-xz-color="viz-1">Spent</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Field service</th><td>840000</td><td>792000</td></tr>
+      <tr><th scope="row">Warehouse</th><td>620000</td><td>671500</td></tr>
+      <tr><th scope="row">Fleet</th><td>1150000</td><td>1024000</td></tr>
+      <tr><th scope="row">Marketing</th><td>480000</td><td>356000</td></tr>
+      <tr><th scope="row">Support</th><td>310000</td><td>298400</td></tr>
+    </tbody>
+  </table>
+</figure>
+```
+
 ## Funnel
 
 Stages in order, each as a share of the first and of the one before: visits to sign-ups to paying customers.
@@ -5193,6 +5234,10 @@ Two small pieces in the main file, for stat cards and table cells. They need no 
 | `data-xz-chart-values` `-patterns` `-legend="off"` | Write values on bars, add patterns and line dashes so series differ by more than colour, hide the legend. |
 | `data-xz-chart-zero="false"` `-min` `-max` `-empty` | Let a line chart's axis start near the data, fix the axis ends, and change the text shown when there is no data. |
 | `th[data-xz-type="line"]` `data-xz-axis="end"` `data-xz-chart-format` | In a `combo` chart: draw this series as a line, on its own scale at the end side, in its own number format. |
+| `data-xz-chart-forecast="3"` `-forecast-label` | The last three categories are a forecast: a shaded stretch named "Forecast" (or your label), dashed lines and pale bars. Screen readers hear it in the chart's name and in each point. |
+| `data-xz-chart-target="5200"` `-target-label` | A dashed line across the plot at that value, named at its end ("Target" unless set). The axis stretches to show it. |
+| `th[data-xz-type="budget"]` | In a bar chart: this series is a wide, pale bar behind the others. With one actual series, a bar past its budget turns red and the tooltip says how much is over or left. |
+| `th[data-xz-type="target"]` | The same pale bar, for a goal where going past it is good, such as sales: bars keep their colour and the tooltip says how far above or short of the target each one is. |
 | `tr[data-xz-total]` `data-xz-chart-bands="50,75"` | A waterfall row that shows the running total (empty to work it out); the edges between poor, fair and good on a gauge. |
 | Sankey rows | Three cells each: from, to and the amount. `Xsenze.chart(el, { type: 'sankey', data: { links: [{ from, to, value }] } })` from a script. |
 | `th[data-xz-color="viz-3"]` | Pick a chart colour for a series. Colours come from the theme's `--xz-viz-1` to `--xz-viz-8`. |
@@ -7476,6 +7521,112 @@ Who else is looking at the same thing right now: overlapping faces with a green 
 | `xz:presence` | Fires with `people` after each change. |
 
 - **Accessibility:** the group is named with the sentence and every name, so the faces are not read one by one. The dots repeat what the words say.
+
+---
+
+# Import mapper
+
+Components › Work. Needs xsenze-work.min.css and xsenze-work.min.js as well as the main files. Page with live previews: https://xsenze-ui.vercel.app/docs/components/import-mapper.html
+
+
+Bring rows in from a spreadsheet in three steps. Drop a CSV file and it is read in the browser. Each column is matched to a field by its name, and you can change any match or leave a column out. Then you see the first rows as they will come in, and every row with a problem: a required value missing, an email, date or phone number that does not read. Rows with problems are skipped and can be downloaded to fix. Dates as people write them in India (14/03/2026, 14 Mar 2026) and amounts with lakh commas read correctly.
+
+```html
+<form class="xz-import" data-xz-import data-xz-import-noun="lead" style="width: 100%; max-width: 44rem" aria-label="Import leads">
+  <div class="xz-import__start">
+    <div class="xz-dropzone xz-import__drop">
+      <input class="xz-sr-only" id="import-file" type="file" accept=".csv,text/csv">
+      <label class="xz-dropzone__area" for="import-file">
+        <i data-xz-icon="cloud-upload" data-size="lg"></i>
+        <span class="xz-dropzone__title">Drop a CSV file here or <u>browse</u></span>
+        <span class="xz-dropzone__hint">Save the sheet as CSV first. Up to 20 MB.</span>
+      </label>
+    </div>
+    <div class="xz-stack xz-gap-2">
+      <span class="xz-small xz-text-muted">Columns this file can have</span>
+      <ul class="xz-import__fields">
+        <li data-key="name" data-required data-match="customer,contact,full name">Name</li>
+        <li data-key="phone" data-required data-type="phone" data-match="mobile,contact number,whatsapp">Phone</li>
+        <li data-key="email" data-type="email" data-match="e-mail,mail id">Email</li>
+        <li data-key="city" data-match="town,location">City</li>
+        <li data-key="size" data-type="number" data-match="system,kw,capacity">System size (kW)</li>
+        <li data-key="visit" data-type="date" data-match="site visit,visit date">Site visit</li>
+      </ul>
+    </div>
+    <div class="xz-row"><button class="xz-btn xz-btn--sm" type="button" data-xz-import-sample="#import-sample" data-name="trade-fair-leads.csv">Try a sample file</button><a class="xz-link xz-small" href="#">Download a blank sheet</a></div>
+  </div>
+</form>
+<script type="text/csv" id="import-sample">
+  Contact name,Mobile,E-mail,Town,System (kW),Site visit date,Source
+  Farhan Qureshi,98201 44312,farhan.q@example.in,Pune,5,14/12/2026,Stall
+  Lalitha Raman,+91 94440 12873,lalitha.raman@example.in,Chennai,3.5,15 Dec 2026,Stall
+  Gurpreet Sandhu,0 98140 22671,gurpreet@example,Ludhiana,10,16/12/2026,Talk
+  "Mendonca, Agnes",9822033415,agnes.m@example.in,Panaji,4,2026-12-18,Stall
+  Hiten Shah,98250 1123,hiten.shah@example.in,Surat,7.5,19/12/2026,Stall
+  ,97310 88420,,Mysuru,3,20/12/2026,Form
+  Ruchika Bansal,98110 55091,ruchika.b@example.in,Jaipur,6,31/02/2026,Talk
+  Arvind Pillai,94470 66218,arvind.p@example.in,Kochi,5,21/12/2026,Stall
+</script>
+```
+
+| Class or attribute | What it does |
+| --- | --- |
+| `form.xz-import` + `data-xz-import` | The mapper. `data-xz-import-noun="lead"` words the counts ("482 leads"). |
+| `.xz-import__drop` with an `input type="file"` | Where the file goes in: the dropzone's look, with drag and drop. Any `.xz-import__start` around it is the first step and hides after. |
+| `ul.xz-import__fields > li[data-key]` | The fields. `data-required`; `data-type`: `text`, `email`, `number`, `date` or `phone`; `data-match`: other names the column may have, comma separated. |
+| `data-xz-import-sample="#id"` | On a button: loads the CSV text inside that element, so people can try it. |
+| `form.xzImport` | `load(text, name)` reads CSV text; `rows()` gives what would come in; `reset()`. |
+| `xz:import` | Fires with `rows` (objects by field key: numbers as numbers, dates as YYYY-MM-DD, phones as 10 digits), `skipped`, `mapping` and `file`. Cancel it to stay on the check step, for example when your server says no. |
+
+- **Accessibility:** the steps are a list with the current one marked. Each match is a labelled select. Moving between steps puts focus on the step's heading, and counts and problems are said aloud.
+- Without the script it is a file field and a list of the columns the file needs, so the form still posts to your server.
+- The file never leaves the browser until you send the rows. Check them again on your server.
+
+---
+
+# Widget dashboard
+
+Components › Work. Needs xsenze-work.min.css and xsenze-work.min.js as well as the main files. Page with live previews: https://xsenze-ui.vercel.app/docs/components/widget-dashboard.html
+
+
+A home page each person arranges for themselves. Press Edit layout: each card gets a handle to drag it, a switch for small, medium or large, and a button to hide it. Hidden cards wait in a tray and come back with one press. The layout is kept on the device under the dashboard's name, and Reset puts the first one back. From the keyboard, focus a handle, press Space to pick the card up, the arrow keys to move it and Space to put it down.
+
+```html
+<section class="xz-widgets" data-xz-widgets="docs-dispatch" aria-label="Dispatch home" style="width: 100%">
+  <div class="xz-widgets__bar">
+    <h2>Good morning, Kavya</h2>
+    <button class="xz-btn xz-btn--ghost xz-btn--sm" type="button" data-xz-widgets-reset hidden><i data-xz-icon="rotate-ccw"></i>Reset</button>
+    <button class="xz-btn xz-btn--sm" type="button" data-xz-widgets-edit><i data-xz-icon="layout-grid"></i><span class="xz-widgets__edit-label">Edit layout</span></button>
+  </div>
+  <ul class="xz-widgets__grid">
+    <li class="xz-widget" data-id="orders" data-size="s"><article class="xz-card"><header class="xz-card__header xz-widget__head"><h3 class="xz-card__title">Orders today</h3></header><div class="xz-card__body"><div class="xz-stat__value">1,284</div><p class="xz-small xz-text-muted" style="margin: 0">212 more than last Saturday</p></div></article></li>
+    <li class="xz-widget" data-id="on-time" data-size="s"><article class="xz-card"><header class="xz-card__header xz-widget__head"><h3 class="xz-card__title">Out on time</h3></header><div class="xz-card__body"><div class="xz-stat__value">96.2%</div><p class="xz-small xz-text-muted" style="margin: 0">Goal 95%</p></div></article></li>
+    <li class="xz-widget" data-id="alerts" data-size="s"><article class="xz-card"><header class="xz-card__header xz-widget__head"><h3 class="xz-card__title">Cold-chain alerts</h3></header><div class="xz-card__body"><div class="xz-stat__value">3</div><p class="xz-small xz-text-muted" style="margin: 0">Reefer TN 09 at 7.4 °C</p></div></article></li>
+    <li class="xz-widget" data-id="volume" data-size="m"><article class="xz-card"><header class="xz-card__header xz-widget__head"><h3 class="xz-card__title">Parcels this week</h3></header><div class="xz-card__body">
+      <figure class="xz-chart" data-xz-chart="bar" data-xz-chart-legend="off" data-xz-chart-forecast="2" style="--xz-chart-height: 10rem"><figcaption class="xz-sr-only">Parcels by day</figcaption><table><thead><tr><th>Day</th><th>Parcels</th></tr></thead><tbody><tr><th scope="row">Mon</th><td>1120</td></tr><tr><th scope="row">Tue</th><td>1310</td></tr><tr><th scope="row">Wed</th><td>1205</td></tr><tr><th scope="row">Thu</th><td>1388</td></tr><tr><th scope="row">Fri</th><td>1432</td></tr><tr><th scope="row">Sat</th><td>1284</td></tr><tr><th scope="row">Sun</th><td>760</td></tr></tbody></table></figure>
+    </div></article></li>
+    <li class="xz-widget" data-id="docks" data-size="m"><article class="xz-card"><header class="xz-card__header xz-widget__head"><h3 class="xz-card__title">Docks</h3></header><div class="xz-card__body">
+      <ul class="xz-stack xz-gap-2" style="margin: 0; padding: 0; list-style: none">
+        <li class="xz-row xz-row--between"><span>Dock 1 · Bengaluru line haul</span><span class="xz-badge xz-badge--success">Loading</span></li>
+        <li class="xz-row xz-row--between"><span>Dock 2 · Hosur milk run</span><span class="xz-badge xz-badge--warning">Late 20 min</span></li>
+        <li class="xz-row xz-row--between"><span>Dock 3 · Returns</span><span class="xz-badge">Free</span></li>
+      </ul>
+    </div></article></li>
+    <li class="xz-widget" data-id="notes" data-size="l"><article class="xz-card"><header class="xz-card__header xz-widget__head"><h3 class="xz-card__title">Shift notes</h3></header><div class="xz-card__body"><p style="margin: 0">Night shift: scanner 4 is charging slowly, swap the battery before 10 am. Two pallets for Madurai are held for an e-way bill.</p></div></article></li>
+  </ul>
+</section>
+```
+
+| Class or attribute | What it does |
+| --- | --- |
+| `section.xz-widgets` + `data-xz-widgets="name"` | The dashboard. The name keeps each dashboard's layout apart. `data-xz-widgets-save="off"` keeps nothing on the device, so you can save it yourself. |
+| `ul.xz-widgets__grid > li.xz-widget` | The cards, each with `data-id` and `data-size`: `s` (a third), `m` (half) or `l` (the full width). On narrow screens they go two and then one across. Put the title in `.xz-widget__head`; the tools join it. |
+| `data-xz-widgets-edit`, `data-xz-widgets-reset` | Buttons for editing (it reads "Done" while on; put the words in `.xz-widgets__edit-label` beside an icon) and for the first layout back. |
+| `section.xzWidgets` | `layout()` gives `{ order, size, hidden }`; `set(layout)`, `reset()`, `edit(on)`. |
+| `xz:widgets` | Fires with `layout` and `change` (`move`, `size`, `hide`, `show`, `reset`) after each change. |
+
+- **Accessibility:** handles, sizes and hide buttons are named after their card ("Move Docks", "Size of Docks"). Moves, sizes and hiding are said aloud, and focus goes to the next card when one is hidden. The cards keep their order in the page, so what is read matches what is seen.
+- Moving cards uses the data pack's lists in order; load it too.
 
 ---
 
@@ -17684,6 +17835,208 @@ Rules to narrow a list, joined by "and": a field, a rule and values as chips, wi
 **Built from** [select](https://xsenze-ui.vercel.app/docs/forms/select.html), [chips](https://xsenze-ui.vercel.app/docs/components/badges.html), [inputs](https://xsenze-ui.vercel.app/docs/forms/inputs.html).
 
 From the [screen library](https://xsenze-ui.vercel.app/templates/screens/admin.html). It needs the main files and the [charts file](https://xsenze-ui.vercel.app/docs/components/charts.html).
+
+---
+
+# Data connections
+
+App screens › Data. Page with live previews: https://xsenze-ui.vercel.app/docs/screens/data-connectors.html
+
+
+Where the numbers of a company come from: each source with its state (connected, syncing with its progress, failed with what to do, paused), when it last synced and how much it holds, a warning when one stops, and the recent syncs.
+
+```html
+<div class="xz-container" style="padding-block: var(--xz-space-8)">
+  <div class="xz-stack xz-gap-6">
+    <div class="xz-page-header" style="margin: 0">
+      <div><h1 class="xz-page-header__title">Connections</h1><p class="xz-page-header__text">Tea company · where the numbers on your reports come from</p></div>
+      <div class="xz-page-header__actions"><button class="xz-btn" type="button"><i data-xz-icon="upload" data-size="sm"></i>Import a file</button><button class="xz-btn xz-btn--primary" type="button"><i data-xz-icon="plus" data-size="sm"></i>Add a source</button></div>
+    </div>
+    <div class="xz-alert xz-alert--danger" role="alert">
+      <i data-xz-icon="circle-alert"></i>
+      <div class="xz-alert__body"><p class="xz-alert__title">The payment gateway stopped syncing</p><p>Its key ran out on 4 December. Payments since then are missing from the sales report.</p></div>
+      <button class="xz-btn xz-btn--sm" type="button">Reconnect</button>
+    </div>
+    <ul class="xz-grid" style="margin: 0; padding: 0; list-style: none">
+      <li class="xz-col-12 xz-col-md-6 xz-col-lg-4"><article class="xz-card xz-source" data-state="ok">
+        <div class="xz-source__head"><span class="xz-source__mark" aria-hidden="true"><i data-xz-icon="receipt"></i></span><div><h2 class="xz-source__name">Accounts ledger</h2><p class="xz-source__kind">Accounting · every 30 minutes</p></div><span class="xz-badge xz-badge--success">Connected</span></div>
+        <dl class="xz-source__facts"><div><dt>Last sync</dt><dd><time datetime="2026-12-06T09:42">9:42 am</time></dd></div><div><dt>Records</dt><dd>48,216</dd></div></dl>
+        <div class="xz-source__foot"><label class="xz-toggle"><input type="checkbox" role="switch" checked><span>Sync on its own</span></label><button class="xz-btn xz-btn--ghost xz-btn--sm" type="button">Settings</button></div>
+      </article></li>
+      <li class="xz-col-12 xz-col-md-6 xz-col-lg-4"><article class="xz-card xz-source" data-state="busy">
+        <div class="xz-source__head"><span class="xz-source__mark" aria-hidden="true"><i data-xz-icon="package"></i></span><div><h2 class="xz-source__name">Online store</h2><p class="xz-source__kind">Orders and stock · every 15 minutes</p></div><span class="xz-badge xz-badge--info"><i data-xz-icon="refresh-cw" class="xz-source__spin"></i>Syncing</span></div>
+        <div class="xz-stack xz-gap-1"><div class="xz-progress xz-progress--sm" role="progressbar" aria-valuenow="64" aria-valuemin="0" aria-valuemax="100" aria-label="Online store sync" style="--xz-progress: 64%"><div class="xz-progress__bar"></div></div><span class="xz-small xz-text-muted">2,140 of 3,350 new orders</span></div>
+        <div class="xz-source__foot"><label class="xz-toggle"><input type="checkbox" role="switch" checked><span>Sync on its own</span></label><button class="xz-btn xz-btn--ghost xz-btn--sm" type="button">Stop</button></div>
+      </article></li>
+      <li class="xz-col-12 xz-col-md-6 xz-col-lg-4"><article class="xz-card xz-source" data-state="failed">
+        <div class="xz-source__head"><span class="xz-source__mark" aria-hidden="true"><i data-xz-icon="credit-card"></i></span><div><h2 class="xz-source__name">Payment gateway</h2><p class="xz-source__kind">Payments and refunds · hourly</p></div><span class="xz-badge xz-badge--danger">Failed</span></div>
+        <p class="xz-source__error">The key was refused (401). Make a new key in the gateway's dashboard and paste it here.</p>
+        <dl class="xz-source__facts"><div><dt>Last good sync</dt><dd><time datetime="2026-12-04T23:00">4 Dec, 11 pm</time></dd></div><div><dt>Tries</dt><dd>14</dd></div></dl>
+        <div class="xz-source__foot"><button class="xz-btn xz-btn--sm xz-btn--primary" type="button">Reconnect</button><button class="xz-btn xz-btn--ghost xz-btn--sm" type="button">See the error log</button></div>
+      </article></li>
+      <li class="xz-col-12 xz-col-md-6 xz-col-lg-4"><article class="xz-card xz-source" data-state="ok">
+        <div class="xz-source__head"><span class="xz-source__mark" aria-hidden="true"><i data-xz-icon="table-2"></i></span><div><h2 class="xz-source__name">Estate harvest sheet</h2><p class="xz-source__kind">Shared spreadsheet · daily at 6 pm</p></div><span class="xz-badge xz-badge--success">Connected</span></div>
+        <dl class="xz-source__facts"><div><dt>Last sync</dt><dd><time datetime="2026-12-05T18:00">Yesterday, 6 pm</time></dd></div><div><dt>Rows</dt><dd>2,912</dd></div></dl>
+        <div class="xz-source__foot"><label class="xz-toggle"><input type="checkbox" role="switch" checked><span>Sync on its own</span></label><button class="xz-btn xz-btn--ghost xz-btn--sm" type="button">Settings</button></div>
+      </article></li>
+      <li class="xz-col-12 xz-col-md-6 xz-col-lg-4"><article class="xz-card xz-source" data-state="paused">
+        <div class="xz-source__head"><span class="xz-source__mark" aria-hidden="true"><i data-xz-icon="mail"></i></span><div><h2 class="xz-source__name">Email campaigns</h2><p class="xz-source__kind">Opens, clicks and unsubscribes</p></div><span class="xz-badge">Paused</span></div>
+        <dl class="xz-source__facts"><div><dt>Last sync</dt><dd><time datetime="2026-11-28T10:15">28 Nov</time></dd></div><div><dt>Records</dt><dd>1,18,404</dd></div></dl>
+        <div class="xz-source__foot"><label class="xz-toggle"><input type="checkbox" role="switch"><span>Sync on its own</span></label><button class="xz-btn xz-btn--ghost xz-btn--sm" type="button">Settings</button></div>
+      </article></li>
+      <li class="xz-col-12 xz-col-md-6 xz-col-lg-4"><article class="xz-card xz-source xz-source--add">
+        <span class="xz-source__mark" aria-hidden="true"><i data-xz-icon="plus"></i></span>
+        <h2 class="xz-source__name">Connect another source</h2>
+        <p class="xz-source__kind">A database, a warehouse system, a courier or a sheet. Or bring rows in once from a CSV file.</p>
+        <button class="xz-btn xz-btn--sm" type="button">Browse sources</button>
+      </article></li>
+    </ul>
+    <section class="xz-stack xz-gap-3" aria-labelledby="dc-history">
+      <h2 id="dc-history" style="margin: 0; font-size: var(--xz-font-size-md)">Recent syncs</h2>
+      <div class="xz-table-wrap"><table class="xz-table">
+        <thead><tr><th scope="col">When</th><th scope="col">Source</th><th scope="col" class="xz-table__num">New or changed</th><th scope="col" class="xz-table__num">Took</th><th scope="col">Result</th></tr></thead>
+        <tbody>
+          <tr><td>Today, 9:42 am</td><td>Accounts ledger</td><td class="xz-table__num">316</td><td class="xz-table__num">48 s</td><td><span class="xz-badge xz-badge--success">Done</span></td></tr>
+          <tr><td>Today, 9:30 am</td><td>Online store</td><td class="xz-table__num">2,140</td><td class="xz-table__num">Running</td><td><span class="xz-badge xz-badge--info">Syncing</span></td></tr>
+          <tr><td>Today, 9:00 am</td><td>Payment gateway</td><td class="xz-table__num">0</td><td class="xz-table__num">2 s</td><td><span class="xz-badge xz-badge--danger">Key refused</span></td></tr>
+          <tr><td>Yesterday, 6 pm</td><td>Estate harvest sheet</td><td class="xz-table__num">84</td><td class="xz-table__num">6 s</td><td><span class="xz-badge xz-badge--warning">3 rows skipped</span></td></tr>
+        </tbody>
+      </table></div>
+    </section>
+  </div>
+</div>
+```
+
+**Built from** [cards](https://xsenze-ui.vercel.app/docs/components/cards.html), [badges](https://xsenze-ui.vercel.app/docs/components/badges.html), [progress](https://xsenze-ui.vercel.app/docs/components/loading.html), [alerts](https://xsenze-ui.vercel.app/docs/components/alerts.html).
+
+From the [screen library](https://xsenze-ui.vercel.app/templates/screens/insights.html). It needs the [work file](https://xsenze-ui.vercel.app/docs/components/widget-dashboard.html), the data file and the [charts file](https://xsenze-ui.vercel.app/docs/components/charts.html).
+
+---
+
+# Your dashboard
+
+App screens › Data. Page with live previews: https://xsenze-ui.vercel.app/docs/screens/custom-dashboard.html
+
+
+A front office home each person arranges: numbers, a forecast with its goal, revenue against budget and arrivals as cards to move, resize, hide and bring back. One card starts hidden, in the tray.
+
+```html
+<div class="xz-container" style="padding-block: var(--xz-space-8)">
+  <section class="xz-widgets" data-xz-widgets="screen-hotels" aria-label="Front office home">
+    <div class="xz-widgets__bar">
+      <div><h1 class="xz-page-header__title">Front office</h1><p class="xz-page-header__text" style="margin: 0">Hill hotels group · Saturday 6 December</p></div>
+      <select class="xz-select xz-select--sm" aria-label="Property" style="width: auto"><option>All four hotels</option><option>Lake View, Nainital</option><option>Cedar Court, Shimla</option><option>Tea Bungalow, Munnar</option><option>Fort Stay, Kumbhalgarh</option></select>
+      <button class="xz-btn xz-btn--ghost xz-btn--sm" type="button" data-xz-widgets-reset hidden><i data-xz-icon="rotate-ccw"></i>Reset</button>
+      <button class="xz-btn xz-btn--sm" type="button" data-xz-widgets-edit><i data-xz-icon="layout-grid"></i><span class="xz-widgets__edit-label">Edit layout</span></button>
+    </div>
+    <ul class="xz-widgets__grid">
+      <li class="xz-widget" data-id="occupancy-now" data-size="s"><article class="xz-card"><header class="xz-card__header xz-widget__head"><h2 class="xz-card__title">Rooms taken tonight</h2></header><div class="xz-card__body xz-stack xz-gap-2"><div class="xz-stat__value">82%</div><div class="xz-progress xz-progress--sm" role="progressbar" aria-valuenow="82" aria-valuemin="0" aria-valuemax="100" aria-label="Rooms taken tonight" style="--xz-progress: 82%"><div class="xz-progress__bar"></div></div><p class="xz-small xz-text-muted" style="margin: 0">131 of 160 rooms</p></div></article></li>
+      <li class="xz-widget" data-id="arrivals-count" data-size="s"><article class="xz-card"><header class="xz-card__header xz-widget__head"><h2 class="xz-card__title">Arriving today</h2></header><div class="xz-card__body xz-stack xz-gap-2"><div class="xz-stat__value">46</div><p class="xz-small xz-text-muted" style="margin: 0">12 checked in · 9 early requests</p></div></article></li>
+      <li class="xz-widget" data-id="rating" data-size="s"><article class="xz-card"><header class="xz-card__header xz-widget__head"><h2 class="xz-card__title">Guest rating</h2></header><div class="xz-card__body xz-stack xz-gap-2"><div class="xz-stat__value">4.6</div><p class="xz-small xz-text-muted" style="margin: 0">From 312 reviews this month</p></div></article></li>
+      <li class="xz-widget" data-id="occupancy-trend" data-size="l"><article class="xz-card"><header class="xz-card__header xz-widget__head"><h2 class="xz-card__title">Rooms taken by month</h2></header><div class="xz-card__body">
+        <figure class="xz-chart" data-xz-chart="area" data-xz-chart-format="percent" data-xz-chart-gradient data-xz-chart-forecast="3" data-xz-chart-target="0.8" data-xz-chart-target-label="Goal" data-xz-chart-legend="off" style="--xz-chart-height: 12rem">
+          <figcaption class="xz-sr-only">Share of rooms taken by month, with the next three months forecast</figcaption>
+          <table><thead><tr><th>Month</th><th>Rooms taken</th></tr></thead><tbody>
+            <tr><th scope="row">Jun</th><td>0.88</td></tr><tr><th scope="row">Jul</th><td>0.61</td></tr><tr><th scope="row">Aug</th><td>0.58</td></tr><tr><th scope="row">Sep</th><td>0.66</td></tr><tr><th scope="row">Oct</th><td>0.79</td></tr><tr><th scope="row">Nov</th><td>0.74</td></tr><tr><th scope="row">Dec</th><td>0.86</td></tr><tr><th scope="row">Jan</th><td>0.81</td></tr><tr><th scope="row">Feb</th><td>0.72</td></tr>
+          </tbody></table>
+        </figure>
+      </div></article></li>
+      <li class="xz-widget" data-id="revenue" data-size="m"><article class="xz-card"><header class="xz-card__header xz-widget__head"><h2 class="xz-card__title">Room revenue against budget</h2></header><div class="xz-card__body">
+        <figure class="xz-chart" data-xz-chart="bar" data-xz-chart-format="inr-compact" style="--xz-chart-height: 12rem">
+          <figcaption class="xz-sr-only">Room revenue against budget by hotel, November</figcaption>
+          <table><thead><tr><th>Hotel</th><th data-xz-type="target" data-xz-color="var(--xz-text-subtle)">Budget</th><th>Revenue</th></tr></thead><tbody>
+            <tr><th scope="row">Nainital</th><td>4200000</td><td>4560000</td></tr><tr><th scope="row">Shimla</th><td>3800000</td><td>3420000</td></tr><tr><th scope="row">Munnar</th><td>2900000</td><td>3010000</td></tr><tr><th scope="row">Kumbhalgarh</th><td>3500000</td><td>2870000</td></tr>
+          </tbody></table>
+        </figure>
+      </div></article></li>
+      <li class="xz-widget" data-id="arrivals" data-size="m"><article class="xz-card"><header class="xz-card__header xz-widget__head"><h2 class="xz-card__title">Arrivals to watch</h2></header><div class="xz-card__body">
+        <ul class="xz-stack xz-gap-3" style="margin: 0; padding: 0; list-style: none">
+          <li class="xz-row xz-row--between" style="flex-wrap: nowrap"><span class="xz-stack" style="gap: 0; min-width: 0"><strong>Deshmukh wedding party</strong><span class="xz-small xz-text-muted">18 rooms · Fort Stay · 2 pm</span></span><span class="xz-badge xz-badge--info">Group</span></li>
+          <li class="xz-row xz-row--between" style="flex-wrap: nowrap"><span class="xz-stack" style="gap: 0; min-width: 0"><strong>Ms. Okafor</strong><span class="xz-small xz-text-muted">Suite · Lake View · gluten free</span></span><span class="xz-badge xz-badge--accent">Returning</span></li>
+          <li class="xz-row xz-row--between" style="flex-wrap: nowrap"><span class="xz-stack" style="gap: 0; min-width: 0"><strong>Mr. and Mrs. Iyer</strong><span class="xz-small xz-text-muted">Cedar Court · wheelchair access</span></span><span class="xz-badge xz-badge--warning">Needs room 104</span></li>
+        </ul>
+      </div></article></li>
+      <li class="xz-widget" data-id="housekeeping" data-size="m" hidden><article class="xz-card"><header class="xz-card__header xz-widget__head"><h2 class="xz-card__title">Housekeeping</h2></header><div class="xz-card__body"><p style="margin: 0">38 rooms to turn before 2 pm; 6 waiting for inspection.</p></div></article></li>
+    </ul>
+  </section>
+</div>
+```
+
+**Built from** [widget dashboard](https://xsenze-ui.vercel.app/docs/components/widget-dashboard.html), [forecast, target and budget](https://xsenze-ui.vercel.app/docs/components/charts.html#charts--forecast-and-target), [stats](https://xsenze-ui.vercel.app/docs/components/readouts.html).
+
+From the [screen library](https://xsenze-ui.vercel.app/templates/screens/insights.html). It needs the [work file](https://xsenze-ui.vercel.app/docs/components/widget-dashboard.html), the data file and the [charts file](https://xsenze-ui.vercel.app/docs/components/charts.html).
+
+---
+
+# Report builder
+
+App screens › Data. Page with live previews: https://xsenze-ui.vercel.app/docs/screens/report-builder.html
+
+
+Choose what a report measures, how it breaks down, the period and how it shows; the preview beside it draws sales against target by region, and the table gives the gap for each.
+
+```html
+<div class="xz-container" style="padding-block: var(--xz-space-8)">
+  <div class="xz-stack xz-gap-6">
+    <div class="xz-page-header" style="margin: 0">
+      <div><h1 class="xz-page-header__title">New report</h1><p class="xz-page-header__text">Medicine distributor · sales by region</p></div>
+      <div class="xz-page-header__actions"><button class="xz-btn" type="button"><i data-xz-icon="download" data-size="sm"></i>Export CSV</button><button class="xz-btn xz-btn--primary" type="button"><i data-xz-icon="save" data-size="sm"></i>Save report</button></div>
+    </div>
+    <div class="xz-grid" style="align-items: start">
+      <form class="xz-card xz-col-12 xz-col-lg-4" action="#" aria-label="What the report shows">
+        <div class="xz-card__body xz-stack xz-gap-5">
+          <div class="xz-field"><label class="xz-label" for="rb-name">Name</label><input class="xz-input" id="rb-name" value="Sales by region, this quarter"></div>
+          <fieldset class="xz-stack xz-gap-2" style="margin: 0; padding: 0; border: 0">
+            <legend class="xz-label" style="margin-bottom: var(--xz-space-2)">Measures</legend>
+            <label class="xz-check"><input type="checkbox" name="rb-m" checked><span>Sales value</span></label>
+            <label class="xz-check"><input type="checkbox" name="rb-m" checked><span>Sales target</span></label>
+            <label class="xz-check"><input type="checkbox" name="rb-m"><span>Units sold</span></label>
+            <label class="xz-check"><input type="checkbox" name="rb-m"><span>Returns and expiry</span></label>
+            <label class="xz-check"><input type="checkbox" name="rb-m"><span>Margin</span></label>
+          </fieldset>
+          <div class="xz-field"><label class="xz-label" for="rb-by">Broken down by</label><select class="xz-select" id="rb-by"><option selected>Region</option><option>Month</option><option>Product line</option><option>Stockist</option><option>Sales person</option></select></div>
+          <div class="xz-field"><label class="xz-label" for="rb-when">Period</label><select class="xz-select" id="rb-when"><option>This month</option><option selected>This quarter (Oct to Dec)</option><option>This financial year</option><option>Last 12 months</option></select></div>
+          <div class="xz-field"><span class="xz-label" id="rb-show">Show as</span><div class="xz-segmented" role="radiogroup" aria-labelledby="rb-show"><label><input type="radio" name="rb-as" value="bar" checked><span>Bars</span></label><label><input type="radio" name="rb-as" value="line"><span>Line</span></label><label><input type="radio" name="rb-as" value="table"><span>Table</span></label></div></div>
+          <div class="xz-field"><label class="xz-label" for="rb-filter">Only</label><select class="xz-select" id="rb-filter"><option>All product lines</option><option>Antibiotics</option><option>Diabetes care</option><option>Cardiac</option></select></div>
+        </div>
+      </form>
+      <section class="xz-card xz-col-12 xz-col-lg-8" aria-labelledby="rb-preview">
+        <header class="xz-card__header"><h2 class="xz-card__title" id="rb-preview">Preview</h2><span class="xz-small xz-text-muted">Updated 9:51 am · 6 regions</span></header>
+        <div class="xz-card__body xz-stack xz-gap-5">
+          <figure class="xz-chart" data-xz-chart="bar" data-xz-chart-format="inr-compact">
+            <figcaption>Sales value against target by region, October to December</figcaption>
+            <table><thead><tr><th>Region</th><th data-xz-type="target" data-xz-color="var(--xz-text-subtle)">Target</th><th>Sales value</th></tr></thead><tbody>
+              <tr><th scope="row">North</th><td>18500000</td><td>19240000</td></tr>
+              <tr><th scope="row">West</th><td>22000000</td><td>20810000</td></tr>
+              <tr><th scope="row">South</th><td>24000000</td><td>25630000</td></tr>
+              <tr><th scope="row">East</th><td>12500000</td><td>10920000</td></tr>
+              <tr><th scope="row">Central</th><td>9800000</td><td>10140000</td></tr>
+              <tr><th scope="row">North-east</th><td>4200000</td><td>3880000</td></tr>
+            </tbody></table>
+          </figure>
+          <div class="xz-table-wrap"><table class="xz-table xz-table--compact">
+            <caption class="xz-sr-only">Sales value, target and the gap by region</caption>
+            <thead><tr><th scope="col">Region</th><th scope="col" class="xz-table__num">Sales value</th><th scope="col" class="xz-table__num">Target</th><th scope="col" class="xz-table__num">Gap</th></tr></thead>
+            <tbody>
+              <tr><td>North</td><td class="xz-table__num">₹1.92 Cr</td><td class="xz-table__num">₹1.85 Cr</td><td class="xz-table__num"><span class="xz-text-success">+₹7.4 L</span></td></tr>
+              <tr><td>West</td><td class="xz-table__num">₹2.08 Cr</td><td class="xz-table__num">₹2.20 Cr</td><td class="xz-table__num"><span class="xz-text-danger">−₹11.9 L</span></td></tr>
+              <tr><td>South</td><td class="xz-table__num">₹2.56 Cr</td><td class="xz-table__num">₹2.40 Cr</td><td class="xz-table__num"><span class="xz-text-success">+₹16.3 L</span></td></tr>
+              <tr><td>East</td><td class="xz-table__num">₹1.09 Cr</td><td class="xz-table__num">₹1.25 Cr</td><td class="xz-table__num"><span class="xz-text-danger">−₹15.8 L</span></td></tr>
+              <tr><td>Central</td><td class="xz-table__num">₹1.01 Cr</td><td class="xz-table__num">₹98 L</td><td class="xz-table__num"><span class="xz-text-success">+₹3.4 L</span></td></tr>
+              <tr><td>North-east</td><td class="xz-table__num">₹38.8 L</td><td class="xz-table__num">₹42 L</td><td class="xz-table__num"><span class="xz-text-danger">−₹3.2 L</span></td></tr>
+            </tbody>
+            <tfoot><tr><th scope="row">All six</th><td class="xz-table__num">₹9.06 Cr</td><td class="xz-table__num">₹9.10 Cr</td><td class="xz-table__num"><span class="xz-text-danger">−₹3.8 L</span></td></tr></tfoot>
+          </table></div>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+```
+
+**Built from** [bars against a budget](https://xsenze-ui.vercel.app/docs/components/charts.html#charts--forecast-and-target), [table](https://xsenze-ui.vercel.app/docs/components/table.html), [segmented control](https://xsenze-ui.vercel.app/docs/forms/segmented.html).
+
+From the [screen library](https://xsenze-ui.vercel.app/templates/screens/insights.html). It needs the [work file](https://xsenze-ui.vercel.app/docs/components/widget-dashboard.html), the data file and the [charts file](https://xsenze-ui.vercel.app/docs/components/charts.html).
 
 ---
 

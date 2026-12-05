@@ -4240,6 +4240,130 @@
     <a class="doc-tile__link" href="components/presence.html"><span class="doc-tile__name">Presence</span><span class="doc-file">Work file</span></a>
     <p class="doc-tile__text">Who else is looking at the same thing right now: overlapping faces with a green dot, amber for away and a beating dot for someone typing, then the words "Rehana and 3 others are here".</p>
   </li>
+  <li class="doc-tile">
+    <div class="doc-tile__preview" aria-hidden="true" inert><div class="doc-tile__stage doc-tile__stage--block"><form class="xz-import" data-xz-import data-xz-import-noun="lead" style="width: 100%; max-width: 44rem" aria-label="Import leads">
+  <div class="xz-import__start">
+    <div class="xz-dropzone xz-import__drop">
+      <input class="xz-sr-only" id="import-file" type="file" accept=".csv,text/csv">
+      <label class="xz-dropzone__area" for="import-file">
+        <i data-xz-icon="cloud-upload" data-size="lg"></i>
+        <span class="xz-dropzone__title">Drop a CSV file here or <u>browse</u></span>
+        <span class="xz-dropzone__hint">Save the sheet as CSV first. Up to 20 MB.</span>
+      </label>
+    </div>
+    <div class="xz-stack xz-gap-2">
+      <span class="xz-small xz-text-muted">Columns this file can have</span>
+      <ul class="xz-import__fields">
+        <li data-key="name" data-required data-match="customer,contact,full name">Name</li>
+        <li data-key="phone" data-required data-type="phone" data-match="mobile,contact number,whatsapp">Phone</li>
+        <li data-key="email" data-type="email" data-match="e-mail,mail id">Email</li>
+        <li data-key="city" data-match="town,location">City</li>
+        <li data-key="size" data-type="number" data-match="system,kw,capacity">System size (kW)</li>
+        <li data-key="visit" data-type="date" data-match="site visit,visit date">Site visit</li>
+      </ul>
+    </div>
+    <div class="xz-row"><button class="xz-btn xz-btn--sm" type="button" data-xz-import-sample="#import-sample" data-name="trade-fair-leads.csv">Try a sample file</button><a class="xz-link xz-small" href="#">Download a blank sheet</a></div>
+  </div>
+</form>
+<script type="text/csv" id="import-sample">
+  Contact name,Mobile,E-mail,Town,System (kW),Site visit date,Source
+  Farhan Qureshi,98201 44312,farhan.q@example.in,Pune,5,14/12/2026,Stall
+  Lalitha Raman,+91 94440 12873,lalitha.raman@example.in,Chennai,3.5,15 Dec 2026,Stall
+  Gurpreet Sandhu,0 98140 22671,gurpreet@example,Ludhiana,10,16/12/2026,Talk
+  "Mendonca, Agnes",9822033415,agnes.m@example.in,Panaji,4,2026-12-18,Stall
+  Hiten Shah,98250 1123,hiten.shah@example.in,Surat,7.5,19/12/2026,Stall
+  ,97310 88420,,Mysuru,3,20/12/2026,Form
+  Ruchika Bansal,98110 55091,ruchika.b@example.in,Jaipur,6,31/02/2026,Talk
+  Arvind Pillai,94470 66218,arvind.p@example.in,Kochi,5,21/12/2026,Stall
+</script></div></div>
+    <textarea class="doc-tile__code" hidden>    &lt;form class="xz-import" data-xz-import data-xz-import-noun="lead" style="width: 100%; max-width: 44rem" aria-label="Import leads">
+      &lt;div class="xz-import__start">
+        &lt;div class="xz-dropzone xz-import__drop">
+          &lt;input class="xz-sr-only" id="import-file" type="file" accept=".csv,text/csv">
+          &lt;label class="xz-dropzone__area" for="import-file">
+            &lt;i data-xz-icon="cloud-upload" data-size="lg">&lt;/i>
+            &lt;span class="xz-dropzone__title">Drop a CSV file here or &lt;u>browse&lt;/u>&lt;/span>
+            &lt;span class="xz-dropzone__hint">Save the sheet as CSV first. Up to 20 MB.&lt;/span>
+          &lt;/label>
+        &lt;/div>
+        &lt;div class="xz-stack xz-gap-2">
+          &lt;span class="xz-small xz-text-muted">Columns this file can have&lt;/span>
+          &lt;ul class="xz-import__fields">
+            &lt;li data-key="name" data-required data-match="customer,contact,full name">Name&lt;/li>
+            &lt;li data-key="phone" data-required data-type="phone" data-match="mobile,contact number,whatsapp">Phone&lt;/li>
+            &lt;li data-key="email" data-type="email" data-match="e-mail,mail id">Email&lt;/li>
+            &lt;li data-key="city" data-match="town,location">City&lt;/li>
+            &lt;li data-key="size" data-type="number" data-match="system,kw,capacity">System size (kW)&lt;/li>
+            &lt;li data-key="visit" data-type="date" data-match="site visit,visit date">Site visit&lt;/li>
+          &lt;/ul>
+        &lt;/div>
+        &lt;div class="xz-row">&lt;button class="xz-btn xz-btn--sm" type="button" data-xz-import-sample="#import-sample" data-name="trade-fair-leads.csv">Try a sample file&lt;/button>&lt;a class="xz-link xz-small" href="#">Download a blank sheet&lt;/a>&lt;/div>
+      &lt;/div>
+    &lt;/form>
+    &lt;script type="text/csv" id="import-sample">
+      Contact name,Mobile,E-mail,Town,System (kW),Site visit date,Source
+      Farhan Qureshi,98201 44312,farhan.q@example.in,Pune,5,14/12/2026,Stall
+      Lalitha Raman,+91 94440 12873,lalitha.raman@example.in,Chennai,3.5,15 Dec 2026,Stall
+      Gurpreet Sandhu,0 98140 22671,gurpreet@example,Ludhiana,10,16/12/2026,Talk
+      "Mendonca, Agnes",9822033415,agnes.m@example.in,Panaji,4,2026-12-18,Stall
+      Hiten Shah,98250 1123,hiten.shah@example.in,Surat,7.5,19/12/2026,Stall
+      ,97310 88420,,Mysuru,3,20/12/2026,Form
+      Ruchika Bansal,98110 55091,ruchika.b@example.in,Jaipur,6,31/02/2026,Talk
+      Arvind Pillai,94470 66218,arvind.p@example.in,Kochi,5,21/12/2026,Stall
+    &lt;/script></textarea>
+    <a class="doc-tile__link" href="components/import-mapper.html"><span class="doc-tile__name">Import mapper</span><span class="doc-file">Work file</span></a>
+    <p class="doc-tile__text">Bring rows in from a spreadsheet in three steps.</p>
+  </li>
+  <li class="doc-tile">
+    <div class="doc-tile__preview" aria-hidden="true" inert><div class="doc-tile__stage doc-tile__stage--block"><section class="xz-widgets" data-xz-widgets="docs-dispatch" aria-label="Dispatch home" style="width: 100%">
+  <div class="xz-widgets__bar">
+    <h2>Good morning, Kavya</h2>
+    <button class="xz-btn xz-btn--ghost xz-btn--sm" type="button" data-xz-widgets-reset hidden><i data-xz-icon="rotate-ccw"></i>Reset</button>
+    <button class="xz-btn xz-btn--sm" type="button" data-xz-widgets-edit><i data-xz-icon="layout-grid"></i><span class="xz-widgets__edit-label">Edit layout</span></button>
+  </div>
+  <ul class="xz-widgets__grid">
+    <li class="xz-widget" data-id="orders" data-size="s"><article class="xz-card"><header class="xz-card__header xz-widget__head"><h3 class="xz-card__title">Orders today</h3></header><div class="xz-card__body"><div class="xz-stat__value">1,284</div><p class="xz-small xz-text-muted" style="margin: 0">212 more than last Saturday</p></div></article></li>
+    <li class="xz-widget" data-id="on-time" data-size="s"><article class="xz-card"><header class="xz-card__header xz-widget__head"><h3 class="xz-card__title">Out on time</h3></header><div class="xz-card__body"><div class="xz-stat__value">96.2%</div><p class="xz-small xz-text-muted" style="margin: 0">Goal 95%</p></div></article></li>
+    <li class="xz-widget" data-id="alerts" data-size="s"><article class="xz-card"><header class="xz-card__header xz-widget__head"><h3 class="xz-card__title">Cold-chain alerts</h3></header><div class="xz-card__body"><div class="xz-stat__value">3</div><p class="xz-small xz-text-muted" style="margin: 0">Reefer TN 09 at 7.4 °C</p></div></article></li>
+    <li class="xz-widget" data-id="volume" data-size="m"><article class="xz-card"><header class="xz-card__header xz-widget__head"><h3 class="xz-card__title">Parcels this week</h3></header><div class="xz-card__body">
+      <figure class="xz-chart" data-xz-chart="bar" data-xz-chart-legend="off" data-xz-chart-forecast="2" style="--xz-chart-height: 10rem"><figcaption class="xz-sr-only">Parcels by day</figcaption><table><thead><tr><th>Day</th><th>Parcels</th></tr></thead><tbody><tr><th scope="row">Mon</th><td>1120</td></tr><tr><th scope="row">Tue</th><td>1310</td></tr><tr><th scope="row">Wed</th><td>1205</td></tr><tr><th scope="row">Thu</th><td>1388</td></tr><tr><th scope="row">Fri</th><td>1432</td></tr><tr><th scope="row">Sat</th><td>1284</td></tr><tr><th scope="row">Sun</th><td>760</td></tr></tbody></table></figure>
+    </div></article></li>
+    <li class="xz-widget" data-id="docks" data-size="m"><article class="xz-card"><header class="xz-card__header xz-widget__head"><h3 class="xz-card__title">Docks</h3></header><div class="xz-card__body">
+      <ul class="xz-stack xz-gap-2" style="margin: 0; padding: 0; list-style: none">
+        <li class="xz-row xz-row--between"><span>Dock 1 · Bengaluru line haul</span><span class="xz-badge xz-badge--success">Loading</span></li>
+        <li class="xz-row xz-row--between"><span>Dock 2 · Hosur milk run</span><span class="xz-badge xz-badge--warning">Late 20 min</span></li>
+        <li class="xz-row xz-row--between"><span>Dock 3 · Returns</span><span class="xz-badge">Free</span></li>
+      </ul>
+    </div></article></li>
+    <li class="xz-widget" data-id="notes" data-size="l"><article class="xz-card"><header class="xz-card__header xz-widget__head"><h3 class="xz-card__title">Shift notes</h3></header><div class="xz-card__body"><p style="margin: 0">Night shift: scanner 4 is charging slowly, swap the battery before 10 am. Two pallets for Madurai are held for an e-way bill.</p></div></article></li>
+  </ul>
+</section></div></div>
+    <textarea class="doc-tile__code" hidden>    &lt;section class="xz-widgets" data-xz-widgets="docs-dispatch" aria-label="Dispatch home" style="width: 100%">
+      &lt;div class="xz-widgets__bar">
+        &lt;h2>Good morning, Kavya&lt;/h2>
+        &lt;button class="xz-btn xz-btn--ghost xz-btn--sm" type="button" data-xz-widgets-reset hidden>&lt;i data-xz-icon="rotate-ccw">&lt;/i>Reset&lt;/button>
+        &lt;button class="xz-btn xz-btn--sm" type="button" data-xz-widgets-edit>&lt;i data-xz-icon="layout-grid">&lt;/i>&lt;span class="xz-widgets__edit-label">Edit layout&lt;/span>&lt;/button>
+      &lt;/div>
+      &lt;ul class="xz-widgets__grid">
+        &lt;li class="xz-widget" data-id="orders" data-size="s">&lt;article class="xz-card">&lt;header class="xz-card__header xz-widget__head">&lt;h3 class="xz-card__title">Orders today&lt;/h3>&lt;/header>&lt;div class="xz-card__body">&lt;div class="xz-stat__value">1,284&lt;/div>&lt;p class="xz-small xz-text-muted" style="margin: 0">212 more than last Saturday&lt;/p>&lt;/div>&lt;/article>&lt;/li>
+        &lt;li class="xz-widget" data-id="on-time" data-size="s">&lt;article class="xz-card">&lt;header class="xz-card__header xz-widget__head">&lt;h3 class="xz-card__title">Out on time&lt;/h3>&lt;/header>&lt;div class="xz-card__body">&lt;div class="xz-stat__value">96.2%&lt;/div>&lt;p class="xz-small xz-text-muted" style="margin: 0">Goal 95%&lt;/p>&lt;/div>&lt;/article>&lt;/li>
+        &lt;li class="xz-widget" data-id="alerts" data-size="s">&lt;article class="xz-card">&lt;header class="xz-card__header xz-widget__head">&lt;h3 class="xz-card__title">Cold-chain alerts&lt;/h3>&lt;/header>&lt;div class="xz-card__body">&lt;div class="xz-stat__value">3&lt;/div>&lt;p class="xz-small xz-text-muted" style="margin: 0">Reefer TN 09 at 7.4 °C&lt;/p>&lt;/div>&lt;/article>&lt;/li>
+        &lt;li class="xz-widget" data-id="volume" data-size="m">&lt;article class="xz-card">&lt;header class="xz-card__header xz-widget__head">&lt;h3 class="xz-card__title">Parcels this week&lt;/h3>&lt;/header>&lt;div class="xz-card__body">
+          &lt;figure class="xz-chart" data-xz-chart="bar" data-xz-chart-legend="off" data-xz-chart-forecast="2" style="--xz-chart-height: 10rem">&lt;figcaption class="xz-sr-only">Parcels by day&lt;/figcaption>&lt;table>&lt;thead>&lt;tr>&lt;th>Day&lt;/th>&lt;th>Parcels&lt;/th>&lt;/tr>&lt;/thead>&lt;tbody>&lt;tr>&lt;th scope="row">Mon&lt;/th>&lt;td>1120&lt;/td>&lt;/tr>&lt;tr>&lt;th scope="row">Tue&lt;/th>&lt;td>1310&lt;/td>&lt;/tr>&lt;tr>&lt;th scope="row">Wed&lt;/th>&lt;td>1205&lt;/td>&lt;/tr>&lt;tr>&lt;th scope="row">Thu&lt;/th>&lt;td>1388&lt;/td>&lt;/tr>&lt;tr>&lt;th scope="row">Fri&lt;/th>&lt;td>1432&lt;/td>&lt;/tr>&lt;tr>&lt;th scope="row">Sat&lt;/th>&lt;td>1284&lt;/td>&lt;/tr>&lt;tr>&lt;th scope="row">Sun&lt;/th>&lt;td>760&lt;/td>&lt;/tr>&lt;/tbody>&lt;/table>&lt;/figure>
+        &lt;/div>&lt;/article>&lt;/li>
+        &lt;li class="xz-widget" data-id="docks" data-size="m">&lt;article class="xz-card">&lt;header class="xz-card__header xz-widget__head">&lt;h3 class="xz-card__title">Docks&lt;/h3>&lt;/header>&lt;div class="xz-card__body">
+          &lt;ul class="xz-stack xz-gap-2" style="margin: 0; padding: 0; list-style: none">
+            &lt;li class="xz-row xz-row--between">&lt;span>Dock 1 · Bengaluru line haul&lt;/span>&lt;span class="xz-badge xz-badge--success">Loading&lt;/span>&lt;/li>
+            &lt;li class="xz-row xz-row--between">&lt;span>Dock 2 · Hosur milk run&lt;/span>&lt;span class="xz-badge xz-badge--warning">Late 20 min&lt;/span>&lt;/li>
+            &lt;li class="xz-row xz-row--between">&lt;span>Dock 3 · Returns&lt;/span>&lt;span class="xz-badge">Free&lt;/span>&lt;/li>
+          &lt;/ul>
+        &lt;/div>&lt;/article>&lt;/li>
+        &lt;li class="xz-widget" data-id="notes" data-size="l">&lt;article class="xz-card">&lt;header class="xz-card__header xz-widget__head">&lt;h3 class="xz-card__title">Shift notes&lt;/h3>&lt;/header>&lt;div class="xz-card__body">&lt;p style="margin: 0">Night shift: scanner 4 is charging slowly, swap the battery before 10 am. Two pallets for Madurai are held for an e-way bill.&lt;/p>&lt;/div>&lt;/article>&lt;/li>
+      &lt;/ul>
+    &lt;/section></textarea>
+    <a class="doc-tile__link" href="components/widget-dashboard.html"><span class="doc-tile__name">Widget dashboard</span><span class="doc-file">Work file</span></a>
+    <p class="doc-tile__text">A home page each person arranges for themselves.</p>
+  </li>
 </ul>
 </section>
 

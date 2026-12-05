@@ -193,6 +193,42 @@
       </table>
     </figure>
   </div>
+  <h3 id="charts--forecast-and-target">Forecast, target and budget</h3>
+  <p>Three marks for plans. <code class="xz-code">data-xz-chart-forecast="3"</code> treats the last three categories as a forecast: they sit in a shaded stretch, lines turn dashed and bars pale. <code class="xz-code">data-xz-chart-target</code> draws a line across at one value, named at its end. In a bar chart, a series headed <code class="xz-code">data-xz-type="budget"</code> becomes a wide, pale bar behind the actual one; an actual bar past its budget turns red, and the tooltip says by how much. For goals where more is better, such as sales, use <code class="xz-code">data-xz-type="target"</code>: the bars keep their colour.</p>
+  <div class="doc-example" data-layout="block">
+    <figure class="xz-chart" data-xz-chart="area" data-xz-chart-gradient data-xz-chart-forecast="3" data-xz-chart-target="5200" data-xz-chart-target-label="Monthly target">
+      <figcaption>Cold-store pallets moved, with the next quarter forecast</figcaption>
+      <table>
+        <thead><tr><th>Month</th><th>Pallets</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Jun</th><td>3980</td></tr>
+          <tr><th scope="row">Jul</th><td>4310</td></tr>
+          <tr><th scope="row">Aug</th><td>4150</td></tr>
+          <tr><th scope="row">Sep</th><td>4620</td></tr>
+          <tr><th scope="row">Oct</th><td>4870</td></tr>
+          <tr><th scope="row">Nov</th><td>5040</td></tr>
+          <tr><th scope="row">Dec (forecast)</th><td>5310</td></tr>
+          <tr><th scope="row">Jan (forecast)</th><td>5480</td></tr>
+          <tr><th scope="row">Feb (forecast)</th><td>5390</td></tr>
+        </tbody>
+      </table>
+    </figure>
+  </div>
+  <div class="doc-example" data-layout="block">
+    <figure class="xz-chart" data-xz-chart="bar" data-xz-chart-format="inr">
+      <figcaption>Spend against budget by team, November</figcaption>
+      <table>
+        <thead><tr><th>Team</th><th data-xz-type="budget" data-xz-color="var(--xz-text-subtle)">Budget</th><th data-xz-color="viz-1">Spent</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Field service</th><td>840000</td><td>792000</td></tr>
+          <tr><th scope="row">Warehouse</th><td>620000</td><td>671500</td></tr>
+          <tr><th scope="row">Fleet</th><td>1150000</td><td>1024000</td></tr>
+          <tr><th scope="row">Marketing</th><td>480000</td><td>356000</td></tr>
+          <tr><th scope="row">Support</th><td>310000</td><td>298400</td></tr>
+        </tbody>
+      </table>
+    </figure>
+  </div>
   <h3 id="charts--funnel">Funnel</h3>
   <p>Stages in order, each as a share of the first and of the one before: visits to sign-ups to paying customers.</p>
   <div class="doc-example" data-layout="block">
@@ -457,6 +493,10 @@
       <tr><td><code>data-xz-chart-values</code> <code>-patterns</code> <code>-legend="off"</code></td><td>Write values on bars, add patterns and line dashes so series differ by more than colour, hide the legend.</td></tr>
       <tr><td><code>data-xz-chart-zero="false"</code> <code>-min</code> <code>-max</code> <code>-empty</code></td><td>Let a line chart's axis start near the data, fix the axis ends, and change the text shown when there is no data.</td></tr>
       <tr><td><code>th[data-xz-type="line"]</code> <code>data-xz-axis="end"</code> <code>data-xz-chart-format</code></td><td>In a <code>combo</code> chart: draw this series as a line, on its own scale at the end side, in its own number format.</td></tr>
+      <tr><td><code>data-xz-chart-forecast="3"</code> <code>-forecast-label</code></td><td>The last three categories are a forecast: a shaded stretch named "Forecast" (or your label), dashed lines and pale bars. Screen readers hear it in the chart's name and in each point.</td></tr>
+      <tr><td><code>data-xz-chart-target="5200"</code> <code>-target-label</code></td><td>A dashed line across the plot at that value, named at its end ("Target" unless set). The axis stretches to show it.</td></tr>
+      <tr><td><code>th[data-xz-type="budget"]</code></td><td>In a bar chart: this series is a wide, pale bar behind the others. With one actual series, a bar past its budget turns red and the tooltip says how much is over or left.</td></tr>
+      <tr><td><code>th[data-xz-type="target"]</code></td><td>The same pale bar, for a goal where going past it is good, such as sales: bars keep their colour and the tooltip says how far above or short of the target each one is.</td></tr>
       <tr><td><code>tr[data-xz-total]</code> <code>data-xz-chart-bands="50,75"</code></td><td>A waterfall row that shows the running total (empty to work it out); the edges between poor, fair and good on a gauge.</td></tr>
       <tr><td>Sankey rows</td><td>Three cells each: from, to and the amount. <code>Xsenze.chart(el, { type: 'sankey', data: { links: [{ from, to, value }] } })</code> from a script.</td></tr>
       <tr><td><code>th[data-xz-color="viz-3"]</code></td><td>Pick a chart colour for a series. Colours come from the theme's <code>--xz-viz-1</code> to <code>--xz-viz-8</code>.</td></tr>

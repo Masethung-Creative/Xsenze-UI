@@ -164,6 +164,46 @@ Bars and a line on one chart, such as revenue with its growth. A line marked `da
 </figure>
 ```
 
+## Forecast, target and budget
+
+Three marks for plans. `data-xz-chart-forecast="3"` treats the last three categories as a forecast: they sit in a shaded stretch, lines turn dashed and bars pale. `data-xz-chart-target` draws a line across at one value, named at its end. In a bar chart, a series headed `data-xz-type="budget"` becomes a wide, pale bar behind the actual one; an actual bar past its budget turns red, and the tooltip says by how much. For goals where more is better, such as sales, use `data-xz-type="target"`: the bars keep their colour.
+
+```html
+<figure class="xz-chart" data-xz-chart="area" data-xz-chart-gradient data-xz-chart-forecast="3" data-xz-chart-target="5200" data-xz-chart-target-label="Monthly target">
+  <figcaption>Cold-store pallets moved, with the next quarter forecast</figcaption>
+  <table>
+    <thead><tr><th>Month</th><th>Pallets</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Jun</th><td>3980</td></tr>
+      <tr><th scope="row">Jul</th><td>4310</td></tr>
+      <tr><th scope="row">Aug</th><td>4150</td></tr>
+      <tr><th scope="row">Sep</th><td>4620</td></tr>
+      <tr><th scope="row">Oct</th><td>4870</td></tr>
+      <tr><th scope="row">Nov</th><td>5040</td></tr>
+      <tr><th scope="row">Dec (forecast)</th><td>5310</td></tr>
+      <tr><th scope="row">Jan (forecast)</th><td>5480</td></tr>
+      <tr><th scope="row">Feb (forecast)</th><td>5390</td></tr>
+    </tbody>
+  </table>
+</figure>
+```
+
+```html
+<figure class="xz-chart" data-xz-chart="bar" data-xz-chart-format="inr">
+  <figcaption>Spend against budget by team, November</figcaption>
+  <table>
+    <thead><tr><th>Team</th><th data-xz-type="budget" data-xz-color="var(--xz-text-subtle)">Budget</th><th data-xz-color="viz-1">Spent</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Field service</th><td>840000</td><td>792000</td></tr>
+      <tr><th scope="row">Warehouse</th><td>620000</td><td>671500</td></tr>
+      <tr><th scope="row">Fleet</th><td>1150000</td><td>1024000</td></tr>
+      <tr><th scope="row">Marketing</th><td>480000</td><td>356000</td></tr>
+      <tr><th scope="row">Support</th><td>310000</td><td>298400</td></tr>
+    </tbody>
+  </table>
+</figure>
+```
+
 ## Funnel
 
 Stages in order, each as a share of the first and of the one before: visits to sign-ups to paying customers.
@@ -456,6 +496,10 @@ Two small pieces in the main file, for stat cards and table cells. They need no 
 | `data-xz-chart-values` `-patterns` `-legend="off"` | Write values on bars, add patterns and line dashes so series differ by more than colour, hide the legend. |
 | `data-xz-chart-zero="false"` `-min` `-max` `-empty` | Let a line chart's axis start near the data, fix the axis ends, and change the text shown when there is no data. |
 | `th[data-xz-type="line"]` `data-xz-axis="end"` `data-xz-chart-format` | In a `combo` chart: draw this series as a line, on its own scale at the end side, in its own number format. |
+| `data-xz-chart-forecast="3"` `-forecast-label` | The last three categories are a forecast: a shaded stretch named "Forecast" (or your label), dashed lines and pale bars. Screen readers hear it in the chart's name and in each point. |
+| `data-xz-chart-target="5200"` `-target-label` | A dashed line across the plot at that value, named at its end ("Target" unless set). The axis stretches to show it. |
+| `th[data-xz-type="budget"]` | In a bar chart: this series is a wide, pale bar behind the others. With one actual series, a bar past its budget turns red and the tooltip says how much is over or left. |
+| `th[data-xz-type="target"]` | The same pale bar, for a goal where going past it is good, such as sales: bars keep their colour and the tooltip says how far above or short of the target each one is. |
 | `tr[data-xz-total]` `data-xz-chart-bands="50,75"` | A waterfall row that shows the running total (empty to work it out); the edges between poor, fair and good on a gauge. |
 | Sankey rows | Three cells each: from, to and the amount. `Xsenze.chart(el, { type: 'sankey', data: { links: [{ from, to, value }] } })` from a script. |
 | `th[data-xz-color="viz-3"]` | Pick a chart colour for a series. Colours come from the theme's `--xz-viz-1` to `--xz-viz-8`. |

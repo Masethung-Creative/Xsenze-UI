@@ -178,6 +178,8 @@ The same parts are JSON files in the registry (https://cdn.jsdelivr.net/gh/Maset
 - [Activity log](https://xsenze-ui.vercel.app/docs/components/activity-log.md): Who did what and when, grouped by day: changes show the old value struck through beside the new one, comments show as quotes, and anything new arrives at the top with a short glide. (Work file)
 - [Votes](https://xsenze-ui.vercel.app/docs/components/votes.md): A button that adds your vote and takes it back on a second press, with a count that rolls up or down. (Work file)
 - [Presence](https://xsenze-ui.vercel.app/docs/components/presence.md): Who else is looking at the same thing right now: overlapping faces with a green dot, amber for away and a beating dot for someone typing, then the words "Rehana and 3 others are here". (Work file)
+- [Import mapper](https://xsenze-ui.vercel.app/docs/components/import-mapper.md): Bring rows in from a spreadsheet in three steps. (Work file)
+- [Widget dashboard](https://xsenze-ui.vercel.app/docs/components/widget-dashboard.md): A home page each person arranges for themselves. (Work file)
 
 ### India
 
@@ -595,6 +597,9 @@ The same parts are JSON files in the registry (https://cdn.jsdelivr.net/gh/Maset
 - [Progress and activity](https://xsenze-ui.vercel.app/docs/screens/progress-activity.md): Batch progress bars and a list of recent activity, for the narrow column beside a table.
 - [Report](https://xsenze-ui.vercel.app/docs/screens/analytics.md): A report with three numbers and their trend, a period switch and a bar chart drawn from a table.
 - [Filter builder](https://xsenze-ui.vercel.app/docs/screens/filters.md): Rules to narrow a list, joined by "and": a field, a rule and values as chips, with Add a rule and Save as view.
+- [Data connections](https://xsenze-ui.vercel.app/docs/screens/data-connectors.md): Where the numbers of a company come from: each source with its state (connected, syncing with its progress, failed with what to do, paused), when it last synced and how much it holds, a warning when one stops, and the recent syncs.
+- [Your dashboard](https://xsenze-ui.vercel.app/docs/screens/custom-dashboard.md): A front office home each person arranges: numbers, a forecast with its goal, revenue against budget and arrivals as cards to move, resize, hide and bring back.
+- [Report builder](https://xsenze-ui.vercel.app/docs/screens/report-builder.md): Choose what a report measures, how it breaks down, the period and how it shows; the preview beside it draws sales against target by region, and the table gives the gap for each.
 
 ### Workflows
 

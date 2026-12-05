@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Screens: data and dashboards · Xsenze UI Kit</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../../dist/xsenze.min.css">
+<link rel="stylesheet" href="../../dist/xsenze-data.min.css">
+<link rel="stylesheet" href="../../dist/xsenze-work.min.css">
+<script src="../../dist/xsenze.min.js" defer></script>
+<script src="../../dist/xsenze-charts.min.js" defer></script>
+<script src="../../dist/xsenze-data.min.js" defer></script>
+<script src="../../dist/xsenze-work.min.js" defer></script>
+</head>
+<body>
+<!-- Screen library: data and dashboards. They need the work file, the data file (for moving cards) and the charts file.
+     Each part between its section comments has its own page in the docs, with a live preview and its code. -->
+
+<!-- section:data-connectors -->
+<div class="xz-container" style="padding-block: var(--xz-space-8)">
+  <div class="xz-stack xz-gap-6">
+    <div class="xz-page-header" style="margin: 0">
+      <div><h1 class="xz-page-header__title">Connections</h1><p class="xz-page-header__text">Tea company · where the numbers on your reports come from</p></div>
+      <div class="xz-page-header__actions"><button class="xz-btn" type="button"><i data-xz-icon="upload" data-size="sm"></i>Import a file</button><button class="xz-btn xz-btn--primary" type="button"><i data-xz-icon="plus" data-size="sm"></i>Add a source</button></div>
+    </div>
+    <div class="xz-alert xz-alert--danger" role="alert">
+      <i data-xz-icon="circle-alert"></i>
+      <div class="xz-alert__body"><p class="xz-alert__title">The payment gateway stopped syncing</p><p>Its key ran out on 4 December. Payments since then are missing from the sales report.</p></div>
+      <button class="xz-btn xz-btn--sm" type="button">Reconnect</button>
+    </div>
+    <ul class="xz-grid" style="margin: 0; padding: 0; list-style: none">
+      <li class="xz-col-12 xz-col-md-6 xz-col-lg-4"><article class="xz-card xz-source" data-state="ok">
+        <div class="xz-source__head"><span class="xz-source__mark" aria-hidden="true"><i data-xz-icon="receipt"></i></span><div><h2 class="xz-source__name">Accounts ledger</h2><p class="xz-source__kind">Accounting · every 30 minutes</p></div><span class="xz-badge xz-badge--success">Connected</span></div>
+        <dl class="xz-source__facts"><div><dt>Last sync</dt><dd><time datetime="2026-12-06T09:42">9:42 am</time></dd></div><div><dt>Records</dt><dd>48,216</dd></div></dl>
+        <div class="xz-source__foot"><label class="xz-toggle"><input type="checkbox" role="switch" checked><span>Sync on its own</span></label><button class="xz-btn xz-btn--ghost xz-btn--sm" type="button">Settings</button></div>
+      </article></li>
+      <li class="xz-col-12 xz-col-md-6 xz-col-lg-4"><article class="xz-card xz-source" data-state="busy">
+        <div class="xz-source__head"><span class="xz-source__mark" aria-hidden="true"><i data-xz-icon="package"></i></span><div><h2 class="xz-source__name">Online store</h2><p class="xz-source__kind">Orders and stock · every 15 minutes</p></div><span class="xz-badge xz-badge--info"><i data-xz-icon="refresh-cw" class="xz-source__spin"></i>Syncing</span></div>
+        <div class="xz-stack xz-gap-1"><div class="xz-progress xz-progress--sm" role="progressbar" aria-valuenow="64" aria-valuemin="0" aria-valuemax="100" aria-label="Online store sync" style="--xz-progress: 64%"><div class="xz-progress__bar"></div></div><span class="xz-small xz-text-muted">2,140 of 3,350 new orders</span></div>
+        <div class="xz-source__foot"><label class="xz-toggle"><input type="checkbox" role="switch" checked><span>Sync on its own</span></label><button class="xz-btn xz-btn--ghost xz-btn--sm" type="button">Stop</button></div>
+      </article></li>
+      <li class="xz-col-12 xz-col-md-6 xz-col-lg-4"><article class="xz-card xz-source" data-state="failed">
+        <div class="xz-source__head"><span class="xz-source__mark" aria-hidden="true"><i data-xz-icon="credit-card"></i></span><div><h2 class="xz-source__name">Payment gateway</h2><p class="xz-source__kind">Payments and refunds · hourly</p></div><span class="xz-badge xz-badge--danger">Failed</span></div>
+        <p class="xz-source__error">The key was refused (401). Make a new key in the gateway's dashboard and paste it here.</p>
+        <dl class="xz-source__facts"><div><dt>Last good sync</dt><dd><time datetime="2026-12-04T23:00">4 Dec, 11 pm</time></dd></div><div><dt>Tries</dt><dd>14</dd></div></dl>
+        <div class="xz-source__foot"><button class="xz-btn xz-btn--sm xz-btn--primary" type="button">Reconnect</button><button class="xz-btn xz-btn--ghost xz-btn--sm" type="button">See the error log</button></div>
+      </article></li>
+      <li class="xz-col-12 xz-col-md-6 xz-col-lg-4"><article class="xz-card xz-source" data-state="ok">
+        <div class="xz-source__head"><span class="xz-source__mark" aria-hidden="true"><i data-xz-icon="table-2"></i></span><div><h2 class="xz-source__name">Estate harvest sheet</h2><p class="xz-source__kind">Shared spreadsheet · daily at 6 pm</p></div><span class="xz-badge xz-badge--success">Connected</span></div>
+        <dl class="xz-source__facts"><div><dt>Last sync</dt><dd><time datetime="2026-12-05T18:00">Yesterday, 6 pm</time></dd></div><div><dt>Rows</dt><dd>2,912</dd></div></dl>
+        <div class="xz-source__foot"><label class="xz-toggle"><input type="checkbox" role="switch" checked><span>Sync on its own</span></label><button class="xz-btn xz-btn--ghost xz-btn--sm" type="button">Settings</button></div>
+      </article></li>
+      <li class="xz-col-12 xz-col-md-6 xz-col-lg-4"><article class="xz-card xz-source" data-state="paused">
+        <div class="xz-source__head"><span class="xz-source__mark" aria-hidden="true"><i data-xz-icon="mail"></i></span><div><h2 class="xz-source__name">Email campaigns</h2><p class="xz-source__kind">Opens, clicks and unsubscribes</p></div><span class="xz-badge">Paused</span></div>
+        <dl class="xz-source__facts"><div><dt>Last sync</dt><dd><time datetime="2026-11-28T10:15">28 Nov</time></dd></div><div><dt>Records</dt><dd>1,18,404</dd></div></dl>
+        <div class="xz-source__foot"><label class="xz-toggle"><input type="checkbox" role="switch"><span>Sync on its own</span></label><button class="xz-btn xz-btn--ghost xz-btn--sm" type="button">Settings</button></div>
+      </article></li>
+      <li class="xz-col-12 xz-col-md-6 xz-col-lg-4"><article class="xz-card xz-source xz-source--add">
+        <span class="xz-source__mark" aria-hidden="true"><i data-xz-icon="plus"></i></span>
+        <h2 class="xz-source__name">Connect another source</h2>
+        <p class="xz-source__kind">A database, a warehouse system, a courier or a sheet. Or bring rows in once from a CSV file.</p>
+        <button class="xz-btn xz-btn--sm" type="button">Browse sources</button>
+      </article></li>
+    </ul>
+    <section class="xz-stack xz-gap-3" aria-labelledby="dc-history">
+      <h2 id="dc-history" style="margin: 0; font-size: var(--xz-font-size-md)">Recent syncs</h2>
+      <div class="xz-table-wrap"><table class="xz-table">
+        <thead><tr><th scope="col">When</th><th scope="col">Source</th><th scope="col" class="xz-table__num">New or changed</th><th scope="col" class="xz-table__num">Took</th><th scope="col">Result</th></tr></thead>
+        <tbody>
+          <tr><td>Today, 9:42 am</td><td>Accounts ledger</td><td class="xz-table__num">316</td><td class="xz-table__num">48 s</td><td><span class="xz-badge xz-badge--success">Done</span></td></tr>
+          <tr><td>Today, 9:30 am</td><td>Online store</td><td class="xz-table__num">2,140</td><td class="xz-table__num">Running</td><td><span class="xz-badge xz-badge--info">Syncing</span></td></tr>
+          <tr><td>Today, 9:00 am</td><td>Payment gateway</td><td class="xz-table__num">0</td><td class="xz-table__num">2 s</td><td><span class="xz-badge xz-badge--danger">Key refused</span></td></tr>
+          <tr><td>Yesterday, 6 pm</td><td>Estate harvest sheet</td><td class="xz-table__num">84</td><td class="xz-table__num">6 s</td><td><span class="xz-badge xz-badge--warning">3 rows skipped</span></td></tr>
+        </tbody>
+      </table></div>
+    </section>
+  </div>
+</div>
+<!-- /section:data-connectors -->
+
+<!-- section:custom-dashboard -->
+<div class="xz-container" style="padding-block: var(--xz-space-8)">
+  <section class="xz-widgets" data-xz-widgets="screen-hotels" aria-label="Front office home">
+    <div class="xz-widgets__bar">
+      <div><h1 class="xz-page-header__title">Front office</h1><p class="xz-page-header__text" style="margin: 0">Hill hotels group · Saturday 6 December</p></div>
+      <select class="xz-select xz-select--sm" aria-label="Property" style="width: auto"><option>All four hotels</option><option>Lake View, Nainital</option><option>Cedar Court, Shimla</option><option>Tea Bungalow, Munnar</option><option>Fort Stay, Kumbhalgarh</option></select>
+      <button class="xz-btn xz-btn--ghost xz-btn--sm" type="button" data-xz-widgets-reset hidden><i data-xz-icon="rotate-ccw"></i>Reset</button>
+      <button class="xz-btn xz-btn--sm" type="button" data-xz-widgets-edit><i data-xz-icon="layout-grid"></i><span class="xz-widgets__edit-label">Edit layout</span></button>
+    </div>
+    <ul class="xz-widgets__grid">
+      <li class="xz-widget" data-id="occupancy-now" data-size="s"><article class="xz-card"><header class="xz-card__header xz-widget__head"><h2 class="xz-card__title">Rooms taken tonight</h2></header><div class="xz-card__body xz-stack xz-gap-2"><div class="xz-stat__value">82%</div><div class="xz-progress xz-progress--sm" role="progressbar" aria-valuenow="82" aria-valuemin="0" aria-valuemax="100" aria-label="Rooms taken tonight" style="--xz-progress: 82%"><div class="xz-progress__bar"></div></div><p class="xz-small xz-text-muted" style="margin: 0">131 of 160 rooms</p></div></article></li>
+      <li class="xz-widget" data-id="arrivals-count" data-size="s"><article class="xz-card"><header class="xz-card__header xz-widget__head"><h2 class="xz-card__title">Arriving today</h2></header><div class="xz-card__body xz-stack xz-gap-2"><div class="xz-stat__value">46</div><p class="xz-small xz-text-muted" style="margin: 0">12 checked in · 9 early requests</p></div></article></li>
+      <li class="xz-widget" data-id="rating" data-size="s"><article class="xz-card"><header class="xz-card__header xz-widget__head"><h2 class="xz-card__title">Guest rating</h2></header><div class="xz-card__body xz-stack xz-gap-2"><div class="xz-stat__value">4.6</div><p class="xz-small xz-text-muted" style="margin: 0">From 312 reviews this month</p></div></article></li>
+      <li class="xz-widget" data-id="occupancy-trend" data-size="l"><article class="xz-card"><header class="xz-card__header xz-widget__head"><h2 class="xz-card__title">Rooms taken by month</h2></header><div class="xz-card__body">
+        <figure class="xz-chart" data-xz-chart="area" data-xz-chart-format="percent" data-xz-chart-gradient data-xz-chart-forecast="3" data-xz-chart-target="0.8" data-xz-chart-target-label="Goal" data-xz-chart-legend="off" style="--xz-chart-height: 12rem">
+          <figcaption class="xz-sr-only">Share of rooms taken by month, with the next three months forecast</figcaption>
+          <table><thead><tr><th>Month</th><th>Rooms taken</th></tr></thead><tbody>
+            <tr><th scope="row">Jun</th><td>0.88</td></tr><tr><th scope="row">Jul</th><td>0.61</td></tr><tr><th scope="row">Aug</th><td>0.58</td></tr><tr><th scope="row">Sep</th><td>0.66</td></tr><tr><th scope="row">Oct</th><td>0.79</td></tr><tr><th scope="row">Nov</th><td>0.74</td></tr><tr><th scope="row">Dec</th><td>0.86</td></tr><tr><th scope="row">Jan</th><td>0.81</td></tr><tr><th scope="row">Feb</th><td>0.72</td></tr>
+          </tbody></table>
+        </figure>
+      </div></article></li>
+      <li class="xz-widget" data-id="revenue" data-size="m"><article class="xz-card"><header class="xz-card__header xz-widget__head"><h2 class="xz-card__title">Room revenue against budget</h2></header><div class="xz-card__body">
+        <figure class="xz-chart" data-xz-chart="bar" data-xz-chart-format="inr-compact" style="--xz-chart-height: 12rem">
+          <figcaption class="xz-sr-only">Room revenue against budget by hotel, November</figcaption>
+          <table><thead><tr><th>Hotel</th><th data-xz-type="target" data-xz-color="var(--xz-text-subtle)">Budget</th><th>Revenue</th></tr></thead><tbody>
+            <tr><th scope="row">Nainital</th><td>4200000</td><td>4560000</td></tr><tr><th scope="row">Shimla</th><td>3800000</td><td>3420000</td></tr><tr><th scope="row">Munnar</th><td>2900000</td><td>3010000</td></tr><tr><th scope="row">Kumbhalgarh</th><td>3500000</td><td>2870000</td></tr>
+          </tbody></table>
+        </figure>
+      </div></article></li>
+      <li class="xz-widget" data-id="arrivals" data-size="m"><article class="xz-card"><header class="xz-card__header xz-widget__head"><h2 class="xz-card__title">Arrivals to watch</h2></header><div class="xz-card__body">
+        <ul class="xz-stack xz-gap-3" style="margin: 0; padding: 0; list-style: none">
+          <li class="xz-row xz-row--between" style="flex-wrap: nowrap"><span class="xz-stack" style="gap: 0; min-width: 0"><strong>Deshmukh wedding party</strong><span class="xz-small xz-text-muted">18 rooms · Fort Stay · 2 pm</span></span><span class="xz-badge xz-badge--info">Group</span></li>
+          <li class="xz-row xz-row--between" style="flex-wrap: nowrap"><span class="xz-stack" style="gap: 0; min-width: 0"><strong>Ms. Okafor</strong><span class="xz-small xz-text-muted">Suite · Lake View · gluten free</span></span><span class="xz-badge xz-badge--accent">Returning</span></li>
+          <li class="xz-row xz-row--between" style="flex-wrap: nowrap"><span class="xz-stack" style="gap: 0; min-width: 0"><strong>Mr. and Mrs. Iyer</strong><span class="xz-small xz-text-muted">Cedar Court · wheelchair access</span></span><span class="xz-badge xz-badge--warning">Needs room 104</span></li>
+        </ul>
+      </div></article></li>
+      <li class="xz-widget" data-id="housekeeping" data-size="m" hidden><article class="xz-card"><header class="xz-card__header xz-widget__head"><h2 class="xz-card__title">Housekeeping</h2></header><div class="xz-card__body"><p style="margin: 0">38 rooms to turn before 2 pm; 6 waiting for inspection.</p></div></article></li>
+    </ul>
+  </section>
+</div>
+<!-- /section:custom-dashboard -->
+
+<!-- section:report-builder -->
+<div class="xz-container" style="padding-block: var(--xz-space-8)">
+  <div class="xz-stack xz-gap-6">
+    <div class="xz-page-header" style="margin: 0">
+      <div><h1 class="xz-page-header__title">New report</h1><p class="xz-page-header__text">Medicine distributor · sales by region</p></div>
+      <div class="xz-page-header__actions"><button class="xz-btn" type="button"><i data-xz-icon="download" data-size="sm"></i>Export CSV</button><button class="xz-btn xz-btn--primary" type="button"><i data-xz-icon="save" data-size="sm"></i>Save report</button></div>
+    </div>
+    <div class="xz-grid" style="align-items: start">
+      <form class="xz-card xz-col-12 xz-col-lg-4" action="#" aria-label="What the report shows">
+        <div class="xz-card__body xz-stack xz-gap-5">
+          <div class="xz-field"><label class="xz-label" for="rb-name">Name</label><input class="xz-input" id="rb-name" value="Sales by region, this quarter"></div>
+          <fieldset class="xz-stack xz-gap-2" style="margin: 0; padding: 0; border: 0">
+            <legend class="xz-label" style="margin-bottom: var(--xz-space-2)">Measures</legend>
+            <label class="xz-check"><input type="checkbox" name="rb-m" checked><span>Sales value</span></label>
+            <label class="xz-check"><input type="checkbox" name="rb-m" checked><span>Sales target</span></label>
+            <label class="xz-check"><input type="checkbox" name="rb-m"><span>Units sold</span></label>
+            <label class="xz-check"><input type="checkbox" name="rb-m"><span>Returns and expiry</span></label>
+            <label class="xz-check"><input type="checkbox" name="rb-m"><span>Margin</span></label>
+          </fieldset>
+          <div class="xz-field"><label class="xz-label" for="rb-by">Broken down by</label><select class="xz-select" id="rb-by"><option selected>Region</option><option>Month</option><option>Product line</option><option>Stockist</option><option>Sales person</option></select></div>
+          <div class="xz-field"><label class="xz-label" for="rb-when">Period</label><select class="xz-select" id="rb-when"><option>This month</option><option selected>This quarter (Oct to Dec)</option><option>This financial year</option><option>Last 12 months</option></select></div>
+          <div class="xz-field"><span class="xz-label" id="rb-show">Show as</span><div class="xz-segmented" role="radiogroup" aria-labelledby="rb-show"><label><input type="radio" name="rb-as" value="bar" checked><span>Bars</span></label><label><input type="radio" name="rb-as" value="line"><span>Line</span></label><label><input type="radio" name="rb-as" value="table"><span>Table</span></label></div></div>
+          <div class="xz-field"><label class="xz-label" for="rb-filter">Only</label><select class="xz-select" id="rb-filter"><option>All product lines</option><option>Antibiotics</option><option>Diabetes care</option><option>Cardiac</option></select></div>
+        </div>
+      </form>
+      <section class="xz-card xz-col-12 xz-col-lg-8" aria-labelledby="rb-preview">
+        <header class="xz-card__header"><h2 class="xz-card__title" id="rb-preview">Preview</h2><span class="xz-small xz-text-muted">Updated 9:51 am · 6 regions</span></header>
+        <div class="xz-card__body xz-stack xz-gap-5">
+          <figure class="xz-chart" data-xz-chart="bar" data-xz-chart-format="inr-compact">
+            <figcaption>Sales value against target by region, October to December</figcaption>
+            <table><thead><tr><th>Region</th><th data-xz-type="target" data-xz-color="var(--xz-text-subtle)">Target</th><th>Sales value</th></tr></thead><tbody>
+              <tr><th scope="row">North</th><td>18500000</td><td>19240000</td></tr>
+              <tr><th scope="row">West</th><td>22000000</td><td>20810000</td></tr>
+              <tr><th scope="row">South</th><td>24000000</td><td>25630000</td></tr>
+              <tr><th scope="row">East</th><td>12500000</td><td>10920000</td></tr>
+              <tr><th scope="row">Central</th><td>9800000</td><td>10140000</td></tr>
+              <tr><th scope="row">North-east</th><td>4200000</td><td>3880000</td></tr>
+            </tbody></table>
+          </figure>
+          <div class="xz-table-wrap"><table class="xz-table xz-table--compact">
+            <caption class="xz-sr-only">Sales value, target and the gap by region</caption>
+            <thead><tr><th scope="col">Region</th><th scope="col" class="xz-table__num">Sales value</th><th scope="col" class="xz-table__num">Target</th><th scope="col" class="xz-table__num">Gap</th></tr></thead>
+            <tbody>
+              <tr><td>North</td><td class="xz-table__num">₹1.92 Cr</td><td class="xz-table__num">₹1.85 Cr</td><td class="xz-table__num"><span class="xz-text-success">+₹7.4 L</span></td></tr>
+              <tr><td>West</td><td class="xz-table__num">₹2.08 Cr</td><td class="xz-table__num">₹2.20 Cr</td><td class="xz-table__num"><span class="xz-text-danger">−₹11.9 L</span></td></tr>
+              <tr><td>South</td><td class="xz-table__num">₹2.56 Cr</td><td class="xz-table__num">₹2.40 Cr</td><td class="xz-table__num"><span class="xz-text-success">+₹16.3 L</span></td></tr>
+              <tr><td>East</td><td class="xz-table__num">₹1.09 Cr</td><td class="xz-table__num">₹1.25 Cr</td><td class="xz-table__num"><span class="xz-text-danger">−₹15.8 L</span></td></tr>
+              <tr><td>Central</td><td class="xz-table__num">₹1.01 Cr</td><td class="xz-table__num">₹98 L</td><td class="xz-table__num"><span class="xz-text-success">+₹3.4 L</span></td></tr>
+              <tr><td>North-east</td><td class="xz-table__num">₹38.8 L</td><td class="xz-table__num">₹42 L</td><td class="xz-table__num"><span class="xz-text-danger">−₹3.2 L</span></td></tr>
+            </tbody>
+            <tfoot><tr><th scope="row">All six</th><td class="xz-table__num">₹9.06 Cr</td><td class="xz-table__num">₹9.10 Cr</td><td class="xz-table__num"><span class="xz-text-danger">−₹3.8 L</span></td></tr></tfoot>
+          </table></div>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+<!-- /section:report-builder -->
+
+</body>
+</html>

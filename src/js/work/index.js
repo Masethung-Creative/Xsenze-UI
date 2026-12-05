@@ -1,7 +1,8 @@
 // Optional work pack: the parts of work software. A task panel with sub-tasks, history and comments; totals that
 // keep up with a backlog or sprint (and warn past a capacity); goals with key results and check-ins; a timesheet,
-// a time tracker, a permissions grid and an approval chain; mentions, an activity log, votes and presence. The backlog and
-// roadmap themselves are the data pack's lists in order. CSS: dist/xsenze-work.css.
+// a time tracker, a permissions grid and an approval chain; mentions, an activity log, votes and presence; an import
+// mapper for CSV files and a dashboard of cards each person arranges. The backlog, the roadmap and the moving of
+// dashboard cards are the data pack's lists in order. CSS: dist/xsenze-work.css.
 // Browser: load dist/xsenze-work.min.js after dist/xsenze.min.js.
 // Bundlers: import Xsenze from 'xsenze-ui'; import work from 'xsenze-ui/work'; Xsenze.use(work);
 import { initSums } from './sum.js';
@@ -15,10 +16,12 @@ import { initMentions } from './mention.js';
 import { initActivity } from './activity.js';
 import { initVotes } from './vote.js';
 import { initPresence } from './presence.js';
+import { initImports } from './import.js';
+import { initWidgets } from './widgets.js';
 
 const plugin = {
   name: 'work',
-  init(root) {
+  init(root, helpers) {
     initTasks(root);
     initSums(root);
     initOkrs(root);
@@ -30,6 +33,8 @@ const plugin = {
     initActivity(root);
     initVotes(root);
     initPresence(root);
+    initImports(root);
+    initWidgets(root, helpers);
   },
 };
 
