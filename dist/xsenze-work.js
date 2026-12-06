@@ -50,6 +50,12 @@ var XsenzeWork = (() => {
     motionListeners.forEach((cb) => cb(on));
   };
   reducedQuery.addEventListener("change", notifyMotion);
+  function perFrame(fn) {
+    let frame = 0;
+    return () => {
+      if (!frame) frame = requestAnimationFrame(() => (frame = 0, fn()));
+    };
+  }
   var store = {
     get(key, fallback = null) {
       try {
@@ -247,19 +253,19 @@ var XsenzeWork = (() => {
         if (!f.name || f.closest(".xz-task__comment, .xz-task__add")) return;
         if (f.closest(".xz-task__status")) tone();
         const label = labelOf(f);
-        const text = textOf(f);
-        log(f.classList.contains("xz-task__title") ? `renamed the task to <b>${esc(text)}</b>` : `changed <b>${esc(label)}</b> to <b>${esc(text)}</b>`);
-        fire(task, "xz:task", { field: f.name, label, value: f.multiple ? [...f.selectedOptions].map((o) => o.value) : f.value, text });
+        const text2 = textOf(f);
+        log(f.classList.contains("xz-task__title") ? `renamed the task to <b>${esc(text2)}</b>` : `changed <b>${esc(label)}</b> to <b>${esc(text2)}</b>`);
+        fire(task, "xz:task", { field: f.name, label, value: f.multiple ? [...f.selectedOptions].map((o) => o.value) : f.value, text: text2 });
       });
-      const addSubtask = (text) => {
-        if (!list || !text.trim()) return null;
+      const addSubtask = (text2) => {
+        if (!list || !text2.trim()) return null;
         const li = document.createElement("li");
         const name = list.getAttribute("data-name") || "subtasks[]";
-        li.innerHTML = `<label class="xz-check"><input type="checkbox" name="${esc(name)}" value="${esc(text.trim())}"><span>${esc(text.trim())}</span></label>`;
+        li.innerHTML = `<label class="xz-check"><input type="checkbox" name="${esc(name)}" value="${esc(text2.trim())}"><span>${esc(text2.trim())}</span></label>`;
         list.append(li);
         tally();
-        log(`added the sub-task <b>${esc(text.trim())}</b>`);
-        fire(task, "xz:task", { field: "subtask", label: text.trim(), value: "added", text: text.trim() });
+        log(`added the sub-task <b>${esc(text2.trim())}</b>`);
+        fire(task, "xz:task", { field: "subtask", label: text2.trim(), value: "added", text: text2.trim() });
         return li;
       };
       const add = $(".xz-task__add", task);
@@ -274,21 +280,21 @@ var XsenzeWork = (() => {
       const thread = $(".xz-task__comments", task);
       comment == null ? void 0 : comment.addEventListener("submit", (e) => {
         const box = $('textarea, input[type="text"]', comment);
-        const text = box == null ? void 0 : box.value.trim();
-        if (!text) return e.preventDefault();
+        const text2 = box == null ? void 0 : box.value.trim();
+        if (!text2) return e.preventDefault();
         if (comment.getAttribute("action")) return;
         e.preventDefault();
-        if (!fire(task, "xz:comment", { text }, true) || !thread) return;
+        if (!fire(task, "xz:comment", { text: text2 }, true) || !thread) return;
         const li = document.createElement("li");
         li.className = "xz-task__note";
-        li.innerHTML = `<span class="xz-avatar xz-avatar--sm xz-avatar--round" aria-hidden="true">${esc(initials(me))}</span><div><p class="xz-task__note-head"><b>${esc(me)}</b> <time datetime="${(/* @__PURE__ */ new Date()).toISOString()}">just now</time></p><p>${esc(text).replace(/\n/g, "<br>")}</p></div>`;
+        li.innerHTML = `<span class="xz-avatar xz-avatar--sm xz-avatar--round" aria-hidden="true">${esc(initials(me))}</span><div><p class="xz-task__note-head"><b>${esc(me)}</b> <time datetime="${(/* @__PURE__ */ new Date()).toISOString()}">just now</time></p><p>${esc(text2).replace(/\n/g, "<br>")}</p></div>`;
         thread.append(li);
         box.value = "";
         box.dispatchEvent(new Event("input", { bubbles: true }));
         log("left a comment");
       });
       tally();
-      task.xzTask = { log: (text) => log(esc(text)), addSubtask };
+      task.xzTask = { log: (text2) => log(esc(text2)), addSubtask };
     }
   }
 
@@ -355,8 +361,8 @@ var XsenzeWork = (() => {
   }
 
   // src/js/work/timesheet.js
-  function hours(text) {
-    const s = String(text || "").trim().toLowerCase().replace(",", ".");
+  function hours(text2) {
+    const s = String(text2 || "").trim().toLowerCase().replace(",", ".");
     if (!s) return 0;
     let m = s.match(/^(\d{1,2}):([0-5]?\d)$/);
     if (m) return Number(m[1]) + Number(m[2]) / 60;
@@ -846,17 +852,17 @@ var XsenzeWork = (() => {
         const back = all.find((li) => li.getAttribute("data-state") === "returned");
         const cur = all.find((li) => li.getAttribute("data-state") === "current");
         const done = all.filter((li) => ["approved", "skipped"].includes(li.getAttribute("data-state"))).length;
-        let text, tone;
-        if (back) text = `Sent back by ${who(back)}`, tone = "danger";
-        else if (cur) text = `Waiting for ${who(cur)} \xB7 ${done} of ${all.length} done`, tone = "warning";
-        else if (done === all.length) text = "Approved by everyone", tone = "success";
-        else text = `${done} of ${all.length} done`, tone = "info";
+        let text2, tone;
+        if (back) text2 = `Sent back by ${who(back)}`, tone = "danger";
+        else if (cur) text2 = `Waiting for ${who(cur)} \xB7 ${done} of ${all.length} done`, tone = "warning";
+        else if (done === all.length) text2 = "Approved by everyone", tone = "success";
+        else text2 = `${done} of ${all.length} done`, tone = "info";
         if (statusEl) {
-          statusEl.textContent = text;
+          statusEl.textContent = text2;
           statusEl.setAttribute("data-tone", tone);
         }
         list.setAttribute("data-tone", tone);
-        return { text, tone, done, total: all.length };
+        return { text: text2, tone, done, total: all.length };
       };
       const placeAct = () => {
         if (!act) return;
@@ -1022,13 +1028,13 @@ var XsenzeWork = (() => {
         place();
         (_a = list.querySelector('[aria-selected="true"]')) == null ? void 0 : _a.scrollIntoView({ block: "nearest" });
       };
-      const filter = async (text) => {
-        const q = fold(text);
+      const filter = async (text2) => {
+        const q = fold(text2);
         const id = ++ask;
         let pool = people;
         if (search) {
           try {
-            pool = await search(text) || [];
+            pool = await search(text2) || [];
           } catch {
             pool = [];
           }
@@ -1209,7 +1215,7 @@ var XsenzeWork = (() => {
           apply();
         });
       }
-      const add = ({ who = "Someone", initials: initials3, kind = "", html = "", text = "", person = "", time: time2 = /* @__PURE__ */ new Date() } = {}) => {
+      const add = ({ who = "Someone", initials: initials3, kind = "", html = "", text: text2 = "", person = "", time: time2 = /* @__PURE__ */ new Date() } = {}) => {
         if (!days) return null;
         let today = $(".xz-activity__days > li[data-today]", box);
         if (!today) {
@@ -1223,7 +1229,7 @@ var XsenzeWork = (() => {
         li.setAttribute("data-person", person);
         li.setAttribute("data-kind", kind);
         const ini = initials3 || who.split(/\s+/).map((w) => [...w][0]).slice(0, 2).join("").toUpperCase();
-        li.innerHTML = `<span class="xz-avatar xz-avatar--sm xz-avatar--round" aria-hidden="true">${esc(ini)}</span><p class="xz-activity__text"><b>${esc(who)}</b> ${html || esc(text)}</p><time datetime="${new Date(time2).toISOString()}"></time>`;
+        li.innerHTML = `<span class="xz-avatar xz-avatar--sm xz-avatar--round" aria-hidden="true">${esc(ini)}</span><p class="xz-activity__text"><b>${esc(who)}</b> ${html || esc(text2)}</p><time datetime="${new Date(time2).toISOString()}"></time>`;
         $(".xz-activity__items", today).prepend(li);
         times();
         apply();
@@ -1295,9 +1301,9 @@ var XsenzeWork = (() => {
       } };
       paint(false);
     }
-    for (const ctl of $$("[data-xz-vote-sort]", root)) {
-      if (ready(ctl, "VoteSort")) continue;
-      const list = document.querySelector(ctl.getAttribute("data-xz-vote-sort"));
+    for (const ctl2 of $$("[data-xz-vote-sort]", root)) {
+      if (ready(ctl2, "VoteSort")) continue;
+      const list = document.querySelector(ctl2.getAttribute("data-xz-vote-sort"));
       if (!list) continue;
       const votes = (li) => {
         var _a2, _b;
@@ -1320,9 +1326,9 @@ var XsenzeWork = (() => {
       };
       const read = () => {
         var _a2;
-        return ctl.tagName === "SELECT" ? ctl.value : ((_a2 = $("input:checked", ctl)) == null ? void 0 : _a2.value) || "top";
+        return ctl2.tagName === "SELECT" ? ctl2.value : ((_a2 = $("input:checked", ctl2)) == null ? void 0 : _a2.value) || "top";
       };
-      ctl.addEventListener("change", () => sort(read()));
+      ctl2.addEventListener("change", () => sort(read()));
       list.xzVoteSort = sort;
       sort(read());
     }
@@ -1385,9 +1391,9 @@ var XsenzeWork = (() => {
           more.setAttribute("aria-hidden", "true");
           faces.append(more);
         }
-        const text = sentence();
-        if (words2) words2.textContent = text;
-        box.setAttribute("aria-label", `${text}: ${people.map((p) => p.name).join(", ")}`);
+        const text2 = sentence();
+        if (words2) words2.textContent = text2;
+        box.setAttribute("aria-label", `${text2}: ${people.map((p) => p.name).join(", ")}`);
         box.classList.toggle("is-typing", people.some((p) => p.state === "typing" && p.id !== me));
       };
       box.setAttribute("role", "group");
@@ -1414,8 +1420,8 @@ var XsenzeWork = (() => {
   // src/js/work/import.js
   var MAX_SHOWN = 50;
   var PREVIEW = 5;
-  function readCsv(text) {
-    const src = String(text).replace(/^﻿/, "");
+  function readCsv(text2) {
+    const src = String(text2).replace(/^﻿/, "");
     const first = src.slice(0, src.search(/\r?\n|$/));
     const sep = [",", ";", "	"].map((c) => [c, first.split(c).length]).sort((a, b) => b[1] - a[1])[0][0];
     const rows = [];
@@ -1552,13 +1558,13 @@ var XsenzeWork = (() => {
         }
       }
     };
-    const fail = (text) => {
-      errorEl.textContent = text;
-      errorEl.hidden = !text;
-      if (text) say(text);
+    const fail = (text2) => {
+      errorEl.textContent = text2;
+      errorEl.hidden = !text2;
+      if (text2) say(text2);
     };
-    const load = (text, name = "pasted.csv") => {
-      const rows = readCsv(text);
+    const load = (text2, name = "pasted.csv") => {
+      const rows = readCsv(text2);
       if (rows.length < 2) return fail(rows.length ? "The file has a header row but no rows under it." : "The file is empty.");
       const width = Math.max(...rows.map((r) => r.length));
       const head = Array.from({ length: width }, (_, i) => (rows[0][i] || "").trim() || `Column ${i + 1}`);
@@ -1906,6 +1912,511 @@ ${bad.length ? `<div class="xz-import__problems"><div class="xz-import__problems
     (_a = helpers == null ? void 0 : helpers.init) == null ? void 0 : _a.call(helpers, grid.parentElement || grid);
   }
 
+  // src/js/work/rules.js
+  var text = (el) => {
+    var _a;
+    if (!el) return "";
+    if (el.tagName === "SELECT") return ((_a = el.selectedOptions[0]) == null ? void 0 : _a.textContent.trim()) || "";
+    if (el.type === "number" && el.value !== "" && Number.isFinite(+el.value)) return (+el.value).toLocaleString("en-IN");
+    return el.value.trim();
+  };
+  var ctl = (li) => $$('select, input:not([type="hidden"]), textarea', li).filter((c) => !c.closest(".xz-rule__tools"));
+  function initRules(root) {
+    for (const box of $$("[data-xz-rules]", root)) {
+      if (ready(box, "Rules")) continue;
+      box.classList.add("xz-rules");
+      const live = Object.assign(document.createElement("p"), { className: "xz-sr-only" });
+      live.setAttribute("aria-live", "polite");
+      box.append(live);
+      const say = (t) => {
+        live.textContent = "";
+        requestAnimationFrame(() => live.textContent = t);
+      };
+      const rules = () => $$(".xz-rule", box);
+      let made = 0;
+      const rows = (rule, part) => $$(`.xz-rule__${part} .xz-rule__rows > li`, rule);
+      const fit = (li) => {
+        var _a, _b, _c, _d;
+        const [field, op] = ctl(li);
+        if (!field || field.tagName !== "SELECT" || !li.closest(".xz-rule__if")) return;
+        const opt = field.selectedOptions[0];
+        const type = (opt == null ? void 0 : opt.dataset.type) || ((opt == null ? void 0 : opt.dataset.values) ? "choice" : "text");
+        if ((op == null ? void 0 : op.tagName) === "SELECT") {
+          for (const o of op.options) {
+            const fits = !o.dataset.types || o.dataset.types.split(/\s+/).includes(type);
+            o.hidden = o.disabled = !fits;
+          }
+          if ((_a = op.selectedOptions[0]) == null ? void 0 : _a.disabled) op.value = (_c = (_b = [...op.options].find((o) => !o.disabled)) == null ? void 0 : _b.value) != null ? _c : "";
+        }
+        let value = $(".xz-rule__value", li) || ctl(li)[2];
+        if (!value) return;
+        const values = (_d = opt == null ? void 0 : opt.dataset.values) == null ? void 0 : _d.split("|").map((v) => v.trim()).filter(Boolean);
+        const wantSelect = Boolean(values == null ? void 0 : values.length);
+        if (wantSelect !== (value.tagName === "SELECT")) {
+          const next = document.createElement(wantSelect ? "select" : "input");
+          for (const a of ["name", "id", "aria-label", "aria-labelledby", "required"]) if (value.hasAttribute(a)) next.setAttribute(a, value.getAttribute(a));
+          next.className = `${wantSelect ? "xz-select" : "xz-input"} xz-rule__value`;
+          value.replaceWith(next);
+          value = next;
+        }
+        if (wantSelect) {
+          const was = value.value;
+          if ([...value.options].map((o) => o.value).join("|") !== values.join("|")) value.innerHTML = values.map((v) => `<option>${v.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`)}</option>`).join("");
+          if (values.includes(was)) value.value = was;
+        } else {
+          value.type = type === "number" || type === "date" ? type : "text";
+          if (type === "number") value.inputMode = "decimal";
+        }
+        value.classList.add("xz-rule__value");
+      };
+      const label = (rule) => {
+        for (const part of ["if", "then"]) {
+          const all = rows(rule, part);
+          all.forEach((li, i) => {
+            const kind = part === "if" ? "Condition" : "Action";
+            const names = part === "if" ? ["field", "test", "value"] : ["action", "detail"];
+            ctl(li).forEach((c, k) => {
+              var _a;
+              if (!c.dataset.xzOwnLabel) c.dataset.xzOwnLabel = c.hasAttribute("aria-label") || ((_a = c.labels) == null ? void 0 : _a.length) ? "1" : "0";
+              if (c.dataset.xzOwnLabel === "0") c.setAttribute("aria-label", `${kind} ${i + 1}, ${names[k] || "value"}`);
+            });
+            const rm = $("[data-xz-rule-remove]", li);
+            if (rm) {
+              rm.setAttribute("aria-label", `Remove ${kind.toLowerCase()} ${i + 1}`);
+              rm.disabled = part === "then" && all.length < 2;
+            }
+            let join = $(":scope > .xz-rule__and", li);
+            if (part === "if" && i > 0) {
+              if (!join) {
+                join = Object.assign(document.createElement("span"), { className: "xz-rule__and" });
+                join.setAttribute("aria-hidden", "true");
+                li.prepend(join);
+              }
+              join.textContent = joinOf(rule) === "any" ? "or" : "and";
+            } else join == null ? void 0 : join.remove();
+          });
+        }
+      };
+      const joinOf = (rule) => {
+        var _a;
+        return ((_a = $("[data-xz-rule-join]", rule)) == null ? void 0 : _a.value) || "all";
+      };
+      const isOn = (rule) => {
+        var _a;
+        return ((_a = $("[data-xz-rule-on]", rule)) == null ? void 0 : _a.checked) !== false;
+      };
+      const read = (rule) => {
+        var _a;
+        return {
+          id: rule.dataset.id,
+          on: isOn(rule),
+          trigger: ((_a = $(".xz-rule__when select, .xz-rule__when input", rule)) == null ? void 0 : _a.value) || "",
+          join: joinOf(rule),
+          conditions: rows(rule, "if").map((li) => {
+            var _a2;
+            const [field, op, value] = ctl(li);
+            return { field: (field == null ? void 0 : field.value) || "", op: (op == null ? void 0 : op.value) || "", value: (_a2 = value == null ? void 0 : value.value) != null ? _a2 : "" };
+          }),
+          actions: rows(rule, "then").map((li) => {
+            var _a2;
+            const [action, value] = ctl(li);
+            return { action: (action == null ? void 0 : action.value) || "", value: (_a2 = value == null ? void 0 : value.value) != null ? _a2 : "" };
+          })
+        };
+      };
+      const sentence = (rule) => {
+        const when = text($(".xz-rule__when select, .xz-rule__when input", rule));
+        const ifs = rows(rule, "if").map((li) => ctl(li).map(text).filter(Boolean).join(" ")).filter(Boolean);
+        const thens = rows(rule, "then").map((li) => ctl(li).map(text).filter(Boolean).join(" ")).filter(Boolean);
+        const lower = (s2) => s2.charAt(0).toLowerCase() + s2.slice(1);
+        const list = (a, w) => a.length < 2 ? a.join("") : `${a.slice(0, -1).join(", ")} ${w} ${a[a.length - 1]}`;
+        let s = when ? `When ${lower(when)}` : "When something happens";
+        if (ifs.length) s += `, if ${list(ifs.map(lower), joinOf(rule) === "any" ? "or" : "and")}`;
+        s += thens.length ? `, then ${list(thens.map(lower), "and")}.` : ", nothing happens yet.";
+        return s;
+      };
+      const paint = (rule) => {
+        label(rule);
+        const on = isOn(rule);
+        rule.classList.toggle("is-off", !on);
+        const sum = $(".xz-rule__summary", rule);
+        if (sum) sum.textContent = (on ? "" : "Off. ") + sentence(rule);
+        const state = $(".xz-rule__state", rule);
+        if (state) state.textContent = on ? "On" : "Off";
+      };
+      const changed = (rule, change) => {
+        paint(rule);
+        fire(box, "xz:rule", { id: rule.dataset.id, change, rule: read(rule) });
+      };
+      const blank = (li) => {
+        var _a;
+        for (const c of ctl(li)) {
+          if (c.tagName === "SELECT") c.selectedIndex = 0;
+          else c.value = "";
+          c.removeAttribute("id");
+          c.removeAttribute("aria-invalid");
+        }
+        for (const l of $$("label[for]", li)) l.remove();
+        (_a = $(":scope > .xz-rule__and", li)) == null ? void 0 : _a.remove();
+        return li;
+      };
+      const addRow = (rule, part) => {
+        var _a, _b;
+        const set = $(`.xz-rule__${part}`, rule);
+        const list = $(".xz-rule__rows", set);
+        if (!list) return;
+        const tpl = $(":scope > template", set);
+        const first = $(":scope > li", list);
+        const li = tpl ? (_a = tpl.content.firstElementChild) == null ? void 0 : _a.cloneNode(true) : first ? blank(first.cloneNode(true)) : null;
+        if (!li) return;
+        list.append(li);
+        fit(li);
+        changed(rule, part === "if" ? "add-condition" : "add-action");
+        (_b = ctl(li)[0]) == null ? void 0 : _b.focus();
+        say(`${part === "if" ? "Condition" : "Action"} ${rows(rule, part).length} added.`);
+      };
+      const removeRow = (rule, li) => {
+        var _a;
+        const part = li.closest(".xz-rule__if") ? "if" : "then";
+        const all = rows(rule, part);
+        if (part === "then" && all.length < 2) return;
+        const i = all.indexOf(li);
+        const next = all[i + 1] || all[i - 1];
+        li.remove();
+        changed(rule, part === "if" ? "remove-condition" : "remove-action");
+        (_a = next ? ctl(next)[0] : $(`.xz-rule__${part} [data-xz-rule-add]`, rule)) == null ? void 0 : _a.focus();
+        say(`${part === "if" ? "Condition" : "Action"} removed. ${rows(rule, part).length} left.`);
+      };
+      const setup4 = (rule) => {
+        var _a;
+        (_a = rule.dataset).id || (_a.id = `rule-${++made}`);
+        for (const li of rows(rule, "if")) fit(li);
+        paint(rule);
+      };
+      box.addEventListener("click", (e) => {
+        var _a, _b;
+        const rule = e.target.closest(".xz-rule");
+        const add = e.target.closest("[data-xz-rule-add]");
+        const rm = e.target.closest("[data-xz-rule-remove]");
+        if (rule && add) {
+          e.preventDefault();
+          addRow(rule, add.closest(".xz-rule__then") || add.getAttribute("data-xz-rule-add") === "then" ? "then" : "if");
+        } else if (rule && rm) {
+          e.preventDefault();
+          removeRow(rule, rm.closest("li"));
+        } else if (e.target.closest("[data-xz-rules-add]")) {
+          const tpl = $("template.xz-rules__tpl", box);
+          const rule2 = (_a = tpl == null ? void 0 : tpl.content.firstElementChild) == null ? void 0 : _a.cloneNode(true);
+          if (!rule2) return;
+          rule2.removeAttribute("data-id");
+          const last = rules().pop();
+          if (last) last.after(rule2);
+          else (box.querySelector(".xz-rules__list") || box).append(rule2);
+          setup4(rule2);
+          fire(box, "xz:rule", { id: rule2.dataset.id, change: "add-rule", rule: read(rule2) });
+          (_b = $(".xz-rule__title input", rule2) || ctl($(".xz-rule__when", rule2) || rule2)[0]) == null ? void 0 : _b.focus();
+          say("Rule added.");
+        }
+      });
+      const onChange = (e) => {
+        var _a;
+        const rule = e.target.closest(".xz-rule");
+        if (!rule) return;
+        const li = e.target.closest(".xz-rule__rows > li");
+        if (li && e.target === ctl(li)[0]) fit(li);
+        if (e.target.matches("[data-xz-rule-on]")) {
+          changed(rule, "switch");
+          say(`${rule.getAttribute("aria-label") || ((_a = $(".xz-rule__title", rule)) == null ? void 0 : _a.textContent.trim()) || "Rule"} is ${isOn(rule) ? "on" : "off"}.`);
+          return;
+        }
+        changed(rule, e.target.matches("[data-xz-rule-join]") ? "join" : "edit");
+      };
+      box.addEventListener("change", onChange);
+      box.addEventListener("input", (e) => {
+        const rule = e.target.closest(".xz-rule");
+        if (rule && e.target.matches('input:not([type="checkbox"]), textarea')) paint(rule);
+      });
+      rules().forEach(setup4);
+      box.xzRules = {
+        read: () => rules().map(read),
+        summary: (id) => {
+          const r = rules().find((x) => x.dataset.id === id) || rules()[0];
+          return r ? sentence(r) : "";
+        }
+      };
+    }
+  }
+
+  // src/js/work/process.js
+  var NS = "http://www.w3.org/2000/svg";
+  var NARROW = 520;
+  function initProcesses(root) {
+    for (const fig of $$("[data-xz-process]", root)) {
+      if (ready(fig, "Process")) continue;
+      setup3(fig);
+    }
+  }
+  function setup3(fig) {
+    var _a, _b;
+    fig.classList.add("xz-process");
+    const list = $(".xz-process__steps", fig) || $("ol", fig);
+    if (!list) return;
+    list.classList.add("xz-process__steps");
+    const cell = Math.max(4, Number(fig.getAttribute("data-grid")) || 16);
+    fig.style.setProperty("--_cell", `${cell}px`);
+    const nodes = () => $$(":scope > li", list);
+    const titleOf = (n) => ($(".xz-process__title", n) || n).textContent.trim().replace(/\s+/g, " ");
+    const uid2 = nextId("process");
+    const icon = (n) => {
+      var _a2, _b2;
+      return ((_b2 = (_a2 = window.Xsenze) == null ? void 0 : _a2.icon) == null ? void 0 : _b2.call(_a2, n, { size: "sm" })) || "";
+    };
+    const bar = document.createElement("div");
+    bar.className = "xz-process__bar";
+    bar.innerHTML = `<div class="xz-process__views" role="group" aria-label="Show the process as"><button type="button" data-view="diagram" aria-pressed="true">${icon("share-2")}Diagram</button><button type="button" data-view="list" aria-pressed="false">${icon("list")}List</button></div><p class="xz-process__hint" id="${uid2}-hint">Drag a step, or press Space and the arrow keys</p>`;
+    const view = document.createElement("div");
+    view.className = "xz-process__view";
+    const canvas = document.createElement("div");
+    canvas.className = "xz-process__canvas";
+    const svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("class", "xz-process__lines");
+    svg.setAttribute("aria-hidden", "true");
+    svg.setAttribute("focusable", "false");
+    const labels = document.createElement("div");
+    labels.className = "xz-process__labels";
+    labels.setAttribute("aria-hidden", "true");
+    list.before(bar);
+    bar.after(view);
+    view.append(canvas);
+    canvas.append(svg, list, labels);
+    const live = Object.assign(document.createElement("p"), { className: "xz-sr-only" });
+    live.setAttribute("aria-live", "polite");
+    fig.append(live);
+    const say = (t) => {
+      live.textContent = "";
+      requestAnimationFrame(() => live.textContent = t);
+    };
+    const pos = (n) => ({ x: Math.max(0, Math.round(Number(n.dataset.x) || 0)), y: Math.max(0, Math.round(Number(n.dataset.y) || 0)) });
+    const place = (n) => {
+      const p = pos(n);
+      n.style.insetInlineStart = `${p.x * cell}px`;
+      n.style.insetBlockStart = `${p.y * cell}px`;
+    };
+    const layout = () => Object.fromEntries(nodes().map((n) => [n.id, pos(n)]));
+    const marker = (name) => `<marker id="${uid2}-${name}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="xz-process__arrow xz-process__arrow--${name}" d="M1,1 L9,5 L1,9 z"/></marker>`;
+    const links = (n) => $$('.xz-process__next a[href^="#"]', n).map((a) => ({ to: document.getElementById(decodeURIComponent(a.getAttribute("href").slice(1))), label: a.textContent.trim() })).filter((l) => l.to && list.contains(l.to)).map((l) => ({ ...l, label: l.label.toLowerCase() === titleOf(l.to).toLowerCase() ? "" : l.label }));
+    const box = (n) => ({ x: n.offsetLeft, y: n.offsetTop, w: n.offsetWidth, h: n.offsetHeight });
+    const draw = () => {
+      if (fig.classList.contains("is-list")) return;
+      const all = nodes();
+      let right = 0;
+      let bottom = 0;
+      for (const n of all) {
+        const b = box(n);
+        right = Math.max(right, b.x + b.w);
+        bottom = Math.max(bottom, b.y + b.h);
+      }
+      const NORMAL = { r: [1, 0], l: [-1, 0], t: [0, -1], b: [0, 1] };
+      const edges = [];
+      for (const n of all) {
+        for (const { to, label } of links(n)) {
+          const a = box(n);
+          const b = box(to);
+          const dx = b.x + b.w / 2 - (a.x + a.w / 2);
+          const dy = b.y + b.h / 2 - (a.y + a.h / 2);
+          const gapX = Math.max(b.x - (a.x + a.w), a.x - (b.x + b.w));
+          const gapY = Math.max(b.y - (a.y + a.h), a.y - (b.y + b.h));
+          const across = gapY <= 0 || gapX > gapY * 1.5;
+          const [sa, sb] = across ? dx > 0 ? ["r", "l"] : ["t", "t"] : dy > 0 ? ["b", "t"] : ["t", "b"];
+          edges.push({ n, to, label, a, b, sa, sb });
+        }
+      }
+      const ports = /* @__PURE__ */ new Map();
+      const port = (node, side, e, end, other) => {
+        const k = `${node.id}|${side}`;
+        if (!ports.has(k)) ports.set(k, []);
+        ports.get(k).push({ e, end, at: side === "l" || side === "r" ? other.y + other.h / 2 : other.x + other.w / 2 });
+      };
+      for (const e of edges) port(e.n, e.sa, e, "p1", e.b), port(e.to, e.sb, e, "p2", e.a);
+      for (const [k, list2] of ports) {
+        const side = k.slice(k.lastIndexOf("|") + 1);
+        list2.sort((p, q) => p.at - q.at);
+        list2.forEach(({ e, end }, i) => {
+          const bx = end === "p1" ? e.a : e.b;
+          const t = (i + 1) / (list2.length + 1);
+          e[end] = side === "r" || side === "l" ? { x: side === "r" ? bx.x + bx.w : bx.x, y: bx.y + bx.h * t } : { x: bx.x + bx.w * t, y: side === "b" ? bx.y + bx.h : bx.y };
+        });
+      }
+      let out = `<defs>${marker("line")}${marker("done")}</defs>`;
+      let tags = "";
+      const r = (v) => Math.round(v * 10) / 10;
+      for (const { n, label, sa, sb, p1, p2 } of edges) {
+        const n1 = NORMAL[sa];
+        const n2 = NORMAL[sb];
+        let c1, c2;
+        if (sa === "t" && sb === "t") {
+          const top = Math.max(4, Math.min(p1.y, p2.y) - cell * 4);
+          c1 = { x: p1.x, y: top }, c2 = { x: p2.x, y: top };
+        } else {
+          const k = Math.min(120, Math.max(cell * 2, Math.hypot(p2.x - p1.x, p2.y - p1.y) / 2));
+          c1 = { x: p1.x + n1[0] * k, y: p1.y + n1[1] * k }, c2 = { x: p2.x + n2[0] * k, y: p2.y + n2[1] * k };
+        }
+        const done = n.dataset.state === "done";
+        out += `<path class="xz-process__line${done ? " is-done" : ""}" d="M${r(p1.x)},${r(p1.y)} C${r(c1.x)},${r(c1.y)} ${r(c2.x)},${r(c2.y)} ${r(p2.x)},${r(p2.y)}" marker-end="url(#${uid2}-${done ? "done" : "line"})"/>`;
+        if (label) tags += `<span class="xz-process__label" style="left:${r((p1.x + 3 * c1.x + 3 * c2.x + p2.x) / 8)}px;top:${r((p1.y + 3 * c1.y + 3 * c2.y + p2.y) / 8)}px">${esc(label)}</span>`;
+      }
+      const w = right;
+      const h = bottom;
+      canvas.style.width = `${w}px`;
+      canvas.style.height = `${h}px`;
+      svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
+      svg.innerHTML = out;
+      labels.innerHTML = tags;
+    };
+    const redraw = perFrame(draw);
+    let chosen = null;
+    const setView = (v, by) => {
+      if (by) chosen = v;
+      const isList = v === "list";
+      fig.classList.toggle("is-list", isList);
+      for (const b of $$("[data-view]", bar)) b.setAttribute("aria-pressed", String(b.dataset.view === v));
+      $(`#${uid2}-hint`, bar).hidden = isList;
+      for (const n of nodes()) {
+        if (isList) n.removeAttribute("tabindex");
+        else n.tabIndex = 0;
+      }
+      if (!isList) redraw();
+    };
+    bar.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-view]");
+      if (b) setView(b.dataset.view, true);
+    });
+    let held = null;
+    const moved = (n, change) => {
+      const p = pos(n);
+      fire(fig, "xz:process", { id: n.id, x: p.x, y: p.y, change, layout: layout() });
+    };
+    const move = (n, x, y) => {
+      n.dataset.x = String(Math.max(0, x));
+      n.dataset.y = String(Math.max(0, y));
+      place(n);
+      redraw();
+    };
+    const select = (n) => {
+      for (const m of nodes()) m.classList.toggle("is-selected", m === n);
+      fire(fig, "xz:select", { id: n.id, node: n });
+      say(`${titleOf(n)} selected.`);
+    };
+    list.addEventListener("pointerdown", (e) => {
+      var _a2;
+      const n = e.target.closest(".xz-process__node");
+      if (!n || fig.classList.contains("is-list") || e.button !== 0 || e.target.closest("a, button, input, select, textarea")) return;
+      const start = { px: e.clientX, py: e.clientY, ...pos(n) };
+      let dragging = false;
+      (_a2 = n.setPointerCapture) == null ? void 0 : _a2.call(n, e.pointerId);
+      const onMove = (ev) => {
+        const dx = ev.clientX - start.px;
+        const dy = ev.clientY - start.py;
+        if (!dragging && Math.hypot(dx, dy) < 4) return;
+        if (!dragging) {
+          dragging = true;
+          n.classList.add("is-dragging");
+        }
+        const s = getComputedStyle(fig).direction === "rtl" ? -1 : 1;
+        move(n, start.x + Math.round(dx * s / cell), start.y + Math.round(dy / cell));
+      };
+      const onUp = () => {
+        n.removeEventListener("pointermove", onMove);
+        n.removeEventListener("pointerup", onUp);
+        n.removeEventListener("pointercancel", onUp);
+        n.classList.remove("is-dragging");
+        if (dragging) {
+          const p = pos(n);
+          if (p.x !== start.x || p.y !== start.y) moved(n, "move");
+        } else select(n);
+      };
+      n.addEventListener("pointermove", onMove);
+      n.addEventListener("pointerup", onUp);
+      n.addEventListener("pointercancel", onUp);
+    });
+    list.addEventListener("keydown", (e) => {
+      const n = e.target.closest(".xz-process__node");
+      if (!n || e.target !== n || fig.classList.contains("is-list")) return;
+      const drop = (keep) => {
+        const h = held;
+        held = null;
+        n.classList.remove("is-held");
+        n.removeAttribute("aria-describedby");
+        if (!keep) {
+          move(n, h.from.x, h.from.y);
+          say(`${titleOf(n)} put back.`);
+          return;
+        }
+        const p = pos(n);
+        if (p.x !== h.from.x || p.y !== h.from.y) moved(n, "move");
+        say(`${titleOf(n)} put down at column ${p.x + 1}, row ${p.y + 1}.`);
+      };
+      if (e.key === " " || e.key === "Spacebar") {
+        e.preventDefault();
+        if ((held == null ? void 0 : held.n) === n) return drop(true);
+        held = { n, from: pos(n) };
+        n.classList.add("is-held");
+        say(`${titleOf(n)} picked up. Arrow keys move it, Space puts it down, Escape puts it back.`);
+      } else if (e.key === "Enter") {
+        e.preventDefault();
+        if ((held == null ? void 0 : held.n) === n) drop(true);
+        else select(n);
+      } else if (e.key === "Escape" && (held == null ? void 0 : held.n) === n) {
+        e.preventDefault();
+        drop(false);
+      } else if ((held == null ? void 0 : held.n) === n && /^Arrow/.test(e.key)) {
+        e.preventDefault();
+        const step = e.shiftKey ? 4 : 1;
+        const s = getComputedStyle(fig).direction === "rtl" ? -1 : 1;
+        const p = pos(n);
+        const d = { ArrowLeft: [-step * s, 0], ArrowRight: [step * s, 0], ArrowUp: [0, -step], ArrowDown: [0, step] }[e.key];
+        move(n, p.x + d[0], p.y + d[1]);
+        n.scrollIntoView({ block: "nearest", inline: "nearest", behavior: motionOn() ? "smooth" : "auto" });
+        const q = pos(n);
+        say(`Column ${q.x + 1}, row ${q.y + 1}.`);
+      }
+    });
+    list.addEventListener("focusout", (e) => {
+      if (held && e.target === held.n && !held.n.contains(e.relatedTarget)) {
+        const n = held.n;
+        held = null;
+        n.classList.remove("is-held");
+        const p = pos(n);
+        moved(n, "move");
+        say(`${titleOf(n)} put down at column ${p.x + 1}, row ${p.y + 1}.`);
+      }
+    });
+    for (const n of nodes()) {
+      n.classList.add("xz-process__node");
+      n.id || (n.id = nextId("step"));
+      (_a = n.dataset).kind || (_a.kind = "step");
+      place(n);
+    }
+    fig.classList.add("is-diagram");
+    const fits = () => {
+      if (chosen) return;
+      setView(fig.clientWidth && fig.clientWidth < NARROW ? "list" : "diagram");
+    };
+    if (typeof ResizeObserver === "function") new ResizeObserver(() => (fits(), redraw())).observe(fig);
+    (_b = document.fonts) == null ? void 0 : _b.ready.then(redraw);
+    fits();
+    draw();
+    fig.xzProcess = {
+      layout,
+      set: (l = {}) => {
+        for (const n of nodes()) if (l[n.id]) n.dataset.x = String(l[n.id].x), n.dataset.y = String(l[n.id].y), place(n);
+        redraw();
+      },
+      view: (v) => setView(v === "list" ? "list" : "diagram", true),
+      redraw: draw
+    };
+  }
+
   // src/js/work/index.js
   var plugin = {
     name: "work",
@@ -1923,6 +2434,8 @@ ${bad.length ? `<div class="xz-import__problems"><div class="xz-import__problems
       initPresence(root);
       initImports(root);
       initWidgets(root, helpers);
+      initRules(root);
+      initProcesses(root);
     }
   };
   var index_default = plugin;

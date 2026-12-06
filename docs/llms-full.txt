@@ -277,7 +277,7 @@ The markup comes from the same templates as these docs, with pictures linked fro
 | `xsenze-apps.min.css`, `xsenze-apps.min.js` | Chat, quiz, lesson player, attendance grid, swipe actions, pull to refresh, calendar month view, tree view and rich text editor. Optional: load the stylesheet after the main one and the script after the main script, only on pages that use them. `xsenze-apps.css` and `xsenze-apps.esm.js` are the full and module versions. |
 | `xsenze-india.min.css`, `xsenze-india.min.js` | PAN, GSTIN, Aadhaar, IFSC and PIN fields, the states list, the address with PIN lookup, UPI payment with its QR code, and the GST invoice. Optional: load the stylesheet after the main one and the script after the main script. `xsenze-india.css` and `xsenze-india.esm.js` are the full and module versions. |
 | `xsenze-data.min.css`, `xsenze-data.min.js` | The data grid, the board and lists to put in order, the Gantt chart and the org chart. Optional: load the stylesheet after the main one and the script after the main script. `xsenze-data.css` and `xsenze-data.esm.js` are the full and module versions. |
-| `xsenze-work.min.css`, `xsenze-work.min.js` | Parts of work software: the task panel, totals for backlogs and sprints, roadmaps and goals, timesheets, a time tracker, permissions, an approval chain, shifts and load, mentions, an activity log, votes and presence, an import mapper and a dashboard people arrange. Optional: load the stylesheet after the main one and the script after the main script. `xsenze-work.css` and `xsenze-work.esm.js` are the full and module versions. |
+| `xsenze-work.min.css`, `xsenze-work.min.js` | Parts of work software: the task panel, totals for backlogs and sprints, roadmaps and goals, timesheets, a time tracker, permissions, an approval chain, shifts and load, mentions, an activity log, votes and presence, an import mapper, a dashboard people arrange, a rule builder for automations and a process editor. Optional: load the stylesheet after the main one and the script after the main script. `xsenze-work.css` and `xsenze-work.esm.js` are the full and module versions. |
 | `xsenze-icons.min.js` | Every icon (over two thousand) by name, beyond the common ones in the main script. Optional and large (about 94 KB gzipped): load it only where you need it, before or after the main script. `xsenze-icons.esm.js` is the module version. |
 | `icons/` | Every icon as its own SVG file, with `tags.json` (the words each is known by) and the icons' licence. |
 | `xsenze-tools.min.css`, `xsenze-tools.min.js` | The [tools](https://xsenze-ui.vercel.app/docs/tools.html): panels, split view, menu bar, dual list, readouts, colour and maths. Optional: load both after the main files, only on pages that use them. `xsenze-tools.css` and `xsenze-tools.esm.js` are the readable and module versions. |
@@ -903,6 +903,7 @@ Built and in the [changelog](https://xsenze-ui.vercel.app/docs/changelog.html#un
 - The data pack: a data grid for thousands of rows, a board and lists to put in order by drag or keyboard, a Gantt chart and an org chart; plus a multi-select and quick date ranges
 - Less script where the browser can do the work: panels that stay beside their button as the page scrolls, a select whose list is styled and can show icons, content that rises into view as it scrolls, parts that fit the box they are in, and text boxes that grow
 - Data and dashboards: an import mapper for CSV files, a dashboard of cards each person arranges, forecasts, targets and budgets on charts; screens for data connections, a custom dashboard and a report builder
+- Workflow and process: a rule builder for automations (When, If, Then) and a process editor with steps on a grid; screens for workflow settings, a template picker and a change request
 - Working together: mentions with @ in any language, an activity log and audit trail, votes and presence; screens for ideas, sharing, a team feed and an audit log
 - Time and people: a timesheet, a time tracker, a permissions grid, an approval chain, shifts and load; screens for tracked time, rosters, capacity, a people directory, expense claims and roles
 - The work pack: a task panel, a backlog that totals its points, sprints with a burndown, a roadmap, goals with key results and milestones; a people picker, and screens for projects, goals and planning
@@ -7627,6 +7628,123 @@ A home page each person arranges for themselves. Press Edit layout: each card ge
 
 - **Accessibility:** handles, sizes and hide buttons are named after their card ("Move Docks", "Size of Docks"). Moves, sizes and hiding are said aloud, and focus goes to the next card when one is hidden. The cards keep their order in the page, so what is read matches what is seen.
 - Moving cards uses the data pack's lists in order; load it too.
+
+---
+
+# Rule builder
+
+Components › Work. Needs xsenze-work.min.css and xsenze-work.min.js as well as the main files. Page with live previews: https://xsenze-ui.vercel.app/docs/components/rule-builder.html
+
+
+Automations people can write and read: **When** something happens, **If** the conditions hold, **Then** do these things. Add or remove conditions and actions, choose whether all or any condition must hold, and switch a rule off without losing it. A sentence at the top of each rule says the whole thing in plain words as it changes. The value box follows the field: a number, a date, text or a choice.
+
+```html
+<div class="xz-rules" data-xz-rules aria-label="Automations for a textile wholesaler" style="width: 100%; max-width: 48rem">
+  <article class="xz-rule" data-id="chase-late" aria-labelledby="rb-1">
+    <header class="xz-rule__head">
+      <h3 class="xz-rule__title" id="rb-1">Chase late invoices</h3>
+      <label class="xz-toggle"><input type="checkbox" role="switch" checked data-xz-rule-on aria-labelledby="rb-1"><span class="xz-rule__state">On</span></label>
+    </header>
+    <p class="xz-rule__summary"></p>
+    <fieldset class="xz-rule__when"><legend>When</legend>
+      <select class="xz-select" name="trigger" aria-label="Trigger">
+        <option value="invoice.overdue" selected>An invoice is past its due date</option>
+        <option value="invoice.raised">An invoice is raised</option>
+        <option value="payment.failed">A payment fails</option>
+      </select>
+    </fieldset>
+    <fieldset class="xz-rule__if"><legend>If</legend>
+      <p class="xz-rule__join">Match <select class="xz-select xz-select--sm" data-xz-rule-join aria-label="Match all or any condition"><option value="all">all</option><option value="any">any</option></select> of these</p>
+      <ol class="xz-rule__rows">
+        <li><select class="xz-select" name="field"><option value="amount" data-type="number" selected>Amount in rupees</option><option value="days" data-type="number">Days late</option><option value="group" data-values="Wholesale|Retail|Online">Customer group</option><option value="city">City</option></select><select class="xz-select" name="op"><option value="is">is</option><option value="not">is not</option><option value="gt" data-types="number date" selected>is more than</option><option value="lt" data-types="number date">is less than</option><option value="has" data-types="text">contains</option></select><input class="xz-input xz-rule__value" name="value" type="number" value="50000"><button class="xz-btn xz-btn--ghost xz-btn--icon xz-btn--sm" type="button" data-xz-rule-remove aria-label="Remove"><i data-xz-icon="x" data-size="sm"></i></button></li>
+        <li><select class="xz-select" name="field"><option value="amount" data-type="number">Amount in rupees</option><option value="days" data-type="number">Days late</option><option value="group" data-values="Wholesale|Retail|Online" selected>Customer group</option><option value="city">City</option></select><select class="xz-select" name="op"><option value="is" selected>is</option><option value="not">is not</option><option value="gt" data-types="number date">is more than</option><option value="lt" data-types="number date">is less than</option><option value="has" data-types="text">contains</option></select><select class="xz-select xz-rule__value" name="value"><option>Wholesale</option><option>Retail</option><option>Online</option></select><button class="xz-btn xz-btn--ghost xz-btn--icon xz-btn--sm" type="button" data-xz-rule-remove aria-label="Remove"><i data-xz-icon="x" data-size="sm"></i></button></li>
+      </ol>
+      <button class="xz-btn xz-btn--ghost xz-btn--sm" type="button" data-xz-rule-add><i data-xz-icon="plus" data-size="sm"></i>Add a condition</button>
+    </fieldset>
+    <fieldset class="xz-rule__then"><legend>Then</legend>
+      <ol class="xz-rule__rows">
+        <li><select class="xz-select" name="action"><option value="whatsapp" selected>Send the WhatsApp message</option><option value="email">Send the email</option><option value="assign">Assign it to</option><option value="tag">Add the tag</option></select><input class="xz-input" name="detail" value="Payment reminder 2"><button class="xz-btn xz-btn--ghost xz-btn--icon xz-btn--sm" type="button" data-xz-rule-remove aria-label="Remove"><i data-xz-icon="x" data-size="sm"></i></button></li>
+        <li><select class="xz-select" name="action"><option value="whatsapp">Send the WhatsApp message</option><option value="email">Send the email</option><option value="assign" selected>Assign it to</option><option value="tag">Add the tag</option></select><input class="xz-input" name="detail" value="Farah Ali"><button class="xz-btn xz-btn--ghost xz-btn--icon xz-btn--sm" type="button" data-xz-rule-remove aria-label="Remove"><i data-xz-icon="x" data-size="sm"></i></button></li>
+      </ol>
+      <button class="xz-btn xz-btn--ghost xz-btn--sm" type="button" data-xz-rule-add><i data-xz-icon="plus" data-size="sm"></i>Add an action</button>
+    </fieldset>
+  </article>
+  <article class="xz-rule" data-id="hold-first" aria-labelledby="rb-2">
+    <header class="xz-rule__head">
+      <h3 class="xz-rule__title" id="rb-2">Hold large first orders</h3>
+      <label class="xz-toggle"><input type="checkbox" role="switch" data-xz-rule-on aria-labelledby="rb-2"><span class="xz-rule__state">Off</span></label>
+    </header>
+    <p class="xz-rule__summary"></p>
+    <fieldset class="xz-rule__when"><legend>When</legend>
+      <select class="xz-select" name="trigger" aria-label="Trigger"><option value="order.first" selected>A new customer places an order</option><option value="order.any">Any order is placed</option></select>
+    </fieldset>
+    <fieldset class="xz-rule__if"><legend>If</legend>
+      <ol class="xz-rule__rows">
+        <li><select class="xz-select" name="field"><option value="value" data-type="number" selected>Order value in rupees</option><option value="state" data-values="Tamil Nadu|Karnataka|Kerala|Other">Delivery state</option></select><select class="xz-select" name="op"><option value="is">is</option><option value="gt" data-types="number" selected>is more than</option><option value="lt" data-types="number">is less than</option></select><input class="xz-input xz-rule__value" name="value" type="number" value="200000"><button class="xz-btn xz-btn--ghost xz-btn--icon xz-btn--sm" type="button" data-xz-rule-remove aria-label="Remove"><i data-xz-icon="x" data-size="sm"></i></button></li>
+      </ol>
+      <button class="xz-btn xz-btn--ghost xz-btn--sm" type="button" data-xz-rule-add><i data-xz-icon="plus" data-size="sm"></i>Add a condition</button>
+    </fieldset>
+    <fieldset class="xz-rule__then"><legend>Then</legend>
+      <ol class="xz-rule__rows">
+        <li><select class="xz-select" name="action"><option value="approve" selected>Ask for approval from</option><option value="hold">Put the order on hold</option></select><input class="xz-input" name="detail" value="Vikram Kale"><button class="xz-btn xz-btn--ghost xz-btn--icon xz-btn--sm" type="button" data-xz-rule-remove aria-label="Remove"><i data-xz-icon="x" data-size="sm"></i></button></li>
+      </ol>
+      <button class="xz-btn xz-btn--ghost xz-btn--sm" type="button" data-xz-rule-add><i data-xz-icon="plus" data-size="sm"></i>Add an action</button>
+    </fieldset>
+  </article>
+</div>
+```
+
+| Class or attribute | What it does |
+| --- | --- |
+| `xz-rules` + `data-xz-rules` | The list of rules. Each is an `article.xz-rule` with a `data-id`. |
+| `__head`, `__title`, `__summary`, `__state` | The name, the sentence the script writes ("When an invoice is past its due date, if amount in rupees is more than 50,000 and customer group is Wholesale, then …") and the words beside the switch. A title may hold an `input` so people can rename the rule. |
+| `input[data-xz-rule-on]` | The switch. Off dims the rule and starts its sentence with "Off." |
+| `fieldset.xz-rule__when`, `__if`, `__then` | The three parts, each with a `legend`. Conditions and actions are rows in `ol.xz-rule__rows`: a condition is a field, a test and a value; an action is what to do and its detail. |
+| `select[data-xz-rule-join]` | In the If part: `all` or `any`. Rows after the first then read "and" or "or". |
+| `data-type`, `data-values`, `data-types` | On a field's `option`: `number`, `date` or `text` sets the value box; `data-values="A\|B\|C"` makes it a choice. On a test's `option`, `data-types="number date"` offers it only for those fields. |
+| `data-xz-rule-add`, `data-xz-rule-remove` | Add a row (from a `<template>` in the fieldset, or a copy of the first row, emptied) or take one away. A rule keeps at least one action. |
+| `template.xz-rules__tpl`, `data-xz-rules-add` | A whole new rule from a template, added by a button in the list. |
+| `element.xzRules` | `read()` gives each rule as `{ id, on, trigger, join, conditions, actions }`; `summary(id)` gives its sentence. |
+| `xz:rule` | Fires with `id`, `change` and `rule` after each change, ready to save. |
+
+- **Accessibility:** each part is a fieldset named by its legend; every box without its own label is named by its place ("Condition 2, value"), and remove buttons say which row they remove. Added and removed rows are said aloud, and focus goes to the new row or the next one.
+- Without the script it is a form with the rules as written; posting it sends every box.
+
+---
+
+# Process editor
+
+Components › Work. Needs xsenze-work.min.css and xsenze-work.min.js as well as the main files. Page with live previews: https://xsenze-ui.vercel.app/docs/components/process-editor.html
+
+
+The steps of a process on a grid, joined by curved arrows, with the words on each branch. Drag a step to rearrange the drawing, or focus it and press Space, the arrow keys and Space again. Steps can show where the work stands: done, current or blocked. The same steps read as a numbered list, which narrow screens show first and anyone can switch to.
+
+```html
+<figure class="xz-process" data-xz-process aria-label="Export order at a garment unit" style="width: 100%">
+  <ol class="xz-process__steps">
+    <li id="pe-order" data-x="0" data-y="5" data-kind="start" data-state="done"><span class="xz-process__title">Order confirmed</span><span class="xz-process__meta">Buyer in Hamburg</span><ul class="xz-process__next"><li><a href="#pe-fabric">Check fabric stock</a></li></ul></li>
+    <li id="pe-fabric" data-x="14" data-y="5" data-kind="decision" data-state="done"><span class="xz-process__title">Check fabric stock</span><span class="xz-process__meta">Store · 2 hours</span><ul class="xz-process__next"><li><a href="#pe-cut">In stock</a></li><li><a href="#pe-buy">Short</a></li></ul></li>
+    <li id="pe-buy" data-x="14" data-y="14" data-kind="wait"><span class="xz-process__title">Buy fabric</span><span class="xz-process__meta">Mill in Erode · 5 days</span><ul class="xz-process__next"><li><a href="#pe-cut">Cut and stitch</a></li></ul></li>
+    <li id="pe-cut" data-x="28" data-y="5" data-state="current"><span class="xz-process__title">Cut and stitch</span><span class="xz-process__meta">Line 3 · 2,400 pieces</span><ul class="xz-process__next"><li><a href="#pe-qc">Quality check</a></li></ul></li>
+    <li id="pe-qc" data-x="42" data-y="5" data-kind="decision"><span class="xz-process__title">Quality check</span><span class="xz-process__meta">AQL 2.5</span><ul class="xz-process__next"><li><a href="#pe-ship">Passed</a></li><li><a href="#pe-cut">Rework</a></li></ul></li>
+    <li id="pe-ship" data-x="42" data-y="14" data-kind="end"><span class="xz-process__title">Pack and ship</span><span class="xz-process__meta">Tuticorin port</span></li>
+  </ol>
+</figure>
+```
+
+| Class or attribute | What it does |
+| --- | --- |
+| `figure.xz-process` + `data-xz-process` | The editor. `data-grid` sets the size of a grid cell in pixels (16). Name it with `aria-label` or a `figcaption`. |
+| `ol.xz-process__steps > li` | One step each, with an `id` and its place: `data-x` and `data-y`, in cells. |
+| `data-kind` | `start` and `end` are round, `decision` has an amber edge, `wait` a dashed border; `step` is the plain one. |
+| `data-state` | `done` (a tick, and the lines out of it turn green), `current` (a ring) or `blocked` (red). |
+| `__title`, `__meta` | The step's name and a line under it: who, where or how long. |
+| `ul.xz-process__next` | A link to each step that follows, `<a href="#id">`. Its words label the arrow, so name the branch ("In stock", "Rework"); a link that only names the next step leaves its arrow unlabelled. In the drawing the list is hidden from sight but still read. |
+| `element.xzProcess` | `layout()` gives `{ id: { x, y } }`; `set(layout)`, `view('diagram' \| 'list')`, `redraw()`. |
+| `xz:process`, `xz:select` | After a step is moved, with `id`, `x`, `y` and the whole `layout` to save; when a step is clicked or Enter is pressed on it, with `id` and `node`, to open its settings. |
+
+- **Accessibility:** the steps stay an ordered list with links to what comes next, so a screen reader follows every branch. A picked-up step and each move are said aloud with the column and row; Escape puts it back. The list view shows the same order for anyone who finds the drawing hard to follow.
+- A line back to an earlier step, such as Rework, arcs over the steps; leave a few cells above them.
 
 ---
 
@@ -18315,6 +18433,234 @@ Files in a folder with a breadcrumb, who added them, dates and sizes, and a drop
 **Built from** [table](https://xsenze-ui.vercel.app/docs/components/table.html), [file upload](https://xsenze-ui.vercel.app/docs/forms/upload.html), [breadcrumbs](https://xsenze-ui.vercel.app/docs/components/wayfinding.html).
 
 From the [screen library](https://xsenze-ui.vercel.app/templates/screens/work.html). It needs the main files.
+
+---
+
+# Workflow settings
+
+App screens › Workflows. Page with live previews: https://xsenze-ui.vercel.app/docs/screens/workflow-settings.html
+
+
+The stages a car service job card moves through, in an order people drag to change, who may move a card into each stage, and what happens when a card moves: the customer gets a WhatsApp message with a UPI link when the car is ready and not yet paid.
+
+```html
+<div class="xz-container" style="padding-block: var(--xz-space-8)">
+  <form class="xz-stack xz-gap-6" action="#" method="post">
+    <div class="xz-page-header" style="margin: 0">
+      <div><h1 class="xz-page-header__title">Job card workflow</h1><p class="xz-page-header__text">Car service centre · the stages a job card moves through, and who may move it</p></div>
+      <div class="xz-page-header__actions"><button class="xz-btn" type="button">Discard</button><button class="xz-btn xz-btn--primary" type="submit">Save workflow</button></div>
+    </div>
+    <div class="xz-grid" style="align-items: start">
+      <section class="xz-card xz-col-12 xz-col-lg-5" aria-labelledby="wfs-stages">
+        <header class="xz-card__header"><h2 class="xz-card__title" id="wfs-stages">Stages</h2><span class="xz-small xz-text-muted">Drag to reorder</span></header>
+        <div class="xz-card__body xz-stack xz-gap-3">
+          <ol class="xz-sortable--rows" data-xz-sortable="wfs-stages" aria-labelledby="wfs-stages">
+            <li><button type="button" data-xz-handle aria-label="Move Received"><i data-xz-icon="grip-vertical" data-size="sm"></i></button><span class="xz-row xz-gap-2" style="flex: 1"><span aria-hidden="true" style="width: 0.625rem; height: 0.625rem; flex: none; border-radius: 50%; background: var(--xz-viz-1)"></span>Received</span><span class="xz-small xz-text-muted">Same day</span><input type="hidden" name="stages[]" value="received"></li>
+            <li><button type="button" data-xz-handle aria-label="Move Inspection"><i data-xz-icon="grip-vertical" data-size="sm"></i></button><span class="xz-row xz-gap-2" style="flex: 1"><span aria-hidden="true" style="width: 0.625rem; height: 0.625rem; flex: none; border-radius: 50%; background: var(--xz-viz-2)"></span>Inspection</span><span class="xz-small xz-text-muted">2 hours</span><input type="hidden" name="stages[]" value="inspection"></li>
+            <li><button type="button" data-xz-handle aria-label="Move Waiting for parts"><i data-xz-icon="grip-vertical" data-size="sm"></i></button><span class="xz-row xz-gap-2" style="flex: 1"><span aria-hidden="true" style="width: 0.625rem; height: 0.625rem; flex: none; border-radius: 50%; background: var(--xz-viz-3)"></span>Waiting for parts</span><span class="xz-small xz-text-muted">3 days</span><input type="hidden" name="stages[]" value="parts"></li>
+            <li><button type="button" data-xz-handle aria-label="Move In repair"><i data-xz-icon="grip-vertical" data-size="sm"></i></button><span class="xz-row xz-gap-2" style="flex: 1"><span aria-hidden="true" style="width: 0.625rem; height: 0.625rem; flex: none; border-radius: 50%; background: var(--xz-viz-4)"></span>In repair</span><span class="xz-small xz-text-muted">1 day</span><input type="hidden" name="stages[]" value="repair"></li>
+            <li><button type="button" data-xz-handle aria-label="Move Washing"><i data-xz-icon="grip-vertical" data-size="sm"></i></button><span class="xz-row xz-gap-2" style="flex: 1"><span aria-hidden="true" style="width: 0.625rem; height: 0.625rem; flex: none; border-radius: 50%; background: var(--xz-viz-5)"></span>Washing</span><span class="xz-small xz-text-muted">1 hour</span><input type="hidden" name="stages[]" value="washing"></li>
+            <li><button type="button" data-xz-handle aria-label="Move Ready for delivery"><i data-xz-icon="grip-vertical" data-size="sm"></i></button><span class="xz-row xz-gap-2" style="flex: 1"><span aria-hidden="true" style="width: 0.625rem; height: 0.625rem; flex: none; border-radius: 50%; background: var(--xz-viz-6)"></span>Ready for delivery</span><span class="xz-badge xz-badge--success">Done stage</span><input type="hidden" name="stages[]" value="ready"></li>
+          </ol>
+          <button class="xz-btn xz-btn--soft xz-btn--sm" type="button" style="align-self: flex-start"><i data-xz-icon="plus" data-size="sm"></i>Add a stage</button>
+          <p class="xz-small xz-text-muted" style="margin: 0">A card past its time in a stage turns amber on the board. Cards in a done stage leave the board after 7 days.</p>
+        </div>
+      </section>
+      <section class="xz-card xz-col-12 xz-col-lg-7" aria-labelledby="wfs-who">
+        <header class="xz-card__header"><h2 class="xz-card__title" id="wfs-who">Who may move a card into each stage</h2></header>
+        <div class="xz-card__body">
+          <div class="xz-table-wrap"><table class="xz-table xz-permissions" data-xz-permissions aria-labelledby="wfs-who">
+            <thead><tr>
+              <th scope="col">Move into</th>
+              <th scope="col"><span class="xz-permissions__role">Advisor<small>4 people</small></span><label class="xz-check"><input type="checkbox" class="xz-permissions__all"></label></th>
+              <th scope="col"><span class="xz-permissions__role">Technician<small>12 people</small></span><label class="xz-check"><input type="checkbox" class="xz-permissions__all"></label></th>
+              <th scope="col"><span class="xz-permissions__role">Parts desk<small>2 people</small></span><label class="xz-check"><input type="checkbox" class="xz-permissions__all"></label></th>
+              <th scope="col"><span class="xz-permissions__role">Manager<small>1 person</small></span></th>
+            </tr></thead>
+            <tbody>
+              <tr data-key="inspection"><th scope="row"><span class="xz-permissions__name">Inspection</span></th><td><label class="xz-check"><input type="checkbox" name="move[advisor][]" value="inspection" checked></label></td><td><label class="xz-check"><input type="checkbox" name="move[tech][]" value="inspection" checked></label></td><td><label class="xz-check"><input type="checkbox" name="move[parts][]" value="inspection"></label></td><td><label class="xz-check"><input type="checkbox" name="move[manager][]" value="inspection" checked disabled></label></td></tr>
+              <tr data-key="parts"><th scope="row"><span class="xz-permissions__name">Waiting for parts</span><span class="xz-permissions__about">Only after the customer agrees the estimate</span></th><td><label class="xz-check"><input type="checkbox" name="move[advisor][]" value="parts" checked></label></td><td><label class="xz-check"><input type="checkbox" name="move[tech][]" value="parts"></label></td><td><label class="xz-check"><input type="checkbox" name="move[parts][]" value="parts" checked></label></td><td><label class="xz-check"><input type="checkbox" name="move[manager][]" value="parts" checked disabled></label></td></tr>
+              <tr data-key="repair"><th scope="row"><span class="xz-permissions__name">In repair</span></th><td><label class="xz-check"><input type="checkbox" name="move[advisor][]" value="repair"></label></td><td><label class="xz-check"><input type="checkbox" name="move[tech][]" value="repair" checked></label></td><td><label class="xz-check"><input type="checkbox" name="move[parts][]" value="repair" checked></label></td><td><label class="xz-check"><input type="checkbox" name="move[manager][]" value="repair" checked disabled></label></td></tr>
+              <tr data-key="washing"><th scope="row"><span class="xz-permissions__name">Washing</span></th><td><label class="xz-check"><input type="checkbox" name="move[advisor][]" value="washing"></label></td><td><label class="xz-check"><input type="checkbox" name="move[tech][]" value="washing" checked></label></td><td><label class="xz-check"><input type="checkbox" name="move[parts][]" value="washing"></label></td><td><label class="xz-check"><input type="checkbox" name="move[manager][]" value="washing" checked disabled></label></td></tr>
+              <tr data-key="ready"><th scope="row"><span class="xz-permissions__name">Ready for delivery</span><span class="xz-permissions__about">Sends the bill to the customer</span></th><td><label class="xz-check"><input type="checkbox" name="move[advisor][]" value="ready" checked></label></td><td><label class="xz-check"><input type="checkbox" name="move[tech][]" value="ready"></label></td><td><label class="xz-check"><input type="checkbox" name="move[parts][]" value="ready"></label></td><td><label class="xz-check"><input type="checkbox" name="move[manager][]" value="ready" checked disabled></label></td></tr>
+            </tbody>
+          </table></div>
+        </div>
+      </section>
+    </div>
+    <section class="xz-stack xz-gap-3" aria-labelledby="wfs-auto">
+      <div class="xz-row xz-row--between"><h2 id="wfs-auto" style="margin: 0; font-size: var(--xz-font-size-lg)">When a card moves</h2><span class="xz-small xz-text-muted">Runs for every job card in this workflow</span></div>
+      <div class="xz-rules" data-xz-rules aria-labelledby="wfs-auto">
+        <article class="xz-rule" data-id="ready-message" aria-labelledby="wfs-r1">
+          <header class="xz-rule__head">
+            <h3 class="xz-rule__title" id="wfs-r1">Tell the customer the car is ready</h3>
+            <label class="xz-toggle"><input type="checkbox" role="switch" checked data-xz-rule-on aria-labelledby="wfs-r1"><span class="xz-rule__state">On</span></label>
+          </header>
+          <p class="xz-rule__summary"></p>
+          <fieldset class="xz-rule__when"><legend>When</legend>
+            <select class="xz-select" name="trigger" aria-label="Trigger"><option value="moved.ready" selected>A card moves to Ready for delivery</option><option value="moved.parts">A card moves to Waiting for parts</option><option value="late">A card is late in its stage</option></select>
+          </fieldset>
+          <fieldset class="xz-rule__if"><legend>If</legend>
+            <ol class="xz-rule__rows">
+              <li><select class="xz-select" name="field"><option value="paid" data-values="Not paid|Paid in advance" selected>Payment</option><option value="bill" data-type="number">Bill in rupees</option></select><select class="xz-select" name="op"><option value="is" selected>is</option><option value="not">is not</option><option value="gt" data-types="number">is more than</option></select><select class="xz-select xz-rule__value" name="value"><option>Not paid</option><option>Paid in advance</option></select><button class="xz-btn xz-btn--ghost xz-btn--icon xz-btn--sm" type="button" data-xz-rule-remove aria-label="Remove"><i data-xz-icon="x" data-size="sm"></i></button></li>
+            </ol>
+            <button class="xz-btn xz-btn--ghost xz-btn--sm" type="button" data-xz-rule-add><i data-xz-icon="plus" data-size="sm"></i>Add a condition</button>
+          </fieldset>
+          <fieldset class="xz-rule__then"><legend>Then</legend>
+            <ol class="xz-rule__rows">
+              <li><select class="xz-select" name="action"><option value="whatsapp" selected>Send the WhatsApp message</option><option value="sms">Send the SMS</option><option value="assign">Assign it to</option></select><input class="xz-input" name="detail" value="Car ready, with a UPI link"><button class="xz-btn xz-btn--ghost xz-btn--icon xz-btn--sm" type="button" data-xz-rule-remove aria-label="Remove"><i data-xz-icon="x" data-size="sm"></i></button></li>
+            </ol>
+            <button class="xz-btn xz-btn--ghost xz-btn--sm" type="button" data-xz-rule-add><i data-xz-icon="plus" data-size="sm"></i>Add an action</button>
+          </fieldset>
+        </article>
+      </div>
+    </section>
+  </form>
+</div>
+```
+
+**Built from** [rows in order](https://xsenze-ui.vercel.app/docs/components/board.html#board--rows), [permissions](https://xsenze-ui.vercel.app/docs/components/permissions.html), [rule builder](https://xsenze-ui.vercel.app/docs/components/rule-builder.html).
+
+From the [screen library](https://xsenze-ui.vercel.app/templates/screens/process.html). It needs the [work file](https://xsenze-ui.vercel.app/docs/components/rule-builder.html) and the data file.
+
+---
+
+# Template picker
+
+App screens › Workflows. Page with live previews: https://xsenze-ui.vercel.app/docs/screens/template-picker.html
+
+
+Processes to start from, by category, with a search; the chosen one shows its steps as a drawing, what it asks for and who can start it, and a button to use it.
+
+```html
+<div class="xz-container" style="padding-block: var(--xz-space-8)">
+  <div class="xz-stack xz-gap-6">
+    <div class="xz-page-header" style="margin: 0">
+      <div><h1 class="xz-page-header__title">Start from a template</h1><p class="xz-page-header__text">Processes other teams already run. Pick one, then change any step.</p></div>
+      <div class="xz-page-header__actions"><button class="xz-btn" type="button"><i data-xz-icon="plus" data-size="sm"></i>Start blank</button></div>
+    </div>
+    <div class="xz-grid" style="align-items: start">
+      <div class="xz-stack xz-gap-4 xz-col-12 xz-col-lg-5">
+        <div class="xz-field"><label class="xz-sr-only" for="tpl-search">Search templates</label><input class="xz-input" id="tpl-search" type="search" placeholder="Search templates, such as leave or refund"></div>
+        <div class="xz-segmented" role="radiogroup" aria-label="Category">
+          <label><input type="radio" name="tpl-cat" value="all" checked><span>All 24</span></label>
+          <label><input type="radio" name="tpl-cat" value="approvals"><span>Approvals 8</span></label>
+          <label><input type="radio" name="tpl-cat" value="sales"><span>Sales 5</span></label>
+          <label><input type="radio" name="tpl-cat" value="ops"><span>Operations 7</span></label>
+          <label><input type="radio" name="tpl-cat" value="people"><span>People 4</span></label>
+        </div>
+        <ul class="xz-stack xz-gap-2" style="margin: 0; padding: 0; list-style: none" aria-label="Templates">
+          <li><a class="xz-card xz-card--interactive" href="#tpl-preview" aria-current="true" style="display: block; text-decoration: none; color: inherit; border-color: var(--xz-accent)"><div class="xz-card__body xz-row xz-gap-3" style="align-items: start"><span class="xz-avatar" aria-hidden="true"><i data-xz-icon="receipt" data-size="sm"></i></span><span class="xz-stack xz-gap-1" style="flex: 1"><strong>Purchase approval</strong><span class="xz-small xz-text-muted">Manager, then finance above a limit · 4 steps</span></span><span class="xz-badge">Approvals</span></div></a></li>
+          <li><a class="xz-card xz-card--interactive" href="#tpl-preview" style="display: block; text-decoration: none; color: inherit"><div class="xz-card__body xz-row xz-gap-3" style="align-items: start"><span class="xz-avatar" aria-hidden="true"><i data-xz-icon="calendar" data-size="sm"></i></span><span class="xz-stack xz-gap-1" style="flex: 1"><strong>Leave request</strong><span class="xz-small xz-text-muted">Checks the balance and the team calendar · 4 steps</span></span><span class="xz-badge">People</span></div></a></li>
+          <li><a class="xz-card xz-card--interactive" href="#tpl-preview" style="display: block; text-decoration: none; color: inherit"><div class="xz-card__body xz-row xz-gap-3" style="align-items: start"><span class="xz-avatar" aria-hidden="true"><i data-xz-icon="badge-check" data-size="sm"></i></span><span class="xz-stack xz-gap-1" style="flex: 1"><strong>New customer KYC</strong><span class="xz-small xz-text-muted">PAN, GSTIN and bank checks before credit · 6 steps</span></span><span class="xz-badge">Sales</span></div></a></li>
+          <li><a class="xz-card xz-card--interactive" href="#tpl-preview" style="display: block; text-decoration: none; color: inherit"><div class="xz-card__body xz-row xz-gap-3" style="align-items: start"><span class="xz-avatar" aria-hidden="true"><i data-xz-icon="map-pin" data-size="sm"></i></span><span class="xz-stack xz-gap-1" style="flex: 1"><strong>Field service visit</strong><span class="xz-small xz-text-muted">Booking to signed job sheet · 7 steps</span></span><span class="xz-badge">Operations</span></div></a></li>
+          <li><a class="xz-card xz-card--interactive" href="#tpl-preview" style="display: block; text-decoration: none; color: inherit"><div class="xz-card__body xz-row xz-gap-3" style="align-items: start"><span class="xz-avatar" aria-hidden="true"><i data-xz-icon="rotate-ccw" data-size="sm"></i></span><span class="xz-stack xz-gap-1" style="flex: 1"><strong>Returns and refunds</strong><span class="xz-small xz-text-muted">Pickup, check, refund to the same UPI ID · 5 steps</span></span><span class="xz-badge">Operations</span></div></a></li>
+        </ul>
+      </div>
+      <section class="xz-card xz-col-12 xz-col-lg-7" id="tpl-preview" aria-labelledby="tpl-title">
+        <header class="xz-card__header"><div class="xz-stack xz-gap-1"><h2 class="xz-card__title" id="tpl-title">Purchase approval</h2><span class="xz-small xz-text-muted">Used by 340 teams · takes 2 days on average</span></div><button class="xz-btn xz-btn--primary xz-btn--sm" type="button">Use this template</button></header>
+        <div class="xz-card__body xz-stack xz-gap-4">
+          <figure class="xz-process" data-xz-process aria-label="Purchase approval steps">
+            <ol class="xz-process__steps">
+              <li id="tpl-req" data-x="0" data-y="5" data-kind="start"><span class="xz-process__title">Request raised</span><span class="xz-process__meta">Anyone</span><ul class="xz-process__next"><li><a href="#tpl-mgr">Manager approves</a></li></ul></li>
+              <li id="tpl-mgr" data-x="12" data-y="5" data-kind="decision"><span class="xz-process__title">Manager approves</span><span class="xz-process__meta">Within 1 day</span><ul class="xz-process__next"><li><a href="#tpl-order">Under ₹50,000</a></li><li><a href="#tpl-fin">₹50,000 or more</a></li><li><a href="#tpl-req">Sent back</a></li></ul></li>
+              <li id="tpl-fin" data-x="19" data-y="14" data-kind="decision"><span class="xz-process__title">Finance approves</span><span class="xz-process__meta">Checks the budget</span><ul class="xz-process__next"><li><a href="#tpl-order">Order placed</a></li></ul></li>
+              <li id="tpl-order" data-x="26" data-y="5" data-kind="end"><span class="xz-process__title">Order placed</span><span class="xz-process__meta">PO sent to vendor</span></li>
+            </ol>
+          </figure>
+          <dl class="xz-grid" style="margin: 0; gap: var(--xz-space-3)">
+            <div class="xz-col-12 xz-col-md-4"><dt class="xz-small xz-text-muted">Fields it asks for</dt><dd style="margin: 0">Item, vendor, amount, budget head</dd></div>
+            <div class="xz-col-12 xz-col-md-4"><dt class="xz-small xz-text-muted">Automations</dt><dd style="margin: 0">Reminder after 1 day, alert above ₹5 lakh</dd></div>
+            <div class="xz-col-12 xz-col-md-4"><dt class="xz-small xz-text-muted">Who can start it</dt><dd style="margin: 0">Everyone in the company</dd></div>
+          </dl>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+```
+
+**Built from** [process editor](https://xsenze-ui.vercel.app/docs/components/process-editor.html), [cards](https://xsenze-ui.vercel.app/docs/components/cards.html), [segmented control](https://xsenze-ui.vercel.app/docs/forms/segmented.html).
+
+From the [screen library](https://xsenze-ui.vercel.app/templates/screens/process.html). It needs the [work file](https://xsenze-ui.vercel.app/docs/components/process-editor.html).
+
+---
+
+# Change request
+
+App screens › Workflows. Page with live previews: https://xsenze-ui.vercel.app/docs/screens/change-request.html
+
+
+A planned change at a co-operative bank: what changes and why, its risk and the services it touches, the window it runs in, how to undo it, who approves in order and what must be true before it can go.
+
+```html
+<div class="xz-container" style="padding-block: var(--xz-space-8)">
+  <form class="xz-stack xz-gap-6" action="#" method="post">
+    <div class="xz-page-header" style="margin: 0">
+      <div><h1 class="xz-page-header__title">Change request CR-2291</h1><p class="xz-page-header__text">Co-operative bank · update the branch servers at 42 branches</p></div>
+      <div class="xz-page-header__actions"><button class="xz-btn" type="button">Save draft</button><button class="xz-btn xz-btn--primary" type="submit">Send for approval</button></div>
+    </div>
+    <div class="xz-grid" style="align-items: start">
+      <div class="xz-stack xz-gap-5 xz-col-12 xz-col-lg-8">
+        <section class="xz-card" aria-labelledby="chg-what"><div class="xz-card__body xz-stack xz-gap-4">
+          <h2 id="chg-what" style="margin: 0; font-size: var(--xz-font-size-md)">What and why</h2>
+          <div class="xz-field"><label class="xz-label" for="chg-title">What changes</label><input class="xz-input" id="chg-title" name="title" value="Install the December security update on branch servers"></div>
+          <div class="xz-grid" style="gap: var(--xz-space-4)">
+            <div class="xz-field xz-col-12 xz-col-md-6"><label class="xz-label" for="chg-kind">Kind of change</label><select class="xz-select" id="chg-kind" name="kind"><option>Standard, done before</option><option selected>Normal, needs approval</option><option>Emergency</option></select></div>
+            <div class="xz-field xz-col-12 xz-col-md-6"><label class="xz-label" for="chg-why">Reason</label><select class="xz-select" id="chg-why" name="why"><option selected>Security</option><option>Fix a fault</option><option>New feature</option><option>Rules from the regulator</option></select></div>
+          </div>
+          <div class="xz-field"><label class="xz-label" for="chg-detail">Details</label><textarea class="xz-textarea xz-textarea--grow" id="chg-detail" name="detail" rows="3">The vendor's update closes two flaws in remote login. Branches stay on the old version until their own window; the head office server goes first as a test.</textarea></div>
+        </div></section>
+        <section class="xz-card" aria-labelledby="chg-risk"><div class="xz-card__body xz-stack xz-gap-4">
+          <h2 id="chg-risk" style="margin: 0; font-size: var(--xz-font-size-md)">Risk and timing</h2>
+          <fieldset class="xz-field" style="border: 0; margin: 0; padding: 0"><legend class="xz-label">Risk</legend>
+            <div class="xz-segmented"><label><input type="radio" name="risk" value="low"><span>Low</span></label><label><input type="radio" name="risk" value="medium" checked><span>Medium</span></label><label><input type="radio" name="risk" value="high"><span>High</span></label></div>
+            <p class="xz-small xz-text-muted" style="margin: var(--xz-space-2) 0 0">Medium: customers could notice for up to an hour. Needs the IT head and a branch operations head.</p>
+          </fieldset>
+          <div class="xz-field"><span class="xz-label" id="chg-svc">Services touched</span>
+            <div class="xz-row xz-gap-2" role="group" aria-labelledby="chg-svc" style="flex-wrap: wrap"><span class="xz-chip">Cash counter</span><span class="xz-chip">Passbook printing</span><span class="xz-chip">Branch UPI QR</span><span class="xz-chip">Locker register</span></div>
+          </div>
+          <div class="xz-grid" style="gap: var(--xz-space-4)">
+            <div class="xz-field xz-col-12 xz-col-md-4"><label class="xz-label" for="chg-date">Date</label><input class="xz-input" id="chg-date" type="date" name="date" value="2026-12-13"></div>
+            <div class="xz-field xz-col-6 xz-col-md-4"><label class="xz-label" for="chg-from">From</label><input class="xz-input" id="chg-from" type="time" name="from" value="20:00"></div>
+            <div class="xz-field xz-col-6 xz-col-md-4"><label class="xz-label" for="chg-to">To</label><input class="xz-input" id="chg-to" type="time" name="to" value="23:00"></div>
+          </div>
+          <div class="xz-alert xz-alert--info"><i data-xz-icon="info"></i><div class="xz-alert__body"><p>Saturday night, after branches close. Nothing else is planned for that window.</p></div></div>
+        </div></section>
+        <section class="xz-card" aria-labelledby="chg-back"><div class="xz-card__body xz-stack xz-gap-4">
+          <h2 id="chg-back" style="margin: 0; font-size: var(--xz-font-size-md)">If it goes wrong</h2>
+          <div class="xz-field"><label class="xz-label" for="chg-rollback">How to undo it</label><textarea class="xz-textarea xz-textarea--grow" id="chg-rollback" name="rollback" rows="3">Restore the snapshot taken at 7:45 pm. Takes 20 minutes a branch; four people can do 12 branches an hour.</textarea></div>
+          <div class="xz-field"><label class="xz-label" for="chg-test">Tested on</label><select class="xz-select" id="chg-test" name="tested"><option selected>Head office test server, 2 December</option><option>Not tested yet</option></select></div>
+        </div></section>
+      </div>
+      <aside class="xz-stack xz-gap-4 xz-col-12 xz-col-lg-4">
+        <section class="xz-card" aria-labelledby="chg-who"><div class="xz-card__body xz-stack xz-gap-4">
+          <div class="xz-row xz-row--between"><h2 id="chg-who" style="margin: 0; font-size: var(--xz-font-size-md)">Who approves</h2><span class="xz-chain__status"></span></div>
+          <ol class="xz-chain" data-xz-chain aria-labelledby="chg-who">
+            <li data-state="approved"><span class="xz-chain__mark"><span class="xz-avatar xz-avatar--round" aria-hidden="true">RS</span></span><div class="xz-chain__body"><div class="xz-chain__head"><span class="xz-chain__who"><span class="xz-chain__name">Ritu Saxena</span> <span class="xz-chain__role">IT head</span></span><span class="xz-chain__when">Thu</span></div><blockquote class="xz-chain__note"><p>Fine for Saturday. Keep one engineer at the Pune branch.</p></blockquote></div></li>
+            <li data-state="current"><span class="xz-chain__mark"><span class="xz-avatar xz-avatar--round" aria-hidden="true">MD</span></span><div class="xz-chain__body"><div class="xz-chain__head"><span class="xz-chain__who"><span class="xz-chain__name">Mahesh Desai</span> <span class="xz-chain__role">Branch operations</span></span><span class="xz-chain__when">Since Fri</span></div>
+              <div class="xz-chain__act"><label class="xz-sr-only" for="chg-note">Note</label><textarea class="xz-textarea" id="chg-note" rows="2" placeholder="Add a note (needed to send back)"></textarea><div><button class="xz-btn xz-btn--primary xz-btn--sm" type="button" data-xz-chain-do="approve"><i data-xz-icon="check" data-size="sm"></i>Approve</button><button class="xz-btn xz-btn--sm" type="button" data-xz-chain-do="return">Send back</button></div></div>
+            </div></li>
+            <li data-state="waiting"><span class="xz-chain__mark"><span class="xz-avatar xz-avatar--round" aria-hidden="true">CB</span></span><div class="xz-chain__body"><div class="xz-chain__head"><span class="xz-chain__who"><span class="xz-chain__name">Change board</span> <span class="xz-chain__role">Meets Thursday</span></span></div></div></li>
+          </ol>
+        </div></section>
+        <section class="xz-card" aria-labelledby="chg-check"><div class="xz-card__body xz-stack xz-gap-3">
+          <h2 id="chg-check" style="margin: 0; font-size: var(--xz-font-size-md)">Before it can go</h2>
+          <ul class="xz-stack xz-gap-2" style="margin: 0; padding: 0; list-style: none">
+            <li class="xz-row xz-gap-2"><span style="display: inline-flex; color: var(--xz-success-text)"><i data-xz-icon="circle-check" data-size="sm"></i></span><span class="xz-sr-only">Done: </span>Rollback written</li>
+            <li class="xz-row xz-gap-2"><span style="display: inline-flex; color: var(--xz-success-text)"><i data-xz-icon="circle-check" data-size="sm"></i></span><span class="xz-sr-only">Done: </span>Tested on a copy</li>
+            <li class="xz-row xz-gap-2"><span style="display: inline-flex; color: var(--xz-warning-text)"><i data-xz-icon="circle-alert" data-size="sm"></i></span><span class="xz-sr-only">Still to do: </span>Branches told by Wednesday</li>
+          </ul>
+        </div></section>
+      </aside>
+    </div>
+  </form>
+</div>
+```
+
+**Built from** [approval chain](https://xsenze-ui.vercel.app/docs/components/approval-chain.html), [segmented control](https://xsenze-ui.vercel.app/docs/forms/segmented.html), [alerts](https://xsenze-ui.vercel.app/docs/components/alerts.html).
+
+From the [screen library](https://xsenze-ui.vercel.app/templates/screens/process.html). It needs the [work file](https://xsenze-ui.vercel.app/docs/components/approval-chain.html).
 
 ---
 

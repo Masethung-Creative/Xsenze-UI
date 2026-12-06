@@ -6084,6 +6084,121 @@
   </ul>
 </section>
 
+<!-- ================= RULE BUILDER ================= -->
+<section class="doc-section" id="rule-builder" data-doc-file="work">
+  <h2>Rule builder</h2>
+  <p>Automations people can write and read: <strong>When</strong> something happens, <strong>If</strong> the conditions hold, <strong>Then</strong> do these things. Add or remove conditions and actions, choose whether all or any condition must hold, and switch a rule off without losing it. A sentence at the top of each rule says the whole thing in plain words as it changes. The value box follows the field: a number, a date, text or a choice.</p>
+  <div class="doc-example" data-layout="block">
+    <div class="xz-rules" data-xz-rules aria-label="Automations for a textile wholesaler" style="width: 100%; max-width: 48rem">
+      <article class="xz-rule" data-id="chase-late" aria-labelledby="rb-1">
+        <header class="xz-rule__head">
+          <h3 class="xz-rule__title" id="rb-1">Chase late invoices</h3>
+          <label class="xz-toggle"><input type="checkbox" role="switch" checked data-xz-rule-on aria-labelledby="rb-1"><span class="xz-rule__state">On</span></label>
+        </header>
+        <p class="xz-rule__summary"></p>
+        <fieldset class="xz-rule__when"><legend>When</legend>
+          <select class="xz-select" name="trigger" aria-label="Trigger">
+            <option value="invoice.overdue" selected>An invoice is past its due date</option>
+            <option value="invoice.raised">An invoice is raised</option>
+            <option value="payment.failed">A payment fails</option>
+          </select>
+        </fieldset>
+        <fieldset class="xz-rule__if"><legend>If</legend>
+          <p class="xz-rule__join">Match <select class="xz-select xz-select--sm" data-xz-rule-join aria-label="Match all or any condition"><option value="all">all</option><option value="any">any</option></select> of these</p>
+          <ol class="xz-rule__rows">
+            <li><select class="xz-select" name="field"><option value="amount" data-type="number" selected>Amount in rupees</option><option value="days" data-type="number">Days late</option><option value="group" data-values="Wholesale|Retail|Online">Customer group</option><option value="city">City</option></select><select class="xz-select" name="op"><option value="is">is</option><option value="not">is not</option><option value="gt" data-types="number date" selected>is more than</option><option value="lt" data-types="number date">is less than</option><option value="has" data-types="text">contains</option></select><input class="xz-input xz-rule__value" name="value" type="number" value="50000"><button class="xz-btn xz-btn--ghost xz-btn--icon xz-btn--sm" type="button" data-xz-rule-remove aria-label="Remove"><i data-xz-icon="x" data-size="sm"></i></button></li>
+            <li><select class="xz-select" name="field"><option value="amount" data-type="number">Amount in rupees</option><option value="days" data-type="number">Days late</option><option value="group" data-values="Wholesale|Retail|Online" selected>Customer group</option><option value="city">City</option></select><select class="xz-select" name="op"><option value="is" selected>is</option><option value="not">is not</option><option value="gt" data-types="number date">is more than</option><option value="lt" data-types="number date">is less than</option><option value="has" data-types="text">contains</option></select><select class="xz-select xz-rule__value" name="value"><option>Wholesale</option><option>Retail</option><option>Online</option></select><button class="xz-btn xz-btn--ghost xz-btn--icon xz-btn--sm" type="button" data-xz-rule-remove aria-label="Remove"><i data-xz-icon="x" data-size="sm"></i></button></li>
+          </ol>
+          <button class="xz-btn xz-btn--ghost xz-btn--sm" type="button" data-xz-rule-add><i data-xz-icon="plus" data-size="sm"></i>Add a condition</button>
+        </fieldset>
+        <fieldset class="xz-rule__then"><legend>Then</legend>
+          <ol class="xz-rule__rows">
+            <li><select class="xz-select" name="action"><option value="whatsapp" selected>Send the WhatsApp message</option><option value="email">Send the email</option><option value="assign">Assign it to</option><option value="tag">Add the tag</option></select><input class="xz-input" name="detail" value="Payment reminder 2"><button class="xz-btn xz-btn--ghost xz-btn--icon xz-btn--sm" type="button" data-xz-rule-remove aria-label="Remove"><i data-xz-icon="x" data-size="sm"></i></button></li>
+            <li><select class="xz-select" name="action"><option value="whatsapp">Send the WhatsApp message</option><option value="email">Send the email</option><option value="assign" selected>Assign it to</option><option value="tag">Add the tag</option></select><input class="xz-input" name="detail" value="Farah Ali"><button class="xz-btn xz-btn--ghost xz-btn--icon xz-btn--sm" type="button" data-xz-rule-remove aria-label="Remove"><i data-xz-icon="x" data-size="sm"></i></button></li>
+          </ol>
+          <button class="xz-btn xz-btn--ghost xz-btn--sm" type="button" data-xz-rule-add><i data-xz-icon="plus" data-size="sm"></i>Add an action</button>
+        </fieldset>
+      </article>
+      <article class="xz-rule" data-id="hold-first" aria-labelledby="rb-2">
+        <header class="xz-rule__head">
+          <h3 class="xz-rule__title" id="rb-2">Hold large first orders</h3>
+          <label class="xz-toggle"><input type="checkbox" role="switch" data-xz-rule-on aria-labelledby="rb-2"><span class="xz-rule__state">Off</span></label>
+        </header>
+        <p class="xz-rule__summary"></p>
+        <fieldset class="xz-rule__when"><legend>When</legend>
+          <select class="xz-select" name="trigger" aria-label="Trigger"><option value="order.first" selected>A new customer places an order</option><option value="order.any">Any order is placed</option></select>
+        </fieldset>
+        <fieldset class="xz-rule__if"><legend>If</legend>
+          <ol class="xz-rule__rows">
+            <li><select class="xz-select" name="field"><option value="value" data-type="number" selected>Order value in rupees</option><option value="state" data-values="Tamil Nadu|Karnataka|Kerala|Other">Delivery state</option></select><select class="xz-select" name="op"><option value="is">is</option><option value="gt" data-types="number" selected>is more than</option><option value="lt" data-types="number">is less than</option></select><input class="xz-input xz-rule__value" name="value" type="number" value="200000"><button class="xz-btn xz-btn--ghost xz-btn--icon xz-btn--sm" type="button" data-xz-rule-remove aria-label="Remove"><i data-xz-icon="x" data-size="sm"></i></button></li>
+          </ol>
+          <button class="xz-btn xz-btn--ghost xz-btn--sm" type="button" data-xz-rule-add><i data-xz-icon="plus" data-size="sm"></i>Add a condition</button>
+        </fieldset>
+        <fieldset class="xz-rule__then"><legend>Then</legend>
+          <ol class="xz-rule__rows">
+            <li><select class="xz-select" name="action"><option value="approve" selected>Ask for approval from</option><option value="hold">Put the order on hold</option></select><input class="xz-input" name="detail" value="Vikram Kale"><button class="xz-btn xz-btn--ghost xz-btn--icon xz-btn--sm" type="button" data-xz-rule-remove aria-label="Remove"><i data-xz-icon="x" data-size="sm"></i></button></li>
+          </ol>
+          <button class="xz-btn xz-btn--ghost xz-btn--sm" type="button" data-xz-rule-add><i data-xz-icon="plus" data-size="sm"></i>Add an action</button>
+        </fieldset>
+      </article>
+    </div>
+  </div>
+  <div class="doc-table-wrap"><table class="doc-table">
+    <thead><tr><th>Class or attribute</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td><code>xz-rules</code> + <code>data-xz-rules</code></td><td>The list of rules. Each is an <code>article.xz-rule</code> with a <code>data-id</code>.</td></tr>
+      <tr><td><code>__head</code>, <code>__title</code>, <code>__summary</code>, <code>__state</code></td><td>The name, the sentence the script writes ("When an invoice is past its due date, if amount in rupees is more than 50,000 and customer group is Wholesale, then …") and the words beside the switch. A title may hold an <code>input</code> so people can rename the rule.</td></tr>
+      <tr><td><code>input[data-xz-rule-on]</code></td><td>The switch. Off dims the rule and starts its sentence with "Off."</td></tr>
+      <tr><td><code>fieldset.xz-rule__when</code>, <code>__if</code>, <code>__then</code></td><td>The three parts, each with a <code>legend</code>. Conditions and actions are rows in <code>ol.xz-rule__rows</code>: a condition is a field, a test and a value; an action is what to do and its detail.</td></tr>
+      <tr><td><code>select[data-xz-rule-join]</code></td><td>In the If part: <code>all</code> or <code>any</code>. Rows after the first then read "and" or "or".</td></tr>
+      <tr><td><code>data-type</code>, <code>data-values</code>, <code>data-types</code></td><td>On a field's <code>option</code>: <code>number</code>, <code>date</code> or <code>text</code> sets the value box; <code>data-values="A|B|C"</code> makes it a choice. On a test's <code>option</code>, <code>data-types="number date"</code> offers it only for those fields.</td></tr>
+      <tr><td><code>data-xz-rule-add</code>, <code>data-xz-rule-remove</code></td><td>Add a row (from a <code>&lt;template&gt;</code> in the fieldset, or a copy of the first row, emptied) or take one away. A rule keeps at least one action.</td></tr>
+      <tr><td><code>template.xz-rules__tpl</code>, <code>data-xz-rules-add</code></td><td>A whole new rule from a template, added by a button in the list.</td></tr>
+      <tr><td><code>element.xzRules</code></td><td><code>read()</code> gives each rule as <code>{ id, on, trigger, join, conditions, actions }</code>; <code>summary(id)</code> gives its sentence.</td></tr>
+      <tr><td><code>xz:rule</code></td><td>Fires with <code>id</code>, <code>change</code> and <code>rule</code> after each change, ready to save.</td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li><strong>Accessibility:</strong> each part is a fieldset named by its legend; every box without its own label is named by its place ("Condition 2, value"), and remove buttons say which row they remove. Added and removed rows are said aloud, and focus goes to the new row or the next one.</li>
+    <li>Without the script it is a form with the rules as written; posting it sends every box.</li>
+  </ul>
+</section>
+
+<!-- ================= PROCESS EDITOR ================= -->
+<section class="doc-section" id="process-editor" data-doc-file="work">
+  <h2>Process editor</h2>
+  <p>The steps of a process on a grid, joined by curved arrows, with the words on each branch. Drag a step to rearrange the drawing, or focus it and press Space, the arrow keys and Space again. Steps can show where the work stands: done, current or blocked. The same steps read as a numbered list, which narrow screens show first and anyone can switch to.</p>
+  <div class="doc-example" data-layout="block">
+    <figure class="xz-process" data-xz-process aria-label="Export order at a garment unit" style="width: 100%">
+      <ol class="xz-process__steps">
+        <li id="pe-order" data-x="0" data-y="5" data-kind="start" data-state="done"><span class="xz-process__title">Order confirmed</span><span class="xz-process__meta">Buyer in Hamburg</span><ul class="xz-process__next"><li><a href="#pe-fabric">Check fabric stock</a></li></ul></li>
+        <li id="pe-fabric" data-x="14" data-y="5" data-kind="decision" data-state="done"><span class="xz-process__title">Check fabric stock</span><span class="xz-process__meta">Store · 2 hours</span><ul class="xz-process__next"><li><a href="#pe-cut">In stock</a></li><li><a href="#pe-buy">Short</a></li></ul></li>
+        <li id="pe-buy" data-x="14" data-y="14" data-kind="wait"><span class="xz-process__title">Buy fabric</span><span class="xz-process__meta">Mill in Erode · 5 days</span><ul class="xz-process__next"><li><a href="#pe-cut">Cut and stitch</a></li></ul></li>
+        <li id="pe-cut" data-x="28" data-y="5" data-state="current"><span class="xz-process__title">Cut and stitch</span><span class="xz-process__meta">Line 3 · 2,400 pieces</span><ul class="xz-process__next"><li><a href="#pe-qc">Quality check</a></li></ul></li>
+        <li id="pe-qc" data-x="42" data-y="5" data-kind="decision"><span class="xz-process__title">Quality check</span><span class="xz-process__meta">AQL 2.5</span><ul class="xz-process__next"><li><a href="#pe-ship">Passed</a></li><li><a href="#pe-cut">Rework</a></li></ul></li>
+        <li id="pe-ship" data-x="42" data-y="14" data-kind="end"><span class="xz-process__title">Pack and ship</span><span class="xz-process__meta">Tuticorin port</span></li>
+      </ol>
+    </figure>
+  </div>
+  <div class="doc-table-wrap"><table class="doc-table">
+    <thead><tr><th>Class or attribute</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td><code>figure.xz-process</code> + <code>data-xz-process</code></td><td>The editor. <code>data-grid</code> sets the size of a grid cell in pixels (16). Name it with <code>aria-label</code> or a <code>figcaption</code>.</td></tr>
+      <tr><td><code>ol.xz-process__steps &gt; li</code></td><td>One step each, with an <code>id</code> and its place: <code>data-x</code> and <code>data-y</code>, in cells.</td></tr>
+      <tr><td><code>data-kind</code></td><td><code>start</code> and <code>end</code> are round, <code>decision</code> has an amber edge, <code>wait</code> a dashed border; <code>step</code> is the plain one.</td></tr>
+      <tr><td><code>data-state</code></td><td><code>done</code> (a tick, and the lines out of it turn green), <code>current</code> (a ring) or <code>blocked</code> (red).</td></tr>
+      <tr><td><code>__title</code>, <code>__meta</code></td><td>The step's name and a line under it: who, where or how long.</td></tr>
+      <tr><td><code>ul.xz-process__next</code></td><td>A link to each step that follows, <code>&lt;a href="#id"&gt;</code>. Its words label the arrow, so name the branch ("In stock", "Rework"); a link that only names the next step leaves its arrow unlabelled. In the drawing the list is hidden from sight but still read.</td></tr>
+      <tr><td><code>element.xzProcess</code></td><td><code>layout()</code> gives <code>{ id: { x, y } }</code>; <code>set(layout)</code>, <code>view('diagram' | 'list')</code>, <code>redraw()</code>.</td></tr>
+      <tr><td><code>xz:process</code>, <code>xz:select</code></td><td>After a step is moved, with <code>id</code>, <code>x</code>, <code>y</code> and the whole <code>layout</code> to save; when a step is clicked or Enter is pressed on it, with <code>id</code> and <code>node</code>, to open its settings.</td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li><strong>Accessibility:</strong> the steps stay an ordered list with links to what comes next, so a screen reader follows every branch. A picked-up step and each move are said aloud with the column and row; Escape puts it back. The list view shows the same order for anyone who finds the drawing hard to follow.</li>
+    <li>A line back to an earlier step, such as Rework, arcs over the steps; leave a few cells above them.</li>
+  </ul>
+</section>
+
 <p class="doc-family-label" id="family-india">India</p>
 <!-- ================= UPI PAYMENT ================= -->
 <section class="doc-section" id="upi" data-doc-file="india">

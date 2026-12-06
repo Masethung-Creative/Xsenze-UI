@@ -4364,6 +4364,140 @@
     <a class="doc-tile__link" href="components/widget-dashboard.html"><span class="doc-tile__name">Widget dashboard</span><span class="doc-file">Work file</span></a>
     <p class="doc-tile__text">A home page each person arranges for themselves.</p>
   </li>
+  <li class="doc-tile">
+    <div class="doc-tile__preview" aria-hidden="true" inert><div class="doc-tile__stage doc-tile__stage--block"><div class="xz-rules" data-xz-rules aria-label="Automations for a textile wholesaler" style="width: 100%; max-width: 48rem">
+  <article class="xz-rule" data-id="chase-late" aria-labelledby="rb-1">
+    <header class="xz-rule__head">
+      <h3 class="xz-rule__title" id="rb-1">Chase late invoices</h3>
+      <label class="xz-toggle"><input type="checkbox" role="switch" checked data-xz-rule-on aria-labelledby="rb-1"><span class="xz-rule__state">On</span></label>
+    </header>
+    <p class="xz-rule__summary"></p>
+    <fieldset class="xz-rule__when"><legend>When</legend>
+      <select class="xz-select" name="trigger" aria-label="Trigger">
+        <option value="invoice.overdue" selected>An invoice is past its due date</option>
+        <option value="invoice.raised">An invoice is raised</option>
+        <option value="payment.failed">A payment fails</option>
+      </select>
+    </fieldset>
+    <fieldset class="xz-rule__if"><legend>If</legend>
+      <p class="xz-rule__join">Match <select class="xz-select xz-select--sm" data-xz-rule-join aria-label="Match all or any condition"><option value="all">all</option><option value="any">any</option></select> of these</p>
+      <ol class="xz-rule__rows">
+        <li><select class="xz-select" name="field"><option value="amount" data-type="number" selected>Amount in rupees</option><option value="days" data-type="number">Days late</option><option value="group" data-values="Wholesale|Retail|Online">Customer group</option><option value="city">City</option></select><select class="xz-select" name="op"><option value="is">is</option><option value="not">is not</option><option value="gt" data-types="number date" selected>is more than</option><option value="lt" data-types="number date">is less than</option><option value="has" data-types="text">contains</option></select><input class="xz-input xz-rule__value" name="value" type="number" value="50000"><button class="xz-btn xz-btn--ghost xz-btn--icon xz-btn--sm" type="button" data-xz-rule-remove aria-label="Remove"><i data-xz-icon="x" data-size="sm"></i></button></li>
+        <li><select class="xz-select" name="field"><option value="amount" data-type="number">Amount in rupees</option><option value="days" data-type="number">Days late</option><option value="group" data-values="Wholesale|Retail|Online" selected>Customer group</option><option value="city">City</option></select><select class="xz-select" name="op"><option value="is" selected>is</option><option value="not">is not</option><option value="gt" data-types="number date">is more than</option><option value="lt" data-types="number date">is less than</option><option value="has" data-types="text">contains</option></select><select class="xz-select xz-rule__value" name="value"><option>Wholesale</option><option>Retail</option><option>Online</option></select><button class="xz-btn xz-btn--ghost xz-btn--icon xz-btn--sm" type="button" data-xz-rule-remove aria-label="Remove"><i data-xz-icon="x" data-size="sm"></i></button></li>
+      </ol>
+      <button class="xz-btn xz-btn--ghost xz-btn--sm" type="button" data-xz-rule-add><i data-xz-icon="plus" data-size="sm"></i>Add a condition</button>
+    </fieldset>
+    <fieldset class="xz-rule__then"><legend>Then</legend>
+      <ol class="xz-rule__rows">
+        <li><select class="xz-select" name="action"><option value="whatsapp" selected>Send the WhatsApp message</option><option value="email">Send the email</option><option value="assign">Assign it to</option><option value="tag">Add the tag</option></select><input class="xz-input" name="detail" value="Payment reminder 2"><button class="xz-btn xz-btn--ghost xz-btn--icon xz-btn--sm" type="button" data-xz-rule-remove aria-label="Remove"><i data-xz-icon="x" data-size="sm"></i></button></li>
+        <li><select class="xz-select" name="action"><option value="whatsapp">Send the WhatsApp message</option><option value="email">Send the email</option><option value="assign" selected>Assign it to</option><option value="tag">Add the tag</option></select><input class="xz-input" name="detail" value="Farah Ali"><button class="xz-btn xz-btn--ghost xz-btn--icon xz-btn--sm" type="button" data-xz-rule-remove aria-label="Remove"><i data-xz-icon="x" data-size="sm"></i></button></li>
+      </ol>
+      <button class="xz-btn xz-btn--ghost xz-btn--sm" type="button" data-xz-rule-add><i data-xz-icon="plus" data-size="sm"></i>Add an action</button>
+    </fieldset>
+  </article>
+  <article class="xz-rule" data-id="hold-first" aria-labelledby="rb-2">
+    <header class="xz-rule__head">
+      <h3 class="xz-rule__title" id="rb-2">Hold large first orders</h3>
+      <label class="xz-toggle"><input type="checkbox" role="switch" data-xz-rule-on aria-labelledby="rb-2"><span class="xz-rule__state">Off</span></label>
+    </header>
+    <p class="xz-rule__summary"></p>
+    <fieldset class="xz-rule__when"><legend>When</legend>
+      <select class="xz-select" name="trigger" aria-label="Trigger"><option value="order.first" selected>A new customer places an order</option><option value="order.any">Any order is placed</option></select>
+    </fieldset>
+    <fieldset class="xz-rule__if"><legend>If</legend>
+      <ol class="xz-rule__rows">
+        <li><select class="xz-select" name="field"><option value="value" data-type="number" selected>Order value in rupees</option><option value="state" data-values="Tamil Nadu|Karnataka|Kerala|Other">Delivery state</option></select><select class="xz-select" name="op"><option value="is">is</option><option value="gt" data-types="number" selected>is more than</option><option value="lt" data-types="number">is less than</option></select><input class="xz-input xz-rule__value" name="value" type="number" value="200000"><button class="xz-btn xz-btn--ghost xz-btn--icon xz-btn--sm" type="button" data-xz-rule-remove aria-label="Remove"><i data-xz-icon="x" data-size="sm"></i></button></li>
+      </ol>
+      <button class="xz-btn xz-btn--ghost xz-btn--sm" type="button" data-xz-rule-add><i data-xz-icon="plus" data-size="sm"></i>Add a condition</button>
+    </fieldset>
+    <fieldset class="xz-rule__then"><legend>Then</legend>
+      <ol class="xz-rule__rows">
+        <li><select class="xz-select" name="action"><option value="approve" selected>Ask for approval from</option><option value="hold">Put the order on hold</option></select><input class="xz-input" name="detail" value="Vikram Kale"><button class="xz-btn xz-btn--ghost xz-btn--icon xz-btn--sm" type="button" data-xz-rule-remove aria-label="Remove"><i data-xz-icon="x" data-size="sm"></i></button></li>
+      </ol>
+      <button class="xz-btn xz-btn--ghost xz-btn--sm" type="button" data-xz-rule-add><i data-xz-icon="plus" data-size="sm"></i>Add an action</button>
+    </fieldset>
+  </article>
+</div></div></div>
+    <textarea class="doc-tile__code" hidden>    &lt;div class="xz-rules" data-xz-rules aria-label="Automations for a textile wholesaler" style="width: 100%; max-width: 48rem">
+      &lt;article class="xz-rule" data-id="chase-late" aria-labelledby="rb-1">
+        &lt;header class="xz-rule__head">
+          &lt;h3 class="xz-rule__title" id="rb-1">Chase late invoices&lt;/h3>
+          &lt;label class="xz-toggle">&lt;input type="checkbox" role="switch" checked data-xz-rule-on aria-labelledby="rb-1">&lt;span class="xz-rule__state">On&lt;/span>&lt;/label>
+        &lt;/header>
+        &lt;p class="xz-rule__summary">&lt;/p>
+        &lt;fieldset class="xz-rule__when">&lt;legend>When&lt;/legend>
+          &lt;select class="xz-select" name="trigger" aria-label="Trigger">
+            &lt;option value="invoice.overdue" selected>An invoice is past its due date&lt;/option>
+            &lt;option value="invoice.raised">An invoice is raised&lt;/option>
+            &lt;option value="payment.failed">A payment fails&lt;/option>
+          &lt;/select>
+        &lt;/fieldset>
+        &lt;fieldset class="xz-rule__if">&lt;legend>If&lt;/legend>
+          &lt;p class="xz-rule__join">Match &lt;select class="xz-select xz-select--sm" data-xz-rule-join aria-label="Match all or any condition">&lt;option value="all">all&lt;/option>&lt;option value="any">any&lt;/option>&lt;/select> of these&lt;/p>
+          &lt;ol class="xz-rule__rows">
+            &lt;li>&lt;select class="xz-select" name="field">&lt;option value="amount" data-type="number" selected>Amount in rupees&lt;/option>&lt;option value="days" data-type="number">Days late&lt;/option>&lt;option value="group" data-values="Wholesale|Retail|Online">Customer group&lt;/option>&lt;option value="city">City&lt;/option>&lt;/select>&lt;select class="xz-select" name="op">&lt;option value="is">is&lt;/option>&lt;option value="not">is not&lt;/option>&lt;option value="gt" data-types="number date" selected>is more than&lt;/option>&lt;option value="lt" data-types="number date">is less than&lt;/option>&lt;option value="has" data-types="text">contains&lt;/option>&lt;/select>&lt;input class="xz-input xz-rule__value" name="value" type="number" value="50000">&lt;button class="xz-btn xz-btn--ghost xz-btn--icon xz-btn--sm" type="button" data-xz-rule-remove aria-label="Remove">&lt;i data-xz-icon="x" data-size="sm">&lt;/i>&lt;/button>&lt;/li>
+            &lt;li>&lt;select class="xz-select" name="field">&lt;option value="amount" data-type="number">Amount in rupees&lt;/option>&lt;option value="days" data-type="number">Days late&lt;/option>&lt;option value="group" data-values="Wholesale|Retail|Online" selected>Customer group&lt;/option>&lt;option value="city">City&lt;/option>&lt;/select>&lt;select class="xz-select" name="op">&lt;option value="is" selected>is&lt;/option>&lt;option value="not">is not&lt;/option>&lt;option value="gt" data-types="number date">is more than&lt;/option>&lt;option value="lt" data-types="number date">is less than&lt;/option>&lt;option value="has" data-types="text">contains&lt;/option>&lt;/select>&lt;select class="xz-select xz-rule__value" name="value">&lt;option>Wholesale&lt;/option>&lt;option>Retail&lt;/option>&lt;option>Online&lt;/option>&lt;/select>&lt;button class="xz-btn xz-btn--ghost xz-btn--icon xz-btn--sm" type="button" data-xz-rule-remove aria-label="Remove">&lt;i data-xz-icon="x" data-size="sm">&lt;/i>&lt;/button>&lt;/li>
+          &lt;/ol>
+          &lt;button class="xz-btn xz-btn--ghost xz-btn--sm" type="button" data-xz-rule-add>&lt;i data-xz-icon="plus" data-size="sm">&lt;/i>Add a condition&lt;/button>
+        &lt;/fieldset>
+        &lt;fieldset class="xz-rule__then">&lt;legend>Then&lt;/legend>
+          &lt;ol class="xz-rule__rows">
+            &lt;li>&lt;select class="xz-select" name="action">&lt;option value="whatsapp" selected>Send the WhatsApp message&lt;/option>&lt;option value="email">Send the email&lt;/option>&lt;option value="assign">Assign it to&lt;/option>&lt;option value="tag">Add the tag&lt;/option>&lt;/select>&lt;input class="xz-input" name="detail" value="Payment reminder 2">&lt;button class="xz-btn xz-btn--ghost xz-btn--icon xz-btn--sm" type="button" data-xz-rule-remove aria-label="Remove">&lt;i data-xz-icon="x" data-size="sm">&lt;/i>&lt;/button>&lt;/li>
+            &lt;li>&lt;select class="xz-select" name="action">&lt;option value="whatsapp">Send the WhatsApp message&lt;/option>&lt;option value="email">Send the email&lt;/option>&lt;option value="assign" selected>Assign it to&lt;/option>&lt;option value="tag">Add the tag&lt;/option>&lt;/select>&lt;input class="xz-input" name="detail" value="Farah Ali">&lt;button class="xz-btn xz-btn--ghost xz-btn--icon xz-btn--sm" type="button" data-xz-rule-remove aria-label="Remove">&lt;i data-xz-icon="x" data-size="sm">&lt;/i>&lt;/button>&lt;/li>
+          &lt;/ol>
+          &lt;button class="xz-btn xz-btn--ghost xz-btn--sm" type="button" data-xz-rule-add>&lt;i data-xz-icon="plus" data-size="sm">&lt;/i>Add an action&lt;/button>
+        &lt;/fieldset>
+      &lt;/article>
+      &lt;article class="xz-rule" data-id="hold-first" aria-labelledby="rb-2">
+        &lt;header class="xz-rule__head">
+          &lt;h3 class="xz-rule__title" id="rb-2">Hold large first orders&lt;/h3>
+          &lt;label class="xz-toggle">&lt;input type="checkbox" role="switch" data-xz-rule-on aria-labelledby="rb-2">&lt;span class="xz-rule__state">Off&lt;/span>&lt;/label>
+        &lt;/header>
+        &lt;p class="xz-rule__summary">&lt;/p>
+        &lt;fieldset class="xz-rule__when">&lt;legend>When&lt;/legend>
+          &lt;select class="xz-select" name="trigger" aria-label="Trigger">&lt;option value="order.first" selected>A new customer places an order&lt;/option>&lt;option value="order.any">Any order is placed&lt;/option>&lt;/select>
+        &lt;/fieldset>
+        &lt;fieldset class="xz-rule__if">&lt;legend>If&lt;/legend>
+          &lt;ol class="xz-rule__rows">
+            &lt;li>&lt;select class="xz-select" name="field">&lt;option value="value" data-type="number" selected>Order value in rupees&lt;/option>&lt;option value="state" data-values="Tamil Nadu|Karnataka|Kerala|Other">Delivery state&lt;/option>&lt;/select>&lt;select class="xz-select" name="op">&lt;option value="is">is&lt;/option>&lt;option value="gt" data-types="number" selected>is more than&lt;/option>&lt;option value="lt" data-types="number">is less than&lt;/option>&lt;/select>&lt;input class="xz-input xz-rule__value" name="value" type="number" value="200000">&lt;button class="xz-btn xz-btn--ghost xz-btn--icon xz-btn--sm" type="button" data-xz-rule-remove aria-label="Remove">&lt;i data-xz-icon="x" data-size="sm">&lt;/i>&lt;/button>&lt;/li>
+          &lt;/ol>
+          &lt;button class="xz-btn xz-btn--ghost xz-btn--sm" type="button" data-xz-rule-add>&lt;i data-xz-icon="plus" data-size="sm">&lt;/i>Add a condition&lt;/button>
+        &lt;/fieldset>
+        &lt;fieldset class="xz-rule__then">&lt;legend>Then&lt;/legend>
+          &lt;ol class="xz-rule__rows">
+            &lt;li>&lt;select class="xz-select" name="action">&lt;option value="approve" selected>Ask for approval from&lt;/option>&lt;option value="hold">Put the order on hold&lt;/option>&lt;/select>&lt;input class="xz-input" name="detail" value="Vikram Kale">&lt;button class="xz-btn xz-btn--ghost xz-btn--icon xz-btn--sm" type="button" data-xz-rule-remove aria-label="Remove">&lt;i data-xz-icon="x" data-size="sm">&lt;/i>&lt;/button>&lt;/li>
+          &lt;/ol>
+          &lt;button class="xz-btn xz-btn--ghost xz-btn--sm" type="button" data-xz-rule-add>&lt;i data-xz-icon="plus" data-size="sm">&lt;/i>Add an action&lt;/button>
+        &lt;/fieldset>
+      &lt;/article>
+    &lt;/div></textarea>
+    <a class="doc-tile__link" href="components/rule-builder.html"><span class="doc-tile__name">Rule builder</span><span class="doc-file">Work file</span></a>
+    <p class="doc-tile__text">Automations people can write and read: When something happens, If the conditions hold, Then do these things.</p>
+  </li>
+  <li class="doc-tile">
+    <div class="doc-tile__preview" aria-hidden="true" inert><div class="doc-tile__stage doc-tile__stage--block"><figure class="xz-process" data-xz-process aria-label="Export order at a garment unit" style="width: 100%">
+  <ol class="xz-process__steps">
+    <li id="pe-order" data-x="0" data-y="5" data-kind="start" data-state="done"><span class="xz-process__title">Order confirmed</span><span class="xz-process__meta">Buyer in Hamburg</span><ul class="xz-process__next"><li><a href="#">Check fabric stock</a></li></ul></li>
+    <li id="pe-fabric" data-x="14" data-y="5" data-kind="decision" data-state="done"><span class="xz-process__title">Check fabric stock</span><span class="xz-process__meta">Store · 2 hours</span><ul class="xz-process__next"><li><a href="#">In stock</a></li><li><a href="#">Short</a></li></ul></li>
+    <li id="pe-buy" data-x="14" data-y="14" data-kind="wait"><span class="xz-process__title">Buy fabric</span><span class="xz-process__meta">Mill in Erode · 5 days</span><ul class="xz-process__next"><li><a href="#">Cut and stitch</a></li></ul></li>
+    <li id="pe-cut" data-x="28" data-y="5" data-state="current"><span class="xz-process__title">Cut and stitch</span><span class="xz-process__meta">Line 3 · 2,400 pieces</span><ul class="xz-process__next"><li><a href="#">Quality check</a></li></ul></li>
+    <li id="pe-qc" data-x="42" data-y="5" data-kind="decision"><span class="xz-process__title">Quality check</span><span class="xz-process__meta">AQL 2.5</span><ul class="xz-process__next"><li><a href="#">Passed</a></li><li><a href="#">Rework</a></li></ul></li>
+    <li id="pe-ship" data-x="42" data-y="14" data-kind="end"><span class="xz-process__title">Pack and ship</span><span class="xz-process__meta">Tuticorin port</span></li>
+  </ol>
+</figure></div></div>
+    <textarea class="doc-tile__code" hidden>    &lt;figure class="xz-process" data-xz-process aria-label="Export order at a garment unit" style="width: 100%">
+      &lt;ol class="xz-process__steps">
+        &lt;li id="pe-order" data-x="0" data-y="5" data-kind="start" data-state="done">&lt;span class="xz-process__title">Order confirmed&lt;/span>&lt;span class="xz-process__meta">Buyer in Hamburg&lt;/span>&lt;ul class="xz-process__next">&lt;li>&lt;a href="#pe-fabric">Check fabric stock&lt;/a>&lt;/li>&lt;/ul>&lt;/li>
+        &lt;li id="pe-fabric" data-x="14" data-y="5" data-kind="decision" data-state="done">&lt;span class="xz-process__title">Check fabric stock&lt;/span>&lt;span class="xz-process__meta">Store · 2 hours&lt;/span>&lt;ul class="xz-process__next">&lt;li>&lt;a href="#pe-cut">In stock&lt;/a>&lt;/li>&lt;li>&lt;a href="#pe-buy">Short&lt;/a>&lt;/li>&lt;/ul>&lt;/li>
+        &lt;li id="pe-buy" data-x="14" data-y="14" data-kind="wait">&lt;span class="xz-process__title">Buy fabric&lt;/span>&lt;span class="xz-process__meta">Mill in Erode · 5 days&lt;/span>&lt;ul class="xz-process__next">&lt;li>&lt;a href="#pe-cut">Cut and stitch&lt;/a>&lt;/li>&lt;/ul>&lt;/li>
+        &lt;li id="pe-cut" data-x="28" data-y="5" data-state="current">&lt;span class="xz-process__title">Cut and stitch&lt;/span>&lt;span class="xz-process__meta">Line 3 · 2,400 pieces&lt;/span>&lt;ul class="xz-process__next">&lt;li>&lt;a href="#pe-qc">Quality check&lt;/a>&lt;/li>&lt;/ul>&lt;/li>
+        &lt;li id="pe-qc" data-x="42" data-y="5" data-kind="decision">&lt;span class="xz-process__title">Quality check&lt;/span>&lt;span class="xz-process__meta">AQL 2.5&lt;/span>&lt;ul class="xz-process__next">&lt;li>&lt;a href="#pe-ship">Passed&lt;/a>&lt;/li>&lt;li>&lt;a href="#pe-cut">Rework&lt;/a>&lt;/li>&lt;/ul>&lt;/li>
+        &lt;li id="pe-ship" data-x="42" data-y="14" data-kind="end">&lt;span class="xz-process__title">Pack and ship&lt;/span>&lt;span class="xz-process__meta">Tuticorin port&lt;/span>&lt;/li>
+      &lt;/ol>
+    &lt;/figure></textarea>
+    <a class="doc-tile__link" href="components/process-editor.html"><span class="doc-tile__name">Process editor</span><span class="doc-file">Work file</span></a>
+    <p class="doc-tile__text">The steps of a process on a grid, joined by curved arrows, with the words on each branch.</p>
+  </li>
 </ul>
 </section>
 
