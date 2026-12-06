@@ -788,8 +788,11 @@ var XsenzeData = (() => {
         };
       }).filter((t) => !Number.isNaN(t.start));
       if (!tasks.length) return;
-      const first = Number.isNaN(iso(el.dataset.start)) ? Math.min(...tasks.map((t) => t.start)) : iso(el.dataset.start);
-      const last = Number.isNaN(iso(el.dataset.end)) ? Math.max(...tasks.map((t) => t.end)) : iso(el.dataset.end);
+      const pad = (at) => tasks.some((t) => t.ms && t.start === at) ? DAY : 0;
+      const lo = Math.min(...tasks.map((t) => t.start));
+      const hi = Math.max(...tasks.map((t) => t.end));
+      const first = Number.isNaN(iso(el.dataset.start)) ? lo - pad(lo) : iso(el.dataset.start);
+      const last = Number.isNaN(iso(el.dataset.end)) ? hi + pad(hi) : iso(el.dataset.end);
       const days = Math.round((last - first) / DAY) + 1;
       const scale = el.dataset.scale || (days <= 45 ? "day" : days <= 200 ? "week" : "month");
       const px = { day: 32, week: 12, month: 4 }[scale] || 12;
@@ -807,7 +810,7 @@ var XsenzeData = (() => {
           months += `<span class="xz-gantt__month" style="inset-inline-start:${left}%">${MONTHS[date.getUTCMonth()]} ${date.getUTCFullYear()}</span>`;
         }
         const mark = scale === "day" || scale === "week" && date.getUTCDay() === 1 || scale === "month" && date.getUTCDate() === 1;
-        if (mark && scale !== "month") ticks += `<span class="xz-gantt__tick${scale === "day" && (date.getUTCDay() === 0 || date.getUTCDay() === 6) ? " is-weekend" : ""}" style="inset-inline-start:${pos(t)}%;width:${(scale === "day" ? 1 : 7) * (100 / days)}%">${date.getUTCDate()}</span>`;
+        if (mark && scale !== "month") ticks += `<span class="xz-gantt__tick${scale === "day" && (date.getUTCDay() === 0 || date.getUTCDay() === 6) ? " is-weekend" : ""}" style="inset-inline-start:${pos(t)}%;width:${Math.min((scale === "day" ? 1 : 7) * (100 / days), 100 - pos(t))}%">${date.getUTCDate()}</span>`;
       }
       let rows = "";
       let group = null;

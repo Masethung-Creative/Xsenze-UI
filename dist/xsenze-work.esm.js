@@ -2005,6 +2005,10 @@ function initRules(root) {
       const thens = rows(rule, "then").map((li) => ctl(li).map(text).filter(Boolean).join(" ")).filter(Boolean);
       const lower = (s2) => s2.charAt(0).toLowerCase() + s2.slice(1);
       const list = (a, w) => a.length < 2 ? a.join("") : `${a.slice(0, -1).join(", ")} ${w} ${a[a.length - 1]}`;
+      if (!$(".xz-rule__when", rule) && !$(".xz-rule__then", rule)) {
+        const who = rule.dataset.subject || "Everyone";
+        return ifs.length ? `${who} where ${list(ifs.map(lower), joinOf(rule) === "any" ? "or" : "and")}.` : `${who}.`;
+      }
       let s = when ? `When ${lower(when)}` : "When something happens";
       if (ifs.length) s += `, if ${list(ifs.map(lower), joinOf(rule) === "any" ? "or" : "and")}`;
       s += thens.length ? `, then ${list(thens.map(lower), "and")}.` : ", nothing happens yet.";

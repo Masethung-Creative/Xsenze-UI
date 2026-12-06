@@ -12,6 +12,8 @@ Built and in the [changelog](https://xsenze-ui.vercel.app/docs/changelog.html#un
 - The India pack: PAN, GSTIN, Aadhaar, IFSC and PIN fields, an address that fills in from the PIN code, UPI payment with its QR code, and a GST invoice
 - The data pack: a data grid for thousands of rows, a board and lists to put in order by drag or keyboard, a Gantt chart and an org chart; plus a multi-select and quick date ranges
 - Less script where the browser can do the work: panels that stay beside their button as the page scrolls, a select whose list is styled and can show icons, content that rises into view as it scrolls, parts that fit the box they are in, and text boxes that grow
+- Marketing: screens for a campaign plan, a list of campaigns, campaign results, an email composer with desktop and phone previews, audience segments (the rule builder as a filter), a media plan and a marketing calendar
+- Finance and operations: screens for spend against budget with a forecast, a budget plan by month, expense approvals, stock, a purchase order, vendors and a vendor profile, and a compliance checklist
 - Data and dashboards: an import mapper for CSV files, a dashboard of cards each person arranges, forecasts, targets and budgets on charts; screens for data connections, a custom dashboard and a report builder
 - Engineering and IT: a log viewer, a diff view, a pipeline with its environments and SLA timers; screens for a ticket queue, a ticket, an incident, a test run, a code workspace and release notes
 - Workflow and process: a rule builder for automations (When, If, Then) and a process editor with steps on a grid; screens for workflow settings, a template picker and a change request

@@ -912,7 +912,10 @@ function create(fig, options) {
     if (target != null) {
       const p = round(val(target));
       const label = esc(`${cfg.targetLabel} ${axisFmt(target)}`);
-      out += cfg.horizontal ? `<g class="xz-chart__target" aria-hidden="true"><line x1="${p}" x2="${p}" y1="${y0}" y2="${y1}"/><text x="${p + 4}" y="${y0 + 10}">${label}</text></g>` : `<g class="xz-chart__target" aria-hidden="true"><line x1="${x0}" x2="${x1}" y1="${p}" y2="${p}"/><text x="${x1 - 2}" y="${p - 6}" text-anchor="end">${label}</text></g>`;
+      out += cfg.horizontal ? `<g class="xz-chart__target" aria-hidden="true"><line x1="${p}" x2="${p}" y1="${y0}" y2="${y1}"/><text x="${p + 4}" y="${y0 + 10}">${label}</text></g>` : (
+        // near the top, where the forecast is named, the target's name goes under its line
+        `<g class="xz-chart__target" aria-hidden="true"><line x1="${x0}" x2="${x1}" y1="${p}" y2="${p}"/><text x="${x1 - 2}" y="${fc > 0 && p - y0 < 30 ? p + 14 : p - 6}" text-anchor="end">${label}</text></g>`
+      );
     }
     out += '<g class="xz-chart__focus" aria-hidden="true"></g>';
     geom = { kind: "cartesian", cats, x0, x1, y0, y1, horizontal: cfg.horizontal, total: cfg.stacked };

@@ -902,6 +902,8 @@ Built and in the [changelog](https://xsenze-ui.vercel.app/docs/changelog.html#un
 - The India pack: PAN, GSTIN, Aadhaar, IFSC and PIN fields, an address that fills in from the PIN code, UPI payment with its QR code, and a GST invoice
 - The data pack: a data grid for thousands of rows, a board and lists to put in order by drag or keyboard, a Gantt chart and an org chart; plus a multi-select and quick date ranges
 - Less script where the browser can do the work: panels that stay beside their button as the page scrolls, a select whose list is styled and can show icons, content that rises into view as it scrolls, parts that fit the box they are in, and text boxes that grow
+- Marketing: screens for a campaign plan, a list of campaigns, campaign results, an email composer with desktop and phone previews, audience segments (the rule builder as a filter), a media plan and a marketing calendar
+- Finance and operations: screens for spend against budget with a forecast, a budget plan by month, expense approvals, stock, a purchase order, vendors and a vendor profile, and a compliance checklist
 - Data and dashboards: an import mapper for CSV files, a dashboard of cards each person arranges, forecasts, targets and budgets on charts; screens for data connections, a custom dashboard and a report builder
 - Engineering and IT: a log viewer, a diff view, a pipeline with its environments and SLA timers; screens for a ticket queue, a ticket, an incident, a test run, a code workspace and release notes
 - Workflow and process: a rule builder for automations (When, If, Then) and a process editor with steps on a grid; screens for workflow settings, a template picker and a change request
@@ -7701,6 +7703,7 @@ Automations people can write and read: **When** something happens, **If** the co
 | `__head`, `__title`, `__summary`, `__state` | The name, the sentence the script writes ("When an invoice is past its due date, if amount in rupees is more than 50,000 and customer group is Wholesale, then …") and the words beside the switch. A title may hold an `input` so people can rename the rule. |
 | `input[data-xz-rule-on]` | The switch. Off dims the rule and starts its sentence with "Off." |
 | `fieldset.xz-rule__when`, `__if`, `__then` | The three parts, each with a `legend`. Conditions and actions are rows in `ol.xz-rule__rows`: a condition is a field, a test and a value; an action is what to do and its detail. |
+| `data-subject` | On a rule with only an If part, the rule is a filter, such as an audience: its sentence reads "Customers where language they read is Bengali and …". Without it the sentence starts "Everyone". |
 | `select[data-xz-rule-join]` | In the If part: `all` or `any`. Rows after the first then read "and" or "or". |
 | `data-type`, `data-values`, `data-types` | On a field's `option`: `number`, `date` or `text` sets the value box; `data-values="A\|B\|C"` makes it a choice. On a test's `option`, `data-types="number date"` offers it only for those fields. |
 | `data-xz-rule-add`, `data-xz-rule-remove` | Add a row (from a `<template>` in the fieldset, or a copy of the first row, emptied) or take one away. A rule keeps at least one action. |
@@ -20250,6 +20253,857 @@ A grocery app's new version: what people can do now, what got better and what wa
 **Built from** [pipeline and environments](https://xsenze-ui.vercel.app/docs/components/pipeline.html), [badges](https://xsenze-ui.vercel.app/docs/components/badges.html), [alert](https://xsenze-ui.vercel.app/docs/components/alerts.html).
 
 From the [screen library](https://xsenze-ui.vercel.app/templates/screens/engineering.html). It needs the [work file](https://xsenze-ui.vercel.app/docs/components/pipeline.html).
+
+---
+
+# Spend overview
+
+App screens › Finance and operations. Page with live previews: https://xsenze-ui.vercel.app/docs/screens/spend-overview.html
+
+
+Spend for a group of cloud kitchens: the quarter's numbers, each category against its budget, and the months so far with the rest of the year forecast as a dashed stretch.
+
+```html
+<div class="xz-container" style="padding-block: var(--xz-space-8)">
+  <div class="xz-stack xz-gap-5">
+    <div class="xz-page-header" style="margin: 0">
+      <div><h1 class="xz-page-header__title">Spend</h1><p class="xz-page-header__text">Cloud kitchens, Bengaluru · October to December, FY 2026-27</p></div>
+      <div class="xz-page-header__actions"><label class="xz-sr-only" for="so-period">Period</label><select class="xz-select" id="so-period" style="width: auto"><option>This quarter</option><option>This financial year</option><option>Last quarter</option></select><button class="xz-btn" type="button"><i data-xz-icon="download" data-size="sm"></i>Export</button></div>
+    </div>
+    <div class="xz-grid" style="gap: var(--xz-space-3)">
+      <div class="xz-stat xz-col-6 xz-col-md-3"><div class="xz-stat__label">Spent so far</div><div class="xz-stat__value">₹1.86 Cr</div><div class="xz-stat__meta">of ₹2.10 Cr this quarter</div></div>
+      <div class="xz-stat xz-col-6 xz-col-md-3"><div class="xz-stat__label">Forecast for the quarter</div><div class="xz-stat__value">₹2.18 Cr</div><div class="xz-stat__meta" style="color: var(--xz-danger-text)">₹8 L over budget</div></div>
+      <div class="xz-stat xz-col-6 xz-col-md-3"><div class="xz-stat__label">Food cost</div><div class="xz-stat__value">31.4%</div><div class="xz-stat__meta">of sales, aim 30%</div></div>
+      <div class="xz-stat xz-col-6 xz-col-md-3"><div class="xz-stat__label">Bills to pay this week</div><div class="xz-stat__value">₹14.2 L</div><div class="xz-stat__meta">23 bills, 4 due today</div></div>
+    </div>
+    <div class="xz-grid" style="align-items: start">
+      <section class="xz-card xz-col-12 xz-col-lg-7" aria-labelledby="so-cat"><header class="xz-card__header"><h2 class="xz-card__title" id="so-cat">By category, against budget</h2><span class="xz-small xz-text-muted">Quarter to date</span></header><div class="xz-card__body">
+        <figure class="xz-chart" data-xz-chart="bar" data-xz-chart-format="inr-compact" style="--xz-chart-height: 15rem">
+          <figcaption class="xz-sr-only">Spend against budget by category, quarter to date</figcaption>
+          <table><thead><tr><th>Category</th><th data-xz-type="budget">Budget</th><th>Spent</th></tr></thead><tbody>
+            <tr><th scope="row">Ingredients</th><td>7800000</td><td>8240000</td></tr>
+            <tr><th scope="row">Staff</th><td>5200000</td><td>4960000</td></tr>
+            <tr><th scope="row">Rent</th><td>2400000</td><td>2400000</td></tr>
+            <tr><th scope="row">Packaging</th><td>1500000</td><td>1730000</td></tr>
+            <tr><th scope="row">Delivery</th><td>2600000</td><td>2310000</td></tr>
+            <tr><th scope="row">Power</th><td>1100000</td><td>980000</td></tr>
+          </tbody></table>
+        </figure>
+      </div></section>
+      <section class="xz-card xz-col-12 xz-col-lg-5" aria-labelledby="so-month"><header class="xz-card__header"><h2 class="xz-card__title" id="so-month">By month</h2><span class="xz-small xz-text-muted">Last three forecast</span></header><div class="xz-card__body">
+        <figure class="xz-chart" data-xz-chart="area" data-xz-chart-format="inr-compact" data-xz-chart-gradient data-xz-chart-forecast="3" data-xz-chart-target="7000000" data-xz-chart-target-label="Monthly budget" data-xz-chart-legend="off" style="--xz-chart-height: 15rem">
+          <figcaption class="xz-sr-only">Spend by month from July, with January to March forecast</figcaption>
+          <table><thead><tr><th>Month</th><th>Spend</th></tr></thead><tbody>
+            <tr><th scope="row">Jul</th><td>6420000</td></tr><tr><th scope="row">Aug</th><td>6610000</td></tr><tr><th scope="row">Sep</th><td>6880000</td></tr><tr><th scope="row">Oct</th><td>7240000</td></tr><tr><th scope="row">Nov</th><td>7190000</td></tr><tr><th scope="row">Dec</th><td>7350000</td></tr><tr><th scope="row">Jan</th><td>7280000</td></tr><tr><th scope="row">Feb</th><td>7050000</td></tr><tr><th scope="row">Mar</th><td>7400000</td></tr>
+          </tbody></table>
+        </figure>
+      </div></section>
+    </div>
+    <section class="xz-card" aria-labelledby="so-watch"><header class="xz-card__header"><h2 class="xz-card__title" id="so-watch">To look at</h2></header><div class="xz-card__body">
+      <ul class="xz-stack xz-gap-3" style="margin: 0; padding: 0; list-style: none">
+        <li class="xz-row xz-row--between" style="align-items: start"><span class="xz-stack" style="gap: 0"><strong>Ingredients ₹4.4 L over</strong><span class="xz-small xz-text-muted">Onion and tomato prices rose 38% in November. Two kitchens still buy from the retail market.</span></span><span class="xz-badge xz-badge--danger">5.6% over</span></li>
+        <li class="xz-row xz-row--between" style="align-items: start"><span class="xz-stack" style="gap: 0"><strong>Packaging ₹2.3 L over</strong><span class="xz-small xz-text-muted">The new leak-proof bowls cost ₹4.10 each against ₹2.80; orders of biryani went up too.</span></span><span class="xz-badge xz-badge--danger">15.3% over</span></li>
+        <li class="xz-row xz-row--between" style="align-items: start"><span class="xz-stack" style="gap: 0"><strong>Delivery fees ₹2.9 L under</strong><span class="xz-small xz-text-muted">More orders came through the own app, which has no commission.</span></span><span class="xz-badge xz-badge--success">11.2% under</span></li>
+      </ul>
+    </div></section>
+  </div>
+</div>
+```
+
+**Built from** [charts with budget and forecast](https://xsenze-ui.vercel.app/docs/components/charts.html#charts--forecast-and-target), [stat cards](https://xsenze-ui.vercel.app/docs/components/cards.html#cards--stat-or-kpi), [progress bars](https://xsenze-ui.vercel.app/docs/components/loading.html#loading--progress-bar).
+
+From the [screen library](https://xsenze-ui.vercel.app/templates/screens/finance.html). It needs the [charts file](https://xsenze-ui.vercel.app/docs/components/charts.html).
+
+---
+
+# Budget plan
+
+App screens › Finance and operations. Page with live previews: https://xsenze-ui.vercel.app/docs/screens/budget-plan.html
+
+
+Six months of a milk co-operative's budget in lakh: lines down the side, months across, totals for each line and month worked out as you type, a bar against the whole, and a button that fills the gaps from last year.
+
+```html
+<div class="xz-container" style="padding-block: var(--xz-space-8)">
+  <form class="xz-stack xz-gap-5" action="#" method="post">
+    <div class="xz-page-header" style="margin: 0">
+      <div><h1 class="xz-page-header__title">Budget plan</h1><p class="xz-page-header__text">Milk co-operative, Anand · April to September, FY 2027-28 · in ₹ lakh</p></div>
+      <div class="xz-page-header__actions"><button class="xz-btn" type="button" data-xz-timesheet-copy="#bp-table"><i data-xz-icon="copy" data-size="sm"></i>Fill from last year</button><button class="xz-btn xz-btn--primary" type="submit">Send to the board</button></div>
+    </div>
+    <div class="xz-card"><div class="xz-card__body xz-stack xz-gap-2">
+      <div class="xz-row xz-row--between"><span class="xz-text-muted xz-small">Planned, against the ₹540 lakh the board set</span><strong class="xz-timesheet__week"></strong></div>
+      <span class="xz-timesheet-meter"></span>
+      <p class="xz-small xz-text-muted" style="margin: 0">Type an amount in lakh (12.5 is ₹12,50,000). Empty months take last year's figure when you fill from last year; arrow keys and Enter move between cells.</p>
+    </div></div>
+    <div class="xz-table-wrap"><table class="xz-table xz-timesheet" id="bp-table" data-xz-timesheet="decimal" data-week="540" data-day-max="1000" aria-label="Budget by line and month, in lakh rupees">
+      <thead><tr><th scope="col">Line</th><th scope="col">Apr</th><th scope="col">May</th><th scope="col">Jun</th><th scope="col">Jul</th><th scope="col">Aug</th><th scope="col">Sep</th><th scope="col">Total</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><span class="xz-timesheet__project" style="--_c: var(--xz-viz-1)">Staff and drivers</span><small>142 people</small></th><td><input class="xz-timesheet__cell" name="b[staff][]" value="31.5" data-last="29"></td><td><input class="xz-timesheet__cell" name="b[staff][]" value="31.5" data-last="29"></td><td><input class="xz-timesheet__cell" name="b[staff][]" value="31.5" data-last="29"></td><td><input class="xz-timesheet__cell" name="b[staff][]" value="31.5" data-last="29"></td><td><input class="xz-timesheet__cell" name="b[staff][]" value="31.5" data-last="29"></td><td><input class="xz-timesheet__cell" name="b[staff][]" value="31.5" data-last="29"></td><td class="xz-timesheet__total"></td></tr>
+        <tr><th scope="row"><span class="xz-timesheet__project" style="--_c: var(--xz-viz-2)">Cattle feed at cost</span><small>For members</small></th><td><input class="xz-timesheet__cell" name="b[feed][]" value="22" data-last="20"></td><td><input class="xz-timesheet__cell" name="b[feed][]" value="24" data-last="21"></td><td><input class="xz-timesheet__cell" name="b[feed][]" value="18" data-last="17"></td><td><input class="xz-timesheet__cell" name="b[feed][]" data-last="15"></td><td><input class="xz-timesheet__cell" name="b[feed][]" data-last="15"></td><td><input class="xz-timesheet__cell" name="b[feed][]" data-last="16"></td><td class="xz-timesheet__total"></td></tr>
+        <tr><th scope="row"><span class="xz-timesheet__project" style="--_c: var(--xz-viz-3)">Chilling and power</span><small>11 chilling centres</small></th><td><input class="xz-timesheet__cell" name="b[power][]" value="14" data-last="12.5"></td><td><input class="xz-timesheet__cell" name="b[power][]" value="16.5" data-last="14"></td><td><input class="xz-timesheet__cell" name="b[power][]" value="15" data-last="13"></td><td><input class="xz-timesheet__cell" name="b[power][]" value="12" data-last="11"></td><td><input class="xz-timesheet__cell" name="b[power][]" value="11.5" data-last="10.5"></td><td><input class="xz-timesheet__cell" name="b[power][]" value="12" data-last="11"></td><td class="xz-timesheet__total"></td></tr>
+        <tr><th scope="row"><span class="xz-timesheet__project" style="--_c: var(--xz-viz-4)">Tankers and transport</span><small>Diesel and hire</small></th><td><input class="xz-timesheet__cell" name="b[transport][]" value="18" data-last="16"></td><td><input class="xz-timesheet__cell" name="b[transport][]" value="18" data-last="16"></td><td><input class="xz-timesheet__cell" name="b[transport][]" value="19.5" data-last="17"></td><td><input class="xz-timesheet__cell" name="b[transport][]" value="21" data-last="19"></td><td><input class="xz-timesheet__cell" name="b[transport][]" value="21" data-last="19"></td><td><input class="xz-timesheet__cell" name="b[transport][]" value="19" data-last="17"></td><td class="xz-timesheet__total"></td></tr>
+        <tr><th scope="row"><span class="xz-timesheet__project" style="--_c: var(--xz-viz-5)">Vet camps</span><small>Villages, monthly</small></th><td><input class="xz-timesheet__cell" name="b[vet][]" value="2.5" data-last="2"></td><td><input class="xz-timesheet__cell" name="b[vet][]" value="2.5" data-last="2"></td><td><input class="xz-timesheet__cell" name="b[vet][]" value="4" data-last="3"></td><td><input class="xz-timesheet__cell" name="b[vet][]" value="4" data-last="3"></td><td><input class="xz-timesheet__cell" name="b[vet][]" value="2.5" data-last="2"></td><td><input class="xz-timesheet__cell" name="b[vet][]" value="2.5" data-last="2"></td><td class="xz-timesheet__total"></td></tr>
+        <tr><th scope="row"><span class="xz-timesheet__project" style="--_c: var(--xz-viz-6)">Packaging</span><small>Pouches and crates</small></th><td><input class="xz-timesheet__cell" name="b[pack][]" value="6" data-last="5.5"></td><td><input class="xz-timesheet__cell" name="b[pack][]" value="7" data-last="6"></td><td><input class="xz-timesheet__cell" name="b[pack][]" value="6.5" data-last="6"></td><td><input class="xz-timesheet__cell" name="b[pack][]" value="5.5" data-last="5"></td><td><input class="xz-timesheet__cell" name="b[pack][]" value="5.5" data-last="5"></td><td><input class="xz-timesheet__cell" name="b[pack][]" value="6" data-last="5.5"></td><td class="xz-timesheet__total"></td></tr>
+      </tbody>
+      <tfoot><tr><th scope="row">Month</th><td data-day="0"></td><td data-day="1"></td><td data-day="2"></td><td data-day="3"></td><td data-day="4"></td><td data-day="5"></td><td class="xz-timesheet__week"></td></tr></tfoot>
+    </table></div>
+    <div class="xz-field" style="max-width: 40rem"><label class="xz-label" for="bp-note">Note for the board</label><textarea class="xz-textarea xz-textarea--grow" id="bp-note" name="note" rows="2">Feed at cost stays high until the monsoon. Power is higher in May with the new chilling centre at Borsad.</textarea></div>
+  </form>
+</div>
+```
+
+**Built from** [timesheet grid](https://xsenze-ui.vercel.app/docs/components/timesheet.html) with amounts in place of hours.
+
+From the [screen library](https://xsenze-ui.vercel.app/templates/screens/finance.html). It needs the [work file](https://xsenze-ui.vercel.app/docs/components/timesheet.html).
+
+---
+
+# Expenses
+
+App screens › Finance and operations. Page with live previews: https://xsenze-ui.vercel.app/docs/screens/expenses.html
+
+
+Claims from a trucking company's drivers: filter by status and kind, search, tick several to approve or send them back, and see the note on a claim that came back.
+
+```html
+<div class="xz-container" style="padding-block: var(--xz-space-8)">
+  <form class="xz-stack xz-gap-5" action="#" method="post">
+    <div class="xz-page-header" style="margin: 0">
+      <div><h1 class="xz-page-header__title">Expenses</h1><p class="xz-page-header__text">Trucking company, Nagpur · 7 claims wait for you, ₹38,640</p></div>
+      <div class="xz-page-header__actions"><button class="xz-btn" type="button"><i data-xz-icon="download" data-size="sm"></i>Export for accounts</button></div>
+    </div>
+    <div class="xz-table-toolbar">
+      <div class="xz-table-filters">
+        <div role="group" aria-label="Status" class="xz-row xz-gap-1" data-xz-filter="#ex-table" data-xz-column="status">
+          <button type="button" class="xz-chip" aria-pressed="true" value="Waiting for you">Waiting for you</button>
+          <button type="button" class="xz-chip" aria-pressed="false" value="Approved">Approved</button>
+          <button type="button" class="xz-chip" aria-pressed="false" value="Sent back">Sent back</button>
+          <button type="button" class="xz-chip" aria-pressed="false" value="Paid">Paid</button>
+        </div>
+        <select class="xz-select xz-select--sm" data-xz-filter="#ex-table" data-xz-column="kind" data-xz-options="auto" aria-label="Kind"><option value="">All kinds</option></select>
+      </div>
+      <label class="xz-sr-only" for="ex-search">Search claims</label><input class="xz-input xz-input--sm" id="ex-search" type="search" placeholder="Search claims" style="width: 13rem">
+    </div>
+    <div class="xz-table-bulk" data-xz-bulk="#ex-table">
+      <span data-xz-bulk-count></span>
+      <button type="submit" class="xz-btn xz-btn--sm xz-btn--primary" name="action" value="approve"><i data-xz-icon="check" data-size="sm"></i>Approve</button>
+      <button type="submit" class="xz-btn xz-btn--sm" name="action" value="return">Send back</button>
+      <button type="button" class="xz-btn xz-btn--sm xz-btn--ghost" data-xz-bulk-clear>Clear</button>
+    </div>
+    <div class="xz-table-wrap">
+      <table class="xz-table" id="ex-table" data-xz-table data-xz-search="#ex-search">
+        <caption class="xz-sr-only">Expense claims</caption>
+        <thead><tr>
+          <th class="xz-table__check"><label class="xz-check"><input type="checkbox" data-xz-select-all aria-label="Select all claims"></label></th>
+          <th data-xz-sort data-xz-fixed>Claim</th>
+          <th data-xz-key="kind">Kind</th>
+          <th data-xz-sort="date">Date</th>
+          <th data-xz-key="status">Status</th>
+          <th data-xz-sort="number" class="xz-table__num">Amount</th>
+        </tr></thead>
+        <tbody>
+          <tr><td class="xz-table__check"><label class="xz-check"><input type="checkbox" data-xz-select name="ids[]" value="881" aria-label="Select claim from Sunil Wankhede"></label></td><td class="xz-table__primary">Sunil Wankhede<div class="xz-small xz-text-muted">Toll and diesel, Nagpur to Raipur · 3 bills</div></td><td>Trip</td><td data-value="2026-12-04">4 Dec</td><td>Waiting for you</td><td class="xz-table__num" data-value="12480">₹12,480</td></tr>
+          <tr><td class="xz-table__check"><label class="xz-check"><input type="checkbox" data-xz-select name="ids[]" value="884" aria-label="Select claim from Farida Sheikh"></label></td><td class="xz-table__primary">Farida Sheikh<div class="xz-small xz-text-muted">Tyre puncture repair, MH-31 CQ 4410 · 1 bill</div></td><td>Repair</td><td data-value="2026-12-05">5 Dec</td><td>Waiting for you</td><td class="xz-table__num" data-value="1850">₹1,850</td></tr>
+          <tr><td class="xz-table__check"><label class="xz-check"><input type="checkbox" data-xz-select name="ids[]" value="886" aria-label="Select claim from Gurpreet Singh"></label></td><td class="xz-table__primary">Gurpreet Singh<div class="xz-small xz-text-muted">Dhaba meals, 3 days · <span style="color: var(--xz-warning-text)">no bill for ₹640</span></div></td><td>Meals</td><td data-value="2026-12-05">5 Dec</td><td>Waiting for you</td><td class="xz-table__num" data-value="2160">₹2,160</td></tr>
+          <tr><td class="xz-table__check"><label class="xz-check"><input type="checkbox" data-xz-select name="ids[]" value="879" aria-label="Select claim from Anita Bhosale"></label></td><td class="xz-table__primary">Anita Bhosale<div class="xz-small xz-text-muted">RTO fitness certificate, 2 trucks · 2 receipts</div></td><td>Permits</td><td data-value="2026-12-03">3 Dec</td><td>Waiting for you</td><td class="xz-table__num" data-value="18400">₹18,400</td></tr>
+          <tr><td class="xz-table__check"><label class="xz-check"><input type="checkbox" data-xz-select name="ids[]" value="870" aria-label="Select claim from Ramesh Yadav"></label></td><td class="xz-table__primary">Ramesh Yadav<div class="xz-small xz-text-muted">Loading labour, Butibori depot</div></td><td>Trip</td><td data-value="2026-12-01">1 Dec</td><td>Approved</td><td class="xz-table__num" data-value="3600">₹3,600</td></tr>
+          <tr><td class="xz-table__check"><label class="xz-check"><input type="checkbox" data-xz-select name="ids[]" value="866" aria-label="Select claim from Vikram Patil"></label></td><td class="xz-table__primary">Vikram Patil<div class="xz-small xz-text-muted">Hotel, Hyderabad · sent back: "Add the GST bill"</div></td><td>Stay</td><td data-value="2026-11-29">29 Nov</td><td>Sent back</td><td class="xz-table__num" data-value="4200">₹4,200</td></tr>
+          <tr><td class="xz-table__check"><label class="xz-check"><input type="checkbox" data-xz-select name="ids[]" value="851" aria-label="Select claim from Sunil Wankhede, November"></label></td><td class="xz-table__primary">Sunil Wankhede<div class="xz-small xz-text-muted">Toll and diesel, Nagpur to Indore</div></td><td>Trip</td><td data-value="2026-11-24">24 Nov</td><td>Paid</td><td class="xz-table__num" data-value="14920">₹14,920</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="xz-small xz-text-muted" style="margin: 0">Claims you approve go to accounts and are paid with the next salary run, on 10 December. Over ₹15,000 the operations head approves as well.</p>
+  </form>
+</div>
+```
+
+**Built from** [table with selection](https://xsenze-ui.vercel.app/docs/components/table.html#table--selection-filters-columns-and-export), [badges](https://xsenze-ui.vercel.app/docs/components/badges.html).
+
+From the [screen library](https://xsenze-ui.vercel.app/templates/screens/finance.html). It needs the main file only.
+
+---
+
+# Inventory
+
+App screens › Finance and operations. Page with live previews: https://xsenze-ui.vercel.app/docs/screens/inventory.html
+
+
+A medicine distributor's warehouse: stock against the reorder level, items running low or near their expiry, a reorder button on each, and the day's stock moves.
+
+```html
+<div class="xz-container" style="padding-block: var(--xz-space-8)">
+  <div class="xz-stack xz-gap-5">
+    <div class="xz-page-header" style="margin: 0">
+      <div><h1 class="xz-page-header__title">Stock</h1><p class="xz-page-header__text">Medicine distributor, Lucknow · main warehouse · counted at 7:00 am</p></div>
+      <div class="xz-page-header__actions"><button class="xz-btn" type="button"><i data-xz-icon="upload" data-size="sm"></i>Receive goods</button><button class="xz-btn xz-btn--primary" type="button">Order the low ones</button></div>
+    </div>
+    <div class="xz-grid" style="gap: var(--xz-space-3)">
+      <div class="xz-stat xz-col-6 xz-col-md-3"><div class="xz-stat__label">Items</div><div class="xz-stat__value">1,842</div></div>
+      <div class="xz-stat xz-col-6 xz-col-md-3"><div class="xz-stat__label">Low</div><div class="xz-stat__value" style="color: var(--xz-warning-text)">37</div></div>
+      <div class="xz-stat xz-col-6 xz-col-md-3"><div class="xz-stat__label">Out of stock</div><div class="xz-stat__value" style="color: var(--xz-danger-text)">4</div></div>
+      <div class="xz-stat xz-col-6 xz-col-md-3"><div class="xz-stat__label">Stock value</div><div class="xz-stat__value">₹3.62 Cr</div></div>
+    </div>
+    <div class="xz-grid" style="align-items: start">
+      <div class="xz-stack xz-gap-3 xz-col-12 xz-col-lg-8">
+        <div class="xz-table-toolbar">
+          <div class="xz-table-filters">
+            <div role="group" aria-label="Stock level" class="xz-row xz-gap-1" data-xz-filter="#inv-table" data-xz-column="level">
+              <button type="button" class="xz-chip" aria-pressed="false" value="Low">Low</button>
+              <button type="button" class="xz-chip" aria-pressed="false" value="Out">Out</button>
+              <button type="button" class="xz-chip" aria-pressed="false" value="Fine">Fine</button>
+            </div>
+          </div>
+          <label class="xz-sr-only" for="inv-search">Search items</label><input class="xz-input xz-input--sm" id="inv-search" type="search" placeholder="Search by name or batch" style="width: 14rem">
+        </div>
+        <div class="xz-table-wrap">
+          <table class="xz-table" id="inv-table" data-xz-table data-xz-search="#inv-search">
+            <caption class="xz-sr-only">Stock by item, lowest first</caption>
+            <thead><tr><th data-xz-sort data-xz-fixed>Item</th><th data-xz-sort="number">In stock</th><th>Against reorder level</th><th data-xz-key="level">Level</th><th class="xz-table__actions"><span class="xz-sr-only">Action</span></th></tr></thead>
+            <tbody>
+              <tr><td class="xz-table__primary">Paracetamol 650 mg, strip of 15<div class="xz-small xz-text-muted">Batch PC-2611 · expires Aug 2028</div></td><td data-value="0">0 strips</td><td><div class="xz-progress xz-progress--danger xz-progress--sm" style="--xz-progress: 0%; min-width: 6rem" role="img" aria-label="None left, reorder at 2,000"><div class="xz-progress__bar"></div></div></td><td><span class="xz-badge xz-badge--danger">Out</span></td><td class="xz-table__actions"><button class="xz-btn xz-btn--sm" type="button">Reorder</button></td></tr>
+              <tr><td class="xz-table__primary">ORS sachets, orange<div class="xz-small xz-text-muted">Batch OR-0926 · expires Mar 2028</div></td><td data-value="340">340 boxes</td><td><div class="xz-progress xz-progress--warning xz-progress--sm" style="--xz-progress: 34%; min-width: 6rem" role="img" aria-label="340 of the 1,000 reorder level"><div class="xz-progress__bar"></div></div></td><td><span class="xz-badge xz-badge--warning">Low</span></td><td class="xz-table__actions"><button class="xz-btn xz-btn--sm" type="button">Reorder</button></td></tr>
+              <tr><td class="xz-table__primary">Insulin glargine pen<div class="xz-small xz-text-muted">Cold store 2 · expires Jun 2027</div></td><td data-value="96">96 pens</td><td><div class="xz-progress xz-progress--warning xz-progress--sm" style="--xz-progress: 64%; min-width: 6rem" role="img" aria-label="96 of the 150 reorder level"><div class="xz-progress__bar"></div></div></td><td><span class="xz-badge xz-badge--warning">Low</span></td><td class="xz-table__actions"><button class="xz-btn xz-btn--sm" type="button">Reorder</button></td></tr>
+              <tr><td class="xz-table__primary">Amoxicillin 500 mg, strip of 10<div class="xz-small xz-text-muted">Batch AM-3310 · expires Jan 2028</div></td><td data-value="4120">4,120 strips</td><td><div class="xz-progress xz-progress--success xz-progress--sm" style="--xz-progress: 100%; min-width: 6rem" role="img" aria-label="Well over the 1,500 reorder level"><div class="xz-progress__bar"></div></div></td><td><span class="xz-badge xz-badge--success">Fine</span></td><td class="xz-table__actions"></td></tr>
+              <tr><td class="xz-table__primary">Surgical gloves, size 7<div class="xz-small xz-text-muted">Box of 100</div></td><td data-value="1280">1,280 boxes</td><td><div class="xz-progress xz-progress--success xz-progress--sm" style="--xz-progress: 100%; min-width: 6rem" role="img" aria-label="Well over the 600 reorder level"><div class="xz-progress__bar"></div></div></td><td><span class="xz-badge xz-badge--success">Fine</span></td><td class="xz-table__actions"></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <section class="xz-card xz-col-12 xz-col-lg-4" aria-labelledby="inv-moves"><div class="xz-card__body xz-stack xz-gap-3">
+        <h2 id="inv-moves" style="margin: 0; font-size: var(--xz-font-size-md)">Stock moves today</h2>
+        <ol class="xz-timeline xz-timeline--compact">
+          <li class="xz-timeline__item xz-timeline__item--danger"><span class="xz-timeline__marker"></span><div class="xz-timeline__body"><p class="xz-timeline__title">Out: 600 strips paracetamol <time class="xz-timeline__time">10:20 am</time></p><p class="xz-timeline__meta">To Kanpur Road chemists · the last of it</p></div></li>
+          <li class="xz-timeline__item xz-timeline__item--success"><span class="xz-timeline__marker"></span><div class="xz-timeline__body"><p class="xz-timeline__title">In: 2,000 strips amoxicillin <time class="xz-timeline__time">9:05 am</time></p><p class="xz-timeline__meta">PO-4471 from Baddi · checked by Shalini</p></div></li>
+          <li class="xz-timeline__item xz-timeline__item--warning"><span class="xz-timeline__marker"></span><div class="xz-timeline__body"><p class="xz-timeline__title">Moved: 40 insulin pens <time class="xz-timeline__time">8:40 am</time></p><p class="xz-timeline__meta">To the Aliganj branch cold store</p></div></li>
+          <li class="xz-timeline__item"><span class="xz-timeline__marker"></span><div class="xz-timeline__body"><p class="xz-timeline__title">Written off: 12 boxes ORS <time class="xz-timeline__time">7:30 am</time></p><p class="xz-timeline__meta">Damaged in the rain · photo attached</p></div></li>
+        </ol>
+      </div></section>
+    </div>
+  </div>
+</div>
+```
+
+**Built from** [table](https://xsenze-ui.vercel.app/docs/components/table.html), [progress bars](https://xsenze-ui.vercel.app/docs/components/loading.html#loading--progress-bar), [timeline](https://xsenze-ui.vercel.app/docs/components/timeline.html).
+
+From the [screen library](https://xsenze-ui.vercel.app/templates/screens/finance.html). It needs the main file only.
+
+---
+
+# Purchase order
+
+App screens › Finance and operations. Page with live previews: https://xsenze-ui.vercel.app/docs/screens/purchase-order.html
+
+
+A resort's order for linen from a mill in another state, so the tax is IGST: the order itself, who approves it in turn, and how much of the budget it uses.
+
+```html
+<div class="xz-container" style="padding-block: var(--xz-space-8)">
+  <div class="xz-stack xz-gap-5">
+    <div class="xz-page-header" style="margin: 0">
+      <div><p class="xz-row xz-gap-2" style="margin: 0 0 var(--xz-space-2)"><span class="xz-badge xz-badge--warning">Waiting for approval</span><span class="xz-small xz-text-muted">Raised by Joanna Fernandes, 5 Dec</span></p><h1 class="xz-page-header__title">Purchase order PO-1183</h1><p class="xz-page-header__text">Beach resort, Goa · linen for the new wing, from a mill in Tiruppur</p></div>
+      <div class="xz-page-header__actions"><button class="xz-btn" type="button"><i data-xz-icon="printer" data-size="sm"></i>Print</button><button class="xz-btn xz-btn--primary" type="button">Send to the vendor</button></div>
+    </div>
+    <div class="xz-grid" style="align-items: start">
+      <div class="xz-col-12 xz-col-lg-8">
+        <article class="xz-invoice" aria-labelledby="po-title" data-xz-invoice data-seller-state="33" data-buyer-state="30">
+          <header class="xz-invoice__head">
+            <div><h2 class="xz-invoice__title" id="po-title">Purchase order</h2><p class="xz-small" style="margin: 0">Deliver by 20 December 2026</p></div>
+            <dl class="xz-invoice__meta"><dt>PO no.</dt><dd>PO-1183</dd><dt>Date</dt><dd>5 Dec 2026</dd><dt>Place of supply</dt><dd>Goa (30)</dd></dl>
+          </header>
+          <div class="xz-invoice__parties">
+            <section class="xz-invoice__party"><h3>Vendor</h3><strong>Kaveri Textile Mills</strong><span>SIDCO Estate, Tiruppur 641604</span><dl><dt>GSTIN</dt><dd class="xz-invoice__gstin">33AAKFK2210L1Z8</dd><dt>State</dt><dd>Tamil Nadu (33)</dd></dl></section>
+            <section class="xz-invoice__party"><h3>Ship and bill to</h3><strong>Palm Cove Resort</strong><span>Candolim Beach Road, Bardez, Goa 403515</span><dl><dt>GSTIN</dt><dd class="xz-invoice__gstin">30AAEFP7781C1Z4</dd><dt>State</dt><dd>Goa (30)</dd></dl></section>
+          </div>
+          <div class="xz-invoice__scroll">
+            <table class="xz-invoice__items">
+              <thead><tr><th scope="col">#</th><th scope="col">Item</th><th scope="col">HSN</th><th class="xz-num" scope="col">Qty</th><th class="xz-num" scope="col">Rate</th><th class="xz-num" scope="col">Taxable value</th><th class="xz-num" scope="col">GST</th><th class="xz-num" scope="col">Amount</th></tr></thead>
+              <tbody>
+                <tr data-rate="1450" data-qty="120" data-gst="12"><td>1</td><td>Bedsheet, king, 300 thread count, white</td><td>6302</td><td class="xz-num">120</td><td class="xz-num">1,450.00</td><td class="xz-num" data-out="taxable">1,74,000.00</td><td class="xz-num">12%</td><td class="xz-num" data-out="amount">1,94,880.00</td></tr>
+                <tr data-rate="380" data-qty="240" data-gst="12"><td>2</td><td>Pillow cover, pair</td><td>6302</td><td class="xz-num">240</td><td class="xz-num">380.00</td><td class="xz-num" data-out="taxable">91,200.00</td><td class="xz-num">12%</td><td class="xz-num" data-out="amount">1,02,144.00</td></tr>
+                <tr data-rate="690" data-qty="200" data-gst="12"><td>3</td><td>Bath towel, 600 gsm, with the resort's name woven in</td><td>6302</td><td class="xz-num">200</td><td class="xz-num">690.00</td><td class="xz-num" data-out="taxable">1,38,000.00</td><td class="xz-num">12%</td><td class="xz-num" data-out="amount">1,54,560.00</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="xz-invoice__foot">
+            <p class="xz-invoice__words" data-out="words">Rupees Four Lakh Fifty-One Thousand Five Hundred Eighty-Four Only</p>
+            <dl class="xz-invoice__totals">
+              <dt>Taxable value</dt><dd data-out="total-taxable">4,03,200.00</dd>
+              <dt data-tax="intra" hidden>CGST</dt><dd data-tax="intra" data-out="cgst" hidden>0.00</dd>
+              <dt data-tax="intra" hidden>SGST</dt><dd data-tax="intra" data-out="sgst" hidden>0.00</dd>
+              <dt data-tax="inter">IGST</dt><dd data-tax="inter" data-out="igst">48,384.00</dd>
+              <dt>Rounding</dt><dd data-out="round">0.00</dd>
+              <dt class="xz-invoice__total">Total</dt><dd class="xz-invoice__total">₹<span data-out="total">4,51,584.00</span></dd>
+            </dl>
+          </div>
+          <footer class="xz-stack xz-gap-2"><p class="xz-invoice__note">Payment 30 days after delivery. Goods that do not match the approved sample will be sent back at the vendor's cost.</p></footer>
+        </article>
+      </div>
+      <aside class="xz-stack xz-gap-4 xz-col-12 xz-col-lg-4">
+        <section class="xz-card" aria-labelledby="po-chain"><div class="xz-card__body xz-stack xz-gap-4">
+          <h2 id="po-chain" style="margin: 0; font-size: var(--xz-font-size-md)">Who approves</h2>
+          <ol class="xz-chain" aria-labelledby="po-chain">
+            <li data-state="approved"><span class="xz-chain__mark"><span class="xz-avatar xz-avatar--round" aria-hidden="true">RN</span></span><div class="xz-chain__body"><div class="xz-chain__head"><span class="xz-chain__who"><span class="xz-chain__name">Rohan Naik</span> <span class="xz-chain__role">Housekeeping head</span></span><span class="xz-chain__when">Fri</span></div></div></li>
+            <li data-state="current"><span class="xz-chain__mark"><span class="xz-avatar xz-avatar--round" aria-hidden="true">MC</span></span><div class="xz-chain__body"><div class="xz-chain__head"><span class="xz-chain__who"><span class="xz-chain__name">Maria Colaco</span> <span class="xz-chain__role">Finance, above ₹2 lakh</span></span><span class="xz-chain__when">Since Fri</span></div></div></li>
+          </ol>
+        </div></section>
+        <section class="xz-card" aria-labelledby="po-budget"><div class="xz-card__body xz-stack xz-gap-3">
+          <h2 id="po-budget" style="margin: 0; font-size: var(--xz-font-size-md)">Budget</h2>
+          <p class="xz-small" style="margin: 0">New wing fit-out, linen and soft furnishing</p>
+          <div class="xz-progress xz-progress--sm" style="--xz-progress: 78%" role="img" aria-label="78% of the budget used after this order"><div class="xz-progress__bar"></div></div>
+          <p class="xz-small xz-text-muted" style="margin: 0">₹9.4 L of ₹12 L used after this order.</p>
+        </div></section>
+      </aside>
+    </div>
+  </div>
+</div>
+```
+
+**Built from** [GST invoice](https://xsenze-ui.vercel.app/docs/components/invoice.html), [approval chain](https://xsenze-ui.vercel.app/docs/components/approval-chain.html), [progress bar](https://xsenze-ui.vercel.app/docs/components/loading.html#loading--progress-bar).
+
+From the [screen library](https://xsenze-ui.vercel.app/templates/screens/finance.html). It needs the [India file](https://xsenze-ui.vercel.app/docs/components/invoice.html) and the [work file](https://xsenze-ui.vercel.app/docs/components/approval-chain.html).
+
+---
+
+# Vendors
+
+App screens › Finance and operations. Page with live previews: https://xsenze-ui.vercel.app/docs/screens/vendors.html
+
+
+A construction company's suppliers: what each supplies, its rating, the year's spend, and when its contract ends, with renewals due soon marked.
+
+```html
+<div class="xz-container" style="padding-block: var(--xz-space-8)">
+  <div class="xz-stack xz-gap-5">
+    <div class="xz-page-header" style="margin: 0">
+      <div><h1 class="xz-page-header__title">Vendors</h1><p class="xz-page-header__text">Construction company, Ahmedabad · 64 vendors · 3 contracts end this month</p></div>
+      <div class="xz-page-header__actions"><button class="xz-btn xz-btn--primary" type="button"><i data-xz-icon="plus" data-size="sm"></i>Add a vendor</button></div>
+    </div>
+    <div class="xz-alert xz-alert--warning"><i data-xz-icon="triangle-alert"></i><div class="xz-alert__body"><p><strong>Renew soon:</strong> the cement and the scaffolding contracts end on 31 December. Start the quotes this week to keep the Bopal site on time.</p></div></div>
+    <div class="xz-table-wrap">
+      <table class="xz-table" data-xz-table>
+        <caption class="xz-sr-only">Vendors with their rating, spend this year and contract end</caption>
+        <thead><tr><th data-xz-sort data-xz-fixed>Vendor</th><th>Supplies</th><th data-xz-sort="number">Rating</th><th data-xz-sort="number" class="xz-table__num">Spend this year</th><th data-xz-sort="date">Contract ends</th></tr></thead>
+        <tbody>
+          <tr><td class="xz-table__primary"><a class="xz-link" href="#vendor-profile-anchor">Narmada Cement Traders</a><div class="xz-small xz-text-muted">Sanand · since 2019</div></td><td>Cement, 53 grade</td><td data-value="4.5"><span class="xz-rating xz-rating--static" role="img" aria-label="Rated 4.5 out of 5"><i data-xz-icon="star" class="is-on"></i><i data-xz-icon="star" class="is-on"></i><i data-xz-icon="star" class="is-on"></i><i data-xz-icon="star" class="is-on"></i><i data-xz-icon="star"></i></span> <span class="xz-small">4.5</span></td><td class="xz-table__num" data-value="18400000">₹1.84 Cr</td><td data-value="2026-12-31"><span class="xz-badge xz-badge--warning">31 Dec 2026</span></td></tr>
+          <tr><td class="xz-table__primary"><a class="xz-link" href="#vendor-profile-anchor">Shah Steel and Rebar</a><div class="xz-small xz-text-muted">Vatva · since 2021</div></td><td>TMT bars, binding wire</td><td data-value="4.1"><span class="xz-rating xz-rating--static" role="img" aria-label="Rated 4.1 out of 5"><i data-xz-icon="star" class="is-on"></i><i data-xz-icon="star" class="is-on"></i><i data-xz-icon="star" class="is-on"></i><i data-xz-icon="star" class="is-on"></i><i data-xz-icon="star"></i></span> <span class="xz-small">4.1</span></td><td class="xz-table__num" data-value="26200000">₹2.62 Cr</td><td data-value="2027-06-30">30 Jun 2027</td></tr>
+          <tr><td class="xz-table__primary"><a class="xz-link" href="#vendor-profile-anchor">Gujarat Scaffold Hire</a><div class="xz-small xz-text-muted">Naroda · since 2023</div></td><td>Scaffolding, shuttering</td><td data-value="3.2"><span class="xz-rating xz-rating--static" role="img" aria-label="Rated 3.2 out of 5"><i data-xz-icon="star" class="is-on"></i><i data-xz-icon="star" class="is-on"></i><i data-xz-icon="star" class="is-on"></i><i data-xz-icon="star"></i><i data-xz-icon="star"></i></span> <span class="xz-small">3.2</span></td><td class="xz-table__num" data-value="3900000">₹39 L</td><td data-value="2026-12-31"><span class="xz-badge xz-badge--warning">31 Dec 2026</span></td></tr>
+          <tr><td class="xz-table__primary"><a class="xz-link" href="#vendor-profile-anchor">Sabarmati Sand and Aggregates</a><div class="xz-small xz-text-muted">Gandhinagar · since 2020</div></td><td>River sand, 20 mm stone</td><td data-value="3.8"><span class="xz-rating xz-rating--static" role="img" aria-label="Rated 3.8 out of 5"><i data-xz-icon="star" class="is-on"></i><i data-xz-icon="star" class="is-on"></i><i data-xz-icon="star" class="is-on"></i><i data-xz-icon="star" class="is-on"></i><i data-xz-icon="star"></i></span> <span class="xz-small">3.8</span></td><td class="xz-table__num" data-value="7600000">₹76 L</td><td data-value="2027-03-31">31 Mar 2027</td></tr>
+          <tr><td class="xz-table__primary"><a class="xz-link" href="#vendor-profile-anchor">Patel Electricals</a><div class="xz-small xz-text-muted">Maninagar · since 2018</div></td><td>Wiring, panels, fittings</td><td data-value="4.7"><span class="xz-rating xz-rating--static" role="img" aria-label="Rated 4.7 out of 5"><i data-xz-icon="star" class="is-on"></i><i data-xz-icon="star" class="is-on"></i><i data-xz-icon="star" class="is-on"></i><i data-xz-icon="star" class="is-on"></i><i data-xz-icon="star" class="is-on"></i></span> <span class="xz-small">4.7</span></td><td class="xz-table__num" data-value="5100000">₹51 L</td><td data-value="2027-09-30">30 Sep 2027</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+```
+
+**Built from** [table](https://xsenze-ui.vercel.app/docs/components/table.html), [rating](https://xsenze-ui.vercel.app/docs/forms/rating.html), [badges](https://xsenze-ui.vercel.app/docs/components/badges.html).
+
+From the [screen library](https://xsenze-ui.vercel.app/templates/screens/finance.html). It needs the main file only.
+
+---
+
+# Vendor profile
+
+App screens › Finance and operations. Page with live previews: https://xsenze-ui.vercel.app/docs/screens/vendor-profile.html
+
+
+One supplier: on-time deliveries, rejected goods, the year's spend and credit terms, its contracts and the one ending soon, recent orders, contact and bank details, and documents with their expiry.
+
+```html
+<div class="xz-container" style="padding-block: var(--xz-space-8)" id="vendor-profile-anchor">
+  <div class="xz-stack xz-gap-5">
+    <div class="xz-page-header" style="margin: 0">
+      <div class="xz-row xz-row--nowrap" style="align-items: center; gap: var(--xz-space-4)"><span class="xz-avatar xz-avatar--lg" aria-hidden="true">NC</span><div><h1 class="xz-page-header__title">Narmada Cement Traders</h1><p class="xz-page-header__text">Cement, 53 grade · Sanand · GSTIN <code class="xz-code">24AAHFN4410K1Z2</code></p></div></div>
+      <div class="xz-page-header__actions"><button class="xz-btn" type="button">New purchase order</button><button class="xz-btn xz-btn--primary" type="button">Renew contract</button></div>
+    </div>
+    <div class="xz-grid" style="gap: var(--xz-space-3)">
+      <div class="xz-stat xz-col-6 xz-col-md-3"><div class="xz-stat__label">On time</div><div class="xz-stat__value">94%</div><div class="xz-stat__meta">of 212 deliveries</div></div>
+      <div class="xz-stat xz-col-6 xz-col-md-3"><div class="xz-stat__label">Rejected bags</div><div class="xz-stat__value">0.3%</div><div class="xz-stat__meta">damp or torn</div></div>
+      <div class="xz-stat xz-col-6 xz-col-md-3"><div class="xz-stat__label">Spend this year</div><div class="xz-stat__value">₹1.84 Cr</div><div class="xz-stat__meta">41,200 bags</div></div>
+      <div class="xz-stat xz-col-6 xz-col-md-3"><div class="xz-stat__label">Credit terms</div><div class="xz-stat__value">45 days</div><div class="xz-stat__meta">we pay after delivery</div></div>
+    </div>
+    <div class="xz-grid" style="align-items: start">
+      <div class="xz-stack xz-gap-5 xz-col-12 xz-col-lg-8">
+        <section class="xz-card" aria-labelledby="vp-contracts"><header class="xz-card__header"><h2 class="xz-card__title" id="vp-contracts">Contracts</h2></header><div class="xz-card__body">
+          <div class="xz-table-wrap"><table class="xz-table xz-table--compact">
+            <caption class="xz-sr-only">Contracts with this vendor</caption>
+            <thead><tr><th scope="col">Contract</th><th scope="col">Rate</th><th scope="col">From</th><th scope="col">To</th><th scope="col">Status</th></tr></thead>
+            <tbody>
+              <tr><td>Rate contract 2026</td><td>₹372 a bag</td><td>1 Jan 2026</td><td>31 Dec 2026</td><td><span class="xz-badge xz-badge--warning">Ends in 25 days</span></td></tr>
+              <tr><td>Rate contract 2025</td><td>₹358 a bag</td><td>1 Jan 2025</td><td>31 Dec 2025</td><td><span class="xz-badge">Ended</span></td></tr>
+            </tbody>
+          </table></div>
+        </div></section>
+        <section class="xz-card" aria-labelledby="vp-orders"><header class="xz-card__header"><h2 class="xz-card__title" id="vp-orders">Recent orders</h2></header><div class="xz-card__body">
+          <ul class="xz-stack xz-gap-3" style="margin: 0; padding: 0; list-style: none">
+            <li class="xz-row xz-row--between"><span class="xz-stack" style="gap: 0"><strong>PO-1176 · 1,800 bags</strong><span class="xz-small xz-text-muted">Bopal site · delivered 2 Dec, 1 day late</span></span><span class="xz-badge xz-badge--warning">Late</span></li>
+            <li class="xz-row xz-row--between"><span class="xz-stack" style="gap: 0"><strong>PO-1158 · 2,400 bags</strong><span class="xz-small xz-text-muted">Gota site · delivered 21 Nov</span></span><span class="xz-badge xz-badge--success">On time</span></li>
+            <li class="xz-row xz-row--between"><span class="xz-stack" style="gap: 0"><strong>PO-1141 · 1,200 bags</strong><span class="xz-small xz-text-muted">Bopal site · delivered 9 Nov</span></span><span class="xz-badge xz-badge--success">On time</span></li>
+          </ul>
+        </div></section>
+      </div>
+      <aside class="xz-stack xz-gap-4 xz-col-12 xz-col-lg-4">
+        <section class="xz-card" aria-labelledby="vp-contact"><div class="xz-card__body xz-stack xz-gap-3">
+          <h2 id="vp-contact" style="margin: 0; font-size: var(--xz-font-size-md)">Contact</h2>
+          <dl class="xz-stack xz-gap-2 xz-small" style="margin: 0">
+            <div class="xz-row xz-row--between"><dt class="xz-text-muted">Person</dt><dd style="margin: 0">Hitesh Desai</dd></div>
+            <div class="xz-row xz-row--between"><dt class="xz-text-muted">Phone</dt><dd style="margin: 0"><a class="xz-link" href="tel:+919825011220">+91 98250 11220</a></dd></div>
+            <div class="xz-row xz-row--between"><dt class="xz-text-muted">Bank</dt><dd style="margin: 0">A/c ending 4410, verified</dd></div>
+          </dl>
+        </div></section>
+        <section class="xz-card" aria-labelledby="vp-docs"><div class="xz-card__body xz-stack xz-gap-3">
+          <h2 id="vp-docs" style="margin: 0; font-size: var(--xz-font-size-md)">Documents</h2>
+          <ul class="xz-stack xz-gap-2" style="margin: 0; padding: 0; list-style: none">
+            <li class="xz-row xz-row--between"><span class="xz-row xz-gap-2"><i data-xz-icon="file-text" data-size="sm"></i>GST certificate</span><span class="xz-badge xz-badge--success">Checked</span></li>
+            <li class="xz-row xz-row--between"><span class="xz-row xz-gap-2"><i data-xz-icon="file-text" data-size="sm"></i>PAN card</span><span class="xz-badge xz-badge--success">Checked</span></li>
+            <li class="xz-row xz-row--between"><span class="xz-row xz-gap-2"><i data-xz-icon="file-text" data-size="sm"></i>MSME certificate</span><span class="xz-badge xz-badge--warning">Expires Jan</span></li>
+          </ul>
+        </div></section>
+      </aside>
+    </div>
+  </div>
+</div>
+```
+
+**Built from** [stat cards](https://xsenze-ui.vercel.app/docs/components/cards.html#cards--stat-or-kpi), [table](https://xsenze-ui.vercel.app/docs/components/table.html), [badges](https://xsenze-ui.vercel.app/docs/components/badges.html).
+
+From the [screen library](https://xsenze-ui.vercel.app/templates/screens/finance.html). It needs the main file only.
+
+---
+
+# Compliance checklist
+
+App screens › Finance and operations. Page with live previews: https://xsenze-ui.vercel.app/docs/screens/compliance.html
+
+
+A spice unit's controls for food safety, labour and tax: each with its status, owner, due date and the evidence on file, and a place to drop new evidence.
+
+```html
+<div class="xz-container" style="padding-block: var(--xz-space-8)">
+  <form class="xz-stack xz-gap-5" action="#" method="post">
+    <div class="xz-page-header" style="margin: 0">
+      <div><h1 class="xz-page-header__title">Compliance</h1><p class="xz-page-header__text">Spice processing unit, Kochi · FY 2026-27 · 18 of 24 controls in order</p></div>
+      <div class="xz-page-header__actions"><button class="xz-btn" type="button"><i data-xz-icon="download" data-size="sm"></i>Pack for the auditor</button></div>
+    </div>
+    <div class="xz-grid" style="gap: var(--xz-space-3)">
+      <div class="xz-card xz-col-12 xz-col-md-4"><div class="xz-card__body xz-stack xz-gap-2"><div class="xz-row xz-row--between xz-small"><strong>Food safety</strong><span>7 of 8</span></div><div class="xz-progress xz-progress--success xz-progress--sm" style="--xz-progress: 88%" role="img" aria-label="Food safety: 7 of 8 in order"><div class="xz-progress__bar"></div></div></div></div>
+      <div class="xz-card xz-col-12 xz-col-md-4"><div class="xz-card__body xz-stack xz-gap-2"><div class="xz-row xz-row--between xz-small"><strong>Tax and filings</strong><span>6 of 8</span></div><div class="xz-progress xz-progress--warning xz-progress--sm" style="--xz-progress: 75%" role="img" aria-label="Tax and filings: 6 of 8 in order"><div class="xz-progress__bar"></div></div></div></div>
+      <div class="xz-card xz-col-12 xz-col-md-4"><div class="xz-card__body xz-stack xz-gap-2"><div class="xz-row xz-row--between xz-small"><strong>Factory and staff</strong><span>5 of 8</span></div><div class="xz-progress xz-progress--danger xz-progress--sm" style="--xz-progress: 62%" role="img" aria-label="Factory and staff: 5 of 8 in order"><div class="xz-progress__bar"></div></div></div></div>
+    </div>
+    <div class="xz-table-wrap">
+      <table class="xz-table">
+        <caption class="xz-sr-only">Controls, who owns each, when it is due and its evidence</caption>
+        <thead><tr><th scope="col">Control</th><th scope="col">Owner</th><th scope="col">Due</th><th scope="col">Status</th><th scope="col">Evidence</th></tr></thead>
+        <tbody>
+          <tr><td class="xz-table__primary">FSSAI licence renewed<div class="xz-small xz-text-muted">Food safety · central licence</div></td><td>Lekha Menon</td><td>15 Jan 2027</td><td><span class="xz-badge xz-badge--success">In order</span></td><td><span class="xz-chip"><i data-xz-icon="file-text" data-size="sm"></i>licence-2026.pdf</span></td></tr>
+          <tr><td class="xz-table__primary">Pesticide residue test, each export lot<div class="xz-small xz-text-muted">Food safety · NABL lab</div></td><td>Dr. Thomas Kurian</td><td>Every lot</td><td><span class="xz-badge xz-badge--success">In order</span></td><td><span class="xz-chip"><i data-xz-icon="file-text" data-size="sm"></i>12 reports</span></td></tr>
+          <tr><td class="xz-table__primary">GST returns for November<div class="xz-small xz-text-muted">Tax and filings · GSTR-1 and 3B</div></td><td>Accounts</td><td>20 Dec 2026</td><td><span class="xz-badge xz-badge--warning">Due in 14 days</span></td><td><label class="xz-btn xz-btn--sm xz-btn--soft"><i data-xz-icon="upload" data-size="sm"></i>Add evidence<input class="xz-sr-only" type="file" name="evidence[gst-nov]"></label></td></tr>
+          <tr><td class="xz-table__primary">Consent to operate, pollution board<div class="xz-small xz-text-muted">Factory and staff · renewal filed</div></td><td>Anil Varghese</td><td>30 Nov 2026</td><td><span class="xz-badge xz-badge--danger">Overdue</span></td><td><label class="xz-btn xz-btn--sm xz-btn--soft"><i data-xz-icon="upload" data-size="sm"></i>Add evidence<input class="xz-sr-only" type="file" name="evidence[pcb]"></label></td></tr>
+          <tr><td class="xz-table__primary">Fire safety drill, every quarter<div class="xz-small xz-text-muted">Factory and staff</div></td><td>Anil Varghese</td><td>31 Dec 2026</td><td><span class="xz-badge xz-badge--warning">Not done this quarter</span></td><td><label class="xz-btn xz-btn--sm xz-btn--soft"><i data-xz-icon="upload" data-size="sm"></i>Add evidence<input class="xz-sr-only" type="file" name="evidence[fire]"></label></td></tr>
+          <tr><td class="xz-table__primary">PF and ESI paid for November<div class="xz-small xz-text-muted">Factory and staff · 86 workers</div></td><td>Accounts</td><td>15 Dec 2026</td><td><span class="xz-badge xz-badge--success">In order</span></td><td><span class="xz-chip"><i data-xz-icon="file-text" data-size="sm"></i>challans.pdf</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="xz-field">
+      <span class="xz-label" id="cp-files-label">Drop evidence for several controls at once</span>
+      <div class="xz-dropzone" data-xz-dropzone data-xz-max-size="20" data-xz-max-files="20">
+        <input class="xz-sr-only" id="cp-files" name="evidence[]" type="file" multiple accept=".pdf,image/*" aria-labelledby="cp-files-label">
+        <label class="xz-dropzone__area" for="cp-files"><i data-xz-icon="cloud-upload" data-size="lg"></i><span class="xz-dropzone__title">Drag files here or <u>choose them</u></span><span class="xz-dropzone__hint">PDF or photos, up to 20 MB each. Name them by control and the auditor can find them.</span></label>
+        <ul class="xz-dropzone__list"></ul>
+      </div>
+    </div>
+  </form>
+</div>
+```
+
+**Built from** [table](https://xsenze-ui.vercel.app/docs/components/table.html), [badges](https://xsenze-ui.vercel.app/docs/components/badges.html), [upload](https://xsenze-ui.vercel.app/docs/forms/upload.html), [progress bar](https://xsenze-ui.vercel.app/docs/components/loading.html#loading--progress-bar).
+
+From the [screen library](https://xsenze-ui.vercel.app/templates/screens/finance.html). It needs the main file only.
+
+---
+
+# Campaign planner
+
+App screens › Marketing. Page with live previews: https://xsenze-ui.vercel.app/docs/screens/campaign-planner.html
+
+
+A skincare brand's winter campaign: each channel's activities along the weeks, what waits on what, how far each has gone and today's line, with the budget by channel above.
+
+```html
+<div class="xz-container" style="padding-block: var(--xz-space-8)">
+  <div class="xz-stack xz-gap-5">
+    <div class="xz-page-header" style="margin: 0">
+      <div><h1 class="xz-page-header__title">Winter care campaign</h1><p class="xz-page-header__text">Ayurvedic skincare brand · 1 December to 15 January · ₹18 lakh across five channels</p></div>
+      <div class="xz-page-header__actions"><button class="xz-btn" type="button"><i data-xz-icon="share-2" data-size="sm"></i>Share plan</button><button class="xz-btn xz-btn--primary" type="button"><i data-xz-icon="plus" data-size="sm"></i>Add an activity</button></div>
+    </div>
+    <div class="xz-row xz-gap-2" style="flex-wrap: wrap" aria-label="Channels">
+      <span class="xz-chip"><span aria-hidden="true" style="width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--xz-viz-1)"></span>Instagram · ₹6 L</span>
+      <span class="xz-chip"><span aria-hidden="true" style="width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--xz-viz-2)"></span>Search ads · ₹4.5 L</span>
+      <span class="xz-chip"><span aria-hidden="true" style="width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--xz-viz-3)"></span>Email and WhatsApp · ₹1.5 L</span>
+      <span class="xz-chip"><span aria-hidden="true" style="width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--xz-viz-4)"></span>Creators · ₹4 L</span>
+      <span class="xz-chip"><span aria-hidden="true" style="width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--xz-viz-5)"></span>Stores · ₹2 L</span>
+    </div>
+    <figure class="xz-gantt" data-xz-gantt data-today="2026-12-09" data-scale="week" style="width: 100%">
+      <figcaption>Winter care campaign by channel, December and January</figcaption>
+      <div style="display: grid; gap: var(--xz-space-2); overflow-x: auto">
+      <table class="xz-table">
+        <thead><tr><th data-key="task">Activity</th><th data-key="start">Start</th><th data-key="end">End</th><th data-key="progress">Done</th><th data-key="after">After</th><th data-key="owner">Owner</th></tr></thead>
+        <tbody>
+          <tr data-group="Instagram"><td>Teaser reels</td><td>2026-12-01</td><td>2026-12-07</td><td>100%</td><td></td><td>Tanvi</td></tr>
+          <tr data-group="Instagram"><td>Saffron night cream launch</td><td>2026-12-08</td><td>2026-12-28</td><td>35%</td><td>Teaser reels</td><td>Tanvi</td></tr>
+          <tr data-group="Search ads"><td>"Dry skin winter" keywords</td><td>2026-12-05</td><td>2027-01-15</td><td>20%</td><td></td><td>Arif</td></tr>
+          <tr data-group="Email and WhatsApp" data-status="warning"><td>Winter routine series, 4 emails</td><td>2026-12-10</td><td>2026-12-31</td><td>10%</td><td>Teaser reels</td><td>Neha</td></tr>
+          <tr data-group="Creators"><td>12 creators in Pune and Delhi</td><td>2026-12-12</td><td>2027-01-05</td><td>0%</td><td>Saffron night cream launch</td><td>Kabir</td></tr>
+          <tr data-group="Stores"><td>Counter displays, 40 chemists</td><td>2026-12-15</td><td>2027-01-15</td><td>0%</td><td></td><td>Rafiq</td></tr>
+          <tr data-group="Stores"><td>New year offer ends</td><td>2027-01-15</td><td></td><td></td><td>Counter displays, 40 chemists</td><td></td></tr>
+        </tbody>
+      </table>
+      </div>
+    </figure>
+  </div>
+</div>
+```
+
+**Built from** [Gantt chart](https://xsenze-ui.vercel.app/docs/components/gantt.html), [chips](https://xsenze-ui.vercel.app/docs/components/badges.html).
+
+From the [screen library](https://xsenze-ui.vercel.app/templates/screens/marketing.html). It needs the [data file](https://xsenze-ui.vercel.app/docs/components/gantt.html).
+
+---
+
+# Campaign list
+
+App screens › Marketing. Page with live previews: https://xsenze-ui.vercel.app/docs/screens/campaign-list.html
+
+
+Every campaign of the year with its status, what it has spent of its budget, orders, cost an order and return, sorted by any number.
+
+```html
+<div class="xz-container" style="padding-block: var(--xz-space-8)">
+  <div class="xz-stack xz-gap-5">
+    <div class="xz-page-header" style="margin: 0">
+      <div><h1 class="xz-page-header__title">Campaigns</h1><p class="xz-page-header__text">Ayurvedic skincare brand · FY 2026-27</p></div>
+      <div class="xz-page-header__actions"><button class="xz-btn xz-btn--primary" type="button"><i data-xz-icon="plus" data-size="sm"></i>New campaign</button></div>
+    </div>
+    <div class="xz-table-toolbar">
+      <div class="xz-table-filters">
+        <div role="group" aria-label="Status" class="xz-row xz-gap-1" data-xz-filter="#cl-table" data-xz-column="status">
+          <button type="button" class="xz-chip" aria-pressed="false" value="Running">Running</button>
+          <button type="button" class="xz-chip" aria-pressed="false" value="Planned">Planned</button>
+          <button type="button" class="xz-chip" aria-pressed="false" value="Ended">Ended</button>
+        </div>
+      </div>
+      <label class="xz-sr-only" for="cl-search">Search campaigns</label><input class="xz-input xz-input--sm" id="cl-search" type="search" placeholder="Search campaigns" style="width: 13rem">
+    </div>
+    <div class="xz-table-wrap">
+      <table class="xz-table" id="cl-table" data-xz-table data-xz-search="#cl-search">
+        <caption class="xz-sr-only">Campaigns with their budget, spend and results</caption>
+        <thead><tr><th data-xz-sort data-xz-fixed>Campaign</th><th data-xz-key="status">Status</th><th>Spent of budget</th><th data-xz-sort="number" class="xz-table__num">Orders</th><th data-xz-sort="number" class="xz-table__num">Cost an order</th><th data-xz-sort="number" class="xz-table__num">Return</th></tr></thead>
+        <tbody>
+          <tr><td class="xz-table__primary"><a class="xz-link" href="#mk-results">Winter care</a><div class="xz-small xz-text-muted">1 Dec to 15 Jan · Instagram, search, email, creators, stores</div></td><td><span class="xz-badge xz-badge--info">Running</span></td><td><div class="xz-stack xz-gap-1" style="min-width: 9rem"><span class="xz-small">₹7.2 L of ₹18 L</span><div class="xz-progress xz-progress--sm" style="--xz-progress: 40%" role="img" aria-label="40% spent"><div class="xz-progress__bar"></div></div></div></td><td class="xz-table__num" data-value="3420">3,420</td><td class="xz-table__num" data-value="211">₹211</td><td class="xz-table__num" data-value="3.4">3.4×</td></tr>
+          <tr><td class="xz-table__primary"><a class="xz-link" href="#mk-results">Diwali gift boxes</a><div class="xz-small xz-text-muted">10 Oct to 3 Nov · Instagram, marketplaces</div></td><td><span class="xz-badge">Ended</span></td><td><div class="xz-stack xz-gap-1" style="min-width: 9rem"><span class="xz-small">₹21.6 L of ₹22 L</span><div class="xz-progress xz-progress--success xz-progress--sm" style="--xz-progress: 98%" role="img" aria-label="98% spent"><div class="xz-progress__bar"></div></div></div></td><td class="xz-table__num" data-value="11840">11,840</td><td class="xz-table__num" data-value="182">₹182</td><td class="xz-table__num" data-value="4.8">4.8×</td></tr>
+          <tr><td class="xz-table__primary"><a class="xz-link" href="#mk-results">Monsoon hair care</a><div class="xz-small xz-text-muted">1 Jul to 31 Aug · search, creators</div></td><td><span class="xz-badge">Ended</span></td><td><div class="xz-stack xz-gap-1" style="min-width: 9rem"><span class="xz-small">₹9.8 L of ₹9 L</span><div class="xz-progress xz-progress--danger xz-progress--sm" style="--xz-progress: 100%" role="img" aria-label="Over budget by ₹80,000"><div class="xz-progress__bar"></div></div></div></td><td class="xz-table__num" data-value="2210">2,210</td><td class="xz-table__num" data-value="443">₹443</td><td class="xz-table__num" data-value="1.6">1.6×</td></tr>
+          <tr><td class="xz-table__primary"><a class="xz-link" href="#mk-results">Holi skin shield</a><div class="xz-small xz-text-muted">20 Feb to 15 Mar · Instagram, WhatsApp</div></td><td><span class="xz-badge xz-badge--accent">Planned</span></td><td><span class="xz-small xz-text-muted">₹6 L planned</span></td><td class="xz-table__num" data-value="0">–</td><td class="xz-table__num" data-value="0">–</td><td class="xz-table__num" data-value="0">–</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+```
+
+**Built from** [table with filters and sorting](https://xsenze-ui.vercel.app/docs/components/table.html), [progress bars](https://xsenze-ui.vercel.app/docs/components/loading.html#loading--progress-bar), [badges](https://xsenze-ui.vercel.app/docs/components/badges.html).
+
+From the [screen library](https://xsenze-ui.vercel.app/templates/screens/marketing.html). It needs the main file only.
+
+---
+
+# Campaign results
+
+App screens › Marketing. Page with live previews: https://xsenze-ui.vercel.app/docs/screens/campaign-results.html
+
+
+How a festival campaign did: four numbers, the funnel from a visit to an order, spend and revenue by channel, and the posts and messages that worked best.
+
+```html
+<div class="xz-container" style="padding-block: var(--xz-space-8)" id="mk-results">
+  <div class="xz-stack xz-gap-5">
+    <div class="xz-page-header" style="margin: 0">
+      <div><h1 class="xz-page-header__title">Diwali gift boxes: results</h1><p class="xz-page-header__text">Ayurvedic skincare brand · 10 October to 3 November</p></div>
+      <div class="xz-page-header__actions"><button class="xz-btn" type="button"><i data-xz-icon="download" data-size="sm"></i>Report as PDF</button></div>
+    </div>
+    <div class="xz-grid" style="gap: var(--xz-space-3)">
+      <div class="xz-stat xz-col-6 xz-col-md-3"><div class="xz-stat__label">Revenue</div><div class="xz-stat__value">₹1.04 Cr</div><div class="xz-stat__meta" style="color: var(--xz-success-text)">4.8× the spend</div></div>
+      <div class="xz-stat xz-col-6 xz-col-md-3"><div class="xz-stat__label">Orders</div><div class="xz-stat__value">11,840</div><div class="xz-stat__meta">₹878 average</div></div>
+      <div class="xz-stat xz-col-6 xz-col-md-3"><div class="xz-stat__label">New customers</div><div class="xz-stat__value">6,920</div><div class="xz-stat__meta">58% of orders · 28.4 lakh saw an ad</div></div>
+      <div class="xz-stat xz-col-6 xz-col-md-3"><div class="xz-stat__label">Cost an order</div><div class="xz-stat__value">₹182</div><div class="xz-stat__meta">aim was ₹220</div></div>
+    </div>
+    <div class="xz-grid" style="align-items: start">
+      <section class="xz-card xz-col-12 xz-col-lg-5" aria-labelledby="cr-funnel"><header class="xz-card__header"><h2 class="xz-card__title" id="cr-funnel">From visit to order</h2></header><div class="xz-card__body">
+        <figure class="xz-chart" data-xz-chart="funnel" style="--xz-chart-height: 15rem">
+          <figcaption class="xz-sr-only">People at each step, from visiting the shop to buying</figcaption>
+          <table><thead><tr><th>Step</th><th>People</th></tr></thead><tbody>
+            <tr><th scope="row">Visited the shop</th><td>186000</td></tr>
+            <tr><th scope="row">Looked at a gift box</th><td>84200</td></tr>
+            <tr><th scope="row">Added to basket</th><td>31400</td></tr>
+            <tr><th scope="row">Started to pay</th><td>16900</td></tr>
+            <tr><th scope="row">Bought</th><td>11840</td></tr>
+          </tbody></table>
+        </figure>
+      </div></section>
+      <section class="xz-card xz-col-12 xz-col-lg-7" aria-labelledby="cr-channel"><header class="xz-card__header"><h2 class="xz-card__title" id="cr-channel">Spend and revenue by channel</h2></header><div class="xz-card__body">
+        <figure class="xz-chart" data-xz-chart="bar" data-xz-chart-format="inr-compact" style="--xz-chart-height: 15rem">
+          <figcaption class="xz-sr-only">Spend and revenue by channel</figcaption>
+          <table><thead><tr><th>Channel</th><th>Spend</th><th>Revenue</th></tr></thead><tbody>
+            <tr><th scope="row">Instagram</th><td>820000</td><td>3610000</td></tr>
+            <tr><th scope="row">Marketplaces</th><td>690000</td><td>3940000</td></tr>
+            <tr><th scope="row">Search ads</th><td>380000</td><td>1520000</td></tr>
+            <tr><th scope="row">WhatsApp</th><td>90000</td><td>870000</td></tr>
+            <tr><th scope="row">Creators</th><td>180000</td><td>460000</td></tr>
+          </tbody></table>
+        </figure>
+      </div></section>
+    </div>
+    <section class="xz-card" aria-labelledby="cr-best"><header class="xz-card__header"><h2 class="xz-card__title" id="cr-best">What worked best</h2></header><div class="xz-card__body">
+      <ol class="xz-stack xz-gap-3" style="margin: 0; padding-inline-start: var(--xz-space-5)">
+        <li><strong>Reel: "Ubtan in 60 seconds"</strong> <span class="xz-text-muted xz-small">· Instagram · 1.2 million views, ₹9.4 lakh in orders</span></li>
+        <li><strong>WhatsApp: "Your gift box is ready to send"</strong> <span class="xz-text-muted xz-small">· 41% opened the link, 9.6% bought</span></li>
+        <li><strong>Gift box with a handwritten card</strong> <span class="xz-text-muted xz-small">· the best seller, 4,180 boxes</span></li>
+      </ol>
+    </div></section>
+  </div>
+</div>
+```
+
+**Built from** [funnel chart](https://xsenze-ui.vercel.app/docs/components/charts.html#charts--funnel), [bar chart](https://xsenze-ui.vercel.app/docs/components/charts.html#charts--bar), [stat cards](https://xsenze-ui.vercel.app/docs/components/cards.html#cards--stat-or-kpi).
+
+From the [screen library](https://xsenze-ui.vercel.app/templates/screens/marketing.html). It needs the [charts file](https://xsenze-ui.vercel.app/docs/components/charts.html).
+
+---
+
+# Email composer
+
+App screens › Marketing. Page with live previews: https://xsenze-ui.vercel.app/docs/screens/email-composer.html
+
+
+A travel company's mailer: subject and preview text, the message in a rich text editor, a preview as it looks on a desktop and on a phone, checks before sending, a test send and a schedule.
+
+```html
+<div class="xz-container" style="padding-block: var(--xz-space-8)">
+  <form class="xz-stack xz-gap-5" action="#" method="post">
+    <div class="xz-page-header" style="margin: 0">
+      <div><h1 class="xz-page-header__title">New email</h1><p class="xz-page-header__text">Travel company · to "Booked a hill trip before" · 18,420 people</p></div>
+      <div class="xz-page-header__actions"><button class="xz-btn" type="button"><i data-xz-icon="send" data-size="sm"></i>Send a test</button><button class="xz-btn xz-btn--primary" type="submit">Schedule</button></div>
+    </div>
+    <div class="xz-grid" style="align-items: start">
+      <div class="xz-stack xz-gap-4 xz-col-12 xz-col-lg-7">
+        <div class="xz-field"><label class="xz-label" for="ec-subject">Subject</label><input class="xz-input" id="ec-subject" name="subject" value="Snow in Gulmarg this weekend: 3 nights from ₹18,900" aria-describedby="ec-subject-hint"><p class="xz-help" id="ec-subject-hint">52 characters. Phones show about 40.</p></div>
+        <div class="xz-field"><label class="xz-label" for="ec-preheader">Preview text</label><input class="xz-input" id="ec-preheader" name="preheader" value="Flights from Delhi and Mumbai, a heated cottage and a ski lesson."></div>
+        <div class="xz-field"><span class="xz-label" id="ec-body-label">Message</span>
+          <div class="xz-editor" data-xz-editor>
+            <div class="xz-editor__toolbar" role="toolbar" aria-label="Formatting">
+              <button class="xz-btn xz-btn--ghost xz-btn--icon xz-btn--sm" type="button" data-xz-cmd="bold" aria-pressed="false" aria-label="Bold"><i data-xz-icon="bold" data-size="sm"></i></button>
+              <button class="xz-btn xz-btn--ghost xz-btn--icon xz-btn--sm" type="button" data-xz-cmd="italic" aria-pressed="false" aria-label="Italic"><i data-xz-icon="italic" data-size="sm"></i></button>
+              <span class="xz-editor__sep" role="separator"></span>
+              <button class="xz-btn xz-btn--ghost xz-btn--icon xz-btn--sm" type="button" data-xz-cmd="h3" aria-pressed="false" aria-label="Heading"><i data-xz-icon="heading" data-size="sm"></i></button>
+              <button class="xz-btn xz-btn--ghost xz-btn--icon xz-btn--sm" type="button" data-xz-cmd="insertUnorderedList" aria-pressed="false" aria-label="Bulleted list"><i data-xz-icon="list" data-size="sm"></i></button>
+              <button class="xz-btn xz-btn--ghost xz-btn--icon xz-btn--sm" type="button" data-xz-cmd="link" aria-label="Add a link"><i data-xz-icon="link" data-size="sm"></i></button>
+            </div>
+            <div class="xz-editor__content" contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="ec-body-label"></div>
+            <textarea name="body" hidden>&lt;p&gt;Hello {first name},&lt;/p&gt;&lt;p&gt;Gulmarg had its first proper snow on Thursday. We have &lt;b&gt;24 cottages&lt;/b&gt; left for the next three weekends.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Return flights from Delhi or Mumbai&lt;/li&gt;&lt;li&gt;3 nights in a heated cottage, breakfast and dinner&lt;/li&gt;&lt;li&gt;A two-hour ski lesson&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;From ₹18,900 a person, pay 25% now.&lt;/p&gt;</textarea>
+          </div>
+        </div>
+        <fieldset class="xz-field" style="border: 0; margin: 0; padding: 0"><legend class="xz-label">Send</legend>
+          <div class="xz-segmented"><label><input type="radio" name="when" value="now"><span>Now</span></label><label><input type="radio" name="when" value="later" checked><span>Later</span></label><label><input type="radio" name="when" value="best"><span>Best time for each person</span></label></div>
+        </fieldset>
+        <div class="xz-grid" style="gap: var(--xz-space-4)">
+          <div class="xz-field xz-col-6"><label class="xz-label" for="ec-date">Date</label><input class="xz-input" id="ec-date" type="date" name="date" value="2026-12-10"></div>
+          <div class="xz-field xz-col-6"><label class="xz-label" for="ec-time">Time</label><input class="xz-input" id="ec-time" type="time" name="time" value="19:30"></div>
+        </div>
+      </div>
+      <section class="xz-col-12 xz-col-lg-5" aria-labelledby="ec-preview-title">
+        <h2 class="xz-sr-only" id="ec-preview-title">Preview</h2>
+        <div class="xz-tabs xz-tabs--boxed" data-xz-tabs>
+          <div class="xz-tabs__list" aria-label="Preview on">
+            <button class="xz-tabs__tab" aria-selected="true"><i data-xz-icon="monitor" data-size="sm"></i>Desktop</button>
+            <button class="xz-tabs__tab"><i data-xz-icon="smartphone" data-size="sm"></i>Phone</button>
+          </div>
+          <div class="xz-tabs__panel">
+            <div class="xz-card"><div class="xz-card__body xz-stack xz-gap-3">
+              <p class="xz-small xz-text-muted" style="margin: 0">From: Hill Trails &lt;trips@example.com&gt;</p>
+              <p style="margin: 0"><strong>Snow in Gulmarg this weekend: 3 nights from ₹18,900</strong></p>
+              <div style="height: 7rem; border-radius: var(--xz-radius-control); background: linear-gradient(135deg, var(--xz-info-soft), var(--xz-accent-soft))" role="img" aria-label="Picture of snow on pine trees"></div>
+              <p style="margin: 0">Hello Priya,</p>
+              <p style="margin: 0" class="xz-small">Gulmarg had its first proper snow on Thursday. We have <b>24 cottages</b> left for the next three weekends.</p>
+              <a class="xz-btn xz-btn--primary" href="#ec-subject" style="align-self: flex-start">See the dates</a>
+            </div></div>
+          </div>
+          <div class="xz-tabs__panel">
+            <div class="xz-card" style="max-width: 20rem; margin-inline: auto; border-radius: var(--xz-radius-lg)"><div class="xz-card__body xz-stack xz-gap-2">
+              <p class="xz-small" style="margin: 0"><strong>Hill Trails</strong> <span class="xz-text-muted">7:30 pm</span></p>
+              <p class="xz-small" style="margin: 0"><strong>Snow in Gulmarg this weekend: 3 nig…</strong></p>
+              <p class="xz-small xz-text-muted" style="margin: 0">Flights from Delhi and Mumbai, a heated cottage and…</p>
+              <div style="height: 5rem; border-radius: var(--xz-radius-control); background: linear-gradient(135deg, var(--xz-info-soft), var(--xz-accent-soft))" role="img" aria-label="Picture of snow on pine trees"></div>
+              <a class="xz-btn xz-btn--primary xz-btn--block" href="#ec-subject">See the dates</a>
+            </div></div>
+          </div>
+        </div>
+        <ul class="xz-stack xz-gap-2 xz-small" style="margin: var(--xz-space-4) 0 0; padding: 0; list-style: none">
+          <li class="xz-row xz-gap-2"><span style="display: inline-flex; color: var(--xz-success-text)"><i data-xz-icon="circle-check" data-size="sm"></i></span><span class="xz-sr-only">Fine: </span>Every link works</li>
+          <li class="xz-row xz-gap-2"><span style="display: inline-flex; color: var(--xz-success-text)"><i data-xz-icon="circle-check" data-size="sm"></i></span><span class="xz-sr-only">Fine: </span>Unsubscribe link at the foot</li>
+          <li class="xz-row xz-gap-2"><span style="display: inline-flex; color: var(--xz-warning-text)"><i data-xz-icon="circle-alert" data-size="sm"></i></span><span class="xz-sr-only">To check: </span>The subject is cut short on phones</li>
+        </ul>
+      </section>
+    </div>
+  </form>
+</div>
+```
+
+**Built from** [rich text editor](https://xsenze-ui.vercel.app/docs/forms/editor.html), [tabs](https://xsenze-ui.vercel.app/docs/components/tabs.html), [segmented control](https://xsenze-ui.vercel.app/docs/forms/segmented.html).
+
+From the [screen library](https://xsenze-ui.vercel.app/templates/screens/marketing.html). It needs the [apps file](https://xsenze-ui.vercel.app/docs/forms/editor.html).
+
+---
+
+# Audience segments
+
+App screens › Marketing. Page with live previews: https://xsenze-ui.vercel.app/docs/screens/audience-segments.html
+
+
+An online bookshop choosing who gets a mailer: conditions joined by all or any, read back as a sentence, with the size of the audience and where they live at the side.
+
+```html
+<div class="xz-container" style="padding-block: var(--xz-space-8)">
+  <form class="xz-stack xz-gap-5" action="#" method="post">
+    <div class="xz-page-header" style="margin: 0">
+      <div><h1 class="xz-page-header__title">Audience</h1><p class="xz-page-header__text">Online bookshop · who gets the regional fiction mailer</p></div>
+      <div class="xz-page-header__actions"><button class="xz-btn" type="button">Save as a new segment</button><button class="xz-btn xz-btn--primary" type="submit">Use this audience</button></div>
+    </div>
+    <div class="xz-grid" style="align-items: start">
+      <div class="xz-col-12 xz-col-lg-8">
+        <div class="xz-rules" data-xz-rules aria-label="Who is in the audience">
+          <article class="xz-rule" data-id="regional-readers" data-subject="Customers" aria-labelledby="as-rule">
+            <header class="xz-rule__head"><h2 class="xz-rule__title" id="as-rule">Regional fiction readers</h2></header>
+            <p class="xz-rule__summary"></p>
+            <fieldset class="xz-rule__if"><legend>If</legend>
+              <p class="xz-rule__join">Match <select class="xz-select xz-select--sm" data-xz-rule-join aria-label="Match all or any condition"><option value="all">all</option><option value="any">any</option></select> of these</p>
+              <ol class="xz-rule__rows">
+                <li><select class="xz-select" name="field"><option value="lang" data-values="Marathi|Bengali|Tamil|Malayalam|Kannada">language they read</option><option value="orders" data-type="number">orders this year</option><option value="last" data-type="date">last order</option><option value="city">city</option></select><select class="xz-select" name="op"><option value="is">is</option><option value="not">is not</option><option value="gt" data-types="number date">is more than</option><option value="lt" data-types="number date">is less than</option></select><select class="xz-select xz-rule__value" name="value"><option>Marathi</option><option selected>Bengali</option><option>Tamil</option><option>Malayalam</option><option>Kannada</option></select><button class="xz-btn xz-btn--ghost xz-btn--icon xz-btn--sm" type="button" data-xz-rule-remove aria-label="Remove"><i data-xz-icon="x" data-size="sm"></i></button></li>
+                <li><select class="xz-select" name="field"><option value="lang" data-values="Marathi|Bengali|Tamil|Malayalam|Kannada">language they read</option><option value="orders" data-type="number" selected>orders this year</option><option value="last" data-type="date">last order</option><option value="city">city</option></select><select class="xz-select" name="op"><option value="is">is</option><option value="not">is not</option><option value="gt" data-types="number date" selected>is more than</option><option value="lt" data-types="number date">is less than</option></select><input class="xz-input xz-rule__value" name="value" type="number" value="2"><button class="xz-btn xz-btn--ghost xz-btn--icon xz-btn--sm" type="button" data-xz-rule-remove aria-label="Remove"><i data-xz-icon="x" data-size="sm"></i></button></li>
+              </ol>
+              <button class="xz-btn xz-btn--ghost xz-btn--sm" type="button" data-xz-rule-add><i data-xz-icon="plus" data-size="sm"></i>Add a condition</button>
+            </fieldset>
+          </article>
+        </div>
+      </div>
+      <aside class="xz-stack xz-gap-4 xz-col-12 xz-col-lg-4">
+        <section class="xz-card" aria-labelledby="as-size"><div class="xz-card__body xz-stack xz-gap-3">
+          <h2 id="as-size" style="margin: 0; font-size: var(--xz-font-size-md)">Size</h2>
+          <p class="xz-row xz-gap-2" style="margin: 0; align-items: baseline"><span class="xz-h3" style="margin: 0">14,280</span><span class="xz-small xz-text-muted">customers</span></p>
+          <div class="xz-progress xz-progress--sm" style="--xz-progress: 9%" role="img" aria-label="9% of all 1,58,600 customers"><div class="xz-progress__bar"></div></div>
+          <p class="xz-small xz-text-muted" style="margin: 0">9% of all customers. 11,920 can get email and 9,410 WhatsApp.</p>
+        </div></section>
+        <section class="xz-card" aria-labelledby="as-where"><div class="xz-card__body xz-stack xz-gap-3">
+          <h2 id="as-where" style="margin: 0; font-size: var(--xz-font-size-md)">Where they are</h2>
+          <ul class="xz-stack xz-gap-2 xz-small" style="margin: 0; padding: 0; list-style: none">
+            <li class="xz-row xz-row--between"><span>Kolkata</span><span>8,940</span></li>
+            <li class="xz-row xz-row--between"><span>Bengaluru</span><span>1,620</span></li>
+            <li class="xz-row xz-row--between"><span>Delhi NCR</span><span>1,410</span></li>
+            <li class="xz-row xz-row--between"><span>Elsewhere</span><span>2,310</span></li>
+          </ul>
+        </div></section>
+      </aside>
+    </div>
+  </form>
+</div>
+```
+
+**Built from** [rule builder](https://xsenze-ui.vercel.app/docs/components/rule-builder.html) used as a filter, [cards](https://xsenze-ui.vercel.app/docs/components/cards.html).
+
+From the [screen library](https://xsenze-ui.vercel.app/templates/screens/marketing.html). It needs the [work file](https://xsenze-ui.vercel.app/docs/components/rule-builder.html).
+
+---
+
+# Media plan
+
+App screens › Marketing. Page with live previews: https://xsenze-ui.vercel.app/docs/screens/media-plan.html
+
+
+A two-wheeler dealer's launch: channels down the side, weeks across, amounts in lakh with totals for each channel and week, a bar against the money there is, and a fill from the last launch.
+
+```html
+<div class="xz-container" style="padding-block: var(--xz-space-8)">
+  <form class="xz-stack xz-gap-5" action="#" method="post">
+    <div class="xz-page-header" style="margin: 0">
+      <div><h1 class="xz-page-header__title">Media plan</h1><p class="xz-page-header__text">Two-wheeler dealer group, Jaipur · new scooter launch · 5 weeks from 4 January · in ₹ lakh</p></div>
+      <div class="xz-page-header__actions"><button class="xz-btn" type="button" data-xz-timesheet-copy="#mp-table"><i data-xz-icon="copy" data-size="sm"></i>Fill from the last launch</button><button class="xz-btn xz-btn--primary" type="submit">Send for sign-off</button></div>
+    </div>
+    <div class="xz-card"><div class="xz-card__body xz-stack xz-gap-2">
+      <div class="xz-row xz-row--between"><span class="xz-text-muted xz-small">Planned, against ₹40 lakh from the maker and the group</span><strong class="xz-timesheet__week"></strong></div>
+      <span class="xz-timesheet-meter"></span>
+    </div></div>
+    <div class="xz-table-wrap"><table class="xz-table xz-timesheet" id="mp-table" data-xz-timesheet="decimal" data-week="40" data-day-max="100" aria-label="Media budget by channel and week, in lakh rupees">
+      <thead><tr><th scope="col">Channel</th><th scope="col">Week 1 <small>4 Jan</small></th><th scope="col">Week 2 <small>11 Jan</small></th><th scope="col">Week 3 <small>18 Jan</small></th><th scope="col">Week 4 <small>25 Jan</small></th><th scope="col">Week 5 <small>1 Feb</small></th><th scope="col">Total</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><span class="xz-timesheet__project" style="--_c: var(--xz-viz-1)">Newspaper</span><small>Hindi daily, Jaipur edition</small></th><td><input class="xz-timesheet__cell" name="m[paper][]" value="4.5" data-last="4"></td><td><input class="xz-timesheet__cell" name="m[paper][]" value="2" data-last="2"></td><td><input class="xz-timesheet__cell" name="m[paper][]" data-last="1.5"></td><td><input class="xz-timesheet__cell" name="m[paper][]" data-last="1.5"></td><td><input class="xz-timesheet__cell" name="m[paper][]" value="1.5" data-last="1"></td><td class="xz-timesheet__total"></td></tr>
+        <tr><th scope="row"><span class="xz-timesheet__project" style="--_c: var(--xz-viz-2)">FM radio</span><small>Morning and evening drive</small></th><td><input class="xz-timesheet__cell" name="m[radio][]" value="1.8" data-last="1.5"></td><td><input class="xz-timesheet__cell" name="m[radio][]" value="1.8" data-last="1.5"></td><td><input class="xz-timesheet__cell" name="m[radio][]" value="1.2" data-last="1"></td><td><input class="xz-timesheet__cell" name="m[radio][]" value="1.2" data-last="1"></td><td><input class="xz-timesheet__cell" name="m[radio][]" data-last="1"></td><td class="xz-timesheet__total"></td></tr>
+        <tr><th scope="row"><span class="xz-timesheet__project" style="--_c: var(--xz-viz-3)">Social and video</span><small>Reels, short video</small></th><td><input class="xz-timesheet__cell" name="m[social][]" value="2.5" data-last="2"></td><td><input class="xz-timesheet__cell" name="m[social][]" value="2.5" data-last="2"></td><td><input class="xz-timesheet__cell" name="m[social][]" value="2" data-last="2"></td><td><input class="xz-timesheet__cell" name="m[social][]" value="2" data-last="1.5"></td><td><input class="xz-timesheet__cell" name="m[social][]" value="1.5" data-last="1.5"></td><td class="xz-timesheet__total"></td></tr>
+        <tr><th scope="row"><span class="xz-timesheet__project" style="--_c: var(--xz-viz-4)">Hoardings</span><small>Tonk Road, MI Road, Sikar Road</small></th><td><input class="xz-timesheet__cell" name="m[ooh][]" value="3" data-last="3"></td><td><input class="xz-timesheet__cell" name="m[ooh][]" value="3" data-last="3"></td><td><input class="xz-timesheet__cell" name="m[ooh][]" value="3" data-last="3"></td><td><input class="xz-timesheet__cell" name="m[ooh][]" data-last="0"></td><td><input class="xz-timesheet__cell" name="m[ooh][]" data-last="0"></td><td class="xz-timesheet__total"></td></tr>
+        <tr><th scope="row"><span class="xz-timesheet__project" style="--_c: var(--xz-viz-5)">Test-ride camps</span><small>Colleges and markets</small></th><td><input class="xz-timesheet__cell" name="m[camps][]"></td><td><input class="xz-timesheet__cell" name="m[camps][]" value="1" data-last="1"></td><td><input class="xz-timesheet__cell" name="m[camps][]" value="1" data-last="1"></td><td><input class="xz-timesheet__cell" name="m[camps][]" value="1" data-last="1"></td><td><input class="xz-timesheet__cell" name="m[camps][]" value="1" data-last="1"></td><td class="xz-timesheet__total"></td></tr>
+      </tbody>
+      <tfoot><tr><th scope="row">Week</th><td data-day="0"></td><td data-day="1"></td><td data-day="2"></td><td data-day="3"></td><td data-day="4"></td><td class="xz-timesheet__week"></td></tr></tfoot>
+    </table></div>
+    <p class="xz-small xz-text-muted" style="margin: 0">Heavy in the first two weeks while bookings open; hoardings stay up for three weeks, the shortest the agency rents.</p>
+  </form>
+</div>
+```
+
+**Built from** [timesheet grid](https://xsenze-ui.vercel.app/docs/components/timesheet.html) with amounts in place of hours.
+
+From the [screen library](https://xsenze-ui.vercel.app/templates/screens/marketing.html). It needs the [work file](https://xsenze-ui.vercel.app/docs/components/timesheet.html).
+
+---
+
+# Marketing calendar
+
+App screens › Marketing. Page with live previews: https://xsenze-ui.vercel.app/docs/screens/marketing-calendar.html
+
+
+A café chain's month: posts, emails, offers and events on a calendar, each channel in its own colour with a key above.
+
+```html
+<div class="xz-container" style="padding-block: var(--xz-space-8)">
+  <div class="xz-stack xz-gap-5">
+    <div class="xz-page-header" style="margin: 0">
+      <div><h1 class="xz-page-header__title">Marketing calendar</h1><p class="xz-page-header__text">Café chain, Chennai and Coimbatore · December</p></div>
+      <div class="xz-page-header__actions"><button class="xz-btn xz-btn--primary" type="button"><i data-xz-icon="plus" data-size="sm"></i>Add to the calendar</button></div>
+    </div>
+    <ul class="xz-row xz-gap-4" style="margin: 0; padding: 0; list-style: none; flex-wrap: wrap" aria-label="Channels by colour">
+      <li class="xz-row xz-gap-2 xz-small"><span aria-hidden="true" style="width: 0.625rem; height: 0.625rem; border-radius: 50%; background: var(--xz-viz-1)"></span>Instagram</li>
+      <li class="xz-row xz-gap-2 xz-small"><span aria-hidden="true" style="width: 0.625rem; height: 0.625rem; border-radius: 50%; background: var(--xz-viz-2)"></span>Email</li>
+      <li class="xz-row xz-gap-2 xz-small"><span aria-hidden="true" style="width: 0.625rem; height: 0.625rem; border-radius: 50%; background: var(--xz-viz-3)"></span>In the cafés</li>
+      <li class="xz-row xz-gap-2 xz-small"><span aria-hidden="true" style="width: 0.625rem; height: 0.625rem; border-radius: 50%; background: var(--xz-viz-4)"></span>Delivery apps</li>
+      <li class="xz-row xz-gap-2 xz-small"><span aria-hidden="true" style="width: 0.625rem; height: 0.625rem; border-radius: 50%; background: var(--xz-viz-5)"></span>Events</li>
+    </ul>
+    <section class="xz-calendar-view" data-xz-calendar data-xz-month="2026-12" aria-label="December marketing">
+      <ol class="xz-calendar-view__events">
+        <li data-date="2026-12-01" data-time="09:00" data-color="viz-3">Filter coffee of the month: Chikmagalur estate</li>
+        <li data-date="2026-12-04" data-time="18:00" data-color="viz-1">Reel: how we roast, Instagram</li>
+        <li data-date="2026-12-06" data-time="10:00" data-color="viz-2">Email: Margazhi music season menu</li>
+        <li data-date="2026-12-10" data-time="11:00" data-color="viz-4">Delivery apps: 20% off after 9 pm</li>
+        <li data-date="2026-12-13" data-time="17:00" data-color="viz-5">Live veena evening, Mylapore café</li>
+        <li data-date="2026-12-16" data-time="09:00" data-color="viz-3">Christmas plum cake on the counters</li>
+        <li data-date="2026-12-18" data-time="18:00" data-color="viz-1">Creator visit: two food writers, Coimbatore</li>
+        <li data-date="2026-12-20" data-time="10:00" data-color="viz-2">Email: gift cards for the holidays</li>
+        <li data-date="2026-12-24" data-time="19:00" data-color="viz-5">Carol night, Besant Nagar café</li>
+        <li data-date="2026-12-31" data-time="20:00" data-color="viz-4">New year's eve late delivery</li>
+      </ol>
+    </section>
+  </div>
+</div>
+```
+
+**Built from** [calendar](https://xsenze-ui.vercel.app/docs/components/calendar.html).
+
+From the [screen library](https://xsenze-ui.vercel.app/templates/screens/marketing.html). It needs the [apps file](https://xsenze-ui.vercel.app/docs/components/calendar.html).
 
 ---
 

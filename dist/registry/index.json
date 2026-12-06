@@ -3404,6 +3404,160 @@
    "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/registry/release-notes.json"
   },
   {
+   "name": "spend-overview",
+   "type": "screen",
+   "title": "Spend overview",
+   "family": "Finance and operations",
+   "description": "Spend for a group of cloud kitchens: the quarter's numbers, each category against its budget, and the months so far with the rest of the year forecast as a dashed stretch.",
+   "needs": [
+    "charts"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/registry/spend-overview.json"
+  },
+  {
+   "name": "budget-plan",
+   "type": "screen",
+   "title": "Budget plan",
+   "family": "Finance and operations",
+   "description": "Six months of a milk co-operative's budget in lakh: lines down the side, months across, totals for each line and month worked out as you type, a bar against the whole, and a button that fills the gaps from last year.",
+   "needs": [
+    "work"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/registry/budget-plan.json"
+  },
+  {
+   "name": "expenses",
+   "type": "screen",
+   "title": "Expenses",
+   "family": "Finance and operations",
+   "description": "Claims from a trucking company's drivers: filter by status and kind, search, tick several to approve or send them back, and see the note on a claim that came back.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/registry/expenses.json"
+  },
+  {
+   "name": "inventory",
+   "type": "screen",
+   "title": "Inventory",
+   "family": "Finance and operations",
+   "description": "A medicine distributor's warehouse: stock against the reorder level, items running low or near their expiry, a reorder button on each, and the day's stock moves.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/registry/inventory.json"
+  },
+  {
+   "name": "purchase-order",
+   "type": "screen",
+   "title": "Purchase order",
+   "family": "Finance and operations",
+   "description": "A resort's order for linen from a mill in another state, so the tax is IGST: the order itself, who approves it in turn, and how much of the budget it uses.",
+   "needs": [
+    "india",
+    "work"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/registry/purchase-order.json"
+  },
+  {
+   "name": "vendors",
+   "type": "screen",
+   "title": "Vendors",
+   "family": "Finance and operations",
+   "description": "A construction company's suppliers: what each supplies, its rating, the year's spend, and when its contract ends, with renewals due soon marked.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/registry/vendors.json"
+  },
+  {
+   "name": "vendor-profile",
+   "type": "screen",
+   "title": "Vendor profile",
+   "family": "Finance and operations",
+   "description": "One supplier: on-time deliveries, rejected goods, the year's spend and credit terms, its contracts and the one ending soon, recent orders, contact and bank details, and documents with their expiry.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/registry/vendor-profile.json"
+  },
+  {
+   "name": "compliance",
+   "type": "screen",
+   "title": "Compliance checklist",
+   "family": "Finance and operations",
+   "description": "A spice unit's controls for food safety, labour and tax: each with its status, owner, due date and the evidence on file, and a place to drop new evidence.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/registry/compliance.json"
+  },
+  {
+   "name": "campaign-planner",
+   "type": "screen",
+   "title": "Campaign planner",
+   "family": "Marketing",
+   "description": "A skincare brand's winter campaign: each channel's activities along the weeks, what waits on what, how far each has gone and today's line, with the budget by channel above.",
+   "needs": [
+    "data"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/registry/campaign-planner.json"
+  },
+  {
+   "name": "campaign-list",
+   "type": "screen",
+   "title": "Campaign list",
+   "family": "Marketing",
+   "description": "Every campaign of the year with its status, what it has spent of its budget, orders, cost an order and return, sorted by any number.",
+   "needs": [],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/registry/campaign-list.json"
+  },
+  {
+   "name": "campaign-results",
+   "type": "screen",
+   "title": "Campaign results",
+   "family": "Marketing",
+   "description": "How a festival campaign did: four numbers, the funnel from a visit to an order, spend and revenue by channel, and the posts and messages that worked best.",
+   "needs": [
+    "charts"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/registry/campaign-results.json"
+  },
+  {
+   "name": "email-composer",
+   "type": "screen",
+   "title": "Email composer",
+   "family": "Marketing",
+   "description": "A travel company's mailer: subject and preview text, the message in a rich text editor, a preview as it looks on a desktop and on a phone, checks before sending, a test send and a schedule.",
+   "needs": [
+    "apps"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/registry/email-composer.json"
+  },
+  {
+   "name": "audience-segments",
+   "type": "screen",
+   "title": "Audience segments",
+   "family": "Marketing",
+   "description": "An online bookshop choosing who gets a mailer: conditions joined by all or any, read back as a sentence, with the size of the audience and where they live at the side.",
+   "needs": [
+    "work"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/registry/audience-segments.json"
+  },
+  {
+   "name": "media-plan",
+   "type": "screen",
+   "title": "Media plan",
+   "family": "Marketing",
+   "description": "A two-wheeler dealer's launch: channels down the side, weeks across, amounts in lakh with totals for each channel and week, a bar against the money there is, and a fill from the last launch.",
+   "needs": [
+    "work"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/registry/media-plan.json"
+  },
+  {
+   "name": "marketing-calendar",
+   "type": "screen",
+   "title": "Marketing calendar",
+   "family": "Marketing",
+   "description": "A café chain's month: posts, emails, offers and events on a calendar, each channel in its own colour with a key above.",
+   "needs": [
+    "apps"
+   ],
+   "url": "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/registry/marketing-calendar.json"
+  },
+  {
    "name": "appearance",
    "type": "screen",
    "title": "Appearance panel",

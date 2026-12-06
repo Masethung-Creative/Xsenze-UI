@@ -66,6 +66,7 @@ Automations people can write and read: **When** something happens, **If** the co
 | `__head`, `__title`, `__summary`, `__state` | The name, the sentence the script writes ("When an invoice is past its due date, if amount in rupees is more than 50,000 and customer group is Wholesale, then …") and the words beside the switch. A title may hold an `input` so people can rename the rule. |
 | `input[data-xz-rule-on]` | The switch. Off dims the rule and starts its sentence with "Off." |
 | `fieldset.xz-rule__when`, `__if`, `__then` | The three parts, each with a `legend`. Conditions and actions are rows in `ol.xz-rule__rows`: a condition is a field, a test and a value; an action is what to do and its detail. |
+| `data-subject` | On a rule with only an If part, the rule is a filter, such as an audience: its sentence reads "Customers where language they read is Bengali and …". Without it the sentence starts "Everyone". |
 | `select[data-xz-rule-join]` | In the If part: `all` or `any`. Rows after the first then read "and" or "or". |
 | `data-type`, `data-values`, `data-types` | On a field's `option`: `number`, `date` or `text` sets the value box; `data-values="A\|B\|C"` makes it a choice. On a test's `option`, `data-types="number date"` offers it only for those fields. |
 | `data-xz-rule-add`, `data-xz-rule-remove` | Add a row (from a `<template>` in the fieldset, or a copy of the first row, emptied) or take one away. A rule keeps at least one action. |

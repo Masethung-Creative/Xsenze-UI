@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Screens: marketing · Xsenze UI Kit</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../../dist/xsenze.min.css">
+<link rel="stylesheet" href="../../dist/xsenze-apps.min.css">
+<link rel="stylesheet" href="../../dist/xsenze-data.min.css">
+<link rel="stylesheet" href="../../dist/xsenze-work.min.css">
+<script src="../../dist/xsenze.min.js" defer></script>
+<script src="../../dist/xsenze-charts.min.js" defer></script>
+<script src="../../dist/xsenze-apps.min.js" defer></script>
+<script src="../../dist/xsenze-data.min.js" defer></script>
+<script src="../../dist/xsenze-work.min.js" defer></script>
+</head>
+<body>
+<!-- Screen library: marketing. They need the work file; the planner needs the data file (the Gantt chart), the results
+     need the charts file, and the email composer and the calendar need the apps file. Each part between its section
+     comments has its own page in the docs, with a live preview and its code. -->
+
+<!-- section:campaign-planner -->
+<div class="xz-container" style="padding-block: var(--xz-space-8)">
+  <div class="xz-stack xz-gap-5">
+    <div class="xz-page-header" style="margin: 0">
+      <div><h1 class="xz-page-header__title">Winter care campaign</h1><p class="xz-page-header__text">Ayurvedic skincare brand · 1 December to 15 January · ₹18 lakh across five channels</p></div>
+      <div class="xz-page-header__actions"><button class="xz-btn" type="button"><i data-xz-icon="share-2" data-size="sm"></i>Share plan</button><button class="xz-btn xz-btn--primary" type="button"><i data-xz-icon="plus" data-size="sm"></i>Add an activity</button></div>
+    </div>
+    <div class="xz-row xz-gap-2" style="flex-wrap: wrap" aria-label="Channels">
+      <span class="xz-chip"><span aria-hidden="true" style="width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--xz-viz-1)"></span>Instagram · ₹6 L</span>
+      <span class="xz-chip"><span aria-hidden="true" style="width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--xz-viz-2)"></span>Search ads · ₹4.5 L</span>
+      <span class="xz-chip"><span aria-hidden="true" style="width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--xz-viz-3)"></span>Email and WhatsApp · ₹1.5 L</span>
+      <span class="xz-chip"><span aria-hidden="true" style="width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--xz-viz-4)"></span>Creators · ₹4 L</span>
+      <span class="xz-chip"><span aria-hidden="true" style="width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--xz-viz-5)"></span>Stores · ₹2 L</span>
+    </div>
+    <figure class="xz-gantt" data-xz-gantt data-today="2026-12-09" data-scale="week" style="width: 100%">
+      <figcaption>Winter care campaign by channel, December and January</figcaption>
+      <div style="display: grid; gap: var(--xz-space-2); overflow-x: auto">
+      <table class="xz-table">
+        <thead><tr><th data-key="task">Activity</th><th data-key="start">Start</th><th data-key="end">End</th><th data-key="progress">Done</th><th data-key="after">After</th><th data-key="owner">Owner</th></tr></thead>
+        <tbody>
+          <tr data-group="Instagram"><td>Teaser reels</td><td>2026-12-01</td><td>2026-12-07</td><td>100%</td><td></td><td>Tanvi</td></tr>
+          <tr data-group="Instagram"><td>Saffron night cream launch</td><td>2026-12-08</td><td>2026-12-28</td><td>35%</td><td>Teaser reels</td><td>Tanvi</td></tr>
+          <tr data-group="Search ads"><td>"Dry skin winter" keywords</td><td>2026-12-05</td><td>2027-01-15</td><td>20%</td><td></td><td>Arif</td></tr>
+          <tr data-group="Email and WhatsApp" data-status="warning"><td>Winter routine series, 4 emails</td><td>2026-12-10</td><td>2026-12-31</td><td>10%</td><td>Teaser reels</td><td>Neha</td></tr>
+          <tr data-group="Creators"><td>12 creators in Pune and Delhi</td><td>2026-12-12</td><td>2027-01-05</td><td>0%</td><td>Saffron night cream launch</td><td>Kabir</td></tr>
+          <tr data-group="Stores"><td>Counter displays, 40 chemists</td><td>2026-12-15</td><td>2027-01-15</td><td>0%</td><td></td><td>Rafiq</td></tr>
+          <tr data-group="Stores"><td>New year offer ends</td><td>2027-01-15</td><td></td><td></td><td>Counter displays, 40 chemists</td><td></td></tr>
+        </tbody>
+      </table>
+      </div>
+    </figure>
+  </div>
+</div>
+<!-- /section:campaign-planner -->
+
+<!-- section:campaign-list -->
+<div class="xz-container" style="padding-block: var(--xz-space-8)">
+  <div class="xz-stack xz-gap-5">
+    <div class="xz-page-header" style="margin: 0">
+      <div><h1 class="xz-page-header__title">Campaigns</h1><p class="xz-page-header__text">Ayurvedic skincare brand · FY 2026-27</p></div>
+      <div class="xz-page-header__actions"><button class="xz-btn xz-btn--primary" type="button"><i data-xz-icon="plus" data-size="sm"></i>New campaign</button></div>
+    </div>
+    <div class="xz-table-toolbar">
+      <div class="xz-table-filters">
+        <div role="group" aria-label="Status" class="xz-row xz-gap-1" data-xz-filter="#cl-table" data-xz-column="status">
+          <button type="button" class="xz-chip" aria-pressed="false" value="Running">Running</button>
+          <button type="button" class="xz-chip" aria-pressed="false" value="Planned">Planned</button>
+          <button type="button" class="xz-chip" aria-pressed="false" value="Ended">Ended</button>
+        </div>
+      </div>
+      <label class="xz-sr-only" for="cl-search">Search campaigns</label><input class="xz-input xz-input--sm" id="cl-search" type="search" placeholder="Search campaigns" style="width: 13rem">
+    </div>
+    <div class="xz-table-wrap">
+      <table class="xz-table" id="cl-table" data-xz-table data-xz-search="#cl-search">
+        <caption class="xz-sr-only">Campaigns with their budget, spend and results</caption>
+        <thead><tr><th data-xz-sort data-xz-fixed>Campaign</th><th data-xz-key="status">Status</th><th>Spent of budget</th><th data-xz-sort="number" class="xz-table__num">Orders</th><th data-xz-sort="number" class="xz-table__num">Cost an order</th><th data-xz-sort="number" class="xz-table__num">Return</th></tr></thead>
+        <tbody>
+          <tr><td class="xz-table__primary"><a class="xz-link" href="#mk-results">Winter care</a><div class="xz-small xz-text-muted">1 Dec to 15 Jan · Instagram, search, email, creators, stores</div></td><td><span class="xz-badge xz-badge--info">Running</span></td><td><div class="xz-stack xz-gap-1" style="min-width: 9rem"><span class="xz-small">₹7.2 L of ₹18 L</span><div class="xz-progress xz-progress--sm" style="--xz-progress: 40%" role="img" aria-label="40% spent"><div class="xz-progress__bar"></div></div></div></td><td class="xz-table__num" data-value="3420">3,420</td><td class="xz-table__num" data-value="211">₹211</td><td class="xz-table__num" data-value="3.4">3.4×</td></tr>
+          <tr><td class="xz-table__primary"><a class="xz-link" href="#mk-results">Diwali gift boxes</a><div class="xz-small xz-text-muted">10 Oct to 3 Nov · Instagram, marketplaces</div></td><td><span class="xz-badge">Ended</span></td><td><div class="xz-stack xz-gap-1" style="min-width: 9rem"><span class="xz-small">₹21.6 L of ₹22 L</span><div class="xz-progress xz-progress--success xz-progress--sm" style="--xz-progress: 98%" role="img" aria-label="98% spent"><div class="xz-progress__bar"></div></div></div></td><td class="xz-table__num" data-value="11840">11,840</td><td class="xz-table__num" data-value="182">₹182</td><td class="xz-table__num" data-value="4.8">4.8×</td></tr>
+          <tr><td class="xz-table__primary"><a class="xz-link" href="#mk-results">Monsoon hair care</a><div class="xz-small xz-text-muted">1 Jul to 31 Aug · search, creators</div></td><td><span class="xz-badge">Ended</span></td><td><div class="xz-stack xz-gap-1" style="min-width: 9rem"><span class="xz-small">₹9.8 L of ₹9 L</span><div class="xz-progress xz-progress--danger xz-progress--sm" style="--xz-progress: 100%" role="img" aria-label="Over budget by ₹80,000"><div class="xz-progress__bar"></div></div></div></td><td class="xz-table__num" data-value="2210">2,210</td><td class="xz-table__num" data-value="443">₹443</td><td class="xz-table__num" data-value="1.6">1.6×</td></tr>
+          <tr><td class="xz-table__primary"><a class="xz-link" href="#mk-results">Holi skin shield</a><div class="xz-small xz-text-muted">20 Feb to 15 Mar · Instagram, WhatsApp</div></td><td><span class="xz-badge xz-badge--accent">Planned</span></td><td><span class="xz-small xz-text-muted">₹6 L planned</span></td><td class="xz-table__num" data-value="0">–</td><td class="xz-table__num" data-value="0">–</td><td class="xz-table__num" data-value="0">–</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+<!-- /section:campaign-list -->
+
+<!-- section:campaign-results -->
+<div class="xz-container" style="padding-block: var(--xz-space-8)" id="mk-results">
+  <div class="xz-stack xz-gap-5">
+    <div class="xz-page-header" style="margin: 0">
+      <div><h1 class="xz-page-header__title">Diwali gift boxes: results</h1><p class="xz-page-header__text">Ayurvedic skincare brand · 10 October to 3 November</p></div>
+      <div class="xz-page-header__actions"><button class="xz-btn" type="button"><i data-xz-icon="download" data-size="sm"></i>Report as PDF</button></div>
+    </div>
+    <div class="xz-grid" style="gap: var(--xz-space-3)">
+      <div class="xz-stat xz-col-6 xz-col-md-3"><div class="xz-stat__label">Revenue</div><div class="xz-stat__value">₹1.04 Cr</div><div class="xz-stat__meta" style="color: var(--xz-success-text)">4.8× the spend</div></div>
+      <div class="xz-stat xz-col-6 xz-col-md-3"><div class="xz-stat__label">Orders</div><div class="xz-stat__value">11,840</div><div class="xz-stat__meta">₹878 average</div></div>
+      <div class="xz-stat xz-col-6 xz-col-md-3"><div class="xz-stat__label">New customers</div><div class="xz-stat__value">6,920</div><div class="xz-stat__meta">58% of orders · 28.4 lakh saw an ad</div></div>
+      <div class="xz-stat xz-col-6 xz-col-md-3"><div class="xz-stat__label">Cost an order</div><div class="xz-stat__value">₹182</div><div class="xz-stat__meta">aim was ₹220</div></div>
+    </div>
+    <div class="xz-grid" style="align-items: start">
+      <section class="xz-card xz-col-12 xz-col-lg-5" aria-labelledby="cr-funnel"><header class="xz-card__header"><h2 class="xz-card__title" id="cr-funnel">From visit to order</h2></header><div class="xz-card__body">
+        <figure class="xz-chart" data-xz-chart="funnel" style="--xz-chart-height: 15rem">
+          <figcaption class="xz-sr-only">People at each step, from visiting the shop to buying</figcaption>
+          <table><thead><tr><th>Step</th><th>People</th></tr></thead><tbody>
+            <tr><th scope="row">Visited the shop</th><td>186000</td></tr>
+            <tr><th scope="row">Looked at a gift box</th><td>84200</td></tr>
+            <tr><th scope="row">Added to basket</th><td>31400</td></tr>
+            <tr><th scope="row">Started to pay</th><td>16900</td></tr>
+            <tr><th scope="row">Bought</th><td>11840</td></tr>
+          </tbody></table>
+        </figure>
+      </div></section>
+      <section class="xz-card xz-col-12 xz-col-lg-7" aria-labelledby="cr-channel"><header class="xz-card__header"><h2 class="xz-card__title" id="cr-channel">Spend and revenue by channel</h2></header><div class="xz-card__body">
+        <figure class="xz-chart" data-xz-chart="bar" data-xz-chart-format="inr-compact" style="--xz-chart-height: 15rem">
+          <figcaption class="xz-sr-only">Spend and revenue by channel</figcaption>
+          <table><thead><tr><th>Channel</th><th>Spend</th><th>Revenue</th></tr></thead><tbody>
+            <tr><th scope="row">Instagram</th><td>820000</td><td>3610000</td></tr>
+            <tr><th scope="row">Marketplaces</th><td>690000</td><td>3940000</td></tr>
+            <tr><th scope="row">Search ads</th><td>380000</td><td>1520000</td></tr>
+            <tr><th scope="row">WhatsApp</th><td>90000</td><td>870000</td></tr>
+            <tr><th scope="row">Creators</th><td>180000</td><td>460000</td></tr>
+          </tbody></table>
+        </figure>
+      </div></section>
+    </div>
+    <section class="xz-card" aria-labelledby="cr-best"><header class="xz-card__header"><h2 class="xz-card__title" id="cr-best">What worked best</h2></header><div class="xz-card__body">
+      <ol class="xz-stack xz-gap-3" style="margin: 0; padding-inline-start: var(--xz-space-5)">
+        <li><strong>Reel: "Ubtan in 60 seconds"</strong> <span class="xz-text-muted xz-small">· Instagram · 1.2 million views, ₹9.4 lakh in orders</span></li>
+        <li><strong>WhatsApp: "Your gift box is ready to send"</strong> <span class="xz-text-muted xz-small">· 41% opened the link, 9.6% bought</span></li>
+        <li><strong>Gift box with a handwritten card</strong> <span class="xz-text-muted xz-small">· the best seller, 4,180 boxes</span></li>
+      </ol>
+    </div></section>
+  </div>
+</div>
+<!-- /section:campaign-results -->
+
+<!-- section:email-composer -->
+<div class="xz-container" style="padding-block: var(--xz-space-8)">
+  <form class="xz-stack xz-gap-5" action="#" method="post">
+    <div class="xz-page-header" style="margin: 0">
+      <div><h1 class="xz-page-header__title">New email</h1><p class="xz-page-header__text">Travel company · to "Booked a hill trip before" · 18,420 people</p></div>
+      <div class="xz-page-header__actions"><button class="xz-btn" type="button"><i data-xz-icon="send" data-size="sm"></i>Send a test</button><button class="xz-btn xz-btn--primary" type="submit">Schedule</button></div>
+    </div>
+    <div class="xz-grid" style="align-items: start">
+      <div class="xz-stack xz-gap-4 xz-col-12 xz-col-lg-7">
+        <div class="xz-field"><label class="xz-label" for="ec-subject">Subject</label><input class="xz-input" id="ec-subject" name="subject" value="Snow in Gulmarg this weekend: 3 nights from ₹18,900" aria-describedby="ec-subject-hint"><p class="xz-help" id="ec-subject-hint">52 characters. Phones show about 40.</p></div>
+        <div class="xz-field"><label class="xz-label" for="ec-preheader">Preview text</label><input class="xz-input" id="ec-preheader" name="preheader" value="Flights from Delhi and Mumbai, a heated cottage and a ski lesson."></div>
+        <div class="xz-field"><span class="xz-label" id="ec-body-label">Message</span>
+          <div class="xz-editor" data-xz-editor>
+            <div class="xz-editor__toolbar" role="toolbar" aria-label="Formatting">
+              <button class="xz-btn xz-btn--ghost xz-btn--icon xz-btn--sm" type="button" data-xz-cmd="bold" aria-pressed="false" aria-label="Bold"><i data-xz-icon="bold" data-size="sm"></i></button>
+              <button class="xz-btn xz-btn--ghost xz-btn--icon xz-btn--sm" type="button" data-xz-cmd="italic" aria-pressed="false" aria-label="Italic"><i data-xz-icon="italic" data-size="sm"></i></button>
+              <span class="xz-editor__sep" role="separator"></span>
+              <button class="xz-btn xz-btn--ghost xz-btn--icon xz-btn--sm" type="button" data-xz-cmd="h3" aria-pressed="false" aria-label="Heading"><i data-xz-icon="heading" data-size="sm"></i></button>
+              <button class="xz-btn xz-btn--ghost xz-btn--icon xz-btn--sm" type="button" data-xz-cmd="insertUnorderedList" aria-pressed="false" aria-label="Bulleted list"><i data-xz-icon="list" data-size="sm"></i></button>
+              <button class="xz-btn xz-btn--ghost xz-btn--icon xz-btn--sm" type="button" data-xz-cmd="link" aria-label="Add a link"><i data-xz-icon="link" data-size="sm"></i></button>
+            </div>
+            <div class="xz-editor__content" contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="ec-body-label"></div>
+            <textarea name="body" hidden>&lt;p&gt;Hello {first name},&lt;/p&gt;&lt;p&gt;Gulmarg had its first proper snow on Thursday. We have &lt;b&gt;24 cottages&lt;/b&gt; left for the next three weekends.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Return flights from Delhi or Mumbai&lt;/li&gt;&lt;li&gt;3 nights in a heated cottage, breakfast and dinner&lt;/li&gt;&lt;li&gt;A two-hour ski lesson&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;From ₹18,900 a person, pay 25% now.&lt;/p&gt;</textarea>
+          </div>
+        </div>
+        <fieldset class="xz-field" style="border: 0; margin: 0; padding: 0"><legend class="xz-label">Send</legend>
+          <div class="xz-segmented"><label><input type="radio" name="when" value="now"><span>Now</span></label><label><input type="radio" name="when" value="later" checked><span>Later</span></label><label><input type="radio" name="when" value="best"><span>Best time for each person</span></label></div>
+        </fieldset>
+        <div class="xz-grid" style="gap: var(--xz-space-4)">
+          <div class="xz-field xz-col-6"><label class="xz-label" for="ec-date">Date</label><input class="xz-input" id="ec-date" type="date" name="date" value="2026-12-10"></div>
+          <div class="xz-field xz-col-6"><label class="xz-label" for="ec-time">Time</label><input class="xz-input" id="ec-time" type="time" name="time" value="19:30"></div>
+        </div>
+      </div>
+      <section class="xz-col-12 xz-col-lg-5" aria-labelledby="ec-preview-title">
+        <h2 class="xz-sr-only" id="ec-preview-title">Preview</h2>
+        <div class="xz-tabs xz-tabs--boxed" data-xz-tabs>
+          <div class="xz-tabs__list" aria-label="Preview on">
+            <button class="xz-tabs__tab" aria-selected="true"><i data-xz-icon="monitor" data-size="sm"></i>Desktop</button>
+            <button class="xz-tabs__tab"><i data-xz-icon="smartphone" data-size="sm"></i>Phone</button>
+          </div>
+          <div class="xz-tabs__panel">
+            <div class="xz-card"><div class="xz-card__body xz-stack xz-gap-3">
+              <p class="xz-small xz-text-muted" style="margin: 0">From: Hill Trails &lt;trips@example.com&gt;</p>
+              <p style="margin: 0"><strong>Snow in Gulmarg this weekend: 3 nights from ₹18,900</strong></p>
+              <div style="height: 7rem; border-radius: var(--xz-radius-control); background: linear-gradient(135deg, var(--xz-info-soft), var(--xz-accent-soft))" role="img" aria-label="Picture of snow on pine trees"></div>
+              <p style="margin: 0">Hello Priya,</p>
+              <p style="margin: 0" class="xz-small">Gulmarg had its first proper snow on Thursday. We have <b>24 cottages</b> left for the next three weekends.</p>
+              <a class="xz-btn xz-btn--primary" href="#ec-subject" style="align-self: flex-start">See the dates</a>
+            </div></div>
+          </div>
+          <div class="xz-tabs__panel">
+            <div class="xz-card" style="max-width: 20rem; margin-inline: auto; border-radius: var(--xz-radius-lg)"><div class="xz-card__body xz-stack xz-gap-2">
+              <p class="xz-small" style="margin: 0"><strong>Hill Trails</strong> <span class="xz-text-muted">7:30 pm</span></p>
+              <p class="xz-small" style="margin: 0"><strong>Snow in Gulmarg this weekend: 3 nig…</strong></p>
+              <p class="xz-small xz-text-muted" style="margin: 0">Flights from Delhi and Mumbai, a heated cottage and…</p>
+              <div style="height: 5rem; border-radius: var(--xz-radius-control); background: linear-gradient(135deg, var(--xz-info-soft), var(--xz-accent-soft))" role="img" aria-label="Picture of snow on pine trees"></div>
+              <a class="xz-btn xz-btn--primary xz-btn--block" href="#ec-subject">See the dates</a>
+            </div></div>
+          </div>
+        </div>
+        <ul class="xz-stack xz-gap-2 xz-small" style="margin: var(--xz-space-4) 0 0; padding: 0; list-style: none">
+          <li class="xz-row xz-gap-2"><span style="display: inline-flex; color: var(--xz-success-text)"><i data-xz-icon="circle-check" data-size="sm"></i></span><span class="xz-sr-only">Fine: </span>Every link works</li>
+          <li class="xz-row xz-gap-2"><span style="display: inline-flex; color: var(--xz-success-text)"><i data-xz-icon="circle-check" data-size="sm"></i></span><span class="xz-sr-only">Fine: </span>Unsubscribe link at the foot</li>
+          <li class="xz-row xz-gap-2"><span style="display: inline-flex; color: var(--xz-warning-text)"><i data-xz-icon="circle-alert" data-size="sm"></i></span><span class="xz-sr-only">To check: </span>The subject is cut short on phones</li>
+        </ul>
+      </section>
+    </div>
+  </form>
+</div>
+<!-- /section:email-composer -->
+
+<!-- section:audience-segments -->
+<div class="xz-container" style="padding-block: var(--xz-space-8)">
+  <form class="xz-stack xz-gap-5" action="#" method="post">
+    <div class="xz-page-header" style="margin: 0">
+      <div><h1 class="xz-page-header__title">Audience</h1><p class="xz-page-header__text">Online bookshop · who gets the regional fiction mailer</p></div>
+      <div class="xz-page-header__actions"><button class="xz-btn" type="button">Save as a new segment</button><button class="xz-btn xz-btn--primary" type="submit">Use this audience</button></div>
+    </div>
+    <div class="xz-grid" style="align-items: start">
+      <div class="xz-col-12 xz-col-lg-8">
+        <div class="xz-rules" data-xz-rules aria-label="Who is in the audience">
+          <article class="xz-rule" data-id="regional-readers" data-subject="Customers" aria-labelledby="as-rule">
+            <header class="xz-rule__head"><h2 class="xz-rule__title" id="as-rule">Regional fiction readers</h2></header>
+            <p class="xz-rule__summary"></p>
+            <fieldset class="xz-rule__if"><legend>If</legend>
+              <p class="xz-rule__join">Match <select class="xz-select xz-select--sm" data-xz-rule-join aria-label="Match all or any condition"><option value="all">all</option><option value="any">any</option></select> of these</p>
+              <ol class="xz-rule__rows">
+                <li><select class="xz-select" name="field"><option value="lang" data-values="Marathi|Bengali|Tamil|Malayalam|Kannada">language they read</option><option value="orders" data-type="number">orders this year</option><option value="last" data-type="date">last order</option><option value="city">city</option></select><select class="xz-select" name="op"><option value="is">is</option><option value="not">is not</option><option value="gt" data-types="number date">is more than</option><option value="lt" data-types="number date">is less than</option></select><select class="xz-select xz-rule__value" name="value"><option>Marathi</option><option selected>Bengali</option><option>Tamil</option><option>Malayalam</option><option>Kannada</option></select><button class="xz-btn xz-btn--ghost xz-btn--icon xz-btn--sm" type="button" data-xz-rule-remove aria-label="Remove"><i data-xz-icon="x" data-size="sm"></i></button></li>
+                <li><select class="xz-select" name="field"><option value="lang" data-values="Marathi|Bengali|Tamil|Malayalam|Kannada">language they read</option><option value="orders" data-type="number" selected>orders this year</option><option value="last" data-type="date">last order</option><option value="city">city</option></select><select class="xz-select" name="op"><option value="is">is</option><option value="not">is not</option><option value="gt" data-types="number date" selected>is more than</option><option value="lt" data-types="number date">is less than</option></select><input class="xz-input xz-rule__value" name="value" type="number" value="2"><button class="xz-btn xz-btn--ghost xz-btn--icon xz-btn--sm" type="button" data-xz-rule-remove aria-label="Remove"><i data-xz-icon="x" data-size="sm"></i></button></li>
+              </ol>
+              <button class="xz-btn xz-btn--ghost xz-btn--sm" type="button" data-xz-rule-add><i data-xz-icon="plus" data-size="sm"></i>Add a condition</button>
+            </fieldset>
+          </article>
+        </div>
+      </div>
+      <aside class="xz-stack xz-gap-4 xz-col-12 xz-col-lg-4">
+        <section class="xz-card" aria-labelledby="as-size"><div class="xz-card__body xz-stack xz-gap-3">
+          <h2 id="as-size" style="margin: 0; font-size: var(--xz-font-size-md)">Size</h2>
+          <p class="xz-row xz-gap-2" style="margin: 0; align-items: baseline"><span class="xz-h3" style="margin: 0">14,280</span><span class="xz-small xz-text-muted">customers</span></p>
+          <div class="xz-progress xz-progress--sm" style="--xz-progress: 9%" role="img" aria-label="9% of all 1,58,600 customers"><div class="xz-progress__bar"></div></div>
+          <p class="xz-small xz-text-muted" style="margin: 0">9% of all customers. 11,920 can get email and 9,410 WhatsApp.</p>
+        </div></section>
+        <section class="xz-card" aria-labelledby="as-where"><div class="xz-card__body xz-stack xz-gap-3">
+          <h2 id="as-where" style="margin: 0; font-size: var(--xz-font-size-md)">Where they are</h2>
+          <ul class="xz-stack xz-gap-2 xz-small" style="margin: 0; padding: 0; list-style: none">
+            <li class="xz-row xz-row--between"><span>Kolkata</span><span>8,940</span></li>
+            <li class="xz-row xz-row--between"><span>Bengaluru</span><span>1,620</span></li>
+            <li class="xz-row xz-row--between"><span>Delhi NCR</span><span>1,410</span></li>
+            <li class="xz-row xz-row--between"><span>Elsewhere</span><span>2,310</span></li>
+          </ul>
+        </div></section>
+      </aside>
+    </div>
+  </form>
+</div>
+<!-- /section:audience-segments -->
+
+<!-- section:media-plan -->
+<div class="xz-container" style="padding-block: var(--xz-space-8)">
+  <form class="xz-stack xz-gap-5" action="#" method="post">
+    <div class="xz-page-header" style="margin: 0">
+      <div><h1 class="xz-page-header__title">Media plan</h1><p class="xz-page-header__text">Two-wheeler dealer group, Jaipur · new scooter launch · 5 weeks from 4 January · in ₹ lakh</p></div>
+      <div class="xz-page-header__actions"><button class="xz-btn" type="button" data-xz-timesheet-copy="#mp-table"><i data-xz-icon="copy" data-size="sm"></i>Fill from the last launch</button><button class="xz-btn xz-btn--primary" type="submit">Send for sign-off</button></div>
+    </div>
+    <div class="xz-card"><div class="xz-card__body xz-stack xz-gap-2">
+      <div class="xz-row xz-row--between"><span class="xz-text-muted xz-small">Planned, against ₹40 lakh from the maker and the group</span><strong class="xz-timesheet__week"></strong></div>
+      <span class="xz-timesheet-meter"></span>
+    </div></div>
+    <div class="xz-table-wrap"><table class="xz-table xz-timesheet" id="mp-table" data-xz-timesheet="decimal" data-week="40" data-day-max="100" aria-label="Media budget by channel and week, in lakh rupees">
+      <thead><tr><th scope="col">Channel</th><th scope="col">Week 1 <small>4 Jan</small></th><th scope="col">Week 2 <small>11 Jan</small></th><th scope="col">Week 3 <small>18 Jan</small></th><th scope="col">Week 4 <small>25 Jan</small></th><th scope="col">Week 5 <small>1 Feb</small></th><th scope="col">Total</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><span class="xz-timesheet__project" style="--_c: var(--xz-viz-1)">Newspaper</span><small>Hindi daily, Jaipur edition</small></th><td><input class="xz-timesheet__cell" name="m[paper][]" value="4.5" data-last="4"></td><td><input class="xz-timesheet__cell" name="m[paper][]" value="2" data-last="2"></td><td><input class="xz-timesheet__cell" name="m[paper][]" data-last="1.5"></td><td><input class="xz-timesheet__cell" name="m[paper][]" data-last="1.5"></td><td><input class="xz-timesheet__cell" name="m[paper][]" value="1.5" data-last="1"></td><td class="xz-timesheet__total"></td></tr>
+        <tr><th scope="row"><span class="xz-timesheet__project" style="--_c: var(--xz-viz-2)">FM radio</span><small>Morning and evening drive</small></th><td><input class="xz-timesheet__cell" name="m[radio][]" value="1.8" data-last="1.5"></td><td><input class="xz-timesheet__cell" name="m[radio][]" value="1.8" data-last="1.5"></td><td><input class="xz-timesheet__cell" name="m[radio][]" value="1.2" data-last="1"></td><td><input class="xz-timesheet__cell" name="m[radio][]" value="1.2" data-last="1"></td><td><input class="xz-timesheet__cell" name="m[radio][]" data-last="1"></td><td class="xz-timesheet__total"></td></tr>
+        <tr><th scope="row"><span class="xz-timesheet__project" style="--_c: var(--xz-viz-3)">Social and video</span><small>Reels, short video</small></th><td><input class="xz-timesheet__cell" name="m[social][]" value="2.5" data-last="2"></td><td><input class="xz-timesheet__cell" name="m[social][]" value="2.5" data-last="2"></td><td><input class="xz-timesheet__cell" name="m[social][]" value="2" data-last="2"></td><td><input class="xz-timesheet__cell" name="m[social][]" value="2" data-last="1.5"></td><td><input class="xz-timesheet__cell" name="m[social][]" value="1.5" data-last="1.5"></td><td class="xz-timesheet__total"></td></tr>
+        <tr><th scope="row"><span class="xz-timesheet__project" style="--_c: var(--xz-viz-4)">Hoardings</span><small>Tonk Road, MI Road, Sikar Road</small></th><td><input class="xz-timesheet__cell" name="m[ooh][]" value="3" data-last="3"></td><td><input class="xz-timesheet__cell" name="m[ooh][]" value="3" data-last="3"></td><td><input class="xz-timesheet__cell" name="m[ooh][]" value="3" data-last="3"></td><td><input class="xz-timesheet__cell" name="m[ooh][]" data-last="0"></td><td><input class="xz-timesheet__cell" name="m[ooh][]" data-last="0"></td><td class="xz-timesheet__total"></td></tr>
+        <tr><th scope="row"><span class="xz-timesheet__project" style="--_c: var(--xz-viz-5)">Test-ride camps</span><small>Colleges and markets</small></th><td><input class="xz-timesheet__cell" name="m[camps][]"></td><td><input class="xz-timesheet__cell" name="m[camps][]" value="1" data-last="1"></td><td><input class="xz-timesheet__cell" name="m[camps][]" value="1" data-last="1"></td><td><input class="xz-timesheet__cell" name="m[camps][]" value="1" data-last="1"></td><td><input class="xz-timesheet__cell" name="m[camps][]" value="1" data-last="1"></td><td class="xz-timesheet__total"></td></tr>
+      </tbody>
+      <tfoot><tr><th scope="row">Week</th><td data-day="0"></td><td data-day="1"></td><td data-day="2"></td><td data-day="3"></td><td data-day="4"></td><td class="xz-timesheet__week"></td></tr></tfoot>
+    </table></div>
+    <p class="xz-small xz-text-muted" style="margin: 0">Heavy in the first two weeks while bookings open; hoardings stay up for three weeks, the shortest the agency rents.</p>
+  </form>
+</div>
+<!-- /section:media-plan -->
+
+<!-- section:marketing-calendar -->
+<div class="xz-container" style="padding-block: var(--xz-space-8)">
+  <div class="xz-stack xz-gap-5">
+    <div class="xz-page-header" style="margin: 0">
+      <div><h1 class="xz-page-header__title">Marketing calendar</h1><p class="xz-page-header__text">Café chain, Chennai and Coimbatore · December</p></div>
+      <div class="xz-page-header__actions"><button class="xz-btn xz-btn--primary" type="button"><i data-xz-icon="plus" data-size="sm"></i>Add to the calendar</button></div>
+    </div>
+    <ul class="xz-row xz-gap-4" style="margin: 0; padding: 0; list-style: none; flex-wrap: wrap" aria-label="Channels by colour">
+      <li class="xz-row xz-gap-2 xz-small"><span aria-hidden="true" style="width: 0.625rem; height: 0.625rem; border-radius: 50%; background: var(--xz-viz-1)"></span>Instagram</li>
+      <li class="xz-row xz-gap-2 xz-small"><span aria-hidden="true" style="width: 0.625rem; height: 0.625rem; border-radius: 50%; background: var(--xz-viz-2)"></span>Email</li>
+      <li class="xz-row xz-gap-2 xz-small"><span aria-hidden="true" style="width: 0.625rem; height: 0.625rem; border-radius: 50%; background: var(--xz-viz-3)"></span>In the cafés</li>
+      <li class="xz-row xz-gap-2 xz-small"><span aria-hidden="true" style="width: 0.625rem; height: 0.625rem; border-radius: 50%; background: var(--xz-viz-4)"></span>Delivery apps</li>
+      <li class="xz-row xz-gap-2 xz-small"><span aria-hidden="true" style="width: 0.625rem; height: 0.625rem; border-radius: 50%; background: var(--xz-viz-5)"></span>Events</li>
+    </ul>
+    <section class="xz-calendar-view" data-xz-calendar data-xz-month="2026-12" aria-label="December marketing">
+      <ol class="xz-calendar-view__events">
+        <li data-date="2026-12-01" data-time="09:00" data-color="viz-3">Filter coffee of the month: Chikmagalur estate</li>
+        <li data-date="2026-12-04" data-time="18:00" data-color="viz-1">Reel: how we roast, Instagram</li>
+        <li data-date="2026-12-06" data-time="10:00" data-color="viz-2">Email: Margazhi music season menu</li>
+        <li data-date="2026-12-10" data-time="11:00" data-color="viz-4">Delivery apps: 20% off after 9 pm</li>
+        <li data-date="2026-12-13" data-time="17:00" data-color="viz-5">Live veena evening, Mylapore café</li>
+        <li data-date="2026-12-16" data-time="09:00" data-color="viz-3">Christmas plum cake on the counters</li>
+        <li data-date="2026-12-18" data-time="18:00" data-color="viz-1">Creator visit: two food writers, Coimbatore</li>
+        <li data-date="2026-12-20" data-time="10:00" data-color="viz-2">Email: gift cards for the holidays</li>
+        <li data-date="2026-12-24" data-time="19:00" data-color="viz-5">Carol night, Besant Nagar café</li>
+        <li data-date="2026-12-31" data-time="20:00" data-color="viz-4">New year's eve late delivery</li>
+      </ol>
+    </section>
+  </div>
+</div>
+<!-- /section:marketing-calendar -->
+
+</body>
+</html>

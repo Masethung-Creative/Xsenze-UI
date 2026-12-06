@@ -5,7 +5,8 @@
 // an ol.xz-rule__rows of actions, each li with an action and an optional value. Without the script it is a plain form.
 // With it: buttons with data-xz-rule-add add a row (from a <template> in the fieldset, or a copy of the first row
 // emptied), data-xz-rule-remove takes one away, .xz-rule__summary says the whole rule in one sentence, and a rule
-// switched off is dimmed and says so. A field option may carry data-type (number, date or text, the value box's
+// switched off is dimmed and says so. A rule with only an If is a filter (an audience, a saved search), and its
+// sentence reads "Customers where …", from data-subject on the rule. A field option may carry data-type (number, date or text, the value box's
 // type) or data-values="A|B|C" (the value becomes a choice); an operator option with data-types="number date" is
 // offered only for those fields. A <template class="xz-rules__tpl"> and a [data-xz-rules-add] button add a rule.
 // Event `xz:rule` with { id, change, rule } after each change. API: el.xzRules.read(), .summary(id).
@@ -129,6 +130,11 @@ export function initRules(root) {
         .filter(Boolean);
       const lower = (s) => s.charAt(0).toLowerCase() + s.slice(1);
       const list = (a, w) => (a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} ${w} ${a[a.length - 1]}`);
+      // a rule with no When and no Then is a filter, such as an audience: "Customers where …"
+      if (!$('.xz-rule__when', rule) && !$('.xz-rule__then', rule)) {
+        const who = rule.dataset.subject || 'Everyone';
+        return ifs.length ? `${who} where ${list(ifs.map(lower), joinOf(rule) === 'any' ? 'or' : 'and')}.` : `${who}.`;
+      }
       let s = when ? `When ${lower(when)}` : 'When something happens';
       if (ifs.length) s += `, if ${list(ifs.map(lower), joinOf(rule) === 'any' ? 'or' : 'and')}`;
       s += thens.length ? `, then ${list(thens.map(lower), 'and')}.` : ', nothing happens yet.';

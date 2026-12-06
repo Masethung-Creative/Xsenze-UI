@@ -656,6 +656,27 @@ The same parts are JSON files in the registry (https://cdn.jsdelivr.net/gh/Maset
 - [Code workspace](https://xsenze-ui.vercel.app/docs/screens/code-workspace.md): A small project for crop prices at mandis: the files in a tree, the open file with line numbers and the line in question marked, and the test output under it.
 - [Release notes](https://xsenze-ui.vercel.app/docs/screens/release-notes.md): A grocery app's new version: what people can do now, what got better and what was fixed, a note for stores, how far the release has gone out, and the version each environment runs.
 
+### Finance and operations
+
+- [Spend overview](https://xsenze-ui.vercel.app/docs/screens/spend-overview.md): Spend for a group of cloud kitchens: the quarter's numbers, each category against its budget, and the months so far with the rest of the year forecast as a dashed stretch.
+- [Budget plan](https://xsenze-ui.vercel.app/docs/screens/budget-plan.md): Six months of a milk co-operative's budget in lakh: lines down the side, months across, totals for each line and month worked out as you type, a bar against the whole, and a button that fills the gaps from last year.
+- [Expenses](https://xsenze-ui.vercel.app/docs/screens/expenses.md): Claims from a trucking company's drivers: filter by status and kind, search, tick several to approve or send them back, and see the note on a claim that came back.
+- [Inventory](https://xsenze-ui.vercel.app/docs/screens/inventory.md): A medicine distributor's warehouse: stock against the reorder level, items running low or near their expiry, a reorder button on each, and the day's stock moves.
+- [Purchase order](https://xsenze-ui.vercel.app/docs/screens/purchase-order.md): A resort's order for linen from a mill in another state, so the tax is IGST: the order itself, who approves it in turn, and how much of the budget it uses.
+- [Vendors](https://xsenze-ui.vercel.app/docs/screens/vendors.md): A construction company's suppliers: what each supplies, its rating, the year's spend, and when its contract ends, with renewals due soon marked.
+- [Vendor profile](https://xsenze-ui.vercel.app/docs/screens/vendor-profile.md): One supplier: on-time deliveries, rejected goods, the year's spend and credit terms, its contracts and the one ending soon, recent orders, contact and bank details, and documents with their expiry.
+- [Compliance checklist](https://xsenze-ui.vercel.app/docs/screens/compliance.md): A spice unit's controls for food safety, labour and tax: each with its status, owner, due date and the evidence on file, and a place to drop new evidence.
+
+### Marketing
+
+- [Campaign planner](https://xsenze-ui.vercel.app/docs/screens/campaign-planner.md): A skincare brand's winter campaign: each channel's activities along the weeks, what waits on what, how far each has gone and today's line, with the budget by channel above.
+- [Campaign list](https://xsenze-ui.vercel.app/docs/screens/campaign-list.md): Every campaign of the year with its status, what it has spent of its budget, orders, cost an order and return, sorted by any number.
+- [Campaign results](https://xsenze-ui.vercel.app/docs/screens/campaign-results.md): How a festival campaign did: four numbers, the funnel from a visit to an order, spend and revenue by channel, and the posts and messages that worked best.
+- [Email composer](https://xsenze-ui.vercel.app/docs/screens/email-composer.md): A travel company's mailer: subject and preview text, the message in a rich text editor, a preview as it looks on a desktop and on a phone, checks before sending, a test send and a schedule.
+- [Audience segments](https://xsenze-ui.vercel.app/docs/screens/audience-segments.md): An online bookshop choosing who gets a mailer: conditions joined by all or any, read back as a sentence, with the size of the audience and where they live at the side.
+- [Media plan](https://xsenze-ui.vercel.app/docs/screens/media-plan.md): A two-wheeler dealer's launch: channels down the side, weeks across, amounts in lakh with totals for each channel and week, a bar against the money there is, and a fill from the last launch.
+- [Marketing calendar](https://xsenze-ui.vercel.app/docs/screens/marketing-calendar.md): A café chain's month: posts, emails, offers and events on a calendar, each channel in its own colour with a key above.
+
 ### Settings and admin
 
 - [Settings](https://xsenze-ui.vercel.app/docs/screens/settings.md): A whole settings page in two columns of panels, with one save bar at the foot and a confirm before anything is deleted.

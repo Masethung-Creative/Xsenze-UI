@@ -45,6 +45,8 @@ export default {
     'effects/fan', 'effects/slices', 'effects/drift', 'effects/orbit', 'effects/rise-depth', 'effects/picture-trail', 'effects/cursor-label',
     'effects/progress-line', 'effects/read-along', 'effects/unveil', 'effects/stacked-cards', 'effects/scroll-story', 'effects/side-scroll', 'effects/sound',
     'effects/announce', 'effects/link-preview', 'effects/dock', 'effects/ring-timeline', 'effects/globe', 'effects/state-map',
+    'screens/spend-overview', 'screens/budget-plan', 'screens/expenses', 'screens/inventory', 'screens/purchase-order', 'screens/vendors', 'screens/vendor-profile', 'screens/compliance',
+    'screens/campaign-planner', 'screens/campaign-list', 'screens/campaign-results', 'screens/email-composer', 'screens/audience-segments', 'screens/media-plan', 'screens/marketing-calendar',
     'components/log-viewer', 'components/diff-view', 'components/pipeline', 'components/sla-timer', 'screens/ticket-queue', 'screens/ticket-detail', 'screens/incident', 'screens/test-run', 'screens/code-workspace', 'screens/release-notes',
     'components/rule-builder', 'components/process-editor', 'screens/workflow-settings', 'screens/template-picker', 'screens/change-request',
     'components/import-mapper', 'components/widget-dashboard', 'screens/data-connectors', 'screens/custom-dashboard', 'screens/report-builder',

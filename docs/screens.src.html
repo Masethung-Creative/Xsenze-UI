@@ -34,7 +34,7 @@
 <header class="doc-hero">
   <p class="xz-overline">App screens</p>
   <h1 class="xz-h1">Screens and pieces for an app</h1>
-  <p class="xz-lead">Sign-in, AI assistant screens, the app shell, app basics, data, workflows, projects, people and time, working together, engineering and IT, settings and admin, learning, and phone screens, each live. Use a whole screen as it is, or take one piece into your own app.</p>
+  <p class="xz-lead">Sign-in, AI assistant screens, the app shell, app basics, data, workflows, projects, people and time, working together, engineering and IT, finance and operations, marketing, settings and admin, learning, and phone screens, each live. Use a whole screen as it is, or take one piece into your own app.</p>
 </header>
 
 <!-- ================= FAMILY: SIGN IN AND ACCOUNTS ================= -->
@@ -613,6 +613,145 @@
   <div class="doc-viewer" data-doc-viewer="fragment" data-template="../templates/screens/engineering.html" data-section="release-notes" data-title="Release notes"></div>
   <p class="doc-built"><strong>Built from</strong> <a class="xz-link" href="components/pipeline.html">pipeline and environments</a>, <a class="xz-link" href="components/badges.html">badges</a>, <a class="xz-link" href="components/alerts.html">alert</a>.</p>
   <p>From the <a class="xz-link" href="../templates/screens/engineering.html">screen library</a>. It needs the <a class="xz-link" href="components/pipeline.html">work file</a>.</p>
+</section>
+
+<!-- ================= FAMILY: FINANCE AND OPERATIONS ================= -->
+<p class="doc-family-label" id="family-finance">Finance and operations</p>
+<!-- ================= SPEND OVERVIEW ================= -->
+<section class="doc-section" id="spend-overview">
+  <h2>Spend overview</h2>
+  <p>Spend for a group of cloud kitchens: the quarter's numbers, each category against its budget, and the months so far with the rest of the year forecast as a dashed stretch.</p>
+  <div class="doc-viewer" data-doc-viewer="fragment" data-template="../templates/screens/finance.html" data-section="spend-overview" data-title="Spend overview"></div>
+  <p class="doc-built"><strong>Built from</strong> <a class="xz-link" href="components/charts.html#charts--forecast-and-target">charts with budget and forecast</a>, <a class="xz-link" href="components/cards.html#cards--stat-or-kpi">stat cards</a>, <a class="xz-link" href="components/loading.html#loading--progress-bar">progress bars</a>.</p>
+  <p>From the <a class="xz-link" href="../templates/screens/finance.html">screen library</a>. It needs the <a class="xz-link" href="components/charts.html">charts file</a>.</p>
+</section>
+
+<!-- ================= BUDGET PLAN ================= -->
+<section class="doc-section" id="budget-plan">
+  <h2>Budget plan</h2>
+  <p>Six months of a milk co-operative's budget in lakh: lines down the side, months across, totals for each line and month worked out as you type, a bar against the whole, and a button that fills the gaps from last year.</p>
+  <div class="doc-viewer" data-doc-viewer="fragment" data-template="../templates/screens/finance.html" data-section="budget-plan" data-title="Budget plan"></div>
+  <p class="doc-built"><strong>Built from</strong> <a class="xz-link" href="components/timesheet.html">timesheet grid</a> with amounts in place of hours.</p>
+  <p>From the <a class="xz-link" href="../templates/screens/finance.html">screen library</a>. It needs the <a class="xz-link" href="components/timesheet.html">work file</a>.</p>
+</section>
+
+<!-- ================= EXPENSES ================= -->
+<section class="doc-section" id="expenses">
+  <h2>Expenses</h2>
+  <p>Claims from a trucking company's drivers: filter by status and kind, search, tick several to approve or send them back, and see the note on a claim that came back.</p>
+  <div class="doc-viewer" data-doc-viewer="fragment" data-template="../templates/screens/finance.html" data-section="expenses" data-title="Expenses"></div>
+  <p class="doc-built"><strong>Built from</strong> <a class="xz-link" href="components/table.html#table--selection-filters-columns-and-export">table with selection</a>, <a class="xz-link" href="components/badges.html">badges</a>.</p>
+  <p>From the <a class="xz-link" href="../templates/screens/finance.html">screen library</a>. It needs the main file only.</p>
+</section>
+
+<!-- ================= INVENTORY ================= -->
+<section class="doc-section" id="inventory">
+  <h2>Inventory</h2>
+  <p>A medicine distributor's warehouse: stock against the reorder level, items running low or near their expiry, a reorder button on each, and the day's stock moves.</p>
+  <div class="doc-viewer" data-doc-viewer="fragment" data-template="../templates/screens/finance.html" data-section="inventory" data-title="Inventory"></div>
+  <p class="doc-built"><strong>Built from</strong> <a class="xz-link" href="components/table.html">table</a>, <a class="xz-link" href="components/loading.html#loading--progress-bar">progress bars</a>, <a class="xz-link" href="components/timeline.html">timeline</a>.</p>
+  <p>From the <a class="xz-link" href="../templates/screens/finance.html">screen library</a>. It needs the main file only.</p>
+</section>
+
+<!-- ================= PURCHASE ORDER ================= -->
+<section class="doc-section" id="purchase-order">
+  <h2>Purchase order</h2>
+  <p>A resort's order for linen from a mill in another state, so the tax is IGST: the order itself, who approves it in turn, and how much of the budget it uses.</p>
+  <div class="doc-viewer" data-doc-viewer="fragment" data-template="../templates/screens/finance.html" data-section="purchase-order" data-title="Purchase order"></div>
+  <p class="doc-built"><strong>Built from</strong> <a class="xz-link" href="components/invoice.html">GST invoice</a>, <a class="xz-link" href="components/approval-chain.html">approval chain</a>, <a class="xz-link" href="components/loading.html#loading--progress-bar">progress bar</a>.</p>
+  <p>From the <a class="xz-link" href="../templates/screens/finance.html">screen library</a>. It needs the <a class="xz-link" href="components/invoice.html">India file</a> and the <a class="xz-link" href="components/approval-chain.html">work file</a>.</p>
+</section>
+
+<!-- ================= VENDORS ================= -->
+<section class="doc-section" id="vendors">
+  <h2>Vendors</h2>
+  <p>A construction company's suppliers: what each supplies, its rating, the year's spend, and when its contract ends, with renewals due soon marked.</p>
+  <div class="doc-viewer" data-doc-viewer="fragment" data-template="../templates/screens/finance.html" data-section="vendors" data-title="Vendors"></div>
+  <p class="doc-built"><strong>Built from</strong> <a class="xz-link" href="components/table.html">table</a>, <a class="xz-link" href="forms/rating.html">rating</a>, <a class="xz-link" href="components/badges.html">badges</a>.</p>
+  <p>From the <a class="xz-link" href="../templates/screens/finance.html">screen library</a>. It needs the main file only.</p>
+</section>
+
+<!-- ================= VENDOR PROFILE ================= -->
+<section class="doc-section" id="vendor-profile">
+  <h2>Vendor profile</h2>
+  <p>One supplier: on-time deliveries, rejected goods, the year's spend and credit terms, its contracts and the one ending soon, recent orders, contact and bank details, and documents with their expiry.</p>
+  <div class="doc-viewer" data-doc-viewer="fragment" data-template="../templates/screens/finance.html" data-section="vendor-profile" data-title="Vendor profile"></div>
+  <p class="doc-built"><strong>Built from</strong> <a class="xz-link" href="components/cards.html#cards--stat-or-kpi">stat cards</a>, <a class="xz-link" href="components/table.html">table</a>, <a class="xz-link" href="components/badges.html">badges</a>.</p>
+  <p>From the <a class="xz-link" href="../templates/screens/finance.html">screen library</a>. It needs the main file only.</p>
+</section>
+
+<!-- ================= COMPLIANCE ================= -->
+<section class="doc-section" id="compliance">
+  <h2>Compliance checklist</h2>
+  <p>A spice unit's controls for food safety, labour and tax: each with its status, owner, due date and the evidence on file, and a place to drop new evidence.</p>
+  <div class="doc-viewer" data-doc-viewer="fragment" data-template="../templates/screens/finance.html" data-section="compliance" data-title="Compliance checklist"></div>
+  <p class="doc-built"><strong>Built from</strong> <a class="xz-link" href="components/table.html">table</a>, <a class="xz-link" href="components/badges.html">badges</a>, <a class="xz-link" href="forms/upload.html">upload</a>, <a class="xz-link" href="components/loading.html#loading--progress-bar">progress bar</a>.</p>
+  <p>From the <a class="xz-link" href="../templates/screens/finance.html">screen library</a>. It needs the main file only.</p>
+</section>
+
+<!-- ================= FAMILY: MARKETING ================= -->
+<p class="doc-family-label" id="family-marketing">Marketing</p>
+<!-- ================= CAMPAIGN PLANNER ================= -->
+<section class="doc-section" id="campaign-planner">
+  <h2>Campaign planner</h2>
+  <p>A skincare brand's winter campaign: each channel's activities along the weeks, what waits on what, how far each has gone and today's line, with the budget by channel above.</p>
+  <div class="doc-viewer" data-doc-viewer="fragment" data-template="../templates/screens/marketing.html" data-section="campaign-planner" data-title="Campaign planner"></div>
+  <p class="doc-built"><strong>Built from</strong> <a class="xz-link" href="components/gantt.html">Gantt chart</a>, <a class="xz-link" href="components/badges.html">chips</a>.</p>
+  <p>From the <a class="xz-link" href="../templates/screens/marketing.html">screen library</a>. It needs the <a class="xz-link" href="components/gantt.html">data file</a>.</p>
+</section>
+
+<!-- ================= CAMPAIGN LIST ================= -->
+<section class="doc-section" id="campaign-list">
+  <h2>Campaign list</h2>
+  <p>Every campaign of the year with its status, what it has spent of its budget, orders, cost an order and return, sorted by any number.</p>
+  <div class="doc-viewer" data-doc-viewer="fragment" data-template="../templates/screens/marketing.html" data-section="campaign-list" data-title="Campaign list"></div>
+  <p class="doc-built"><strong>Built from</strong> <a class="xz-link" href="components/table.html">table with filters and sorting</a>, <a class="xz-link" href="components/loading.html#loading--progress-bar">progress bars</a>, <a class="xz-link" href="components/badges.html">badges</a>.</p>
+  <p>From the <a class="xz-link" href="../templates/screens/marketing.html">screen library</a>. It needs the main file only.</p>
+</section>
+
+<!-- ================= CAMPAIGN RESULTS ================= -->
+<section class="doc-section" id="campaign-results">
+  <h2>Campaign results</h2>
+  <p>How a festival campaign did: four numbers, the funnel from a visit to an order, spend and revenue by channel, and the posts and messages that worked best.</p>
+  <div class="doc-viewer" data-doc-viewer="fragment" data-template="../templates/screens/marketing.html" data-section="campaign-results" data-title="Campaign results"></div>
+  <p class="doc-built"><strong>Built from</strong> <a class="xz-link" href="components/charts.html#charts--funnel">funnel chart</a>, <a class="xz-link" href="components/charts.html#charts--bar">bar chart</a>, <a class="xz-link" href="components/cards.html#cards--stat-or-kpi">stat cards</a>.</p>
+  <p>From the <a class="xz-link" href="../templates/screens/marketing.html">screen library</a>. It needs the <a class="xz-link" href="components/charts.html">charts file</a>.</p>
+</section>
+
+<!-- ================= EMAIL COMPOSER ================= -->
+<section class="doc-section" id="email-composer">
+  <h2>Email composer</h2>
+  <p>A travel company's mailer: subject and preview text, the message in a rich text editor, a preview as it looks on a desktop and on a phone, checks before sending, a test send and a schedule.</p>
+  <div class="doc-viewer" data-doc-viewer="fragment" data-template="../templates/screens/marketing.html" data-section="email-composer" data-title="Email composer"></div>
+  <p class="doc-built"><strong>Built from</strong> <a class="xz-link" href="forms/editor.html">rich text editor</a>, <a class="xz-link" href="components/tabs.html">tabs</a>, <a class="xz-link" href="forms/segmented.html">segmented control</a>.</p>
+  <p>From the <a class="xz-link" href="../templates/screens/marketing.html">screen library</a>. It needs the <a class="xz-link" href="forms/editor.html">apps file</a>.</p>
+</section>
+
+<!-- ================= AUDIENCE SEGMENTS ================= -->
+<section class="doc-section" id="audience-segments">
+  <h2>Audience segments</h2>
+  <p>An online bookshop choosing who gets a mailer: conditions joined by all or any, read back as a sentence, with the size of the audience and where they live at the side.</p>
+  <div class="doc-viewer" data-doc-viewer="fragment" data-template="../templates/screens/marketing.html" data-section="audience-segments" data-title="Audience segments"></div>
+  <p class="doc-built"><strong>Built from</strong> <a class="xz-link" href="components/rule-builder.html">rule builder</a> used as a filter, <a class="xz-link" href="components/cards.html">cards</a>.</p>
+  <p>From the <a class="xz-link" href="../templates/screens/marketing.html">screen library</a>. It needs the <a class="xz-link" href="components/rule-builder.html">work file</a>.</p>
+</section>
+
+<!-- ================= MEDIA PLAN ================= -->
+<section class="doc-section" id="media-plan">
+  <h2>Media plan</h2>
+  <p>A two-wheeler dealer's launch: channels down the side, weeks across, amounts in lakh with totals for each channel and week, a bar against the money there is, and a fill from the last launch.</p>
+  <div class="doc-viewer" data-doc-viewer="fragment" data-template="../templates/screens/marketing.html" data-section="media-plan" data-title="Media plan"></div>
+  <p class="doc-built"><strong>Built from</strong> <a class="xz-link" href="components/timesheet.html">timesheet grid</a> with amounts in place of hours.</p>
+  <p>From the <a class="xz-link" href="../templates/screens/marketing.html">screen library</a>. It needs the <a class="xz-link" href="components/timesheet.html">work file</a>.</p>
+</section>
+
+<!-- ================= MARKETING CALENDAR ================= -->
+<section class="doc-section" id="marketing-calendar">
+  <h2>Marketing calendar</h2>
+  <p>A café chain's month: posts, emails, offers and events on a calendar, each channel in its own colour with a key above.</p>
+  <div class="doc-viewer" data-doc-viewer="fragment" data-template="../templates/screens/marketing.html" data-section="marketing-calendar" data-title="Marketing calendar"></div>
+  <p class="doc-built"><strong>Built from</strong> <a class="xz-link" href="components/calendar.html">calendar</a>.</p>
+  <p>From the <a class="xz-link" href="../templates/screens/marketing.html">screen library</a>. It needs the <a class="xz-link" href="components/calendar.html">apps file</a>.</p>
 </section>
 
 <!-- ================= FAMILY: SETTINGS AND ADMIN ================= -->
