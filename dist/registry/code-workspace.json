@@ -1,0 +1,30 @@
+{
+ "name": "code-workspace",
+ "type": "screen",
+ "title": "Code workspace",
+ "family": "Engineering and IT",
+ "description": "A small project for crop prices at mandis: the files in a tree, the open file with line numbers and the line in question marked, and the test output under it.",
+ "needs": [
+  "tools",
+  "apps",
+  "work"
+ ],
+ "docs": "https://xsenze-ui.vercel.app/docs/screens/code-workspace.html",
+ "markdown": "https://xsenze-ui.vercel.app/docs/screens/code-workspace.md",
+ "html": "<div class=\"xz-container\" style=\"padding-block: var(--xz-space-6)\">\n  <div class=\"xz-grid\" style=\"align-items: start; gap: var(--xz-space-4)\">\n    <nav class=\"xz-card xz-col-12 xz-col-lg-3\" id=\"eng-files\" aria-label=\"Files\"><div class=\"xz-card__body xz-stack xz-gap-3\">\n      <p class=\"xz-row xz-row--between\" style=\"margin: 0\"><strong class=\"xz-small\">mandi-prices</strong><span class=\"xz-small xz-text-muted\">branch <code class=\"xz-code\">main</code></span></p>\n      <ul class=\"xz-tree\" data-xz-tree aria-label=\"Files in mandi-prices\">\n        <li><span><i data-xz-icon=\"folder\" data-size=\"sm\"></i>src</span>\n          <ul>\n            <li><span><i data-xz-icon=\"folder\" data-size=\"sm\"></i>prices</span>\n              <ul>\n                <li><a href=\"#eng-files\" aria-current=\"page\"><i data-xz-icon=\"file-text\" data-size=\"sm\"></i>average.js</a></li>\n                <li><a href=\"#eng-files\"><i data-xz-icon=\"file-text\" data-size=\"sm\"></i>fetch.js</a></li>\n              </ul>\n            </li>\n            <li><a href=\"#eng-files\"><i data-xz-icon=\"file-text\" data-size=\"sm\"></i>crops.js</a></li>\n            <li><a href=\"#eng-files\"><i data-xz-icon=\"file-text\" data-size=\"sm\"></i>index.js</a></li>\n          </ul>\n        </li>\n        <li><span><i data-xz-icon=\"folder\" data-size=\"sm\"></i>test</span>\n          <ul><li><a href=\"#eng-files\"><i data-xz-icon=\"file-text\" data-size=\"sm\"></i>average.test.js</a></li></ul>\n        </li>\n        <li><a href=\"#eng-files\"><i data-xz-icon=\"file\" data-size=\"sm\"></i>package.json</a></li>\n        <li><a href=\"#eng-files\"><i data-xz-icon=\"file\" data-size=\"sm\"></i>README.md</a></li>\n      </ul>\n    </div></nav>\n    <div class=\"xz-stack xz-gap-4 xz-col-12 xz-col-lg-9\">\n      <figure class=\"xz-codeblock xz-codeblock--lines\" style=\"margin: 0\">\n        <figcaption class=\"xz-codeblock__bar\"><span class=\"xz-codeblock__lang\">src/prices/average.js</span><span class=\"xz-row xz-row--nowrap xz-gap-1\"><button class=\"xz-btn xz-btn--ghost xz-btn--sm\" type=\"button\"><i data-xz-icon=\"play\" data-size=\"sm\"></i>Run tests</button><button class=\"xz-btn xz-btn--ghost xz-btn--sm\" type=\"button\"><i data-xz-icon=\"save\" data-size=\"sm\"></i>Save</button></span></figcaption>\n        <pre class=\"xz-codeblock__pre\" tabindex=\"0\"><code><span class=\"xz-codeblock__line\">// Average price of a crop across mandis, in rupees a quintal.</span><span class=\"xz-codeblock__line\">import { pricesFor } from './fetch.js';</span><span class=\"xz-codeblock__line\"></span><span class=\"xz-codeblock__line\">export async function average(crop, state) {</span><span class=\"xz-codeblock__line\">  const rows = await pricesFor(crop, state);</span><span class=\"xz-codeblock__line is-marked\">  const fresh = rows.filter((r) =&gt; r.arrivals &gt; 0);</span><span class=\"xz-codeblock__line\">  if (!fresh.length) return null;</span><span class=\"xz-codeblock__line\">  const total = fresh.reduce((sum, r) =&gt; sum + r.modal * r.arrivals, 0);</span><span class=\"xz-codeblock__line\">  const tonnes = fresh.reduce((sum, r) =&gt; sum + r.arrivals, 0);</span><span class=\"xz-codeblock__line\">  return Math.round(total / tonnes);</span><span class=\"xz-codeblock__line\">}</span></code></pre>\n      </figure>\n      <div class=\"xz-log xz-log--plain\" data-xz-log data-wrap aria-label=\"Terminal output\" style=\"--xz-log-height: 12rem\">\n<pre>INFO  $ npm test\nINFO  average.test.js\nINFO    ✓ weights each mandi by its arrivals (4 ms)\nINFO    ✓ leaves out mandis with no arrivals (1 ms)\nERROR   ✕ gives null when no mandi has arrivals (3 ms)\n    Expected: null\n    Received: NaN\n      at Object.&lt;anonymous&gt; (test/average.test.js:31:28)\nWARN  1 test failed, 2 passed, in 0.84 s</pre>\n      </div>\n    </div>\n  </div>\n</div>",
+ "version": "0.15.0",
+ "files": {
+  "css": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.css",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze-apps.min.css",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze-work.min.css",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze-tools.min.css"
+  ],
+  "js": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.js",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze-apps.min.js",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze-work.min.js",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze-tools.min.js"
+  ]
+ }
+}

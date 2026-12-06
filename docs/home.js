@@ -41,7 +41,7 @@ document.addEventListener('DOMContentLoaded', () => {
   for (const el of document.querySelectorAll('[data-hm-area]')) if (site.parts?.[el.getAttribute('data-hm-area')]) el.textContent = partCount(el.getAttribute('data-hm-area'));
 
   // ---- screen families, as cards ----
-  const ICONS = { 'family-sign-in': 'log-in', 'family-ai': 'bot', 'family-shell': 'panel-left', 'family-basics': 'house', 'family-data': 'chart-column', 'family-workflows': 'columns-3', 'family-projects': 'calendar-range', 'family-people': 'users', 'family-together': 'message-square', 'family-settings': 'settings', 'family-learning': 'graduation-cap', 'family-phone': 'smartphone', 'family-tools': 'ruler' };
+  const ICONS = { 'family-sign-in': 'log-in', 'family-ai': 'bot', 'family-shell': 'panel-left', 'family-basics': 'house', 'family-data': 'chart-column', 'family-workflows': 'columns-3', 'family-projects': 'calendar-range', 'family-people': 'users', 'family-together': 'message-square', 'family-engineering': 'terminal', 'family-settings': 'settings', 'family-learning': 'graduation-cap', 'family-phone': 'smartphone', 'family-tools': 'ruler' };
   const screensBox = document.querySelector('[data-hm-screens]');
   if (screensBox && site.parts?.screens) {
     screensBox.innerHTML = families('screens')

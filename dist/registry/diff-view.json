@@ -1,0 +1,34 @@
+{
+ "name": "diff-view",
+ "type": "component",
+ "title": "Diff view",
+ "family": "Work",
+ "description": "What changed between two versions of a file, line by line, with the words that changed marked inside each line.",
+ "needs": [
+  "work"
+ ],
+ "docs": "https://xsenze-ui.vercel.app/docs/components/diff-view.html",
+ "markdown": "https://xsenze-ui.vercel.app/docs/components/diff-view.md",
+ "examples": [
+  {
+   "title": "Diff view",
+   "html": "    <div class=\"xz-diff\" data-xz-diff data-file=\"src/fares/fare.js\" style=\"width: 100%\">\n<pre class=\"xz-diff__old\" aria-label=\"Before\">// Fare for one bus ticket, in rupees.\nimport { routeKm } from './routes.js';\n\nconst BASE = 40;\nconst PER_KM = 1.6;\n\nexport function fare(route, seat) {\n  const km = routeKm(route);\n  let total = BASE + km * PER_KM;\n  if (seat === 'sleeper') total *= 1.4;\n  return Math.round(total);\n}\n\nexport function refund(paid, hoursBefore) {\n  if (hoursBefore &gt;= 24) return paid;\n  if (hoursBefore &gt;= 6) return paid * 0.5;\n  return 0;\n}</pre>\n<pre class=\"xz-diff__new\" aria-label=\"After\">// Fare for one bus ticket, in rupees, with 5% GST.\nimport { routeKm } from './routes.js';\n\nconst BASE = 40;\nconst PER_KM = 1.75;\nconst GST = 0.05;\nconst NIGHT = 1.1;\n\nexport function fare(route, seat, departs) {\n  const km = routeKm(route);\n  let total = BASE + km * PER_KM;\n  if (seat === 'sleeper') total *= 1.4;\n  if (departs.getHours() &gt;= 22) total *= NIGHT;\n  return Math.round(total * (1 + GST));\n}\n\nexport function refund(paid, hoursBefore) {\n  if (hoursBefore &gt;= 24) return paid;\n  if (hoursBefore &gt;= 6) return paid * 0.5;\n  return 0;\n}</pre>\n    </div>"
+  },
+  {
+   "title": "Diff view",
+   "html": "    <div class=\"xz-diff\" data-xz-diff data-view=\"unified\" style=\"width: 100%\">\n<pre class=\"xz-diff__patch\">--- a/config/booking.yml\n+++ b/config/booking.yml\n@@ -4,9 +4,10 @@ clinic:\n   name: Sunrise Eye Clinic, Kochi\n   opens: \"09:00\"\n-  closes: \"18:00\"\n+  closes: \"19:30\"\n   slot_minutes: 15\n-  doctors: 3\n+  doctors: 4\n   reminders:\n     sms: true\n-    whatsapp: false\n+    whatsapp: true\n+    hours_before: 24</pre>\n    </div>"
+  }
+ ],
+ "guide": "# Diff view\n\nComponents › Work. Needs xsenze-work.min.css and xsenze-work.min.js as well as the main files. Page with live previews: https://xsenze-ui.vercel.app/docs/components/diff-view.html\n\nWhat changed between two versions of a file, line by line, with the words that changed marked inside each line. Show it side by side or in one column, with line numbers on both sides; long stretches that did not change fold away until you open them. Give it the two texts and it works out the changes, or give it a patch as version control writes it.\n\n```html\n    <div class=\"xz-diff\" data-xz-diff data-file=\"src/fares/fare.js\" style=\"width: 100%\">\n<pre class=\"xz-diff__old\" aria-label=\"Before\">// Fare for one bus ticket, in rupees.\nimport { routeKm } from './routes.js';\n\nconst BASE = 40;\nconst PER_KM = 1.6;\n\nexport function fare(route, seat) {\n  const km = routeKm(route);\n  let total = BASE + km * PER_KM;\n  if (seat === 'sleeper') total *= 1.4;\n  return Math.round(total);\n}\n\nexport function refund(paid, hoursBefore) {\n  if (hoursBefore &gt;= 24) return paid;\n  if (hoursBefore &gt;= 6) return paid * 0.5;\n  return 0;\n}</pre>\n<pre class=\"xz-diff__new\" aria-label=\"After\">// Fare for one bus ticket, in rupees, with 5% GST.\nimport { routeKm } from './routes.js';\n\nconst BASE = 40;\nconst PER_KM = 1.75;\nconst GST = 0.05;\nconst NIGHT = 1.1;\n\nexport function fare(route, seat, departs) {\n  const km = routeKm(route);\n  let total = BASE + km * PER_KM;\n  if (seat === 'sleeper') total *= 1.4;\n  if (departs.getHours() &gt;= 22) total *= NIGHT;\n  return Math.round(total * (1 + GST));\n}\n\nexport function refund(paid, hoursBefore) {\n  if (hoursBefore &gt;= 24) return paid;\n  if (hoursBefore &gt;= 6) return paid * 0.5;\n  return 0;\n}</pre>\n    </div>\n```\n\nFrom a patch, here a clinic's booking settings:\n\n```html\n    <div class=\"xz-diff\" data-xz-diff data-view=\"unified\" style=\"width: 100%\">\n<pre class=\"xz-diff__patch\">--- a/config/booking.yml\n+++ b/config/booking.yml\n@@ -4,9 +4,10 @@ clinic:\n   name: Sunrise Eye Clinic, Kochi\n   opens: \"09:00\"\n-  closes: \"18:00\"\n+  closes: \"19:30\"\n   slot_minutes: 15\n-  doctors: 3\n+  doctors: 4\n   reminders:\n     sms: true\n-    whatsapp: false\n+    whatsapp: true\n+    hours_before: 24</pre>\n    </div>\n```\n\n| Class or attribute | What it does |\n| --- | --- |\n| `xz-diff` + `data-xz-diff` | The view. `data-file` names the file in the bar; `data-context` is how many unchanged lines stay open round each change (3); `data-view=\"split\"` or `\"unified\"` fixes the view, otherwise it is split, and unified in boxes under 640px wide. |\n| `pre.xz-diff__old` + `pre.xz-diff__new` | The two texts to compare. Without the script they show side by side; give each an `aria-label`. |\n| `pre.xz-diff__patch` | Or a patch in the unified form (`@@ -4,9 +4,10 @@` hunks), as version control writes it. The file name comes from its `+++` line. |\n| `table.xz-diff__table` | The table the script writes, which a server can also write: `tr.is-add`, `tr.is-del`, `td.xz-diff__n` for line numbers, `td.xz-diff__code` with `<mark>` round changed words, `tr.xz-diff__hunk`. |\n| `element.xzDiff` | `view('split' \\| 'unified')`, `stats()` gives `{ added, removed }`, `set(oldText, newText)` compares two new texts. |\n| `xz:diff` | Fires with `view`, `added` and `removed` when the view changes or new texts are set. |\n\n- **Accessibility:** a table with a caption that gives the file and the counts. Each added or removed line starts with \"Added\" or \"Removed\" for screen readers, since the colour and the + and − marks are not read. A folded stretch is a button that says how many lines it holds; opening it puts focus on the first of them.\n- Compare files of a few thousand lines in the browser; for larger ones, send the patch from your server.\n",
+ "version": "0.15.0",
+ "files": {
+  "css": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.css",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze-work.min.css"
+  ],
+  "js": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.js",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze-work.min.js"
+  ]
+ }
+}

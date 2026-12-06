@@ -277,7 +277,7 @@ The markup comes from the same templates as these docs, with pictures linked fro
 | `xsenze-apps.min.css`, `xsenze-apps.min.js` | Chat, quiz, lesson player, attendance grid, swipe actions, pull to refresh, calendar month view, tree view and rich text editor. Optional: load the stylesheet after the main one and the script after the main script, only on pages that use them. `xsenze-apps.css` and `xsenze-apps.esm.js` are the full and module versions. |
 | `xsenze-india.min.css`, `xsenze-india.min.js` | PAN, GSTIN, Aadhaar, IFSC and PIN fields, the states list, the address with PIN lookup, UPI payment with its QR code, and the GST invoice. Optional: load the stylesheet after the main one and the script after the main script. `xsenze-india.css` and `xsenze-india.esm.js` are the full and module versions. |
 | `xsenze-data.min.css`, `xsenze-data.min.js` | The data grid, the board and lists to put in order, the Gantt chart and the org chart. Optional: load the stylesheet after the main one and the script after the main script. `xsenze-data.css` and `xsenze-data.esm.js` are the full and module versions. |
-| `xsenze-work.min.css`, `xsenze-work.min.js` | Parts of work software: the task panel, totals for backlogs and sprints, roadmaps and goals, timesheets, a time tracker, permissions, an approval chain, shifts and load, mentions, an activity log, votes and presence, an import mapper, a dashboard people arrange, a rule builder for automations and a process editor. Optional: load the stylesheet after the main one and the script after the main script. `xsenze-work.css` and `xsenze-work.esm.js` are the full and module versions. |
+| `xsenze-work.min.css`, `xsenze-work.min.js` | Parts of work software: the task panel, totals for backlogs and sprints, roadmaps and goals, timesheets, a time tracker, permissions, an approval chain, shifts and load, mentions, an activity log, votes and presence, an import mapper, a dashboard people arrange, a rule builder for automations, a process editor, a log viewer, a diff view, a pipeline and SLA timers. Optional: load the stylesheet after the main one and the script after the main script. `xsenze-work.css` and `xsenze-work.esm.js` are the full and module versions. |
 | `xsenze-icons.min.js` | Every icon (over two thousand) by name, beyond the common ones in the main script. Optional and large (about 94 KB gzipped): load it only where you need it, before or after the main script. `xsenze-icons.esm.js` is the module version. |
 | `icons/` | Every icon as its own SVG file, with `tags.json` (the words each is known by) and the icons' licence. |
 | `xsenze-tools.min.css`, `xsenze-tools.min.js` | The [tools](https://xsenze-ui.vercel.app/docs/tools.html): panels, split view, menu bar, dual list, readouts, colour and maths. Optional: load both after the main files, only on pages that use them. `xsenze-tools.css` and `xsenze-tools.esm.js` are the readable and module versions. |
@@ -903,6 +903,7 @@ Built and in the [changelog](https://xsenze-ui.vercel.app/docs/changelog.html#un
 - The data pack: a data grid for thousands of rows, a board and lists to put in order by drag or keyboard, a Gantt chart and an org chart; plus a multi-select and quick date ranges
 - Less script where the browser can do the work: panels that stay beside their button as the page scrolls, a select whose list is styled and can show icons, content that rises into view as it scrolls, parts that fit the box they are in, and text boxes that grow
 - Data and dashboards: an import mapper for CSV files, a dashboard of cards each person arranges, forecasts, targets and budgets on charts; screens for data connections, a custom dashboard and a report builder
+- Engineering and IT: a log viewer, a diff view, a pipeline with its environments and SLA timers; screens for a ticket queue, a ticket, an incident, a test run, a code workspace and release notes
 - Workflow and process: a rule builder for automations (When, If, Then) and a process editor with steps on a grid; screens for workflow settings, a template picker and a change request
 - Working together: mentions with @ in any language, an activity log and audit trail, votes and presence; screens for ideas, sharing, a team feed and an audit log
 - Time and people: a timesheet, a time tracker, a permissions grid, an approval chain, shifts and load; screens for tracked time, rosters, capacity, a people directory, expense claims and roles
@@ -7745,6 +7746,239 @@ The steps of a process on a grid, joined by curved arrows, with the words on eac
 
 - **Accessibility:** the steps stay an ordered list with links to what comes next, so a screen reader follows every branch. A picked-up step and each move are said aloud with the column and row; Escape puts it back. The list view shows the same order for anyone who finds the drawing hard to follow.
 - A line back to an earlier step, such as Rework, arcs over the steps; leave a few cells above them.
+
+---
+
+# Log viewer
+
+Components › Work. Needs xsenze-work.min.css and xsenze-work.min.js as well as the main files. Page with live previews: https://xsenze-ui.vercel.app/docs/components/log-viewer.html
+
+
+The lines a service writes, easy to read and search: each level in its colour, a button per level with its count to hide or show it, a search that marks every match and steps through them, wrapping long lines, and Follow, which keeps the newest line in view until you scroll up. Give it plain text as a service writes it, or a list of lines. Lines out of sight are not drawn, so thousands stay quick.
+
+```html
+    <div class="xz-log" id="log-demo" data-xz-log aria-label="Dispatch service log" style="width: 100%">
+<pre>2026-12-06 09:14:02.118 INFO  dispatch-api 4.12.0 started on port 8080
+2026-12-06 09:14:02.240 INFO  Connected to the routes database (pune-db-2)
+2026-12-06 09:14:03.007 DEBUG Loaded 214 riders and 38 zones
+2026-12-06 09:14:05.512 INFO  Order PNQ-88213 assigned to rider R-1042 (Kothrud), 2.4 km
+2026-12-06 09:14:06.930 INFO  Order PNQ-88214 assigned to rider R-0977 (Baner), 3.1 km
+2026-12-06 09:14:09.044 WARN  Maps reply took 1,840 ms (limit 1,500 ms) for zone Hinjewadi
+2026-12-06 09:14:11.201 INFO  Order PNQ-88215 assigned to rider R-1108 (Viman Nagar), 1.7 km
+2026-12-06 09:14:12.663 DEBUG Rider R-0977 location 18.5590, 73.7868
+2026-12-06 09:14:14.385 ERROR Payment check failed for order PNQ-88216: gateway timed out after 10 s
+    at PaymentClient.verify (payments/client.js:88:13)
+    at async assignOrder (dispatch/assign.js:41:5)
+2026-12-06 09:14:14.390 INFO  Order PNQ-88216 held for payment, retry in 30 s
+2026-12-06 09:14:16.802 INFO  Order PNQ-88217 assigned to rider R-1042 (Kothrud), 0.9 km
+2026-12-06 09:14:19.118 WARN  Rider R-1201 has not moved for 12 minutes (Hadapsar)
+2026-12-06 09:14:21.540 INFO  Batch of 6 orders sent to the Wakad hub
+2026-12-06 09:14:24.971 DEBUG Cache hit rate 92.4% over the last minute
+2026-12-06 09:14:28.330 INFO  Order PNQ-88216 payment confirmed, assigned to rider R-0864 (Aundh), 2.2 km
+2026-12-06 09:14:31.007 INFO  Health check passed: database, maps, payments, messages</pre>
+    </div>
+    <div class="xz-row" role="group" aria-label="Try it">
+      <button class="xz-btn xz-btn--sm" type="button" data-log="stream" aria-pressed="false">Stream new lines</button>
+      <button class="xz-btn xz-btn--sm" type="button" data-log="many">Add 5,000 lines</button>
+      <button class="xz-btn xz-btn--sm" type="button" data-log="clear">Clear</button>
+    </div>
+```
+
+Or write the lines yourself, which also reads well without the script:
+
+```html
+<div class="xz-log" data-xz-log aria-label="Build log">
+  <ol class="xz-log__lines">
+    <li data-level="warn"><time>09:14:09</time> <span class="xz-log__level">WARN</span> <span class="xz-log__msg">Slow reply from maps</span></li>
+  </ol>
+</div>
+```
+
+| Class or attribute | What it does |
+| --- | --- |
+| `xz-log` + `data-xz-log` | The viewer. Name it with `aria-label`. `data-max` is the most lines kept (5,000), the oldest dropped first; `data-wrap` starts with long lines wrapped, as boxes under 480px wide do unless it is `"false"`; `data-follow="false"` starts with Follow off. `--xz-log-height` sets the most height (22rem). `xz-log--plain` leaves out the level column, for terminal output; errors and warnings keep their colour. |
+| `<pre>` inside it | Plain text, a line each: an optional date and time, a level (`ERROR`, `WARN`, `INFO`, `DEBUG`, also `FATAL`, `TRACE` and others, with or without brackets), then the message. An indented line, such as a stack trace, stays with the line above. |
+| `ol.xz-log__lines > li[data-level]` | Or the lines as a list, each with a `time`, `.xz-log__level` and `.xz-log__msg`. |
+| `element.xzLog` | `add(lines)` takes a string (one or many lines), `{ level, time, text }` or a list of either; lines added in one moment are drawn together. Also `clear()`, `search(text)`, `levels(['error', 'warn'])`, `follow(on)` and `lines()`. |
+| `xz:log` | Fires with `change` (`add`, `filter`, `search`, `follow`, `wrap`, `only`, `clear`), `levels`, `query`, `matches` and `count`. |
+
+- **Accessibility:** the level buttons are toggle buttons with their counts in their names. In the search, Enter goes to the next match and Shift+Enter to the one before; each is said aloud with its line number and Escape clears the search. The lines sit in a region that takes focus, so the arrow keys scroll it. New errors are said aloud, at most every few seconds, and other new lines are not, so a busy log does not drown out everything else.
+- The level is in words as well as colour, and each line keeps its number when others are hidden.
+
+---
+
+# Diff view
+
+Components › Work. Needs xsenze-work.min.css and xsenze-work.min.js as well as the main files. Page with live previews: https://xsenze-ui.vercel.app/docs/components/diff-view.html
+
+
+What changed between two versions of a file, line by line, with the words that changed marked inside each line. Show it side by side or in one column, with line numbers on both sides; long stretches that did not change fold away until you open them. Give it the two texts and it works out the changes, or give it a patch as version control writes it.
+
+```html
+    <div class="xz-diff" data-xz-diff data-file="src/fares/fare.js" style="width: 100%">
+<pre class="xz-diff__old" aria-label="Before">// Fare for one bus ticket, in rupees.
+import { routeKm } from './routes.js';
+
+const BASE = 40;
+const PER_KM = 1.6;
+
+export function fare(route, seat) {
+  const km = routeKm(route);
+  let total = BASE + km * PER_KM;
+  if (seat === 'sleeper') total *= 1.4;
+  return Math.round(total);
+}
+
+export function refund(paid, hoursBefore) {
+  if (hoursBefore &gt;= 24) return paid;
+  if (hoursBefore &gt;= 6) return paid * 0.5;
+  return 0;
+}</pre>
+<pre class="xz-diff__new" aria-label="After">// Fare for one bus ticket, in rupees, with 5% GST.
+import { routeKm } from './routes.js';
+
+const BASE = 40;
+const PER_KM = 1.75;
+const GST = 0.05;
+const NIGHT = 1.1;
+
+export function fare(route, seat, departs) {
+  const km = routeKm(route);
+  let total = BASE + km * PER_KM;
+  if (seat === 'sleeper') total *= 1.4;
+  if (departs.getHours() &gt;= 22) total *= NIGHT;
+  return Math.round(total * (1 + GST));
+}
+
+export function refund(paid, hoursBefore) {
+  if (hoursBefore &gt;= 24) return paid;
+  if (hoursBefore &gt;= 6) return paid * 0.5;
+  return 0;
+}</pre>
+    </div>
+```
+
+From a patch, here a clinic's booking settings:
+
+```html
+    <div class="xz-diff" data-xz-diff data-view="unified" style="width: 100%">
+<pre class="xz-diff__patch">--- a/config/booking.yml
++++ b/config/booking.yml
+@@ -4,9 +4,10 @@ clinic:
+   name: Sunrise Eye Clinic, Kochi
+   opens: "09:00"
+-  closes: "18:00"
++  closes: "19:30"
+   slot_minutes: 15
+-  doctors: 3
++  doctors: 4
+   reminders:
+     sms: true
+-    whatsapp: false
++    whatsapp: true
++    hours_before: 24</pre>
+    </div>
+```
+
+| Class or attribute | What it does |
+| --- | --- |
+| `xz-diff` + `data-xz-diff` | The view. `data-file` names the file in the bar; `data-context` is how many unchanged lines stay open round each change (3); `data-view="split"` or `"unified"` fixes the view, otherwise it is split, and unified in boxes under 640px wide. |
+| `pre.xz-diff__old` + `pre.xz-diff__new` | The two texts to compare. Without the script they show side by side; give each an `aria-label`. |
+| `pre.xz-diff__patch` | Or a patch in the unified form (`@@ -4,9 +4,10 @@` hunks), as version control writes it. The file name comes from its `+++` line. |
+| `table.xz-diff__table` | The table the script writes, which a server can also write: `tr.is-add`, `tr.is-del`, `td.xz-diff__n` for line numbers, `td.xz-diff__code` with `<mark>` round changed words, `tr.xz-diff__hunk`. |
+| `element.xzDiff` | `view('split' \| 'unified')`, `stats()` gives `{ added, removed }`, `set(oldText, newText)` compares two new texts. |
+| `xz:diff` | Fires with `view`, `added` and `removed` when the view changes or new texts are set. |
+
+- **Accessibility:** a table with a caption that gives the file and the counts. Each added or removed line starts with "Added" or "Removed" for screen readers, since the colour and the + and − marks are not read. A folded stretch is a button that says how many lines it holds; opening it puts focus on the first of them.
+- Compare files of a few thousand lines in the browser; for larger ones, send the patch from your server.
+
+---
+
+# Pipeline
+
+Components › Work. Needs xsenze-work.min.css and xsenze-work.min.js as well as the main files. Page with live previews: https://xsenze-ui.vercel.app/docs/components/pipeline.html
+
+
+A build moving through its stages: build, test, deploy. Each stage shows its state and how long it took, with its jobs under it; whatever is running counts up as it goes, and a stage that waits for a person has a button to start it. Under it, the version each environment runs now.
+
+```html
+<div class="xz-pipeline" id="pipeline-demo" data-xz-pipeline aria-label="Pipeline 482 for the grocery app, branch main" style="width: 100%">
+  <ol class="xz-pipeline__stages">
+    <li data-id="build" data-state="done">
+      <p class="xz-pipeline__stage"><span class="xz-pipeline__name">Build</span><span class="xz-pipeline__time">1 m 42 s</span></p>
+      <ul class="xz-pipeline__jobs">
+        <li data-id="compile" data-state="done"><a href="#pipeline">Compile</a><span class="xz-pipeline__time">58 s</span></li>
+        <li data-id="image" data-state="done"><a href="#pipeline">Container image</a><span class="xz-pipeline__time">44 s</span></li>
+      </ul>
+    </li>
+    <li data-id="test" data-state="running" data-seconds="96">
+      <p class="xz-pipeline__stage"><span class="xz-pipeline__name">Test</span><span class="xz-pipeline__time">1 m 36 s</span></p>
+      <ul class="xz-pipeline__jobs">
+        <li data-id="unit" data-state="done"><a href="#pipeline">Unit tests</a><span class="xz-pipeline__time">1 m 04 s</span></li>
+        <li data-id="api" data-state="running" data-seconds="32"><a href="#pipeline">API tests</a><span class="xz-pipeline__time">32 s</span></li>
+        <li data-id="browser" data-state="waiting"><a href="#pipeline">Browser tests</a><span class="xz-pipeline__time"></span></li>
+      </ul>
+    </li>
+    <li data-id="staging" data-state="waiting">
+      <p class="xz-pipeline__stage"><span class="xz-pipeline__name">Deploy to staging</span><span class="xz-pipeline__time"></span></p>
+    </li>
+    <li data-id="production" data-state="manual">
+      <p class="xz-pipeline__stage"><span class="xz-pipeline__name">Production</span><span class="xz-pipeline__time">Needs a release manager</span></p>
+      <button class="xz-btn xz-btn--sm" type="button" disabled>Deploy</button>
+    </li>
+  </ol>
+</div>
+<div class="xz-row" role="group" aria-label="Try it">
+  <button class="xz-btn xz-btn--sm" type="button" data-pipe="next">Run the next step</button>
+  <button class="xz-btn xz-btn--sm" type="button" data-pipe="fail">Fail the browser tests</button>
+</div>
+<ul class="xz-envs" aria-label="Environments" style="width: 100%">
+  <li><p class="xz-envs__head"><span class="xz-envs__name">Development</span><span class="xz-badge xz-badge--info">Deploying</span></p><span class="xz-envs__version">4.13.0-rc.2</span><p class="xz-envs__meta"><code>a91f3c2</code> · 3 minutes ago by Divya Menon</p></li>
+  <li><p class="xz-envs__head"><span class="xz-envs__name">Staging</span><span class="xz-badge xz-badge--success">Healthy</span></p><span class="xz-envs__version">4.13.0-rc.1</span><p class="xz-envs__meta"><code>7d20be4</code> · yesterday by Arjun Rao</p></li>
+  <li><p class="xz-envs__head"><span class="xz-envs__name">Production</span><span class="xz-badge xz-badge--success">Healthy</span></p><span class="xz-envs__version">4.12.0</span><p class="xz-envs__meta"><code>c3e8f19</code> · 2 Dec by Fatima Sheikh</p></li>
+</ul>
+```
+
+| Class or attribute | What it does |
+| --- | --- |
+| `xz-pipeline` + `data-xz-pipeline` | The pipeline, named with `aria-label`. Stages run across, and down in boxes under 560px wide. |
+| `ol.xz-pipeline__stages > li` | A stage, with `data-id` and `data-state`, holding `p.xz-pipeline__stage` (its `__name` and `__time`), then its jobs or a button. |
+| `ul.xz-pipeline__jobs > li` | A job, with `data-id`, `data-state`, a link or text, and a `__time`. |
+| `data-state` | `done`, `running`, `failed`, `waiting`, `skipped`, `cancelled` or `manual` (waits for someone to start it). The script puts the state in words for screen readers. |
+| `data-seconds`, `data-started` | On something running: the seconds so far when the page was made, or when it started (a date and time). Its time counts up. |
+| `ul.xz-envs` | Environments, a card each: `__head` with `__name` and a badge, `__version` and `__meta`. CSS only. |
+| `element.xzPipeline` | `set(id, state, { seconds })` changes a stage or job and says so aloud; `state(id)` reads one. |
+| `xz:pipeline` | Fires with `id`, `state` and `seconds` after `set`. |
+
+- **Accessibility:** the stages are an ordered list, so a screen reader hears "Build, 1 of 4". Each state is in words before the name ("Failed: Browser tests"), and a change made with `set` is said aloud with how long it took. The spinning ring stops when motion is off and becomes a dotted ring.
+
+---
+
+# SLA timer
+
+Components › Work. Needs xsenze-work.min.css and xsenze-work.min.js as well as the main files. Page with live previews: https://xsenze-ui.vercel.app/docs/components/sla-timer.html
+
+
+How long is left to answer or fix something, in words: "2 h 30 m left", amber as the end nears, red with "Over by 12 m" once it passes. Give it the minutes left when the page was made, so a wrong clock on someone's computer does not matter, or the time it is due.
+
+```html
+<div class="xz-row" style="flex-wrap: wrap">
+  <span data-xz-sla data-minutes="150">2 h 30 m left</span>
+  <span data-xz-sla data-minutes="22">22 m left</span>
+  <span data-xz-sla data-minutes="-12">Over by 12 m</span>
+  <span data-xz-sla data-minutes="45" data-paused>Paused · 45 m left</span>
+</div>
+```
+
+| Class or attribute | What it does |
+| --- | --- |
+| `data-xz-sla` + `data-minutes` | The minutes left when the page was made; below zero is already over. Write the same words inside it for people without the script. |
+| `<time data-xz-sla datetime>` | Or the time it is due, with its time zone (`2026-12-06T14:00+05:30`). |
+| `data-warn` | Minutes before the end that it turns amber (30). |
+| `data-paused` | Stops the clock, for a ticket waiting on the customer; take it away and the clock goes on from where it stopped. |
+| `xz:sla` | Fires with `state` (`warn` or `over`) when it turns amber or red while the page is open. |
+
+- **Accessibility:** the time is in words, and the colour only repeats it. It changes once a minute or so and is not said aloud each time; put the SLA in the row's name if people sort by it.
 
 ---
 
@@ -19587,6 +19821,435 @@ Every change to accounts, keys and money, by day: who, from where, the old and n
 **Built from** [activity log](https://xsenze-ui.vercel.app/docs/components/activity-log.html).
 
 From the [screen library](https://xsenze-ui.vercel.app/templates/screens/together.html). It needs the [work file](https://xsenze-ui.vercel.app/docs/components/mentions.html).
+
+---
+
+# Ticket queue
+
+App screens › Engineering and IT. Page with live previews: https://xsenze-ui.vercel.app/docs/screens/ticket-queue.html
+
+
+An IT helpdesk for six hospitals: the open tickets with their priority, who has each, and the time left on each SLA, which turns amber near the end and red once over. Filter by hospital and priority, search, and tick several tickets to assign, merge or close them at once.
+
+```html
+<div class="xz-container" id="eng-queue" style="padding-block: var(--xz-space-8)">
+  <form class="xz-stack xz-gap-5" action="#" method="post">
+    <div class="xz-page-header" style="margin: 0">
+      <div><h1 class="xz-page-header__title">IT helpdesk</h1><p class="xz-page-header__text">Six hospitals in Hyderabad · 41 open tickets, 3 past their SLA</p></div>
+      <div class="xz-page-header__actions"><button class="xz-btn xz-btn--primary" type="button"><i data-xz-icon="plus" data-size="sm"></i>New ticket</button></div>
+    </div>
+    <div class="xz-grid" style="gap: var(--xz-space-3)">
+      <div class="xz-stat xz-col-6 xz-col-md-3"><div class="xz-stat__label">Open</div><div class="xz-stat__value">41</div></div>
+      <div class="xz-stat xz-col-6 xz-col-md-3"><div class="xz-stat__label">Past SLA</div><div class="xz-stat__value" style="color: var(--xz-danger-text)">3</div></div>
+      <div class="xz-stat xz-col-6 xz-col-md-3"><div class="xz-stat__label">First reply, median</div><div class="xz-stat__value">18 m</div></div>
+      <div class="xz-stat xz-col-6 xz-col-md-3"><div class="xz-stat__label">Solved today</div><div class="xz-stat__value">27</div></div>
+    </div>
+    <div class="xz-table-toolbar">
+      <div class="xz-table-filters">
+        <select class="xz-select xz-select--sm" data-xz-filter="#tq-table" data-xz-column="site" data-xz-options="auto" aria-label="Hospital"><option value="">All hospitals</option></select>
+        <div role="group" aria-label="Priority" class="xz-row xz-gap-1" data-xz-filter="#tq-table" data-xz-column="priority">
+          <button type="button" class="xz-chip" aria-pressed="false" value="Urgent">Urgent</button>
+          <button type="button" class="xz-chip" aria-pressed="false" value="High">High</button>
+          <button type="button" class="xz-chip" aria-pressed="false" value="Normal">Normal</button>
+        </div>
+      </div>
+      <div class="xz-row xz-gap-2"><label class="xz-sr-only" for="tq-search">Search tickets</label><input class="xz-input xz-input--sm" id="tq-search" type="search" placeholder="Search tickets" style="width: 14rem"></div>
+    </div>
+    <div class="xz-table-bulk" data-xz-bulk="#tq-table">
+      <span data-xz-bulk-count></span>
+      <label class="xz-sr-only" for="tq-assign">Assign to</label>
+      <select class="xz-select xz-select--sm" id="tq-assign" name="assign" style="width: auto"><option value="">Assign to…</option><option>Kiran Reddy</option><option>Nazia Begum</option><option>Pradeep Nair</option></select>
+      <button type="submit" class="xz-btn xz-btn--sm" name="action" value="assign">Assign</button>
+      <button type="submit" class="xz-btn xz-btn--sm" name="action" value="merge">Merge</button>
+      <button type="submit" class="xz-btn xz-btn--sm" name="action" value="solve">Mark solved</button>
+      <button type="button" class="xz-btn xz-btn--sm xz-btn--ghost" data-xz-bulk-clear>Clear</button>
+    </div>
+    <div class="xz-table-wrap">
+      <table class="xz-table" id="tq-table" data-xz-table data-xz-search="#tq-search">
+        <caption class="xz-sr-only">Open tickets, most urgent first</caption>
+        <thead>
+          <tr>
+            <th class="xz-table__check"><label class="xz-check"><input type="checkbox" data-xz-select-all aria-label="Select all tickets"></label></th>
+            <th data-xz-sort data-xz-fixed>Ticket</th>
+            <th data-xz-key="site" data-xz-sort>Hospital</th>
+            <th data-xz-key="priority">Priority</th>
+            <th>Assigned to</th>
+            <th data-xz-sort="number">SLA</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="xz-table__check"><label class="xz-check"><input type="checkbox" data-xz-select name="ids[]" value="4821" aria-label="Select HD-4821"></label></td><td class="xz-table__primary"><a class="xz-link" href="#eng-ticket">HD-4821 Lab printer not printing barcodes</a><div class="xz-small xz-text-muted">Lab · reported by Swathi K.</div></td><td>Gachibowli</td><td><span class="xz-badge xz-badge--danger">Urgent</span></td><td><span class="xz-row xz-gap-2 xz-row--nowrap"><span class="xz-avatar xz-avatar--xs xz-avatar--round" aria-hidden="true">KR</span>Kiran Reddy</span></td><td data-value="-12"><span data-xz-sla data-minutes="-12">Over by 12 m</span></td></tr>
+          <tr><td class="xz-table__check"><label class="xz-check"><input type="checkbox" data-xz-select name="ids[]" value="4826" aria-label="Select HD-4826"></label></td><td class="xz-table__primary"><a class="xz-link" href="#eng-ticket">HD-4826 Ward 3 tablets cannot reach the nurse chart</a><div class="xz-small xz-text-muted">Network · reported by Sr. Mary Thomas</div></td><td>Kondapur</td><td><span class="xz-badge xz-badge--danger">Urgent</span></td><td><span class="xz-row xz-gap-2 xz-row--nowrap"><span class="xz-avatar xz-avatar--xs xz-avatar--round" aria-hidden="true">PN</span>Pradeep Nair</span></td><td data-value="14"><span data-xz-sla data-minutes="14">14 m left</span></td></tr>
+          <tr><td class="xz-table__check"><label class="xz-check"><input type="checkbox" data-xz-select name="ids[]" value="4817" aria-label="Select HD-4817"></label></td><td class="xz-table__primary"><a class="xz-link" href="#eng-ticket">HD-4817 Billing counter scanner reads twice</a><div class="xz-small xz-text-muted">Hardware · reported by Imran Ali</div></td><td>Banjara Hills</td><td><span class="xz-badge xz-badge--warning">High</span></td><td><span class="xz-text-muted">No one yet</span></td><td data-value="48"><span data-xz-sla data-minutes="48" data-warn="60">48 m left</span></td></tr>
+          <tr><td class="xz-table__check"><label class="xz-check"><input type="checkbox" data-xz-select name="ids[]" value="4809" aria-label="Select HD-4809"></label></td><td class="xz-table__primary"><a class="xz-link" href="#eng-ticket">HD-4809 New doctor needs access to the imaging viewer</a><div class="xz-small xz-text-muted">Access · reported by Dr. Lakshmi Prasad</div></td><td>Secunderabad</td><td><span class="xz-badge xz-badge--warning">High</span></td><td><span class="xz-row xz-gap-2 xz-row--nowrap"><span class="xz-avatar xz-avatar--xs xz-avatar--round" aria-hidden="true">NB</span>Nazia Begum</span></td><td data-value="135"><span data-xz-sla data-minutes="135">2 h 15 m left</span></td></tr>
+          <tr><td class="xz-table__check"><label class="xz-check"><input type="checkbox" data-xz-select name="ids[]" value="4794" aria-label="Select HD-4794"></label></td><td class="xz-table__primary"><a class="xz-link" href="#eng-ticket">HD-4794 Pharmacy stock report shows yesterday's numbers</a><div class="xz-small xz-text-muted">Software · waiting on the vendor</div></td><td>Gachibowli</td><td><span class="xz-badge">Normal</span></td><td><span class="xz-row xz-gap-2 xz-row--nowrap"><span class="xz-avatar xz-avatar--xs xz-avatar--round" aria-hidden="true">KR</span>Kiran Reddy</span></td><td data-value="300"><span data-xz-sla data-minutes="300" data-paused>Paused · 5 h left</span></td></tr>
+          <tr><td class="xz-table__check"><label class="xz-check"><input type="checkbox" data-xz-select name="ids[]" value="4790" aria-label="Select HD-4790"></label></td><td class="xz-table__primary"><a class="xz-link" href="#eng-ticket">HD-4790 Password reset for the front desk at OPD</a><div class="xz-small xz-text-muted">Access · reported by Ravi Teja</div></td><td>Miyapur</td><td><span class="xz-badge">Normal</span></td><td><span class="xz-row xz-gap-2 xz-row--nowrap"><span class="xz-avatar xz-avatar--xs xz-avatar--round" aria-hidden="true">NB</span>Nazia Begum</span></td><td data-value="410"><span data-xz-sla data-minutes="410">6 h 50 m left</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </form>
+</div>
+```
+
+**Built from** [table with selection](https://xsenze-ui.vercel.app/docs/components/table.html#table--selection-filters-columns-and-export), [SLA timer](https://xsenze-ui.vercel.app/docs/components/sla-timer.html), [badges](https://xsenze-ui.vercel.app/docs/components/badges.html), [stat cards](https://xsenze-ui.vercel.app/docs/components/cards.html#cards--stat-or-kpi).
+
+From the [screen library](https://xsenze-ui.vercel.app/templates/screens/engineering.html). It needs the [work file](https://xsenze-ui.vercel.app/docs/components/sla-timer.html).
+
+---
+
+# Ticket detail
+
+App screens › Engineering and IT. Page with live previews: https://xsenze-ui.vercel.app/docs/screens/ticket-detail.html
+
+
+One ticket: the conversation with the person who raised it, an internal note only the team sees, a reply box that can switch to a note, the ticket's details at the side, and its history.
+
+```html
+<div class="xz-container" id="eng-ticket" style="padding-block: var(--xz-space-8)">
+  <div class="xz-stack xz-gap-5">
+    <nav aria-label="Breadcrumb"><ol class="xz-breadcrumbs"><li><a href="#eng-queue">IT helpdesk</a></li><li><span aria-current="page">HD-4821</span></li></ol></nav>
+    <div class="xz-page-header" style="margin: 0">
+      <div><h1 class="xz-page-header__title">Lab printer not printing barcodes</h1><p class="xz-page-header__text">HD-4821 · Gachibowli hospital, lab · opened today at 8:42 am by Swathi K.</p></div>
+      <div class="xz-page-header__actions"><span data-xz-sla data-minutes="-12">Over by 12 m</span><button class="xz-btn" type="button">Merge</button><button class="xz-btn xz-btn--primary" type="button">Mark solved</button></div>
+    </div>
+    <div class="xz-grid" style="align-items: start">
+      <div class="xz-stack xz-gap-5 xz-col-12 xz-col-lg-8">
+        <ol class="xz-stack xz-gap-4" aria-label="Conversation" style="margin: 0; padding: 0; list-style: none">
+          <li class="xz-card"><div class="xz-card__body xz-stack xz-gap-2">
+            <div class="xz-row xz-gap-2"><span class="xz-avatar xz-avatar--sm xz-avatar--round" aria-hidden="true">SK</span><strong>Swathi K.</strong><span class="xz-small xz-text-muted">Lab technician · 8:42 am</span></div>
+            <p style="margin: 0">The barcode printer at the sample desk prints blank labels since this morning. We are writing patient numbers on tubes by hand. About 60 samples are waiting.</p>
+            <div class="xz-row xz-gap-2"><span class="xz-chip"><i data-xz-icon="image" data-size="sm"></i>blank-label.jpg</span></div>
+          </div></li>
+          <li class="xz-card"><div class="xz-card__body xz-stack xz-gap-2">
+            <div class="xz-row xz-gap-2"><span class="xz-avatar xz-avatar--sm xz-avatar--round" aria-hidden="true">KR</span><strong>Kiran Reddy</strong><span class="xz-small xz-text-muted">IT support · 9:01 am</span></div>
+            <p style="margin: 0">Thanks, Swathi. Could you switch it off for ten seconds and send one test label? Meanwhile please use the printer at the collection room; I have sent it the same queue.</p>
+          </div></li>
+          <li class="xz-card" style="background: var(--xz-warning-soft); border-color: var(--xz-warning-border)"><div class="xz-card__body xz-stack xz-gap-2">
+            <div class="xz-row xz-gap-2"><span class="xz-avatar xz-avatar--sm xz-avatar--round" aria-hidden="true">KR</span><strong>Kiran Reddy</strong><span class="xz-badge xz-badge--warning">Internal note</span><span class="xz-small xz-text-muted">9:20 am</span></div>
+            <p style="margin: 0">Driver updated overnight by the patch job. Same model at Kondapur is fine on the old driver. Rolling back here; asking <a class="xz-mention" href="#eng-ticket">@Pradeep Nair</a> to hold the patch for the other lab printers.</p>
+          </div></li>
+        </ol>
+        <form class="xz-card" action="#" method="post"><div class="xz-card__body xz-stack xz-gap-3">
+          <div class="xz-segmented" role="radiogroup" aria-label="Kind of reply"><label><input type="radio" name="kind" value="reply" checked><span>Reply to Swathi</span></label><label><input type="radio" name="kind" value="note"><span>Internal note</span></label></div>
+          <div class="xz-field"><label class="xz-sr-only" for="td-reply">Your reply</label><textarea class="xz-textarea xz-textarea--grow" id="td-reply" name="reply" rows="3" placeholder="Write a reply. Type @ to mention a colleague."></textarea></div>
+          <div class="xz-row xz-row--between"><button class="xz-btn xz-btn--ghost xz-btn--sm" type="button"><i data-xz-icon="paperclip" data-size="sm"></i>Attach</button><div class="xz-row xz-gap-2"><label class="xz-sr-only" for="td-then">Then</label><select class="xz-select xz-select--sm" id="td-then" name="then" style="width: auto"><option>Keep open</option><option>Waiting on the reporter</option><option>Solved</option></select><button class="xz-btn xz-btn--primary" type="submit">Send</button></div></div>
+        </div></form>
+      </div>
+      <aside class="xz-stack xz-gap-4 xz-col-12 xz-col-lg-4">
+        <section class="xz-card" aria-labelledby="td-props"><div class="xz-card__body xz-stack xz-gap-3">
+          <h2 id="td-props" style="margin: 0; font-size: var(--xz-font-size-md)">Details</h2>
+          <div class="xz-field"><label class="xz-label" for="td-status">Status</label><select class="xz-select xz-select--sm" id="td-status"><option>New</option><option selected>Working on it</option><option>Waiting on the reporter</option><option>Waiting on a vendor</option><option>Solved</option></select></div>
+          <div class="xz-field"><label class="xz-label" for="td-priority">Priority</label><select class="xz-select xz-select--sm" id="td-priority"><option selected>Urgent</option><option>High</option><option>Normal</option><option>Low</option></select></div>
+          <div class="xz-field"><label class="xz-label" for="td-who">Assigned to</label><select class="xz-select xz-select--sm" id="td-who"><option selected>Kiran Reddy</option><option>Nazia Begum</option><option>Pradeep Nair</option></select></div>
+          <dl class="xz-stack xz-gap-2 xz-small" style="margin: 0">
+            <div class="xz-row xz-row--between"><dt class="xz-text-muted">Kind</dt><dd style="margin: 0">Hardware, printer</dd></div>
+            <div class="xz-row xz-row--between"><dt class="xz-text-muted">Device</dt><dd style="margin: 0"><code class="xz-code">LAB-PRN-07</code></dd></div>
+            <div class="xz-row xz-row--between"><dt class="xz-text-muted">First reply</dt><dd style="margin: 0">19 minutes</dd></div>
+            <div class="xz-row xz-row--between"><dt class="xz-text-muted">Fix by</dt><dd style="margin: 0">12:42 pm, 4 hours</dd></div>
+          </dl>
+        </div></section>
+        <section class="xz-card" aria-labelledby="td-hist"><div class="xz-card__body xz-stack xz-gap-3">
+          <h2 id="td-hist" style="margin: 0; font-size: var(--xz-font-size-md)">History</h2>
+          <ol class="xz-timeline xz-timeline--compact">
+            <li class="xz-timeline__item xz-timeline__item--danger"><span class="xz-timeline__marker"></span><div class="xz-timeline__body"><p class="xz-timeline__title">Passed the 3-hour SLA <time class="xz-timeline__time">11:42 am</time></p></div></li>
+            <li class="xz-timeline__item"><span class="xz-timeline__marker"></span><div class="xz-timeline__body"><p class="xz-timeline__title">Kiran Reddy set priority to Urgent <time class="xz-timeline__time">9:02 am</time></p><p class="xz-timeline__meta">Was High</p></div></li>
+            <li class="xz-timeline__item"><span class="xz-timeline__marker"></span><div class="xz-timeline__body"><p class="xz-timeline__title">Assigned to Kiran Reddy by the lab rule <time class="xz-timeline__time">8:42 am</time></p></div></li>
+          </ol>
+        </div></section>
+      </aside>
+    </div>
+  </div>
+</div>
+```
+
+**Built from** [cards](https://xsenze-ui.vercel.app/docs/components/cards.html), [timeline](https://xsenze-ui.vercel.app/docs/components/timeline.html), [SLA timer](https://xsenze-ui.vercel.app/docs/components/sla-timer.html), [segmented control](https://xsenze-ui.vercel.app/docs/forms/segmented.html).
+
+From the [screen library](https://xsenze-ui.vercel.app/templates/screens/engineering.html). It needs the [work file](https://xsenze-ui.vercel.app/docs/components/sla-timer.html).
+
+---
+
+# Incident
+
+App screens › Engineering and IT. Page with live previews: https://xsenze-ui.vercel.app/docs/screens/incident.html
+
+
+Card payments failing on a power company's app: how bad it is, where it stands, every update in order, what customers were told, the services touched, the failure rate and the payment service's log.
+
+```html
+<div class="xz-container" style="padding-block: var(--xz-space-8)">
+  <div class="xz-stack xz-gap-5">
+    <div class="xz-page-header" style="margin: 0">
+      <div><p class="xz-row xz-gap-2" style="margin: 0 0 var(--xz-space-2)"><span class="xz-badge xz-badge--solid xz-badge--danger">SEV 2</span><span class="xz-badge xz-badge--warning">Identified</span><span class="xz-small xz-text-muted">INC-318 · open 1 h 24 m</span></p><h1 class="xz-page-header__title">Bill payments failing on the customer app</h1><p class="xz-page-header__text">Power distribution company · about 1 in 6 payments by card fail; UPI and net banking work</p></div>
+      <div class="xz-page-header__actions"><button class="xz-btn" type="button">Join the call</button><button class="xz-btn xz-btn--primary" type="button">Post an update</button></div>
+    </div>
+    <div class="xz-pipeline" data-xz-pipeline aria-label="Where the incident stands">
+      <ol class="xz-pipeline__stages">
+        <li data-id="investigating" data-state="done"><p class="xz-pipeline__stage"><span class="xz-pipeline__name">Investigating</span><span class="xz-pipeline__time">10:14 am, 48 m</span></p></li>
+        <li data-id="identified" data-state="running" data-seconds="1320"><p class="xz-pipeline__stage"><span class="xz-pipeline__name">Identified</span><span class="xz-pipeline__time">22 m 00 s</span></p></li>
+        <li data-id="monitoring" data-state="waiting"><p class="xz-pipeline__stage"><span class="xz-pipeline__name">Monitoring</span><span class="xz-pipeline__time">After the fix</span></p></li>
+        <li data-id="resolved" data-state="waiting"><p class="xz-pipeline__stage"><span class="xz-pipeline__name">Resolved</span><span class="xz-pipeline__time"></span></p></li>
+      </ol>
+    </div>
+    <div class="xz-grid" style="align-items: start">
+      <div class="xz-stack xz-gap-5 xz-col-12 xz-col-lg-8">
+        <section class="xz-card" aria-labelledby="inc-upd"><div class="xz-card__body xz-stack xz-gap-4">
+          <h2 id="inc-upd" style="margin: 0; font-size: var(--xz-font-size-md)">Updates</h2>
+          <ol class="xz-timeline">
+            <li class="xz-timeline__item xz-timeline__item--warning"><span class="xz-timeline__marker"><i data-xz-icon="search" data-size="sm"></i></span><div class="xz-timeline__body"><p class="xz-timeline__title">Identified <time class="xz-timeline__time">11:02 am</time></p><p class="xz-timeline__meta">The card gateway's new certificate is not trusted by our payment service. A fix is being tested; we expect it out by 11:45 am. Customers can pay by UPI meanwhile. · Aditi Joshi</p></div></li>
+            <li class="xz-timeline__item xz-timeline__item--info"><span class="xz-timeline__marker"><i data-xz-icon="message-square" data-size="sm"></i></span><div class="xz-timeline__body"><p class="xz-timeline__title">Customers told <time class="xz-timeline__time">10:31 am</time></p><p class="xz-timeline__meta">Banner in the app and an SMS to those whose payment failed: "Card payments are failing for some customers. Please use UPI; no money has been taken." · Faisal Khan</p></div></li>
+            <li class="xz-timeline__item xz-timeline__item--danger"><span class="xz-timeline__marker"><i data-xz-icon="triangle-alert" data-size="sm"></i></span><div class="xz-timeline__body"><p class="xz-timeline__title">Investigating <time class="xz-timeline__time">10:14 am</time></p><p class="xz-timeline__meta">Alert: failed card payments above 10% for 5 minutes. On call: Aditi Joshi.</p></div></li>
+          </ol>
+        </div></section>
+        <section class="xz-stack xz-gap-3" aria-labelledby="inc-log">
+          <h2 id="inc-log" style="margin: 0; font-size: var(--xz-font-size-md)">Payment service log</h2>
+          <div class="xz-log" data-xz-log data-wrap aria-label="Payment service log" style="--xz-log-height: 15rem">
+<pre>10:13:58 INFO  Card payment BP-771204 sent to the gateway, ₹2,340
+10:13:59 ERROR TLS handshake failed: certificate signed by an unknown authority (gateway.cards)
+10:13:59 WARN  Card payment BP-771204 failed, customer shown "Try another way"
+10:14:02 INFO  UPI payment BP-771205 confirmed, ₹1,180
+10:14:05 ERROR TLS handshake failed: certificate signed by an unknown authority (gateway.cards)
+10:14:05 WARN  Card payment BP-771206 failed, customer shown "Try another way"
+10:14:09 INFO  Net banking payment BP-771207 confirmed, ₹4,960
+10:14:12 INFO  Card payment BP-771208 confirmed through the backup route, ₹860</pre>
+          </div>
+        </section>
+      </div>
+      <aside class="xz-stack xz-gap-4 xz-col-12 xz-col-lg-4">
+        <section class="xz-card" aria-labelledby="inc-svc"><div class="xz-card__body xz-stack xz-gap-3">
+          <h2 id="inc-svc" style="margin: 0; font-size: var(--xz-font-size-md)">Services</h2>
+          <ul class="xz-stack xz-gap-2" style="margin: 0; padding: 0; list-style: none">
+            <li class="xz-row xz-row--between"><span>Card payments</span><span class="xz-badge xz-badge--danger">Failing for some</span></li>
+            <li class="xz-row xz-row--between"><span>Customer app</span><span class="xz-badge xz-badge--warning">Slower</span></li>
+            <li class="xz-row xz-row--between"><span>UPI payments</span><span class="xz-badge xz-badge--success">Working</span></li>
+            <li class="xz-row xz-row--between"><span>Net banking</span><span class="xz-badge xz-badge--success">Working</span></li>
+            <li class="xz-row xz-row--between"><span>Meter readings</span><span class="xz-badge xz-badge--success">Working</span></li>
+          </ul>
+        </div></section>
+        <section class="xz-card" aria-labelledby="inc-num"><div class="xz-card__body xz-stack xz-gap-3">
+          <h2 id="inc-num" style="margin: 0; font-size: var(--xz-font-size-md)">Failed card payments</h2>
+          <p class="xz-row xz-gap-3" style="margin: 0"><span class="xz-h3" style="margin: 0">16.4%</span><span class="xz-small xz-text-muted">last 15 minutes, usually under 1%</span></p>
+          <span class="xz-sparkline" data-xz-sparkline="0.6 0.8 0.5 0.7 9.8 18.2 17.5 16.9 16.4" data-xz-sparkline-area aria-label="Failed card payments, from under 1% to about 17% since 10:10 am"></span>
+        </div></section>
+        <section class="xz-card" aria-labelledby="inc-team"><div class="xz-card__body xz-stack xz-gap-3">
+          <h2 id="inc-team" style="margin: 0; font-size: var(--xz-font-size-md)">People</h2>
+          <dl class="xz-stack xz-gap-2 xz-small" style="margin: 0">
+            <div class="xz-row xz-row--between"><dt class="xz-text-muted">Leads</dt><dd style="margin: 0">Aditi Joshi</dd></div>
+            <div class="xz-row xz-row--between"><dt class="xz-text-muted">Tells customers</dt><dd style="margin: 0">Faisal Khan</dd></div>
+            <div class="xz-row xz-row--between"><dt class="xz-text-muted">Gateway contact</dt><dd style="margin: 0">Asked at 10:40 am</dd></div>
+          </dl>
+        </div></section>
+      </aside>
+    </div>
+  </div>
+</div>
+```
+
+**Built from** [pipeline](https://xsenze-ui.vercel.app/docs/components/pipeline.html), [timeline](https://xsenze-ui.vercel.app/docs/components/timeline.html), [log viewer](https://xsenze-ui.vercel.app/docs/components/log-viewer.html), [sparkline](https://xsenze-ui.vercel.app/docs/components/charts.html#charts--sparkline-and-progress-ring).
+
+From the [screen library](https://xsenze-ui.vercel.app/templates/screens/engineering.html). It needs the [work file](https://xsenze-ui.vercel.app/docs/components/log-viewer.html).
+
+---
+
+# Test run
+
+App screens › Engineering and IT. Page with live previews: https://xsenze-ui.vercel.app/docs/screens/test-run.html
+
+
+The checkout tests of a handloom store: passed and failed by suite, a failing test with what it expected against what it got, and which browsers and devices passed.
+
+```html
+<div class="xz-container" style="padding-block: var(--xz-space-8)">
+  <div class="xz-stack xz-gap-5">
+    <div class="xz-page-header" style="margin: 0">
+      <div><h1 class="xz-page-header__title">Test run 1,207</h1><p class="xz-page-header__text">Handloom store · checkout, branch <code class="xz-code">festive-offers</code> · 9 m 12 s</p></div>
+      <div class="xz-page-header__actions"><button class="xz-btn" type="button"><i data-xz-icon="rotate-cw" data-size="sm"></i>Run failed again</button></div>
+    </div>
+    <div class="xz-grid" style="gap: var(--xz-space-3)">
+      <div class="xz-stat xz-col-6 xz-col-md-3"><div class="xz-stat__label">Passed</div><div class="xz-stat__value" style="color: var(--xz-success-text)">412</div></div>
+      <div class="xz-stat xz-col-6 xz-col-md-3"><div class="xz-stat__label">Failed</div><div class="xz-stat__value" style="color: var(--xz-danger-text)">3</div></div>
+      <div class="xz-stat xz-col-6 xz-col-md-3"><div class="xz-stat__label">Skipped</div><div class="xz-stat__value">6</div></div>
+      <div class="xz-stat xz-col-6 xz-col-md-3"><div class="xz-stat__label">Flaky this week</div><div class="xz-stat__value">2</div></div>
+    </div>
+    <div class="xz-grid" style="align-items: start">
+      <section class="xz-card xz-col-12 xz-col-lg-5" aria-labelledby="tr-suites"><div class="xz-card__body xz-stack xz-gap-4">
+        <h2 id="tr-suites" style="margin: 0; font-size: var(--xz-font-size-md)">By suite</h2>
+        <ul class="xz-stack xz-gap-3" style="margin: 0; padding: 0; list-style: none">
+          <li class="xz-stack xz-gap-1"><div class="xz-row xz-row--between xz-small"><span>Cart</span><span>96 of 96</span></div><div class="xz-progress xz-progress--success xz-progress--sm" style="--xz-progress: 100%" role="img" aria-label="Cart: all 96 passed"><div class="xz-progress__bar"></div></div></li>
+          <li class="xz-stack xz-gap-1"><div class="xz-row xz-row--between xz-small"><span>Offers and coupons</span><span style="color: var(--xz-danger-text)">71 of 73</span></div><div class="xz-progress xz-progress--danger xz-progress--sm" style="--xz-progress: 97%" role="img" aria-label="Offers and coupons: 71 of 73 passed, 2 failed"><div class="xz-progress__bar"></div></div></li>
+          <li class="xz-stack xz-gap-1"><div class="xz-row xz-row--between xz-small"><span>Payment</span><span style="color: var(--xz-danger-text)">87 of 88</span></div><div class="xz-progress xz-progress--danger xz-progress--sm" style="--xz-progress: 99%" role="img" aria-label="Payment: 87 of 88 passed, 1 failed"><div class="xz-progress__bar"></div></div></li>
+          <li class="xz-stack xz-gap-1"><div class="xz-row xz-row--between xz-small"><span>Delivery and pin codes</span><span>110 of 110</span></div><div class="xz-progress xz-progress--success xz-progress--sm" style="--xz-progress: 100%" role="img" aria-label="Delivery and pin codes: all 110 passed"><div class="xz-progress__bar"></div></div></li>
+          <li class="xz-stack xz-gap-1"><div class="xz-row xz-row--between xz-small"><span>Account</span><span>48 of 48 · 6 skipped</span></div><div class="xz-progress xz-progress--success xz-progress--sm" style="--xz-progress: 100%" role="img" aria-label="Account: all 48 passed, 6 skipped"><div class="xz-progress__bar"></div></div></li>
+        </ul>
+      </div></section>
+      <section class="xz-stack xz-gap-3 xz-col-12 xz-col-lg-7" aria-labelledby="tr-fail">
+        <h2 id="tr-fail" style="margin: 0; font-size: var(--xz-font-size-md)">Offers › festive discount stacks with the bank offer</h2>
+        <div class="xz-alert xz-alert--danger"><i data-xz-icon="circle-x"></i><div class="xz-alert__body"><p>The order summary did not match. Failed on Chrome, Firefox and Edge on the desktop; passed on phones, where the bank offer is not shown.</p></div></div>
+        <div class="xz-diff" data-xz-diff data-file="Order summary" data-context="2">
+<pre class="xz-diff__old" aria-label="Expected">Saree, Kanchipuram silk    ₹18,400
+Festive discount 15%       −₹2,760
+Bank offer 10%             −₹1,564
+Delivery                   Free
+GST 5%                     ₹704
+Total                      ₹14,780</pre>
+<pre class="xz-diff__new" aria-label="Received">Saree, Kanchipuram silk    ₹18,400
+Festive discount 15%       −₹2,760
+Bank offer 10%             −₹1,840
+Delivery                   Free
+GST 5%                     ₹690
+Total                      ₹14,490</pre>
+        </div>
+        <p class="xz-small xz-text-muted" style="margin: 0">The bank offer was taken from the price before the festive discount. <code class="xz-code">offers/stack.test.js:142</code></p>
+      </section>
+    </div>
+    <section class="xz-card" aria-labelledby="tr-grid"><div class="xz-card__body xz-stack xz-gap-3">
+      <h2 id="tr-grid" style="margin: 0; font-size: var(--xz-font-size-md)">Browsers and devices</h2>
+      <div class="xz-table-wrap">
+        <table class="xz-table xz-table--compact">
+          <caption class="xz-sr-only">Tests passed on each browser and device</caption>
+          <thead><tr><th scope="col">Browser</th><th scope="col">Windows</th><th scope="col">Mac</th><th scope="col">Android</th><th scope="col">iPhone</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Chrome</th><td><span class="xz-badge xz-badge--danger">2 failed</span></td><td><span class="xz-badge xz-badge--success">All passed</span></td><td><span class="xz-badge xz-badge--success">All passed</span></td><td><span class="xz-badge xz-badge--success">All passed</span></td></tr>
+            <tr><th scope="row">Firefox</th><td><span class="xz-badge xz-badge--danger">1 failed</span></td><td><span class="xz-badge xz-badge--success">All passed</span></td><td><span class="xz-badge xz-badge--success">All passed</span></td><td><span class="xz-text-muted xz-small">Not run</span></td></tr>
+            <tr><th scope="row">Safari</th><td><span class="xz-text-muted xz-small">Not run</span></td><td><span class="xz-badge xz-badge--success">All passed</span></td><td><span class="xz-text-muted xz-small">Not run</span></td><td><span class="xz-badge xz-badge--success">All passed</span></td></tr>
+            <tr><th scope="row">Edge</th><td><span class="xz-badge xz-badge--danger">1 failed</span></td><td><span class="xz-badge xz-badge--warning">1 flaky</span></td><td><span class="xz-text-muted xz-small">Not run</span></td><td><span class="xz-text-muted xz-small">Not run</span></td></tr>
+            <tr><th scope="row">Samsung Internet</th><td><span class="xz-text-muted xz-small">Not run</span></td><td><span class="xz-text-muted xz-small">Not run</span></td><td><span class="xz-badge xz-badge--success">All passed</span></td><td><span class="xz-text-muted xz-small">Not run</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div></section>
+  </div>
+</div>
+```
+
+**Built from** [diff view](https://xsenze-ui.vercel.app/docs/components/diff-view.html), [progress bars](https://xsenze-ui.vercel.app/docs/components/loading.html#loading--progress-bar), [table](https://xsenze-ui.vercel.app/docs/components/table.html), [alert](https://xsenze-ui.vercel.app/docs/components/alerts.html).
+
+From the [screen library](https://xsenze-ui.vercel.app/templates/screens/engineering.html). It needs the [work file](https://xsenze-ui.vercel.app/docs/components/diff-view.html).
+
+---
+
+# Code workspace
+
+App screens › Engineering and IT. Page with live previews: https://xsenze-ui.vercel.app/docs/screens/code-workspace.html
+
+
+A small project for crop prices at mandis: the files in a tree, the open file with line numbers and the line in question marked, and the test output under it.
+
+```html
+<div class="xz-container" style="padding-block: var(--xz-space-6)">
+  <div class="xz-grid" style="align-items: start; gap: var(--xz-space-4)">
+    <nav class="xz-card xz-col-12 xz-col-lg-3" id="eng-files" aria-label="Files"><div class="xz-card__body xz-stack xz-gap-3">
+      <p class="xz-row xz-row--between" style="margin: 0"><strong class="xz-small">mandi-prices</strong><span class="xz-small xz-text-muted">branch <code class="xz-code">main</code></span></p>
+      <ul class="xz-tree" data-xz-tree aria-label="Files in mandi-prices">
+        <li><span><i data-xz-icon="folder" data-size="sm"></i>src</span>
+          <ul>
+            <li><span><i data-xz-icon="folder" data-size="sm"></i>prices</span>
+              <ul>
+                <li><a href="#eng-files" aria-current="page"><i data-xz-icon="file-text" data-size="sm"></i>average.js</a></li>
+                <li><a href="#eng-files"><i data-xz-icon="file-text" data-size="sm"></i>fetch.js</a></li>
+              </ul>
+            </li>
+            <li><a href="#eng-files"><i data-xz-icon="file-text" data-size="sm"></i>crops.js</a></li>
+            <li><a href="#eng-files"><i data-xz-icon="file-text" data-size="sm"></i>index.js</a></li>
+          </ul>
+        </li>
+        <li><span><i data-xz-icon="folder" data-size="sm"></i>test</span>
+          <ul><li><a href="#eng-files"><i data-xz-icon="file-text" data-size="sm"></i>average.test.js</a></li></ul>
+        </li>
+        <li><a href="#eng-files"><i data-xz-icon="file" data-size="sm"></i>package.json</a></li>
+        <li><a href="#eng-files"><i data-xz-icon="file" data-size="sm"></i>README.md</a></li>
+      </ul>
+    </div></nav>
+    <div class="xz-stack xz-gap-4 xz-col-12 xz-col-lg-9">
+      <figure class="xz-codeblock xz-codeblock--lines" style="margin: 0">
+        <figcaption class="xz-codeblock__bar"><span class="xz-codeblock__lang">src/prices/average.js</span><span class="xz-row xz-row--nowrap xz-gap-1"><button class="xz-btn xz-btn--ghost xz-btn--sm" type="button"><i data-xz-icon="play" data-size="sm"></i>Run tests</button><button class="xz-btn xz-btn--ghost xz-btn--sm" type="button"><i data-xz-icon="save" data-size="sm"></i>Save</button></span></figcaption>
+        <pre class="xz-codeblock__pre" tabindex="0"><code><span class="xz-codeblock__line">// Average price of a crop across mandis, in rupees a quintal.</span><span class="xz-codeblock__line">import { pricesFor } from './fetch.js';</span><span class="xz-codeblock__line"></span><span class="xz-codeblock__line">export async function average(crop, state) {</span><span class="xz-codeblock__line">  const rows = await pricesFor(crop, state);</span><span class="xz-codeblock__line is-marked">  const fresh = rows.filter((r) =&gt; r.arrivals &gt; 0);</span><span class="xz-codeblock__line">  if (!fresh.length) return null;</span><span class="xz-codeblock__line">  const total = fresh.reduce((sum, r) =&gt; sum + r.modal * r.arrivals, 0);</span><span class="xz-codeblock__line">  const tonnes = fresh.reduce((sum, r) =&gt; sum + r.arrivals, 0);</span><span class="xz-codeblock__line">  return Math.round(total / tonnes);</span><span class="xz-codeblock__line">}</span></code></pre>
+      </figure>
+      <div class="xz-log xz-log--plain" data-xz-log data-wrap aria-label="Terminal output" style="--xz-log-height: 12rem">
+<pre>INFO  $ npm test
+INFO  average.test.js
+INFO    ✓ weights each mandi by its arrivals (4 ms)
+INFO    ✓ leaves out mandis with no arrivals (1 ms)
+ERROR   ✕ gives null when no mandi has arrivals (3 ms)
+    Expected: null
+    Received: NaN
+      at Object.&lt;anonymous&gt; (test/average.test.js:31:28)
+WARN  1 test failed, 2 passed, in 0.84 s</pre>
+      </div>
+    </div>
+  </div>
+</div>
+```
+
+**Built from** [tree view](https://xsenze-ui.vercel.app/docs/components/tree-view.html), [code block](https://xsenze-ui.vercel.app/docs/tools/text-tools.html#text-tools--code), [log viewer](https://xsenze-ui.vercel.app/docs/components/log-viewer.html).
+
+From the [screen library](https://xsenze-ui.vercel.app/templates/screens/engineering.html). It needs the [work file](https://xsenze-ui.vercel.app/docs/components/log-viewer.html), the [apps file](https://xsenze-ui.vercel.app/docs/components/tree-view.html) and the [tools file](https://xsenze-ui.vercel.app/docs/tools/add-tools.html).
+
+---
+
+# Release notes
+
+App screens › Engineering and IT. Page with live previews: https://xsenze-ui.vercel.app/docs/screens/release-notes.html
+
+
+A grocery app's new version: what people can do now, what got better and what was fixed, a note for stores, how far the release has gone out, and the version each environment runs.
+
+```html
+<div class="xz-container" style="padding-block: var(--xz-space-8)">
+  <article class="xz-stack xz-gap-6" style="margin-inline: auto; max-width: 52rem">
+    <header class="xz-stack xz-gap-2">
+      <p class="xz-row xz-gap-2" style="margin: 0"><span class="xz-badge xz-badge--accent">Version 4.13.0</span><span class="xz-small xz-text-muted">Grocery app · out to everyone on 9 December 2026</span></p>
+      <h1 class="xz-h2" style="margin: 0">Slots you can hold, and a faster checkout</h1>
+      <p class="xz-lead" style="margin: 0">Customers can hold a delivery slot for ten minutes while they shop, pay in one step with a saved UPI app, and see which items the store may swap.</p>
+    </header>
+    <section class="xz-stack xz-gap-3" aria-labelledby="rn-where">
+      <h2 class="xz-h5" id="rn-where" style="margin: 0">Where it is</h2>
+      <div class="xz-pipeline" data-xz-pipeline aria-label="Release 4.13.0">
+        <ol class="xz-pipeline__stages">
+          <li data-id="build" data-state="done"><p class="xz-pipeline__stage"><span class="xz-pipeline__name">Built and tested</span><span class="xz-pipeline__time">6 Dec</span></p></li>
+          <li data-id="staging" data-state="done"><p class="xz-pipeline__stage"><span class="xz-pipeline__name">Staging</span><span class="xz-pipeline__time">7 Dec</span></p></li>
+          <li data-id="five" data-state="running" data-seconds="5400"><p class="xz-pipeline__stage"><span class="xz-pipeline__name">5% of customers</span><span class="xz-pipeline__time">1 h 30 m</span></p></li>
+          <li data-id="all" data-state="waiting"><p class="xz-pipeline__stage"><span class="xz-pipeline__name">Everyone</span><span class="xz-pipeline__time">Planned 9 Dec</span></p></li>
+        </ol>
+      </div>
+    </section>
+    <section class="xz-stack xz-gap-3" aria-labelledby="rn-new">
+      <h2 class="xz-h5" id="rn-new" style="margin: 0"><span class="xz-badge xz-badge--success">New</span> What people can do now</h2>
+      <ul class="xz-stack xz-gap-2" style="margin: 0; padding-inline-start: var(--xz-space-5)">
+        <li><strong>Hold a delivery slot.</strong> Choosing a slot keeps it for ten minutes; a timer in the basket says how long is left.</li>
+        <li><strong>Pay with a saved UPI app</strong> in one tap, after the first payment.</li>
+        <li><strong>Swaps you agree to.</strong> Each item can say "Swap for a similar one" or "Leave it out"; the picker sees the choice.</li>
+      </ul>
+    </section>
+    <section class="xz-stack xz-gap-3" aria-labelledby="rn-better">
+      <h2 class="xz-h5" id="rn-better" style="margin: 0"><span class="xz-badge xz-badge--info">Better</span> Improved</h2>
+      <ul class="xz-stack xz-gap-2" style="margin: 0; padding-inline-start: var(--xz-space-5)">
+        <li>Checkout opens in under a second on most phones, down from about 2.4 seconds.</li>
+        <li>Search understands Hindi and Tamil names for vegetables, such as "bhindi" and "vendakkai".</li>
+      </ul>
+    </section>
+    <section class="xz-stack xz-gap-3" aria-labelledby="rn-fixed">
+      <h2 class="xz-h5" id="rn-fixed" style="margin: 0"><span class="xz-badge xz-badge--warning">Fixed</span> Fixed</h2>
+      <ul class="xz-stack xz-gap-2" style="margin: 0; padding-inline-start: var(--xz-space-5)">
+        <li>Coupons no longer drop off the basket after you change the address.</li>
+        <li>The order screen shows the right total when one item is out of stock.</li>
+      </ul>
+    </section>
+    <div class="xz-alert xz-alert--info"><i data-xz-icon="info"></i><div class="xz-alert__body"><p><strong>For stores:</strong> update the picker app to 2.8 before 9 December to see customers' swap choices. Older versions show every item as "Swap".</p></div></div>
+    <section class="xz-stack xz-gap-3" aria-labelledby="rn-envs">
+      <h2 class="xz-h5" id="rn-envs" style="margin: 0">Versions running now</h2>
+      <ul class="xz-envs" aria-labelledby="rn-envs">
+        <li><p class="xz-envs__head"><span class="xz-envs__name">Staging</span><span class="xz-badge xz-badge--success">Healthy</span></p><span class="xz-envs__version">4.13.0</span><p class="xz-envs__meta"><code>7d20be4</code> · 7 Dec by Arjun Rao</p></li>
+        <li><p class="xz-envs__head"><span class="xz-envs__name">5% of customers</span><span class="xz-badge xz-badge--info">Watching</span></p><span class="xz-envs__version">4.13.0</span><p class="xz-envs__meta">Errors 0.2%, same as 4.12</p></li>
+        <li><p class="xz-envs__head"><span class="xz-envs__name">Everyone else</span><span class="xz-badge xz-badge--success">Healthy</span></p><span class="xz-envs__version">4.12.0</span><p class="xz-envs__meta"><code>c3e8f19</code> · 2 Dec by Fatima Sheikh</p></li>
+      </ul>
+    </section>
+  </article>
+</div>
+```
+
+**Built from** [pipeline and environments](https://xsenze-ui.vercel.app/docs/components/pipeline.html), [badges](https://xsenze-ui.vercel.app/docs/components/badges.html), [alert](https://xsenze-ui.vercel.app/docs/components/alerts.html).
+
+From the [screen library](https://xsenze-ui.vercel.app/templates/screens/engineering.html). It needs the [work file](https://xsenze-ui.vercel.app/docs/components/pipeline.html).
 
 ---
 

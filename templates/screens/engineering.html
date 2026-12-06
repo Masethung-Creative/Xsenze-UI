@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Screens: engineering and IT · Xsenze UI Kit</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../../dist/xsenze.min.css">
+<link rel="stylesheet" href="../../dist/xsenze-apps.min.css">
+<link rel="stylesheet" href="../../dist/xsenze-tools.min.css">
+<link rel="stylesheet" href="../../dist/xsenze-work.min.css">
+<script src="../../dist/xsenze.min.js" defer></script>
+<script src="../../dist/xsenze-apps.min.js" defer></script>
+<script src="../../dist/xsenze-tools.min.js" defer></script>
+<script src="../../dist/xsenze-work.min.js" defer></script>
+</head>
+<body>
+<!-- Screen library: engineering and IT. They need the work file; the code workspace also needs the apps file (the
+     file tree) and the tools file (code with line numbers). Each part between its section comments has its own page
+     in the docs, with a live preview and its code. -->
+
+<!-- section:ticket-queue -->
+<div class="xz-container" id="eng-queue" style="padding-block: var(--xz-space-8)">
+  <form class="xz-stack xz-gap-5" action="#" method="post">
+    <div class="xz-page-header" style="margin: 0">
+      <div><h1 class="xz-page-header__title">IT helpdesk</h1><p class="xz-page-header__text">Six hospitals in Hyderabad · 41 open tickets, 3 past their SLA</p></div>
+      <div class="xz-page-header__actions"><button class="xz-btn xz-btn--primary" type="button"><i data-xz-icon="plus" data-size="sm"></i>New ticket</button></div>
+    </div>
+    <div class="xz-grid" style="gap: var(--xz-space-3)">
+      <div class="xz-stat xz-col-6 xz-col-md-3"><div class="xz-stat__label">Open</div><div class="xz-stat__value">41</div></div>
+      <div class="xz-stat xz-col-6 xz-col-md-3"><div class="xz-stat__label">Past SLA</div><div class="xz-stat__value" style="color: var(--xz-danger-text)">3</div></div>
+      <div class="xz-stat xz-col-6 xz-col-md-3"><div class="xz-stat__label">First reply, median</div><div class="xz-stat__value">18 m</div></div>
+      <div class="xz-stat xz-col-6 xz-col-md-3"><div class="xz-stat__label">Solved today</div><div class="xz-stat__value">27</div></div>
+    </div>
+    <div class="xz-table-toolbar">
+      <div class="xz-table-filters">
+        <select class="xz-select xz-select--sm" data-xz-filter="#tq-table" data-xz-column="site" data-xz-options="auto" aria-label="Hospital"><option value="">All hospitals</option></select>
+        <div role="group" aria-label="Priority" class="xz-row xz-gap-1" data-xz-filter="#tq-table" data-xz-column="priority">
+          <button type="button" class="xz-chip" aria-pressed="false" value="Urgent">Urgent</button>
+          <button type="button" class="xz-chip" aria-pressed="false" value="High">High</button>
+          <button type="button" class="xz-chip" aria-pressed="false" value="Normal">Normal</button>
+        </div>
+      </div>
+      <div class="xz-row xz-gap-2"><label class="xz-sr-only" for="tq-search">Search tickets</label><input class="xz-input xz-input--sm" id="tq-search" type="search" placeholder="Search tickets" style="width: 14rem"></div>
+    </div>
+    <div class="xz-table-bulk" data-xz-bulk="#tq-table">
+      <span data-xz-bulk-count></span>
+      <label class="xz-sr-only" for="tq-assign">Assign to</label>
+      <select class="xz-select xz-select--sm" id="tq-assign" name="assign" style="width: auto"><option value="">Assign to…</option><option>Kiran Reddy</option><option>Nazia Begum</option><option>Pradeep Nair</option></select>
+      <button type="submit" class="xz-btn xz-btn--sm" name="action" value="assign">Assign</button>
+      <button type="submit" class="xz-btn xz-btn--sm" name="action" value="merge">Merge</button>
+      <button type="submit" class="xz-btn xz-btn--sm" name="action" value="solve">Mark solved</button>
+      <button type="button" class="xz-btn xz-btn--sm xz-btn--ghost" data-xz-bulk-clear>Clear</button>
+    </div>
+    <div class="xz-table-wrap">
+      <table class="xz-table" id="tq-table" data-xz-table data-xz-search="#tq-search">
+        <caption class="xz-sr-only">Open tickets, most urgent first</caption>
+        <thead>
+          <tr>
+            <th class="xz-table__check"><label class="xz-check"><input type="checkbox" data-xz-select-all aria-label="Select all tickets"></label></th>
+            <th data-xz-sort data-xz-fixed>Ticket</th>
+            <th data-xz-key="site" data-xz-sort>Hospital</th>
+            <th data-xz-key="priority">Priority</th>
+            <th>Assigned to</th>
+            <th data-xz-sort="number">SLA</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="xz-table__check"><label class="xz-check"><input type="checkbox" data-xz-select name="ids[]" value="4821" aria-label="Select HD-4821"></label></td><td class="xz-table__primary"><a class="xz-link" href="#eng-ticket">HD-4821 Lab printer not printing barcodes</a><div class="xz-small xz-text-muted">Lab · reported by Swathi K.</div></td><td>Gachibowli</td><td><span class="xz-badge xz-badge--danger">Urgent</span></td><td><span class="xz-row xz-gap-2 xz-row--nowrap"><span class="xz-avatar xz-avatar--xs xz-avatar--round" aria-hidden="true">KR</span>Kiran Reddy</span></td><td data-value="-12"><span data-xz-sla data-minutes="-12">Over by 12 m</span></td></tr>
+          <tr><td class="xz-table__check"><label class="xz-check"><input type="checkbox" data-xz-select name="ids[]" value="4826" aria-label="Select HD-4826"></label></td><td class="xz-table__primary"><a class="xz-link" href="#eng-ticket">HD-4826 Ward 3 tablets cannot reach the nurse chart</a><div class="xz-small xz-text-muted">Network · reported by Sr. Mary Thomas</div></td><td>Kondapur</td><td><span class="xz-badge xz-badge--danger">Urgent</span></td><td><span class="xz-row xz-gap-2 xz-row--nowrap"><span class="xz-avatar xz-avatar--xs xz-avatar--round" aria-hidden="true">PN</span>Pradeep Nair</span></td><td data-value="14"><span data-xz-sla data-minutes="14">14 m left</span></td></tr>
+          <tr><td class="xz-table__check"><label class="xz-check"><input type="checkbox" data-xz-select name="ids[]" value="4817" aria-label="Select HD-4817"></label></td><td class="xz-table__primary"><a class="xz-link" href="#eng-ticket">HD-4817 Billing counter scanner reads twice</a><div class="xz-small xz-text-muted">Hardware · reported by Imran Ali</div></td><td>Banjara Hills</td><td><span class="xz-badge xz-badge--warning">High</span></td><td><span class="xz-text-muted">No one yet</span></td><td data-value="48"><span data-xz-sla data-minutes="48" data-warn="60">48 m left</span></td></tr>
+          <tr><td class="xz-table__check"><label class="xz-check"><input type="checkbox" data-xz-select name="ids[]" value="4809" aria-label="Select HD-4809"></label></td><td class="xz-table__primary"><a class="xz-link" href="#eng-ticket">HD-4809 New doctor needs access to the imaging viewer</a><div class="xz-small xz-text-muted">Access · reported by Dr. Lakshmi Prasad</div></td><td>Secunderabad</td><td><span class="xz-badge xz-badge--warning">High</span></td><td><span class="xz-row xz-gap-2 xz-row--nowrap"><span class="xz-avatar xz-avatar--xs xz-avatar--round" aria-hidden="true">NB</span>Nazia Begum</span></td><td data-value="135"><span data-xz-sla data-minutes="135">2 h 15 m left</span></td></tr>
+          <tr><td class="xz-table__check"><label class="xz-check"><input type="checkbox" data-xz-select name="ids[]" value="4794" aria-label="Select HD-4794"></label></td><td class="xz-table__primary"><a class="xz-link" href="#eng-ticket">HD-4794 Pharmacy stock report shows yesterday's numbers</a><div class="xz-small xz-text-muted">Software · waiting on the vendor</div></td><td>Gachibowli</td><td><span class="xz-badge">Normal</span></td><td><span class="xz-row xz-gap-2 xz-row--nowrap"><span class="xz-avatar xz-avatar--xs xz-avatar--round" aria-hidden="true">KR</span>Kiran Reddy</span></td><td data-value="300"><span data-xz-sla data-minutes="300" data-paused>Paused · 5 h left</span></td></tr>
+          <tr><td class="xz-table__check"><label class="xz-check"><input type="checkbox" data-xz-select name="ids[]" value="4790" aria-label="Select HD-4790"></label></td><td class="xz-table__primary"><a class="xz-link" href="#eng-ticket">HD-4790 Password reset for the front desk at OPD</a><div class="xz-small xz-text-muted">Access · reported by Ravi Teja</div></td><td>Miyapur</td><td><span class="xz-badge">Normal</span></td><td><span class="xz-row xz-gap-2 xz-row--nowrap"><span class="xz-avatar xz-avatar--xs xz-avatar--round" aria-hidden="true">NB</span>Nazia Begum</span></td><td data-value="410"><span data-xz-sla data-minutes="410">6 h 50 m left</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </form>
+</div>
+<!-- /section:ticket-queue -->
+
+<!-- section:ticket-detail -->
+<div class="xz-container" id="eng-ticket" style="padding-block: var(--xz-space-8)">
+  <div class="xz-stack xz-gap-5">
+    <nav aria-label="Breadcrumb"><ol class="xz-breadcrumbs"><li><a href="#eng-queue">IT helpdesk</a></li><li><span aria-current="page">HD-4821</span></li></ol></nav>
+    <div class="xz-page-header" style="margin: 0">
+      <div><h1 class="xz-page-header__title">Lab printer not printing barcodes</h1><p class="xz-page-header__text">HD-4821 · Gachibowli hospital, lab · opened today at 8:42 am by Swathi K.</p></div>
+      <div class="xz-page-header__actions"><span data-xz-sla data-minutes="-12">Over by 12 m</span><button class="xz-btn" type="button">Merge</button><button class="xz-btn xz-btn--primary" type="button">Mark solved</button></div>
+    </div>
+    <div class="xz-grid" style="align-items: start">
+      <div class="xz-stack xz-gap-5 xz-col-12 xz-col-lg-8">
+        <ol class="xz-stack xz-gap-4" aria-label="Conversation" style="margin: 0; padding: 0; list-style: none">
+          <li class="xz-card"><div class="xz-card__body xz-stack xz-gap-2">
+            <div class="xz-row xz-gap-2"><span class="xz-avatar xz-avatar--sm xz-avatar--round" aria-hidden="true">SK</span><strong>Swathi K.</strong><span class="xz-small xz-text-muted">Lab technician · 8:42 am</span></div>
+            <p style="margin: 0">The barcode printer at the sample desk prints blank labels since this morning. We are writing patient numbers on tubes by hand. About 60 samples are waiting.</p>
+            <div class="xz-row xz-gap-2"><span class="xz-chip"><i data-xz-icon="image" data-size="sm"></i>blank-label.jpg</span></div>
+          </div></li>
+          <li class="xz-card"><div class="xz-card__body xz-stack xz-gap-2">
+            <div class="xz-row xz-gap-2"><span class="xz-avatar xz-avatar--sm xz-avatar--round" aria-hidden="true">KR</span><strong>Kiran Reddy</strong><span class="xz-small xz-text-muted">IT support · 9:01 am</span></div>
+            <p style="margin: 0">Thanks, Swathi. Could you switch it off for ten seconds and send one test label? Meanwhile please use the printer at the collection room; I have sent it the same queue.</p>
+          </div></li>
+          <li class="xz-card" style="background: var(--xz-warning-soft); border-color: var(--xz-warning-border)"><div class="xz-card__body xz-stack xz-gap-2">
+            <div class="xz-row xz-gap-2"><span class="xz-avatar xz-avatar--sm xz-avatar--round" aria-hidden="true">KR</span><strong>Kiran Reddy</strong><span class="xz-badge xz-badge--warning">Internal note</span><span class="xz-small xz-text-muted">9:20 am</span></div>
+            <p style="margin: 0">Driver updated overnight by the patch job. Same model at Kondapur is fine on the old driver. Rolling back here; asking <a class="xz-mention" href="#eng-ticket">@Pradeep Nair</a> to hold the patch for the other lab printers.</p>
+          </div></li>
+        </ol>
+        <form class="xz-card" action="#" method="post"><div class="xz-card__body xz-stack xz-gap-3">
+          <div class="xz-segmented" role="radiogroup" aria-label="Kind of reply"><label><input type="radio" name="kind" value="reply" checked><span>Reply to Swathi</span></label><label><input type="radio" name="kind" value="note"><span>Internal note</span></label></div>
+          <div class="xz-field"><label class="xz-sr-only" for="td-reply">Your reply</label><textarea class="xz-textarea xz-textarea--grow" id="td-reply" name="reply" rows="3" placeholder="Write a reply. Type @ to mention a colleague."></textarea></div>
+          <div class="xz-row xz-row--between"><button class="xz-btn xz-btn--ghost xz-btn--sm" type="button"><i data-xz-icon="paperclip" data-size="sm"></i>Attach</button><div class="xz-row xz-gap-2"><label class="xz-sr-only" for="td-then">Then</label><select class="xz-select xz-select--sm" id="td-then" name="then" style="width: auto"><option>Keep open</option><option>Waiting on the reporter</option><option>Solved</option></select><button class="xz-btn xz-btn--primary" type="submit">Send</button></div></div>
+        </div></form>
+      </div>
+      <aside class="xz-stack xz-gap-4 xz-col-12 xz-col-lg-4">
+        <section class="xz-card" aria-labelledby="td-props"><div class="xz-card__body xz-stack xz-gap-3">
+          <h2 id="td-props" style="margin: 0; font-size: var(--xz-font-size-md)">Details</h2>
+          <div class="xz-field"><label class="xz-label" for="td-status">Status</label><select class="xz-select xz-select--sm" id="td-status"><option>New</option><option selected>Working on it</option><option>Waiting on the reporter</option><option>Waiting on a vendor</option><option>Solved</option></select></div>
+          <div class="xz-field"><label class="xz-label" for="td-priority">Priority</label><select class="xz-select xz-select--sm" id="td-priority"><option selected>Urgent</option><option>High</option><option>Normal</option><option>Low</option></select></div>
+          <div class="xz-field"><label class="xz-label" for="td-who">Assigned to</label><select class="xz-select xz-select--sm" id="td-who"><option selected>Kiran Reddy</option><option>Nazia Begum</option><option>Pradeep Nair</option></select></div>
+          <dl class="xz-stack xz-gap-2 xz-small" style="margin: 0">
+            <div class="xz-row xz-row--between"><dt class="xz-text-muted">Kind</dt><dd style="margin: 0">Hardware, printer</dd></div>
+            <div class="xz-row xz-row--between"><dt class="xz-text-muted">Device</dt><dd style="margin: 0"><code class="xz-code">LAB-PRN-07</code></dd></div>
+            <div class="xz-row xz-row--between"><dt class="xz-text-muted">First reply</dt><dd style="margin: 0">19 minutes</dd></div>
+            <div class="xz-row xz-row--between"><dt class="xz-text-muted">Fix by</dt><dd style="margin: 0">12:42 pm, 4 hours</dd></div>
+          </dl>
+        </div></section>
+        <section class="xz-card" aria-labelledby="td-hist"><div class="xz-card__body xz-stack xz-gap-3">
+          <h2 id="td-hist" style="margin: 0; font-size: var(--xz-font-size-md)">History</h2>
+          <ol class="xz-timeline xz-timeline--compact">
+            <li class="xz-timeline__item xz-timeline__item--danger"><span class="xz-timeline__marker"></span><div class="xz-timeline__body"><p class="xz-timeline__title">Passed the 3-hour SLA <time class="xz-timeline__time">11:42 am</time></p></div></li>
+            <li class="xz-timeline__item"><span class="xz-timeline__marker"></span><div class="xz-timeline__body"><p class="xz-timeline__title">Kiran Reddy set priority to Urgent <time class="xz-timeline__time">9:02 am</time></p><p class="xz-timeline__meta">Was High</p></div></li>
+            <li class="xz-timeline__item"><span class="xz-timeline__marker"></span><div class="xz-timeline__body"><p class="xz-timeline__title">Assigned to Kiran Reddy by the lab rule <time class="xz-timeline__time">8:42 am</time></p></div></li>
+          </ol>
+        </div></section>
+      </aside>
+    </div>
+  </div>
+</div>
+<!-- /section:ticket-detail -->
+
+<!-- section:incident -->
+<div class="xz-container" style="padding-block: var(--xz-space-8)">
+  <div class="xz-stack xz-gap-5">
+    <div class="xz-page-header" style="margin: 0">
+      <div><p class="xz-row xz-gap-2" style="margin: 0 0 var(--xz-space-2)"><span class="xz-badge xz-badge--solid xz-badge--danger">SEV 2</span><span class="xz-badge xz-badge--warning">Identified</span><span class="xz-small xz-text-muted">INC-318 · open 1 h 24 m</span></p><h1 class="xz-page-header__title">Bill payments failing on the customer app</h1><p class="xz-page-header__text">Power distribution company · about 1 in 6 payments by card fail; UPI and net banking work</p></div>
+      <div class="xz-page-header__actions"><button class="xz-btn" type="button">Join the call</button><button class="xz-btn xz-btn--primary" type="button">Post an update</button></div>
+    </div>
+    <div class="xz-pipeline" data-xz-pipeline aria-label="Where the incident stands">
+      <ol class="xz-pipeline__stages">
+        <li data-id="investigating" data-state="done"><p class="xz-pipeline__stage"><span class="xz-pipeline__name">Investigating</span><span class="xz-pipeline__time">10:14 am, 48 m</span></p></li>
+        <li data-id="identified" data-state="running" data-seconds="1320"><p class="xz-pipeline__stage"><span class="xz-pipeline__name">Identified</span><span class="xz-pipeline__time">22 m 00 s</span></p></li>
+        <li data-id="monitoring" data-state="waiting"><p class="xz-pipeline__stage"><span class="xz-pipeline__name">Monitoring</span><span class="xz-pipeline__time">After the fix</span></p></li>
+        <li data-id="resolved" data-state="waiting"><p class="xz-pipeline__stage"><span class="xz-pipeline__name">Resolved</span><span class="xz-pipeline__time"></span></p></li>
+      </ol>
+    </div>
+    <div class="xz-grid" style="align-items: start">
+      <div class="xz-stack xz-gap-5 xz-col-12 xz-col-lg-8">
+        <section class="xz-card" aria-labelledby="inc-upd"><div class="xz-card__body xz-stack xz-gap-4">
+          <h2 id="inc-upd" style="margin: 0; font-size: var(--xz-font-size-md)">Updates</h2>
+          <ol class="xz-timeline">
+            <li class="xz-timeline__item xz-timeline__item--warning"><span class="xz-timeline__marker"><i data-xz-icon="search" data-size="sm"></i></span><div class="xz-timeline__body"><p class="xz-timeline__title">Identified <time class="xz-timeline__time">11:02 am</time></p><p class="xz-timeline__meta">The card gateway's new certificate is not trusted by our payment service. A fix is being tested; we expect it out by 11:45 am. Customers can pay by UPI meanwhile. · Aditi Joshi</p></div></li>
+            <li class="xz-timeline__item xz-timeline__item--info"><span class="xz-timeline__marker"><i data-xz-icon="message-square" data-size="sm"></i></span><div class="xz-timeline__body"><p class="xz-timeline__title">Customers told <time class="xz-timeline__time">10:31 am</time></p><p class="xz-timeline__meta">Banner in the app and an SMS to those whose payment failed: "Card payments are failing for some customers. Please use UPI; no money has been taken." · Faisal Khan</p></div></li>
+            <li class="xz-timeline__item xz-timeline__item--danger"><span class="xz-timeline__marker"><i data-xz-icon="triangle-alert" data-size="sm"></i></span><div class="xz-timeline__body"><p class="xz-timeline__title">Investigating <time class="xz-timeline__time">10:14 am</time></p><p class="xz-timeline__meta">Alert: failed card payments above 10% for 5 minutes. On call: Aditi Joshi.</p></div></li>
+          </ol>
+        </div></section>
+        <section class="xz-stack xz-gap-3" aria-labelledby="inc-log">
+          <h2 id="inc-log" style="margin: 0; font-size: var(--xz-font-size-md)">Payment service log</h2>
+          <div class="xz-log" data-xz-log data-wrap aria-label="Payment service log" style="--xz-log-height: 15rem">
+<pre>10:13:58 INFO  Card payment BP-771204 sent to the gateway, ₹2,340
+10:13:59 ERROR TLS handshake failed: certificate signed by an unknown authority (gateway.cards)
+10:13:59 WARN  Card payment BP-771204 failed, customer shown "Try another way"
+10:14:02 INFO  UPI payment BP-771205 confirmed, ₹1,180
+10:14:05 ERROR TLS handshake failed: certificate signed by an unknown authority (gateway.cards)
+10:14:05 WARN  Card payment BP-771206 failed, customer shown "Try another way"
+10:14:09 INFO  Net banking payment BP-771207 confirmed, ₹4,960
+10:14:12 INFO  Card payment BP-771208 confirmed through the backup route, ₹860</pre>
+          </div>
+        </section>
+      </div>
+      <aside class="xz-stack xz-gap-4 xz-col-12 xz-col-lg-4">
+        <section class="xz-card" aria-labelledby="inc-svc"><div class="xz-card__body xz-stack xz-gap-3">
+          <h2 id="inc-svc" style="margin: 0; font-size: var(--xz-font-size-md)">Services</h2>
+          <ul class="xz-stack xz-gap-2" style="margin: 0; padding: 0; list-style: none">
+            <li class="xz-row xz-row--between"><span>Card payments</span><span class="xz-badge xz-badge--danger">Failing for some</span></li>
+            <li class="xz-row xz-row--between"><span>Customer app</span><span class="xz-badge xz-badge--warning">Slower</span></li>
+            <li class="xz-row xz-row--between"><span>UPI payments</span><span class="xz-badge xz-badge--success">Working</span></li>
+            <li class="xz-row xz-row--between"><span>Net banking</span><span class="xz-badge xz-badge--success">Working</span></li>
+            <li class="xz-row xz-row--between"><span>Meter readings</span><span class="xz-badge xz-badge--success">Working</span></li>
+          </ul>
+        </div></section>
+        <section class="xz-card" aria-labelledby="inc-num"><div class="xz-card__body xz-stack xz-gap-3">
+          <h2 id="inc-num" style="margin: 0; font-size: var(--xz-font-size-md)">Failed card payments</h2>
+          <p class="xz-row xz-gap-3" style="margin: 0"><span class="xz-h3" style="margin: 0">16.4%</span><span class="xz-small xz-text-muted">last 15 minutes, usually under 1%</span></p>
+          <span class="xz-sparkline" data-xz-sparkline="0.6 0.8 0.5 0.7 9.8 18.2 17.5 16.9 16.4" data-xz-sparkline-area aria-label="Failed card payments, from under 1% to about 17% since 10:10 am"></span>
+        </div></section>
+        <section class="xz-card" aria-labelledby="inc-team"><div class="xz-card__body xz-stack xz-gap-3">
+          <h2 id="inc-team" style="margin: 0; font-size: var(--xz-font-size-md)">People</h2>
+          <dl class="xz-stack xz-gap-2 xz-small" style="margin: 0">
+            <div class="xz-row xz-row--between"><dt class="xz-text-muted">Leads</dt><dd style="margin: 0">Aditi Joshi</dd></div>
+            <div class="xz-row xz-row--between"><dt class="xz-text-muted">Tells customers</dt><dd style="margin: 0">Faisal Khan</dd></div>
+            <div class="xz-row xz-row--between"><dt class="xz-text-muted">Gateway contact</dt><dd style="margin: 0">Asked at 10:40 am</dd></div>
+          </dl>
+        </div></section>
+      </aside>
+    </div>
+  </div>
+</div>
+<!-- /section:incident -->
+
+<!-- section:test-run -->
+<div class="xz-container" style="padding-block: var(--xz-space-8)">
+  <div class="xz-stack xz-gap-5">
+    <div class="xz-page-header" style="margin: 0">
+      <div><h1 class="xz-page-header__title">Test run 1,207</h1><p class="xz-page-header__text">Handloom store · checkout, branch <code class="xz-code">festive-offers</code> · 9 m 12 s</p></div>
+      <div class="xz-page-header__actions"><button class="xz-btn" type="button"><i data-xz-icon="rotate-cw" data-size="sm"></i>Run failed again</button></div>
+    </div>
+    <div class="xz-grid" style="gap: var(--xz-space-3)">
+      <div class="xz-stat xz-col-6 xz-col-md-3"><div class="xz-stat__label">Passed</div><div class="xz-stat__value" style="color: var(--xz-success-text)">412</div></div>
+      <div class="xz-stat xz-col-6 xz-col-md-3"><div class="xz-stat__label">Failed</div><div class="xz-stat__value" style="color: var(--xz-danger-text)">3</div></div>
+      <div class="xz-stat xz-col-6 xz-col-md-3"><div class="xz-stat__label">Skipped</div><div class="xz-stat__value">6</div></div>
+      <div class="xz-stat xz-col-6 xz-col-md-3"><div class="xz-stat__label">Flaky this week</div><div class="xz-stat__value">2</div></div>
+    </div>
+    <div class="xz-grid" style="align-items: start">
+      <section class="xz-card xz-col-12 xz-col-lg-5" aria-labelledby="tr-suites"><div class="xz-card__body xz-stack xz-gap-4">
+        <h2 id="tr-suites" style="margin: 0; font-size: var(--xz-font-size-md)">By suite</h2>
+        <ul class="xz-stack xz-gap-3" style="margin: 0; padding: 0; list-style: none">
+          <li class="xz-stack xz-gap-1"><div class="xz-row xz-row--between xz-small"><span>Cart</span><span>96 of 96</span></div><div class="xz-progress xz-progress--success xz-progress--sm" style="--xz-progress: 100%" role="img" aria-label="Cart: all 96 passed"><div class="xz-progress__bar"></div></div></li>
+          <li class="xz-stack xz-gap-1"><div class="xz-row xz-row--between xz-small"><span>Offers and coupons</span><span style="color: var(--xz-danger-text)">71 of 73</span></div><div class="xz-progress xz-progress--danger xz-progress--sm" style="--xz-progress: 97%" role="img" aria-label="Offers and coupons: 71 of 73 passed, 2 failed"><div class="xz-progress__bar"></div></div></li>
+          <li class="xz-stack xz-gap-1"><div class="xz-row xz-row--between xz-small"><span>Payment</span><span style="color: var(--xz-danger-text)">87 of 88</span></div><div class="xz-progress xz-progress--danger xz-progress--sm" style="--xz-progress: 99%" role="img" aria-label="Payment: 87 of 88 passed, 1 failed"><div class="xz-progress__bar"></div></div></li>
+          <li class="xz-stack xz-gap-1"><div class="xz-row xz-row--between xz-small"><span>Delivery and pin codes</span><span>110 of 110</span></div><div class="xz-progress xz-progress--success xz-progress--sm" style="--xz-progress: 100%" role="img" aria-label="Delivery and pin codes: all 110 passed"><div class="xz-progress__bar"></div></div></li>
+          <li class="xz-stack xz-gap-1"><div class="xz-row xz-row--between xz-small"><span>Account</span><span>48 of 48 · 6 skipped</span></div><div class="xz-progress xz-progress--success xz-progress--sm" style="--xz-progress: 100%" role="img" aria-label="Account: all 48 passed, 6 skipped"><div class="xz-progress__bar"></div></div></li>
+        </ul>
+      </div></section>
+      <section class="xz-stack xz-gap-3 xz-col-12 xz-col-lg-7" aria-labelledby="tr-fail">
+        <h2 id="tr-fail" style="margin: 0; font-size: var(--xz-font-size-md)">Offers › festive discount stacks with the bank offer</h2>
+        <div class="xz-alert xz-alert--danger"><i data-xz-icon="circle-x"></i><div class="xz-alert__body"><p>The order summary did not match. Failed on Chrome, Firefox and Edge on the desktop; passed on phones, where the bank offer is not shown.</p></div></div>
+        <div class="xz-diff" data-xz-diff data-file="Order summary" data-context="2">
+<pre class="xz-diff__old" aria-label="Expected">Saree, Kanchipuram silk    ₹18,400
+Festive discount 15%       −₹2,760
+Bank offer 10%             −₹1,564
+Delivery                   Free
+GST 5%                     ₹704
+Total                      ₹14,780</pre>
+<pre class="xz-diff__new" aria-label="Received">Saree, Kanchipuram silk    ₹18,400
+Festive discount 15%       −₹2,760
+Bank offer 10%             −₹1,840
+Delivery                   Free
+GST 5%                     ₹690
+Total                      ₹14,490</pre>
+        </div>
+        <p class="xz-small xz-text-muted" style="margin: 0">The bank offer was taken from the price before the festive discount. <code class="xz-code">offers/stack.test.js:142</code></p>
+      </section>
+    </div>
+    <section class="xz-card" aria-labelledby="tr-grid"><div class="xz-card__body xz-stack xz-gap-3">
+      <h2 id="tr-grid" style="margin: 0; font-size: var(--xz-font-size-md)">Browsers and devices</h2>
+      <div class="xz-table-wrap">
+        <table class="xz-table xz-table--compact">
+          <caption class="xz-sr-only">Tests passed on each browser and device</caption>
+          <thead><tr><th scope="col">Browser</th><th scope="col">Windows</th><th scope="col">Mac</th><th scope="col">Android</th><th scope="col">iPhone</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Chrome</th><td><span class="xz-badge xz-badge--danger">2 failed</span></td><td><span class="xz-badge xz-badge--success">All passed</span></td><td><span class="xz-badge xz-badge--success">All passed</span></td><td><span class="xz-badge xz-badge--success">All passed</span></td></tr>
+            <tr><th scope="row">Firefox</th><td><span class="xz-badge xz-badge--danger">1 failed</span></td><td><span class="xz-badge xz-badge--success">All passed</span></td><td><span class="xz-badge xz-badge--success">All passed</span></td><td><span class="xz-text-muted xz-small">Not run</span></td></tr>
+            <tr><th scope="row">Safari</th><td><span class="xz-text-muted xz-small">Not run</span></td><td><span class="xz-badge xz-badge--success">All passed</span></td><td><span class="xz-text-muted xz-small">Not run</span></td><td><span class="xz-badge xz-badge--success">All passed</span></td></tr>
+            <tr><th scope="row">Edge</th><td><span class="xz-badge xz-badge--danger">1 failed</span></td><td><span class="xz-badge xz-badge--warning">1 flaky</span></td><td><span class="xz-text-muted xz-small">Not run</span></td><td><span class="xz-text-muted xz-small">Not run</span></td></tr>
+            <tr><th scope="row">Samsung Internet</th><td><span class="xz-text-muted xz-small">Not run</span></td><td><span class="xz-text-muted xz-small">Not run</span></td><td><span class="xz-badge xz-badge--success">All passed</span></td><td><span class="xz-text-muted xz-small">Not run</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div></section>
+  </div>
+</div>
+<!-- /section:test-run -->
+
+<!-- section:code-workspace -->
+<div class="xz-container" style="padding-block: var(--xz-space-6)">
+  <div class="xz-grid" style="align-items: start; gap: var(--xz-space-4)">
+    <nav class="xz-card xz-col-12 xz-col-lg-3" id="eng-files" aria-label="Files"><div class="xz-card__body xz-stack xz-gap-3">
+      <p class="xz-row xz-row--between" style="margin: 0"><strong class="xz-small">mandi-prices</strong><span class="xz-small xz-text-muted">branch <code class="xz-code">main</code></span></p>
+      <ul class="xz-tree" data-xz-tree aria-label="Files in mandi-prices">
+        <li><span><i data-xz-icon="folder" data-size="sm"></i>src</span>
+          <ul>
+            <li><span><i data-xz-icon="folder" data-size="sm"></i>prices</span>
+              <ul>
+                <li><a href="#eng-files" aria-current="page"><i data-xz-icon="file-text" data-size="sm"></i>average.js</a></li>
+                <li><a href="#eng-files"><i data-xz-icon="file-text" data-size="sm"></i>fetch.js</a></li>
+              </ul>
+            </li>
+            <li><a href="#eng-files"><i data-xz-icon="file-text" data-size="sm"></i>crops.js</a></li>
+            <li><a href="#eng-files"><i data-xz-icon="file-text" data-size="sm"></i>index.js</a></li>
+          </ul>
+        </li>
+        <li><span><i data-xz-icon="folder" data-size="sm"></i>test</span>
+          <ul><li><a href="#eng-files"><i data-xz-icon="file-text" data-size="sm"></i>average.test.js</a></li></ul>
+        </li>
+        <li><a href="#eng-files"><i data-xz-icon="file" data-size="sm"></i>package.json</a></li>
+        <li><a href="#eng-files"><i data-xz-icon="file" data-size="sm"></i>README.md</a></li>
+      </ul>
+    </div></nav>
+    <div class="xz-stack xz-gap-4 xz-col-12 xz-col-lg-9">
+      <figure class="xz-codeblock xz-codeblock--lines" style="margin: 0">
+        <figcaption class="xz-codeblock__bar"><span class="xz-codeblock__lang">src/prices/average.js</span><span class="xz-row xz-row--nowrap xz-gap-1"><button class="xz-btn xz-btn--ghost xz-btn--sm" type="button"><i data-xz-icon="play" data-size="sm"></i>Run tests</button><button class="xz-btn xz-btn--ghost xz-btn--sm" type="button"><i data-xz-icon="save" data-size="sm"></i>Save</button></span></figcaption>
+        <pre class="xz-codeblock__pre" tabindex="0"><code><span class="xz-codeblock__line">// Average price of a crop across mandis, in rupees a quintal.</span><span class="xz-codeblock__line">import { pricesFor } from './fetch.js';</span><span class="xz-codeblock__line"></span><span class="xz-codeblock__line">export async function average(crop, state) {</span><span class="xz-codeblock__line">  const rows = await pricesFor(crop, state);</span><span class="xz-codeblock__line is-marked">  const fresh = rows.filter((r) =&gt; r.arrivals &gt; 0);</span><span class="xz-codeblock__line">  if (!fresh.length) return null;</span><span class="xz-codeblock__line">  const total = fresh.reduce((sum, r) =&gt; sum + r.modal * r.arrivals, 0);</span><span class="xz-codeblock__line">  const tonnes = fresh.reduce((sum, r) =&gt; sum + r.arrivals, 0);</span><span class="xz-codeblock__line">  return Math.round(total / tonnes);</span><span class="xz-codeblock__line">}</span></code></pre>
+      </figure>
+      <div class="xz-log xz-log--plain" data-xz-log data-wrap aria-label="Terminal output" style="--xz-log-height: 12rem">
+<pre>INFO  $ npm test
+INFO  average.test.js
+INFO    ✓ weights each mandi by its arrivals (4 ms)
+INFO    ✓ leaves out mandis with no arrivals (1 ms)
+ERROR   ✕ gives null when no mandi has arrivals (3 ms)
+    Expected: null
+    Received: NaN
+      at Object.&lt;anonymous&gt; (test/average.test.js:31:28)
+WARN  1 test failed, 2 passed, in 0.84 s</pre>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- /section:code-workspace -->
+
+<!-- section:release-notes -->
+<div class="xz-container" style="padding-block: var(--xz-space-8)">
+  <article class="xz-stack xz-gap-6" style="margin-inline: auto; max-width: 52rem">
+    <header class="xz-stack xz-gap-2">
+      <p class="xz-row xz-gap-2" style="margin: 0"><span class="xz-badge xz-badge--accent">Version 4.13.0</span><span class="xz-small xz-text-muted">Grocery app · out to everyone on 9 December 2026</span></p>
+      <h1 class="xz-h2" style="margin: 0">Slots you can hold, and a faster checkout</h1>
+      <p class="xz-lead" style="margin: 0">Customers can hold a delivery slot for ten minutes while they shop, pay in one step with a saved UPI app, and see which items the store may swap.</p>
+    </header>
+    <section class="xz-stack xz-gap-3" aria-labelledby="rn-where">
+      <h2 class="xz-h5" id="rn-where" style="margin: 0">Where it is</h2>
+      <div class="xz-pipeline" data-xz-pipeline aria-label="Release 4.13.0">
+        <ol class="xz-pipeline__stages">
+          <li data-id="build" data-state="done"><p class="xz-pipeline__stage"><span class="xz-pipeline__name">Built and tested</span><span class="xz-pipeline__time">6 Dec</span></p></li>
+          <li data-id="staging" data-state="done"><p class="xz-pipeline__stage"><span class="xz-pipeline__name">Staging</span><span class="xz-pipeline__time">7 Dec</span></p></li>
+          <li data-id="five" data-state="running" data-seconds="5400"><p class="xz-pipeline__stage"><span class="xz-pipeline__name">5% of customers</span><span class="xz-pipeline__time">1 h 30 m</span></p></li>
+          <li data-id="all" data-state="waiting"><p class="xz-pipeline__stage"><span class="xz-pipeline__name">Everyone</span><span class="xz-pipeline__time">Planned 9 Dec</span></p></li>
+        </ol>
+      </div>
+    </section>
+    <section class="xz-stack xz-gap-3" aria-labelledby="rn-new">
+      <h2 class="xz-h5" id="rn-new" style="margin: 0"><span class="xz-badge xz-badge--success">New</span> What people can do now</h2>
+      <ul class="xz-stack xz-gap-2" style="margin: 0; padding-inline-start: var(--xz-space-5)">
+        <li><strong>Hold a delivery slot.</strong> Choosing a slot keeps it for ten minutes; a timer in the basket says how long is left.</li>
+        <li><strong>Pay with a saved UPI app</strong> in one tap, after the first payment.</li>
+        <li><strong>Swaps you agree to.</strong> Each item can say "Swap for a similar one" or "Leave it out"; the picker sees the choice.</li>
+      </ul>
+    </section>
+    <section class="xz-stack xz-gap-3" aria-labelledby="rn-better">
+      <h2 class="xz-h5" id="rn-better" style="margin: 0"><span class="xz-badge xz-badge--info">Better</span> Improved</h2>
+      <ul class="xz-stack xz-gap-2" style="margin: 0; padding-inline-start: var(--xz-space-5)">
+        <li>Checkout opens in under a second on most phones, down from about 2.4 seconds.</li>
+        <li>Search understands Hindi and Tamil names for vegetables, such as "bhindi" and "vendakkai".</li>
+      </ul>
+    </section>
+    <section class="xz-stack xz-gap-3" aria-labelledby="rn-fixed">
+      <h2 class="xz-h5" id="rn-fixed" style="margin: 0"><span class="xz-badge xz-badge--warning">Fixed</span> Fixed</h2>
+      <ul class="xz-stack xz-gap-2" style="margin: 0; padding-inline-start: var(--xz-space-5)">
+        <li>Coupons no longer drop off the basket after you change the address.</li>
+        <li>The order screen shows the right total when one item is out of stock.</li>
+      </ul>
+    </section>
+    <div class="xz-alert xz-alert--info"><i data-xz-icon="info"></i><div class="xz-alert__body"><p><strong>For stores:</strong> update the picker app to 2.8 before 9 December to see customers' swap choices. Older versions show every item as "Swap".</p></div></div>
+    <section class="xz-stack xz-gap-3" aria-labelledby="rn-envs">
+      <h2 class="xz-h5" id="rn-envs" style="margin: 0">Versions running now</h2>
+      <ul class="xz-envs" aria-labelledby="rn-envs">
+        <li><p class="xz-envs__head"><span class="xz-envs__name">Staging</span><span class="xz-badge xz-badge--success">Healthy</span></p><span class="xz-envs__version">4.13.0</span><p class="xz-envs__meta"><code>7d20be4</code> · 7 Dec by Arjun Rao</p></li>
+        <li><p class="xz-envs__head"><span class="xz-envs__name">5% of customers</span><span class="xz-badge xz-badge--info">Watching</span></p><span class="xz-envs__version">4.13.0</span><p class="xz-envs__meta">Errors 0.2%, same as 4.12</p></li>
+        <li><p class="xz-envs__head"><span class="xz-envs__name">Everyone else</span><span class="xz-badge xz-badge--success">Healthy</span></p><span class="xz-envs__version">4.12.0</span><p class="xz-envs__meta"><code>c3e8f19</code> · 2 Dec by Fatima Sheikh</p></li>
+      </ul>
+    </section>
+  </article>
+</div>
+<!-- /section:release-notes -->
+
+</body>
+</html>

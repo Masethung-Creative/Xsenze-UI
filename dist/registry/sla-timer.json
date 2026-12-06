@@ -1,0 +1,30 @@
+{
+ "name": "sla-timer",
+ "type": "component",
+ "title": "SLA timer",
+ "family": "Work",
+ "description": "How long is left to answer or fix something, in words: \"2 h 30 m left\", amber as the end nears, red with \"Over by 12 m\" once it passes.",
+ "needs": [
+  "work"
+ ],
+ "docs": "https://xsenze-ui.vercel.app/docs/components/sla-timer.html",
+ "markdown": "https://xsenze-ui.vercel.app/docs/components/sla-timer.md",
+ "examples": [
+  {
+   "title": "SLA timer",
+   "html": "<div class=\"xz-row\" style=\"flex-wrap: wrap\">\n  <span data-xz-sla data-minutes=\"150\">2 h 30 m left</span>\n  <span data-xz-sla data-minutes=\"22\">22 m left</span>\n  <span data-xz-sla data-minutes=\"-12\">Over by 12 m</span>\n  <span data-xz-sla data-minutes=\"45\" data-paused>Paused · 45 m left</span>\n</div>"
+  }
+ ],
+ "guide": "# SLA timer\n\nComponents › Work. Needs xsenze-work.min.css and xsenze-work.min.js as well as the main files. Page with live previews: https://xsenze-ui.vercel.app/docs/components/sla-timer.html\n\nHow long is left to answer or fix something, in words: \"2 h 30 m left\", amber as the end nears, red with \"Over by 12 m\" once it passes. Give it the minutes left when the page was made, so a wrong clock on someone's computer does not matter, or the time it is due.\n\n```html\n<div class=\"xz-row\" style=\"flex-wrap: wrap\">\n  <span data-xz-sla data-minutes=\"150\">2 h 30 m left</span>\n  <span data-xz-sla data-minutes=\"22\">22 m left</span>\n  <span data-xz-sla data-minutes=\"-12\">Over by 12 m</span>\n  <span data-xz-sla data-minutes=\"45\" data-paused>Paused · 45 m left</span>\n</div>\n```\n\n| Class or attribute | What it does |\n| --- | --- |\n| `data-xz-sla` + `data-minutes` | The minutes left when the page was made; below zero is already over. Write the same words inside it for people without the script. |\n| `<time data-xz-sla datetime>` | Or the time it is due, with its time zone (`2026-12-06T14:00+05:30`). |\n| `data-warn` | Minutes before the end that it turns amber (30). |\n| `data-paused` | Stops the clock, for a ticket waiting on the customer; take it away and the clock goes on from where it stopped. |\n| `xz:sla` | Fires with `state` (`warn` or `over`) when it turns amber or red while the page is open. |\n\n- **Accessibility:** the time is in words, and the colour only repeats it. It changes once a minute or so and is not said aloud each time; put the SLA in the row's name if people sort by it.\n",
+ "version": "0.15.0",
+ "files": {
+  "css": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.css",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze-work.min.css"
+  ],
+  "js": [
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze.min.js",
+   "https://cdn.jsdelivr.net/gh/Masethung-Creative/Xsenze-UI@v0.15.0/dist/xsenze-work.min.js"
+  ]
+ }
+}

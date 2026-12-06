@@ -182,6 +182,10 @@ The same parts are JSON files in the registry (https://cdn.jsdelivr.net/gh/Maset
 - [Widget dashboard](https://xsenze-ui.vercel.app/docs/components/widget-dashboard.md): A home page each person arranges for themselves. (Work file)
 - [Rule builder](https://xsenze-ui.vercel.app/docs/components/rule-builder.md): Automations people can write and read: When something happens, If the conditions hold, Then do these things. (Work file)
 - [Process editor](https://xsenze-ui.vercel.app/docs/components/process-editor.md): The steps of a process on a grid, joined by curved arrows, with the words on each branch. (Work file)
+- [Log viewer](https://xsenze-ui.vercel.app/docs/components/log-viewer.md): The lines a service writes, easy to read and search: each level in its colour, a button per level with its count to hide or show it, a search that marks every match and steps through them, wrapping long lines, and Follow, which keeps the newest line in view until you scroll up. (Work file)
+- [Diff view](https://xsenze-ui.vercel.app/docs/components/diff-view.md): What changed between two versions of a file, line by line, with the words that changed marked inside each line. (Work file)
+- [Pipeline](https://xsenze-ui.vercel.app/docs/components/pipeline.md): A build moving through its stages: build, test, deploy. (Work file)
+- [SLA timer](https://xsenze-ui.vercel.app/docs/components/sla-timer.md): How long is left to answer or fix something, in words: "2 h 30 m left", amber as the end nears, red with "Over by 12 m" once it passes. (Work file)
 
 ### India
 
@@ -642,6 +646,15 @@ The same parts are JSON files in the registry (https://cdn.jsdelivr.net/gh/Maset
 - [Share](https://xsenze-ui.vercel.app/docs/screens/share-dialog.md): Who can open a document and what they may do: add people by name with their faces, change or remove access, see who has not opened an invite, set who may use the link and copy it.
 - [Team feed](https://xsenze-ui.vercel.app/docs/screens/team-feed.md): News for a team: who is here now, a post box that mentions people with @, a pinned announcement with how many have read it, and posts with thanks and replies.
 - [Audit log](https://xsenze-ui.vercel.app/docs/screens/audit-log.md): Every change to accounts, keys and money, by day: who, from where, the old and new values, and filters for who, what and when.
+
+### Engineering and IT
+
+- [Ticket queue](https://xsenze-ui.vercel.app/docs/screens/ticket-queue.md): An IT helpdesk for six hospitals: the open tickets with their priority, who has each, and the time left on each SLA, which turns amber near the end and red once over.
+- [Ticket detail](https://xsenze-ui.vercel.app/docs/screens/ticket-detail.md): One ticket: the conversation with the person who raised it, an internal note only the team sees, a reply box that can switch to a note, the ticket's details at the side, and its history.
+- [Incident](https://xsenze-ui.vercel.app/docs/screens/incident.md): Card payments failing on a power company's app: how bad it is, where it stands, every update in order, what customers were told, the services touched, the failure rate and the payment service's log.
+- [Test run](https://xsenze-ui.vercel.app/docs/screens/test-run.md): The checkout tests of a handloom store: passed and failed by suite, a failing test with what it expected against what it got, and which browsers and devices passed.
+- [Code workspace](https://xsenze-ui.vercel.app/docs/screens/code-workspace.md): A small project for crop prices at mandis: the files in a tree, the open file with line numbers and the line in question marked, and the test output under it.
+- [Release notes](https://xsenze-ui.vercel.app/docs/screens/release-notes.md): A grocery app's new version: what people can do now, what got better and what was fixed, a note for stores, how far the release has gone out, and the version each environment runs.
 
 ### Settings and admin
 

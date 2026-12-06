@@ -305,8 +305,8 @@ function initOkrs(root) {
         bar.setAttribute("aria-label", ((_a = $(".xz-okr__name", kr)) == null ? void 0 : _a.textContent.trim()) || "Key result");
         bar.style.setProperty("--xz-progress", `${Math.round(pct * 100)}%`);
       }
-      const words2 = $(".xz-okr__value", kr);
-      if (words2) words2.textContent = target >= start ? `${show(value, fmt, "")} of ${show(target, fmt, unit)}` : `${show(value, fmt, unit)}, aiming for ${show(target, fmt, "")}`;
+      const words3 = $(".xz-okr__value", kr);
+      if (words3) words3.textContent = target >= start ? `${show(value, fmt, "")} of ${show(target, fmt, unit)}` : `${show(value, fmt, unit)}, aiming for ${show(target, fmt, "")}`;
       kr.xzPct = pct;
       return pct;
     };
@@ -347,8 +347,8 @@ function hours(text2) {
 }
 function clock(h, decimal = false) {
   if (decimal) return number(Math.round(h * 100) / 100);
-  const mins = Math.round(h * 60);
-  return `${Math.floor(mins / 60)}:${String(mins % 60).padStart(2, "0")}`;
+  const mins2 = Math.round(h * 60);
+  return `${Math.floor(mins2 / 60)}:${String(mins2 % 60).padStart(2, "0")}`;
 }
 function initTimesheets(root) {
   var _a, _b, _c, _d;
@@ -501,8 +501,8 @@ function initTrackers(root) {
     live.className = "xz-sr-only";
     live.setAttribute("aria-live", "polite");
     box.append(live);
-    let run = store.get(key);
-    let tick = 0;
+    let run2 = store.get(key);
+    let tick2 = 0;
     const projectInfo = (value) => {
       const opt = project && [...project.options].find((o) => o.value === value);
       return { label: opt ? opt.textContent.trim() : value || "", color: (opt == null ? void 0 : opt.getAttribute("data-color")) || "" };
@@ -510,13 +510,13 @@ function initTrackers(root) {
     const listed = () => list ? $$(":scope > li", list).reduce((s, li) => s + (Number(li.getAttribute("data-seconds")) || 0), 0) : 0;
     const paint = () => {
       const now = Date.now();
-      const secs = run ? Math.max(0, Math.floor((now - run.start) / 1e3)) : 0;
+      const secs = run2 ? Math.max(0, Math.floor((now - run2.start) / 1e3)) : 0;
       if (clockEl) clockEl.textContent = hms(secs);
       if (totalEl) totalEl.textContent = words(listed() + secs);
     };
     const setUi = () => {
       var _a;
-      const on = Boolean(run);
+      const on = Boolean(run2);
       box.classList.toggle("is-running", on);
       if (toggle) {
         toggle.setAttribute("aria-pressed", String(on));
@@ -526,28 +526,28 @@ function initTrackers(root) {
         const icon = $("[data-xz-icon], .xz-icon", toggle);
         if (icon && ((_a = window.Xsenze) == null ? void 0 : _a.icon)) icon.outerHTML = window.Xsenze.icon(on ? "square" : "play", { size: "sm" });
       }
-      if (task && on) task.value = run.task || "";
-      if (project && on && run.project) project.value = run.project;
-      clearInterval(tick);
-      if (on) tick = setInterval(paint, 1e3);
+      if (task && on) task.value = run2.task || "";
+      if (project && on && run2.project) project.value = run2.project;
+      clearInterval(tick2);
+      if (on) tick2 = setInterval(paint, 1e3);
       paint();
     };
     const start = (t = task == null ? void 0 : task.value.trim(), p = project == null ? void 0 : project.value) => {
-      if (run) stop();
-      run = { start: Date.now(), task: t || "No description", project: p || "" };
-      store.set(key, run);
+      if (run2) stop();
+      run2 = { start: Date.now(), task: t || "No description", project: p || "" };
+      store.set(key, run2);
       setUi();
-      live.textContent = `Timer started for ${run.task}.`;
-      fire(box, "xz:tracker", { state: "start", task: run.task, project: run.project, start: new Date(run.start) });
+      live.textContent = `Timer started for ${run2.task}.`;
+      fire(box, "xz:tracker", { state: "start", task: run2.task, project: run2.project, start: new Date(run2.start) });
     };
     const stop = () => {
       var _a, _b;
-      if (!run) return null;
+      if (!run2) return null;
       const end = Date.now();
-      const seconds = Math.max(1, Math.round((end - run.start) / 1e3));
-      const detail = { state: "stop", task: run.task, project: run.project, start: new Date(run.start), end: new Date(end), seconds };
-      const was = run;
-      run = null;
+      const seconds = Math.max(1, Math.round((end - run2.start) / 1e3));
+      const detail = { state: "stop", task: run2.task, project: run2.project, start: new Date(run2.start), end: new Date(end), seconds };
+      const was = run2;
+      run2 = null;
       store.remove(key);
       if (fire(box, "xz:tracker", detail, true) && list) {
         const p = projectInfo(was.project);
@@ -565,21 +565,21 @@ function initTrackers(root) {
       live.textContent = `Timer stopped: ${words(seconds)} on ${was.task}.`;
       return detail;
     };
-    toggle == null ? void 0 : toggle.addEventListener("click", () => run ? stop() : start());
+    toggle == null ? void 0 : toggle.addEventListener("click", () => run2 ? stop() : start());
     task == null ? void 0 : task.addEventListener("keydown", (e) => {
       if (e.key === "Enter" && !composing(e)) {
         e.preventDefault();
-        if (!run) start();
+        if (!run2) start();
         else {
-          run.task = task.value.trim() || run.task;
-          store.set(key, run);
+          run2.task = task.value.trim() || run2.task;
+          store.set(key, run2);
         }
       }
     });
     project == null ? void 0 : project.addEventListener("change", () => {
-      if (run) {
-        run.project = project.value;
-        store.set(key, run);
+      if (run2) {
+        run2.project = project.value;
+        store.set(key, run2);
       }
     });
     list == null ? void 0 : list.addEventListener("click", (e) => {
@@ -594,7 +594,7 @@ function initTrackers(root) {
       start,
       stop,
       get running() {
-        return Boolean(run);
+        return Boolean(run2);
       }
     };
     setUi();
@@ -1316,7 +1316,7 @@ function initPresence(root) {
     if (ready(box, "Presence")) continue;
     box.classList.add("xz-presence");
     const faces = $(".xz-presence__faces", box) || box;
-    const words2 = $(".xz-presence__text", box);
+    const words3 = $(".xz-presence__text", box);
     const max = Number(box.getAttribute("data-max")) || 4;
     const me = box.getAttribute("data-me") || "";
     for (const a of $$(".xz-avatar[data-name]", faces)) if (!a.hasAttribute("data-id")) a.setAttribute("data-id", a.getAttribute("data-name"));
@@ -1367,7 +1367,7 @@ function initPresence(root) {
         faces.append(more);
       }
       const text2 = sentence();
-      if (words2) words2.textContent = text2;
+      if (words3) words3.textContent = text2;
       box.setAttribute("aria-label", `${text2}: ${people.map((p) => p.name).join(", ")}`);
       box.classList.toggle("is-typing", people.some((p) => p.state === "typing" && p.id !== me));
     };
@@ -1688,7 +1688,7 @@ ${bad.length ? `<div class="xz-import__problems"><div class="xz-import__problems
     a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 1e3);
   };
-  const run = () => {
+  const run2 = () => {
     var _a, _b, _c, _d;
     if (!result.good.length) return;
     const map = Object.fromEntries(file.head.map((h, i) => [h, mapping[i] || null]));
@@ -1700,7 +1700,7 @@ ${bad.length ? `<div class="xz-import__problems"><div class="xz-import__problems
   };
   box.addEventListener("submit", (e) => {
     e.preventDefault();
-    if (step === 3) run();
+    if (step === 3) run2();
   });
   box.addEventListener("click", (e) => {
     var _a;
@@ -1727,7 +1727,7 @@ ${bad.length ? `<div class="xz-import__problems"><div class="xz-import__problems
       go(3);
       say(`${things(result.good.length)} ready, ${things(result.bad.length)} with problems.`);
     } else if (what === "download") download();
-    else if (what === "import" && b.type !== "submit") run();
+    else if (what === "import" && b.type !== "submit") run2();
   });
   const reset = () => {
     file = { name: "", head: [], rows: [] };
@@ -2062,7 +2062,7 @@ function initRules(root) {
       (_a = next ? ctl(next)[0] : $(`.xz-rule__${part} [data-xz-rule-add]`, rule)) == null ? void 0 : _a.focus();
       say(`${part === "if" ? "Condition" : "Action"} removed. ${rows(rule, part).length} left.`);
     };
-    const setup4 = (rule) => {
+    const setup7 = (rule) => {
       var _a;
       (_a = rule.dataset).id || (_a.id = `rule-${++made}`);
       for (const li of rows(rule, "if")) fit(li);
@@ -2087,7 +2087,7 @@ function initRules(root) {
         const last = rules().pop();
         if (last) last.after(rule2);
         else (box.querySelector(".xz-rules__list") || box).append(rule2);
-        setup4(rule2);
+        setup7(rule2);
         fire(box, "xz:rule", { id: rule2.dataset.id, change: "add-rule", rule: read(rule2) });
         (_b = $(".xz-rule__title input", rule2) || ctl($(".xz-rule__when", rule2) || rule2)[0]) == null ? void 0 : _b.focus();
         say("Rule added.");
@@ -2111,7 +2111,7 @@ function initRules(root) {
       const rule = e.target.closest(".xz-rule");
       if (rule && e.target.matches('input:not([type="checkbox"]), textarea')) paint(rule);
     });
-    rules().forEach(setup4);
+    rules().forEach(setup7);
     box.xzRules = {
       read: () => rules().map(read),
       summary: (id) => {
@@ -2392,6 +2392,747 @@ function setup3(fig) {
   };
 }
 
+// src/js/work/log.js
+var LEVELS = ["error", "warn", "info", "debug"];
+var NAMES = { error: "Error", warn: "Warning", info: "Info", debug: "Debug" };
+var SHORT = { error: "ERROR", warn: "WARN", info: "INFO", debug: "DEBUG" };
+var norm = (l) => {
+  l = String(l || "").toLowerCase();
+  if (/^(err|error|fatal|crit|critical|alert|emerg|severe)$/.test(l)) return "error";
+  if (/^(warn|warning)$/.test(l)) return "warn";
+  if (/^(debug|trace|verbose)$/.test(l)) return "debug";
+  return "info";
+};
+var LINE = /^\s*(\d{4}-\d{2}-\d{2}[ T]\d{1,2}:\d{2}(?::\d{2}(?:[.,]\d+)?)?(?:Z|[+-]\d{2}:?\d{2})?|\d{1,2}:\d{2}:\d{2}(?:[.,]\d+)?)?\s*\[?(fatal|critical|crit|error|err|warning|warn|info|notice|debug|trace)\]?:?\s*(.*)$/i;
+function initLogs(root) {
+  for (const box of $$("[data-xz-log]", root)) if (!ready(box, "Log")) setup4(box);
+}
+function setup4(box) {
+  box.classList.add("xz-log", "is-ready");
+  const uid2 = nextId("log");
+  const max = Number(box.dataset.max) || 5e3;
+  const icon = (n) => {
+    var _a, _b;
+    return ((_b = (_a = window.Xsenze) == null ? void 0 : _a.icon) == null ? void 0 : _b.call(_a, n, { size: "sm" })) || "";
+  };
+  const name = box.getAttribute("aria-label") || "Log";
+  let list = $("ol.xz-log__lines", box);
+  const pre = !list && $(":scope > pre", box);
+  if (!list) {
+    list = document.createElement("ol");
+    list.className = "xz-log__lines";
+  }
+  let made = 0;
+  const shape = (li) => {
+    li.dataset.n = String(++made);
+    li.dataset.level = norm(li.dataset.level);
+    if (!$(".xz-log__level", li)) {
+      const lv = Object.assign(document.createElement("span"), { className: "xz-log__level", textContent: SHORT[li.dataset.level] });
+      const t = li.querySelector(":scope > time");
+      if (t) t.after(lv);
+      else li.prepend(lv);
+    }
+    if (!$(".xz-log__msg", li)) {
+      const msg2 = Object.assign(document.createElement("span"), { className: "xz-log__msg" });
+      for (const n of [...li.childNodes]) if (!(n.nodeType === 1 && (n.tagName === "TIME" || n.classList.contains("xz-log__level")))) msg2.append(n);
+      msg2.textContent = msg2.textContent.trim();
+      li.append(msg2);
+    }
+    const msg = $(".xz-log__msg", li);
+    msg.dataset.text = msg.textContent;
+    return li;
+  };
+  const make = (e) => {
+    var _a;
+    const li = document.createElement("li");
+    li.dataset.level = norm(e.level);
+    li.innerHTML = `${e.time ? `<time>${esc(e.time)}</time>` : ""}<span class="xz-log__level">${SHORT[norm(e.level)]}</span><span class="xz-log__msg">${esc((_a = e.text) != null ? _a : "")}</span>`;
+    return shape(li);
+  };
+  const parse2 = (text2) => {
+    const out = [];
+    for (const raw of String(text2).replace(/\r/g, "").split("\n")) {
+      if (!raw.trim()) continue;
+      const m = raw.match(LINE);
+      if (!m && /^\s/.test(raw) && out.length) {
+        out[out.length - 1].text += `
+${raw}`;
+        continue;
+      }
+      out.push(m ? { time: m[1] || "", level: m[2], text: m[3] } : { time: "", level: "info", text: raw });
+    }
+    return out;
+  };
+  const toEntries = (x) => Array.isArray(x) ? x.flatMap(toEntries) : typeof x === "string" ? parse2(x) : x ? [x] : [];
+  if (pre) {
+    list.append(...parse2(pre.textContent).map(make));
+    pre.replaceWith(list);
+  } else for (const li of $$(":scope > li", list)) shape(li);
+  const bar = document.createElement("div");
+  bar.className = "xz-log__bar";
+  bar.innerHTML = `<div class="xz-log__levels" role="group" aria-label="Show lines by level">${LEVELS.map((l) => `<button type="button" class="xz-log__lv" data-level="${l}" aria-pressed="true"><span class="xz-log__dot" aria-hidden="true"></span>${NAMES[l]}<span class="xz-log__num">0</span></button>`).join("")}</div><div class="xz-log__find"><label class="xz-sr-only" for="${uid2}-q">Search ${esc(name)}</label><span class="xz-log__find-icon" aria-hidden="true">${icon("search")}</span><input class="xz-log__q" id="${uid2}-q" type="search" placeholder="Search" autocomplete="off" spellcheck="false" aria-describedby="${uid2}-hits"><span class="xz-log__hits" id="${uid2}-hits"></span><button type="button" class="xz-log__step" data-step="-1" aria-label="Previous match" disabled>${icon("chevron-up")}</button><button type="button" class="xz-log__step" data-step="1" aria-label="Next match" disabled>${icon("chevron-down")}</button></div><div class="xz-log__opts"><button type="button" class="xz-log__opt" data-opt="only" aria-pressed="false">Only matches</button><button type="button" class="xz-log__opt" data-opt="wrap" aria-pressed="${box.hasAttribute("data-wrap") ? box.dataset.wrap !== "false" : box.clientWidth < 480}">Wrap</button><button type="button" class="xz-log__opt" data-opt="follow" aria-pressed="${box.dataset.follow !== "false"}">Follow</button></div>`;
+  const view = document.createElement("div");
+  view.className = "xz-log__view";
+  view.tabIndex = 0;
+  view.setAttribute("role", "region");
+  view.setAttribute("aria-label", `${name}, lines`);
+  const newest = Object.assign(document.createElement("button"), { type: "button", className: "xz-log__newest", hidden: true });
+  const empty = Object.assign(document.createElement("p"), { className: "xz-log__empty", hidden: true, textContent: "No lines match." });
+  const live = Object.assign(document.createElement("p"), { className: "xz-sr-only" });
+  live.setAttribute("aria-live", "polite");
+  box.prepend(bar);
+  bar.after(view);
+  view.append(list, empty);
+  view.after(newest, live);
+  const q = $(".xz-log__q", bar);
+  const hits = $(".xz-log__hits", bar);
+  const [prevBtn, nextBtn] = $$(".xz-log__step", bar);
+  const opt = (k) => $(`[data-opt="${k}"]`, bar);
+  const pressed = (b) => b.getAttribute("aria-pressed") === "true";
+  const shown = new Set(LEVELS);
+  let query2 = "";
+  let marks = [];
+  let at = -1;
+  let waiting = 0;
+  let follow = pressed(opt("follow"));
+  box.classList.toggle("is-wrap", pressed(opt("wrap")));
+  const rows = () => $$(":scope > li", list);
+  const atEnd = () => view.scrollHeight - view.scrollTop - view.clientHeight < 6;
+  const toEnd = () => {
+    view.scrollTop = view.scrollHeight;
+    requestAnimationFrame(() => follow && (view.scrollTop = view.scrollHeight));
+  };
+  const say = (t) => {
+    live.textContent = "";
+    requestAnimationFrame(() => live.textContent = t);
+  };
+  const count = () => {
+    const c = { error: 0, warn: 0, info: 0, debug: 0 };
+    for (const li of rows()) c[li.dataset.level]++;
+    for (const b of $$(".xz-log__lv", bar)) {
+      const n = c[b.dataset.level];
+      $(".xz-log__num", b).textContent = number(n);
+      b.hidden = !n && b.dataset.level !== "error" && b.dataset.level !== "info";
+      b.setAttribute("aria-label", `${NAMES[b.dataset.level]}, ${number(n)} ${n === 1 ? "line" : "lines"}`);
+    }
+  };
+  const report = (change) => fire(box, "xz:log", { change, levels: [...shown], query: query2, matches: marks.length, count: rows().length });
+  const paintLine = (li, needle) => {
+    const msg = $(".xz-log__msg", li);
+    const text2 = msg.dataset.text;
+    if (!needle) {
+      if (msg.firstElementChild) msg.textContent = text2;
+      return false;
+    }
+    const low = text2.toLowerCase();
+    let i = low.indexOf(needle);
+    if (i < 0) {
+      if (msg.firstElementChild) msg.textContent = text2;
+      return false;
+    }
+    let html = "";
+    let from = 0;
+    while (i >= 0) {
+      html += `${esc(text2.slice(from, i))}<mark class="xz-log__hit">${esc(text2.slice(i, i + needle.length))}</mark>`;
+      from = i + needle.length;
+      i = low.indexOf(needle, from);
+    }
+    msg.innerHTML = html + esc(text2.slice(from));
+    return true;
+  };
+  const showHits = () => {
+    const n = marks.length;
+    hits.textContent = query2 ? n ? `${number(at + 1)} of ${number(n)}` : "No matches" : "";
+    prevBtn.disabled = nextBtn.disabled = !n;
+  };
+  const go = (i, speak = true) => {
+    var _a;
+    if (!marks.length) return showHits();
+    (_a = marks[at]) == null ? void 0 : _a.classList.remove("is-current");
+    at = (i + marks.length) % marks.length;
+    const m = marks[at];
+    m.classList.add("is-current");
+    const li = m.closest("li");
+    const top = li.offsetTop - view.clientHeight / 2 + li.offsetHeight / 2;
+    view.scrollTop = Math.max(0, top);
+    const left = m.offsetLeft - view.clientWidth / 2;
+    if (!box.classList.contains("is-wrap")) view.scrollLeft = Math.max(0, left);
+    setFollow(false, true);
+    showHits();
+    if (speak) say(`Match ${number(at + 1)} of ${number(marks.length)}, line ${li.dataset.n}: ${$(".xz-log__msg", li).dataset.text.slice(0, 120)}`);
+  };
+  const apply = (lines = rows()) => {
+    var _a;
+    const needle = query2.toLowerCase();
+    const only = pressed(opt("only")) && needle;
+    for (const li of lines) {
+      const hit = paintLine(li, needle);
+      li.hidden = !shown.has(li.dataset.level) || only && !hit;
+    }
+    marks = $$("li:not([hidden]) .xz-log__hit", list);
+    at = marks.length ? Math.min(Math.max(at, 0), marks.length - 1) : -1;
+    (_a = marks[at]) == null ? void 0 : _a.classList.add("is-current");
+    empty.hidden = rows().some((li) => !li.hidden);
+    showHits();
+  };
+  const setFollow = (on, quiet) => {
+    follow = on;
+    opt("follow").setAttribute("aria-pressed", String(on));
+    if (on) {
+      waiting = 0;
+      newest.hidden = true;
+      toEnd();
+    }
+    if (!quiet) report("follow");
+  };
+  bar.addEventListener("click", (e) => {
+    const lv = e.target.closest(".xz-log__lv");
+    const step = e.target.closest(".xz-log__step");
+    const o = e.target.closest(".xz-log__opt");
+    if (lv) {
+      const on = !pressed(lv);
+      lv.setAttribute("aria-pressed", String(on));
+      shown[on ? "add" : "delete"](lv.dataset.level);
+      apply();
+      if (follow) toEnd();
+      report("filter");
+    } else if (step) go(at + Number(step.dataset.step));
+    else if (o) {
+      const on = !pressed(o);
+      if (o.dataset.opt === "follow") return setFollow(on);
+      o.setAttribute("aria-pressed", String(on));
+      if (o.dataset.opt === "wrap") box.classList.toggle("is-wrap", on);
+      if (o.dataset.opt === "only") apply();
+      report(o.dataset.opt);
+    }
+  });
+  let timer = 0;
+  q.addEventListener("input", () => {
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      query2 = q.value.trim();
+      at = 0;
+      apply();
+      if (marks.length) go(0, false);
+      say(query2 ? marks.length ? `${number(marks.length)} ${marks.length === 1 ? "match" : "matches"}` : "No matches" : "Search cleared");
+      report("search");
+    }, 140);
+  });
+  q.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      go(at + (e.shiftKey ? -1 : 1));
+    } else if (e.key === "Escape" && q.value) {
+      e.preventDefault();
+      q.value = "";
+      q.dispatchEvent(new Event("input"));
+    }
+  });
+  newest.addEventListener("click", () => {
+    setFollow(true);
+    view.focus({ preventScroll: true });
+  });
+  let lastTop = 0;
+  view.addEventListener("scroll", () => {
+    const up = view.scrollTop < lastTop;
+    lastTop = view.scrollTop;
+    if (follow && up && !atEnd()) setFollow(false);
+    else if (!follow && atEnd() && waiting) setFollow(true);
+  }, { passive: true });
+  let queue = [];
+  let frame = 0;
+  let spoke = 0;
+  const flush = () => {
+    frame = 0;
+    const items = queue;
+    queue = [];
+    const stick = follow;
+    const frag = document.createDocumentFragment();
+    const added = items.map(make);
+    frag.append(...added);
+    list.append(frag);
+    const over = rows().length - max;
+    if (over > 0) for (const li of rows().slice(0, over)) li.remove();
+    apply(added);
+    count();
+    box.style.setProperty("--_digits", String(String(made).length));
+    if (stick) toEnd();
+    else {
+      waiting += added.filter((li) => !li.hidden).length;
+      if (waiting) {
+        newest.hidden = false;
+        newest.innerHTML = `${icon("arrow-down")}Jump to newest \xB7 ${number(waiting)} new`;
+      }
+    }
+    const errors = added.filter((li) => li.dataset.level === "error");
+    if (errors.length && Date.now() - spoke > 4e3) {
+      spoke = Date.now();
+      say(errors.length === 1 ? `New error: ${$(".xz-log__msg", errors[0]).dataset.text.split("\n")[0].slice(0, 140)}` : `${number(errors.length)} new errors`);
+    }
+    report("add");
+  };
+  const add = (x) => {
+    queue.push(...toEntries(x));
+    if (!frame) frame = requestAnimationFrame(flush);
+  };
+  count();
+  box.style.setProperty("--_digits", String(String(made).length));
+  apply();
+  requestAnimationFrame(() => follow && toEnd());
+  if (typeof ResizeObserver === "function") new ResizeObserver(() => follow && (view.scrollTop = view.scrollHeight)).observe(list);
+  box.xzLog = {
+    add,
+    clear: () => {
+      list.replaceChildren();
+      made = 0;
+      waiting = 0;
+      newest.hidden = true;
+      apply();
+      count();
+      report("clear");
+    },
+    search: (s = "") => {
+      q.value = s;
+      q.dispatchEvent(new Event("input"));
+    },
+    levels: (want = LEVELS) => {
+      shown.clear();
+      for (const l of want) shown.add(norm(l));
+      for (const b of $$(".xz-log__lv", bar)) b.setAttribute("aria-pressed", String(shown.has(b.dataset.level)));
+      apply();
+      report("filter");
+    },
+    follow: (on = true) => setFollow(Boolean(on)),
+    lines: () => rows().map((li) => {
+      var _a;
+      return { n: Number(li.dataset.n), level: li.dataset.level, time: ((_a = $("time", li)) == null ? void 0 : _a.textContent) || "", text: $(".xz-log__msg", li).dataset.text };
+    })
+  };
+}
+
+// src/js/work/diff.js
+function diffLists(a, b, same = (x, y) => x === y) {
+  let s = 0;
+  while (s < a.length && s < b.length && same(a[s], b[s])) s++;
+  let ea = a.length;
+  let eb = b.length;
+  while (ea > s && eb > s && same(a[ea - 1], b[eb - 1])) ea--, eb--;
+  const n = ea - s;
+  const m = eb - s;
+  const mid = [];
+  const max = n + m;
+  if (max) {
+    const off = max + 1;
+    const v = new Int32Array(2 * max + 3);
+    const trace = [];
+    let done = false;
+    const limit = Math.min(max, 3e3);
+    for (let d = 0; d <= limit && !done; d++) {
+      trace.push(v.slice());
+      for (let k = -d; k <= d; k += 2) {
+        let x = k === -d || k !== d && v[off + k - 1] < v[off + k + 1] ? v[off + k + 1] : v[off + k - 1] + 1;
+        let y = x - k;
+        while (x < n && y < m && same(a[s + x], b[s + y])) x++, y++;
+        v[off + k] = x;
+        if (x >= n && y >= m) {
+          done = true;
+          break;
+        }
+      }
+    }
+    if (!done) {
+      for (let i = 0; i < n; i++) mid.push(["-", s + i]);
+      for (let j = 0; j < m; j++) mid.push(["+", void 0, s + j]);
+    } else {
+      let x = n;
+      let y = m;
+      for (let d = trace.length - 1; d >= 0; d--) {
+        const t = trace[d];
+        const k = x - y;
+        const pk = k === -d || k !== d && t[off + k - 1] < t[off + k + 1] ? k + 1 : k - 1;
+        const px = d ? t[off + pk] : 0;
+        const py = d ? px - pk : 0;
+        while (x > px && y > py) mid.push(["=", s + --x, s + --y]);
+        if (d) mid.push(x === px ? ["+", void 0, s + --y] : ["-", s + --x]);
+        x = px;
+        y = py;
+      }
+      mid.reverse();
+    }
+  }
+  const out = [];
+  for (let i = 0; i < s; i++) out.push(["=", i, i]);
+  out.push(...mid);
+  for (let i = 0; i < a.length - ea; i++) out.push(["=", ea + i, eb + i]);
+  return out;
+}
+var TOKENS = /\s+|[\p{L}\p{N}_]+|[^\s\p{L}\p{N}_]/gu;
+function words2(oldText, newText) {
+  const a = oldText.match(TOKENS) || [];
+  const b = newText.match(TOKENS) || [];
+  if (a.length * b.length > 4e4) return null;
+  const ops = diffLists(a, b);
+  let changed = 0;
+  let o = "";
+  let n = "";
+  for (const [t, i, j] of ops) {
+    if (t === "=") o += esc(a[i]), n += esc(b[j]);
+    else if (t === "-") o += `<mark>${esc(a[i])}</mark>`, changed += a[i].length;
+    else n += `<mark>${esc(b[j])}</mark>`, changed += b[j].length;
+  }
+  if (changed > 0.6 * (oldText.length + newText.length)) return null;
+  return [o.replace(/<\/mark><mark>/g, ""), n.replace(/<\/mark><mark>/g, "")];
+}
+function fromTexts(oldText, newText) {
+  const a = oldText.replace(/\r/g, "").replace(/\n$/, "").split("\n");
+  const b = newText.replace(/\r/g, "").replace(/\n$/, "").split("\n");
+  return diffLists(a, b).map(([t, i, j]) => t === "=" ? { t, o: i + 1, n: j + 1, text: b[j] } : t === "-" ? { t, o: i + 1, text: a[i] } : { t, n: j + 1, text: b[j] });
+}
+function fromPatch(patch) {
+  const rows = [];
+  let o = 0;
+  let n = 0;
+  let file = "";
+  for (const line of patch.replace(/\r/g, "").split("\n")) {
+    const h = line.match(/^@@ -(\d+)(?:,\d+)? \+(\d+)(?:,\d+)? @@ ?(.*)$/);
+    if (h) {
+      o = +h[1];
+      n = +h[2];
+      rows.push({ t: "@", text: line, o, n, note: h[3] });
+    } else if (/^(\+\+\+|---) /.test(line)) {
+      if (line.startsWith("+++")) file = line.slice(4).replace(/^b\//, "");
+    } else if (!rows.length || /^(diff |index |\\ No newline)/.test(line)) continue;
+    else if (line[0] === "+") rows.push({ t: "+", n: n++, text: line.slice(1) });
+    else if (line[0] === "-") rows.push({ t: "-", o: o++, text: line.slice(1) });
+    else rows.push({ t: "=", o: o++, n: n++, text: line.slice(1) });
+  }
+  return { rows, file };
+}
+function pairWords(rows) {
+  for (let i = 0; i < rows.length; ) {
+    if (rows[i].t !== "-" && rows[i].t !== "+") {
+      i++;
+      continue;
+    }
+    const del = [];
+    const add = [];
+    while (i < rows.length && (rows[i].t === "-" || rows[i].t === "+")) (rows[i].t === "-" ? del : add).push(rows[i++]);
+    let from = 0;
+    for (const d of del) {
+      for (let k = from; k < add.length; k++) {
+        const w = words2(d.text, add[k].text);
+        if (!w) continue;
+        [d.html, add[k].html] = w;
+        d.pair = add[k];
+        add[k].pair = d;
+        from = k + 1;
+        break;
+      }
+    }
+  }
+  return rows;
+}
+function initDiffs(root) {
+  for (const box of root.querySelectorAll("[data-xz-diff]")) if (!ready(box, "Diff")) setup5(box);
+}
+function setup5(box) {
+  var _a, _b, _c, _d;
+  box.classList.add("xz-diff");
+  const ctx = Number((_a = box.dataset.context) != null ? _a : 3);
+  const icon = (n) => {
+    var _a2, _b2;
+    return ((_b2 = (_a2 = window.Xsenze) == null ? void 0 : _a2.icon) == null ? void 0 : _b2.call(_a2, n, { size: "sm" })) || "";
+  };
+  const sources = [$(".xz-diff__old", box), $(".xz-diff__new", box), $(".xz-diff__patch", box)];
+  let rows = [];
+  let file = box.dataset.file || "";
+  const read = (oldText, newText, patch) => {
+    if (patch != null) {
+      const p = fromPatch(patch);
+      rows = p.rows;
+      file || (file = p.file);
+    } else rows = fromTexts(oldText != null ? oldText : "", newText != null ? newText : "");
+    pairWords(rows);
+  };
+  if (!sources[2] && !(sources[0] && sources[1])) return;
+  read((_b = sources[0]) == null ? void 0 : _b.textContent, (_c = sources[1]) == null ? void 0 : _c.textContent, (_d = sources[2]) == null ? void 0 : _d.textContent);
+  box.classList.add("is-ready");
+  for (const s of sources) if (s) s.hidden = true;
+  const bar = document.createElement("div");
+  bar.className = "xz-diff__bar";
+  const wrap = document.createElement("div");
+  wrap.className = "xz-diff__scroll";
+  box.append(bar, wrap);
+  const opened = /* @__PURE__ */ new Set();
+  let view = box.dataset.view || "";
+  let chosen = Boolean(view);
+  const stats = () => ({ added: rows.filter((r) => r.t === "+").length, removed: rows.filter((r) => r.t === "-").length });
+  const paintBar = () => {
+    const { added, removed } = stats();
+    const total = added + removed || 1;
+    const greens = Math.round(added / total * 5);
+    const blocks = Array.from({ length: 5 }, (_, i) => `<span class="${i < greens ? "is-add" : "is-del"}"></span>`).join("");
+    bar.innerHTML = `<span class="xz-diff__file">${icon("file-text")}<span>${esc(file || "Changes")}</span></span><span class="xz-diff__counts"><span class="xz-diff__plus">+${number(added)}</span><span class="xz-diff__minus">\u2212${number(removed)}</span><span class="xz-diff__blocks" aria-hidden="true">${added + removed ? blocks : ""}</span><span class="xz-sr-only">${number(added)} ${added === 1 ? "line" : "lines"} added, ${number(removed)} removed</span></span><span class="xz-diff__views" role="group" aria-label="Show the changes"><button type="button" data-view="split" aria-pressed="${view === "split"}">Split</button><button type="button" data-view="unified" aria-pressed="${view === "unified"}">Unified</button></span>`;
+  };
+  const groups = () => {
+    const out = [];
+    const near = rows.map(() => false);
+    rows.forEach((r, i) => {
+      if (r.t === "=") return;
+      for (let k = Math.max(0, i - ctx); k <= Math.min(rows.length - 1, i + ctx); k++) near[k] = true;
+    });
+    for (let i = 0; i < rows.length; ) {
+      if (rows[i].t !== "=" || near[i]) {
+        out.push(rows[i++]);
+        continue;
+      }
+      const start = i;
+      while (i < rows.length && rows[i].t === "=" && !near[i]) i++;
+      const run2 = rows.slice(start, i);
+      if (run2.length < 4 || opened.has(start)) out.push(...run2);
+      else out.push({ t: "fold", at: start, count: run2.length, from: run2[0].n });
+    }
+    return out;
+  };
+  const sr = { "+": "Added", "-": "Removed" };
+  const code = (r) => {
+    var _a2;
+    return `<td class="xz-diff__code">${r.t === "+" || r.t === "-" ? `<span class="xz-sr-only">${sr[r.t]}: </span>` : ""}${(_a2 = r.html) != null ? _a2 : esc(r.text)}</td>`;
+  };
+  const num = (v) => `<td class="xz-diff__n">${v != null ? v : ""}</td>`;
+  const cls = { "+": "is-add", "-": "is-del", "=": "" };
+  const fold2 = (g, span2) => `<tr class="xz-diff__fold"><td colspan="${span2}"><button type="button" data-open="${g.at}">${icon("chevrons-up-down")}Show ${number(g.count)} unchanged ${g.count === 1 ? "line" : "lines"}</button></td></tr>`;
+  const hunk = (g, span2) => `<tr class="xz-diff__hunk"><td colspan="${span2}"><span aria-hidden="true">${esc(g.text)}</span><span class="xz-sr-only">From line ${g.o} before and line ${g.n} after${g.note ? `, in ${esc(g.note)}` : ""}</span></td></tr>`;
+  const unified = (list) => list.map((g) => {
+    if (g.t === "fold") return fold2(g, 4);
+    if (g.t === "@") return hunk(g, 4);
+    return `<tr class="${cls[g.t]}">${num(g.o)}${num(g.n)}<td class="xz-diff__sign" aria-hidden="true">${g.t === "=" ? "" : g.t === "-" ? "\u2212" : "+"}</td>${code(g)}</tr>`;
+  }).join("");
+  const split = (list) => {
+    let html = "";
+    for (let i = 0; i < list.length; ) {
+      const g = list[i];
+      if (g.t === "fold" || g.t === "@") {
+        html += g.t === "fold" ? fold2(g, 4) : hunk(g, 4);
+        i++;
+      } else if (g.t === "=") {
+        html += `<tr>${num(g.o)}${code(g)}${num(g.n)}${code(g)}</tr>`;
+        i++;
+      } else {
+        const del = [];
+        const add = [];
+        while (i < list.length && (list[i].t === "-" || list[i].t === "+")) (list[i].t === "-" ? del : add).push(list[i++]);
+        const lines = [];
+        let j = 0;
+        for (const d of del) {
+          if (d.pair) {
+            while (add[j] && add[j] !== d.pair) lines.push([null, add[j++]]);
+            lines.push([d, add[j++]]);
+          } else lines.push([d, null]);
+        }
+        while (add[j]) lines.push([null, add[j++]]);
+        for (let k = 0; k < lines.length - 1; k++) {
+          if (lines[k][0] && !lines[k][1] && !lines[k + 1][0] && lines[k + 1][1]) lines.splice(k, 2, [lines[k][0], lines[k + 1][1]]);
+        }
+        for (const [d, a] of lines) {
+          html += `<tr>${d ? `<td class="xz-diff__n is-del">${d.o}</td>${code(d).replace('<td class="xz-diff__code">', '<td class="xz-diff__code is-del">')}` : '<td class="xz-diff__n is-none"></td><td class="xz-diff__code is-none"></td>'}${a ? `<td class="xz-diff__n is-add">${a.n}</td>${code(a).replace('<td class="xz-diff__code">', '<td class="xz-diff__code is-add">')}` : '<td class="xz-diff__n is-none"></td><td class="xz-diff__code is-none"></td>'}</tr>`;
+        }
+      }
+    }
+    return html;
+  };
+  const draw = () => {
+    const { added, removed } = stats();
+    const list = groups();
+    const cols = view === "split" ? '<col class="xz-diff__ncol"><col><col class="xz-diff__ncol"><col>' : '<col class="xz-diff__ncol"><col class="xz-diff__ncol"><col class="xz-diff__scol"><col>';
+    const head = view === "split" ? '<tr><th scope="col"><span class="xz-sr-only">Line before</span></th><th scope="col">Before</th><th scope="col"><span class="xz-sr-only">Line after</span></th><th scope="col">After</th></tr>' : '<tr><th scope="col"><span class="xz-sr-only">Line before</span></th><th scope="col"><span class="xz-sr-only">Line after</span></th><th scope="col"><span class="xz-sr-only">Change</span></th><th scope="col"><span class="xz-sr-only">Code</span></th></tr>';
+    wrap.innerHTML = `<table class="xz-diff__table xz-diff__table--${view}"><caption class="xz-sr-only">${esc(file || "Changes")}: ${number(added)} added, ${number(removed)} removed</caption><colgroup>${cols}</colgroup><thead class="${view === "split" ? "" : "xz-sr-only"}">${head}</thead><tbody>${view === "split" ? split(list) : unified(list)}</tbody></table>`;
+    box.classList.toggle("is-split", view === "split");
+  };
+  const setView = (v, by) => {
+    if (v !== "split" && v !== "unified") return;
+    if (by) chosen = true;
+    if (v === view) return;
+    view = v;
+    paintBar();
+    draw();
+    fire(box, "xz:diff", { view, ...stats() });
+  };
+  bar.addEventListener("click", (e) => {
+    var _a2;
+    const b = e.target.closest("[data-view]");
+    if (b) {
+      setView(b.dataset.view, true);
+      (_a2 = $(`[data-view="${b.dataset.view}"]`, bar)) == null ? void 0 : _a2.focus();
+    }
+  });
+  wrap.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-open]");
+    if (!b) return;
+    const at = Number(b.dataset.open);
+    opened.add(at);
+    draw();
+    const tr = [...wrap.querySelectorAll("tbody tr")].find((t) => {
+      var _a2;
+      return ((_a2 = t.querySelector(".xz-diff__n")) == null ? void 0 : _a2.textContent) === String(rows[at].o);
+    });
+    if (tr) {
+      tr.tabIndex = -1;
+      tr.focus();
+    }
+  });
+  const fits = () => {
+    if (chosen) return;
+    const want = box.clientWidth < 640 ? "unified" : box.dataset.view || "split";
+    if (want !== view) {
+      view = want;
+      paintBar();
+      draw();
+    }
+  };
+  if (!view) view = "split";
+  paintBar();
+  draw();
+  if (!chosen && typeof ResizeObserver === "function") new ResizeObserver(fits).observe(box);
+  fits();
+  box.xzDiff = {
+    view: (v) => setView(v, true),
+    stats,
+    set: (oldText, newText) => {
+      read(oldText, newText);
+      opened.clear();
+      paintBar();
+      draw();
+      fire(box, "xz:diff", { view, ...stats() });
+    }
+  };
+}
+
+// src/js/work/pipeline.js
+var WORDS = { done: "Passed", running: "Running", failed: "Failed", waiting: "Waiting", skipped: "Skipped", manual: "Waiting for someone to start it", cancelled: "Cancelled" };
+var span = (s) => {
+  s = Math.max(0, Math.round(s));
+  const h = Math.floor(s / 3600);
+  const m = Math.floor(s % 3600 / 60);
+  const sec = s % 60;
+  return h ? `${h} h ${String(m).padStart(2, "0")} m` : m ? `${m} m ${String(sec).padStart(2, "0")} s` : `${sec} s`;
+};
+var mins = (m) => {
+  m = Math.max(0, Math.round(m));
+  const h = Math.floor(m / 60);
+  return h ? m % 60 ? `${h} h ${m % 60} m` : `${h} h` : `${m} m`;
+};
+var ticks = /* @__PURE__ */ new Set();
+var clock2 = 0;
+var tick = () => ticks.forEach((f) => f());
+var run = () => {
+  if (!clock2 && ticks.size) clock2 = setInterval(() => document.hidden || tick(), 1e3);
+};
+function initPipelines(root) {
+  for (const box of $$("[data-xz-pipeline]", root)) if (!ready(box, "Pipeline")) setup6(box);
+  for (const el of $$("[data-xz-sla]", root)) if (!ready(el, "Sla")) sla(el);
+  run();
+}
+function setup6(box) {
+  box.classList.add("xz-pipeline");
+  const live = Object.assign(document.createElement("p"), { className: "xz-sr-only" });
+  live.setAttribute("aria-live", "polite");
+  box.append(live);
+  const items = () => $$(".xz-pipeline__stages > li, .xz-pipeline__jobs > li", box);
+  const nameOf = (li) => {
+    var _a;
+    return ((_a = $(".xz-pipeline__name", li) || li.querySelector(":scope > a, :scope > span:not(.xz-pipeline__state):not(.xz-pipeline__time)")) == null ? void 0 : _a.textContent.trim()) || li.dataset.id || "Step";
+  };
+  const timeOf = (li) => li.querySelector(":scope > .xz-pipeline__time, :scope > .xz-pipeline__stage > .xz-pipeline__time");
+  const started = /* @__PURE__ */ new Map();
+  const said = [];
+  const word = (li) => {
+    const host = li.querySelector(":scope > .xz-pipeline__stage") || li;
+    let w = host.querySelector(":scope > .xz-pipeline__state");
+    if (!w) {
+      w = Object.assign(document.createElement("span"), { className: "xz-pipeline__state xz-sr-only" });
+      host.prepend(w);
+    }
+    w.textContent = `${WORDS[li.dataset.state] || li.dataset.state || "Waiting"}: `;
+  };
+  const show2 = (li) => {
+    const t = timeOf(li);
+    if (t && started.has(li)) t.textContent = span((Date.now() - started.get(li)) / 1e3);
+  };
+  const follow = (li) => {
+    if (li.dataset.state !== "running") return started.delete(li);
+    if (started.has(li)) return;
+    const at = li.dataset.started ? Date.parse(li.dataset.started) : Date.now() - (Number(li.dataset.seconds) || 0) * 1e3;
+    started.set(li, Number.isFinite(at) ? at : Date.now());
+    show2(li);
+  };
+  for (const li of items()) {
+    word(li);
+    follow(li);
+  }
+  ticks.add(() => started.forEach((_, li) => li.isConnected ? show2(li) : started.delete(li)));
+  box.xzPipeline = {
+    state: (id) => {
+      var _a;
+      return (_a = box.querySelector(`[data-id="${CSS.escape(id)}"]`)) == null ? void 0 : _a.dataset.state;
+    },
+    set(id, state, { seconds } = {}) {
+      const li = box.querySelector(`[data-id="${CSS.escape(id)}"]`);
+      if (!li) return;
+      const was = started.get(li);
+      li.dataset.state = state;
+      if (state === "running") {
+        li.removeAttribute("data-started");
+        li.dataset.seconds = String(seconds || 0);
+      }
+      started.delete(li);
+      follow(li);
+      word(li);
+      const took = seconds != null ? seconds : was ? (Date.now() - was) / 1e3 : null;
+      const t = timeOf(li);
+      if (t && state !== "running") t.textContent = took != null && state !== "waiting" && state !== "skipped" && state !== "manual" ? span(took) : "";
+      if (!said.length) {
+        live.textContent = "";
+        requestAnimationFrame(() => live.textContent = said.splice(0).join(" "));
+      }
+      said.push(`${nameOf(li)}: ${(WORDS[state] || state).toLowerCase()}${took != null && (state === "done" || state === "failed") ? ` after ${span(took)}` : ""}.`);
+      fire(box, "xz:pipeline", { id, state, seconds: took });
+      run();
+    }
+  };
+}
+function sla(el) {
+  var _a;
+  el.classList.add("xz-sla");
+  const warn = Number((_a = el.dataset.warn) != null ? _a : 30);
+  let due = el.dataset.minutes != null ? Date.now() + Number(el.dataset.minutes) * 6e4 : Date.parse(el.getAttribute("datetime"));
+  if (!Number.isFinite(due)) return;
+  let state = "";
+  let frozen = null;
+  const paint = () => {
+    const paused = el.hasAttribute("data-paused");
+    if (paused && frozen == null) frozen = (due - Date.now()) / 6e4;
+    if (!paused && frozen != null) due = Date.now() + frozen * 6e4, frozen = null;
+    const left = paused ? frozen : (due - Date.now()) / 6e4;
+    const next = paused ? "paused" : left < 0 ? "over" : left <= warn ? "warn" : "ok";
+    el.textContent = paused ? `Paused \xB7 ${mins(left)} left` : left < 0 ? `Over by ${mins(-left)}` : left < 1 ? "Due now" : `${mins(left)} left`;
+    if (next !== state) {
+      el.classList.remove(`is-${state}`);
+      el.classList.add(`is-${next}`);
+      if (state && (next === "warn" || next === "over")) fire(el, "xz:sla", { state: next });
+      state = next;
+    }
+  };
+  paint();
+  new MutationObserver(paint).observe(el, { attributes: true, attributeFilter: ["data-paused"] });
+  let last = 0;
+  ticks.add(() => {
+    if (!el.isConnected || Date.now() - last < 15e3) return;
+    last = Date.now();
+    paint();
+  });
+}
+
 // src/js/work/index.js
 var plugin = {
   name: "work",
@@ -2411,6 +3152,9 @@ var plugin = {
     initWidgets(root, helpers);
     initRules(root);
     initProcesses(root);
+    initLogs(root);
+    initDiffs(root);
+    initPipelines(root);
   }
 };
 var index_default = plugin;

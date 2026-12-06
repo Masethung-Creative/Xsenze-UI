@@ -6199,6 +6199,285 @@
   </ul>
 </section>
 
+<!-- ================= LOG VIEWER ================= -->
+<section class="doc-section" id="log-viewer" data-doc-file="work">
+  <h2>Log viewer</h2>
+  <p>The lines a service writes, easy to read and search: each level in its colour, a button per level with its count to hide or show it, a search that marks every match and steps through them, wrapping long lines, and Follow, which keeps the newest line in view until you scroll up. Give it plain text as a service writes it, or a list of lines. Lines out of sight are not drawn, so thousands stay quick.</p>
+  <div class="doc-example" data-layout="stack">
+    <div class="xz-log" id="log-demo" data-xz-log aria-label="Dispatch service log" style="width: 100%">
+<pre>2026-12-06 09:14:02.118 INFO  dispatch-api 4.12.0 started on port 8080
+2026-12-06 09:14:02.240 INFO  Connected to the routes database (pune-db-2)
+2026-12-06 09:14:03.007 DEBUG Loaded 214 riders and 38 zones
+2026-12-06 09:14:05.512 INFO  Order PNQ-88213 assigned to rider R-1042 (Kothrud), 2.4 km
+2026-12-06 09:14:06.930 INFO  Order PNQ-88214 assigned to rider R-0977 (Baner), 3.1 km
+2026-12-06 09:14:09.044 WARN  Maps reply took 1,840 ms (limit 1,500 ms) for zone Hinjewadi
+2026-12-06 09:14:11.201 INFO  Order PNQ-88215 assigned to rider R-1108 (Viman Nagar), 1.7 km
+2026-12-06 09:14:12.663 DEBUG Rider R-0977 location 18.5590, 73.7868
+2026-12-06 09:14:14.385 ERROR Payment check failed for order PNQ-88216: gateway timed out after 10 s
+    at PaymentClient.verify (payments/client.js:88:13)
+    at async assignOrder (dispatch/assign.js:41:5)
+2026-12-06 09:14:14.390 INFO  Order PNQ-88216 held for payment, retry in 30 s
+2026-12-06 09:14:16.802 INFO  Order PNQ-88217 assigned to rider R-1042 (Kothrud), 0.9 km
+2026-12-06 09:14:19.118 WARN  Rider R-1201 has not moved for 12 minutes (Hadapsar)
+2026-12-06 09:14:21.540 INFO  Batch of 6 orders sent to the Wakad hub
+2026-12-06 09:14:24.971 DEBUG Cache hit rate 92.4% over the last minute
+2026-12-06 09:14:28.330 INFO  Order PNQ-88216 payment confirmed, assigned to rider R-0864 (Aundh), 2.2 km
+2026-12-06 09:14:31.007 INFO  Health check passed: database, maps, payments, messages</pre>
+    </div>
+    <div class="xz-row" role="group" aria-label="Try it">
+      <button class="xz-btn xz-btn--sm" type="button" data-log="stream" aria-pressed="false">Stream new lines</button>
+      <button class="xz-btn xz-btn--sm" type="button" data-log="many">Add 5,000 lines</button>
+      <button class="xz-btn xz-btn--sm" type="button" data-log="clear">Clear</button>
+    </div>
+  </div>
+  <p>Or write the lines yourself, which also reads well without the script:</p>
+  <textarea class="doc-snippet" data-lang="html" hidden>
+    <div class="xz-log" data-xz-log aria-label="Build log">
+      <ol class="xz-log__lines">
+        <li data-level="warn"><time>09:14:09</time> <span class="xz-log__level">WARN</span> <span class="xz-log__msg">Slow reply from maps</span></li>
+      </ol>
+    </div>
+  </textarea>
+  <div class="doc-table-wrap"><table class="doc-table">
+    <thead><tr><th>Class or attribute</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td><code>xz-log</code> + <code>data-xz-log</code></td><td>The viewer. Name it with <code>aria-label</code>. <code>data-max</code> is the most lines kept (5,000), the oldest dropped first; <code>data-wrap</code> starts with long lines wrapped, as boxes under 480px wide do unless it is <code>"false"</code>; <code>data-follow="false"</code> starts with Follow off. <code>--xz-log-height</code> sets the most height (22rem). <code>xz-log--plain</code> leaves out the level column, for terminal output; errors and warnings keep their colour.</td></tr>
+      <tr><td><code>&lt;pre&gt;</code> inside it</td><td>Plain text, a line each: an optional date and time, a level (<code>ERROR</code>, <code>WARN</code>, <code>INFO</code>, <code>DEBUG</code>, also <code>FATAL</code>, <code>TRACE</code> and others, with or without brackets), then the message. An indented line, such as a stack trace, stays with the line above.</td></tr>
+      <tr><td><code>ol.xz-log__lines &gt; li[data-level]</code></td><td>Or the lines as a list, each with a <code>time</code>, <code>.xz-log__level</code> and <code>.xz-log__msg</code>.</td></tr>
+      <tr><td><code>element.xzLog</code></td><td><code>add(lines)</code> takes a string (one or many lines), <code>{ level, time, text }</code> or a list of either; lines added in one moment are drawn together. Also <code>clear()</code>, <code>search(text)</code>, <code>levels(['error', 'warn'])</code>, <code>follow(on)</code> and <code>lines()</code>.</td></tr>
+      <tr><td><code>xz:log</code></td><td>Fires with <code>change</code> (<code>add</code>, <code>filter</code>, <code>search</code>, <code>follow</code>, <code>wrap</code>, <code>only</code>, <code>clear</code>), <code>levels</code>, <code>query</code>, <code>matches</code> and <code>count</code>.</td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li><strong>Accessibility:</strong> the level buttons are toggle buttons with their counts in their names. In the search, Enter goes to the next match and Shift+Enter to the one before; each is said aloud with its line number and Escape clears the search. The lines sit in a region that takes focus, so the arrow keys scroll it. New errors are said aloud, at most every few seconds, and other new lines are not, so a busy log does not drown out everything else.</li>
+    <li>The level is in words as well as colour, and each line keeps its number when others are hidden.</li>
+  </ul>
+  <script>
+  {
+    const box = document.getElementById('log-demo');
+    const riders = ['R-1042 (Kothrud)', 'R-0977 (Baner)', 'R-1108 (Viman Nagar)', 'R-0864 (Aundh)', 'R-1219 (Wakad)'];
+    let order = 88218;
+    const now = () => new Date().toTimeString().slice(0, 8) + '.' + String(Date.now() % 1000).padStart(3, '0');
+    const line = () => {
+      const r = Math.random();
+      if (r < 0.06) return { level: 'error', time: now(), text: `Payment check failed for order PNQ-${order}: gateway timed out after 10 s` };
+      if (r < 0.18) return { level: 'warn', time: now(), text: `Maps reply took ${(1500 + Math.round(Math.random() * 900)).toLocaleString('en-IN')} ms (limit 1,500 ms)` };
+      if (r < 0.3) return { level: 'debug', time: now(), text: `Cache hit rate ${(88 + Math.random() * 10).toFixed(1)}% over the last minute` };
+      return { level: 'info', time: now(), text: `Order PNQ-${order++} assigned to rider ${riders[Math.floor(Math.random() * riders.length)]}, ${(0.5 + Math.random() * 4).toFixed(1)} km` };
+    };
+    let timer = 0;
+    for (const b of document.querySelectorAll('[data-log]')) b.addEventListener('click', () => {
+      const log = box.xzLog;
+      if (!log) return;
+      if (b.dataset.log === 'stream') {
+        const on = b.getAttribute('aria-pressed') !== 'true';
+        b.setAttribute('aria-pressed', String(on));
+        b.textContent = on ? 'Stop streaming' : 'Stream new lines';
+        clearInterval(timer);
+        if (on) timer = setInterval(() => log.add(line()), 650);
+      }
+      if (b.dataset.log === 'many') log.add(Array.from({ length: 5000 }, line));
+      if (b.dataset.log === 'clear') log.clear();
+    });
+  }
+  </script>
+</section>
+
+<!-- ================= DIFF VIEW ================= -->
+<section class="doc-section" id="diff-view" data-doc-file="work">
+  <h2>Diff view</h2>
+  <p>What changed between two versions of a file, line by line, with the words that changed marked inside each line. Show it side by side or in one column, with line numbers on both sides; long stretches that did not change fold away until you open them. Give it the two texts and it works out the changes, or give it a patch as version control writes it.</p>
+  <div class="doc-example" data-layout="block">
+    <div class="xz-diff" data-xz-diff data-file="src/fares/fare.js" style="width: 100%">
+<pre class="xz-diff__old" aria-label="Before">// Fare for one bus ticket, in rupees.
+import { routeKm } from './routes.js';
+
+const BASE = 40;
+const PER_KM = 1.6;
+
+export function fare(route, seat) {
+  const km = routeKm(route);
+  let total = BASE + km * PER_KM;
+  if (seat === 'sleeper') total *= 1.4;
+  return Math.round(total);
+}
+
+export function refund(paid, hoursBefore) {
+  if (hoursBefore &gt;= 24) return paid;
+  if (hoursBefore &gt;= 6) return paid * 0.5;
+  return 0;
+}</pre>
+<pre class="xz-diff__new" aria-label="After">// Fare for one bus ticket, in rupees, with 5% GST.
+import { routeKm } from './routes.js';
+
+const BASE = 40;
+const PER_KM = 1.75;
+const GST = 0.05;
+const NIGHT = 1.1;
+
+export function fare(route, seat, departs) {
+  const km = routeKm(route);
+  let total = BASE + km * PER_KM;
+  if (seat === 'sleeper') total *= 1.4;
+  if (departs.getHours() &gt;= 22) total *= NIGHT;
+  return Math.round(total * (1 + GST));
+}
+
+export function refund(paid, hoursBefore) {
+  if (hoursBefore &gt;= 24) return paid;
+  if (hoursBefore &gt;= 6) return paid * 0.5;
+  return 0;
+}</pre>
+    </div>
+  </div>
+  <p>From a patch, here a clinic's booking settings:</p>
+  <div class="doc-example" data-layout="block">
+    <div class="xz-diff" data-xz-diff data-view="unified" style="width: 100%">
+<pre class="xz-diff__patch">--- a/config/booking.yml
++++ b/config/booking.yml
+@@ -4,9 +4,10 @@ clinic:
+   name: Sunrise Eye Clinic, Kochi
+   opens: "09:00"
+-  closes: "18:00"
++  closes: "19:30"
+   slot_minutes: 15
+-  doctors: 3
++  doctors: 4
+   reminders:
+     sms: true
+-    whatsapp: false
++    whatsapp: true
++    hours_before: 24</pre>
+    </div>
+  </div>
+  <div class="doc-table-wrap"><table class="doc-table">
+    <thead><tr><th>Class or attribute</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td><code>xz-diff</code> + <code>data-xz-diff</code></td><td>The view. <code>data-file</code> names the file in the bar; <code>data-context</code> is how many unchanged lines stay open round each change (3); <code>data-view="split"</code> or <code>"unified"</code> fixes the view, otherwise it is split, and unified in boxes under 640px wide.</td></tr>
+      <tr><td><code>pre.xz-diff__old</code> + <code>pre.xz-diff__new</code></td><td>The two texts to compare. Without the script they show side by side; give each an <code>aria-label</code>.</td></tr>
+      <tr><td><code>pre.xz-diff__patch</code></td><td>Or a patch in the unified form (<code>@@ -4,9 +4,10 @@</code> hunks), as version control writes it. The file name comes from its <code>+++</code> line.</td></tr>
+      <tr><td><code>table.xz-diff__table</code></td><td>The table the script writes, which a server can also write: <code>tr.is-add</code>, <code>tr.is-del</code>, <code>td.xz-diff__n</code> for line numbers, <code>td.xz-diff__code</code> with <code>&lt;mark&gt;</code> round changed words, <code>tr.xz-diff__hunk</code>.</td></tr>
+      <tr><td><code>element.xzDiff</code></td><td><code>view('split' | 'unified')</code>, <code>stats()</code> gives <code>{ added, removed }</code>, <code>set(oldText, newText)</code> compares two new texts.</td></tr>
+      <tr><td><code>xz:diff</code></td><td>Fires with <code>view</code>, <code>added</code> and <code>removed</code> when the view changes or new texts are set.</td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li><strong>Accessibility:</strong> a table with a caption that gives the file and the counts. Each added or removed line starts with "Added" or "Removed" for screen readers, since the colour and the + and − marks are not read. A folded stretch is a button that says how many lines it holds; opening it puts focus on the first of them.</li>
+    <li>Compare files of a few thousand lines in the browser; for larger ones, send the patch from your server.</li>
+  </ul>
+</section>
+
+<!-- ================= PIPELINE ================= -->
+<section class="doc-section" id="pipeline" data-doc-file="work">
+  <h2>Pipeline</h2>
+  <p>A build moving through its stages: build, test, deploy. Each stage shows its state and how long it took, with its jobs under it; whatever is running counts up as it goes, and a stage that waits for a person has a button to start it. Under it, the version each environment runs now.</p>
+  <div class="doc-example" data-layout="stack">
+    <div class="xz-pipeline" id="pipeline-demo" data-xz-pipeline aria-label="Pipeline 482 for the grocery app, branch main" style="width: 100%">
+      <ol class="xz-pipeline__stages">
+        <li data-id="build" data-state="done">
+          <p class="xz-pipeline__stage"><span class="xz-pipeline__name">Build</span><span class="xz-pipeline__time">1 m 42 s</span></p>
+          <ul class="xz-pipeline__jobs">
+            <li data-id="compile" data-state="done"><a href="#pipeline">Compile</a><span class="xz-pipeline__time">58 s</span></li>
+            <li data-id="image" data-state="done"><a href="#pipeline">Container image</a><span class="xz-pipeline__time">44 s</span></li>
+          </ul>
+        </li>
+        <li data-id="test" data-state="running" data-seconds="96">
+          <p class="xz-pipeline__stage"><span class="xz-pipeline__name">Test</span><span class="xz-pipeline__time">1 m 36 s</span></p>
+          <ul class="xz-pipeline__jobs">
+            <li data-id="unit" data-state="done"><a href="#pipeline">Unit tests</a><span class="xz-pipeline__time">1 m 04 s</span></li>
+            <li data-id="api" data-state="running" data-seconds="32"><a href="#pipeline">API tests</a><span class="xz-pipeline__time">32 s</span></li>
+            <li data-id="browser" data-state="waiting"><a href="#pipeline">Browser tests</a><span class="xz-pipeline__time"></span></li>
+          </ul>
+        </li>
+        <li data-id="staging" data-state="waiting">
+          <p class="xz-pipeline__stage"><span class="xz-pipeline__name">Deploy to staging</span><span class="xz-pipeline__time"></span></p>
+        </li>
+        <li data-id="production" data-state="manual">
+          <p class="xz-pipeline__stage"><span class="xz-pipeline__name">Production</span><span class="xz-pipeline__time">Needs a release manager</span></p>
+          <button class="xz-btn xz-btn--sm" type="button" disabled>Deploy</button>
+        </li>
+      </ol>
+    </div>
+    <div class="xz-row" role="group" aria-label="Try it">
+      <button class="xz-btn xz-btn--sm" type="button" data-pipe="next">Run the next step</button>
+      <button class="xz-btn xz-btn--sm" type="button" data-pipe="fail">Fail the browser tests</button>
+    </div>
+    <ul class="xz-envs" aria-label="Environments" style="width: 100%">
+      <li><p class="xz-envs__head"><span class="xz-envs__name">Development</span><span class="xz-badge xz-badge--info">Deploying</span></p><span class="xz-envs__version">4.13.0-rc.2</span><p class="xz-envs__meta"><code>a91f3c2</code> · 3 minutes ago by Divya Menon</p></li>
+      <li><p class="xz-envs__head"><span class="xz-envs__name">Staging</span><span class="xz-badge xz-badge--success">Healthy</span></p><span class="xz-envs__version">4.13.0-rc.1</span><p class="xz-envs__meta"><code>7d20be4</code> · yesterday by Arjun Rao</p></li>
+      <li><p class="xz-envs__head"><span class="xz-envs__name">Production</span><span class="xz-badge xz-badge--success">Healthy</span></p><span class="xz-envs__version">4.12.0</span><p class="xz-envs__meta"><code>c3e8f19</code> · 2 Dec by Fatima Sheikh</p></li>
+    </ul>
+  </div>
+  <div class="doc-table-wrap"><table class="doc-table">
+    <thead><tr><th>Class or attribute</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td><code>xz-pipeline</code> + <code>data-xz-pipeline</code></td><td>The pipeline, named with <code>aria-label</code>. Stages run across, and down in boxes under 560px wide.</td></tr>
+      <tr><td><code>ol.xz-pipeline__stages &gt; li</code></td><td>A stage, with <code>data-id</code> and <code>data-state</code>, holding <code>p.xz-pipeline__stage</code> (its <code>__name</code> and <code>__time</code>), then its jobs or a button.</td></tr>
+      <tr><td><code>ul.xz-pipeline__jobs &gt; li</code></td><td>A job, with <code>data-id</code>, <code>data-state</code>, a link or text, and a <code>__time</code>.</td></tr>
+      <tr><td><code>data-state</code></td><td><code>done</code>, <code>running</code>, <code>failed</code>, <code>waiting</code>, <code>skipped</code>, <code>cancelled</code> or <code>manual</code> (waits for someone to start it). The script puts the state in words for screen readers.</td></tr>
+      <tr><td><code>data-seconds</code>, <code>data-started</code></td><td>On something running: the seconds so far when the page was made, or when it started (a date and time). Its time counts up.</td></tr>
+      <tr><td><code>ul.xz-envs</code></td><td>Environments, a card each: <code>__head</code> with <code>__name</code> and a badge, <code>__version</code> and <code>__meta</code>. CSS only.</td></tr>
+      <tr><td><code>element.xzPipeline</code></td><td><code>set(id, state, { seconds })</code> changes a stage or job and says so aloud; <code>state(id)</code> reads one.</td></tr>
+      <tr><td><code>xz:pipeline</code></td><td>Fires with <code>id</code>, <code>state</code> and <code>seconds</code> after <code>set</code>.</td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li><strong>Accessibility:</strong> the stages are an ordered list, so a screen reader hears "Build, 1 of 4". Each state is in words before the name ("Failed: Browser tests"), and a change made with <code>set</code> is said aloud with how long it took. The spinning ring stops when motion is off and becomes a dotted ring.</li>
+  </ul>
+  <script>
+  {
+    const box = document.getElementById('pipeline-demo');
+    const steps = [['api', 'done', 75], ['browser', 'running'], ['browser', 'done', 142], ['test', 'done', 310], ['staging', 'running'], ['staging', 'done', 48]];
+    let at = 0;
+    for (const b of document.querySelectorAll('[data-pipe]')) b.addEventListener('click', () => {
+      const p = box.xzPipeline;
+      if (!p) return;
+      if (b.dataset.pipe === 'fail') {
+        p.set('browser', 'failed', { seconds: 87 });
+        p.set('test', 'failed', { seconds: 260 });
+        p.set('staging', 'skipped');
+        at = steps.length;
+        return;
+      }
+      const s = steps[at++];
+      if (!s) {
+        p.set('production', 'manual');
+        box.querySelector('[data-id="production"] .xz-btn').disabled = false;
+        return;
+      }
+      p.set(s[0], s[1], s[2] ? { seconds: s[2] } : {});
+    });
+  }
+  </script>
+</section>
+
+<!-- ================= SLA TIMER ================= -->
+<section class="doc-section" id="sla-timer" data-doc-file="work">
+  <h2>SLA timer</h2>
+  <p>How long is left to answer or fix something, in words: "2 h 30 m left", amber as the end nears, red with "Over by 12 m" once it passes. Give it the minutes left when the page was made, so a wrong clock on someone's computer does not matter, or the time it is due.</p>
+  <div class="doc-example" data-layout="stack">
+    <div class="xz-row" style="flex-wrap: wrap">
+      <span data-xz-sla data-minutes="150">2 h 30 m left</span>
+      <span data-xz-sla data-minutes="22">22 m left</span>
+      <span data-xz-sla data-minutes="-12">Over by 12 m</span>
+      <span data-xz-sla data-minutes="45" data-paused>Paused · 45 m left</span>
+    </div>
+  </div>
+  <div class="doc-table-wrap"><table class="doc-table">
+    <thead><tr><th>Class or attribute</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td><code>data-xz-sla</code> + <code>data-minutes</code></td><td>The minutes left when the page was made; below zero is already over. Write the same words inside it for people without the script.</td></tr>
+      <tr><td><code>&lt;time data-xz-sla datetime&gt;</code></td><td>Or the time it is due, with its time zone (<code>2026-12-06T14:00+05:30</code>).</td></tr>
+      <tr><td><code>data-warn</code></td><td>Minutes before the end that it turns amber (30).</td></tr>
+      <tr><td><code>data-paused</code></td><td>Stops the clock, for a ticket waiting on the customer; take it away and the clock goes on from where it stopped.</td></tr>
+      <tr><td><code>xz:sla</code></td><td>Fires with <code>state</code> (<code>warn</code> or <code>over</code>) when it turns amber or red while the page is open.</td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li><strong>Accessibility:</strong> the time is in words, and the colour only repeats it. It changes once a minute or so and is not said aloud each time; put the SLA in the row's name if people sort by it.</li>
+  </ul>
+</section>
+
 <p class="doc-family-label" id="family-india">India</p>
 <!-- ================= UPI PAYMENT ================= -->
 <section class="doc-section" id="upi" data-doc-file="india">
